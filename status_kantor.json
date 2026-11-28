@@ -1,6 +1,6 @@
 {
-  "office_open": false,
-  "last_updated": "2026-11-29 04:44:21 WIB",
+  "office_open": true,
+  "last_updated": "2026-11-29 06:11:59 WIB",
   "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [],
@@ -8,6 +8,9 @@
   "watchlist": [],
   "latest_seo": {},
   "logs": [
+    "[06:11:59 WIB] Damar mengirim laporan operasional ke HP Bos.",
+    "[06:11:55 WIB] Nara tidak menemukan video baru yang belum pernah diunggah.",
+    "[06:10:35 WIB] Nara memindai tren 'drama china ai' (Dub: CHINA)...",
     "[04:44:21 WIB] Kantor tutup (di luar jam kerja 06:00-21:00 WIB). Seluruh tim beristirahat.",
     "[06:00:00 WIB] Kantor Produksi Zona Nganggur online di GitHub Cloud."
   ],
@@ -16,8 +19,8 @@
       "name": "Nara",
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
-      "status": "Off-Duty",
-      "bubble": "Kantor tutup (21:00 - 06:00 WIB)"
+      "status": "Standby",
+      "bubble": "Daftar engagement diserahkan ke Raka"
     },
     "raka": {
       "name": "Raka",
@@ -37,15 +40,15 @@
       "name": "Kira",
       "role": "Community & Comment Specialist",
       "division": "Interaksi Penonton",
-      "status": "Off-Duty",
-      "bubble": "Kantor tutup (21:00 - 06:00 WIB)"
+      "status": "Standby",
+      "bubble": "Selesai (0 komentar dibalas)"
     },
     "damar": {
       "name": "Damar",
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
-      "status": "Off-Duty",
-      "bubble": "Kantor tutup (21:00 - 06:00 WIB)"
+      "status": "Monitoring",
+      "bubble": "Laporan terkirim ke Bos"
     }
   }
 }
