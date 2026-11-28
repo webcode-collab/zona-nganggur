@@ -1,77 +1,89 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 06:31:27 WIB",
+  "last_updated": "2026-11-29 06:37:42 WIB",
   "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [],
   "replied_comment_ids": [],
   "watchlist": [
     {
+      "id": "qgyT5PTIf70",
+      "title": "Lowly Servant Peeks at Empress Bathing—He's Hidden God of War; She Wants to Be His Wife",
+      "url": "https://www.youtube.com/watch?v=qgyT5PTIf70",
+      "views": 1011743,
+      "duration": 5419,
+      "engagement_score": 1011743,
+      "dub_type": "Dub Amerika Original"
+    },
+    {
+      "id": "RLYVDYgMMbc",
+      "title": "Betrayed in a Scorching Apocalypse — Reborn She Stockpiles and Builds a Fortress; All Beg to Enter!",
+      "url": "https://www.youtube.com/watch?v=RLYVDYgMMbc",
+      "views": 561988,
+      "duration": 4399,
+      "engagement_score": 561988,
+      "dub_type": "Dub Amerika Original"
+    },
+    {
+      "id": "ItZrOeyJwHQ",
+      "title": "Husband Takes “Illiterate” Wife to French Restaurant to Mock Her—She Speaks 8 Languages!?He Begs!",
+      "url": "https://www.youtube.com/watch?v=ItZrOeyJwHQ",
+      "views": 338135,
+      "duration": 4994,
+      "engagement_score": 338135,
+      "dub_type": "Dub Amerika Original"
+    },
+    {
       "id": "it3DAkGGrnk",
       "title": "Reborn, She Let Her Roommate Move Her Boyfriend In—Then Packed Up and Left Them to Regret It!",
       "url": "https://www.youtube.com/watch?v=it3DAkGGrnk",
-      "views": 184424,
+      "views": 184513,
       "duration": 3852,
-      "engagement_score": 184424,
+      "engagement_score": 184513,
       "dub_type": "Dub Amerika Original"
     },
     {
       "id": "N19o6iPdpvY",
       "title": "She Became the CEO’s Substitute Bride—And Their First Meeting Turned Into a Fight! #ai #cdrama",
       "url": "https://www.youtube.com/watch?v=N19o6iPdpvY",
-      "views": 179504,
+      "views": 179510,
       "duration": 4374,
-      "engagement_score": 179504,
-      "dub_type": "Dub Amerika Original"
-    },
-    {
-      "id": "bEylgXMTRt0",
-      "title": "They Mocked Her as a Nobody—Until She Solved Their Toughest Problem in a Second and Wowed the CEO!",
-      "url": "https://www.youtube.com/watch?v=bEylgXMTRt0",
-      "views": 159550,
-      "duration": 6283,
-      "engagement_score": 159550,
-      "dub_type": "Dub Amerika Original"
-    },
-    {
-      "id": "IJuk3u5g4AA",
-      "title": "Cold CEO sneaks in masked for a checkup, meets a gorgeous doctor—and blushes! Grandma beams outside!",
-      "url": "https://www.youtube.com/watch?v=IJuk3u5g4AA",
-      "views": 142698,
-      "duration": 4804,
-      "engagement_score": 142698,
-      "dub_type": "Dub Amerika Original"
-    },
-    {
-      "id": "TSXrYOdJ78A",
-      "title": "🔥Her Husband Humiliated Her on Their Wedding Day—Then She Called a Billionaire! #ai #cdrama",
-      "url": "https://www.youtube.com/watch?v=TSXrYOdJ78A",
-      "views": 141394,
-      "duration": 4392,
-      "engagement_score": 141394,
+      "engagement_score": 179510,
       "dub_type": "Dub Amerika Original"
     }
   ],
   "latest_seo": {},
   "logs": [
-    "[06:31:27 WIB] Damar mengirim laporan operasional ke HP Bos.",
-    "[06:31:27 WIB] Kandidat #5 dilewati (ERROR: [youtube] TSXrYOdJ78A: Sign in to conf), mencoba kandidat berikutnya...",
-    "[06:31:26 WIB] Raka mengunduh kandidat #5: '🔥Her Husband Humiliated Her on Their Wedding ...'",
-    "[06:31:26 WIB] Kandidat #4 dilewati (ERROR: [youtube] IJuk3u5g4AA: Sign in to conf), mencoba kandidat berikutnya...",
-    "[06:31:25 WIB] Raka mengunduh kandidat #4: 'Cold CEO sneaks in masked for a checkup, meet...'",
-    "[06:31:25 WIB] Kandidat #3 dilewati (ERROR: [youtube] bEylgXMTRt0: Sign in to conf), mencoba kandidat berikutnya...",
-    "[06:31:24 WIB] Raka mengunduh kandidat #3: 'They Mocked Her as a Nobody—Until She Solved ...'",
-    "[06:31:24 WIB] Kandidat #2 dilewati (ERROR: [youtube] N19o6iPdpvY: Sign in to conf), mencoba kandidat berikutnya...",
-    "[06:31:23 WIB] Raka mengunduh kandidat #2: 'She Became the CEO’s Substitute Bride—And The...'",
-    "[06:31:23 WIB] Kandidat #1 dilewati (ERROR: [youtube] it3DAkGGrnk: Sign in to conf), mencoba kandidat berikutnya...",
-    "[06:31:23 WIB] Raka mengunduh kandidat #1: 'Reborn, She Let Her Roommate Move Her Boyfrie...'",
-    "[06:31:23 WIB] Nara mengunci 12 kandidat viral teratas dan menyerahkan daftar ke Raka.",
-    "[06:31:21 WIB] Nara memindai tren #1: 'drama china ai'...",
-    "[06:11:59 WIB] Damar mengirim laporan operasional ke HP Bos.",
-    "[06:11:55 WIB] Nara tidak menemukan video baru yang belum pernah diunggah.",
-    "[06:10:35 WIB] Nara memindai tren 'drama china ai' (Dub: CHINA)...",
-    "[04:44:21 WIB] Kantor tutup (di luar jam kerja 06:00-21:00 WIB). Seluruh tim beristirahat.",
-    "[06:00:00 WIB] Kantor Produksi Zona Nganggur online di GitHub Cloud."
+    "[06:37:42 WIB] Damar mengirim laporan operasional ke HP Bos.",
+    "[06:37:41 WIB] Kandidat #15 dilewati (ERROR: [youtube] HHIy3-vUlHk: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:40 WIB] Raka mengunduh kandidat #15: 'They Slammed the Bride's Face Into a 6-Tier C...'",
+    "[06:37:40 WIB] Kandidat #14 dilewati (ERROR: [youtube] hm_s9aKBKek: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:39 WIB] Raka mengunduh kandidat #14: 'AI-generated 'micro-dramas' on Chinese social...'",
+    "[06:37:39 WIB] Kandidat #13 dilewati (ERROR: [youtube] 1vjshE0Eww4: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:38 WIB] Raka mengunduh kandidat #13: '💔He Faked a Car Crash to Make My Best Friend ...'",
+    "[06:37:38 WIB] Kandidat #12 dilewati (ERROR: [youtube] dCw8bK6y3zo: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:37 WIB] Raka mengunduh kandidat #12: '💥He Saved His Childhood Friend, Not His Bride...'",
+    "[06:37:37 WIB] Kandidat #11 dilewati (ERROR: [youtube] dNIWfvC3OGk: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:36 WIB] Raka mengunduh kandidat #11: '❤️I Married a Cold CEO…Not Knowing He Was the...'",
+    "[06:37:36 WIB] Kandidat #10 dilewati (ERROR: [youtube] iklrL0lMMlY: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:35 WIB] Raka mengunduh kandidat #10: 'China’s AI Dramas Kill Their Own Industry! 42...'",
+    "[06:37:35 WIB] Kandidat #9 dilewati (ERROR: [youtube] F5629IZMEEk: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:34 WIB] Raka mengunduh kandidat #9: 'Reborn, the evil wife turns sweet! The wealth...'",
+    "[06:37:34 WIB] Kandidat #8 dilewati (ERROR: [youtube] _guCt7US7VQ: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:33 WIB] Raka mengunduh kandidat #8: 'No one could cure CEO's 30-year eating disord...'",
+    "[06:37:33 WIB] Kandidat #7 dilewati (ERROR: [youtube] TSXrYOdJ78A: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:32 WIB] Raka mengunduh kandidat #7: '🔥Her Husband Humiliated Her on Their Wedding ...'",
+    "[06:37:32 WIB] Kandidat #6 dilewati (ERROR: [youtube] IJuk3u5g4AA: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:31 WIB] Raka mengunduh kandidat #6: 'Cold CEO sneaks in masked for a checkup, meet...'",
+    "[06:37:31 WIB] Kandidat #5 dilewati (ERROR: [youtube] N19o6iPdpvY: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:30 WIB] Raka mengunduh kandidat #5: 'She Became the CEO’s Substitute Bride—And The...'",
+    "[06:37:30 WIB] Kandidat #4 dilewati (ERROR: [youtube] it3DAkGGrnk: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:29 WIB] Raka mengunduh kandidat #4: 'Reborn, She Let Her Roommate Move Her Boyfrie...'",
+    "[06:37:29 WIB] Kandidat #3 dilewati (ERROR: [youtube] ItZrOeyJwHQ: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:28 WIB] Raka mengunduh kandidat #3: 'Husband Takes “Illiterate” Wife to French Res...'",
+    "[06:37:28 WIB] Kandidat #2 dilewati (ERROR: [youtube] RLYVDYgMMbc: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
+    "[06:37:27 WIB] Raka mengunduh kandidat #2: 'Betrayed in a Scorching Apocalypse — Reborn S...'",
+    "[06:37:27 WIB] Kandidat #1 dilewati (ERROR: [youtube] qgyT5PTIf70: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -79,7 +91,7 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Standby",
-      "bubble": "Ditemukan 12 kandidat viral"
+      "bubble": "Ditemukan 15 kandidat viral"
     },
     "raka": {
       "name": "Raka",
