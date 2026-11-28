@@ -1,0 +1,55 @@
+name: Operasional Harian Kantor AI Zona Nganggur
+
+on:
+  schedule:
+    # Berjalan setiap jam pada menit ke-5 (06:05 WIB s/d 21:05 WIB)
+    - cron: '5 23,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14 * * *'
+  workflow_dispatch:
+    inputs:
+      keyword:
+        description: 'Kata kunci drama viral'
+        required: false
+        default: 'Sang Perintis Miliarder drama china ai'
+      region_dub:
+        description: 'Bahasa dubbing asli (china / america)'
+        required: false
+        default: 'china'
+
+permissions:
+  contents: write
+
+jobs:
+  run-office-shift:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil Kode Kantor
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python 3.11 & FFmpeg
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instal FFmpeg & Pustaka Produksi
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install yt-dlp faster-whisper deep-translator moviepy google-api-python-client google-auth-oauthlib
+
+      - name: Jalankan Shift Karyawan AI
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WA_API_TOKEN: ${{ secrets.WA_API_TOKEN }}
+          WA_TARGET_NUMBER: ${{ secrets.WA_TARGET_NUMBER }}
+          TARGET_KEYWORD: ${{ github.event.inputs.keyword || 'Sang Perintis Miliarder drama china ai' }}
+          REGION_DUB: ${{ github.event.inputs.region_dub || 'china' }}
+        run: python worker_kantor.py
+
+      - name: Simpan Status Kantor ke GitHub Pages
+        run: |
+          git config user.name "Damar AI Manager"
+          git config user.email "damar-bot@users.noreply.github.com"
+          git add status_kantor.json
+          git commit -m "Update laporan shift kantor AI" || exit 0
+          git push
