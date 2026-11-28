@@ -1,13 +1,72 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 06:11:59 WIB",
+  "last_updated": "2026-11-29 06:31:27 WIB",
   "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [],
   "replied_comment_ids": [],
-  "watchlist": [],
+  "watchlist": [
+    {
+      "id": "it3DAkGGrnk",
+      "title": "Reborn, She Let Her Roommate Move Her Boyfriend In—Then Packed Up and Left Them to Regret It!",
+      "url": "https://www.youtube.com/watch?v=it3DAkGGrnk",
+      "views": 184424,
+      "duration": 3852,
+      "engagement_score": 184424,
+      "dub_type": "Dub Amerika Original"
+    },
+    {
+      "id": "N19o6iPdpvY",
+      "title": "She Became the CEO’s Substitute Bride—And Their First Meeting Turned Into a Fight! #ai #cdrama",
+      "url": "https://www.youtube.com/watch?v=N19o6iPdpvY",
+      "views": 179504,
+      "duration": 4374,
+      "engagement_score": 179504,
+      "dub_type": "Dub Amerika Original"
+    },
+    {
+      "id": "bEylgXMTRt0",
+      "title": "They Mocked Her as a Nobody—Until She Solved Their Toughest Problem in a Second and Wowed the CEO!",
+      "url": "https://www.youtube.com/watch?v=bEylgXMTRt0",
+      "views": 159550,
+      "duration": 6283,
+      "engagement_score": 159550,
+      "dub_type": "Dub Amerika Original"
+    },
+    {
+      "id": "IJuk3u5g4AA",
+      "title": "Cold CEO sneaks in masked for a checkup, meets a gorgeous doctor—and blushes! Grandma beams outside!",
+      "url": "https://www.youtube.com/watch?v=IJuk3u5g4AA",
+      "views": 142698,
+      "duration": 4804,
+      "engagement_score": 142698,
+      "dub_type": "Dub Amerika Original"
+    },
+    {
+      "id": "TSXrYOdJ78A",
+      "title": "🔥Her Husband Humiliated Her on Their Wedding Day—Then She Called a Billionaire! #ai #cdrama",
+      "url": "https://www.youtube.com/watch?v=TSXrYOdJ78A",
+      "views": 141394,
+      "duration": 4392,
+      "engagement_score": 141394,
+      "dub_type": "Dub Amerika Original"
+    }
+  ],
   "latest_seo": {},
   "logs": [
+    "[06:31:27 WIB] Damar mengirim laporan operasional ke HP Bos.",
+    "[06:31:27 WIB] Kandidat #5 dilewati (ERROR: [youtube] TSXrYOdJ78A: Sign in to conf), mencoba kandidat berikutnya...",
+    "[06:31:26 WIB] Raka mengunduh kandidat #5: '🔥Her Husband Humiliated Her on Their Wedding ...'",
+    "[06:31:26 WIB] Kandidat #4 dilewati (ERROR: [youtube] IJuk3u5g4AA: Sign in to conf), mencoba kandidat berikutnya...",
+    "[06:31:25 WIB] Raka mengunduh kandidat #4: 'Cold CEO sneaks in masked for a checkup, meet...'",
+    "[06:31:25 WIB] Kandidat #3 dilewati (ERROR: [youtube] bEylgXMTRt0: Sign in to conf), mencoba kandidat berikutnya...",
+    "[06:31:24 WIB] Raka mengunduh kandidat #3: 'They Mocked Her as a Nobody—Until She Solved ...'",
+    "[06:31:24 WIB] Kandidat #2 dilewati (ERROR: [youtube] N19o6iPdpvY: Sign in to conf), mencoba kandidat berikutnya...",
+    "[06:31:23 WIB] Raka mengunduh kandidat #2: 'She Became the CEO’s Substitute Bride—And The...'",
+    "[06:31:23 WIB] Kandidat #1 dilewati (ERROR: [youtube] it3DAkGGrnk: Sign in to conf), mencoba kandidat berikutnya...",
+    "[06:31:23 WIB] Raka mengunduh kandidat #1: 'Reborn, She Let Her Roommate Move Her Boyfrie...'",
+    "[06:31:23 WIB] Nara mengunci 12 kandidat viral teratas dan menyerahkan daftar ke Raka.",
+    "[06:31:21 WIB] Nara memindai tren #1: 'drama china ai'...",
     "[06:11:59 WIB] Damar mengirim laporan operasional ke HP Bos.",
     "[06:11:55 WIB] Nara tidak menemukan video baru yang belum pernah diunggah.",
     "[06:10:35 WIB] Nara memindai tren 'drama china ai' (Dub: CHINA)...",
@@ -20,35 +79,35 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Standby",
-      "bubble": "Daftar engagement diserahkan ke Raka"
+      "bubble": "Ditemukan 12 kandidat viral"
     },
     "raka": {
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Off-Duty",
-      "bubble": "Kantor tutup (21:00 - 06:00 WIB)"
+      "status": "Standby",
+      "bubble": "Menunggu shift berikutnya"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
-      "status": "Off-Duty",
-      "bubble": "Kantor tutup (21:00 - 06:00 WIB)"
+      "status": "Standby",
+      "bubble": "Menunggu bahan dari Raka"
     },
     "kira": {
       "name": "Kira",
       "role": "Community & Comment Specialist",
       "division": "Interaksi Penonton",
       "status": "Standby",
-      "bubble": "Selesai (0 komentar dibalas)"
+      "bubble": "Memantau komentar penonton"
     },
     "damar": {
       "name": "Damar",
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Laporan terkirim ke Bos"
+      "bubble": "Laporan shift terkirim ke HP Bos"
     }
   }
 }
