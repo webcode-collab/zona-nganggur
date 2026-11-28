@@ -1,0 +1,18 @@
+{
+  "office_open": true,
+  "last_updated": "Siap beroperasi",
+  "active_work": 0,
+  "tokens_used": 0,
+  "uploaded_ids": [],
+  "replied_comment_ids": [],
+  "watchlist": [],
+  "latest_seo": {},
+  "logs": ["[06:00:00 WIB] Kantor Produksi Zona Nganggur online di GitHub Cloud."],
+  "crew": {
+    "nara": { "name": "Nara", "role": "Viral Engagement Analyst", "division": "Riset & Kurasi", "status": "Standby", "bubble": "Siap memindai tren" },
+    "raka": { "name": "Raka", "role": "Cloud Acquisition & Sub ID", "division": "Produksi Media", "status": "Standby", "bubble": "Siap unduh & sub Indo" },
+    "sari": { "name": "Sari", "role": "YouTube SEO & Publisher", "division": "Distribusi Channel", "status": "Standby", "bubble": "Siap posting & SEO" },
+    "kira": { "name": "Kira", "role": "Community & Comment Specialist", "division": "Interaksi Penonton", "status": "Standby", "bubble": "Memantau komentar" },
+    "damar": { "name": "Damar", "role": "Head of Production & Reporter", "division": "Manajemen Eksekutif", "status": "Monitoring", "bubble": "Mengawasi shift" }
+  }
+}
