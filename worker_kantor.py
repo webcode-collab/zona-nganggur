@@ -89,11 +89,7 @@ def get_youtube_service():
     if not token_raw:
         return None
     info = json.loads(token_raw)
-    creds = Credentials.from_authorized_user_info(info, [
-        "https://www.googleapis.com/auth/youtube.upload",
-        "https://www.googleapis.com/auth/youtube.force-ssl",
-        "https://www.googleapis.com/auth/youtube.readonly"
-    ])
+    creds = Credentials.from_authorized_user_info(info)
     if creds and creds.expired and creds.refresh_token:
         creds.refresh(Request())
     return build("youtube", "v3", credentials=creds)
