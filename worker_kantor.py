@@ -125,7 +125,6 @@ def susun_balasan_kontekstual_kira(nama_penonton, komentar_asli, judul_video):
     nama_sapaan = nama_penonton.split()[0] if nama_penonton else "Kak"
     judul_ringkas = judul_video[:45] + "..." if len(judul_video) > 45 else judul_video
 
-    # 1. Penonton bertanya kelanjutan episode / part berikutnya
     if any(k in teks for k in ["part", "lanjut", "eps", "episode", "kelanjutan", "mana lagi", "sambungan"]):
         opsi = [
             f"Halo {nama_sapaan}! Kelanjutan ceritanya sedang disiapkan tim produksi kami ya. Pantau terus channel ini biar nggak ketinggalan episode berikutnya! 🎬",
@@ -133,7 +132,6 @@ def susun_balasan_kontekstual_kira(nama_penonton, komentar_asli, judul_video):
         ]
         return random.choice(opsi)
 
-    # 2. Penonton menanyakan judul asli / pemeran / lagu / asal drama
     if any(k in teks for k in ["judul", "apa ini", "nama drama", "pemeran", "artis", "aktor", "aktris", "lagu", "ost"]):
         opsi = [
             f"Halo {nama_sapaan}, untuk episode ini kami tayangkan dalam versi Sub Indonesia '{judul_ringkas}'. Selamat menikmati alur ceritanya ya! ✨",
@@ -141,7 +139,6 @@ def susun_balasan_kontekstual_kira(nama_penonton, komentar_asli, judul_video):
         ]
         return random.choice(opsi)
 
-    # 3. Penonton membahas subtitle / terjemahan / audio / kualitas video
     if any(k in teks for k in ["sub", "terjemah", "bahasa", "suara", "audio", "dub", "buram", "jernih", "hd"]):
         opsi = [
             f"Terima kasih masukannya {nama_sapaan}! Tim Sub Indo kami selalu berusaha menyempurnakan terjemahan dan kualitas tayangan di setiap episode berikutnya. 🙏",
@@ -149,7 +146,6 @@ def susun_balasan_kontekstual_kira(nama_penonton, komentar_asli, judul_video):
         ]
         return random.choice(opsi)
 
-    # 4. Penonton terbawa emosi alur cerita (kesal tokoh jahat, sedih, baper, plot twist)
     if any(k in teks for k in ["kesel", "emosi", "jahat", "pelakor", "sedih", "nangis", "baper", "mantap", "puas", "karma", "plot twist", "seru", "keren", "bagus"]):
         opsi = [
             f"Setuju banget {nama_sapaan}, bagian konflik di '{judul_ringkas}' ini memang bikin campur aduk! Menurut {nama_sapaan} adegan mana yang paling berkesan?",
@@ -157,7 +153,6 @@ def susun_balasan_kontekstual_kira(nama_penonton, komentar_asli, judul_video):
         ]
         return random.choice(opsi)
 
-    # 5. Komentar sapaan umum / singkat / emoji
     opsi_umum = [
         f"Terima kasih banyak sudah menonton dan mendukung channel kami, {nama_sapaan}! Ditunggu pendapatnya di episode berikutnya ya. 😊",
         f"Halo {nama_sapaan}! Senang banget kamu mampir ke tayangan '{judul_ringkas}'. Semoga terhibur! 🙌"
@@ -283,8 +278,7 @@ def riset_gigih_nara(state, target_kw_manual, region_dub):
                     "dub_type": "Dub China Original" if kueri in kueri_china else "Dub Amerika Original"
                 })
 
-        # Pantang menyerah sebelum terkumpul minimal 5 kandidat unik siap produksi
-        if len(kandidat) >= 5:
+        if len(kandidat) >= 15:
             break
 
     kandidat.sort(key=lambda x: x["engagement_score"], reverse=True)
@@ -295,7 +289,6 @@ def jalankan_shift_kantor():
     sekarang = waktu_wib()
     jam = sekarang.hour
 
-    # 1. Jam operasional disiplin 06:00 - 21:00 WIB
     if jam < 6 or jam >= 21:
         state["office_open"] = False
         state["active_work"] = 0
@@ -315,10 +308,8 @@ def jalankan_shift_kantor():
         save_state(state)
         return
 
-    # 2. Kira selalu aktif mengecek & membalas komentar dengan memperhatikan isi kata-katanya
     total_balasan = jalankan_balas_komentar_kira(youtube, state)
 
-    # 3. Shift produksi video (07:05 WIB, 15:05 WIB, atau saat dipicu manual)
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
     is_slot_produksi = (jam in [7, 15]) or (event_name == "workflow_dispatch")
 
@@ -342,8 +333,7 @@ def jalankan_shift_kantor():
             os.makedirs(TEMP_DIR, exist_ok=True)
             berhasil_produksi = False
 
-            # Raka & Sari mencoba berurutan dari kandidat #1 sampai #5 jika ada video yang dibatasi region/DRM
-            for urutan, terpilih in enumerate(kandidat[:5], start=1):
+            for urutan, terpilih in enumerate(kandidat[:15], start=1):
                 video_path = os.path.join(TEMP_DIR, f"{terpilih['id']}.mp4")
                 srt_path = os.path.join(TEMP_DIR, f"{terpilih['id']}_id.srt")
 
@@ -351,13 +341,21 @@ def jalankan_shift_kantor():
                     set_staf(state, "raka", "Working", f"Mengunduh kandidat #{urutan} & meracik Sub Indo...")
                     tambah_log(state, f"Raka mengunduh kandidat #{urutan}: '{terpilih['title'][:45]}...'")
 
-                    with yt_dlp.YoutubeDL({
-                        "format": "bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720][ext=mp4]/best",
+                    ydl_dl_opts = {
+                        "format": "best[height<=720][ext=mp4]/bestvideo[height<=720]+bestaudio/best",
                         "outtmpl": video_path,
                         "merge_output_format": "mp4",
                         "quiet": True,
-                        "no_warnings": True
-                    }) as ydl_dl:
+                        "no_warnings": True,
+                        "nocheckcertificate": True,
+                        "geo_bypass": True,
+                        "extractor_args": {
+                            "youtube": {
+                                "player_client": ["android", "ios", "web_creator"]
+                            }
+                        }
+                    }
+                    with yt_dlp.YoutubeDL(ydl_dl_opts) as ydl_dl:
                         ydl_dl.download([terpilih["url"]])
 
                     if not os.path.exists(video_path):
@@ -367,7 +365,6 @@ def jalankan_shift_kantor():
                     buat_subtitel_indo_nol_token(video_path, srt_path, "zh-CN" if region_dub == "china" else "en")
                     set_staf(state, "raka", "Standby", "Sub Indo selesai, dioper ke Sari")
 
-                    # Sari: Optimasi SEO & Unggah ke YouTube
                     set_staf(state, "sari", "Working", "Mengunggah video & Sub Indo ke YouTube...")
                     judul_bersih = terpilih["title"][:68]
                     judul_seo = f"{judul_bersih} | Drama Pendek Sub Indo Full Episode"
@@ -414,7 +411,8 @@ def jalankan_shift_kantor():
                     break
 
                 except Exception as e:
-                    tambah_log(state, f"Kandidat #{urutan} dilewati ({str(e)[:45]}), mencoba kandidat berikutnya...")
+                    pesan_err = str(e).replace("\n", " ")[:75]
+                    tambah_log(state, f"Kandidat #{urutan} dilewati ({pesan_err}), lanjut berikutnya...")
                 finally:
                     for f_tmp in [video_path, srt_path]:
                         if os.path.exists(f_tmp):
@@ -423,9 +421,8 @@ def jalankan_shift_kantor():
             if not berhasil_produksi:
                 set_staf(state, "raka", "Standby", "Menunggu shift berikutnya")
                 set_staf(state, "sari", "Standby", "Menunggu bahan dari Raka")
-                laporan_video = "Seluruh 5 kandidat teratas mengalami pembatasan unduhan sumber; akan diulang pada shift berikutnya."
+                laporan_video = "Seluruh 15 kandidat teratas mengalami pembatasan unduhan sumber; akan diulang pada shift berikutnya."
 
-    # 4. Damar mengirim laporan akhir shift ke HP Anda
     state["active_work"] = 0
     set_staf(state, "damar", "Monitoring", "Laporan shift terkirim ke HP Bos")
     ringkasan = (
