@@ -15,9 +15,18 @@ from googleapiclient.http import MediaFileUpload
 WIB = timezone(timedelta(hours=7))
 STATE_FILE = "status_kantor.json"
 TEMP_DIR = "temp_produksi"
+COOKIES_FILE = "yt_cookies.txt"
 
 def waktu_wib():
     return datetime.now(WIB)
+
+def siapkan_cookies_youtube():
+    cookies_raw = os.environ.get("YOUTUBE_COOKIES_TXT", "").strip()
+    if cookies_raw:
+        with open(COOKIES_FILE, "w", encoding="utf-8") as f:
+            f.write(cookies_raw + "\n")
+        return COOKIES_FILE
+    return None
 
 def load_state():
     if os.path.exists(STATE_FILE):
@@ -71,19 +80,6 @@ def kirim_laporan_bos(pesan_teks):
         except Exception as e:
             print("GAGAL Telegram:", repr(e))
 
-    wa_token = os.environ.get("WA_API_TOKEN", "").strip()
-    wa_target = os.environ.get("WA_TARGET_NUMBER", "").strip()
-    if wa_token and wa_target:
-        try:
-            req = urllib.request.Request(
-                "https://api.fonnte.com/send",
-                data=urllib.parse.urlencode({"target": wa_target, "message": pesan_teks}).encode("utf-8"),
-                headers={"Authorization": wa_token}
-            )
-            urllib.request.urlopen(req, timeout=15)
-        except Exception as e:
-            print("GAGAL WhatsApp:", repr(e))
-
 def get_youtube_service():
     token_raw = os.environ.get("YOUTUBE_TOKEN_JSON", "").strip()
     if not token_raw:
@@ -101,7 +97,7 @@ def format_srt_time(detik):
     h, m = divmod(m, 60)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
-def buat_subtitel_indo_nol_token(video_path, srt_path, bahasa_asal="zh-CN"):
+def buat_subtitel_indo_nol_token(video_path, srt_path):
     from faster_whisper import WhisperModel
     model = WhisperModel("tiny", device="cpu", compute_type="int8")
     segments, _ = model.transcribe(video_path, beam_size=3)
@@ -126,38 +122,29 @@ def susun_balasan_kontekstual_kira(nama_penonton, komentar_asli, judul_video):
     judul_ringkas = judul_video[:45] + "..." if len(judul_video) > 45 else judul_video
 
     if any(k in teks for k in ["part", "lanjut", "eps", "episode", "kelanjutan", "mana lagi", "sambungan"]):
-        opsi = [
+        return random.choice([
             f"Halo {nama_sapaan}! Kelanjutan ceritanya sedang disiapkan tim produksi kami ya. Pantau terus channel ini biar nggak ketinggalan episode berikutnya! 🎬",
             f"Siap {nama_sapaan}, bagian lanjutannya sudah masuk antrean tayang studio kami. Jangan lupa nyalakan loncengnya ya! 🔔"
-        ]
-        return random.choice(opsi)
-
+        ])
     if any(k in teks for k in ["judul", "apa ini", "nama drama", "pemeran", "artis", "aktor", "aktris", "lagu", "ost"]):
-        opsi = [
+        return random.choice([
             f"Halo {nama_sapaan}, untuk episode ini kami tayangkan dalam versi Sub Indonesia '{judul_ringkas}'. Selamat menikmati alur ceritanya ya! ✨",
             f"Terima kasih sudah mampir {nama_sapaan}! Judul lengkap tayangan ini bisa dicek di deskripsi video ya. Semoga suka dengan alurnya! 😊"
-        ]
-        return random.choice(opsi)
-
+        ])
     if any(k in teks for k in ["sub", "terjemah", "bahasa", "suara", "audio", "dub", "buram", "jernih", "hd"]):
-        opsi = [
+        return random.choice([
             f"Terima kasih masukannya {nama_sapaan}! Tim Sub Indo kami selalu berusaha menyempurnakan terjemahan dan kualitas tayangan di setiap episode berikutnya. 🙏",
             f"Halo {nama_sapaan}, masukan soal takarir dan kualitas tayangan langsung kami catat untuk peningkatan produksi berikutnya ya! 🎬"
-        ]
-        return random.choice(opsi)
-
+        ])
     if any(k in teks for k in ["kesel", "emosi", "jahat", "pelakor", "sedih", "nangis", "baper", "mantap", "puas", "karma", "plot twist", "seru", "keren", "bagus"]):
-        opsi = [
+        return random.choice([
             f"Setuju banget {nama_sapaan}, bagian konflik di '{judul_ringkas}' ini memang bikin campur aduk! Menurut {nama_sapaan} adegan mana yang paling berkesan?",
             f"Betul {nama_sapaan}, alurnya memang penuh kejutan! Terima kasih sudah ikut menyimak sampai selesai ya. 🔥"
-        ]
-        return random.choice(opsi)
-
-    opsi_umum = [
+        ])
+    return random.choice([
         f"Terima kasih banyak sudah menonton dan mendukung channel kami, {nama_sapaan}! Ditunggu pendapatnya di episode berikutnya ya. 😊",
         f"Halo {nama_sapaan}! Senang banget kamu mampir ke tayangan '{judul_ringkas}'. Semoga terhibur! 🙌"
-    ]
-    return random.choice(opsi_umum)
+    ])
 
 def jalankan_balas_komentar_kira(youtube, state):
     set_staf(state, "kira", "Working", "Membaca & membalas komentar sesuai konteks...")
@@ -202,83 +189,86 @@ def jalankan_balas_komentar_kira(youtube, state):
     set_staf(state, "kira", "Standby", "Memantau komentar penonton")
     return balasan_baru
 
-def riset_gigih_nara(state, target_kw_manual, region_dub):
-    bank_kueri = []
-    if target_kw_manual and target_kw_manual != "Sang Perintis Miliarder drama china ai":
-        bank_kueri.append(target_kw_manual)
-
-    kueri_china = [
-        "drama pendek china full episode",
-        "short drama china ceo sub eng",
-        "drama china romantis full movie",
-        "chinese short drama full episode",
-        "drama pendek china balas dendam",
-        "drama china kerajaan romantis full",
-        "mini drama china sub indo",
-        "chinese vertical drama full"
-    ]
-    kueri_amerika = [
-        "vertical drama short film full",
-        "billionaire short drama full episode",
-        "american short drama full movie",
-        "romance short drama full episode"
-    ]
-
-    pool_utama = kueri_china if region_dub == "china" else kueri_amerika
-    pool_cadangan = kueri_amerika if region_dub == "china" else kueri_china
-    random.shuffle(pool_utama)
-    random.shuffle(pool_cadangan)
-    bank_kueri.extend(pool_utama)
-    bank_kueri.extend(pool_cadangan)
-
-    kandidat = []
-    for percobaan, kueri in enumerate(bank_kueri, start=1):
-        set_staf(state, "nara", "Working", f"Riset #{percobaan}: '{kueri}'...")
-        tambah_log(state, f"Nara memindai tren #{percobaan}: '{kueri}'...")
-
-        ydl_opts = {
-            "quiet": True,
-            "no_warnings": True,
-            "skip_download": True,
-            "ignoreerrors": True,
-            "extract_flat": "in_playlist"
-        }
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(f"ytsearch20:{kueri}", download=False)
-            entries = (info or {}).get("entries") or []
-
-            for e in entries:
-                if not e or not e.get("id"):
+def cari_kandidat_dailymotion(kueri, uploaded_ids):
+    hasil = []
+    try:
+        q = urllib.parse.quote(kueri)
+        api_url = f"https://api.dailymotion.com/videos?search={q}&fields=id,title,duration,views_total,url&limit=15&sort=relevance"
+        req = urllib.request.Request(api_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            for v in data.get("list", []):
+                vid_id = f"dm_{v['id']}"
+                if vid_id in uploaded_ids:
                     continue
-                vid_id = e["id"]
-                if vid_id in state["uploaded_ids"]:
+                dur = v.get("duration") or 0
+                if dur < 60 or dur > 5400:
                     continue
-                if any(k["id"] == vid_id for k in kandidat):
-                    continue
-                if e.get("is_live"):
-                    continue
-
-                judul = e.get("title") or "Drama Pilihan"
-                dur = e.get("duration") or 0
-                views = e.get("view_count") or 0
-
-                if dur > 0 and (dur < 60 or dur > 7200):
-                    continue
-
-                bonus_durasi = 1.25 if 300 <= dur <= 2700 else 1.0
-                skor_viral = int((views if views > 0 else 5000) * bonus_durasi)
-
-                kandidat.append({
+                views = v.get("views_total") or 1000
+                hasil.append({
                     "id": vid_id,
-                    "title": judul,
-                    "url": f"https://www.youtube.com/watch?v={vid_id}",
+                    "title": v.get("title") or "Drama Pendek Pilihan",
+                    "url": v.get("url") or f"https://www.dailymotion.com/video/{v['id']}",
                     "views": views,
                     "duration": dur,
-                    "engagement_score": skor_viral,
-                    "dub_type": "Dub China Original" if kueri in kueri_china else "Dub Amerika Original"
+                    "engagement_score": int(views * 1.2),
+                    "dub_type": "Dailymotion Cloud Source"
                 })
+    except Exception as e:
+        print("Info Dailymotion API:", repr(e))
+    return hasil
 
-        if len(kandidat) >= 15:
+def riset_gigih_nara(state, target_kw_manual, region_dub, punya_cookies):
+    kueri_dasar = [
+        "chinese short drama full episode",
+        "drama pendek china full",
+        "short drama ceo romance full",
+        "chinese vertical drama full",
+        "mini drama china sub eng"
+    ]
+    if target_kw_manual and target_kw_manual != "Sang Perintis Miliarder drama china ai":
+        kueri_dasar.insert(0, target_kw_manual)
+    else:
+        random.shuffle(kueri_dasar)
+
+    kandidat = []
+
+    # 1. Jika cookies YouTube tersedia, prioritaskan YouTube lebih dulu
+    if punya_cookies:
+        for percobaan, kueri in enumerate(kueri_dasar[:3], start=1):
+            set_staf(state, "nara", "Working", f"Riset YouTube #{percobaan}: '{kueri}'...")
+            tambah_log(state, f"Nara memindai tren YouTube #{percobaan}: '{kueri}'...")
+            ydl_opts = {"quiet": True, "no_warnings": True, "skip_download": True, "ignoreerrors": True, "extract_flat": "in_playlist"}
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(f"ytsearch15:{kueri}", download=False)
+                for e in (info or {}).get("entries") or []:
+                    if not e or not e.get("id") or e["id"] in state["uploaded_ids"] or e.get("is_live"):
+                        continue
+                    dur = e.get("duration") or 0
+                    if dur > 0 and (dur < 60 or dur > 5400):
+                        continue
+                    views = e.get("view_count") or 5000
+                    kandidat.append({
+                        "id": e["id"],
+                        "title": e.get("title") or "Drama Pilihan",
+                        "url": f"https://www.youtube.com/watch?v={e['id']}",
+                        "views": views,
+                        "duration": dur,
+                        "engagement_score": views,
+                        "dub_type": "Dub China Original" if region_dub == "china" else "Dub Amerika Original"
+                    })
+            if len(kandidat) >= 5:
+                break
+
+    # 2. Sumber utama bebas blokir IP cloud (Dailymotion) selalu disertakan
+    for percobaan, kueri in enumerate(kueri_dasar, start=1):
+        set_staf(state, "nara", "Working", f"Riset Cloud #{percobaan}: '{kueri}'...")
+        tambah_log(state, f"Nara memindai sumber bebas blokir #{percobaan}: '{kueri}'...")
+        dm_list = cari_kandidat_dailymotion(kueri, state["uploaded_ids"])
+        for item in dm_list:
+            if not any(k["id"] == item["id"] for k in kandidat):
+                kandidat.append(item)
+        if len(kandidat) >= 8:
             break
 
     kandidat.sort(key=lambda x: x["engagement_score"], reverse=True)
@@ -308,6 +298,7 @@ def jalankan_shift_kantor():
         save_state(state)
         return
 
+    cookies_path = siapkan_cookies_youtube()
     total_balasan = jalankan_balas_komentar_kira(youtube, state)
 
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
@@ -320,11 +311,11 @@ def jalankan_shift_kantor():
         region_dub = os.environ.get("REGION_DUB", "china").lower()
 
         set_staf(state, "damar", "Monitoring", "Mengawasi riset & produksi tim")
-        kandidat = riset_gigih_nara(state, target_kw, region_dub)
+        kandidat = riset_gigih_nara(state, target_kw, region_dub, bool(cookies_path))
 
         if not kandidat:
             set_staf(state, "nara", "Standby", "Semua sumber sudah dipindai")
-            tambah_log(state, "Nara telah memindai seluruh bank kueri namun belum ada video baru.")
+            tambah_log(state, "Nara telah memindai seluruh sumber namun belum ada video baru.")
         else:
             state["watchlist"] = kandidat[:5]
             set_staf(state, "nara", "Standby", f"Ditemukan {len(kandidat)} kandidat viral")
@@ -333,7 +324,7 @@ def jalankan_shift_kantor():
             os.makedirs(TEMP_DIR, exist_ok=True)
             berhasil_produksi = False
 
-            for urutan, terpilih in enumerate(kandidat[:15], start=1):
+            for urutan, terpilih in enumerate(kandidat[:10], start=1):
                 video_path = os.path.join(TEMP_DIR, f"{terpilih['id']}.mp4")
                 srt_path = os.path.join(TEMP_DIR, f"{terpilih['id']}_id.srt")
 
@@ -348,13 +339,11 @@ def jalankan_shift_kantor():
                         "quiet": True,
                         "no_warnings": True,
                         "nocheckcertificate": True,
-                        "geo_bypass": True,
-                        "extractor_args": {
-                            "youtube": {
-                                "player_client": ["android", "ios", "web_creator"]
-                            }
-                        }
+                        "geo_bypass": True
                     }
+                    if cookies_path and "youtube.com" in terpilih["url"]:
+                        ydl_dl_opts["cookiefile"] = cookies_path
+
                     with yt_dlp.YoutubeDL(ydl_dl_opts) as ydl_dl:
                         ydl_dl.download([terpilih["url"]])
 
@@ -362,7 +351,7 @@ def jalankan_shift_kantor():
                         raise RuntimeError("File video gagal tersimpan setelah unduhan.")
 
                     tambah_log(state, "Raka menyusun takarir Bahasa Indonesia otomatis (0 token)...")
-                    buat_subtitel_indo_nol_token(video_path, srt_path, "zh-CN" if region_dub == "china" else "en")
+                    buat_subtitel_indo_nol_token(video_path, srt_path)
                     set_staf(state, "raka", "Standby", "Sub Indo selesai, dioper ke Sari")
 
                     set_staf(state, "sari", "Working", "Mengunggah video & Sub Indo ke YouTube...")
@@ -421,7 +410,10 @@ def jalankan_shift_kantor():
             if not berhasil_produksi:
                 set_staf(state, "raka", "Standby", "Menunggu shift berikutnya")
                 set_staf(state, "sari", "Standby", "Menunggu bahan dari Raka")
-                laporan_video = "Seluruh 15 kandidat teratas mengalami pembatasan unduhan sumber; akan diulang pada shift berikutnya."
+                laporan_video = "Seluruh kandidat mengalami kendala unduhan sumber; akan diulang pada shift berikutnya."
+
+    if cookies_path and os.path.exists(cookies_path):
+        os.remove(cookies_path)
 
     state["active_work"] = 0
     set_staf(state, "damar", "Monitoring", "Laporan shift terkirim ke HP Bos")
