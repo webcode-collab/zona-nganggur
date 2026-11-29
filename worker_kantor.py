@@ -317,13 +317,14 @@ def susun_balasan_santai_kira(nama_penonton, komentar_asli, judul_video):
 
 
 def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
-    set_staf(state, "kira", "Working", "Baca komen & cek laporan klaim...")
+    set_staf(state, "kira", "Working", "Baca komen & cek laporan klaim...", sync_github=True)
     balasan_baru = 0
     temuan_klaim_penonton = []
     try:
         ch_res = youtube.channels().list(part="id,contentDetails", mine=True).execute()
         items = ch_res.get("items", [])
         if not items:
+            tambah_log(state, "Kira: Channel YouTube tidak ditemukan pada token.")
             return 0, []
 
         my_channel_id = items[0]["id"]
@@ -371,15 +372,20 @@ def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
                     state["replied_comment_ids"].append(cid)
                     state["replied_comment_ids"] = state["replied_comment_ids"][-500:]
                     balasan_baru += 1
-                    tambah_log(state, f"Kira bales komen {penulis} (1x): '{balasan[:35]}...'")
-                    time.sleep(2)
-            except Exception:
+                    tambah_log(state, f"Kira bales komen {penulis}: '{balasan[:35]}...'")
+                    time.sleep(1.5)
+            except Exception as err_vid:
+                pesan_err = str(err_vid)
+                if "commentsDisabled" not in pesan_err:
+                    tambah_log(state, f"Kira gagal cek komen video {vid_id}: {pesan_err[:70]}")
                 continue
     except Exception as e:
-        tambah_log(state, f"Kira melewati pengecekan komentar: {str(e)[:60]}")
-    set_staf(state, "kira", "Standby", "Mantau komen penonton", sync_github=(balasan_baru > 0))
-    return balasan_baru, temuan_klaim_penonton
+        tambah_log(state, f"Kira error akses komentar (cek scope youtube.force-ssl): {str(e)[:75]}")
+    finally:
+        ket_selesai = f"Selesai balas {balasan_baru} komen" if balasan_baru > 0 else "Mantau komen penonton"
+        set_staf(state, "kira", "Standby", ket_selesai, sync_github=True)
 
+    return balasan_baru, temuan_klaim_penonton
 
 def audit_takedown_damar(youtube, state):
     set_staf(state, "damar", "Working", "Mengaudit status takedown & blokir video...")
