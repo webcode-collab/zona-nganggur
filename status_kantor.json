@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 14:06:45 WIB",
-  "active_work": 1,
+  "last_updated": "2026-11-29 14:06:49 WIB",
+  "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -61,6 +61,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[14:06:49 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
+    "[14:06:49 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya...",
     "[14:06:45 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
     "[14:06:43 WIB] Raka mengaudit kandidat #4 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
     "[14:06:43 WIB] Kandidat #3 dilewati (ERROR: [youtube] a-GCuE-Skyw: Requested format is not available. Use --list), lanjut berikutnya...",
@@ -88,9 +90,7 @@
     "[13:57:22 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
     "[13:57:20 WIB] Nara mengunci 4 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[13:57:17 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
-    "[13:57:15 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
-    "[13:46:23 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
-    "[13:46:22 WIB] Kandidat #5 dilewati (ERROR: [youtube] wJPuSQY-rx8: Requested format is not available. Use --list), lanjut berikutnya..."
+    "[13:57:15 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas."
   ],
   "crew": {
     "nara": {
@@ -104,8 +104,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Working",
-      "bubble": "Mengunduh kandidat #4 & meracik Sub Indo..."
+      "status": "Standby",
+      "bubble": "Menunggu shift berikutnya"
     },
     "sari": {
       "name": "Sari",
@@ -126,7 +126,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
     }
   },
   "published_history": [
