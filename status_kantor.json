@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 14:06:26 WIB",
+  "last_updated": "2026-11-29 14:06:33 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -61,6 +61,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[14:06:33 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[14:06:31 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[14:06:31 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
+    "[14:06:28 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
     "[14:06:26 WIB] Nara mengunci 4 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[14:06:23 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[14:06:20 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
@@ -86,11 +90,7 @@
     "[13:46:17 WIB] Raka mengaudit kandidat #4 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
     "[13:46:17 WIB] Kandidat #3 dilewati (ERROR: [youtube] a-GCuE-Skyw: Requested format is not available. Use --list), lanjut berikutnya...",
     "[13:46:15 WIB] Raka mengaudit kandidat #3 (56.1 mnt): 'The Billionaire Pioneer Season 3 Indones...'",
-    "[13:46:15 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:46:13 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
-    "[13:46:13 WIB] Kandidat #1 dilewati (ERROR: [youtube] Wzgjug1foF0: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:46:10 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
-    "[13:46:09 WIB] Nara mengunci 5 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka."
+    "[13:46:15 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Requested format is not available. Use --list), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -104,8 +104,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Standby",
-      "bubble": "Menunggu shift berikutnya"
+      "status": "Working",
+      "bubble": "Mengunduh kandidat #2 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
