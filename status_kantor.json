@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 19:37:02 WIB",
+  "last_updated": "2026-11-29 19:37:09 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -14,7 +14,9 @@
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
     "UgzAzi5RSfSh3biK0wp4AaABAg",
-    "Ugw9te3nMOQIxzaYNZB4AaABAg"
+    "Ugw9te3nMOQIxzaYNZB4AaABAg",
+    "UgwVQRTmfst9ek2lN_l4AaABAg",
+    "UgyUHTpD2wzqoXFzLkB4AaABAg"
   ],
   "watchlist": [
     {
@@ -73,6 +75,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[19:37:07 WIB] Kira bales komen @AdamXyznet: 'Sabar ya Adamxyznet, tim sub Indo k...'",
+    "[19:37:04 WIB] Kira bales komen @AdamXyznet: 'Hadir Adamxyznet! Makasih banyak su...'",
     "[19:37:02 WIB] ALERT DAMAR: • The Titans Comeback Lewat Single \"Tak Ada Ras... (https://youtu.be/ZRTXPP4XS4M) -> Video hilang / Takedown permanen dari YouTube",
     "[19:37:00 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[15:15:25 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
@@ -100,9 +104,7 @@
     "[15:13:00 WIB] Nara mengunci 8 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[15:12:57 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[15:12:53 WIB] Kira bales komen @dedewiq (1x): 'Halo dedewiq, makasih udah nonton! ...'",
-    "[15:12:51 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
-    "[14:06:49 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
-    "[14:06:49 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya..."
+    "[15:12:51 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas."
   ],
   "crew": {
     "nara": {
@@ -130,8 +132,8 @@
       "name": "Kira",
       "role": "Community & Comment Specialist",
       "division": "Interaksi Penonton",
-      "status": "Working",
-      "bubble": "Baca komen & cek laporan klaim..."
+      "status": "Standby",
+      "bubble": "Selesai balas 2 komen"
     },
     "damar": {
       "name": "Damar",
