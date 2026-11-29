@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 21:15:08 WIB",
+  "last_updated": "2026-11-29 21:15:11 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[21:15:11 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
     "[21:15:05 WIB] Kandidat #18 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
     "[21:15:03 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[21:12:59 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Wed To The Ice Giant - Complete Short Dr...'",
@@ -114,8 +115,7 @@
     "[20:50:05 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Invincible Werewolf The Gorgeous CEO's B...'",
     "[20:50:04 WIB] Raka mengaudit kandidat #11 (1 jam 9 mnt): 'Invincible Werewolf The Gorgeous CEO's B...'",
     "[20:50:04 WIB] Kandidat #10 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
-    "[20:50:02 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
-    "[20:47:44 WIB] Raka mengunduh & menyusun Sub Indo untuk 'I Cashed Out On The Mafia Boss - Full St...'"
+    "[20:50:02 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))..."
   ],
   "crew": {
     "nara": {
@@ -123,21 +123,21 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Working",
-      "bubble": "Mengawal 22 kandidat unik ke meja Raka"
+      "bubble": "Terus menyaring kandidat unik (Panjang 0/1 & Shorts 0/1)"
     },
     "raka": {
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #18 & meracik Sub Indo..."
+      "bubble": "Siap audit & sub Indo (Panjang 0/1 & Shorts 0/1)"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
       "status": "Working",
-      "bubble": "Mengunggah kuota harian (Panjang 1/1)..."
+      "bubble": "Menyiapkan jadwal tayang (Panjang 0/1 & Shorts 0/1)"
     },
     "kira": {
       "name": "Kira",
@@ -151,7 +151,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi wajib: Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Mengawal target belum selesai: Panjang 0/1 & Shorts 0/1"
     }
   },
   "published_history": [
