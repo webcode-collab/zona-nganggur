@@ -14,6 +14,11 @@ on:
         description: 'Bahasa dubbing asli (china / america)'
         required: false
         default: 'china'
+        on:
+  workflow_dispatch:
+  schedule:
+    # Cek komentar & jalankan jadwal upload otomatis setiap 15 menit
+    - cron: '*/15 * * * *'
 
 permissions:
   contents: write
