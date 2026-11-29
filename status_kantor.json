@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 21:15:11 WIB",
+  "last_updated": "2026-11-29 23:58:07 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[23:58:07 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[21:15:11 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
     "[21:15:05 WIB] Kandidat #18 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
     "[21:15:03 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
@@ -114,8 +115,7 @@
     "[20:52:36 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:50:05 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Invincible Werewolf The Gorgeous CEO's B...'",
     "[20:50:04 WIB] Raka mengaudit kandidat #11 (1 jam 9 mnt): 'Invincible Werewolf The Gorgeous CEO's B...'",
-    "[20:50:04 WIB] Kandidat #10 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
-    "[20:50:02 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))..."
+    "[20:50:04 WIB] Kandidat #10 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
