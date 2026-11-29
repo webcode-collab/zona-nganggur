@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 15:15:23 WIB",
-  "active_work": 1,
+  "last_updated": "2026-11-29 15:15:25 WIB",
+  "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -73,6 +73,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[15:15:25 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[15:15:23 WIB] Sari menerbitkan Drama Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=ZRTXPP4XS4M [Aman & Publik]",
     "[15:15:14 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[15:14:05 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Titans Comeback Lewat Single \"Tak Ad...'",
@@ -101,8 +102,7 @@
     "[14:06:49 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[14:06:49 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya...",
     "[14:06:45 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
-    "[14:06:43 WIB] Raka mengaudit kandidat #4 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
-    "[14:06:43 WIB] Kandidat #3 dilewati (ERROR: [youtube] a-GCuE-Skyw: Requested format is not available. Use --list), lanjut berikutnya..."
+    "[14:06:43 WIB] Raka mengaudit kandidat #4 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'"
   ],
   "crew": {
     "nara": {
@@ -138,7 +138,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
     }
   },
   "published_history": [
