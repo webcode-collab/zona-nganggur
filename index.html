@@ -110,7 +110,8 @@
       <div class="cam-controls">
         <button class="cam-btn" onclick="setCameraView('overview')">🎥 Utama</button>
         <button class="cam-btn" onclick="setCameraView('desks')">💻 Meja Tim</button>
-        <button class="cam-btn" onclick="setCameraView('outdoor')">🌧️ Lihat Jendela Luar</button>
+        <button class="cam-btn" onclick="setCameraView('lounge')">🛋️ Sudut Santai</button>
+        <button class="cam-btn" onclick="setCameraView('outdoor')">🌧️ Jendela Luar</button>
       </div>
     </div>
 
@@ -180,6 +181,7 @@
     function setCameraView(mode) {
       if (mode === 'overview') { camera.position.set(14.5, 11.2, 16.5); controls.target.set(0.5, 1.1, 0); }
       if (mode === 'desks')    { camera.position.set(-2.5, 5.8, 8.8); controls.target.set(-4.5, 1.1, -1.2); }
+      if (mode === 'lounge')   { camera.position.set(2.5, 5.2, 10.5); controls.target.set(4.5, 0.9, 3.8); }
       if (mode === 'outdoor')  { camera.position.set(-2.0, 3.2, 4.5); controls.target.set(-14.0, 2.0, -2.0); }
     }
 
@@ -344,6 +346,12 @@
     const winBackGlass = new THREE.Mesh(new THREE.BoxGeometry(4.9, 2.45, 0.06), glassMat);
     winBackGlass.position.set(2.0, 2.12, -5.85); scene.add(winBackGlass);
 
+    // Papan Whiteboard / Strategi Konten di Dinding Belakang
+    const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.45, 0.08), trimMat);
+    boardFrame.position.set(-2.5, 2.1, -5.66); scene.add(boardFrame);
+    const boardSurface = new THREE.Mesh(new THREE.BoxGeometry(2.65, 1.32, 0.09), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2 }));
+    boardSurface.position.set(-2.5, 2.1, -5.65); scene.add(boardSurface);
+
     const acLeds = [];
     function buatUnitAC(x, y, z) {
       const acGroup = new THREE.Group();
@@ -358,16 +366,46 @@
       acLeds.push(ledMat);
       scene.add(acGroup);
     }
-    buatUnitAC(-4.7, 3.25, -5.55);
+    buatUnitAC(-6.6, 3.25, -5.55);
     buatUnitAC(5.2, 3.25, -5.55);
 
+    // Pantry & Dispenser Air
     const pantryFloor = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.03, 3.4), new THREE.MeshStandardMaterial({ color: 0x334155 }));
     pantryFloor.position.set(7.6, 0.015, 3.8); scene.add(pantryFloor);
     const counter = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.95, 0.75), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
     counter.position.set(8.2, 0.475, 4.9); scene.add(counter);
     const coffeeMachine = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.45), new THREE.MeshStandardMaterial({ color: 0x111827 }));
     coffeeMachine.position.set(7.6, 1.22, 4.9); scene.add(coffeeMachine);
+    const waterDispenser = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.05, 0.45), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
+    waterDispenser.position.set(6.4, 0.525, 4.9); scene.add(waterDispenser);
+    const waterGallon = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.45, 16), new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 }));
+    waterGallon.position.set(6.4, 1.25, 4.9); scene.add(waterGallon);
 
+    // Sudut Sofa Santai (Lounge) di Depan-Tengah
+    const loungeRug = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.02, 2.4), new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.9 }));
+    loungeRug.position.set(2.2, 0.01, 4.2); scene.add(loungeRug);
+    const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.42, 0.85), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 }));
+    sofaBase.position.set(2.2, 0.21, 4.8); scene.add(sofaBase);
+    const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.55, 0.22), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 }));
+    sofaBack.position.set(2.2, 0.62, 5.12); scene.add(sofaBack);
+    const coffeeTable = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.36, 0.55), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 }));
+    coffeeTable.position.set(2.2, 0.18, 3.85); scene.add(coffeeTable);
+
+    // Tanaman Hias Sudut Ruangan
+    function buatTanamanPot(x, z) {
+      const potGrp = new THREE.Group();
+      potGrp.position.set(x, 0, z);
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.20, 0.45, 16), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.7 }));
+      pot.position.y = 0.225; potGrp.add(pot);
+      const daun = new THREE.Mesh(new THREE.DodecahedronGeometry(0.45, 1), new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.6 }));
+      daun.position.y = 0.72; potGrp.add(daun);
+      scene.add(potGrp);
+    }
+    buatTanamanPot(-8.2, -5.2);
+    buatTanamanPot(-8.2, 5.2);
+    buatTanamanPot(0.1, 4.9);
+
+    // Toilet
     const toiletFloor = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.03, 3.6), new THREE.MeshStandardMaterial({ color: 0xcbd5e1 }));
     toiletFloor.position.set(8.0, 0.015, -3.9); scene.add(toiletFloor);
     const toiletWallSide = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.9, 3.6), wallMat);
@@ -389,11 +427,36 @@
 
     const agents3D = {};
     const deskZones = {
-      nara:  { x: -6.4, z: -3.6, aisleX: -4.6, corridorZ: -1.7 },
-      raka:  { x: -2.8, z: -3.6, aisleX: -1.0, corridorZ: -1.7 },
-      sari:  { x: -6.4, z:  0.6, aisleX: -4.6, corridorZ:  2.3 },
-      kira:  { x: -2.8, z:  0.6, aisleX: -1.0, corridorZ:  2.3 },
-      damar: { x:  2.5, z: -2.8, aisleX:  4.4, corridorZ: -1.3 }
+      nara:  { x: -6.4, z: -3.6, aisleX: -4.6, corridorZ: -1.7, peer: 'raka' },
+      raka:  { x: -2.8, z: -3.6, aisleX: -1.0, corridorZ: -1.7, peer: 'nara' },
+      sari:  { x: -6.4, z:  0.6, aisleX: -4.6, corridorZ:  2.3, peer: 'kira' },
+      kira:  { x: -2.8, z:  0.6, aisleX: -1.0, corridorZ:  2.3, peer: 'sari' },
+      damar: { x:  2.5, z: -2.8, aisleX:  4.4, corridorZ: -1.3, peer: 'raka' }
+    };
+
+    const obrolanSantaiBank = {
+      nara_raka: [
+        ["💬 Eh Rak, drama AI barusan plot twist-nya gila sih!", "💬 Wkwk iya Nar, sub Indo-nya pas banget lagi!"],
+        ["💬 Nanti cariin yang tema CEO menyamar lagi ya Nar", "💬 Siap, udah masuk list kurasi berikutnya!"],
+        ["💬 Kira-kira durasi 1 jam lebih rame gak ya?", "💬 Rame banget, penonton suka maraton sampe tamat!"]
+      ],
+      raka_nara: [
+        ["💬 Nar, audio kandidat tadi jernih banget transkripsinya", "💬 Mantap, berarti lolos filter kualitas!"],
+        ["💬 Istirahat mata bentar Nar, dari tadi mantengin layar", "💬 Iya nih, sambil ngobrol bentar biar seger 😄"]
+      ],
+      sari_kira: [
+        ["💬 Kir, judul video barusan udah klikbait belum?", "💬 Udah pas Sar, komen di bawah langsung rame nanya part 2!"],
+        ["💬 Penonton banyak yang minta lanjut episode gak?", "💬 Banyak banget! Udah kubalesin satu-satu tadi ✨"],
+        ["💬 Thumbnail-nya kelihatan jelas kan di HP?", "💬 Jelas banget Sar, kontrasnya dapet!"]
+      ],
+      kira_sari: [
+        ["💬 Sar, penonton nanyain kapan Shorts baru tayang nih", "💬 Aman Kir, slot jam berikutnya langsung meluncur!"],
+        ["💬 Lucu-lucu komen penonton hari ini wkwk", "💬 Bener, bikin semangat produksi terus!"]
+      ],
+      damar_raka: [
+        ["💬 Gimana audit hak cipta hari ini Rak, aman?", "💬 Aman semua Bos, kanal OTT resmi udah disaring!"],
+        ["💬 Mantap, jaga kualitas sub Indo biar penonton betah", "💬 Siap Pak Damar, semua terjemahan rapi!"]
+      ]
     };
 
     const deskColliders = Object.values(deskZones).map(z => ({
@@ -489,13 +552,25 @@
       armL.position.set(-0.24, 1.02, 0); bodyPivot.add(armL);
       const armR = armL.clone(); armR.position.set(0.24, 1.02, 0); bodyPivot.add(armR);
 
+      // Prop 1: Cangkir Kopi
       const coffeeCup = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.11, 12), new THREE.MeshStandardMaterial({ color: 0xffffff }));
       coffeeCup.position.set(0, -0.24, 0.08); coffeeCup.visible = false;
       armR.add(coffeeCup);
 
+      // Prop 2: Map / Berkas Naskah
       const folderProp = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.03, 0.34), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
       folderProp.position.set(0, -0.22, 0.14); folderProp.visible = false;
       armR.add(folderProp);
+
+      // Prop 3: Smartphone 3D
+      const phoneProp = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.15, 0.015), new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x38bdf8, emissiveIntensity: 0.4 }));
+      phoneProp.position.set(0, -0.24, 0.07); phoneProp.visible = false;
+      armR.add(phoneProp);
+
+      // Prop 4: Botol Air Mineral
+      const bottleProp = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.18, 12), new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 }));
+      bottleProp.position.set(0, -0.24, 0.07); bottleProp.visible = false;
+      armR.add(bottleProp);
 
       const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.62, 12), pantsMat);
       legL.position.set(-0.10, 0.35, 0); bodyPivot.add(legL);
@@ -504,18 +579,22 @@
       scene.add(charRoot);
 
       agents3D[id] = {
-        id, root: charRoot, body: bodyPivot, armL, armR, legL, legR, screenMat, coffeeCup, folderProp,
+        id, root: charRoot, body: bodyPivot, armL, armR, legL, legR, screenMat,
+        coffeeCup, folderProp, phoneProp, bottleProp,
         homePos: homePos.clone(),
         aisleX: zone.aisleX,
         corridorZ: zone.corridorZ,
+        peerId: zone.peer,
         waypoints: [],
         prevServerStatus: 'Standby',
         serverStatus: 'Standby',
         serverBubble: '',
         mode: 'AT_DESK',
-        timer: 25 + Math.random() * 25,
+        timer: 14 + Math.random() * 18,
         localBubble: '',
-        breakType: ''
+        breakType: '',
+        chatPartner: null,
+        chatReplyText: ''
       };
     }
 
@@ -524,6 +603,13 @@
     buatWorkstationDanStaf('sari',  0x6366f1, 0x111827);
     buatWorkstationDanStaf('kira',  0xec4899, 0x451a03);
     buatWorkstationDanStaf('damar', 0xdc2626, 0x090d16);
+
+    function sembunyikanSemuaProp(ag) {
+      ag.coffeeCup.visible = false;
+      ag.folderProp.visible = false;
+      ag.phoneProp.visible = false;
+      ag.bottleProp.visible = false;
+    }
 
     function buatRuteAman(ag, tujuanAkhir, jenisTujuan) {
       const rute = [];
@@ -535,10 +621,32 @@
         rute.push(new THREE.Vector3(6.8, 0, -1.3));
         rute.push(new THREE.Vector3(6.8, 0, -2.7));
         rute.push(tujuanAkhir.clone());
-      } else if (jenisTujuan === 'COFFEE') {
+      } else if (jenisTujuan === 'COFFEE' || jenisTujuan === 'WATER_SNACK') {
         rute.push(new THREE.Vector3(4.8, 0, ag.corridorZ));
         rute.push(new THREE.Vector3(4.8, 0, 3.6));
         rute.push(tujuanAkhir.clone());
+      } else if (jenisTujuan === 'LOUNGE_PHONE') {
+        rute.push(new THREE.Vector3(2.2, 0, ag.corridorZ));
+        rute.push(new THREE.Vector3(2.2, 0, 3.2));
+      } else if (jenisTujuan === 'WINDOW_GAZE') {
+        rute.push(new THREE.Vector3(-7.9, 0, ag.corridorZ));
+        rute.push(new THREE.Vector3(-8.1, 0, -0.9));
+      } else if (jenisTujuan === 'STRETCH') {
+        rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z - 0.2));
+      } else if (jenisTujuan === 'WHITEBOARD') {
+        rute.push(new THREE.Vector3(-1.0, 0, -1.7));
+        rute.push(new THREE.Vector3(-2.5, 0, -4.7));
+      } else if (jenisTujuan === 'CHECK_AC') {
+        rute.push(new THREE.Vector3(4.4, 0, -1.3));
+        rute.push(new THREE.Vector3(5.0, 0, -4.6));
+      } else if (jenisTujuan === 'PHONE_PACE') {
+        rute.push(new THREE.Vector3(-1.0, 0, 2.3));
+        rute.push(new THREE.Vector3(3.6, 0, 2.3));
+        rute.push(new THREE.Vector3(-0.5, 0, 2.3));
+      } else if (jenisTujuan === 'CHAT_PEER') {
+        const peerZone = deskZones[ag.peerId];
+        rute.push(new THREE.Vector3(peerZone.aisleX, 0, peerZone.corridorZ));
+        rute.push(new THREE.Vector3(peerZone.aisleX, 0, peerZone.z - 0.15));
       } else if (jenisTujuan === 'HANDOVER_RAKA') {
         rute.push(new THREE.Vector3(-1.0, 0, -1.7));
         rute.push(new THREE.Vector3(-1.0, 0, -3.6));
@@ -557,6 +665,9 @@
         rute.push(new THREE.Vector3(6.8, 0, -2.7));
         rute.push(new THREE.Vector3(6.8, 0, -1.3));
         rute.push(new THREE.Vector3(4.8, 0, -1.3));
+      } else if (ag.breakType === 'WHITEBOARD') {
+        rute.push(new THREE.Vector3(-1.0, 0, -4.7));
+        rute.push(new THREE.Vector3(-1.0, 0, -1.7));
       } else {
         const safeZ = (ag.root.position.z < 0) ? -1.3 : 2.3;
         rute.push(new THREE.Vector3(ag.root.position.x, 0, safeZ));
@@ -576,11 +687,13 @@
 
       if (id === 'nara' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
         ag.mode = 'HANDOVER_GO';
+        sembunyikanSemuaProp(ag);
         buatRuteAman(ag, null, 'HANDOVER_RAKA');
         ag.folderProp.visible = true;
         ag.localBubble = '📋 Mengantar list drama ke Raka...';
       } else if (id === 'raka' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
         ag.mode = 'HANDOVER_GO';
+        sembunyikanSemuaProp(ag);
         buatRuteAman(ag, null, 'HANDOVER_SARI');
         ag.folderProp.visible = true;
         ag.localBubble = '🎬 Mengoper video & Sub Indo ke Sari...';
@@ -588,8 +701,7 @@
         const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
         ag.mode = 'BREAK_BACK';
         buatRutePulang(ag, dariToilet);
-        ag.coffeeCup.visible = false;
-        ag.folderProp.visible = false;
+        sembunyikanSemuaProp(ag);
         ag.localBubble = 'Segera kembali ke meja kerja...';
       }
       ag.prevServerStatus = statusBaru;
@@ -652,7 +764,7 @@
       officeCeilingLight.intensity = isOfficeOpenNow ? 0.85 : 0.08;
       acLeds.forEach(led => led.color.setHex(isOfficeOpenNow ? 0x22c55e : 0x1e293b));
 
-      const adaYangIstirahat = Object.values(agents3D).some(a => a.mode.startsWith('BREAK_'));
+      const jumlahYangAktifLuarMeja = Object.values(agents3D).filter(a => a.mode.startsWith('BREAK_')).length;
       let adaDiDalamToilet = false;
       let pintuHarusBuka = false;
 
@@ -667,7 +779,7 @@
           const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
           ag.mode = 'BREAK_BACK';
           buatRutePulang(ag, dariToilet);
-          ag.coffeeCup.visible = false;
+          sembunyikanSemuaProp(ag);
           ag.localBubble = 'Jam produksi aktif! Kembali ke meja...';
         }
 
@@ -677,26 +789,85 @@
           ag.localBubble = '👀 Mengawasi kualitas & audit hak cipta...';
         }
 
+        // Memicu aktivitas manusiawi secara bergantian saat tidak sedang produksi berat (maksimal 2 orang bergerak bersamaan)
         if (!globalProjectBusy && ag.serverStatus !== 'Working') {
           ag.timer -= dt;
           if (ag.timer <= 0) {
-            if (ag.mode === 'AT_DESK' && !adaYangIstirahat) {
-              const keKopi = Math.random() < 0.65;
-              ag.mode = 'BREAK_GO';
-              if (keKopi) {
-                ag.breakType = 'COFFEE';
-                buatRuteAman(ag, new THREE.Vector3(7.4, 0, 3.6), 'COFFEE');
-                ag.localBubble = '☕ Istirahat sebentar, bikin kopi...';
+            if (ag.mode === 'AT_DESK' && jumlahYangAktifLuarMeja < 2) {
+              const pilihanAktivitas = [
+                'CHAT_PEER',
+                'STRETCH',
+                'WINDOW_GAZE',
+                'LOUNGE_PHONE',
+                'WHITEBOARD',
+                'PHONE_PACE',
+                'WATER_SNACK',
+                'COFFEE',
+                'CHECK_AC',
+                'TOILET'
+              ];
+              const acak = pilihanAktivitas[Math.floor(Math.random() * pilihanAktivitas.length)];
+              const peerAg = agents3D[ag.peerId];
+
+              // Pastikan jika mau ngobrol dengan rekan, rekannya sedang duduk di meja
+              if (acak === 'CHAT_PEER' && (!peerAg || peerAg.mode !== 'AT_DESK')) {
+                ag.breakType = 'STRETCH';
               } else {
-                ag.breakType = 'TOILET';
+                ag.breakType = acak;
+              }
+
+              ag.mode = 'BREAK_GO';
+              sembunyikanSemuaProp(ag);
+
+              if (ag.breakType === 'CHAT_PEER') {
+                buatRuteAman(ag, null, 'CHAT_PEER');
+                const keyPair = `${id}_${ag.peerId}`;
+                const daftarDialog = obrolanSantaiBank[keyPair] || [["💬 Gimana progres drama hari ini?", "💬 Aman lancar, tinggal nunggu slot upload!"]];
+                const dialogTerpilih = daftarDialog[Math.floor(Math.random() * daftarDialog.length)];
+                ag.localBubble = `🚶 Menghampiri ${peerAg.id.charAt(0).toUpperCase() + peerAg.id.slice(1)}...`;
+                ag.chatPartner = peerAg;
+                ag.pendingChatLine = dialogTerpilih[0];
+                ag.chatReplyText = dialogTerpilih[1];
+              } else if (ag.breakType === 'STRETCH') {
+                buatRuteAman(ag, null, 'STRETCH');
+                ag.localBubble = '🙆 Peregangan badan biar gak pegal...';
+              } else if (ag.breakType === 'WINDOW_GAZE') {
+                buatRuteAman(ag, null, 'WINDOW_GAZE');
+                ag.localBubble = weatherState.is_raining ? '🌧️ Melihat hujan di luar jendela...' : '🌤️ Menyegarkan mata lihat pemandangan luar...';
+              } else if (ag.breakType === 'LOUNGE_PHONE') {
+                buatRuteAman(ag, null, 'LOUNGE_PHONE');
+                ag.phoneProp.visible = true;
+                ag.localBubble = '📱 Cek tren drama viral di HP...';
+              } else if (ag.breakType === 'WHITEBOARD') {
+                buatRuteAman(ag, null, 'WHITEBOARD');
+                ag.localBubble = '📊 Mengecek papan target & ide konten...';
+              } else if (ag.breakType === 'PHONE_PACE') {
+                buatRuteAman(ag, null, 'PHONE_PACE');
+                ag.phoneProp.visible = true;
+                ag.localBubble = '📞 Terima telepon koordinasi konten...';
+              } else if (ag.breakType === 'WATER_SNACK') {
+                buatRuteAman(ag, new THREE.Vector3(6.2, 0, 3.6), 'WATER_SNACK');
+                ag.localBubble = '💧 Mengambil air minum di dispenser...';
+              } else if (ag.breakType === 'COFFEE') {
+                buatRuteAman(ag, new THREE.Vector3(7.4, 0, 3.6), 'COFFEE');
+                ag.localBubble = '☕ Bikin kopi hangat di pantry...';
+              } else if (ag.breakType === 'CHECK_AC') {
+                buatRuteAman(ag, null, 'CHECK_AC');
+                ag.localBubble = '❄️ Mengecek suhu AC ruangan...';
+              } else {
                 buatRuteAman(ag, new THREE.Vector3(8.0, 0, -3.7), 'TOILET');
                 ag.localBubble = '🚻 Ke toilet sebentar...';
               }
             } else if (ag.mode === 'BREAK_STAY' || ag.mode === 'SUPERVISE') {
               const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
+              if (ag.chatPartner) {
+                ag.chatPartner.localBubble = '';
+                ag.chatPartner.root.rotation.y = 0;
+                ag.chatPartner = null;
+              }
               ag.mode = 'BREAK_BACK';
               buatRutePulang(ag, dariToilet);
-              ag.coffeeCup.visible = false;
+              sembunyikanSemuaProp(ag);
               ag.localBubble = 'Kembali ke meja kerja...';
             }
           }
@@ -717,14 +888,24 @@
           if (dist > 0.08) {
             ag.body.position.y = Math.abs(Math.sin(t * 10)) * 0.035;
             const dir = new THREE.Vector3().subVectors(nextPt, ag.root.position).normalize();
-            ag.root.position.addScaledVector(dir, 2.35 * dt);
+            const speed = (ag.breakType === 'PHONE_PACE' && ag.mode === 'BREAK_GO') ? 1.45 : 2.35;
+            ag.root.position.addScaledVector(dir, speed * dt);
             cegahTembusMeja(ag.root.position, ag);
             ag.root.rotation.y = Math.atan2(dir.x, dir.z);
 
             ag.legL.rotation.x = Math.sin(t * 10) * 0.55;
             ag.legR.rotation.x = -Math.sin(t * 10) * 0.55;
             ag.armL.rotation.x = -Math.sin(t * 10) * 0.42;
-            ag.armR.rotation.x = ag.folderProp.visible ? -Math.PI / 3 : Math.sin(t * 10) * 0.42;
+
+            if (ag.folderProp.visible) {
+              ag.armR.rotation.x = -Math.PI / 3;
+            } else if (ag.phoneProp.visible && ag.breakType === 'PHONE_PACE') {
+              ag.armR.rotation.x = -Math.PI / 1.35;
+              ag.armR.rotation.z = 0.25;
+            } else {
+              ag.armR.rotation.x = Math.sin(t * 10) * 0.42;
+              ag.armR.rotation.z = 0;
+            }
           } else {
             ag.root.position.copy(nextPt);
             ag.waypoints.shift();
@@ -733,22 +914,56 @@
           if (ag.mode === 'HANDOVER_GO') {
             ag.mode = 'HANDOVER_BACK';
             buatRutePulang(ag, false);
-            ag.folderProp.visible = false;
+            sembunyikanSemuaProp(ag);
             ag.localBubble = 'Berkas diserahkan! Kembali ke meja...';
           } else if (ag.mode === 'HANDOVER_BACK' || ag.mode === 'BREAK_BACK') {
             ag.mode = 'AT_DESK';
             ag.breakType = '';
-            ag.timer = 45 + Math.random() * 45;
+            ag.timer = 18 + Math.random() * 25;
             ag.localBubble = '';
             ag.root.rotation.y = 0;
+            ag.armR.rotation.z = 0;
+            ag.armL.rotation.z = 0;
           } else if (ag.mode === 'BREAK_GO') {
             ag.mode = 'BREAK_STAY';
-            ag.timer = 7;
+            ag.timer = 7.5;
+
             if (ag.breakType === 'COFFEE') {
               ag.coffeeCup.visible = true;
               ag.localBubble = '☕ Menikmati kopi hangat...';
-            } else {
+            } else if (ag.breakType === 'WATER_SNACK') {
+              ag.bottleProp.visible = true;
+              ag.localBubble = '💧 Minum air segar dulu...';
+            } else if (ag.breakType === 'TOILET') {
               ag.localBubble = '🚻 Di dalam toilet (Pintu tertutup)';
+            } else if (ag.breakType === 'WINDOW_GAZE') {
+              ag.root.rotation.y = -Math.PI / 2;
+              ag.localBubble = weatherState.is_raining ? '🌧️ Hujan Pontianak bikin adem...' : '🌤️ Suasana luar cerah banget...';
+            } else if (ag.breakType === 'WHITEBOARD') {
+              ag.root.rotation.y = Math.PI;
+              ag.localBubble = '📊 Menyusun ide judul drama viral...';
+            } else if (ag.breakType === 'CHECK_AC') {
+              ag.root.rotation.y = Math.PI;
+              ag.localBubble = '❄️ Suhu ruangan pas 24°C...';
+            } else if (ag.breakType === 'LOUNGE_PHONE') {
+              ag.root.rotation.y = 0;
+              ag.phoneProp.visible = true;
+              ag.localBubble = '📱 Membalas chat & cek analitik YT...';
+            } else if (ag.breakType === 'PHONE_PACE') {
+              ag.phoneProp.visible = true;
+              ag.localBubble = '📞 Oke siap, langsung kita eksekusi!';
+            } else if (ag.breakType === 'STRETCH') {
+              ag.root.rotation.y = 0.4;
+              ag.localBubble = '🙆 Peregangan tangan & punggung...';
+            } else if (ag.breakType === 'CHAT_PEER') {
+              ag.localBubble = ag.pendingChatLine;
+              if (ag.chatPartner) {
+                const dx = ag.chatPartner.root.position.x - ag.root.position.x;
+                const dz = ag.chatPartner.root.position.z - ag.root.position.z;
+                ag.root.rotation.y = Math.atan2(dx, dz);
+                ag.chatPartner.root.rotation.y = Math.atan2(-dx, -dz);
+                ag.chatPartner.localBubble = ag.chatReplyText;
+              }
             }
           } else if (ag.mode === 'SUPERVISE') {
             ag.timer = 5;
@@ -759,6 +974,8 @@
             ag.body.position.y = -0.18 + Math.sin(t * 2.2 + id.length) * 0.01;
             ag.legL.rotation.x = -Math.PI / 2.2;
             ag.legR.rotation.x = -Math.PI / 2.2;
+            ag.armL.rotation.z = 0;
+            ag.armR.rotation.z = 0;
 
             if (ag.serverStatus === 'Working') {
               ag.armL.rotation.x = -Math.PI / 3 + Math.sin(t * 22) * 0.12;
@@ -778,8 +995,27 @@
             ag.body.position.y = Math.sin(t * 2.5) * 0.015;
             ag.legL.rotation.x = 0;
             ag.legR.rotation.x = 0;
-            ag.armL.rotation.x = 0;
-            ag.armR.rotation.x = ag.coffeeCup.visible ? -Math.PI / 2.5 : 0;
+            ag.armL.rotation.z = 0;
+            ag.armR.rotation.z = 0;
+
+            if (ag.breakType === 'STRETCH' && ag.mode === 'BREAK_STAY') {
+              ag.armL.rotation.x = -Math.PI * 0.85 + Math.sin(t * 4) * 0.1;
+              ag.armR.rotation.x = -Math.PI * 0.85 + Math.sin(t * 4) * 0.1;
+              ag.armL.rotation.z = -0.2;
+              ag.armR.rotation.z = 0.2;
+            } else if (ag.breakType === 'CHAT_PEER' && ag.mode === 'BREAK_STAY') {
+              ag.armL.rotation.x = -0.35 + Math.sin(t * 6) * 0.18;
+              ag.armR.rotation.x = -0.45 + Math.cos(t * 6) * 0.22;
+            } else if (ag.coffeeCup.visible || ag.bottleProp.visible) {
+              ag.armL.rotation.x = 0;
+              ag.armR.rotation.x = -Math.PI / 2.5 + Math.sin(t * 2) * 0.15;
+            } else if (ag.phoneProp.visible) {
+              ag.armL.rotation.x = 0;
+              ag.armR.rotation.x = (ag.breakType === 'PHONE_PACE') ? -Math.PI / 1.35 : -Math.PI / 2.8;
+            } else {
+              ag.armL.rotation.x = 0;
+              ag.armR.rotation.x = 0;
+            }
           }
         }
 
