@@ -222,6 +222,63 @@ def buat_subtitel_indo_cepat(video_path, srt_path):
             f.write(f"{idx}\n{format_srt_time(mulai)} --> {format_srt_time(selesai)}\n{teks_id or ''}\n\n")
 
 
+def unduh_video_dengan_fallback(url, video_path, cookies_path):
+    """Mencoba beberapa kombinasi client yt-dlp agar tidak terkena blokir format datacenter GitHub Actions."""
+    percobaan_opsi = [
+        # 1. Client tv_embedded + web_safari TANPA cookies (sering lolos pembatasan PO Token di IP cloud)
+        {
+            "format": "best[height<=720]/best",
+            "extractor_args": {"youtube": {"player_client": ["tv_embedded", "web_safari"]}},
+            "use_cookies": False,
+        },
+        # 2. Client default + cookies tanpa batasan format ketat
+        {
+            "format": "bestvideo[height<=720]+bestaudio/best[height<=720]/best",
+            "extractor_args": {"youtube": {"player_client": ["web_safari", "mweb", "web"]}},
+            "use_cookies": True,
+        },
+        # 3. Client default murni (biarkan yt-dlp + EJS solver memilih format apa pun yang muncul)
+        {
+            "format": None,
+            "extractor_args": {},
+            "use_cookies": True,
+        },
+        # 4. Client default murni tanpa cookies
+        {
+            "format": None,
+            "extractor_args": {},
+            "use_cookies": False,
+        },
+    ]
+
+    error_terakhir = "Gagal mengunduh video"
+    for cfg in percobaan_opsi:
+        ydl_opts = {
+            "outtmpl": video_path,
+            "merge_output_format": "mp4",
+            "quiet": True,
+            "no_warnings": True,
+            "nocheckcertificate": True,
+            "geo_bypass": True,
+        }
+        if cfg["format"]:
+            ydl_opts["format"] = cfg["format"]
+        if cfg["extractor_args"]:
+            ydl_opts["extractor_args"] = cfg["extractor_args"]
+        if cfg["use_cookies"] and cookies_path and "youtube.com" in url:
+            ydl_opts["cookiefile"] = cookies_path
+
+        try:
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                ydl.download([url])
+            if os.path.exists(video_path) and os.path.getsize(video_path) > 10000:
+                return
+        except Exception as e:
+            error_terakhir = str(e).replace("\n", " ")[:95]
+
+    raise RuntimeError(error_terakhir)
+
+
 def susun_balasan_santai_kira(nama_penonton, komentar_asli, judul_video):
     teks = komentar_asli.lower().strip()
     nama = nama_penonton.replace("@", "").split()[0] if nama_penonton else "Kak"
@@ -530,14 +587,14 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts):
         if len(kandidat_mentah) >= 12:
             break
 
-    if len(kandidat_mentah) < 6:
-        for percobaan, kueri in enumerate(kueri_pencarian[:4], start=1):
-            dm_list = cari_kandidat_ai_dailymotion(kueri, state["uploaded_ids"], mode_shorts)
-            for item in dm_list:
-                if not any(k["id"] == item["id"] for k in kandidat_mentah):
-                    kandidat_mentah.append(item)
-            if len(kandidat_mentah) >= 12:
-                break
+    # Selalu gabungkan kandidat dari Dailymotion sebagai cadangan andal jika YouTube dibatasi IP cloud
+    for percobaan, kueri in enumerate(kueri_pencarian[:4], start=1):
+        dm_list = cari_kandidat_ai_dailymotion(kueri, state["uploaded_ids"], mode_shorts)
+        for item in dm_list:
+            if not any(k["id"] == item["id"] for k in kandidat_mentah):
+                kandidat_mentah.append(item)
+        if len(kandidat_mentah) >= 16:
+            break
 
     kandidat_mentah.sort(key=lambda x: x["engagement_score"], reverse=True)
     kandidat_beragam = []
@@ -643,10 +700,9 @@ def jalankan_shift_kantor():
                         "quiet": True,
                         "no_warnings": True,
                         "skip_download": True,
-                        "ignore_no_formats_error": True
+                        "ignore_no_formats_error": True,
+                        "extractor_args": {"youtube": {"player_client": ["tv_embedded", "web_safari"]}}
                     }
-                    if cookies_path and "youtube.com" in terpilih["url"]:
-                        ydl_check_opts["cookiefile"] = cookies_path
 
                     with yt_dlp.YoutubeDL(ydl_check_opts) as ydl_chk:
                         meta_lengkap = ydl_chk.extract_info(terpilih["url"], download=False)
@@ -657,22 +713,7 @@ def jalankan_shift_kantor():
                     set_staf(state, "raka", "Working", f"Mengunduh kandidat #{urutan} & meracik Sub Indo...")
                     tambah_log(state, f"Raka mengunduh & menyusun Sub Indo untuk '{terpilih['title'][:40]}...'", sync_github=True)
 
-                    ydl_dl_opts = {
-                        "format": "best[height<=720]/bestvideo[height<=720]+bestaudio/best",
-                        "outtmpl": video_path,
-                        "merge_output_format": "mp4",
-                        "quiet": True,
-                        "no_warnings": True,
-                        "nocheckcertificate": True,
-                        "geo_bypass": True
-                    }
-                    if cookies_path and "youtube.com" in terpilih["url"]:
-                        ydl_dl_opts["cookiefile"] = cookies_path
-                    with yt_dlp.YoutubeDL(ydl_dl_opts) as ydl_dl:
-                        ydl_dl.download([terpilih["url"]])
-
-                    if not os.path.exists(video_path):
-                        raise RuntimeError("File video gagal tersimpan setelah unduhan.")
+                    unduh_video_dengan_fallback(terpilih["url"], video_path, cookies_path)
 
                     buat_subtitel_indo_cepat(video_path, srt_path)
                     set_staf(state, "raka", "Standby", "Lolos audit & Sub Indo siap")
@@ -761,7 +802,7 @@ def jalankan_shift_kantor():
                     break
 
                 except Exception as e:
-                    pesan_err = str(e).replace("\n", " ")[:75]
+                    pesan_err = str(e).replace("\n", " ")[:95]
                     tambah_log(state, f"Kandidat #{urutan} dilewati ({pesan_err}), lanjut berikutnya...")
                 finally:
                     for f_tmp in [video_path, srt_path]:
