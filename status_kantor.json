@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 13:46:09 WIB",
-  "active_work": 1,
+  "last_updated": "2026-11-29 13:46:23 WIB",
+  "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -71,6 +71,17 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[13:46:23 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
+    "[13:46:22 WIB] Kandidat #5 dilewati (ERROR: [youtube] wJPuSQY-rx8: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:46:19 WIB] Raka mengaudit kandidat #5 (2 jam 16 mnt): 'FULL EPISODE: SANG PERINTIS MILIARDER S4...'",
+    "[13:46:19 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:46:17 WIB] Raka mengaudit kandidat #4 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
+    "[13:46:17 WIB] Kandidat #3 dilewati (ERROR: [youtube] a-GCuE-Skyw: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:46:15 WIB] Raka mengaudit kandidat #3 (56.1 mnt): 'The Billionaire Pioneer Season 3 Indones...'",
+    "[13:46:15 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:46:13 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[13:46:13 WIB] Kandidat #1 dilewati (ERROR: [youtube] Wzgjug1foF0: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:46:10 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
     "[13:46:09 WIB] Nara mengunci 5 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[13:46:05 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[13:46:02 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
@@ -89,18 +100,7 @@
     "[13:26:07 WIB] Raka mengaudit kandidat #5 (1 jam 4 mnt): 'Killed by His Rival, a Poor Delivery Guy...'",
     "[13:26:07 WIB] Kandidat #4 dilewati (ERROR: [youtube] luhn600uVvA: Requested format is not available. Use --list), lanjut berikutnya...",
     "[13:26:04 WIB] Raka mengaudit kandidat #4 (53.4 mnt): '【FULL】They Called Me Ugly, Until My True...'",
-    "[13:26:04 WIB] Kandidat #3 dilewati (ERROR: [youtube] gMhOg0Kswp4: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:26:01 WIB] Raka mengaudit kandidat #3 (1 jam 2 mnt): 'HD FULL💔He Abandoned His Pregnant Wife… ...'",
-    "[13:26:01 WIB] Kandidat #2 dilewati (ERROR: [youtube] zIY_swi7TWQ: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:25:55 WIB] Raka mengaudit kandidat #2 (1 jam 17 mnt): '【FULL】The zombie-hater fell for the only...'",
-    "[13:25:55 WIB] Kandidat #1 dilewati (ERROR: [youtube] zi0Q7P61gEY: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:25:52 WIB] Raka mengaudit kandidat #1 (1 jam 20 mnt): '【FULL】After being abandoned by my fiancé...'",
-    "[13:25:51 WIB] Nara mengunci 10 kandidat drama AI China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
-    "[13:25:49 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
-    "[13:25:48 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) YT #4: 'chinese ai micro drama full'...",
-    "[13:25:47 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) YT #3: 'ai short drama full movie'...",
-    "[13:25:45 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) YT #2: 'sang perintis miliarder drama china ai'...",
-    "[13:25:44 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) YT #1: 'Sang Perintis Miliarder'..."
+    "[13:26:04 WIB] Kandidat #3 dilewati (ERROR: [youtube] gMhOg0Kswp4: Requested format is not available. Use --list), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -136,7 +136,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
     }
   },
   "published_history": [
