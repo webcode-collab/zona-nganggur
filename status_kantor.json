@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 09:01:28 WIB",
+  "last_updated": "2026-11-29 09:01:52 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -67,6 +67,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=OoAx2IFaCkQ"
   },
   "logs": [
+    "[09:01:52 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (Video Reguler 4-35 menit))...",
     "[09:01:28 WIB] Raka mengunduh & menyusun Sub Indo untuk '\"J'ai vu des bébés morts\" : cette médeci...'",
     "[09:01:26 WIB] Raka mengaudit hak cipta kandidat #1: '\"J'ai vu des bébés morts\" : cette médecin ...'",
     "[09:01:25 WIB] Nara mengunci 11 kandidat Drama AI Panjang (Video Reguler 4-35 menit) dan menyerahkan ke Raka.",
@@ -95,8 +96,7 @@
     "[06:37:40 WIB] Raka mengunduh kandidat #15: 'They Slammed the Bride's Face Into a 6-Tier C...'",
     "[06:37:40 WIB] Kandidat #14 dilewati (ERROR: [youtube] hm_s9aKBKek: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
     "[06:37:39 WIB] Raka mengunduh kandidat #14: 'AI-generated 'micro-dramas' on Chinese social...'",
-    "[06:37:39 WIB] Kandidat #13 dilewati (ERROR: [youtube] 1vjshE0Eww4: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:38 WIB] Raka mengunduh kandidat #13: '💔He Faked a Car Crash to Make My Best Friend ...'"
+    "[06:37:39 WIB] Kandidat #13 dilewati (ERROR: [youtube] 1vjshE0Eww4: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -110,15 +110,15 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Working",
-      "bubble": "Mengunduh kandidat #1 & meracik Sub Indo..."
+      "status": "Standby",
+      "bubble": "Lolos audit & Sub Indo siap"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
-      "status": "Standby",
-      "bubble": "Selesai unggah (Aman & Publik)"
+      "status": "Working",
+      "bubble": "Mengunggah ke Video Reguler..."
     },
     "kira": {
       "name": "Kira",
