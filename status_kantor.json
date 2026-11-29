@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 09:19:28 WIB",
-  "active_work": 1,
+  "last_updated": "2026-11-29 09:19:30 WIB",
+  "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -49,6 +49,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=4VE8fySnLgU"
   },
   "logs": [
+    "[09:19:30 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[09:19:28 WIB] Sari menerbitkan Drama AI Panjang (Video Reguler 4-35 menit): https://www.youtube.com/watch?v=4VE8fySnLgU [Aman & Publik]",
     "[09:19:18 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (Video Reguler 4-35 menit))...",
     "[09:16:03 WIB] Raka mengunduh & menyusun Sub Indo untuk 'My Mafia Fiancé Forgot Our Love - Full D...'",
@@ -77,8 +78,7 @@
     "[08:20:50 WIB] Sari menerbitkan drama: https://youtu.be/OoAx2IFaCkQ [Aman & Publik]",
     "[08:20:36 WIB] Raka menyusun takarir Bahasa Indonesia otomatis (0 token)...",
     "[08:20:25 WIB] Raka mengaudit hak cipta kandidat #1: 'WAVEBORN | Episode 3: The Survivor | Cinem...'",
-    "[08:20:25 WIB] Nara mengunci 15 kandidat drama AI dan menyerahkan ke Raka untuk audit hak cipta.",
-    "[08:20:24 WIB] Nara memindai kueri drama AI #1: 'AI micro drama'..."
+    "[08:20:25 WIB] Nara mengunci 15 kandidat drama AI dan menyerahkan ke Raka untuk audit hak cipta."
   ],
   "crew": {
     "nara": {
@@ -114,7 +114,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi Drama AI Panjang (Video Reguler 4-35 menit)"
+      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
     }
   },
   "published_history": [
