@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 14:12:07 WIB",
+  "last_updated": "2026-11-29 14:12:15 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -19,41 +19,51 @@
       "id": "Wzgjug1foF0",
       "title": "Billionaire Reincarnation: Once Mocked for Faking Wealth, Now the King of Investment! #cdrama",
       "url": "https://www.youtube.com/watch?v=Wzgjug1foF0",
-      "views": 1649887,
+      "views": 1649908,
       "duration": 5282,
       "is_short": false,
-      "engagement_score": 1649887,
-      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,649,887 views)"
+      "engagement_score": 1649908,
+      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,649,908 views)"
     },
     {
       "id": "5jV3TRwXBZ4",
       "title": "SANG PERINTIS MILIARDER S3 Dubbing INDO FULL EPISODE.",
       "url": "https://www.youtube.com/watch?v=5jV3TRwXBZ4",
-      "views": 508372,
+      "views": 508393,
       "duration": 7882,
       "is_short": false,
-      "engagement_score": 508372,
-      "dub_type": "Micro-Drama (2 jam 11 mnt • 508,372 views)"
+      "engagement_score": 508393,
+      "dub_type": "Micro-Drama (2 jam 11 mnt • 508,393 views)"
     },
     {
-      "id": "a-GCuE-Skyw",
-      "title": "The Billionaire Pioneer Season 3 Indonesian Dub",
-      "url": "https://www.youtube.com/watch?v=a-GCuE-Skyw",
-      "views": 43907,
-      "duration": 3367,
+      "id": "dm_xaai2ms",
+      "title": "My Dad Is Poseidon 35 Eps | Full Movie Drama #GoldReelTV",
+      "url": "https://www.dailymotion.com/video/xaai2ms",
+      "views": 227687,
+      "duration": 7374,
       "is_short": false,
-      "engagement_score": 43907,
-      "dub_type": "Micro-Drama (56.1 mnt • 43,907 views)"
+      "engagement_score": 234740,
+      "dub_type": "Micro-Drama (2 jam 2 mnt • 227,687 views)"
     },
     {
-      "id": "2KsepTJlIw4",
-      "title": "FULL HD | SUB INDO SANG PERINTIS MILIARDER SEASON 4",
-      "url": "https://www.youtube.com/watch?v=2KsepTJlIw4",
-      "views": 24148,
-      "duration": 8029,
+      "id": "dm_xbt85ta",
+      "title": "Sold to the Alpha Who Swore to Kill Me (Full Episodes) - Short Drama",
+      "url": "https://www.dailymotion.com/video/xbt85ta",
+      "views": 96080,
+      "duration": 3670,
       "is_short": false,
-      "engagement_score": 24148,
-      "dub_type": "Micro-Drama (2 jam 13 mnt • 24,148 views)"
+      "engagement_score": 124070,
+      "dub_type": "Micro-Drama (1 jam 1 mnt • 96,080 views)"
+    },
+    {
+      "id": "dm_xb3lcfi",
+      "title": "i spoke baby dragon and won everyone over_full ep",
+      "url": "https://www.dailymotion.com/video/xb3lcfi",
+      "views": 105079,
+      "duration": 1565,
+      "is_short": false,
+      "engagement_score": 111843,
+      "dub_type": "Micro-Drama (26.1 mnt • 105,079 views)"
     }
   ],
   "latest_seo": {
@@ -61,6 +71,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[14:12:15 WIB] Nara mengunci 24 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
+    "[14:12:09 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[14:12:07 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[14:06:49 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[14:06:49 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya...",
@@ -88,9 +100,7 @@
     "[13:57:25 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[13:57:23 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[13:57:23 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
-    "[13:57:22 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
-    "[13:57:20 WIB] Nara mengunci 4 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
-    "[13:57:17 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'..."
+    "[13:57:22 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'"
   ],
   "crew": {
     "nara": {
@@ -98,7 +108,7 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Standby",
-      "bubble": "Mengunci 4 kandidat Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Mengunci 24 kandidat Drama Panjang (4 menit - 3 Jam)"
     },
     "raka": {
       "name": "Raka",
@@ -126,7 +136,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
+      "bubble": "Mengawasi produksi Drama Panjang (4 menit - 3 Jam)"
     }
   },
   "published_history": [
