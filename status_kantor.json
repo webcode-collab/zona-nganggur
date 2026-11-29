@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 13:46:23 WIB",
-  "active_work": 0,
+  "last_updated": "2026-11-29 13:57:15 WIB",
+  "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -71,6 +71,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[13:57:15 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[13:46:23 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[13:46:22 WIB] Kandidat #5 dilewati (ERROR: [youtube] wJPuSQY-rx8: Requested format is not available. Use --list), lanjut berikutnya...",
     "[13:46:19 WIB] Raka mengaudit kandidat #5 (2 jam 16 mnt): 'FULL EPISODE: SANG PERINTIS MILIARDER S4...'",
@@ -99,8 +100,7 @@
     "[13:26:10 WIB] Kandidat #5 dilewati (ERROR: [youtube] _gjk67JU6os: Requested format is not available. Use --list), lanjut berikutnya...",
     "[13:26:07 WIB] Raka mengaudit kandidat #5 (1 jam 4 mnt): 'Killed by His Rival, a Poor Delivery Guy...'",
     "[13:26:07 WIB] Kandidat #4 dilewati (ERROR: [youtube] luhn600uVvA: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:26:04 WIB] Raka mengaudit kandidat #4 (53.4 mnt): '【FULL】They Called Me Ugly, Until My True...'",
-    "[13:26:04 WIB] Kandidat #3 dilewati (ERROR: [youtube] gMhOg0Kswp4: Requested format is not available. Use --list), lanjut berikutnya..."
+    "[13:26:04 WIB] Raka mengaudit kandidat #4 (53.4 mnt): '【FULL】They Called Me Ugly, Until My True...'"
   ],
   "crew": {
     "nara": {
