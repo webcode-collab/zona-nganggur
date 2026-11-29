@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 00:00:45 WIB",
+  "last_updated": "2026-11-30 00:00:57 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[00:00:57 WIB] Raka mengunduh & menyusun Sub Indo untuk 'DUB✨She Hired Him as a Bodyguard—Unaware...'",
+    "[00:00:55 WIB] Raka mengaudit kandidat #15 (1 jam 1 mnt): 'DUB✨She Hired Him as a Bodyguard—Unaware...'",
+    "[00:00:55 WIB] Kandidat #14 dilewati (ERROR: [youtube] l5ICXoEffPs: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[00:00:45 WIB] Raka mengunduh & menyusun Sub Indo untuk 'She Married a Stranger to Please His Dau...'",
     "[00:00:43 WIB] Raka mengaudit kandidat #14 (1 jam 27 mnt): 'She Married a Stranger to Please His Dau...'",
     "[00:00:43 WIB] Kandidat #13 dilewati (ERROR: [youtube] 7_Q3btWe2pw: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
@@ -112,10 +115,7 @@
     "[23:59:00 WIB] Raka mengaudit kandidat #5 (16.0 mnt): 'She Was Humiliated at School—Then Her 8 ...'",
     "[23:59:00 WIB] Kandidat #4 dilewati (ERROR: [youtube] zViG3A8YHZo: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[23:58:51 WIB] Raka mengunduh & menyusun Sub Indo untuk 'My New Family Completely Changed Me… But...'",
-    "[23:58:50 WIB] Raka mengaudit kandidat #4 (40.2 mnt): 'My New Family Completely Changed Me… But...'",
-    "[23:58:50 WIB] Kandidat #3 dilewati (ERROR: [youtube] iqlSvK0sH60: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
-    "[23:58:39 WIB] Raka mengunduh & menyusun Sub Indo untuk '【FULL】Married Into a Wealthy Family by M...'",
-    "[23:58:37 WIB] Raka mengaudit kandidat #3 (1 jam 23 mnt): '【FULL】Married Into a Wealthy Family by M...'"
+    "[23:58:50 WIB] Raka mengaudit kandidat #4 (40.2 mnt): 'My New Family Completely Changed Me… But...'"
   ],
   "crew": {
     "nara": {
@@ -130,7 +130,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #14 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #15 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
