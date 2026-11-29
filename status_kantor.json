@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:16:12 WIB",
+  "last_updated": "2026-11-29 20:16:17 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -16,7 +16,8 @@
     "UgzAzi5RSfSh3biK0wp4AaABAg",
     "Ugw9te3nMOQIxzaYNZB4AaABAg",
     "UgwVQRTmfst9ek2lN_l4AaABAg",
-    "UgyUHTpD2wzqoXFzLkB4AaABAg"
+    "UgyUHTpD2wzqoXFzLkB4AaABAg",
+    "UgxQjY8F3M51l30v2EZ4AaABAg"
   ],
   "watchlist": [
     {
@@ -75,6 +76,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:16:14 WIB] Kira membalas komentar @bale-z3k8d: 'Siap Balez3k8d, makasih udah teliti nontonnya! Bak...'",
     "[20:16:12 WIB] Kandidat #10 dilewati (ERROR: [dailymotion] xaajldw: Not found.), lanjut berikutnya...",
     "[20:16:11 WIB] Raka mengaudit kandidat #10 (2 jam 2 mnt): 'My Dad Is Poseidon 35 Eps | Full Movie D...'",
     "[20:16:11 WIB] Kandidat #9 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
@@ -108,8 +110,7 @@
     "[20:08:13 WIB] Nara mencari kandidat unik (DRAMA PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[20:08:10 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[19:53:49 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
-    "[19:53:47 WIB] Raka mengaudit kandidat #3 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'",
-    "[19:53:47 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya..."
+    "[19:53:47 WIB] Raka mengaudit kandidat #3 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'"
   ],
   "crew": {
     "nara": {
@@ -138,7 +139,7 @@
       "role": "Community & Comment Specialist",
       "division": "Interaksi Penonton",
       "status": "Working",
-      "bubble": "Siaga 23 jam: Memeriksa komentar baru..."
+      "bubble": "Siaga 23 Jam • Baru balas 1 komen"
     },
     "damar": {
       "name": "Damar",
