@@ -1268,7 +1268,10 @@
         }).format(new Date())) % 24;
         isOfficeOpenNow = (jamWIB !== 5);
 
-        globalProjectBusy = (state.active_work === 1) && isOfficeOpenNow;
+        const kuotaBelumTuntas = state.daily_quota
+  ? ((state.daily_quota.long_count || 0) < 1 || (state.daily_quota.shorts_count || 0) < 1)
+  : true;
+globalProjectBusy = ((state.active_work === 1) || kuotaBelumTuntas) && isOfficeOpenNow;
         const badgeEl = document.getElementById('crew-active');
         badgeEl.className = isOfficeOpenNow ? 'badge green' : 'badge closed';
         badgeEl.innerText = isOfficeOpenNow
