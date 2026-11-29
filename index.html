@@ -743,42 +743,42 @@
       const rute = [];
 
       if (ag.inManagerRoom) {
-        // Keluar lewat pintu kaca ruang manajer (X=6.8, Z=2.2) menuju koridor utama (Z=0.8)
+        // Keluar lewat pintu kaca ruang manajer (X=6.8, Z=2.2) menuju koridor tengah (Z=0.0)
         rute.push(new THREE.Vector3(6.8, 0, 4.4));
         rute.push(new THREE.Vector3(6.8, 0, 2.2));
-        rute.push(new THREE.Vector3(6.8, 0, 0.8));
+        rute.push(new THREE.Vector3(6.8, 0, 0.0));
       } else {
         rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z));
         rute.push(new THREE.Vector3(ag.aisleX, 0, ag.corridorZ));
       }
 
       if (jenisTujuan === 'TOILET') {
-        // Toilet di sudut belakang-kanan (Pintu di X=9.95, Z=-3.7)
-        rute.push(new THREE.Vector3(7.6, 0, ag.corridorZ));
+        // Wajib lewat koridor tengah (Z=0.0) agar tidak menabrak kaca ruang Damar di Z=2.2..7.6
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
+        rute.push(new THREE.Vector3(7.6, 0, 0.0));
         rute.push(new THREE.Vector3(7.6, 0, -2.5));
         rute.push(new THREE.Vector3(9.95, 0, -2.5));
         rute.push(new THREE.Vector3(9.95, 0, -4.4));
         rute.push(new THREE.Vector3(11.2, 0, -5.6));
       } else if (jenisTujuan === 'COFFEE' || jenisTujuan === 'WATER_SNACK') {
-        // Pantry di belakang-tengah (X=5.8..7.6, Z=-6.0)
-        rute.push(new THREE.Vector3(7.2, 0, ag.corridorZ));
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
+        rute.push(new THREE.Vector3(7.2, 0, 0.0));
         rute.push(new THREE.Vector3(7.2, 0, -5.8));
         rute.push(tujuanAkhir.clone());
       } else if (jenisTujuan === 'LOUNGE_PHONE') {
-        rute.push(new THREE.Vector3(1.2, 0, ag.corridorZ));
+        rute.push(new THREE.Vector3(1.2, 0, 3.0));
         rute.push(new THREE.Vector3(1.2, 0, 4.5));
       } else if (jenisTujuan === 'MEETING_TABLE') {
-        rute.push(new THREE.Vector3(-6.2, 0, ag.corridorZ));
+        rute.push(new THREE.Vector3(-6.2, 0, 3.0));
         rute.push(new THREE.Vector3(-6.2, 0, 4.2));
       } else if (jenisTujuan === 'WINDOW_GAZE') {
         rute.push(new THREE.Vector3(-11.2, 0, ag.corridorZ));
         rute.push(new THREE.Vector3(-11.4, 0, -1.2));
       } else if (jenisTujuan === 'STRETCH') {
+        rute.length = 0;
         if (ag.inManagerRoom) {
-          rute.length = 0;
           rute.push(new THREE.Vector3(6.8, 0, 4.4));
         } else {
-          rute.length = 0;
           rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z - 0.15));
         }
       } else if (jenisTujuan === 'WHITEBOARD') {
@@ -803,12 +803,48 @@
         rute.push(new THREE.Vector3(-6.6, 0, 3.0));
         rute.push(new THREE.Vector3(-6.6, 0, 0.8));
       } else if (jenisTujuan === 'REPORT_MANAGER') {
-        // Masuk ruang kaca Damar lewat pintu di X=6.8, Z=2.2
-        rute.push(new THREE.Vector3(6.8, 0, ag.corridorZ));
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
+        rute.push(new THREE.Vector3(6.8, 0, 0.0));
         rute.push(new THREE.Vector3(6.8, 0, 2.2));
         rute.push(new THREE.Vector3(6.8, 0, 4.4));
       } else if (jenisTujuan === 'SUPERVISE') {
-        rute.push(new THREE.Vector3(-2.2, 0, 0.8));
+        rute.push(new THREE.Vector3(-2.2, 0, 0.0));
+      }
+
+      ag.waypoints = rute;
+    }
+
+    function buatRutePulang(ag, dariToilet = false) {
+      const rute = [];
+      if (dariToilet) {
+        rute.push(new THREE.Vector3(9.95, 0, -4.4));
+        rute.push(new THREE.Vector3(9.95, 0, -2.5));
+        rute.push(new THREE.Vector3(7.6, 0, -2.5));
+        rute.push(new THREE.Vector3(7.6, 0, 0.0));
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
+      } else if (ag.breakType === 'WHITEBOARD' || ag.breakType === 'CHECK_AC' || ag.breakType === 'COFFEE' || ag.breakType === 'WATER_SNACK') {
+        rute.push(new THREE.Vector3(ag.root.position.x, 0, 0.0));
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
+      } else if (ag.breakType === 'REPORT_MANAGER') {
+        rute.push(new THREE.Vector3(6.8, 0, 2.2));
+        rute.push(new THREE.Vector3(6.8, 0, 0.0));
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
+      } else if (ag.breakType !== 'STRETCH') {
+        const safeZ = (ag.root.position.z < 0.5) ? -1.4 : 3.0;
+        rute.push(new THREE.Vector3(ag.root.position.x, 0, safeZ));
+      }
+
+      if (ag.inManagerRoom) {
+        rute.push(new THREE.Vector3(6.8, 0, 0.0));
+        rute.push(new THREE.Vector3(6.8, 0, 2.2));
+        rute.push(new THREE.Vector3(6.8, 0, 4.4));
+        rute.push(ag.homePos.clone());
+      } else {
+        if (ag.breakType !== 'STRETCH') {
+          rute.push(new THREE.Vector3(ag.aisleX, 0, ag.corridorZ));
+          rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z));
+        }
+        rute.push(ag.homePos.clone());
       }
 
       ag.waypoints = rute;
