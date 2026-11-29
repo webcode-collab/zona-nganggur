@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 19:37:33 WIB",
+  "last_updated": "2026-11-29 19:37:46 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[19:37:46 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
+    "[19:37:44 WIB] Raka mengaudit kandidat #4 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'",
+    "[19:37:44 WIB] Kandidat #3 dilewati (ERROR: [youtube] rPVmwODEc4U: Sign in to confirm you’re not a bot. Use --cookies-from-browser o), lanjut berikutnya...",
     "[19:37:33 WIB] Raka mengunduh & menyusun Sub Indo untuk '【FULL】 LLahir Kembali Setelah Menang Lot...'",
     "[19:37:31 WIB] Raka mengaudit kandidat #3 (2 jam 36 mnt): '【FULL】 LLahir Kembali Setelah Menang Lot...'",
     "[19:37:31 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Sign in to confirm you’re not a bot. Use --cookies-from-browser o), lanjut berikutnya...",
@@ -101,10 +104,7 @@
     "[15:13:39 WIB] Raka mengaudit kandidat #5 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
     "[15:13:39 WIB] Kandidat #4 dilewati (ERROR: [youtube] a-GCuE-Skyw: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
     "[15:13:30 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Billionaire Pioneer Season 3 Indones...'",
-    "[15:13:29 WIB] Raka mengaudit kandidat #4 (56.1 mnt): 'The Billionaire Pioneer Season 3 Indones...'",
-    "[15:13:29 WIB] Kandidat #3 dilewati (ERROR: [youtube] rPVmwODEc4U: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
-    "[15:13:17 WIB] Raka mengunduh & menyusun Sub Indo untuk '【FULL】 LLahir Kembali Setelah Menang Lot...'",
-    "[15:13:16 WIB] Raka mengaudit kandidat #3 (2 jam 36 mnt): '【FULL】 LLahir Kembali Setelah Menang Lot...'"
+    "[15:13:29 WIB] Raka mengaudit kandidat #4 (56.1 mnt): 'The Billionaire Pioneer Season 3 Indones...'"
   ],
   "crew": {
     "nara": {
@@ -119,7 +119,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #3 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #4 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
