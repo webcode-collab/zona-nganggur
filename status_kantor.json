@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 14:15:52 WIB",
-  "active_work": 1,
+  "last_updated": "2026-11-29 14:15:54 WIB",
+  "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -72,6 +72,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=qDAO3uby4M4"
   },
   "logs": [
+    "[14:15:54 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[14:15:52 WIB] Sari menerbitkan Drama Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=qDAO3uby4M4 [Aman & Publik]",
     "[14:15:41 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[14:12:32 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
@@ -100,8 +101,7 @@
     "[14:06:28 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
     "[14:06:26 WIB] Nara mengunci 4 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[14:06:23 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
-    "[14:06:20 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
-    "[13:57:39 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos."
+    "[14:06:20 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas."
   ],
   "crew": {
     "nara": {
@@ -137,7 +137,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
     }
   },
   "published_history": [
