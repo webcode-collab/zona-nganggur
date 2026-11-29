@@ -2,14 +2,14 @@ name: Operasional Harian Kantor AI Zona Nganggur
 
 on:
   schedule:
-    # Berjalan setiap jam pada menit ke-5 (06:05 WIB s/d 21:05 WIB)
-    - cron: '5 23,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14 * * *'
+    # Berjalan 23 jam sehari pada menit ke-5 (06:05 WIB s/d 04:05 WIB, istirahat 05:00-06:00 WIB)
+    - cron: '5 23,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21 * * *'
   workflow_dispatch:
     inputs:
       keyword:
         description: 'Kata kunci drama viral'
         required: false
-        default: 'Sang Perintis Miliarder drama china ai'
+        default: 'Sang Perintis Miliarder '
       region_dub:
         description: 'Bahasa dubbing asli (china / america)'
         required: false
@@ -33,7 +33,9 @@ jobs:
       - name: Instal FFmpeg & Pustaka Produksi
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg nodejs
-          pip install --upgrade yt-dlp faster-whisper deep-translator moviepy google-api-python-client google-auth-oauthlib      - name: Jalankan Shift Karyawan AI
+          pip install --upgrade "yt-dlp[default]" faster-whisper deep-translator moviepy google-api-python-client google-auth-oauthlib
+
+      - name: Jalankan Shift Karyawan AI
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_COOKIES_TXT: ${{ secrets.YOUTUBE_COOKIES_TXT }}
