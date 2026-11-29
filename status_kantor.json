@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 09:01:25 WIB",
+  "last_updated": "2026-11-29 09:01:28 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -67,6 +67,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=OoAx2IFaCkQ"
   },
   "logs": [
+    "[09:01:28 WIB] Raka mengunduh & menyusun Sub Indo untuk '\"J'ai vu des bébés morts\" : cette médeci...'",
+    "[09:01:26 WIB] Raka mengaudit hak cipta kandidat #1: '\"J'ai vu des bébés morts\" : cette médecin ...'",
     "[09:01:25 WIB] Nara mengunci 11 kandidat Drama AI Panjang (Video Reguler 4-35 menit) dan menyerahkan ke Raka.",
     "[09:01:24 WIB] Nara memindai drama China & Barat AI (EPISODE PANJANG (4-35 mnt)) #4: 'realistic ai drama full episode'...",
     "[09:01:24 WIB] Nara memindai drama China & Barat AI (EPISODE PANJANG (4-35 mnt)) #3: 'kling ai realistic film full story'...",
@@ -94,9 +96,7 @@
     "[06:37:40 WIB] Kandidat #14 dilewati (ERROR: [youtube] hm_s9aKBKek: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
     "[06:37:39 WIB] Raka mengunduh kandidat #14: 'AI-generated 'micro-dramas' on Chinese social...'",
     "[06:37:39 WIB] Kandidat #13 dilewati (ERROR: [youtube] 1vjshE0Eww4: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:38 WIB] Raka mengunduh kandidat #13: '💔He Faked a Car Crash to Make My Best Friend ...'",
-    "[06:37:38 WIB] Kandidat #12 dilewati (ERROR: [youtube] dCw8bK6y3zo: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:37 WIB] Raka mengunduh kandidat #12: '💥He Saved His Childhood Friend, Not His Bride...'"
+    "[06:37:38 WIB] Raka mengunduh kandidat #13: '💔He Faked a Car Crash to Make My Best Friend ...'"
   ],
   "crew": {
     "nara": {
@@ -110,8 +110,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Standby",
-      "bubble": "Lolos audit & Sub Indo siap"
+      "status": "Working",
+      "bubble": "Mengunduh kandidat #1 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
