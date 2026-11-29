@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 13:17:44 WIB",
-  "active_work": 0,
+  "last_updated": "2026-11-29 13:21:42 WIB",
+  "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -71,6 +71,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[13:21:42 WIB] Shift kantor dimulai — seluruh tim AI aktif.",
     "[13:17:44 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[13:17:43 WIB] Kandidat #7 dilewati (ERROR: [youtube] KbbMp5C_KLc: Requested format is not available. Use --list), lanjut berikutnya...",
     "[13:17:41 WIB] Raka mengaudit kandidat #7 (7.0 mnt): 'Making Hollywood-Level Scenes Using AI (...'",
@@ -99,8 +100,7 @@
     "[10:24:47 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Forced to be Helen of Troy: Full Drama...'",
     "[10:24:45 WIB] Raka mengaudit kandidat #1 (1 jam 18 mnt): 'Forced to be Helen of Troy: Full Drama...'",
     "[10:24:43 WIB] Nara mengunci 5 kandidat drama AI China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
-    "[10:24:43 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #7: 'ai short drama full movie'...",
-    "[10:24:42 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #6: 'western realistic ai movie full'..."
+    "[10:24:43 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #7: 'ai short drama full movie'..."
   ],
   "crew": {
     "nara": {
