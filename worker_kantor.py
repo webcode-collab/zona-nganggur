@@ -18,7 +18,6 @@ STATE_FILE = "status_kantor.json"
 TEMP_DIR = "temp_produksi"
 COOKIES_FILE = "yt_cookies.txt"
 
-# Penanda bonus jika kreator mencantumkan alat/label AI (tidak lagi wajib di judul)
 PENANDA_BONUS_AI = [
     "ai drama", "ai short drama", "ai micro drama", "ai movie", "ai film",
     "ai animation", "aidrama", "aivideo", "ai generated", "made with ai",
@@ -26,7 +25,6 @@ PENANDA_BONUS_AI = [
     "midjourney", "realistic ai", "ai短剧", "ai微短剧", "ai漫剧", "写实ai"
 ]
 
-# Tetap blokir platform TV/OTT resmi ber-Content ID ketat dan bahasa asing selain China/Inggris
 BLACKLIST_OTT_DAN_ASING = [
     "behind the scenes", "bts", "netflix", "wetv", "iqiyi",
     "youku", "tencent video", "mango tv", "viki", "dramabox", "reelshort",
@@ -37,7 +35,6 @@ BLACKLIST_OTT_DAN_ASING = [
     "hindi", "urdu", "tamil", "telugu", "arabic", "français", "francais", "português"
 ]
 
-# Durasi target: Shorts (30 dtk - 2.8 mnt) | Drama Panjang (4 mnt - 3 JAM / 10.800 dtk)
 DURASI_SHORTS_MIN = 30
 DURASI_SHORTS_MAX = 170
 DURASI_PANJANG_MIN = 240
@@ -584,17 +581,18 @@ def jalankan_shift_kantor():
     sekarang = waktu_wib()
     jam = sekarang.hour
 
-    if jam < 6 or jam >= 21:
+    # Jam kerja 23 jam: aktif pukul 06:00 - 04:59 WIB, tutup istirahat pukul 05:00 - 05:59 WIB
+    if jam == 5:
         state["office_open"] = False
         state["active_work"] = 0
         for k in state["crew"]:
-            set_staf(state, k, "Off-Duty", "Kantor tutup (21:00 - 06:00 WIB)")
-        tambah_log(state, "Kantor tutup (di luar jam kerja 06:00-21:00 WIB). Seluruh tim beristirahat.", sync_github=True)
+            set_staf(state, k, "Off-Duty", "Istirahat kantor (05:00 - 06:00 WIB)")
+        tambah_log(state, "Kantor tutup istirahat (05:00-06:00 WIB). Jam operasional 23 jam akan lanjut pukul 06:00 WIB.", sync_github=True)
         return
 
     state["office_open"] = True
     state["active_work"] = 1
-    tambah_log(state, "Shift kantor dimulai — seluruh tim AI aktif.", sync_github=True)
+    tambah_log(state, "Shift kantor 23 jam aktif — seluruh tim AI bertugas.", sync_github=True)
 
     youtube = get_youtube_service()
     if not youtube:
@@ -609,8 +607,9 @@ def jalankan_shift_kantor():
     total_balasan, laporan_klaim_kira = jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state)
 
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    is_slot_panjang = (jam in [7, 15]) or (event_name == "workflow_dispatch")
-    is_slot_shorts = (jam in [11, 19]) and not is_slot_panjang
+    # Jadwal produksi diperluas mengikuti jam kerja 23 jam (06:00 - 04:59 WIB)
+    is_slot_panjang = (jam in [7, 15, 23, 3]) or (event_name == "workflow_dispatch")
+    is_slot_shorts = (jam in [11, 19, 1]) and not is_slot_panjang
 
     laporan_video = "Tidak ada jadwal unggah video pada jam ini (Fokus audit keamanan & interaksi)."
 
