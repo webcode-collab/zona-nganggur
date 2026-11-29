@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 15:15:25 WIB",
-  "active_work": 0,
+  "last_updated": "2026-11-29 19:37:00 WIB",
+  "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -73,6 +73,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[19:37:00 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[15:15:25 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[15:15:23 WIB] Sari menerbitkan Drama Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=ZRTXPP4XS4M [Aman & Publik]",
     "[15:15:14 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
@@ -101,8 +102,7 @@
     "[15:12:51 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[14:06:49 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[14:06:49 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[14:06:45 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
-    "[14:06:43 WIB] Raka mengaudit kandidat #4 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'"
+    "[14:06:45 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'"
   ],
   "crew": {
     "nara": {
