@@ -61,9 +61,9 @@ def load_state():
         "latest_seo": {},
         "logs": [],
         "crew": {
-            "nara": {"name": "Nara", "role": "AI Drama & Copyright Scout", "division": "Riset & Kurasi AI", "status": "Standby", "bubble": "Siap berburu drama AI"},
-            "raka": {"name": "Raka", "role": "Copyright Audit & Sub ID", "division": "Produksi Media AI", "status": "Standby", "bubble": "Siap audit & sub Indo"},
-            "sari": {"name": "Sari", "role": "YouTube SEO & Compliance", "division": "Distribusi & Cek Status", "status": "Standby", "bubble": "Siap unggah aman hak cipta"},
+            "nara": {"name": "Nara", "role": "AI Drama & Copyright Scout", "division": "Riset Long-Form & Shorts", "status": "Standby", "bubble": "Siap berburu drama AI"},
+            "raka": {"name": "Raka", "role": "Copyright Audit & Batch Sub ID", "division": "Produksi Media AI", "status": "Standby", "bubble": "Siap audit & sub Indo cepat"},
+            "sari": {"name": "Sari", "role": "YouTube SEO & Shorts Router", "division": "Distribusi & Cek Status", "status": "Standby", "bubble": "Siap publikasi reguler & Shorts"},
             "kira": {"name": "Kira", "role": "Community & Claim Monitor", "division": "Interaksi & Laporan Klaim", "status": "Standby", "bubble": "Memantau komentar & klaim"},
             "damar": {"name": "Damar", "role": "Head of Production & Auditor", "division": "Audit Takedown & Laporan", "status": "Monitoring", "bubble": "Mengawasi keamanan channel"}
         }
@@ -110,11 +110,9 @@ def get_youtube_service():
 
 def evaluasi_kandidat_ai(judul, deskripsi="", tags=None, uploader="", dari_kueri_ai=False):
     gabungan = f"{judul} {deskripsi} {' '.join(tags or [])} {uploader}".lower()
-    # 1. Tolak keras jika ada jejak studio TV komersial atau pemeran manusia
     if any(b in gabungan for b in BLACKLIST_MANUSIA_TV_COPYRIGHT):
         return False, 0
 
-    # 2. Hitung skor sinyal AI dari channel, hashtag deskripsi, atau hasil kueri khusus AI
     skor_ai = 0
     if dari_kueri_ai:
         skor_ai += 1
@@ -130,26 +128,28 @@ def format_srt_time(detik):
     h, m = divmod(m, 60)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
-def buat_subtitel_indo_nol_token(video_path, srt_path):
+def buat_subtitel_indo_cepat(video_path, srt_path):
     from faster_whisper import WhisperModel
     model = WhisperModel("tiny", device="cpu", compute_type="int8")
-    segments, _ = model.transcribe(video_path, beam_size=3)
+    segments, _ = model.transcribe(video_path, beam_size=1, vad_filter=True)
+    daftar_segmen = [(seg.start, seg.end, seg.text.strip()) for seg in segments if seg.text.strip()]
+    print(f"Raka menyelesaikan transkripsi suara ({len(daftar_segmen)} baris dialog), mulai menerjemahkan massal...", flush=True)
+
     translator = GoogleTranslator(source="auto", target="id")
+    hasil_terjemahan = []
+    ukuran_batch = 25
+
+    for i in range(0, len(daftar_segmen), ukuran_batch):
+        potongan = [item[2] for item in daftar_segmen[i:i + ukuran_batch]]
+        try:
+            terjemah_batch = translator.translate_batch(potongan)
+        except Exception:
+            terjemah_batch = potongan
+        hasil_terjemahan.extend(terjemah_batch)
 
     with open(srt_path, "w", encoding="utf-8") as f:
-        idx = 1
-        for seg in segments:
-            teks_asli = seg.text.strip()
-            if not teks_asli:
-                continue
-            try:
-                teks_id = translator.translate(teks_asli)
-            except Exception:
-                teks_id = teks_asli
-            f.write(f"{idx}\n{format_srt_time(seg.start)} --> {format_srt_time(seg.end)}\n{teks_id}\n\n")
-            if idx % 20 == 0:
-                print(f"Raka menerjemahkan takarir baris ke-{idx}...", flush=True)
-            idx += 1
+        for idx, ((mulai, selesai, _), teks_id) in enumerate(zip(daftar_segmen, hasil_terjemahan), start=1):
+            f.write(f"{idx}\n{format_srt_time(mulai)} --> {format_srt_time(selesai)}\n{teks_id or ''}\n\n")
 
 def susun_balasan_kontekstual_kira(nama_penonton, komentar_asli, judul_video):
     teks = komentar_asli.lower().strip()
@@ -278,11 +278,19 @@ def audit_takedown_damar(youtube, state):
 
     return peringatan_baru
 
-def cari_kandidat_ai_dailymotion(kueri, uploaded_ids):
+def durasi_sesuai_target(dur, mode_shorts):
+    if mode_shorts:
+        # Shorts YouTube: 30 detik s/d 170 detik (< 3 menit)
+        return 30 <= dur <= 170
+    else:
+        # Video Reguler Panjang: 4 menit (240 detik) s/d 35 menit (2100 detik)
+        return 240 <= dur <= 2100
+
+def cari_kandidat_ai_dailymotion(kueri, uploaded_ids, mode_shorts):
     hasil = []
     try:
         q = urllib.parse.quote(kueri)
-        api_url = f"https://api.dailymotion.com/videos?search={q}&fields=id,title,description,tags,duration,views_total,url,owner.screenname&limit=20&sort=relevance"
+        api_url = f"https://api.dailymotion.com/videos?search={q}&fields=id,title,description,tags,duration,views_total,url,owner.screenname&limit=25&sort=relevance"
         req = urllib.request.Request(api_url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
@@ -291,7 +299,7 @@ def cari_kandidat_ai_dailymotion(kueri, uploaded_ids):
                 if vid_id in uploaded_ids:
                     continue
                 dur = v.get("duration") or 0
-                if dur < 60 or dur > 720:
+                if not durasi_sesuai_target(dur, mode_shorts):
                     continue
                 judul = v.get("title") or ""
                 desk = v.get("description") or ""
@@ -303,41 +311,54 @@ def cari_kandidat_ai_dailymotion(kueri, uploaded_ids):
                     continue
 
                 views = v.get("views_total") or 1000
+                menit = round(dur / 60, 1)
                 hasil.append({
                     "id": vid_id,
                     "title": judul,
                     "url": v.get("url") or f"https://www.dailymotion.com/video/{v['id']}",
                     "views": views,
                     "duration": dur,
+                    "is_short": mode_shorts,
                     "engagement_score": int(views * (1.5 if skor_ai >= 3 else 1.1)),
-                    "dub_type": "AI Drama (Channel/Tag AI Verified)" if skor_ai >= 3 else "AI Micro-Drama Story"
+                    "dub_type": f"AI {'Shorts' if mode_shorts else 'Full Episode'} ({menit} mnt)"
                 })
     except Exception as e:
         print("Info Dailymotion AI Search:", repr(e), flush=True)
     return hasil
 
-def riset_drama_ai_nara(state, target_kw_manual, punya_cookies):
-    kueri_ai = [
-        "AI short drama",
-        "AI chinese drama",
-        "AI micro drama",
-        "AI animation story",
-        "AI manhua drama",
-        "AI短剧",
-        "AI漫剧",
-        "drama china AI"
-    ]
+def riset_drama_ai_nara(state, target_kw_manual, punya_cookies, mode_shorts):
+    if mode_shorts:
+        kueri_ai = [
+            "AI short drama clip",
+            "AI animation story short",
+            "AI vertical drama",
+            "Sora AI short story",
+            "Kling AI short drama"
+        ]
+    else:
+        kueri_ai = [
+            "AI short drama full episode",
+            "AI chinese drama full",
+            "AI micro drama full movie",
+            "AI animation story full",
+            "AI manhua drama full",
+            "AI短剧 全集",
+            "AI漫剧 完整版",
+            "drama china AI full"
+        ]
+
     if target_kw_manual and target_kw_manual != "Sang Perintis Miliarder drama china ai":
         kueri_ai.insert(0, target_kw_manual)
     else:
         random.shuffle(kueri_ai)
 
     kandidat = []
+    label_mode = "SHORTS (<3 mnt)" if mode_shorts else "EPISODE PANJANG (4-35 mnt)"
 
     if punya_cookies:
         for percobaan, kueri in enumerate(kueri_ai[:3], start=1):
-            set_staf(state, "nara", "Working", f"Riset AI YouTube #{percobaan}: '{kueri}'...")
-            tambah_log(state, f"Nara memindai kueri drama AI di YouTube #{percobaan}: '{kueri}'...")
+            set_staf(state, "nara", "Working", f"Riset {label_mode} YT #{percobaan}...")
+            tambah_log(state, f"Nara memindai drama AI {label_mode} di YouTube #{percobaan}: '{kueri}'...")
             ydl_opts = {"quiet": True, "no_warnings": True, "skip_download": True, "ignoreerrors": True, "extract_flat": "in_playlist"}
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 info = ydl.extract_info(f"ytsearch20:{kueri}", download=False)
@@ -345,7 +366,7 @@ def riset_drama_ai_nara(state, target_kw_manual, punya_cookies):
                     if not e or not e.get("id") or e["id"] in state["uploaded_ids"] or e.get("is_live"):
                         continue
                     dur = e.get("duration") or 0
-                    if dur > 0 and (dur < 60 or dur > 720):
+                    if dur > 0 and not durasi_sesuai_target(dur, mode_shorts):
                         continue
                     judul = e.get("title") or ""
                     desk = e.get("description") or ""
@@ -354,22 +375,24 @@ def riset_drama_ai_nara(state, target_kw_manual, punya_cookies):
                     if not lolos:
                         continue
                     views = e.get("view_count") or 5000
+                    menit = round(dur / 60, 1) if dur else 0
                     kandidat.append({
                         "id": e["id"],
                         "title": judul,
                         "url": f"https://www.youtube.com/watch?v={e['id']}",
                         "views": views,
                         "duration": dur,
+                        "is_short": mode_shorts,
                         "engagement_score": int(views * (1.5 if skor_ai >= 3 else 1.1)),
-                        "dub_type": "AI Drama (Channel/Tag AI Verified)" if skor_ai >= 3 else "AI Micro-Drama Story"
+                        "dub_type": f"AI {'Shorts' if mode_shorts else 'Full Episode'} ({menit} mnt)"
                     })
             if len(kandidat) >= 5:
                 break
 
     for percobaan, kueri in enumerate(kueri_ai, start=1):
-        set_staf(state, "nara", "Working", f"Riset AI Cloud #{percobaan}: '{kueri}'...")
-        tambah_log(state, f"Nara memindai kueri drama AI #{percobaan}: '{kueri}'...")
-        dm_list = cari_kandidat_ai_dailymotion(kueri, state["uploaded_ids"])
+        set_staf(state, "nara", "Working", f"Riset {label_mode} Cloud #{percobaan}...")
+        tambah_log(state, f"Nara memindai drama AI {label_mode} #{percobaan}: '{kueri}'...")
+        dm_list = cari_kandidat_ai_dailymotion(kueri, state["uploaded_ids"], mode_shorts)
         for item in dm_list:
             if not any(k["id"] == item["id"] for k in kandidat):
                 kandidat.append(item)
@@ -379,14 +402,17 @@ def riset_drama_ai_nara(state, target_kw_manual, punya_cookies):
     kandidat.sort(key=lambda x: x["engagement_score"], reverse=True)
     return kandidat
 
-def audit_copyright_raka(info_dict):
+def audit_copyright_raka(info_dict, mode_shorts):
     if info_dict.get("track") or info_dict.get("artist") or info_dict.get("album"):
         return False, "Terdeteksi metadata rekaman musik komersial berhak cipta"
     uploader = str(info_dict.get("uploader") or info_dict.get("channel") or "").lower()
     if any(st in uploader for st in ["official", "records", "music", "entertainment", "tv", "wetv", "iqiyi", "tencent"]):
         if "ai" not in uploader and "漫" not in uploader:
             return False, f"Channel sumber terindikasi studio TV/label resmi ({uploader})"
-    return True, "Lolos audit AI & bebas klaim metadata"
+    dur_asli = info_dict.get("duration") or 0
+    if dur_asli > 0 and not durasi_sesuai_target(dur_asli, mode_shorts):
+        return False, f"Durasi aktual ({dur_asli} dtk) tidak sesuai slot {'Shorts' if mode_shorts else 'Drama Panjang'}"
+    return True, "Lolos audit AI, durasi & bebas klaim metadata"
 
 def jalankan_shift_kantor():
     state = load_state()
@@ -418,23 +444,28 @@ def jalankan_shift_kantor():
     total_balasan, laporan_klaim_kira = jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state)
 
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    is_slot_produksi = (jam in [7, 15]) or (event_name == "workflow_dispatch")
+    # Slot Drama AI Panjang (Video Reguler): jam 07:05, 15:05, atau saat dijalankan manual
+    is_slot_panjang = (jam in [7, 15]) or (event_name == "workflow_dispatch")
+    # Slot Drama AI Pendek (YouTube Shorts): jam 11:05 dan 19:05 WIB
+    is_slot_shorts = (jam in [11, 19]) and not is_slot_panjang
 
     laporan_video = "Tidak ada jadwal unggah video pada jam ini (Fokus audit keamanan & interaksi)."
 
-    if is_slot_produksi:
+    if is_slot_panjang or is_slot_shorts:
+        mode_shorts = is_slot_shorts
         target_kw = os.environ.get("TARGET_KEYWORD", "").strip()
+        jenis_tayangan = "YouTube Shorts (<3 menit)" if mode_shorts else "Drama AI Panjang (Video Reguler 4-35 menit)"
 
-        set_staf(state, "damar", "Monitoring", "Mengawasi filter drama AI & audit hak cipta")
-        kandidat = riset_drama_ai_nara(state, target_kw, bool(cookies_path))
+        set_staf(state, "damar", "Monitoring", f"Mengawasi produksi {jenis_tayangan}")
+        kandidat = riset_drama_ai_nara(state, target_kw, bool(cookies_path), mode_shorts)
 
         if not kandidat:
-            set_staf(state, "nara", "Standby", "Belum ditemukan drama AI baru yang lolos filter")
-            tambah_log(state, "Nara tidak menemukan drama AI baru yang lolos filter hak cipta.")
+            set_staf(state, "nara", "Standby", f"Belum ada kandidat {jenis_tayangan}")
+            tambah_log(state, f"Nara belum menemukan kandidat baru untuk {jenis_tayangan}.")
         else:
             state["watchlist"] = kandidat[:5]
-            set_staf(state, "nara", "Standby", f"Mengunci {len(kandidat)} drama AI pilihan")
-            tambah_log(state, f"Nara mengunci {len(kandidat)} kandidat drama AI dan menyerahkan ke Raka untuk audit hak cipta.")
+            set_staf(state, "nara", "Standby", f"Mengunci {len(kandidat)} kandidat {jenis_tayangan}")
+            tambah_log(state, f"Nara mengunci {len(kandidat)} kandidat {jenis_tayangan} dan menyerahkan ke Raka.")
 
             os.makedirs(TEMP_DIR, exist_ok=True)
             berhasil_produksi = False
@@ -444,8 +475,8 @@ def jalankan_shift_kantor():
                 srt_path = os.path.join(TEMP_DIR, f"{terpilih['id']}_id.srt")
 
                 try:
-                    set_staf(state, "raka", "Working", f"Audit hak cipta & metadata kandidat #{urutan}...")
-                    tambah_log(state, f"Raka mengaudit hak cipta kandidat #{urutan}: '{terpilih['title'][:42]}...'")
+                    set_staf(state, "raka", "Working", f"Audit hak cipta & durasi kandidat #{urutan}...")
+                    tambah_log(state, f"Raka mengaudit kandidat #{urutan}: '{terpilih['title'][:42]}...'")
 
                     ydl_check_opts = {"quiet": True, "no_warnings": True, "skip_download": True}
                     if cookies_path and "youtube.com" in terpilih["url"]:
@@ -453,11 +484,11 @@ def jalankan_shift_kantor():
 
                     with yt_dlp.YoutubeDL(ydl_check_opts) as ydl_chk:
                         meta_lengkap = ydl_chk.extract_info(terpilih["url"], download=False)
-                        lolos_hak_cipta, alasan_audit = audit_copyright_raka(meta_lengkap or {})
+                        lolos_hak_cipta, alasan_audit = audit_copyright_raka(meta_lengkap or {}, mode_shorts)
                         if not lolos_hak_cipta:
                             raise RuntimeError(f"Ditolak audit Raka: {alasan_audit}")
 
-                    set_staf(state, "raka", "Working", f"Mengunduh drama AI #{urutan} & meracik Sub Indo...")
+                    set_staf(state, "raka", "Working", f"Mengunduh kandidat #{urutan} & Sub Indo cepat...")
                     ydl_dl_opts = {
                         "format": "best[height<=720][ext=mp4]/bestvideo[height<=720]+bestaudio/best",
                         "outtmpl": video_path,
@@ -476,21 +507,30 @@ def jalankan_shift_kantor():
                     if not os.path.exists(video_path):
                         raise RuntimeError("File video gagal tersimpan setelah unduhan.")
 
-                    tambah_log(state, "Raka menyusun takarir Bahasa Indonesia otomatis (0 token)...")
-                    buat_subtitel_indo_nol_token(video_path, srt_path)
+                    tambah_log(state, "Raka menyusun takarir Bahasa Indonesia massal (0 token)...")
+                    buat_subtitel_indo_cepat(video_path, srt_path)
                     set_staf(state, "raka", "Standby", "Lolos audit & Sub Indo siap")
 
-                    # Sari: Judul clickbait cerita alami (tanpa memaksa kata 'AI' di judul) + label sintetis di balik layar
-                    set_staf(state, "sari", "Working", "Mengunggah drama & mengecek status hak cipta...")
-                    judul_bersih = terpilih["title"][:65]
-                    judul_seo = f"{judul_bersih} | Drama Pendek Sub Indo"
-                    deskripsi_seo = (
-                        f"Nonton {judul_bersih} dengan terjemahan Subtitle Bahasa Indonesia.\n"
-                        f"Tayangan drama visual berbasis kecerdasan buatan yang dikurasi dengan takarir Bahasa Indonesia.\n\n"
-                        f"Diproduksi otomatis oleh Studio Zona Nganggur.\n"
-                        f"#DramaPendek #ShortDrama #SubIndo #DramaChina #AlurCerita"
-                    )
-                    tags_seo = ["Drama Pendek", "Short Drama", "Sub Indo", "Drama China", "Alur Cerita Drama", "Drama Romantis"]
+                    # Sari: Mengarahkan ke Video Reguler (Panjang) atau Shorts (< 3 menit)
+                    set_staf(state, "sari", "Working", f"Mengunggah ke {'Shorts' if mode_shorts else 'Video Reguler'}...")
+                    judul_bersih = terpilih["title"][:62]
+
+                    if mode_shorts:
+                        judul_seo = f"{judul_bersih} | Sub Indo #Shorts"
+                        deskripsi_seo = (
+                            f"{judul_bersih} (Subtitle Bahasa Indonesia)\n\n"
+                            f"#Shorts #DramaPendek #ShortDrama #SubIndo #AlurCerita"
+                        )
+                        tags_seo = ["Shorts", "Drama Pendek", "Short Drama", "Sub Indo", "Alur Cerita"]
+                    else:
+                        judul_seo = f"{judul_bersih} | Drama Pendek Full Episode Sub Indo"
+                        deskripsi_seo = (
+                            f"Nonton {judul_bersih} — Full Episode dengan terjemahan Subtitle Bahasa Indonesia.\n"
+                            f"Tayangan drama visual berbasis kecerdasan buatan yang dikurasi dengan takarir Bahasa Indonesia.\n\n"
+                            f"Diproduksi otomatis oleh Studio Zona Nganggur.\n"
+                            f"#DramaPendek #ShortDrama #FullEpisode #SubIndo #DramaChina #AlurCerita"
+                        )
+                        tags_seo = ["Drama Pendek", "Full Episode", "Short Drama", "Sub Indo", "Drama China", "Alur Cerita Drama"]
 
                     body_upload = {
                         "snippet": {
@@ -530,18 +570,20 @@ def jalankan_shift_kantor():
                     state["published_history"].append({
                         "yt_id": yt_new_id,
                         "title": judul_seo,
+                        "format": "Shorts" if mode_shorts else "Video Panjang",
                         "published_at": sekarang.strftime("%Y-%m-%d %H:%M WIB"),
                         "expected_public": True
                     })
                     state["published_history"] = state["published_history"][-50:]
 
+                    link_hasil = f"https://www.youtube.com/shorts/{yt_new_id}" if mode_shorts else f"https://www.youtube.com/watch?v={yt_new_id}"
                     state["latest_seo"] = {
                         "youtube_title": judul_seo,
-                        "youtube_url": f"https://www.youtube.com/watch?v={yt_new_id}"
+                        "youtube_url": link_hasil
                     }
-                    set_staf(state, "sari", "Standby", f"Selesai unggah ({status_tayang})")
-                    tambah_log(state, f"Sari menerbitkan drama: https://youtu.be/{yt_new_id} [{status_tayang}]")
-                    laporan_video = f"Video Baru Tayang: {judul_seo}\nStatus Hak Cipta: {status_tayang}\nLink: https://youtu.be/{yt_new_id}"
+                    set_staf(state, "sari", "Standby", f"Tayang di {'Shorts' if mode_shorts else 'Video Reguler'}")
+                    tambah_log(state, f"Sari menerbitkan {jenis_tayangan}: {link_hasil} [{status_tayang}]")
+                    laporan_video = f"{jenis_tayangan} Tayang: {judul_seo}\nStatus Hak Cipta: {status_tayang}\nLink: {link_hasil}"
                     berhasil_produksi = True
                     break
 
@@ -556,7 +598,7 @@ def jalankan_shift_kantor():
             if not berhasil_produksi:
                 set_staf(state, "raka", "Standby", "Menunggu shift berikutnya")
                 set_staf(state, "sari", "Standby", "Menunggu bahan lolos audit")
-                laporan_video = "Seluruh kandidat belum lolos filter AI/hak cipta pada shift ini; akan dipindai ulang shift berikutnya."
+                laporan_video = f"Belum ada kandidat {jenis_tayangan} yang lolos audit pada shift ini; akan diulang shift berikutnya."
 
     if cookies_path and os.path.exists(cookies_path):
         os.remove(cookies_path)
