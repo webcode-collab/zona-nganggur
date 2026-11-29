@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 14:06:20 WIB",
+  "last_updated": "2026-11-29 14:06:26 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -19,41 +19,41 @@
       "id": "Wzgjug1foF0",
       "title": "Billionaire Reincarnation: Once Mocked for Faking Wealth, Now the King of Investment! #cdrama",
       "url": "https://www.youtube.com/watch?v=Wzgjug1foF0",
-      "views": 1649823,
+      "views": 1649887,
       "duration": 5282,
       "is_short": false,
-      "engagement_score": 1649823,
-      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,649,823 views)"
+      "engagement_score": 1649887,
+      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,649,887 views)"
     },
     {
       "id": "5jV3TRwXBZ4",
       "title": "SANG PERINTIS MILIARDER S3 Dubbing INDO FULL EPISODE.",
       "url": "https://www.youtube.com/watch?v=5jV3TRwXBZ4",
-      "views": 508313,
+      "views": 508372,
       "duration": 7882,
       "is_short": false,
-      "engagement_score": 508313,
-      "dub_type": "Micro-Drama (2 jam 11 mnt • 508,313 views)"
+      "engagement_score": 508372,
+      "dub_type": "Micro-Drama (2 jam 11 mnt • 508,372 views)"
     },
     {
       "id": "a-GCuE-Skyw",
       "title": "The Billionaire Pioneer Season 3 Indonesian Dub",
       "url": "https://www.youtube.com/watch?v=a-GCuE-Skyw",
-      "views": 43899,
+      "views": 43907,
       "duration": 3367,
       "is_short": false,
-      "engagement_score": 43899,
-      "dub_type": "Micro-Drama (56.1 mnt • 43,899 views)"
+      "engagement_score": 43907,
+      "dub_type": "Micro-Drama (56.1 mnt • 43,907 views)"
     },
     {
       "id": "2KsepTJlIw4",
       "title": "FULL HD | SUB INDO SANG PERINTIS MILIARDER SEASON 4",
       "url": "https://www.youtube.com/watch?v=2KsepTJlIw4",
-      "views": 24114,
+      "views": 24148,
       "duration": 8029,
       "is_short": false,
-      "engagement_score": 24114,
-      "dub_type": "Micro-Drama (2 jam 13 mnt • 24,114 views)"
+      "engagement_score": 24148,
+      "dub_type": "Micro-Drama (2 jam 13 mnt • 24,148 views)"
     }
   ],
   "latest_seo": {
@@ -61,6 +61,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[14:06:26 WIB] Nara mengunci 4 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
+    "[14:06:23 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[14:06:20 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[13:57:39 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[13:57:39 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya...",
@@ -88,9 +90,7 @@
     "[13:46:13 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[13:46:13 WIB] Kandidat #1 dilewati (ERROR: [youtube] Wzgjug1foF0: Requested format is not available. Use --list), lanjut berikutnya...",
     "[13:46:10 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
-    "[13:46:09 WIB] Nara mengunci 5 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
-    "[13:46:05 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
-    "[13:46:02 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas."
+    "[13:46:09 WIB] Nara mengunci 5 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka."
   ],
   "crew": {
     "nara": {
@@ -126,7 +126,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
+      "bubble": "Mengawasi produksi Drama Panjang (4 menit - 3 Jam)"
     }
   },
   "published_history": [
