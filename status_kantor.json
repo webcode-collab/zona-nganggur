@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 19:37:15 WIB",
+  "last_updated": "2026-11-29 19:37:19 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[19:37:19 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[19:37:18 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[19:37:18 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
+    "[19:37:17 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
     "[19:37:15 WIB] Nara mengunci 25 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[19:37:10 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[19:37:07 WIB] Kira bales komen @AdamXyznet: 'Sabar ya Adamxyznet, tim sub Indo k...'",
@@ -100,11 +104,7 @@
     "[15:13:16 WIB] Raka mengaudit kandidat #3 (2 jam 36 mnt): '【FULL】 LLahir Kembali Setelah Menang Lot...'",
     "[15:13:16 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
     "[15:13:04 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
-    "[15:13:03 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
-    "[15:13:03 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
-    "[15:13:02 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
-    "[15:13:00 WIB] Nara mengunci 8 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
-    "[15:12:57 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'..."
+    "[15:13:03 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'"
   ],
   "crew": {
     "nara": {
@@ -118,8 +118,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Standby",
-      "bubble": "Lolos audit & Sub Indo siap"
+      "status": "Working",
+      "bubble": "Mengunduh kandidat #2 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
