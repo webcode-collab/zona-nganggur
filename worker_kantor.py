@@ -607,7 +607,6 @@ def jalankan_shift_kantor():
     total_balasan, laporan_klaim_kira = jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state)
 
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    # Jadwal produksi diperluas mengikuti jam kerja 23 jam (06:00 - 04:59 WIB)
     is_slot_panjang = (jam in [7, 15, 23, 3]) or (event_name == "workflow_dispatch")
     is_slot_shorts = (jam in [11, 19, 1]) and not is_slot_panjang
 
@@ -640,7 +639,13 @@ def jalankan_shift_kantor():
                     set_staf(state, "raka", "Working", f"Audit channel, bahasa & durasi kandidat #{urutan}...")
                     tambah_log(state, f"Raka mengaudit kandidat #{urutan} ({format_label_durasi(terpilih['duration'])}): '{terpilih['title'][:40]}...'")
 
-                    ydl_check_opts = {"quiet": True, "no_warnings": True, "skip_download": True}
+                    ydl_check_opts = {
+                        "quiet": True,
+                        "no_warnings": True,
+                        "skip_download": True,
+                        "ignore_no_formats_error": True,
+                        "extractor_args": {"youtube": {"player_client": ["web", "android"]}}
+                    }
                     if cookies_path and "youtube.com" in terpilih["url"]:
                         ydl_check_opts["cookiefile"] = cookies_path
 
@@ -654,13 +659,14 @@ def jalankan_shift_kantor():
                     tambah_log(state, f"Raka mengunduh & menyusun Sub Indo untuk '{terpilih['title'][:40]}...'", sync_github=True)
 
                     ydl_dl_opts = {
-                        "format": "best[height<=720][ext=mp4]/bestvideo[height<=720]+bestaudio/best",
+                        "format": "bv*[height<=720]+ba/b[height<=720]/bv*+ba/b",
                         "outtmpl": video_path,
                         "merge_output_format": "mp4",
                         "quiet": True,
                         "no_warnings": True,
                         "nocheckcertificate": True,
-                        "geo_bypass": True
+                        "geo_bypass": True,
+                        "extractor_args": {"youtube": {"player_client": ["web", "android"]}}
                     }
                     if cookies_path and "youtube.com" in terpilih["url"]:
                         ydl_dl_opts["cookiefile"] = cookies_path
