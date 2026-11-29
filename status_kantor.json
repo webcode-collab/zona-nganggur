@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 06:00:18 WIB",
+  "last_updated": "2026-11-30 06:00:21 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -144,14 +144,14 @@
       "role": "Community & Comment Specialist",
       "division": "Interaksi Penonton",
       "status": "Working",
-      "bubble": "Siaga 23 Jam • Memantau komentar penonton"
+      "bubble": "Siaga 23 jam: Memeriksa komentar baru..."
     },
     "damar": {
       "name": "Damar",
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Panjang 0/1 & Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
