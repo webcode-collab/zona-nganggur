@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:08:18 WIB",
+  "last_updated": "2026-11-29 20:08:22 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:08:22 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Dulu Aku Ayah Miskin! Kini Aku Jadi Mili...'",
+    "[20:08:20 WIB] Raka mengaudit kandidat #2 (2 jam 15 mnt): 'Dulu Aku Ayah Miskin! Kini Aku Jadi Mili...'",
+    "[20:08:20 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
+    "[20:08:19 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
     "[20:08:18 WIB] Nara mengunci 20 kandidat baru & menyerahkan ke Raka.",
     "[20:08:13 WIB] Nara mencari kandidat unik (DRAMA PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[20:08:10 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
@@ -105,9 +109,7 @@
     "[19:39:36 WIB] Raka mengaudit kandidat #7 (1 jam 7 mnt): 'Taste Me Sylvia and Elena - Full Movie |...'",
     "[19:39:36 WIB] Kandidat #6 dilewati (ERROR: [dailymotion] xay92xe: Not found.), lanjut berikutnya...",
     "[19:39:36 WIB] Raka mengaudit kandidat #6 (1 jam 48 mnt): 'when housewives turn deadly_full drama #...'",
-    "[19:39:36 WIB] Kandidat #5 dilewati (ERROR: [dailymotion] xb3lcfi: Not found.), lanjut berikutnya...",
-    "[19:39:35 WIB] Raka mengaudit kandidat #5 (26.1 mnt): 'i spoke baby dragon and won everyone ove...'",
-    "[19:39:35 WIB] Kandidat #4 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya..."
+    "[19:39:36 WIB] Kandidat #5 dilewati (ERROR: [dailymotion] xb3lcfi: Not found.), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -122,7 +124,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #3 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #2 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
