@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 15:14:05 WIB",
+  "last_updated": "2026-11-29 15:15:14 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -72,6 +72,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[15:15:14 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[15:14:05 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Titans Comeback Lewat Single \"Tak Ad...'",
     "[15:14:04 WIB] Raka mengaudit kandidat #7 (6.1 mnt): 'The Titans Comeback Lewat Single \"Tak Ad...'",
     "[15:14:04 WIB] Kandidat #6 dilewati (ERROR: [youtube] wJPuSQY-rx8: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
@@ -100,8 +101,7 @@
     "[14:06:45 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
     "[14:06:43 WIB] Raka mengaudit kandidat #4 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
     "[14:06:43 WIB] Kandidat #3 dilewati (ERROR: [youtube] a-GCuE-Skyw: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[14:06:39 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Billionaire Pioneer Season 3 Indones...'",
-    "[14:06:37 WIB] Raka mengaudit kandidat #3 (56.1 mnt): 'The Billionaire Pioneer Season 3 Indones...'"
+    "[14:06:39 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Billionaire Pioneer Season 3 Indones...'"
   ],
   "crew": {
     "nara": {
@@ -115,15 +115,15 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Working",
-      "bubble": "Mengunduh kandidat #7 & meracik Sub Indo..."
+      "status": "Standby",
+      "bubble": "Lolos audit & Sub Indo siap"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
-      "status": "Standby",
-      "bubble": "Menunggu bahan lolos audit"
+      "status": "Working",
+      "bubble": "Mengunggah ke Video Reguler..."
     },
     "kira": {
       "name": "Kira",
