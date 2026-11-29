@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:42:06 WIB",
+  "last_updated": "2026-11-29 20:44:41 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:44:41 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:42:06 WIB] Raka mengunduh & menyusun Sub Indo untuk 'My Bestie and My Billionaire Fiancé #eng...'",
     "[20:42:04 WIB] Raka mengaudit kandidat #8 (1 jam 8 mnt): 'My Bestie and My Billionaire Fiancé #eng...'",
     "[20:42:04 WIB] Kandidat #7 dilewati (ERROR: [youtube] wJPuSQY-rx8: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
@@ -114,8 +115,7 @@
     "[20:16:09 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:11:42 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Lion God Goes Full Beast Mode | The ...'",
     "[20:11:41 WIB] Raka mengaudit kandidat #9 (1 jam 20 mnt): 'The Lion God Goes Full Beast Mode | The ...'",
-    "[20:11:41 WIB] Kandidat #8 dilewati (ERROR: [youtube] a-GCuE-Skyw: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
-    "[20:11:32 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Billionaire Pioneer Season 3 Indones...'"
+    "[20:11:41 WIB] Kandidat #8 dilewati (ERROR: [youtube] a-GCuE-Skyw: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -136,8 +136,8 @@
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
-      "status": "Standby",
-      "bubble": "Kuota harian belum terisi"
+      "status": "Working",
+      "bubble": "Mengunggah kuota harian (Panjang 1/1)..."
     },
     "kira": {
       "name": "Kira",
