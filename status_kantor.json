@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:47:44 WIB",
+  "last_updated": "2026-11-29 20:50:02 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:50:02 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:47:44 WIB] Raka mengunduh & menyusun Sub Indo untuk 'I Cashed Out On The Mafia Boss - Full St...'",
     "[20:47:42 WIB] Raka mengaudit kandidat #10 (1 jam 14 mnt): 'I Cashed Out On The Mafia Boss - Full St...'",
     "[20:47:42 WIB] Kandidat #9 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
@@ -114,8 +115,7 @@
     "[20:41:03 WIB] Nara mengunci 22 kandidat baru & menyerahkan ke Raka.",
     "[20:40:58 WIB] Nara mencari kandidat unik (DRAMA PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[20:40:56 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
-    "[20:16:19 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
-    "[20:16:14 WIB] Kira membalas komentar @bale-z3k8d: 'Siap Balez3k8d, makasih udah teliti nontonnya! Bak...'"
+    "[20:16:19 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos."
   ],
   "crew": {
     "nara": {
