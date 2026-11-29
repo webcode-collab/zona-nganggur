@@ -47,6 +47,7 @@ def load_state():
             data = json.load(f)
             data.setdefault("published_history", [])
             data.setdefault("blocked_videos", [])
+            data.setdefault("replied_comment_ids", [])
             return data
     return {
         "office_open": True,
@@ -64,7 +65,7 @@ def load_state():
             "nara": {"name": "Nara", "role": "AI Drama & Copyright Scout", "division": "Riset Long-Form & Shorts", "status": "Standby", "bubble": "Siap berburu drama AI"},
             "raka": {"name": "Raka", "role": "Copyright Audit & Batch Sub ID", "division": "Produksi Media AI", "status": "Standby", "bubble": "Siap audit & sub Indo cepat"},
             "sari": {"name": "Sari", "role": "YouTube SEO & Shorts Router", "division": "Distribusi & Cek Status", "status": "Standby", "bubble": "Siap publikasi reguler & Shorts"},
-            "kira": {"name": "Kira", "role": "Community & Claim Monitor", "division": "Interaksi & Laporan Klaim", "status": "Standby", "bubble": "Memantau komentar & klaim"},
+            "kira": {"name": "Kira", "role": "Community & Claim Monitor", "division": "Interaksi & Laporan Klaim", "status": "Standby", "bubble": "Mantau komen penonton"},
             "damar": {"name": "Damar", "role": "Head of Production & Auditor", "division": "Audit Takedown & Laporan", "status": "Monitoring", "bubble": "Mengawasi keamanan channel"}
         }
     }
@@ -151,40 +152,58 @@ def buat_subtitel_indo_cepat(video_path, srt_path):
         for idx, ((mulai, selesai, _), teks_id) in enumerate(zip(daftar_segmen, hasil_terjemahan), start=1):
             f.write(f"{idx}\n{format_srt_time(mulai)} --> {format_srt_time(selesai)}\n{teks_id or ''}\n\n")
 
-def susun_balasan_kontekstual_kira(nama_penonton, komentar_asli, judul_video):
+def susun_balasan_santai_kira(nama_penonton, komentar_asli, judul_video):
     teks = komentar_asli.lower().strip()
-    nama_sapaan = nama_penonton.split()[0] if nama_penonton else "Kak"
-    judul_ringkas = judul_video[:45] + "..." if len(judul_video) > 45 else judul_video
+    nama = nama_penonton.replace("@", "").split()[0] if nama_penonton else "Kak"
 
-    if any(k in teks for k in ["part", "lanjut", "eps", "episode", "kelanjutan", "mana lagi", "sambungan"]):
+    # 1. Nanya kelanjutan / part / episode berikutnya
+    if any(k in teks for k in ["part", "lanjut", "eps", "episode", "kelanjutan", "mana lagi", "sambungan", "next"]):
         return random.choice([
-            f"Halo {nama_sapaan}! Kelanjutan ceritanya sedang diracik tim produksi kami ya. Pantau terus channel ini biar nggak ketinggalan episode berikutnya! 🎬",
-            f"Siap {nama_sapaan}, bagian lanjutannya sudah masuk antrean tayang studio kami. Jangan lupa nyalakan loncengnya ya! 🔔"
+            f"Siap {nama}, lanjutannya lg disiapin min nih. Pantau terus aja biar gak ketinggalan ya! 🎬",
+            f"Otw {nama}, udah masuk antrean upload kok. Nyalain loncengnya biar langsung dapet notif ya 🔔",
+            f"Sabar ya {nama}, part berikutnya lg diracik sub indo-nya. Ditunggu aja! 🔥"
         ])
-    if any(k in teks for k in ["ai", "buat pakai apa", "aplikasi", "sora", "kling", "animasi", "realistis"]):
+
+    # 2. Nanya soal AI / cara bikin / aplikasi
+    if any(k in teks for k in ["ai", "buat pakai apa", "pake apa", "aplikasi", "sora", "kling", "animasi", "realistis", "kartun"]):
         return random.choice([
-            f"Halo {nama_sapaan}! Betul sekali, tayangan '{judul_ringkas}' ini merupakan drama visual AI yang kami kurasi dan lengkapi Sub Indonesia. Terima kasih sudah menyimak! ✨",
-            f"Terima kasih apresiasinya {nama_sapaan}! Visual drama cerita sekarang memang makin seru untuk diikuti alurnya. 😊"
+            f"Iya nih {nama}, full visual AI trus kita garap sub indo-nya biar enak ditonton. Makasih udah mampir! ✨",
+            f"Bener banget {nama}, makin kesini visual drama AI emang makin gokil sih. Enjoy nontonnya ya! 😄"
         ])
-    if any(k in teks for k in ["sub", "terjemah", "bahasa", "suara", "audio", "bisu", "hilang", "blokir"]):
+
+    # 3. Komplain / info soal sub, suara, audio, buram
+    if any(k in teks for k in ["sub", "terjemah", "bahasa", "suara", "audio", "bisu", "hilang", "blokir", "buram", "lag"]):
         return random.choice([
-            f"Terima kasih infonya {nama_sapaan}! Tim produksi dan audit kami langsung memeriksa kualitas audio serta takarir tayangan ini. 🙏",
-            f"Halo {nama_sapaan}, masukan soal takarir dan audio langsung kami catat untuk peningkatan episode berikutnya ya! 🎬"
+            f"Waduh makasih infonya {nama}, langsung min cek & perbaikin buat ep berikutnya ya 🙏",
+            f"Siap {nama}, catatan soal sub/audio-nya udah min tampung. Makasih udah ngabarin ya!"
         ])
+
+    # 4. Komentar terbawa emosi cerita (kesel, sedih, seru, mantap, dll)
+    if any(k in teks for k in ["kesel", "emosi", "jahat", "pelakor", "sedih", "nangis", "baper", "mantap", "puas", "karma", "seru", "keren", "bagus", "gokil", "anjir", "wkwk", "haha"]):
+        return random.choice([
+            f"Asli {nama}, emang bikin geregetan sih alurnya wkwk. Makasih udah nonton sampe abis! 🔥",
+            f"Setuju banget {nama}, plot twist-nya emang dapet banget sih. Ditunggu komennya di ep lanjutannya ya! 😄",
+            f"Nah kan {nama}, emang seru parah bagian situ. Makasih udah mampir! 🙌"
+        ])
+
+    # 5. Komentar umum / sapaan singkat
     return random.choice([
-        f"Terima kasih banyak sudah menonton di channel kami, {nama_sapaan}! Ditunggu pendapatnya di episode berikutnya ya. 😊",
-        f"Halo {nama_sapaan}! Senang banget kamu mampir ke tayangan '{judul_ringkas}'. Semoga terhibur! 🙌"
+        f"Makasih banyak udah mampir & nonton {nama}! Ditunggu di video berikutnya ya 😊",
+        f"Halo {nama}, makasih udah nonton! Semoga terhibur sama ceritanya ya 🙌",
+        f"Siap {nama}, makasih udah mampir ke channel ini! ✨"
     ])
 
 def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
-    set_staf(state, "kira", "Working", "Membaca komentar & mendeteksi laporan klaim...")
+    set_staf(state, "kira", "Working", "Baca komen & cek laporan klaim...")
     balasan_baru = 0
     temuan_klaim_penonton = []
     try:
-        ch_res = youtube.channels().list(part="contentDetails", mine=True).execute()
+        ch_res = youtube.channels().list(part="id,contentDetails", mine=True).execute()
         items = ch_res.get("items", [])
         if not items:
             return 0, []
+
+        my_channel_id = items[0]["id"]
         uploads_id = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
         pl_res = youtube.playlistItems().list(part="snippet", playlistId=uploads_id, maxResults=8).execute()
 
@@ -193,35 +212,52 @@ def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
             judul_video = item["snippet"].get("title", "Drama Pilihan")
             try:
                 th_res = youtube.commentThreads().list(
-                    part="snippet", videoId=vid_id, maxResults=15, textFormat="plainText"
+                    part="snippet,replies", videoId=vid_id, maxResults=20, textFormat="plainText"
                 ).execute()
                 for th in th_res.get("items", []):
                     top_comment = th["snippet"]["topLevelComment"]
                     cid = top_comment["id"]
-                    penulis = top_comment["snippet"].get("authorDisplayName", "Penonton")
+                    author_id = top_comment["snippet"].get("authorChannelId", {}).get("value", "")
+                    penulis = top_comment["snippet"].get("authorDisplayName", "Kak")
                     teks_komen = top_comment["snippet"].get("textDisplay", "")
+
+                    # Jangan balas komentar diri sendiri
+                    if author_id == my_channel_id:
+                        continue
 
                     if any(w in teks_komen.lower() for w in ["copyright", "hak cipta", "suara hilang", "muted", "diblokir", "blocked"]):
                         temuan_klaim_penonton.append(f"'{judul_video[:30]}...' ({penulis}: {teks_komen[:40]})")
 
+                    # Cek lapis 1: sudah tercatat di state JSON
                     if cid in state["replied_comment_ids"]:
                         continue
 
-                    balasan = susun_balasan_kontekstual_kira(penulis, teks_komen, judul_video)
+                    # Cek lapis 2: cek langsung di daftar balasan YouTube apakah channel kita sudah pernah membalas
+                    existing_replies = th.get("replies", {}).get("comments", [])
+                    sudah_dibalas_channel = any(
+                        rep.get("snippet", {}).get("authorChannelId", {}).get("value") == my_channel_id
+                        for rep in existing_replies
+                    )
+                    if sudah_dibalas_channel:
+                        state["replied_comment_ids"].append(cid)
+                        continue
+
+                    balasan = susun_balasan_santai_kira(penulis, teks_komen, judul_video)
                     youtube.comments().insert(
                         part="snippet",
                         body={"snippet": {"parentId": cid, "textOriginal": balasan}}
                     ).execute()
+
                     state["replied_comment_ids"].append(cid)
                     state["replied_comment_ids"] = state["replied_comment_ids"][-500:]
                     balasan_baru += 1
-                    tambah_log(state, f"Kira membalas komentar {penulis} secara kontekstual.")
+                    tambah_log(state, f"Kira bales komen {penulis} (1x): '{balasan[:35]}...'")
                     time.sleep(2)
             except Exception:
                 continue
     except Exception as e:
         tambah_log(state, f"Kira melewati pengecekan komentar: {str(e)[:60]}")
-    set_staf(state, "kira", "Standby", "Memantau komentar & keamanan tayangan")
+    set_staf(state, "kira", "Standby", "Mantau komen penonton")
     return balasan_baru, temuan_klaim_penonton
 
 def audit_takedown_damar(youtube, state):
@@ -280,10 +316,8 @@ def audit_takedown_damar(youtube, state):
 
 def durasi_sesuai_target(dur, mode_shorts):
     if mode_shorts:
-        # Shorts YouTube: 30 detik s/d 170 detik (< 3 menit)
         return 30 <= dur <= 170
     else:
-        # Video Reguler Panjang: 4 menit (240 detik) s/d 35 menit (2100 detik)
         return 240 <= dur <= 2100
 
 def cari_kandidat_ai_dailymotion(kueri, uploaded_ids, mode_shorts):
@@ -444,9 +478,7 @@ def jalankan_shift_kantor():
     total_balasan, laporan_klaim_kira = jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state)
 
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    # Slot Drama AI Panjang (Video Reguler): jam 07:05, 15:05, atau saat dijalankan manual
     is_slot_panjang = (jam in [7, 15]) or (event_name == "workflow_dispatch")
-    # Slot Drama AI Pendek (YouTube Shorts): jam 11:05 dan 19:05 WIB
     is_slot_shorts = (jam in [11, 19]) and not is_slot_panjang
 
     laporan_video = "Tidak ada jadwal unggah video pada jam ini (Fokus audit keamanan & interaksi)."
@@ -511,7 +543,6 @@ def jalankan_shift_kantor():
                     buat_subtitel_indo_cepat(video_path, srt_path)
                     set_staf(state, "raka", "Standby", "Lolos audit & Sub Indo siap")
 
-                    # Sari: Mengarahkan ke Video Reguler (Panjang) atau Shorts (< 3 menit)
                     set_staf(state, "sari", "Working", f"Mengunggah ke {'Shorts' if mode_shorts else 'Video Reguler'}...")
                     judul_bersih = terpilih["title"][:62]
 
