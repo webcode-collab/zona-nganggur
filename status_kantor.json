@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 23:59:24 WIB",
+  "last_updated": "2026-11-29 23:59:35 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[23:59:35 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Last Dragon Queen | Part I - AI Shor...'",
+    "[23:59:33 WIB] Raka mengaudit kandidat #8 (30.1 mnt): 'The Last Dragon Queen | Part I - AI Shor...'",
+    "[23:59:33 WIB] Kandidat #7 dilewati (ERROR: [youtube] I0B-Nbky3QE: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[23:59:24 WIB] Raka mengunduh & menyusun Sub Indo untuk 'He Said I Wasn’t Smart Enough for Cambri...'",
     "[23:59:23 WIB] Raka mengaudit kandidat #7 (1 jam 42 mnt): 'He Said I Wasn’t Smart Enough for Cambri...'",
     "[23:59:23 WIB] Kandidat #6 dilewati (ERROR: [youtube] 8yfsneaMun4: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
@@ -112,10 +115,7 @@
     "[21:12:57 WIB] Kandidat #17 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
     "[21:12:56 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[21:05:03 WIB] Raka mengunduh & menyusun Sub Indo untuk 'They Gave Me Ashes I Woke a Dragon (Shor...'",
-    "[21:05:02 WIB] Raka mengaudit kandidat #17 (1 jam 26 mnt): 'They Gave Me Ashes I Woke a Dragon (Shor...'",
-    "[21:05:02 WIB] Kandidat #16 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
-    "[21:05:00 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
-    "[21:01:18 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Mafia Boss Unexpected Bride: Full St...'"
+    "[21:05:02 WIB] Raka mengaudit kandidat #17 (1 jam 26 mnt): 'They Gave Me Ashes I Woke a Dragon (Shor...'"
   ],
   "crew": {
     "nara": {
@@ -130,7 +130,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #7 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #8 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
