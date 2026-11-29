@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 13:22:20 WIB",
-  "active_work": 0,
+  "last_updated": "2026-11-29 13:25:41 WIB",
+  "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -71,6 +71,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[13:25:41 WIB] Shift kantor dimulai — seluruh tim AI aktif.",
     "[13:22:20 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[13:22:20 WIB] Kandidat #10 dilewati (ERROR: [dailymotion] xbd69se: Not found.), lanjut berikutnya...",
     "[13:22:19 WIB] Raka mengaudit kandidat #10 (43.9 mnt): 'Don't touch the legendary lawyer's grand...'",
@@ -99,8 +100,7 @@
     "[13:21:51 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #4: 'realistic ai drama full episode'...",
     "[13:21:50 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #3: 'AI微短剧 完整版 合集'...",
     "[13:21:50 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #2: 'billionaire pioneer ai drama full'...",
-    "[13:21:49 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'western realistic ai movie full'...",
-    "[13:21:48 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) YT #3: 'AI微短剧 完整版 合集'..."
+    "[13:21:49 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'western realistic ai movie full'..."
   ],
   "crew": {
     "nara": {
