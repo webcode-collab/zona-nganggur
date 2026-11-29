@@ -81,8 +81,8 @@
   <div class="topbar">
     <div class="badges">
       <span>🏢 <strong>ZONA NGANGGUR — AI DRAMA STUDIO (YT)</strong></span>
-      <span class="badge green" id="crew-active">SHIFT AKTIF (06:00-21:00 WIB)</span>
-      <span class="badge" id="token-counter">0 TOKEN CLOUD</span>
+      <span class="badge green" id="crew-active">SHIFT AKTIF 23 JAM (06:00-05:00 WIB)</span>
+      <span class="badge" id="realtime-clock">🕒 Memuat Jam WIB...</span>
       <span class="badge weather" id="weather-badge">🌧️ Pontianak: 27°C • Memuat Cuaca...</span>
     </div>
     <div class="live-pill">
@@ -101,8 +101,8 @@
 
       <div class="command-box">
         <div class="cloud-info">
-          ☁️ <strong>Server Cloud Otomatis (06:00 - 21:00 WIB)</strong><br/>
-          Drama AI Panjang (07 & 15 WIB) • Shorts (11 & 19 WIB)
+          ☁️ <strong>Server Cloud Otomatis 23 Jam (06:00 - 05:00 WIB)</strong><br/>
+          Drama Panjang (07, 15, 23, 03 WIB) • Shorts (11, 19, 01 WIB)
         </div>
         <button onclick="mulaiKerja()">🚀 Jalankan Shift Manual di GitHub</button>
       </div>
@@ -133,6 +133,24 @@
   </div>
 
   <script>
+    function updateJamWIB() {
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Pontianak',
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      document.getElementById('realtime-clock').innerText = `🕒 ${formatter.format(now).replace(/\./g, ':')} WIB`;
+    }
+    setInterval(updateJamWIB, 1000);
+    updateJamWIB();
+
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x070b14);
@@ -560,7 +578,7 @@
         ag.mode = 'HANDOVER_GO';
         buatRuteAman(ag, null, 'HANDOVER_RAKA');
         ag.folderProp.visible = true;
-        ag.localBubble = '📋 Mengantar list drama AI ke Raka...';
+        ag.localBubble = '📋 Mengantar list drama ke Raka...';
       } else if (id === 'raka' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
         ag.mode = 'HANDOVER_GO';
         buatRuteAman(ag, null, 'HANDOVER_SARI');
@@ -819,19 +837,24 @@
         if (!res.ok) return;
         const state = await res.json();
 
-        const jamWIB = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Pontianak" })).getHours();
-        isOfficeOpenNow = (jamWIB >= 6 && jamWIB < 21);
+        // Operasional 23 jam: buka pukul 06:00 - 04:59 WIB, istirahat sistem pukul 05:00 - 05:59 WIB
+        const jamWIB = Number(new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Pontianak',
+          hour: '2-digit',
+          hour12: false
+        }).format(new Date())) % 24;
+        isOfficeOpenNow = (jamWIB !== 5);
 
         globalProjectBusy = (state.active_work === 1) && isOfficeOpenNow;
         const badgeEl = document.getElementById('crew-active');
         badgeEl.className = isOfficeOpenNow ? 'badge green' : 'badge closed';
         badgeEl.innerText = isOfficeOpenNow
-          ? `SHIFT AKTIF (06:00-21:00 WIB)`
-          : `KANTOR TUTUP (21:00-06:00 WIB)`;
+          ? `SHIFT AKTIF 23 JAM (06:00-05:00 WIB)`
+          : `ISTIRAHAT KANTOR (05:00-06:00 WIB)`;
 
         document.getElementById('last-sync-text').innerText = state.last_updated
-          ? `LIVE • ${state.last_updated}`
-          : 'LIVE • Cloud GitHub Aktif';
+          ? `Sync Shift: ${state.last_updated}`
+          : 'Cloud GitHub Aktif';
 
         const crewList = document.getElementById('crew-list');
         crewList.innerHTML = '';
@@ -849,7 +872,7 @@
 
           const statusTampil = isOfficeOpenNow
             ? (info.status === 'Working' ? info.bubble : (ag && ag.localBubble ? ag.localBubble : (info.bubble || 'Standby di meja')))
-            : 'Pulang (Jam 21:00 - 06:00 WIB)';
+            : 'Istirahat Sistem (05:00 - 06:00 WIB)';
 
           crewList.innerHTML += `
             <div class="crew-card">
