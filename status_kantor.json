@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 13:17:19 WIB",
-  "active_work": 1,
+  "last_updated": "2026-11-29 13:17:44 WIB",
+  "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -71,6 +71,21 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[13:17:44 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
+    "[13:17:43 WIB] Kandidat #7 dilewati (ERROR: [youtube] KbbMp5C_KLc: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:17:41 WIB] Raka mengaudit kandidat #7 (7.0 mnt): 'Making Hollywood-Level Scenes Using AI (...'",
+    "[13:17:41 WIB] Kandidat #6 dilewati (ERROR: [youtube] c_yqcC0LuCA: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:17:39 WIB] Raka mengaudit kandidat #6 (12.8 mnt): 'Nano Banana 2 + Kling 3.0 = Ultra Realis...'",
+    "[13:17:39 WIB] Kandidat #5 dilewati (ERROR: [youtube] uUwqOQPw9-g: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:17:33 WIB] Raka mengaudit kandidat #5 (5.5 mnt): 'I Made a Photoreal AI Film Set With Klin...'",
+    "[13:17:33 WIB] Kandidat #4 dilewati (ERROR: [youtube] ybKm7W5pW2Y: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:17:31 WIB] Raka mengaudit kandidat #4 (8.4 mnt): 'How I Create AI Videos in 8 Minutes (Kli...'",
+    "[13:17:31 WIB] Kandidat #3 dilewati (ERROR: [youtube] o0Bgm1idYdo: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:17:28 WIB] Raka mengaudit kandidat #3 (5.3 mnt): 'Kling AI review | The BEST AI video gene...'",
+    "[13:17:28 WIB] Kandidat #2 dilewati (ERROR: [youtube] EWBsU0fSgPs: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:17:25 WIB] Raka mengaudit kandidat #2 (8.0 mnt): 'STOP Wasting Credits & Become a Kling AI...'",
+    "[13:17:25 WIB] Kandidat #1 dilewati (ERROR: [youtube] _X7KQVwsn9U: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:17:21 WIB] Raka mengaudit kandidat #1 (18.6 mnt): 'How to Make Studio-Quality AI Animation ...'",
     "[13:17:19 WIB] Nara mengunci 7 kandidat drama AI China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[13:17:19 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'kling ai realistic film full'...",
     "[13:17:17 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) YT #1: 'kling ai realistic film full'...",
@@ -85,22 +100,7 @@
     "[10:24:45 WIB] Raka mengaudit kandidat #1 (1 jam 18 mnt): 'Forced to be Helen of Troy: Full Drama...'",
     "[10:24:43 WIB] Nara mengunci 5 kandidat drama AI China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[10:24:43 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #7: 'ai short drama full movie'...",
-    "[10:24:42 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #6: 'western realistic ai movie full'...",
-    "[10:24:41 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #5: 'kling ai realistic film full'...",
-    "[10:24:40 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #4: 'sora ai cinematic drama full'...",
-    "[10:24:38 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #3: 'ai generated drama movie full'...",
-    "[10:24:38 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #2: 'billionaire pioneer ai drama full'...",
-    "[10:24:37 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'sang perintis miliarder drama china ai'...",
-    "[10:24:33 WIB] Kira bales komen @dedewiq (1x): 'Waduh makasih infonya dedewiq, lang...'",
-    "[10:24:31 WIB] Shift kantor dimulai — seluruh tim AI aktif.",
-    "[09:19:30 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
-    "[09:19:28 WIB] Sari menerbitkan Drama AI Panjang (Video Reguler 4-35 menit): https://www.youtube.com/watch?v=4VE8fySnLgU [Aman & Publik]",
-    "[09:19:18 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (Video Reguler 4-35 menit))...",
-    "[09:16:03 WIB] Raka mengunduh & menyusun Sub Indo untuk 'My Mafia Fiancé Forgot Our Love - Full D...'",
-    "[09:16:01 WIB] Raka mengaudit kandidat #1: 'My Mafia Fiancé Forgot Our Love - Full Dra...'",
-    "[09:16:00 WIB] Nara mengunci 3 kandidat drama AI China/Barat dan menyerahkan ke Raka.",
-    "[09:15:59 WIB] Nara memindai drama China & Barat AI (EPISODE PANJANG (4-35 mnt)) #6: 'sang perintis miliarder drama china ai'...",
-    "[09:15:58 WIB] Nara memindai drama China & Barat AI (EPISODE PANJANG (4-35 mnt)) #5: 'ai generated drama movie'..."
+    "[10:24:42 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #6: 'western realistic ai movie full'..."
   ],
   "crew": {
     "nara": {
@@ -115,14 +115,14 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Standby",
-      "bubble": "Lolos audit & Sub Indo siap"
+      "bubble": "Menunggu shift berikutnya"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
       "status": "Standby",
-      "bubble": "Tayang di Video Reguler"
+      "bubble": "Menunggu bahan lolos audit"
     },
     "kira": {
       "name": "Kira",
@@ -136,7 +136,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi Drama AI Panjang (4 menit - 3 Jam)"
+      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
     }
   },
   "published_history": [
