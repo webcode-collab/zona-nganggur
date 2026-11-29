@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 10:27:11 WIB",
-  "active_work": 0,
+  "last_updated": "2026-11-29 10:41:04 WIB",
+  "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -71,6 +71,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[10:41:04 WIB] Shift kantor dimulai — seluruh tim AI aktif.",
     "[10:27:11 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[10:27:09 WIB] Sari menerbitkan Drama AI Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=zG7XJwIYeg4 [Aman & Publik]",
     "[10:26:57 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (4 menit - 3 Jam))...",
@@ -99,8 +100,7 @@
     "[09:15:55 WIB] Nara memindai drama China & Barat AI (EPISODE PANJANG (4-35 mnt)) #2: 'billionaire pioneer ai drama'...",
     "[09:15:54 WIB] Nara memindai drama China & Barat AI (EPISODE PANJANG (4-35 mnt)) #1: 'sora ai cinematic drama'...",
     "[09:15:53 WIB] ALERT DAMAR: • \"J'ai vu des bébés morts\" : cette médecin par... (https://youtu.be/7yvqM9YLRNw) -> Video hilang / Takedown permanen dari YouTube",
-    "[09:15:51 WIB] Shift kantor dimulai — seluruh tim AI aktif.",
-    "[09:02:02 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos."
+    "[09:15:51 WIB] Shift kantor dimulai — seluruh tim AI aktif."
   ],
   "crew": {
     "nara": {
