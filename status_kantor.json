@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 15:12:56 WIB",
+  "last_updated": "2026-11-29 15:13:00 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -20,41 +20,51 @@
       "id": "Wzgjug1foF0",
       "title": "Billionaire Reincarnation: Once Mocked for Faking Wealth, Now the King of Investment! #cdrama",
       "url": "https://www.youtube.com/watch?v=Wzgjug1foF0",
-      "views": 1649887,
+      "views": 1650443,
       "duration": 5282,
       "is_short": false,
-      "engagement_score": 1649887,
-      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,649,887 views)"
+      "engagement_score": 1650443,
+      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,650,443 views)"
     },
     {
       "id": "5jV3TRwXBZ4",
       "title": "SANG PERINTIS MILIARDER S3 Dubbing INDO FULL EPISODE.",
       "url": "https://www.youtube.com/watch?v=5jV3TRwXBZ4",
-      "views": 508372,
+      "views": 508911,
       "duration": 7882,
       "is_short": false,
-      "engagement_score": 508372,
-      "dub_type": "Micro-Drama (2 jam 11 mnt • 508,372 views)"
+      "engagement_score": 508911,
+      "dub_type": "Micro-Drama (2 jam 11 mnt • 508,911 views)"
+    },
+    {
+      "id": "rPVmwODEc4U",
+      "title": "【FULL】 LLahir Kembali Setelah Menang Lotre, Kini Dia Jadi Miliarder Muda!  #WajibBaca #AdaptasiNovel",
+      "url": "https://www.youtube.com/watch?v=rPVmwODEc4U",
+      "views": 505921,
+      "duration": 9364,
+      "is_short": false,
+      "engagement_score": 505921,
+      "dub_type": "Micro-Drama (2 jam 36 mnt • 505,921 views)"
     },
     {
       "id": "a-GCuE-Skyw",
       "title": "The Billionaire Pioneer Season 3 Indonesian Dub",
       "url": "https://www.youtube.com/watch?v=a-GCuE-Skyw",
-      "views": 43907,
+      "views": 43977,
       "duration": 3367,
       "is_short": false,
-      "engagement_score": 43907,
-      "dub_type": "Micro-Drama (56.1 mnt • 43,907 views)"
+      "engagement_score": 43977,
+      "dub_type": "Micro-Drama (56.1 mnt • 43,977 views)"
     },
     {
       "id": "2KsepTJlIw4",
       "title": "FULL HD | SUB INDO SANG PERINTIS MILIARDER SEASON 4",
       "url": "https://www.youtube.com/watch?v=2KsepTJlIw4",
-      "views": 24148,
+      "views": 24580,
       "duration": 8029,
       "is_short": false,
-      "engagement_score": 24148,
-      "dub_type": "Micro-Drama (2 jam 13 mnt • 24,148 views)"
+      "engagement_score": 24580,
+      "dub_type": "Micro-Drama (2 jam 13 mnt • 24,580 views)"
     }
   ],
   "latest_seo": {
@@ -62,6 +72,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[15:13:00 WIB] Nara mengunci 8 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
+    "[15:12:57 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[15:12:53 WIB] Kira bales komen @dedewiq (1x): 'Halo dedewiq, makasih udah nonton! ...'",
     "[15:12:51 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[14:06:49 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
@@ -89,9 +101,7 @@
     "[13:57:29 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Requested format is not available. Use --list), lanjut berikutnya...",
     "[13:57:25 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[13:57:23 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
-    "[13:57:23 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
-    "[13:57:22 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
-    "[13:57:20 WIB] Nara mengunci 4 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka."
+    "[13:57:23 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -99,7 +109,7 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Standby",
-      "bubble": "Mengunci 4 kandidat Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Mengunci 8 kandidat Drama Panjang (4 menit - 3 Jam)"
     },
     "raka": {
       "name": "Raka",
@@ -126,8 +136,8 @@
       "name": "Damar",
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
-      "status": "Working",
-      "bubble": "Mengaudit status takedown & blokir video..."
+      "status": "Monitoring",
+      "bubble": "Mengawasi produksi Drama Panjang (4 menit - 3 Jam)"
     }
   },
   "published_history": [
