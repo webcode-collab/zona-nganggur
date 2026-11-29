@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 09:01:19 WIB",
+  "last_updated": "2026-11-29 09:01:25 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -12,49 +12,54 @@
   ],
   "watchlist": [
     {
-      "id": "dm_xc08k3i",
-      "title": "WAVEBORN | Episode 3: The Survivor | Cinematic AI Micro Drama",
-      "url": "https://www.dailymotion.com/video/xc08k3i",
-      "views": 1000,
-      "duration": 83,
-      "engagement_score": 1500,
-      "dub_type": "AI Drama (Channel/Tag AI Verified)"
+      "id": "dm_x9px0x0",
+      "title": "\"J'ai vu des bébés morts\" : cette médecin partie à Gaza témoigne",
+      "url": "https://www.dailymotion.com/video/x9px0x0",
+      "views": 6371378,
+      "duration": 244,
+      "is_short": false,
+      "engagement_score": 8919929,
+      "dub_type": "AI Super-Real (4.1 mnt • 6,371,378 views)"
     },
     {
-      "id": "dm_xc08k3y",
-      "title": "WAVEBORN | Episode 2: The Storm | Cinematic AI Micro Drama",
-      "url": "https://www.dailymotion.com/video/xc08k3y",
-      "views": 1000,
-      "duration": 83,
-      "engagement_score": 1500,
-      "dub_type": "AI Drama (Channel/Tag AI Verified)"
+      "id": "dm_xc033k2",
+      "title": "We Said Goodbye as the Shooting Stars Fell：FULL EP - New Movie 2026",
+      "url": "https://www.dailymotion.com/video/xc033k2",
+      "views": 1103,
+      "duration": 1659,
+      "is_short": false,
+      "engagement_score": 1544,
+      "dub_type": "AI Super-Real (27.6 mnt • 1,103 views)"
     },
     {
-      "id": "dm_xc08k3u",
-      "title": "WAVEBORN | Episode 5: The Wren | Cinematic AI Micro Drama",
-      "url": "https://www.dailymotion.com/video/xc08k3u",
-      "views": 1000,
-      "duration": 106,
-      "engagement_score": 1500,
-      "dub_type": "AI Drama (Channel/Tag AI Verified)"
+      "id": "dm_xc0j8aa",
+      "title": "WHO IS TO BLAME? Lions Blow Thanksgiving Game & Michigan AD Chaos",
+      "url": "https://www.dailymotion.com/video/xc0j8aa",
+      "views": 732,
+      "duration": 552,
+      "is_short": false,
+      "engagement_score": 1024,
+      "dub_type": "AI Super-Real (9.2 mnt • 732 views)"
     },
     {
-      "id": "dm_xbpj9ti",
-      "title": "Micro Drama",
-      "url": "https://www.dailymotion.com/video/xbpj9ti",
-      "views": 1000,
-      "duration": 60,
-      "engagement_score": 1500,
-      "dub_type": "AI Drama (Channel/Tag AI Verified)"
+      "id": "dm_xb8mpye",
+      "title": "[AI GL] Cinematic Dangerous Girlfriend Poster",
+      "url": "https://www.dailymotion.com/video/xb8mpye",
+      "views": 313,
+      "duration": 793,
+      "is_short": false,
+      "engagement_score": 438,
+      "dub_type": "AI Super-Real (13.2 mnt • 313 views)"
     },
     {
-      "id": "dm_xc08k3q",
-      "title": "WAVEBORN | Episode 4: A Stranger's Secret | Cinematic AI Micro Drama",
-      "url": "https://www.dailymotion.com/video/xc08k3q",
-      "views": 1000,
-      "duration": 97,
-      "engagement_score": 1500,
-      "dub_type": "AI Drama (Channel/Tag AI Verified)"
+      "id": "dm_xc02wgm",
+      "title": "My Mafia Fiancé Forgot Our Love - Full Drama English Subtitles",
+      "url": "https://www.dailymotion.com/video/xc02wgm",
+      "views": 251,
+      "duration": 1790,
+      "is_short": false,
+      "engagement_score": 351,
+      "dub_type": "AI Super-Real (29.8 mnt • 251 views)"
     }
   ],
   "latest_seo": {
@@ -62,6 +67,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=OoAx2IFaCkQ"
   },
   "logs": [
+    "[09:01:25 WIB] Nara mengunci 11 kandidat Drama AI Panjang (Video Reguler 4-35 menit) dan menyerahkan ke Raka.",
+    "[09:01:24 WIB] Nara memindai drama China & Barat AI (EPISODE PANJANG (4-35 mnt)) #4: 'realistic ai drama full episode'...",
+    "[09:01:24 WIB] Nara memindai drama China & Barat AI (EPISODE PANJANG (4-35 mnt)) #3: 'kling ai realistic film full story'...",
+    "[09:01:23 WIB] Nara memindai drama China & Barat AI (EPISODE PANJANG (4-35 mnt)) #2: 'sora ai cinematic drama full'...",
+    "[09:01:22 WIB] Nara memindai drama China & Barat AI (EPISODE PANJANG (4-35 mnt)) #1: 'billionaire pioneer ai drama full'...",
     "[09:01:19 WIB] Shift kantor dimulai — seluruh tim AI aktif.",
     "[08:20:50 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[08:20:50 WIB] Sari menerbitkan drama: https://youtu.be/OoAx2IFaCkQ [Aman & Publik]",
@@ -86,12 +96,7 @@
     "[06:37:39 WIB] Kandidat #13 dilewati (ERROR: [youtube] 1vjshE0Eww4: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
     "[06:37:38 WIB] Raka mengunduh kandidat #13: '💔He Faked a Car Crash to Make My Best Friend ...'",
     "[06:37:38 WIB] Kandidat #12 dilewati (ERROR: [youtube] dCw8bK6y3zo: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:37 WIB] Raka mengunduh kandidat #12: '💥He Saved His Childhood Friend, Not His Bride...'",
-    "[06:37:37 WIB] Kandidat #11 dilewati (ERROR: [youtube] dNIWfvC3OGk: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:36 WIB] Raka mengunduh kandidat #11: '❤️I Married a Cold CEO…Not Knowing He Was the...'",
-    "[06:37:36 WIB] Kandidat #10 dilewati (ERROR: [youtube] iklrL0lMMlY: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:35 WIB] Raka mengunduh kandidat #10: 'China’s AI Dramas Kill Their Own Industry! 42...'",
-    "[06:37:35 WIB] Kandidat #9 dilewati (ERROR: [youtube] F5629IZMEEk: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya..."
+    "[06:37:37 WIB] Raka mengunduh kandidat #12: '💥He Saved His Childhood Friend, Not His Bride...'"
   ],
   "crew": {
     "nara": {
@@ -99,7 +104,7 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Standby",
-      "bubble": "Mengunci 15 drama AI pilihan"
+      "bubble": "Mengunci 11 kandidat Drama AI Panjang (Video Reguler 4-35 menit)"
     },
     "raka": {
       "name": "Raka",
@@ -120,14 +125,14 @@
       "role": "Community & Comment Specialist",
       "division": "Interaksi Penonton",
       "status": "Standby",
-      "bubble": "Memantau komentar & keamanan tayangan"
+      "bubble": "Mantau komen penonton"
     },
     "damar": {
       "name": "Damar",
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
+      "bubble": "Mengawasi produksi Drama AI Panjang (Video Reguler 4-35 menit)"
     }
   },
   "published_history": [
