@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 08:20:50 WIB",
-  "active_work": 0,
+  "last_updated": "2026-11-29 09:01:19 WIB",
+  "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -62,6 +62,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=OoAx2IFaCkQ"
   },
   "logs": [
+    "[09:01:19 WIB] Shift kantor dimulai — seluruh tim AI aktif.",
     "[08:20:50 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[08:20:50 WIB] Sari menerbitkan drama: https://youtu.be/OoAx2IFaCkQ [Aman & Publik]",
     "[08:20:36 WIB] Raka menyusun takarir Bahasa Indonesia otomatis (0 token)...",
@@ -90,8 +91,7 @@
     "[06:37:36 WIB] Raka mengunduh kandidat #11: '❤️I Married a Cold CEO…Not Knowing He Was the...'",
     "[06:37:36 WIB] Kandidat #10 dilewati (ERROR: [youtube] iklrL0lMMlY: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
     "[06:37:35 WIB] Raka mengunduh kandidat #10: 'China’s AI Dramas Kill Their Own Industry! 42...'",
-    "[06:37:35 WIB] Kandidat #9 dilewati (ERROR: [youtube] F5629IZMEEk: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:34 WIB] Raka mengunduh kandidat #9: 'Reborn, the evil wife turns sweet! The wealth...'"
+    "[06:37:35 WIB] Kandidat #9 dilewati (ERROR: [youtube] F5629IZMEEk: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
