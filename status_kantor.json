@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 19:53:22 WIB",
+  "last_updated": "2026-11-29 19:53:30 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -23,41 +23,31 @@
       "id": "Wzgjug1foF0",
       "title": "Billionaire Reincarnation: Once Mocked for Faking Wealth, Now the King of Investment! #cdrama",
       "url": "https://www.youtube.com/watch?v=Wzgjug1foF0",
-      "views": 1653736,
+      "views": 1653932,
       "duration": 5282,
       "is_short": false,
-      "engagement_score": 1653736,
-      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,653,736 views)"
+      "engagement_score": 1653932,
+      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,653,932 views)"
     },
     {
       "id": "5jV3TRwXBZ4",
       "title": "SANG PERINTIS MILIARDER S3 Dubbing INDO FULL EPISODE.",
       "url": "https://www.youtube.com/watch?v=5jV3TRwXBZ4",
-      "views": 512192,
+      "views": 512376,
       "duration": 7882,
       "is_short": false,
-      "engagement_score": 512192,
-      "dub_type": "Micro-Drama (2 jam 11 mnt • 512,192 views)"
-    },
-    {
-      "id": "rPVmwODEc4U",
-      "title": "【FULL】 LLahir Kembali Setelah Menang Lotre, Kini Dia Jadi Miliarder Muda!  #WajibBaca #AdaptasiNovel",
-      "url": "https://www.youtube.com/watch?v=rPVmwODEc4U",
-      "views": 509687,
-      "duration": 9364,
-      "is_short": false,
-      "engagement_score": 509687,
-      "dub_type": "Micro-Drama (2 jam 36 mnt • 509,687 views)"
+      "engagement_score": 512376,
+      "dub_type": "Micro-Drama (2 jam 11 mnt • 512,376 views)"
     },
     {
       "id": "dm_xbt85ta",
       "title": "Sold to the Alpha Who Swore to Kill Me (Full Episodes) - Short Drama",
       "url": "https://www.dailymotion.com/video/xbt85ta",
-      "views": 96428,
+      "views": 96451,
       "duration": 3670,
       "is_short": false,
-      "engagement_score": 124336,
-      "dub_type": "Micro-Drama (1 jam 1 mnt • 96,428 views)"
+      "engagement_score": 124355,
+      "dub_type": "Micro-Drama (1 jam 1 mnt • 96,451 views)"
     },
     {
       "id": "dm_xb3lcfi",
@@ -66,8 +56,18 @@
       "views": 105079,
       "duration": 1565,
       "is_short": false,
-      "engagement_score": 111827,
+      "engagement_score": 111826,
       "dub_type": "Micro-Drama (26.1 mnt • 105,079 views)"
+    },
+    {
+      "id": "dm_xay92xe",
+      "title": "when housewives turn deadly_full drama #SacredHeart",
+      "url": "https://www.dailymotion.com/video/xay92xe",
+      "views": 89314,
+      "duration": 6514,
+      "is_short": false,
+      "engagement_score": 94171,
+      "dub_type": "Micro-Drama (1 jam 48 mnt • 89,314 views)"
     }
   ],
   "latest_seo": {
@@ -75,6 +75,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[19:53:30 WIB] Nara mengunci 23 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
+    "[19:53:24 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[19:53:22 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[19:45:33 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[19:45:32 WIB] Kandidat #10 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
@@ -102,9 +104,7 @@
     "[19:37:44 WIB] Kandidat #3 dilewati (ERROR: [youtube] rPVmwODEc4U: Sign in to confirm you’re not a bot. Use --cookies-from-browser o), lanjut berikutnya...",
     "[19:37:33 WIB] Raka mengunduh & menyusun Sub Indo untuk '【FULL】 LLahir Kembali Setelah Menang Lot...'",
     "[19:37:31 WIB] Raka mengaudit kandidat #3 (2 jam 36 mnt): '【FULL】 LLahir Kembali Setelah Menang Lot...'",
-    "[19:37:31 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Sign in to confirm you’re not a bot. Use --cookies-from-browser o), lanjut berikutnya...",
-    "[19:37:19 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
-    "[19:37:18 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'"
+    "[19:37:31 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Sign in to confirm you’re not a bot. Use --cookies-from-browser o), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -112,7 +112,7 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Standby",
-      "bubble": "Mengunci 25 kandidat Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Mengunci 23 kandidat Drama Panjang (4 menit - 3 Jam)"
     },
     "raka": {
       "name": "Raka",
@@ -140,7 +140,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
+      "bubble": "Mengawasi produksi Drama Panjang (4 menit - 3 Jam)"
     }
   },
   "published_history": [
