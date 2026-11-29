@@ -1,64 +1,74 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 07:13:41 WIB",
+  "last_updated": "2026-11-29 08:20:50 WIB",
   "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
-    "dm_xc04mnu"
+    "dm_xc04mnu",
+    "dm_xc08k3i"
   ],
-  "replied_comment_ids": [],
+  "replied_comment_ids": [
+    "UgxfO0YCHDye-fLhVnh4AaABAg"
+  ],
   "watchlist": [
     {
-      "id": "dm_xapj7qu",
-      "title": "CEO's Hidden Fate - Full Episode | CEO Romance Short Drama [Full Movie]",
-      "url": "https://www.dailymotion.com/video/xapj7qu",
+      "id": "dm_xc08k3i",
+      "title": "WAVEBORN | Episode 3: The Survivor | Cinematic AI Micro Drama",
+      "url": "https://www.dailymotion.com/video/xc08k3i",
       "views": 1000,
-      "duration": 4104,
-      "engagement_score": 1200,
-      "dub_type": "Dailymotion Cloud Source"
+      "duration": 83,
+      "engagement_score": 1500,
+      "dub_type": "AI Drama (Channel/Tag AI Verified)"
     },
     {
-      "id": "dm_xc04mnu",
-      "title": "Moonlight Never Fell CEO Romance K-Drama (Full Episodes) - Short Drama",
-      "url": "https://www.dailymotion.com/video/xc04mnu",
+      "id": "dm_xc08k3y",
+      "title": "WAVEBORN | Episode 2: The Storm | Cinematic AI Micro Drama",
+      "url": "https://www.dailymotion.com/video/xc08k3y",
       "views": 1000,
-      "duration": 4302,
-      "engagement_score": 1200,
-      "dub_type": "Dailymotion Cloud Source"
+      "duration": 83,
+      "engagement_score": 1500,
+      "dub_type": "AI Drama (Channel/Tag AI Verified)"
     },
     {
-      "id": "dm_xbgz6m6",
-      "title": "The Aloof CEO Secretly Pestered Me | CEO Romance Short Drama",
-      "url": "https://www.dailymotion.com/video/xbgz6m6",
-      "views": 274,
-      "duration": 2173,
-      "engagement_score": 328,
-      "dub_type": "Dailymotion Cloud Source"
+      "id": "dm_xc08k3u",
+      "title": "WAVEBORN | Episode 5: The Wren | Cinematic AI Micro Drama",
+      "url": "https://www.dailymotion.com/video/xc08k3u",
+      "views": 1000,
+      "duration": 106,
+      "engagement_score": 1500,
+      "dub_type": "AI Drama (Channel/Tag AI Verified)"
     },
     {
-      "id": "dm_xax7vcm",
-      "title": "XXL Outcast Strikes Back: Bow Down, CEO Husband - Full Episode | CEO Romance Short Drama",
-      "url": "https://www.dailymotion.com/video/xax7vcm",
-      "views": 96,
-      "duration": 2428,
-      "engagement_score": 115,
-      "dub_type": "Dailymotion Cloud Source"
+      "id": "dm_xbpj9ti",
+      "title": "Micro Drama",
+      "url": "https://www.dailymotion.com/video/xbpj9ti",
+      "views": 1000,
+      "duration": 60,
+      "engagement_score": 1500,
+      "dub_type": "AI Drama (Channel/Tag AI Verified)"
     },
     {
-      "id": "dm_xaqnpki",
-      "title": "Goodbye, Ex-Husband - Full Episode (ENGSUB) | CEO Romance Short Drama",
-      "url": "https://www.dailymotion.com/video/xaqnpki",
-      "views": 84,
-      "duration": 4038,
-      "engagement_score": 100,
-      "dub_type": "Dailymotion Cloud Source"
+      "id": "dm_xc08k3q",
+      "title": "WAVEBORN | Episode 4: A Stranger's Secret | Cinematic AI Micro Drama",
+      "url": "https://www.dailymotion.com/video/xc08k3q",
+      "views": 1000,
+      "duration": 97,
+      "engagement_score": 1500,
+      "dub_type": "AI Drama (Channel/Tag AI Verified)"
     }
   ],
   "latest_seo": {
-    "youtube_title": "Moonlight Never Fell CEO Romance K-Drama (Full Episodes) - Short Dra | Drama Pendek Sub Indo Full Episode",
-    "youtube_url": "https://www.youtube.com/watch?v=JcGEFE8cUVQ"
+    "youtube_title": "WAVEBORN | Episode 3: The Survivor | Cinematic AI Micro Drama | Drama Pendek Sub Indo",
+    "youtube_url": "https://www.youtube.com/watch?v=OoAx2IFaCkQ"
   },
   "logs": [
+    "[08:20:50 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
+    "[08:20:50 WIB] Sari menerbitkan drama: https://youtu.be/OoAx2IFaCkQ [Aman & Publik]",
+    "[08:20:36 WIB] Raka menyusun takarir Bahasa Indonesia otomatis (0 token)...",
+    "[08:20:25 WIB] Raka mengaudit hak cipta kandidat #1: 'WAVEBORN | Episode 3: The Survivor | Cinem...'",
+    "[08:20:25 WIB] Nara mengunci 15 kandidat drama AI dan menyerahkan ke Raka untuk audit hak cipta.",
+    "[08:20:24 WIB] Nara memindai kueri drama AI #1: 'AI micro drama'...",
+    "[08:20:21 WIB] Kira membalas komentar @zone-j7t secara kontekstual.",
     "[07:13:41 WIB] Damar mengirim laporan operasional ke HP Bos.",
     "[07:13:39 WIB] Sari menerbitkan video ke YouTube: https://youtu.be/JcGEFE8cUVQ",
     "[06:57:31 WIB] Raka menyusun takarir Bahasa Indonesia otomatis (0 token)...",
@@ -81,14 +91,7 @@
     "[06:37:36 WIB] Kandidat #10 dilewati (ERROR: [youtube] iklrL0lMMlY: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
     "[06:37:35 WIB] Raka mengunduh kandidat #10: 'China’s AI Dramas Kill Their Own Industry! 42...'",
     "[06:37:35 WIB] Kandidat #9 dilewati (ERROR: [youtube] F5629IZMEEk: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:34 WIB] Raka mengunduh kandidat #9: 'Reborn, the evil wife turns sweet! The wealth...'",
-    "[06:37:34 WIB] Kandidat #8 dilewati (ERROR: [youtube] _guCt7US7VQ: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:33 WIB] Raka mengunduh kandidat #8: 'No one could cure CEO's 30-year eating disord...'",
-    "[06:37:33 WIB] Kandidat #7 dilewati (ERROR: [youtube] TSXrYOdJ78A: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:32 WIB] Raka mengunduh kandidat #7: '🔥Her Husband Humiliated Her on Their Wedding ...'",
-    "[06:37:32 WIB] Kandidat #6 dilewati (ERROR: [youtube] IJuk3u5g4AA: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:31 WIB] Raka mengunduh kandidat #6: 'Cold CEO sneaks in masked for a checkup, meet...'",
-    "[06:37:31 WIB] Kandidat #5 dilewati (ERROR: [youtube] N19o6iPdpvY: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya..."
+    "[06:37:34 WIB] Raka mengunduh kandidat #9: 'Reborn, the evil wife turns sweet! The wealth...'"
   ],
   "crew": {
     "nara": {
@@ -96,35 +99,44 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Standby",
-      "bubble": "Ditemukan 11 kandidat viral"
+      "bubble": "Mengunci 15 drama AI pilihan"
     },
     "raka": {
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Standby",
-      "bubble": "Sub Indo selesai, dioper ke Sari"
+      "bubble": "Lolos audit & Sub Indo siap"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
       "status": "Standby",
-      "bubble": "Tayang sukses di YouTube!"
+      "bubble": "Selesai unggah (Aman & Publik)"
     },
     "kira": {
       "name": "Kira",
       "role": "Community & Comment Specialist",
       "division": "Interaksi Penonton",
       "status": "Standby",
-      "bubble": "Memantau komentar penonton"
+      "bubble": "Memantau komentar & keamanan tayangan"
     },
     "damar": {
       "name": "Damar",
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Laporan shift terkirim ke HP Bos"
+      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
     }
-  }
+  },
+  "published_history": [
+    {
+      "yt_id": "OoAx2IFaCkQ",
+      "title": "WAVEBORN | Episode 3: The Survivor | Cinematic AI Micro Drama | Drama Pendek Sub Indo",
+      "published_at": "2026-11-29 08:20 WIB",
+      "expected_public": true
+    }
+  ],
+  "blocked_videos": []
 }
