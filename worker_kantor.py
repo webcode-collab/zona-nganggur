@@ -279,42 +279,130 @@ def unduh_video_dengan_fallback(url, video_path, cookies_path):
     raise RuntimeError(error_terakhir)
 
 
-def susun_balasan_santai_kira(nama_penonton, komentar_asli, judul_video):
-    teks = komentar_asli.lower().strip()
-    nama = nama_penonton.replace("@", "").split()[0] if nama_penonton else "Kak"
+import random
+import re
 
-    if any(k in teks for k in ["part", "lanjut", "eps", "episode", "kelanjutan", "mana lagi", "sambungan", "next"]):
-        return random.choice([
-            f"Siap {nama}, lanjutannya lg disiapin min nih. Pantau terus aja biar gak ketinggalan ya! 🎬",
-            f"Otw {nama}, udah masuk antrean upload kok. Nyalain loncengnya biar langsung dapet notif ya 🔔",
-            f"Sabar ya {nama}, part berikutnya lg diracik sub indo-nya. Ditunggu aja! 🔥"
-        ])
+def susun_balasan_santai_kira(penulis, teks_komen, judul_video=""):
+    # Bersihkan nama penulis agar akrab (ambil nama depan, hindari simbol/angka aneh)
+    nama_raw = re.sub(r'[^a-zA-Z0-9\s]', '', str(penulis or "")).strip()
+    nama = nama_raw.split()[0].capitalize() if nama_raw else "Kak"
+    if len(nama) <= 2 or nama.lower() in ["user", "akun", "channel"]:
+        nama = "Kak"
 
-    if any(k in teks for k in ["ai", "buat pakai apa", "pake apa", "aplikasi", "sora", "kling", "animasi", "realistis", "kartun"]):
-        return random.choice([
-            f"Iya nih {nama}, full visual AI trus kita garap sub indo-nya biar enak ditonton. Makasih udah mampir! ✨",
-            f"Bener banget {nama}, makin kesini visual drama AI emang makin gokil sih. Enjoy nontonnya ya! 😄"
-        ])
+    t = teks_komen.lower().strip()
+    judul_pendek = (judul_video[:38] + "...") if len(judul_video) > 38 else judul_video
 
-    if any(k in teks for k in ["sub", "terjemah", "bahasa", "suara", "audio", "bisu", "hilang", "blokir", "buram", "lag"]):
-        return random.choice([
-            f"Waduh makasih infonya {nama}, langsung min cek & perbaikin buat ep berikutnya ya 🙏",
-            f"Siap {nama}, catatan soal sub/audio-nya udah min tampung. Makasih udah ngabarin ya!"
-        ])
+    # 1. Request / Komplain Genre (Barat vs China vs Korea vs Kerajaan/CEO)
+    if any(k in t for k in ["drama barat", "bule", "america", "inggris", "barat terus", "luar negeri"]):
+        inti = [
+            f"Siap {nama}! Masukannya langsung dicatat tim riset, slot berikutnya kita perbanyak drama China AI-nya ya 🔥",
+            f"Wkwk oke {nama}, siap laksanakan! Abis ini kita selingin dracin AI yang plot twist-nya gokil 🙌",
+            f"Noted {nama}! Makasih sarannya, tim kurasi lagi nyiapin stok drama China terbaru buat next upload ✨"
+        ]
+    elif any(k in t for k in ["drama china", "dracin", "china terus", "cina"]):
+        inti = [
+            f"Siap {nama}! Nanti kita selingin juga drama versi Barat biar makin variatif tontonannya 😉",
+            f"Oke {nama}, ditampung sarannya! Stay tune buat variasi cerita berikutnya ya 🔥"
+        ]
+    elif any(k in t for k in ["kerajaan", "silat", "wuxia", "ceo", "presdir", "miliarder", "balas dendam", "reinkarnasi", "time travel"]):
+        inti = [
+            f"Wah selera kita sama nih {nama}! Tema kayak gitu emang paling candu kalau ditonton maraton 🔥",
+            f"Siap {nama}, genre favorit penonton setia kita tuh! Ditunggu stok judul barunya ya ✨"
+        ]
 
-    if any(k in teks for k in ["kesel", "emosi", "jahat", "pelakor", "sedih", "nangis", "baper", "mantap", "puas", "karma", "seru", "keren", "bagus", "gokil", "anjir", "wkwk", "haha"]):
-        return random.choice([
-            f"Asli {nama}, emang bikin geregetan sih alurnya wkwk. Makasih udah nonton sampe abis! 🔥",
-            f"Setuju banget {nama}, plot twist-nya emang dapet banget sih. Ditunggu komennya di ep lanjutannya ya! 😄",
-            f"Nah kan {nama}, emang seru parah bagian situ. Makasih udah mampir! 🙌"
-        ])
+    # 2. Minta Lanjut / Part 2 / Episode Berikutnya / Tamat
+    elif any(k in t for k in ["lanjut", "part 2", "part2", "episode", "eps", "kelanjutan", "mana lagi", "upload lagi", "gantung", "bersambung", "full movie", "tamat"]):
+        inti = [
+            f"Sabar ya {nama}, tim sub Indo kita lagi ngebut ngerjain lanjutannya nih! Nyalain lonceng biar gak ketinggalan 🔔",
+            f"Wkwk sengaja dibikin penasaran dikit {nama} 😄 Ditunggu aja kelanjutannya di upload berikutnya ya 🔥",
+            f"Gas {nama}! Komen kamu bikin tim makin semangat garap episode selanjutnya 💪✨"
+        ]
 
-    return random.choice([
-        f"Makasih banyak udah mampir & nonton {nama}! Ditunggu di video berikutnya ya 😊",
-        f"Halo {nama}, makasih udah nonton! Semoga terhibur sama ceritanya ya 🙌",
-        f"Siap {nama}, makasih udah mampir ke channel ini! ✨"
-    ])
+    # 3. Tanya Judul Asli / Nama Pemeran / Sumber Drama
+    elif any(k in t for k in ["judul", "apa judulnya", "judul asli", "nama pemeran", "siapa aktor", "siapa aktris", "link", "nonton dimana"]):
+        inti = [
+            f"Judul versi Indonesia-nya udah kita tulis lengkap di judul & deskripsi atas ya {nama} ✨",
+            f"Cek di deskripsi video atas ya {nama}, udah kita cantumin detail ceritanya di situ 🙌"
+        ]
 
+    # 4. Keluhan / Masukan Teknis (Subtitle, Dubbing, Audio, Resolusi, Kecepatan)
+    elif any(k in t for k in ["sub", "subtitle", "terjemahan", "teks", "typo", "salah arti", "kecepetan"]):
+        inti = [
+            f"Waduh makasih banget koreksinya {nama}! Langsung jadi catatan buat Raka (tim sub Indo kita) biar makin rapi 🙏",
+            f"Siap {nama}, makasih udah teliti nontonnya! Bakal kita perbaiki lagi kualitas teksnya di rilisan berikutnya ✨"
+        ]
+    elif any(k in t for k in ["suara", "audio", "dubbing", "kecil", "gak jelas", "kresek", "bisu", "hilang", "buram", "hd"]):
+        inti = [
+            f"Makasih infonya {nama}! Langsung kita evaluasi settingan audio & render-nya buat video berikutnya 🙏",
+            f"Waduh maaf ya kalau kurang nyaman {nama}, masukan ini langsung kita bawa ke evaluasi tim teknis ✨"
+        ]
+
+    # 5. Reaksi Emosi Marah / Kesal ke Tokoh Antagonis / Pelakor / Mertua Jahat
+    elif any(k in t for k in ["kesel", "emosi", "darah tinggi", "greget", "jahat banget", "pelakor", "mertua", "sombong", "songong", "pengen nabok", "kurang ajar"]):
+        inti = [
+            f"Sabar {nama}, tarik napas dulu wkwk! Emang paling enak liat karma buat tokoh yang sombong kayak gitu 😂🔥",
+            f"Asli {nama}, mimin aja pas ngedit ikutan naik darah liat kelakuannya 😂 Tungguin pembalasannya!",
+            f"Wkwk kena mental juga kan liat tingkahnya {nama}? Tenang, karma-nya pedes banget kok 🙌"
+        ]
+
+    # 6. Reaksi Baper / Sedih / Nangis / Romantis
+    elif any(k in t for k in ["baper", "sedih", "nangis", "mewek", "terharu", "romantis", "so sweet", "gemes", "senyum", "cinta"]):
+        inti = [
+            f"Siapin tisu {nama} 😭 Bagian ini emang ngena banget di hati sih, makasih udah nemenin nonton 🙌",
+            f"Wkwk ikut senyum-senyum sendiri ya {nama}? Chemistry-nya emang dapet banget di adegan ini ✨"
+        ]
+
+    # 7. Komentar soal AI / Visual / Animasi / Dubbing AI
+    elif any(k in t for k in ["ai", "buatan ai", "animasi", "wajah", "muka", "tangan", "jari", "robot", "realistis", "mirip asli"]):
+        inti = [
+            f"Teknologi AI sekarang makin gila kan {nama} 😄 Kita kurasi yang visual & alurnya paling mulus buat ditonton!",
+            f"Wkwk mata jeli banget nih {nama}! Namanya juga drama AI, yang penting jalan ceritanya tetap seru buat nemenin santai 🔥"
+        ]
+
+    # 8. Penonton Nonton Sambil Aktivitas (Begadang, Kerja, Rebahan, Makan, Hujan)
+    elif any(k in t for k in ["begadang", "ngantuk", "tidur", "sahur", "kerja", "lembur", "gabut", "rebahan", "makan", "kopi", "hujan", "jam "]):
+        inti = [
+            f"Wah pas banget nih ditemenin drama seru {nama} ☕ Jangan lupa istirahat juga ya, makasih udah mampir!",
+            f"Teman setia pas lagi santai nih {nama} 😄 Selamat menikmati ceritanya sampai habis ya 🙌"
+        ]
+
+    # 9. Pujian Alur Cerita / Plot Twist / Rekomendasi
+    elif any(k in t for k in ["seru", "keren", "bagus", "mantap", "gokil", "pecah", "plot twist", "gak ketebak", "terbaik", "suka banget", "candu", "nagih"]):
+        inti = [
+            f"Kan! Emang di luar dugaan banget alurnya {nama} 🔥 Makasih banyak udah nonton sampai habis!",
+            f"Setuju banget {nama}! Tim kurasi kita seneng banget kalau pilihan ceritanya cocok sama selera kamu 🙌",
+            f"Asli {nama}, sekali klik auto keterusan nonton sampai tamat ya wkwk ✨"
+        ]
+
+    # 10. Apresiasi ke Admin / Channel / Minta Disapa / Absen Kota
+    elif any(k in t for k in ["min", "mimin", "admin", "channel", "semangat", "sukses", "subscribe", "hadir", "absen"]):
+        inti = [
+            f"Hadir {nama}! Makasih banyak support-nya buat channel kita, sehat & lancar terus rezekinya ya 🙌✨",
+            f"Siap {nama}, salam kenal! Makasih udah jadi bagian dari penonton setia Zona Nganggur 🔥"
+        ]
+
+    # 11. Pertanyaan Umum (Mengandung tanda tanya)
+    elif "?" in t:
+        inti = [
+            f"Halo {nama}! Pantau terus tab Video & Playlist kita ya, jadwal tayang baru rutin tiap hari kok ✨",
+            f"Wah pertanyaan menarik nih {nama}, ditunggu aja update episode terbarunya di channel kita ya 🙌"
+        ]
+
+    # 12. Komentar Sangat Pendek / Emoji Saja (Fallback Cerdas & Mengundang Interaksi)
+    else:
+        pancingan = [
+            "Menurut kamu bagian mana yang paling seru?",
+            "Next mau dibawain drama tema apa lagi nih?",
+            "Gimana akhir ceritanya menurut kamu, puas gak?",
+            "Jangan lupa mampir ke episode lainnya di playlist ya!"
+        ]
+        inti = [
+            f"Makasih banyak udah mampir nonton {nama}! {random.choice(pancingan)} 🙌",
+            f"Thank you udah nemenin nonton sampai habis {nama} ✨ {random.choice(pancingan)}",
+            f"Hadir terus nih {nama} 🔥 {random.choice(pancingan)}"
+        ]
+
+    return random.choice(inti)
 
 def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
     set_staf(state, "kira", "Working", "Baca komen & cek laporan klaim...", sync_github=True)
