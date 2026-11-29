@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:52:39 WIB",
+  "last_updated": "2026-11-29 20:54:43 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:54:43 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:52:39 WIB] Raka mengunduh & menyusun Sub Indo untuk 'OMG! Vampire Is Pregnant With Alpha’s Tw...'",
     "[20:52:38 WIB] Raka mengaudit kandidat #12 (1 jam 17 mnt): 'OMG! Vampire Is Pregnant With Alpha’s Tw...'",
     "[20:52:38 WIB] Kandidat #11 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
@@ -114,8 +115,7 @@
     "[20:41:25 WIB] Kandidat #3 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[20:41:16 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[20:41:15 WIB] Raka mengaudit kandidat #3 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
-    "[20:41:15 WIB] Kandidat #2 dilewati (ERROR: [youtube] R5RMXzwXWbk: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
-    "[20:41:07 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Dulu Aku Ayah Miskin! Kini Aku Jadi Mili...'"
+    "[20:41:15 WIB] Kandidat #2 dilewati (ERROR: [youtube] R5RMXzwXWbk: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
