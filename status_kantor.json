@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 19:53:30 WIB",
+  "last_updated": "2026-11-29 19:53:35 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[19:53:35 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[19:53:33 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[19:53:33 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
+    "[19:53:31 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
     "[19:53:30 WIB] Nara mengunci 23 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[19:53:24 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[19:53:22 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
@@ -100,11 +104,7 @@
     "[19:39:35 WIB] Kandidat #4 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
     "[19:39:34 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[19:37:46 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
-    "[19:37:44 WIB] Raka mengaudit kandidat #4 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'",
-    "[19:37:44 WIB] Kandidat #3 dilewati (ERROR: [youtube] rPVmwODEc4U: Sign in to confirm you’re not a bot. Use --cookies-from-browser o), lanjut berikutnya...",
-    "[19:37:33 WIB] Raka mengunduh & menyusun Sub Indo untuk '【FULL】 LLahir Kembali Setelah Menang Lot...'",
-    "[19:37:31 WIB] Raka mengaudit kandidat #3 (2 jam 36 mnt): '【FULL】 LLahir Kembali Setelah Menang Lot...'",
-    "[19:37:31 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Sign in to confirm you’re not a bot. Use --cookies-from-browser o), lanjut berikutnya..."
+    "[19:37:44 WIB] Raka mengaudit kandidat #4 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'"
   ],
   "crew": {
     "nara": {
@@ -118,8 +118,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Standby",
-      "bubble": "Menunggu shift berikutnya"
+      "status": "Working",
+      "bubble": "Mengunduh kandidat #2 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
