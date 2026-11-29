@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 15:15:14 WIB",
+  "last_updated": "2026-11-29 15:15:23 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -8,7 +8,8 @@
     "dm_xc08k3i",
     "dm_x9px0x0",
     "dm_xc02wgm",
-    "dm_xbymr7y"
+    "dm_xbymr7y",
+    "dm_x8lwg8g"
   ],
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
@@ -68,10 +69,11 @@
     }
   ],
   "latest_seo": {
-    "youtube_title": "Forced to be Helen of Troy: Full Drama | Drama Pendek Full Sub Indo",
-    "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
+    "youtube_title": "The Titans Comeback Lewat Single \"Tak Ada Rasa\" | Drama Pendek Full Sub Indo",
+    "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[15:15:23 WIB] Sari menerbitkan Drama Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=ZRTXPP4XS4M [Aman & Publik]",
     "[15:15:14 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[15:14:05 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Titans Comeback Lewat Single \"Tak Ad...'",
     "[15:14:04 WIB] Raka mengaudit kandidat #7 (6.1 mnt): 'The Titans Comeback Lewat Single \"Tak Ad...'",
@@ -100,8 +102,7 @@
     "[14:06:49 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya...",
     "[14:06:45 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
     "[14:06:43 WIB] Raka mengaudit kandidat #4 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
-    "[14:06:43 WIB] Kandidat #3 dilewati (ERROR: [youtube] a-GCuE-Skyw: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[14:06:39 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Billionaire Pioneer Season 3 Indones...'"
+    "[14:06:43 WIB] Kandidat #3 dilewati (ERROR: [youtube] a-GCuE-Skyw: Requested format is not available. Use --list), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -122,8 +123,8 @@
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
-      "status": "Working",
-      "bubble": "Mengunggah ke Video Reguler..."
+      "status": "Standby",
+      "bubble": "Tayang di Video Reguler"
     },
     "kira": {
       "name": "Kira",
@@ -166,6 +167,13 @@
       "title": "Forced to be Helen of Troy: Full Drama | Drama Pendek Full Sub Indo",
       "format": "Video Panjang",
       "published_at": "2026-11-29 10:24 WIB",
+      "expected_public": true
+    },
+    {
+      "yt_id": "ZRTXPP4XS4M",
+      "title": "The Titans Comeback Lewat Single \"Tak Ada Rasa\" | Drama Pendek Full Sub Indo",
+      "format": "Video Panjang",
+      "published_at": "2026-11-29 15:12 WIB",
       "expected_public": true
     }
   ],
