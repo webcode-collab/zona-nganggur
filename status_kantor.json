@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:41:07 WIB",
+  "last_updated": "2026-11-29 20:41:16 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:41:16 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[20:41:15 WIB] Raka mengaudit kandidat #3 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[20:41:15 WIB] Kandidat #2 dilewati (ERROR: [youtube] R5RMXzwXWbk: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[20:41:07 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Dulu Aku Ayah Miskin! Kini Aku Jadi Mili...'",
     "[20:41:06 WIB] Raka mengaudit kandidat #2 (2 jam 15 mnt): 'Dulu Aku Ayah Miskin! Kini Aku Jadi Mili...'",
     "[20:41:06 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
@@ -112,10 +115,7 @@
     "[20:08:46 WIB] Kandidat #4 dilewati (ERROR: [dailymotion] xahcapa: Not found.), lanjut berikutnya...",
     "[20:08:45 WIB] Raka mengaudit kandidat #4 (1 jam 7 mnt): 'Taste Me Sylvia and Elena - Full Movie |...'",
     "[20:08:45 WIB] Kandidat #3 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
-    "[20:08:34 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
-    "[20:08:33 WIB] Raka mengaudit kandidat #3 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
-    "[20:08:33 WIB] Kandidat #2 dilewati (ERROR: [youtube] R5RMXzwXWbk: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
-    "[20:08:22 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Dulu Aku Ayah Miskin! Kini Aku Jadi Mili...'"
+    "[20:08:34 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'"
   ],
   "crew": {
     "nara": {
@@ -130,7 +130,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #2 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #3 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
