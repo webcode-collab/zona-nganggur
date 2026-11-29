@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:16:17 WIB",
-  "active_work": 1,
+  "last_updated": "2026-11-29 20:16:19 WIB",
+  "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -76,6 +76,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:16:19 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
     "[20:16:14 WIB] Kira membalas komentar @bale-z3k8d: 'Siap Balez3k8d, makasih udah teliti nontonnya! Bak...'",
     "[20:16:12 WIB] Kandidat #10 dilewati (ERROR: [dailymotion] xaajldw: Not found.), lanjut berikutnya...",
     "[20:16:11 WIB] Raka mengaudit kandidat #10 (2 jam 2 mnt): 'My Dad Is Poseidon 35 Eps | Full Movie D...'",
@@ -109,8 +110,7 @@
     "[20:08:18 WIB] Nara mengunci 20 kandidat baru & menyerahkan ke Raka.",
     "[20:08:13 WIB] Nara mencari kandidat unik (DRAMA PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[20:08:10 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
-    "[19:53:49 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
-    "[19:53:47 WIB] Raka mengaudit kandidat #3 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'"
+    "[19:53:49 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'"
   ],
   "crew": {
     "nara": {
@@ -146,7 +146,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi kuota harian: Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Kuota Hari Ini: Panjang 0/1 • Shorts 0/1"
     }
   },
   "published_history": [
