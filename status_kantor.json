@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 19:37:00 WIB",
+  "last_updated": "2026-11-29 19:37:02 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -73,6 +73,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[19:37:02 WIB] ALERT DAMAR: • The Titans Comeback Lewat Single \"Tak Ada Ras... (https://youtu.be/ZRTXPP4XS4M) -> Video hilang / Takedown permanen dari YouTube",
     "[19:37:00 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[15:15:25 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[15:15:23 WIB] Sari menerbitkan Drama Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=ZRTXPP4XS4M [Aman & Publik]",
@@ -101,8 +102,7 @@
     "[15:12:53 WIB] Kira bales komen @dedewiq (1x): 'Halo dedewiq, makasih udah nonton! ...'",
     "[15:12:51 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[14:06:49 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
-    "[14:06:49 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[14:06:45 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'"
+    "[14:06:49 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -130,15 +130,15 @@
       "name": "Kira",
       "role": "Community & Comment Specialist",
       "division": "Interaksi Penonton",
-      "status": "Standby",
-      "bubble": "Mantau komen penonton"
+      "status": "Working",
+      "bubble": "Baca komen & cek laporan klaim..."
     },
     "damar": {
       "name": "Damar",
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
-      "status": "Monitoring",
-      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -179,6 +179,7 @@
   ],
   "blocked_videos": [
     "7yvqM9YLRNw",
-    "zG7XJwIYeg4"
+    "zG7XJwIYeg4",
+    "ZRTXPP4XS4M"
   ]
 }
