@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:09:52 WIB",
+  "last_updated": "2026-11-29 20:11:29 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:11:29 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:09:52 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Alpha, You Marked the Wrong Bride | Full...'",
     "[20:09:51 WIB] Raka mengaudit kandidat #7 (1 jam 13 mnt): 'Alpha, You Marked the Wrong Bride | Full...'",
     "[20:09:51 WIB] Kandidat #6 dilewati (ERROR: [dailymotion] xap3jka: Not found.), lanjut berikutnya...",
@@ -108,8 +109,7 @@
     "[19:53:22 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[19:45:33 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[19:45:32 WIB] Kandidat #10 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
-    "[19:45:30 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
-    "[19:43:17 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Undead and Overpowered | Full Series | S...'"
+    "[19:45:30 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))..."
   ],
   "crew": {
     "nara": {
@@ -123,8 +123,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Working",
-      "bubble": "Mengunduh kandidat #7 & meracik Sub Indo..."
+      "status": "Standby",
+      "bubble": "Lolos audit & Sub Indo siap"
     },
     "sari": {
       "name": "Sari",
