@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 19:53:35 WIB",
+  "last_updated": "2026-11-29 19:53:49 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[19:53:49 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
+    "[19:53:47 WIB] Raka mengaudit kandidat #3 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'",
+    "[19:53:47 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
     "[19:53:35 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[19:53:33 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[19:53:33 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
@@ -101,10 +104,7 @@
     "[19:39:36 WIB] Raka mengaudit kandidat #6 (1 jam 48 mnt): 'when housewives turn deadly_full drama #...'",
     "[19:39:36 WIB] Kandidat #5 dilewati (ERROR: [dailymotion] xb3lcfi: Not found.), lanjut berikutnya...",
     "[19:39:35 WIB] Raka mengaudit kandidat #5 (26.1 mnt): 'i spoke baby dragon and won everyone ove...'",
-    "[19:39:35 WIB] Kandidat #4 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
-    "[19:39:34 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
-    "[19:37:46 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
-    "[19:37:44 WIB] Raka mengaudit kandidat #4 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'"
+    "[19:39:35 WIB] Kandidat #4 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -119,7 +119,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #2 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #3 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
