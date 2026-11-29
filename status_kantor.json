@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 00:00:57 WIB",
+  "last_updated": "2026-11-30 00:01:09 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[00:01:09 WIB] Raka mengunduh & menyusun Sub Indo untuk '【FULL MOVIE】My Ex Dumped Me for Being Po...'",
+    "[00:01:07 WIB] Raka mengaudit kandidat #16 (1 jam 30 mnt): '【FULL MOVIE】My Ex Dumped Me for Being Po...'",
+    "[00:01:07 WIB] Kandidat #15 dilewati (ERROR: [youtube] lH2Y45Vci6w: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[00:00:57 WIB] Raka mengunduh & menyusun Sub Indo untuk 'DUB✨She Hired Him as a Bodyguard—Unaware...'",
     "[00:00:55 WIB] Raka mengaudit kandidat #15 (1 jam 1 mnt): 'DUB✨She Hired Him as a Bodyguard—Unaware...'",
     "[00:00:55 WIB] Kandidat #14 dilewati (ERROR: [youtube] l5ICXoEffPs: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
@@ -112,10 +115,7 @@
     "[23:59:11 WIB] Raka mengaudit kandidat #6 (1 jam 1 mnt): '[FULL] This Young Woman Is a Great Witch...'",
     "[23:59:11 WIB] Kandidat #5 dilewati (ERROR: [youtube] QfZsicnqhWA: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[23:59:02 WIB] Raka mengunduh & menyusun Sub Indo untuk 'She Was Humiliated at School—Then Her 8 ...'",
-    "[23:59:00 WIB] Raka mengaudit kandidat #5 (16.0 mnt): 'She Was Humiliated at School—Then Her 8 ...'",
-    "[23:59:00 WIB] Kandidat #4 dilewati (ERROR: [youtube] zViG3A8YHZo: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
-    "[23:58:51 WIB] Raka mengunduh & menyusun Sub Indo untuk 'My New Family Completely Changed Me… But...'",
-    "[23:58:50 WIB] Raka mengaudit kandidat #4 (40.2 mnt): 'My New Family Completely Changed Me… But...'"
+    "[23:59:00 WIB] Raka mengaudit kandidat #5 (16.0 mnt): 'She Was Humiliated at School—Then Her 8 ...'"
   ],
   "crew": {
     "nara": {
@@ -130,7 +130,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #15 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #16 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
