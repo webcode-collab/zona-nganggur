@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:52:36 WIB",
+  "last_updated": "2026-11-29 20:52:39 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:52:39 WIB] Raka mengunduh & menyusun Sub Indo untuk 'OMG! Vampire Is Pregnant With Alpha’s Tw...'",
+    "[20:52:38 WIB] Raka mengaudit kandidat #12 (1 jam 17 mnt): 'OMG! Vampire Is Pregnant With Alpha’s Tw...'",
+    "[20:52:38 WIB] Kandidat #11 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
     "[20:52:36 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:50:05 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Invincible Werewolf The Gorgeous CEO's B...'",
     "[20:50:04 WIB] Raka mengaudit kandidat #11 (1 jam 9 mnt): 'Invincible Werewolf The Gorgeous CEO's B...'",
@@ -112,10 +115,7 @@
     "[20:41:16 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[20:41:15 WIB] Raka mengaudit kandidat #3 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[20:41:15 WIB] Kandidat #2 dilewati (ERROR: [youtube] R5RMXzwXWbk: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
-    "[20:41:07 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Dulu Aku Ayah Miskin! Kini Aku Jadi Mili...'",
-    "[20:41:06 WIB] Raka mengaudit kandidat #2 (2 jam 15 mnt): 'Dulu Aku Ayah Miskin! Kini Aku Jadi Mili...'",
-    "[20:41:06 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
-    "[20:41:04 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'"
+    "[20:41:07 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Dulu Aku Ayah Miskin! Kini Aku Jadi Mili...'"
   ],
   "crew": {
     "nara": {
@@ -130,7 +130,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #11 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #12 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
