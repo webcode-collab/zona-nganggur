@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 09:16:03 WIB",
+  "last_updated": "2026-11-29 09:19:18 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -48,6 +48,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=7yvqM9YLRNw"
   },
   "logs": [
+    "[09:19:18 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (Video Reguler 4-35 menit))...",
     "[09:16:03 WIB] Raka mengunduh & menyusun Sub Indo untuk 'My Mafia Fiancé Forgot Our Love - Full D...'",
     "[09:16:01 WIB] Raka mengaudit kandidat #1: 'My Mafia Fiancé Forgot Our Love - Full Dra...'",
     "[09:16:00 WIB] Nara mengunci 3 kandidat drama AI China/Barat dan menyerahkan ke Raka.",
@@ -76,8 +77,7 @@
     "[08:20:25 WIB] Raka mengaudit hak cipta kandidat #1: 'WAVEBORN | Episode 3: The Survivor | Cinem...'",
     "[08:20:25 WIB] Nara mengunci 15 kandidat drama AI dan menyerahkan ke Raka untuk audit hak cipta.",
     "[08:20:24 WIB] Nara memindai kueri drama AI #1: 'AI micro drama'...",
-    "[08:20:21 WIB] Kira membalas komentar @zone-j7t secara kontekstual.",
-    "[07:13:41 WIB] Damar mengirim laporan operasional ke HP Bos."
+    "[08:20:21 WIB] Kira membalas komentar @zone-j7t secara kontekstual."
   ],
   "crew": {
     "nara": {
@@ -91,15 +91,15 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Working",
-      "bubble": "Mengunduh kandidat #1 & meracik Sub Indo..."
+      "status": "Standby",
+      "bubble": "Lolos audit & Sub Indo siap"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
-      "status": "Standby",
-      "bubble": "Tayang di Video Reguler"
+      "status": "Working",
+      "bubble": "Mengunggah ke Video Reguler..."
     },
     "kira": {
       "name": "Kira",
