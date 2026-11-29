@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 19:41:25 WIB",
+  "last_updated": "2026-11-29 19:41:27 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[19:41:27 WIB] Raka mengunduh & menyusun Sub Indo untuk '[ALL EPISODES] Found In The Snow The Bil...'",
+    "[19:41:26 WIB] Raka mengaudit kandidat #9 (1 jam 24 mnt): '[ALL EPISODES] Found In The Snow The Bil...'",
+    "[19:41:26 WIB] Kandidat #8 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
     "[19:41:25 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[19:39:37 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Hit by the Campus Queen, Beauties Chase ...'",
     "[19:39:36 WIB] Raka mengaudit kandidat #8 (1 jam 16 mnt): 'Hit by the Campus Queen, Beauties Chase ...'",
@@ -101,10 +104,7 @@
     "[19:37:07 WIB] Kira bales komen @AdamXyznet: 'Sabar ya Adamxyznet, tim sub Indo k...'",
     "[19:37:04 WIB] Kira bales komen @AdamXyznet: 'Hadir Adamxyznet! Makasih banyak su...'",
     "[19:37:02 WIB] ALERT DAMAR: • The Titans Comeback Lewat Single \"Tak Ada Ras... (https://youtu.be/ZRTXPP4XS4M) -> Video hilang / Takedown permanen dari YouTube",
-    "[19:37:00 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
-    "[15:15:25 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
-    "[15:15:23 WIB] Sari menerbitkan Drama Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=ZRTXPP4XS4M [Aman & Publik]",
-    "[15:15:14 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))..."
+    "[19:37:00 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas."
   ],
   "crew": {
     "nara": {
@@ -118,8 +118,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Standby",
-      "bubble": "Lolos audit & Sub Indo siap"
+      "status": "Working",
+      "bubble": "Mengunduh kandidat #9 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
