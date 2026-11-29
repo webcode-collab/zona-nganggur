@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:11:32 WIB",
+  "last_updated": "2026-11-29 20:11:42 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:11:42 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Lion God Goes Full Beast Mode | The ...'",
+    "[20:11:41 WIB] Raka mengaudit kandidat #9 (1 jam 20 mnt): 'The Lion God Goes Full Beast Mode | The ...'",
+    "[20:11:41 WIB] Kandidat #8 dilewati (ERROR: [youtube] a-GCuE-Skyw: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
     "[20:11:32 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Billionaire Pioneer Season 3 Indones...'",
     "[20:11:31 WIB] Raka mengaudit kandidat #8 (56.1 mnt): 'The Billionaire Pioneer Season 3 Indones...'",
     "[20:11:31 WIB] Kandidat #7 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
@@ -106,10 +109,7 @@
     "[19:53:35 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[19:53:33 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[19:53:33 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
-    "[19:53:31 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
-    "[19:53:30 WIB] Nara mengunci 23 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
-    "[19:53:24 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
-    "[19:53:22 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas."
+    "[19:53:31 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'"
   ],
   "crew": {
     "nara": {
@@ -124,7 +124,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #8 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #9 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
