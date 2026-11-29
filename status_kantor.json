@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 14:12:32 WIB",
+  "last_updated": "2026-11-29 14:15:41 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -71,6 +71,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[14:15:41 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[14:12:32 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
     "[14:12:31 WIB] Raka mengaudit kandidat #4 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'",
     "[14:12:31 WIB] Kandidat #3 dilewati (ERROR: [dailymotion] xaai2ms: Not found.), lanjut berikutnya...",
@@ -99,8 +100,7 @@
     "[14:06:23 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[14:06:20 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[13:57:39 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
-    "[13:57:39 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:57:35 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'"
+    "[13:57:39 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -114,15 +114,15 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Working",
-      "bubble": "Mengunduh kandidat #4 & meracik Sub Indo..."
+      "status": "Standby",
+      "bubble": "Lolos audit & Sub Indo siap"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
-      "status": "Standby",
-      "bubble": "Menunggu bahan lolos audit"
+      "status": "Working",
+      "bubble": "Mengunggah ke Video Reguler..."
     },
     "kira": {
       "name": "Kira",
