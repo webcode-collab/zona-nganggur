@@ -1,92 +1,69 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 14:15:54 WIB",
-  "active_work": 0,
+  "last_updated": "2026-11-29 15:12:56 WIB",
+  "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
     "dm_xc08k3i",
     "dm_x9px0x0",
     "dm_xc02wgm",
-    "dm_xbymr7y",
-    "dm_xbt85ta"
+    "dm_xbymr7y"
   ],
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
-    "UgzAzi5RSfSh3biK0wp4AaABAg"
+    "UgzAzi5RSfSh3biK0wp4AaABAg",
+    "Ugw9te3nMOQIxzaYNZB4AaABAg"
   ],
   "watchlist": [
     {
       "id": "Wzgjug1foF0",
       "title": "Billionaire Reincarnation: Once Mocked for Faking Wealth, Now the King of Investment! #cdrama",
       "url": "https://www.youtube.com/watch?v=Wzgjug1foF0",
-      "views": 1649908,
+      "views": 1649887,
       "duration": 5282,
       "is_short": false,
-      "engagement_score": 1649908,
-      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,649,908 views)"
+      "engagement_score": 1649887,
+      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,649,887 views)"
     },
     {
       "id": "5jV3TRwXBZ4",
       "title": "SANG PERINTIS MILIARDER S3 Dubbing INDO FULL EPISODE.",
       "url": "https://www.youtube.com/watch?v=5jV3TRwXBZ4",
-      "views": 508393,
+      "views": 508372,
       "duration": 7882,
       "is_short": false,
-      "engagement_score": 508393,
-      "dub_type": "Micro-Drama (2 jam 11 mnt • 508,393 views)"
+      "engagement_score": 508372,
+      "dub_type": "Micro-Drama (2 jam 11 mnt • 508,372 views)"
     },
     {
-      "id": "dm_xaai2ms",
-      "title": "My Dad Is Poseidon 35 Eps | Full Movie Drama #GoldReelTV",
-      "url": "https://www.dailymotion.com/video/xaai2ms",
-      "views": 227687,
-      "duration": 7374,
+      "id": "a-GCuE-Skyw",
+      "title": "The Billionaire Pioneer Season 3 Indonesian Dub",
+      "url": "https://www.youtube.com/watch?v=a-GCuE-Skyw",
+      "views": 43907,
+      "duration": 3367,
       "is_short": false,
-      "engagement_score": 234740,
-      "dub_type": "Micro-Drama (2 jam 2 mnt • 227,687 views)"
+      "engagement_score": 43907,
+      "dub_type": "Micro-Drama (56.1 mnt • 43,907 views)"
     },
     {
-      "id": "dm_xbt85ta",
-      "title": "Sold to the Alpha Who Swore to Kill Me (Full Episodes) - Short Drama",
-      "url": "https://www.dailymotion.com/video/xbt85ta",
-      "views": 96080,
-      "duration": 3670,
+      "id": "2KsepTJlIw4",
+      "title": "FULL HD | SUB INDO SANG PERINTIS MILIARDER SEASON 4",
+      "url": "https://www.youtube.com/watch?v=2KsepTJlIw4",
+      "views": 24148,
+      "duration": 8029,
       "is_short": false,
-      "engagement_score": 124070,
-      "dub_type": "Micro-Drama (1 jam 1 mnt • 96,080 views)"
-    },
-    {
-      "id": "dm_xb3lcfi",
-      "title": "i spoke baby dragon and won everyone over_full ep",
-      "url": "https://www.dailymotion.com/video/xb3lcfi",
-      "views": 105079,
-      "duration": 1565,
-      "is_short": false,
-      "engagement_score": 111843,
-      "dub_type": "Micro-Drama (26.1 mnt • 105,079 views)"
+      "engagement_score": 24148,
+      "dub_type": "Micro-Drama (2 jam 13 mnt • 24,148 views)"
     }
   ],
   "latest_seo": {
-    "youtube_title": "Sold to the Alpha Who Swore to Kill Me (Full Episodes) - Short | Drama Pendek Full Sub Indo",
-    "youtube_url": "https://www.youtube.com/watch?v=qDAO3uby4M4"
+    "youtube_title": "Forced to be Helen of Troy: Full Drama | Drama Pendek Full Sub Indo",
+    "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
-    "[14:15:54 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
-    "[14:15:52 WIB] Sari menerbitkan Drama Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=qDAO3uby4M4 [Aman & Publik]",
-    "[14:15:41 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
-    "[14:12:32 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
-    "[14:12:31 WIB] Raka mengaudit kandidat #4 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'",
-    "[14:12:31 WIB] Kandidat #3 dilewati (ERROR: [dailymotion] xaai2ms: Not found.), lanjut berikutnya...",
-    "[14:12:30 WIB] Raka mengaudit kandidat #3 (2 jam 2 mnt): 'My Dad Is Poseidon 35 Eps | Full Movie D...'",
-    "[14:12:30 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
-    "[14:12:19 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
-    "[14:12:18 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
-    "[14:12:18 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
-    "[14:12:16 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
-    "[14:12:15 WIB] Nara mengunci 24 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
-    "[14:12:09 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
-    "[14:12:07 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
+    "[15:12:53 WIB] Kira bales komen @dedewiq (1x): 'Halo dedewiq, makasih udah nonton! ...'",
+    "[15:12:51 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[14:06:49 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[14:06:49 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya...",
     "[14:06:45 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
@@ -101,7 +78,20 @@
     "[14:06:28 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
     "[14:06:26 WIB] Nara mengunci 4 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[14:06:23 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
-    "[14:06:20 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas."
+    "[14:06:20 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
+    "[13:57:39 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
+    "[13:57:39 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:57:35 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
+    "[13:57:34 WIB] Raka mengaudit kandidat #4 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
+    "[13:57:34 WIB] Kandidat #3 dilewati (ERROR: [youtube] a-GCuE-Skyw: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:57:31 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Billionaire Pioneer Season 3 Indones...'",
+    "[13:57:29 WIB] Raka mengaudit kandidat #3 (56.1 mnt): 'The Billionaire Pioneer Season 3 Indones...'",
+    "[13:57:29 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:57:25 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[13:57:23 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[13:57:23 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
+    "[13:57:22 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
+    "[13:57:20 WIB] Nara mengunci 4 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka."
   ],
   "crew": {
     "nara": {
@@ -109,21 +99,21 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Standby",
-      "bubble": "Mengunci 24 kandidat Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Mengunci 4 kandidat Drama Panjang (4 menit - 3 Jam)"
     },
     "raka": {
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Standby",
-      "bubble": "Lolos audit & Sub Indo siap"
+      "bubble": "Menunggu shift berikutnya"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
       "status": "Standby",
-      "bubble": "Tayang di Video Reguler"
+      "bubble": "Menunggu bahan lolos audit"
     },
     "kira": {
       "name": "Kira",
@@ -136,8 +126,8 @@
       "name": "Damar",
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
-      "status": "Monitoring",
-      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -166,13 +156,6 @@
       "title": "Forced to be Helen of Troy: Full Drama | Drama Pendek Full Sub Indo",
       "format": "Video Panjang",
       "published_at": "2026-11-29 10:24 WIB",
-      "expected_public": true
-    },
-    {
-      "yt_id": "qDAO3uby4M4",
-      "title": "Sold to the Alpha Who Swore to Kill Me (Full Episodes) - Short | Drama Pendek Full Sub Indo",
-      "format": "Video Panjang",
-      "published_at": "2026-11-29 14:12 WIB",
       "expected_public": true
     }
   ],
