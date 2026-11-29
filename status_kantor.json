@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 14:15:41 WIB",
+  "last_updated": "2026-11-29 14:15:52 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -8,7 +8,8 @@
     "dm_xc08k3i",
     "dm_x9px0x0",
     "dm_xc02wgm",
-    "dm_xbymr7y"
+    "dm_xbymr7y",
+    "dm_xbt85ta"
   ],
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
@@ -67,10 +68,11 @@
     }
   ],
   "latest_seo": {
-    "youtube_title": "Forced to be Helen of Troy: Full Drama | Drama Pendek Full Sub Indo",
-    "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
+    "youtube_title": "Sold to the Alpha Who Swore to Kill Me (Full Episodes) - Short | Drama Pendek Full Sub Indo",
+    "youtube_url": "https://www.youtube.com/watch?v=qDAO3uby4M4"
   },
   "logs": [
+    "[14:15:52 WIB] Sari menerbitkan Drama Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=qDAO3uby4M4 [Aman & Publik]",
     "[14:15:41 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[14:12:32 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
     "[14:12:31 WIB] Raka mengaudit kandidat #4 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'",
@@ -99,8 +101,7 @@
     "[14:06:26 WIB] Nara mengunci 4 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[14:06:23 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[14:06:20 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
-    "[13:57:39 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
-    "[13:57:39 WIB] Kandidat #4 dilewati (ERROR: [youtube] 2KsepTJlIw4: Requested format is not available. Use --list), lanjut berikutnya..."
+    "[13:57:39 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos."
   ],
   "crew": {
     "nara": {
@@ -121,8 +122,8 @@
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
-      "status": "Working",
-      "bubble": "Mengunggah ke Video Reguler..."
+      "status": "Standby",
+      "bubble": "Tayang di Video Reguler"
     },
     "kira": {
       "name": "Kira",
@@ -165,6 +166,13 @@
       "title": "Forced to be Helen of Troy: Full Drama | Drama Pendek Full Sub Indo",
       "format": "Video Panjang",
       "published_at": "2026-11-29 10:24 WIB",
+      "expected_public": true
+    },
+    {
+      "yt_id": "qDAO3uby4M4",
+      "title": "Sold to the Alpha Who Swore to Kill Me (Full Episodes) - Short | Drama Pendek Full Sub Indo",
+      "format": "Video Panjang",
+      "published_at": "2026-11-29 14:12 WIB",
       "expected_public": true
     }
   ],
