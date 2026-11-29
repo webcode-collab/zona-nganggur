@@ -49,6 +49,33 @@ def waktu_wib():
     return datetime.now(WIB)
 
 
+def normalisasi_judul(teks):
+    bersih = re.sub(r'[^a-z0-9\s]', ' ', str(teks or "").lower())
+    kata_buang = {"sub", "indo", "shorts", "full", "episode", "movie", "drama", "pendek", "hd", "ai", "ep", "eps"}
+    kata = [k for k in bersih.split() if k not in kata_buang and len(k) > 1]
+    return " ".join(kata[:6])
+
+
+def apakah_judul_duplikat(judul_baru, daftar_judul_lama):
+    norm_baru = normalisasi_judul(judul_baru)
+    if not norm_baru:
+        return False
+    set_baru = set(norm_baru.split())
+    for lama in daftar_judul_lama:
+        norm_lama = normalisasi_judul(lama)
+        if not norm_lama:
+            continue
+        if norm_baru == norm_lama:
+            return True
+        set_lama = set(norm_lama.split())
+        if len(set_baru) >= 3 and len(set_lama) >= 3:
+            irisan = len(set_baru.intersection(set_lama))
+            rasio = irisan / min(len(set_baru), len(set_lama))
+            if rasio >= 0.75:
+                return True
+    return False
+
+
 def push_live_status():
     if os.environ.get("GITHUB_ACTIONS") != "true":
         return
@@ -79,19 +106,27 @@ def siapkan_cookies_youtube():
 
 
 def load_state():
+    hari_ini = waktu_wib().strftime("%Y-%m-%d")
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
+            data.setdefault("uploaded_ids", [])
+            data.setdefault("uploaded_titles", [])
             data.setdefault("published_history", [])
             data.setdefault("blocked_videos", [])
             data.setdefault("replied_comment_ids", [])
+            quota = data.get("daily_quota", {})
+            if quota.get("date") != hari_ini:
+                data["daily_quota"] = {"date": hari_ini, "long_count": 0, "shorts_count": 0}
             return data
     return {
         "office_open": True,
         "last_updated": "",
         "active_work": 0,
         "tokens_used": 0,
+        "daily_quota": {"date": hari_ini, "long_count": 0, "shorts_count": 0},
         "uploaded_ids": [],
+        "uploaded_titles": [],
         "published_history": [],
         "blocked_videos": [],
         "replied_comment_ids": [],
@@ -101,9 +136,9 @@ def load_state():
         "crew": {
             "nara": {"name": "Nara", "role": "AI Drama & Copyright Scout", "division": "Riset China & Barat AI", "status": "Standby", "bubble": "Siap berburu drama AI"},
             "raka": {"name": "Raka", "role": "Copyright Audit & Batch Sub ID", "division": "Produksi Media AI", "status": "Standby", "bubble": "Siap audit & sub Indo cepat"},
-            "sari": {"name": "Sari", "role": "YouTube SEO & Shorts Router", "division": "Distribusi & Cek Status", "status": "Standby", "bubble": "Siap publikasi reguler & Shorts"},
-            "kira": {"name": "Kira", "role": "Community & Claim Monitor", "division": "Interaksi & Laporan Klaim", "status": "Standby", "bubble": "Mantau komen penonton"},
-            "damar": {"name": "Damar", "role": "Head of Production & Auditor", "division": "Audit Takedown & Laporan", "status": "Monitoring", "bubble": "Mengawasi keamanan channel"}
+            "sari": {"name": "Sari", "role": "YouTube SEO & Shorts Router", "division": "Distribusi & Cek Status", "status": "Standby", "bubble": "Siap publikasi 1 Panjang & 1 Shorts/hari"},
+            "kira": {"name": "Kira", "role": "23H Community & Claim Specialist", "division": "Siaga Komen 23 Jam", "status": "Working", "bubble": "Siaga 23 jam memantau komentar"},
+            "damar": {"name": "Damar", "role": "Head of Production & Auditor", "division": "Audit Takedown & Kuota Harian", "status": "Monitoring", "bubble": "Mengawasi kualitas & kuota harian"}
         }
     }
 
@@ -119,7 +154,7 @@ def save_state(state, sync_github=False):
 def tambah_log(state, pesan, sync_github=False):
     jam_str = waktu_wib().strftime("%H:%M:%S WIB")
     state["logs"].insert(0, f"[{jam_str}] {pesan}")
-    state["logs"] = state["logs"][:30]
+    state["logs"] = state["logs"][:35]
     print(f"[{jam_str}] {pesan}", flush=True)
     save_state(state, sync_github=sync_github)
 
@@ -152,6 +187,28 @@ def get_youtube_service():
     if creds and creds.expired and creds.refresh_token:
         creds.refresh(Request())
     return build("youtube", "v3", credentials=creds)
+
+
+def ambil_daftar_judul_channel_live(youtube, state):
+    """Mengambil seluruh judul video yang sudah ada di channel agar tidak pernah upload ulang."""
+    semua_judul = list(state.get("uploaded_titles", []))
+    for h in state.get("published_history", []):
+        if h.get("title"):
+            semua_judul.append(h["title"])
+    try:
+        ch_res = youtube.channels().list(part="contentDetails", mine=True).execute()
+        items = ch_res.get("items", [])
+        if items:
+            uploads_id = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+            pl_res = youtube.playlistItems().list(part="snippet", playlistId=uploads_id, maxResults=50).execute()
+            for it in pl_res.get("items", []):
+                t = it["snippet"].get("title", "")
+                if t and t not in semua_judul:
+                    semua_judul.append(t)
+    except Exception:
+        pass
+    state["uploaded_titles"] = list(dict.fromkeys(semua_judul))[-300:]
+    return state["uploaded_titles"]
 
 
 def ambil_kunci_seri(judul):
@@ -224,7 +281,6 @@ def buat_subtitel_indo_cepat(video_path, srt_path):
 
 
 def unduh_video_dengan_fallback(url, video_path, cookies_path):
-    """Mencoba beberapa kombinasi client yt-dlp agar tidak terkena blokir format datacenter GitHub Actions."""
     percobaan_opsi = [
         {
             "format": "best[height<=720]/best",
@@ -313,7 +369,6 @@ def susun_balasan_santai_kira(penulis, teks_komen, judul_video=""):
             pass
 
     t = teks_komen.lower().strip()
-
     if any(k in t for k in ["drama barat", "bule", "america", "inggris", "barat terus", "luar negeri"]):
         inti = [
             f"Siap {nama}! Masukannya langsung dicatat tim riset, slot berikutnya kita perbanyak drama China AI-nya ya 🔥",
@@ -405,7 +460,8 @@ def susun_balasan_santai_kira(penulis, teks_komen, judul_video=""):
 
 
 def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
-    set_staf(state, "kira", "Working", "Baca komen & cek laporan klaim...", sync_github=True)
+    # Kira bertugas penuh 23 jam (status tetap Working/Siaga memantau komentar)
+    set_staf(state, "kira", "Working", "Siaga 23 jam: Memeriksa komentar baru...", sync_github=True)
     balasan_baru = 0
     temuan_klaim_penonton = []
     try:
@@ -417,14 +473,14 @@ def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
 
         my_channel_id = items[0]["id"]
         uploads_id = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
-        pl_res = youtube.playlistItems().list(part="snippet", playlistId=uploads_id, maxResults=10).execute()
+        pl_res = youtube.playlistItems().list(part="snippet", playlistId=uploads_id, maxResults=20).execute()
 
         for item in pl_res.get("items", []):
             vid_id = item["snippet"]["resourceId"]["videoId"]
             judul_video = item["snippet"].get("title", "Drama Pilihan")
             try:
                 th_res = youtube.commentThreads().list(
-                    part="snippet,replies", videoId=vid_id, maxResults=20, textFormat="plainText"
+                    part="snippet,replies", videoId=vid_id, maxResults=25, textFormat="plainText"
                 ).execute()
                 for th in th_res.get("items", []):
                     top_comment = th["snippet"]["topLevelComment"]
@@ -458,9 +514,9 @@ def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
                     ).execute()
 
                     state["replied_comment_ids"].append(cid)
-                    state["replied_comment_ids"] = state["replied_comment_ids"][-500:]
+                    state["replied_comment_ids"] = state["replied_comment_ids"][-800:]
                     balasan_baru += 1
-                    tambah_log(state, f"Kira bales komen {penulis}: '{balasan[:45]}...'")
+                    tambah_log(state, f"Kira membalas komentar {penulis}: '{balasan[:50]}...'")
                     time.sleep(1.5)
             except Exception as err_vid:
                 pesan_err = str(err_vid)
@@ -470,8 +526,12 @@ def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
     except Exception as e:
         tambah_log(state, f"Kira error akses komentar (cek scope youtube.force-ssl): {str(e)[:75]}")
     finally:
-        ket_selesai = f"Selesai balas {balasan_baru} komen" if balasan_baru > 0 else "Mantau komen penonton"
-        set_staf(state, "kira", "Standby", ket_selesai, sync_github=True)
+        ket_selesai = (
+            f"Siaga 23 Jam • Baru balas {balasan_baru} komen"
+            if balasan_baru > 0
+            else "Siaga 23 Jam • Memantau komentar penonton"
+        )
+        set_staf(state, "kira", "Working", ket_selesai, sync_github=True)
 
     return balasan_baru, temuan_klaim_penonton
 
@@ -546,7 +606,7 @@ def format_label_durasi(dur):
     return f"{round(dur / 60, 1)} mnt"
 
 
-def cari_kandidat_ai_dailymotion(kueri, uploaded_ids, mode_shorts):
+def cari_kandidat_ai_dailymotion(kueri, uploaded_ids, daftar_judul_lama, mode_shorts):
     hasil = []
     mode_urut = random.choice(["visited", "visited-week", "visited-month", "trending"])
     try:
@@ -573,6 +633,9 @@ def cari_kandidat_ai_dailymotion(kueri, uploaded_ids, mode_shorts):
                     continue
 
                 judul = v.get("title") or ""
+                if apakah_judul_duplikat(judul, daftar_judul_lama):
+                    continue
+
                 desk = v.get("description") or ""
                 tags = v.get("tags") or []
                 uploader = v.get("owner.screenname") or ""
@@ -602,7 +665,7 @@ def cari_kandidat_ai_dailymotion(kueri, uploaded_ids, mode_shorts):
     return hasil
 
 
-def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts):
+def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts, daftar_judul_lama):
     if mode_shorts:
         kueri_pencarian = [
             "chinese short drama eng sub",
@@ -632,11 +695,11 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts):
         random.shuffle(kueri_pencarian)
 
     kandidat_mentah = []
-    label_mode = "SHORTS (<3 mnt)" if mode_shorts else "EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)"
+    label_mode = "SHORTS (<3 mnt)" if mode_shorts else "DRAMA PANJANG (4 mnt - 3 JAM)"
 
     for percobaan, kueri in enumerate(kueri_pencarian[:5], start=1):
-        set_staf(state, "nara", "Working", f"Riset Drama ({label_mode}) #{percobaan}...")
-        tambah_log(state, f"Nara mencari drama ({label_mode}) #{percobaan}: '{kueri}'...")
+        set_staf(state, "nara", "Working", f"Riset {label_mode} #{percobaan}...")
+        tambah_log(state, f"Nara mencari kandidat unik ({label_mode}) #{percobaan}: '{kueri}'...")
         ydl_opts = {
             "quiet": True,
             "no_warnings": True,
@@ -661,6 +724,9 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts):
                     continue
 
                 judul = e.get("title") or ""
+                if apakah_judul_duplikat(judul, daftar_judul_lama):
+                    continue
+
                 desk = e.get("description") or ""
                 uploader = e.get("uploader") or e.get("channel") or ""
                 lolos, skor_bonus = evaluasi_kandidat_ai(judul, desk, [], uploader, "")
@@ -683,7 +749,7 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts):
             break
 
     for percobaan, kueri in enumerate(kueri_pencarian[:4], start=1):
-        dm_list = cari_kandidat_ai_dailymotion(kueri, state["uploaded_ids"], mode_shorts)
+        dm_list = cari_kandidat_ai_dailymotion(kueri, state["uploaded_ids"], daftar_judul_lama, mode_shorts)
         for item in dm_list:
             if not any(k["id"] == item["id"] for k in kandidat_mentah):
                 kandidat_mentah.append(item)
@@ -703,7 +769,11 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts):
     return kandidat_beragam
 
 
-def audit_copyright_raka(info_dict, mode_shorts):
+def audit_copyright_raka(info_dict, mode_shorts, daftar_judul_lama):
+    judul_full = str(info_dict.get("title") or "")
+    if apakah_judul_duplikat(judul_full, daftar_judul_lama):
+        return False, "Judul sudah pernah di-upload ke channel (Anti-Duplikat)"
+
     uploader = str(info_dict.get("uploader") or info_dict.get("channel") or "").lower()
     ott_resmi = ["wetv", "iqiyi", "youku", "tencent video", "mango tv", "netflix", "telemundo", "univision", "reelshort", "dramabox", "shortmax"]
     if any(st in uploader for st in ott_resmi):
@@ -713,7 +783,6 @@ def audit_copyright_raka(info_dict, mode_shorts):
     if bahasa and bahasa not in ["en", "en-us", "en-gb", "zh", "zh-cn", "zh-tw", "zh-hans", "zh-hant", "id", "cmn"]:
         return False, f"Bahasa terdeteksi '{bahasa}' (bukan China/Inggris)"
 
-    judul_full = str(info_dict.get("title") or "")
     desk_full = str(info_dict.get("description") or "")
     tags_full = info_dict.get("tags") or []
     lolos, _ = evaluasi_kandidat_ai(judul_full, desk_full, tags_full, uploader, bahasa)
@@ -724,14 +793,14 @@ def audit_copyright_raka(info_dict, mode_shorts):
     if dur_asli > 0 and not durasi_sesuai_target(dur_asli, mode_shorts):
         return False, f"Durasi ({format_label_durasi(dur_asli)}) di luar batas"
 
-    return True, "Lolos audit channel, bahasa & durasi"
+    return True, "Lolos audit unik, channel, bahasa & durasi"
 
 
 def jalankan_shift_kantor():
     state = load_state()
     sekarang = waktu_wib()
     jam = sekarang.hour
-    menit = sekarang.minute
+    hari_ini = sekarang.strftime("%Y-%m-%d")
 
     # Jam kerja 23 jam: aktif pukul 06:00 - 04:59 WIB, tutup istirahat pukul 05:00 - 05:59 WIB
     if jam == 5:
@@ -744,7 +813,12 @@ def jalankan_shift_kantor():
 
     state["office_open"] = True
     state["active_work"] = 1
-    tambah_log(state, "Shift kantor 23 jam aktif — seluruh tim AI bertugas.", sync_github=True)
+    quota = state["daily_quota"]
+    tambah_log(
+        state,
+        f"Shift kantor 23 jam aktif — Kuota hari ini: Panjang ({quota['long_count']}/1), Shorts ({quota['shorts_count']}/1).",
+        sync_github=True
+    )
 
     youtube = get_youtube_service()
     if not youtube:
@@ -755,32 +829,41 @@ def jalankan_shift_kantor():
 
     cookies_path = siapkan_cookies_youtube()
 
+    # Sinkronkan daftar judul live dari YouTube agar anti-duplikat 100% akurat
+    daftar_judul_lama = ambil_daftar_judul_channel_live(youtube, state)
+
     # 1. Damar mengaudit takedown/blokir
     alert_takedown = audit_takedown_damar(youtube, state)
 
-    # 2. Cek jadwal upload (hanya di 20 menit pertama jam target agar cron per-15 menit tidak double upload)
+    # 2. Tentukan apakah hari ini perlu upload 1 Video Panjang atau 1 Video Shorts
+    #    - Video Panjang dijadwalkan mulai jam 07:00 WIB (atau retry otomatis sampai tercapai 1/1)
+    #    - Video Shorts dijadwalkan mulai jam 15:00 WIB (atau retry otomatis sampai tercapai 1/1)
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
     is_manual = (event_name == "workflow_dispatch")
-    is_slot_panjang = (jam in [7, 15, 23, 3] and menit < 20) or is_manual
-    is_slot_shorts = (jam in [11, 19, 1] and menit < 20) and not is_slot_panjang
 
-    laporan_video = "Tidak ada jadwal unggah video pada siklus ini (Fokus audit keamanan & interaksi Kira)."
+    perlu_panjang = (quota["long_count"] < 1) and (jam >= 7 or jam < 5 or is_manual)
+    perlu_shorts = (not perlu_panjang) and (quota["shorts_count"] < 1) and (jam >= 15 or jam < 5 or is_manual)
 
-    if is_slot_panjang or is_slot_shorts:
-        mode_shorts = is_slot_shorts
+    laporan_video = (
+        f"Kuota harian terpenuhi (Panjang {quota['long_count']}/1 • Shorts {quota['shorts_count']}/1). "
+        f"Tim fokus pada riset tren & interaksi 23 jam Kira."
+    )
+
+    if perlu_panjang or perlu_shorts:
+        mode_shorts = perlu_shorts
         target_kw = os.environ.get("TARGET_KEYWORD", "").strip()
         jenis_tayangan = "YouTube Shorts (<3 menit)" if mode_shorts else "Drama Panjang (4 menit - 3 Jam)"
 
-        set_staf(state, "damar", "Monitoring", f"Mengawasi produksi {jenis_tayangan}")
-        kandidat = riset_drama_ai_nara(state, target_kw, cookies_path, mode_shorts)
+        set_staf(state, "damar", "Monitoring", f"Mengawasi produksi kuota harian: {jenis_tayangan}")
+        kandidat = riset_drama_ai_nara(state, target_kw, cookies_path, mode_shorts, daftar_judul_lama)
 
         if not kandidat:
-            set_staf(state, "nara", "Standby", f"Belum ada kandidat {jenis_tayangan}")
-            tambah_log(state, "Nara belum menemukan kandidat drama China/Barat ber-engagement tinggi yang lolos audit.", sync_github=True)
+            set_staf(state, "nara", "Standby", f"Belum ada kandidat unik {jenis_tayangan}")
+            tambah_log(state, f"Nara belum menemukan kandidat baru (non-duplikat) untuk {jenis_tayangan}.", sync_github=True)
         else:
             state["watchlist"] = kandidat[:5]
-            set_staf(state, "nara", "Standby", f"Mengunci {len(kandidat)} kandidat {jenis_tayangan}")
-            tambah_log(state, f"Nara mengunci {len(kandidat)} kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.", sync_github=True)
+            set_staf(state, "nara", "Standby", f"Mengunci {len(kandidat)} kandidat unik {jenis_tayangan}")
+            tambah_log(state, f"Nara mengunci {len(kandidat)} kandidat baru & menyerahkan ke Raka.", sync_github=True)
 
             os.makedirs(TEMP_DIR, exist_ok=True)
             berhasil_produksi = False
@@ -790,7 +873,7 @@ def jalankan_shift_kantor():
                 srt_path = os.path.join(TEMP_DIR, f"{terpilih['id']}_id.srt")
 
                 try:
-                    set_staf(state, "raka", "Working", f"Audit channel, bahasa & durasi kandidat #{urutan}...")
+                    set_staf(state, "raka", "Working", f"Audit unik, bahasa & durasi kandidat #{urutan}...")
                     tambah_log(state, f"Raka mengaudit kandidat #{urutan} ({format_label_durasi(terpilih['duration'])}): '{terpilih['title'][:40]}...'")
 
                     ydl_check_opts = {
@@ -803,7 +886,7 @@ def jalankan_shift_kantor():
 
                     with yt_dlp.YoutubeDL(ydl_check_opts) as ydl_chk:
                         meta_lengkap = ydl_chk.extract_info(terpilih["url"], download=False)
-                        lolos_hak_cipta, alasan_audit = audit_copyright_raka(meta_lengkap or {}, mode_shorts)
+                        lolos_hak_cipta, alasan_audit = audit_copyright_raka(meta_lengkap or {}, mode_shorts, daftar_judul_lama)
                         if not lolos_hak_cipta:
                             raise RuntimeError(f"Ditolak audit Raka: {alasan_audit}")
 
@@ -815,7 +898,7 @@ def jalankan_shift_kantor():
                     buat_subtitel_indo_cepat(video_path, srt_path)
                     set_staf(state, "raka", "Standby", "Lolos audit & Sub Indo siap")
 
-                    set_staf(state, "sari", "Working", f"Mengunggah ke {'Shorts' if mode_shorts else 'Video Reguler'}...")
+                    set_staf(state, "sari", "Working", f"Mengunggah kuota harian ({'Shorts 1/1' if mode_shorts else 'Panjang 1/1'})...")
                     tambah_log(state, f"Sari sedang mengunggah ke YouTube ({jenis_tayangan})...", sync_github=True)
 
                     judul_bersih = terpilih["title"][:62]
@@ -877,24 +960,41 @@ def jalankan_shift_kantor():
                             status_tayang = f"TERBLOKIR {len(blocked_now)} NEGARA"
                             alert_takedown.append(f"• {judul_seo} -> {status_tayang}")
 
-                    state["uploaded_ids"].append(terpilih["id"])
+                    # Catat ID & Judul agar tidak pernah di-upload ulang selamanya
+                    if terpilih["id"] not in state["uploaded_ids"]:
+                        state["uploaded_ids"].append(terpilih["id"])
+                    state["uploaded_titles"].append(terpilih["title"])
+                    state["uploaded_titles"].append(judul_seo)
+                    state["uploaded_titles"] = list(dict.fromkeys(state["uploaded_titles"]))[-300:]
+
+                    # Perbarui kuota harian
+                    if mode_shorts:
+                        state["daily_quota"]["shorts_count"] += 1
+                    else:
+                        state["daily_quota"]["long_count"] += 1
+
                     state["published_history"].append({
                         "yt_id": yt_new_id,
+                        "source_id": terpilih["id"],
                         "title": judul_seo,
                         "format": "Shorts" if mode_shorts else "Video Panjang",
                         "published_at": sekarang.strftime("%Y-%m-%d %H:%M WIB"),
                         "expected_public": True
                     })
-                    state["published_history"] = state["published_history"][-50:]
+                    state["published_history"] = state["published_history"][-80:]
 
                     link_hasil = f"https://www.youtube.com/shorts/{yt_new_id}" if mode_shorts else f"https://www.youtube.com/watch?v={yt_new_id}"
                     state["latest_seo"] = {
                         "youtube_title": judul_seo,
                         "youtube_url": link_hasil
                     }
-                    set_staf(state, "sari", "Standby", f"Tayang di {'Shorts' if mode_shorts else 'Video Reguler'}")
+                    set_staf(state, "sari", "Standby", f"Kuota terpenuhi: {'Shorts 1/1' if mode_shorts else 'Panjang 1/1'}")
                     tambah_log(state, f"Sari menerbitkan {jenis_tayangan}: {link_hasil} [{status_tayang}]", sync_github=True)
-                    laporan_video = f"{jenis_tayangan} Tayang: {judul_seo}\nEngagement Sumber: {terpilih['views']:,} views\nStatus Hak Cipta: {status_tayang}\nLink: {link_hasil}"
+                    laporan_video = (
+                        f"{jenis_tayangan} Tayang: {judul_seo}\n"
+                        f"Kuota Hari Ini ({hari_ini}): Panjang {state['daily_quota']['long_count']}/1 • Shorts {state['daily_quota']['shorts_count']}/1\n"
+                        f"Status Hak Cipta: {status_tayang}\nLink: {link_hasil}"
+                    )
                     berhasil_produksi = True
                     break
 
@@ -907,18 +1007,19 @@ def jalankan_shift_kantor():
                             os.remove(f_tmp)
 
             if not berhasil_produksi:
-                set_staf(state, "raka", "Standby", "Menunggu shift berikutnya")
-                set_staf(state, "sari", "Standby", "Menunggu bahan lolos audit")
-                laporan_video = f"Belum ada kandidat {jenis_tayangan} yang lolos audit pada shift ini; akan diulang shift berikutnya."
+                set_staf(state, "raka", "Standby", "Menunggu siklus berikutnya")
+                set_staf(state, "sari", "Standby", "Kuota harian belum terisi")
+                laporan_video = f"Belum ada kandidat {jenis_tayangan} yang lolos audit pada siklus ini; akan diulang siklus berikutnya."
 
-    # 3. Kira selalu berjalan di setiap siklus (setelah Sari selesai upload) untuk membalas komentar
+    # 3. Kira bertugas aktif 23 jam penuh untuk memantau & membalas komentar
     total_balasan, laporan_klaim_kira = jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state)
 
     if cookies_path and os.path.exists(cookies_path):
         os.remove(cookies_path)
 
     state["active_work"] = 0
-    set_staf(state, "damar", "Monitoring", "Audit selesai & laporan terkirim ke HP Bos")
+    q_akhir = state["daily_quota"]
+    set_staf(state, "damar", "Monitoring", f"Kuota Hari Ini: Panjang {q_akhir['long_count']}/1 • Shorts {q_akhir['shorts_count']}/1")
 
     if alert_takedown:
         blok_takedown = "\n\n⚠️ PERINGATAN TAKEDOWN / BLOKIR VIDEO:\n" + "\n".join(alert_takedown)
@@ -932,13 +1033,13 @@ def jalankan_shift_kantor():
     ringkasan = (
         f"LAPORAN SHIFT ZONA NGANGGUR ({sekarang.strftime('%H:%M WIB')})\n"
         f"• Produksi: {laporan_video}\n"
-        f"• Komentar Dibalas Kira: {total_balasan} komentar"
+        f"• Kira (Siaga 23 Jam): Membalas {total_balasan} komentar baru"
         f"{blok_klaim_kira}"
         f"{blok_takedown}\n"
         f"• Pantau Ruang 3D: https://webcode-collab.github.io/zona-nganggur/"
     )
     kirim_laporan_bos(ringkasan)
-    tambah_log(state, "Damar mengirim laporan operasional & audit keamanan ke HP Bos.", sync_github=True)
+    tambah_log(state, "Damar mengirim laporan operasional & kuota harian ke HP Bos.", sync_github=True)
 
 
 if __name__ == "__main__":
