@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 00:00:33 WIB",
+  "last_updated": "2026-11-30 00:00:45 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[00:00:45 WIB] Raka mengunduh & menyusun Sub Indo untuk 'She Married a Stranger to Please His Dau...'",
+    "[00:00:43 WIB] Raka mengaudit kandidat #14 (1 jam 27 mnt): 'She Married a Stranger to Please His Dau...'",
+    "[00:00:43 WIB] Kandidat #13 dilewati (ERROR: [youtube] 7_Q3btWe2pw: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[00:00:33 WIB] Raka mengunduh & menyusun Sub Indo untuk '[FULL HD] Congrats! You Just Divorced a ...'",
     "[00:00:31 WIB] Raka mengaudit kandidat #13 (57.3 mnt): '[FULL HD] Congrats! You Just Divorced a ...'",
     "[00:00:31 WIB] Kandidat #12 dilewati (ERROR: [youtube] S2YgzZBtuvE: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
@@ -112,10 +115,7 @@
     "[23:58:50 WIB] Raka mengaudit kandidat #4 (40.2 mnt): 'My New Family Completely Changed Me… But...'",
     "[23:58:50 WIB] Kandidat #3 dilewati (ERROR: [youtube] iqlSvK0sH60: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[23:58:39 WIB] Raka mengunduh & menyusun Sub Indo untuk '【FULL】Married Into a Wealthy Family by M...'",
-    "[23:58:37 WIB] Raka mengaudit kandidat #3 (1 jam 23 mnt): '【FULL】Married Into a Wealthy Family by M...'",
-    "[23:58:37 WIB] Kandidat #2 dilewati (ERROR: [youtube] 6pbhGtHRTwA: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
-    "[23:58:28 WIB] Raka mengunduh & menyusun Sub Indo untuk 'THE LOST KIND | FULL MOVIE | 4K Epic Dar...'",
-    "[23:58:26 WIB] Raka mengaudit kandidat #2 (1 jam 48 mnt): 'THE LOST KIND | FULL MOVIE | 4K Epic Dar...'"
+    "[23:58:37 WIB] Raka mengaudit kandidat #3 (1 jam 23 mnt): '【FULL】Married Into a Wealthy Family by M...'"
   ],
   "crew": {
     "nara": {
@@ -130,7 +130,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #13 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #14 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
