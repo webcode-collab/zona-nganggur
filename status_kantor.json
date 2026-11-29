@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 13:25:51 WIB",
-  "active_work": 1,
+  "last_updated": "2026-11-29 13:26:29 WIB",
+  "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -71,6 +71,27 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[13:26:29 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
+    "[13:26:28 WIB] Kandidat #10 dilewati (ERROR: [youtube] gh0DkYvus1g: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:26:24 WIB] Raka mengaudit kandidat #10 (19.4 mnt): 'These AI Micro Drama Ads Are Disgusting...'",
+    "[13:26:24 WIB] Kandidat #9 dilewati (ERROR: [youtube] SH1z6xHq55c: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:26:21 WIB] Raka mengaudit kandidat #9 (21.0 mnt): 'Make an AI Micro Drama Series in One Aft...'",
+    "[13:26:21 WIB] Kandidat #8 dilewati (ERROR: [youtube] pZHpPONR-Cw: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:26:19 WIB] Raka mengaudit kandidat #8 (11.8 mnt): 'The Only AI Micro Drama Tutorial You Nee...'",
+    "[13:26:19 WIB] Kandidat #7 dilewati (ERROR: [youtube] NFkH_hibLW4: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:26:14 WIB] Raka mengaudit kandidat #7 (12.1 mnt): 'How to Make AI Micro Dramas From Scratch...'",
+    "[13:26:14 WIB] Kandidat #6 dilewati (ERROR: [youtube] qmp3Ymllvwk: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:26:10 WIB] Raka mengaudit kandidat #6 (1 jam 28 mnt): '💔Reborn as the Useless Heiress… She’s th...'",
+    "[13:26:10 WIB] Kandidat #5 dilewati (ERROR: [youtube] _gjk67JU6os: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:26:07 WIB] Raka mengaudit kandidat #5 (1 jam 4 mnt): 'Killed by His Rival, a Poor Delivery Guy...'",
+    "[13:26:07 WIB] Kandidat #4 dilewati (ERROR: [youtube] luhn600uVvA: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:26:04 WIB] Raka mengaudit kandidat #4 (53.4 mnt): '【FULL】They Called Me Ugly, Until My True...'",
+    "[13:26:04 WIB] Kandidat #3 dilewati (ERROR: [youtube] gMhOg0Kswp4: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:26:01 WIB] Raka mengaudit kandidat #3 (1 jam 2 mnt): 'HD FULL💔He Abandoned His Pregnant Wife… ...'",
+    "[13:26:01 WIB] Kandidat #2 dilewati (ERROR: [youtube] zIY_swi7TWQ: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:25:55 WIB] Raka mengaudit kandidat #2 (1 jam 17 mnt): '【FULL】The zombie-hater fell for the only...'",
+    "[13:25:55 WIB] Kandidat #1 dilewati (ERROR: [youtube] zi0Q7P61gEY: Requested format is not available. Use --list), lanjut berikutnya...",
+    "[13:25:52 WIB] Raka mengaudit kandidat #1 (1 jam 20 mnt): '【FULL】After being abandoned by my fiancé...'",
     "[13:25:51 WIB] Nara mengunci 10 kandidat drama AI China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[13:25:49 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[13:25:48 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) YT #4: 'chinese ai micro drama full'...",
@@ -79,28 +100,7 @@
     "[13:25:44 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) YT #1: 'Sang Perintis Miliarder'...",
     "[13:25:41 WIB] Shift kantor dimulai — seluruh tim AI aktif.",
     "[13:22:20 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
-    "[13:22:20 WIB] Kandidat #10 dilewati (ERROR: [dailymotion] xbd69se: Not found.), lanjut berikutnya...",
-    "[13:22:19 WIB] Raka mengaudit kandidat #10 (43.9 mnt): 'Don't touch the legendary lawyer's grand...'",
-    "[13:22:19 WIB] Kandidat #9 dilewati (ERROR: [youtube] S3cL-Ef00U4: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:22:17 WIB] Raka mengaudit kandidat #9 (1 jam 21 mnt): '《婚礼前一分钟》【高清完结合集】丨#盛世短剧#短剧#AI短剧#漫剧#穿越#修仙#...'",
-    "[13:22:17 WIB] Kandidat #8 dilewati (ERROR: [youtube] r0tHH-P3mt4: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:22:14 WIB] Raka mengaudit kandidat #8 (1 jam 16 mnt): '《两千元的反击》【高清完结合集】丨#盛世短剧#短剧#AI短剧#漫剧#穿越#修仙#...'",
-    "[13:22:14 WIB] Kandidat #7 dilewati (ERROR: [youtube] 72qSkOXxhD8: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:22:10 WIB] Raka mengaudit kandidat #7 (1 jam 13 mnt): 'Dumped and Humiliated on His Wedding Day...'",
-    "[13:22:10 WIB] Kandidat #6 dilewati (ERROR: [youtube] 12vseIEqKik: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:22:08 WIB] Raka mengaudit kandidat #6 (36.8 mnt): '✨🚀【短劇全集】《一碗水饺的分量》#AI短剧 #最新短劇全集 #短劇全集 #短劇...'",
-    "[13:22:08 WIB] Kandidat #5 dilewati (ERROR: [youtube] idhZMu7qDCw: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:22:06 WIB] Raka mengaudit kandidat #5 (1 jam 17 mnt): '【AI漫剧全集】婚礼被锁后备箱新郎三次挂电话她报警让婆家付出代价！《被关进后备箱...'",
-    "[13:22:06 WIB] Kandidat #4 dilewati (ERROR: [youtube] MJqmgMhvVF4: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:22:03 WIB] Raka mengaudit kandidat #4 (27.3 mnt): '看得人直呼痛快！我結清自己的餐費離開，從此斷絕往來！#短劇  #ai短剧 #大女...'",
-    "[13:22:03 WIB] Kandidat #3 dilewati (ERROR: [youtube] UWNixjntGZA: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:22:02 WIB] Raka mengaudit kandidat #3 (2 jam 22 mnt): '【大结局完整版】《糯糯回家了影帝爸爸慌了》第1~164集丨#九州快看#都市#玄幻...'",
-    "[13:22:02 WIB] Kandidat #2 dilewati (ERROR: [youtube] IECy3yyc9II: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:21:59 WIB] Raka mengaudit kandidat #2 (1 jam 1 mnt): '千億女總裁裝成維修工去相親，卻偏偏愛上窮維修店老闆，後來別的女人多看他一眼，她都...'",
-    "[13:21:59 WIB] Kandidat #1 dilewati (ERROR: [youtube] ueueGajC6yI: Requested format is not available. Use --list), lanjut berikutnya...",
-    "[13:21:56 WIB] Raka mengaudit kandidat #1 (1 jam 11 mnt): 'Hidden Billionaire: Betrayed by His Wife...'",
-    "[13:21:55 WIB] Nara mengunci 11 kandidat drama AI China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
-    "[13:21:54 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #7: 'sang perintis miliarder drama china ai'..."
+    "[13:22:20 WIB] Kandidat #10 dilewati (ERROR: [dailymotion] xbd69se: Not found.), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -136,7 +136,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi Drama AI Panjang (4 menit - 3 Jam)"
+      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
     }
   },
   "published_history": [
