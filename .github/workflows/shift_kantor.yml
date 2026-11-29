@@ -2,21 +2,18 @@ name: Operasional Harian Kantor AI Zona Nganggur
 
 on:
   schedule:
-    # Berjalan 23 jam sehari pada menit ke-5 (06:05 WIB s/d 04:05 WIB, istirahat 05:00-06:00 WIB)
-    - cron: '5 23,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21 * * *'
+    # Berjalan 23 jam sehari setiap 15 menit (06:00 - 04:45 WIB; istirahat jam 22 UTC / 05:00-05:59 WIB)
+    - cron: '*/15 23,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21 * * *'
   workflow_dispatch:
     inputs:
       keyword:
         description: 'Kata kunci drama viral'
         required: false
-        default: 'Sang Perintis Miliarder '
+        default: 'Sang Perintis Miliarder'
       region_dub:
         description: 'Bahasa dubbing asli (china / america)'
         required: false
         default: 'china'
-  schedule:
-    # Cek komentar & jalankan jadwal upload otomatis setiap 15 menit
-    - cron: '*/15 * * * *'
 
 permissions:
   contents: write
