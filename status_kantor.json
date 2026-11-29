@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 09:34:38 WIB",
-  "active_work": 1,
+  "last_updated": "2026-11-29 09:34:40 WIB",
+  "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -70,6 +70,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=YVSZLcau2dY"
   },
   "logs": [
+    "[09:34:40 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[09:34:38 WIB] Sari menerbitkan Drama AI Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=YVSZLcau2dY [Aman & Publik]",
     "[09:34:26 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (4 menit - 3 Jam))...",
     "[09:30:30 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Forced to be Helen of Troy: Full Drama...'",
@@ -98,8 +99,7 @@
     "[09:15:53 WIB] ALERT DAMAR: • \"J'ai vu des bébés morts\" : cette médecin par... (https://youtu.be/7yvqM9YLRNw) -> Video hilang / Takedown permanen dari YouTube",
     "[09:15:51 WIB] Shift kantor dimulai — seluruh tim AI aktif.",
     "[09:02:02 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
-    "[09:02:00 WIB] Sari menerbitkan Drama AI Panjang (Video Reguler 4-35 menit): https://www.youtube.com/watch?v=7yvqM9YLRNw [Aman & Publik]",
-    "[09:01:52 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (Video Reguler 4-35 menit))..."
+    "[09:02:00 WIB] Sari menerbitkan Drama AI Panjang (Video Reguler 4-35 menit): https://www.youtube.com/watch?v=7yvqM9YLRNw [Aman & Publik]"
   ],
   "crew": {
     "nara": {
@@ -135,7 +135,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi Drama AI Panjang (4 menit - 3 Jam)"
+      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
     }
   },
   "published_history": [
