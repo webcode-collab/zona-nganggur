@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 13:26:29 WIB",
-  "active_work": 0,
+  "last_updated": "2026-11-29 13:46:02 WIB",
+  "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -71,6 +71,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=zG7XJwIYeg4"
   },
   "logs": [
+    "[13:46:02 WIB] Shift kantor 23 jam aktif — seluruh tim AI bertugas.",
     "[13:26:29 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[13:26:28 WIB] Kandidat #10 dilewati (ERROR: [youtube] gh0DkYvus1g: Requested format is not available. Use --list), lanjut berikutnya...",
     "[13:26:24 WIB] Raka mengaudit kandidat #10 (19.4 mnt): 'These AI Micro Drama Ads Are Disgusting...'",
@@ -99,8 +100,7 @@
     "[13:25:45 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) YT #2: 'sang perintis miliarder drama china ai'...",
     "[13:25:44 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) YT #1: 'Sang Perintis Miliarder'...",
     "[13:25:41 WIB] Shift kantor dimulai — seluruh tim AI aktif.",
-    "[13:22:20 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
-    "[13:22:20 WIB] Kandidat #10 dilewati (ERROR: [dailymotion] xbd69se: Not found.), lanjut berikutnya..."
+    "[13:22:20 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos."
   ],
   "crew": {
     "nara": {
