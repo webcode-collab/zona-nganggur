@@ -159,7 +159,7 @@
     scene.fog = new THREE.FogExp2(0x070b14, 0.0095);
 
     const camera = new THREE.PerspectiveCamera(42, Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1), 0.1, 1000);
-    camera.position.set(17.5, 14.5, 21.0);
+    camera.position.set(17.5, 14.5, 21.5);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
@@ -180,10 +180,10 @@
     });
 
     function setCameraView(mode) {
-      if (mode === 'overview') { camera.position.set(17.5, 14.5, 21.0); controls.target.set(0.0, 1.1, 0.0); }
+      if (mode === 'overview') { camera.position.set(17.5, 14.5, 21.5); controls.target.set(0.0, 1.1, 0.0); }
       if (mode === 'desks')    { camera.position.set(-4.5, 7.2, 10.5);  controls.target.set(-6.2, 1.1, -1.8); }
-      if (mode === 'manager')  { camera.position.set(14.5, 7.5, 3.5);   controls.target.set(8.2, 1.2, -5.0); }
-      if (mode === 'lounge')   { camera.position.set(1.5, 7.0, 14.5);   controls.target.set(1.5, 0.9, 4.5); }
+      if (mode === 'manager')  { camera.position.set(13.8, 6.8, 13.5);  controls.target.set(8.8, 1.2, 4.8); }
+      if (mode === 'lounge')   { camera.position.set(-1.5, 7.2, 14.5);  controls.target.set(0.2, 0.9, 5.2); }
       if (mode === 'outdoor')  { camera.position.set(-4.5, 3.6, 5.5);   controls.target.set(-18.0, 2.2, -2.0); }
     }
 
@@ -256,11 +256,11 @@
     const officeCeilingLight = new THREE.PointLight(0xf8fafc, 0.9, 28);
     officeCeilingLight.position.set(-3.0, 3.6, -1.0);
     scene.add(officeCeilingLight);
-    const managerRoomLight = new THREE.PointLight(0xfef3c7, 0.8, 14);
-    managerRoomLight.position.set(8.5, 3.5, -5.0);
+    const managerRoomLight = new THREE.PointLight(0xfef3c7, 0.85, 14);
+    managerRoomLight.position.set(9.0, 3.5, 4.8);
     scene.add(managerRoomLight);
 
-    // Lingkungan Luar (Jalan Raya, Lampu Jalan, Pohon, Gedung Kota)
+    // Lingkungan Luar
     const outdoorGround = new THREE.Mesh(
       new THREE.PlaneGeometry(110, 110),
       new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.25 })
@@ -349,7 +349,7 @@
     scene.add(rainSystem);
 
     // =========================================================
-    // BANGUNAN KANTOR DIPERBESAR (26m x 16m : X[-12.5..13.5], Z[-8.0..8.0])
+    // BANGUNAN KANTOR 26m x 16m (X[-12.5..13.5], Z[-8.0..8.0])
     // =========================================================
     const floor = new THREE.Mesh(
       new THREE.BoxGeometry(26, 0.3, 16),
@@ -407,39 +407,90 @@
       scene.add(acGroup);
     }
     buatUnitAC(-8.2, 3.25, -7.55);
-    buatUnitAC(8.8, 3.25, -7.55);
+    buatUnitAC(6.8, 3.25, -7.55);
 
     // =========================================================
-    // RUANGAN MANAJER TERSENDIRI BERDINDING KACA (X: 5.5..12.8, Z: -7.7..-2.8)
+    // TOILET TERTUTUP PENUH DI SUDUT BELAKANG-KANAN (X: 9.2..13.2, Z: -7.7..-3.7)
     // =========================================================
-    const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.025, 4.9), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
-    mgrFloor.position.set(9.15, 0.012, -5.25); scene.add(mgrFloor);
+    const toiletFloor = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.03, 4.0), new THREE.MeshStandardMaterial({ color: 0xcbd5e1 }));
+    toiletFloor.position.set(11.2, 0.015, -5.7); scene.add(toiletFloor);
 
-    // Dinding Kaca Kiri Ruang Manajer (X = 5.5, Z = -7.7..-2.8)
-    const mgrWallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.85, 4.9), trimMat);
-    mgrWallLeftBottom.position.set(5.5, 0.425, -5.25); scene.add(mgrWallLeftBottom);
-    const mgrWallLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.35, 4.9), trimMat);
-    mgrWallLeftTop.position.set(5.5, 3.42, -5.25); scene.add(mgrWallLeftTop);
-    const mgrGlassLeft = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.4, 4.8), glassMat);
-    mgrGlassLeft.position.set(5.5, 2.05, -5.25); scene.add(mgrGlassLeft);
-    for (let z = -7.6; z <= -2.9; z += 1.55) {
+    // Dinding Sisi Kiri Toilet (Full 3.8m)
+    const toiletWallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.20, 3.8, 4.0), wallMat);
+    toiletWallLeft.position.set(9.2, 1.9, -5.7); scene.add(toiletWallLeft);
+
+    // Dinding Sisi Kanan Toilet (Full 3.8m)
+    const toiletWallRight = new THREE.Mesh(new THREE.BoxGeometry(0.20, 3.8, 4.0), wallMat);
+    toiletWallRight.position.set(13.2, 1.9, -5.7); scene.add(toiletWallRight);
+
+    // Dinding Depan Toilet + Kusen Atas Pintu (Z = -3.7)
+    const toiletWallFrontRight = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.8, 0.20), wallMat);
+    toiletWallFrontRight.position.set(11.9, 1.9, -3.7); scene.add(toiletWallFrontRight);
+    const toiletHeader = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.4, 0.20), wallMat);
+    toiletHeader.position.set(9.95, 3.1, -3.7); scene.add(toiletHeader);
+
+    // PLAFON / ATAP PENUTUP TOILET (Tertutup Rapat Bagian Atasnya)
+    const toiletCeiling = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.22, 4.2), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 }));
+    toiletCeiling.position.set(11.2, 3.85, -5.7); scene.add(toiletCeiling);
+
+    // Lampu Indikator Toilet (Hijau = Kosong, Merah = Terisi)
+    const toiletStatusLight = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.16, 0.24), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
+    toiletStatusLight.position.set(9.95, 2.55, -3.7); scene.add(toiletStatusLight);
+
+    // Pintu Toilet (Z = -3.7)
+    const toiletDoorPivot = new THREE.Group();
+    toiletDoorPivot.position.set(10.55, 0, -3.7);
+    const toiletDoorMesh = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.38, 0.08), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.4 }));
+    toiletDoorMesh.position.set(-0.59, 1.19, 0);
+    toiletDoorPivot.add(toiletDoorMesh);
+    scene.add(toiletDoorPivot);
+
+    // =========================================================
+    // PANTRY & DISPENSER AIR (BELAKANG-TENGAH X: 5.2..8.9, Z: -7.5..-4.5)
+    // =========================================================
+    const pantryFloor = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.03, 3.2), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    pantryFloor.position.set(7.05, 0.015, -6.0); scene.add(pantryFloor);
+    const counter = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.95, 0.75), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+    counter.position.set(7.6, 0.475, -7.1); scene.add(counter);
+    const coffeeMachine = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.45), new THREE.MeshStandardMaterial({ color: 0x111827 }));
+    coffeeMachine.position.set(7.1, 1.22, -7.1); scene.add(coffeeMachine);
+    const waterDispenser = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.05, 0.45), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
+    waterDispenser.position.set(5.8, 0.525, -7.1); scene.add(waterDispenser);
+    const waterGallon = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.45, 16), new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 }));
+    waterGallon.position.set(5.8, 1.25, -7.1); scene.add(waterGallon);
+
+    // =========================================================
+    // RUANGAN MANAJER (DAMAR) BERDINDING KACA DI DEPAN-KANAN (X: 5.5..12.8, Z: 2.2..7.6)
+    // Terbuka penuh menghadap kamera & area kerja tanpa terhalang apa pun!
+    // =========================================================
+    const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.025, 5.4), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
+    mgrFloor.position.set(9.15, 0.012, 4.9); scene.add(mgrFloor);
+
+    // Dinding Kaca Sisi Kiri Ruang Manajer (X = 5.5, Z = 2.2..7.6)
+    const mgrWallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.78, 5.4), trimMat);
+    mgrWallLeftBottom.position.set(5.5, 0.39, 4.9); scene.add(mgrWallLeftBottom);
+    const mgrWallLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.30, 5.4), trimMat);
+    mgrWallLeftTop.position.set(5.5, 3.45, 4.9); scene.add(mgrWallLeftTop);
+    const mgrGlassLeft = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.52, 5.3), glassMat);
+    mgrGlassLeft.position.set(5.5, 2.04, 4.9); scene.add(mgrGlassLeft);
+    for (let z = 2.3; z <= 7.5; z += 1.7) {
       const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.6, 0.10), trimMat);
       post.position.set(5.5, 1.8, z); scene.add(post);
     }
 
-    // Dinding Kaca Depan Ruang Manajer (Z = -2.8, X = 5.5..12.8, Pintu Kaca di X = 6.2..7.4)
-    const mgrWallFrontBottom = new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.85, 0.14), trimMat);
-    mgrWallFrontBottom.position.set(10.15, 0.425, -2.8); scene.add(mgrWallFrontBottom);
-    const mgrWallFrontTop = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.35, 0.14), trimMat);
-    mgrWallFrontTop.position.set(9.15, 3.42, -2.8); scene.add(mgrWallFrontTop);
-    const mgrGlassFront = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.4, 0.05), glassMat);
-    mgrGlassFront.position.set(10.15, 2.05, -2.8); scene.add(mgrGlassFront);
+    // Dinding Kaca Sisi Belakang Ruang Manajer (Z = 2.2, X = 5.5..12.8, Pintu Kaca di X = 6.2..7.4)
+    const mgrWallBackBottom = new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.78, 0.14), trimMat);
+    mgrWallBackBottom.position.set(10.15, 0.39, 2.2); scene.add(mgrWallBackBottom);
+    const mgrWallBackTop = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.30, 0.14), trimMat);
+    mgrWallBackTop.position.set(9.15, 3.45, 2.2); scene.add(mgrWallBackTop);
+    const mgrGlassBack = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.52, 0.05), glassMat);
+    mgrGlassBack.position.set(10.15, 2.04, 2.2); scene.add(mgrGlassBack);
     const mgrDoorHeader = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.75, 0.14), trimMat);
-    mgrDoorHeader.position.set(6.8, 2.95, -2.8); scene.add(mgrDoorHeader);
+    mgrDoorHeader.position.set(6.8, 2.95, 2.2); scene.add(mgrDoorHeader);
 
-    // Pintu Kaca Ruang Manajer
+    // Pintu Kaca Ruang Manajer (Z = 2.2)
     const mgrDoorPivot = new THREE.Group();
-    mgrDoorPivot.position.set(7.42, 0, -2.8);
+    mgrDoorPivot.position.set(7.42, 0, 2.2);
     const mgrDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.22, 2.55, 0.06), glassMat);
     mgrDoorFrame.position.set(-0.61, 1.275, 0);
     const mgrDoorRim = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.08, 0.08), trimMat);
@@ -448,86 +499,32 @@
     mgrDoorPivot.add(mgrDoorRim);
     scene.add(mgrDoorPivot);
 
-    // Rak Arsip & Penghargaan di Ruang Manajer
+    // Rak Arsip & Penghargaan YouTube di Ruang Manajer
     const mgrBookshelf = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.1, 0.45), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-    mgrBookshelf.position.set(11.6, 1.05, -6.9); scene.add(mgrBookshelf);
+    mgrBookshelf.position.set(11.6, 1.05, 6.7); scene.add(mgrBookshelf);
     const ytPlayButton = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.28, 0.05), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8, roughness: 0.2 }));
-    ytPlayButton.position.set(11.6, 2.35, -6.9); scene.add(ytPlayButton);
+    ytPlayButton.position.set(11.6, 2.35, 6.7); scene.add(ytPlayButton);
 
     // =========================================================
-    // TOILET TERTUTUP PENUH DINDING & PLAFON ATAS (X: 9.2..13.2, Z: -1.6..2.4)
+    // MEJA RAPAT & SOFA LOUNGE DI AREA DEPAN-TENGAH (X: -8.5..4.5, Z: 4.5..7.5)
     // =========================================================
-    const toiletFloor = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.03, 4.0), new THREE.MeshStandardMaterial({ color: 0xcbd5e1 }));
-    toiletFloor.position.set(11.2, 0.015, 0.4); scene.add(toiletFloor);
+    // Meja Rapat / Brainstorming (X = -6.2, Z = 5.6)
+    const meetRug = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.02, 2.8), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 }));
+    meetRug.position.set(-6.2, 0.01, 5.6); scene.add(meetRug);
+    const meetTable = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.08, 1.2), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
+    meetTable.position.set(-6.2, 0.76, 5.6); scene.add(meetTable);
+    const meetLeg = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.74, 0.48), trimMat);
+    meetLeg.position.set(-6.2, 0.37, 5.6); scene.add(meetLeg);
 
-    // Dinding Sisi Kiri Toilet (Full 3.8m)
-    const toiletWallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.20, 3.8, 4.0), wallMat);
-    toiletWallLeft.position.set(9.2, 1.9, 0.4); scene.add(toiletWallLeft);
-
-    // Dinding Belakang Toilet (Full 3.8m)
-    const toiletWallBack = new THREE.Mesh(new THREE.BoxGeometry(4.0, 3.8, 0.20), wallMat);
-    toiletWallBack.position.set(11.2, 1.9, -1.6); scene.add(toiletWallBack);
-
-    // Dinding Sisi Kanan Toilet (Full 3.8m)
-    const toiletWallRight = new THREE.Mesh(new THREE.BoxGeometry(0.20, 3.8, 4.0), wallMat);
-    toiletWallRight.position.set(13.2, 1.9, 0.4); scene.add(toiletWallRight);
-
-    // Dinding Depan Toilet + Kusen Atas Pintu (Full 3.8m)
-    const toiletWallFrontRight = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.8, 0.20), wallMat);
-    toiletWallFrontRight.position.set(11.9, 1.9, 2.4); scene.add(toiletWallFrontRight);
-    const toiletHeader = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.4, 0.20), wallMat);
-    toiletHeader.position.set(9.95, 3.1, 2.4); scene.add(toiletHeader);
-
-    // PLAFON / ATAP PENUTUP TOILET (Tertutup Rapat Bagian Atasnya)
-    const toiletCeiling = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.22, 4.2), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 }));
-    toiletCeiling.position.set(11.2, 3.85, 0.4); scene.add(toiletCeiling);
-
-    // Lampu Indikator Toilet (Hijau = Kosong, Merah = Terisi)
-    const toiletStatusLight = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.16, 0.24), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
-    toiletStatusLight.position.set(9.95, 2.55, 2.4); scene.add(toiletStatusLight);
-
-    // Pintu Toilet
-    const toiletDoorPivot = new THREE.Group();
-    toiletDoorPivot.position.set(10.55, 0, 2.4);
-    const toiletDoorMesh = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.38, 0.08), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.4 }));
-    toiletDoorMesh.position.set(-0.59, 1.19, 0);
-    toiletDoorPivot.add(toiletDoorMesh);
-    scene.add(toiletDoorPivot);
-
-    // =========================================================
-    // PANTRY & DISPENSER AIR (X: 9.0..13.2, Z: 3.5..7.5)
-    // =========================================================
-    const pantryFloor = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.03, 4.0), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-    pantryFloor.position.set(11.1, 0.015, 5.5); scene.add(pantryFloor);
-    const counter = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.95, 0.8), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
-    counter.position.set(11.5, 0.475, 6.8); scene.add(counter);
-    const coffeeMachine = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.45), new THREE.MeshStandardMaterial({ color: 0x111827 }));
-    coffeeMachine.position.set(10.8, 1.22, 6.8); scene.add(coffeeMachine);
-    const waterDispenser = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.05, 0.45), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
-    waterDispenser.position.set(9.6, 0.525, 6.8); scene.add(waterDispenser);
-    const waterGallon = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.45, 16), new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 }));
-    waterGallon.position.set(9.6, 1.25, 6.8); scene.add(waterGallon);
-
-    // =========================================================
-    // MEJA RAPAT / BRAINSTORMING & SOFA LOUNGE DI AREA DEPAN
-    // =========================================================
-    // Meja Rapat (X = -1.2, Z = 5.4)
-    const meetRug = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.02, 3.0), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 }));
-    meetRug.position.set(-1.2, 0.01, 5.4); scene.add(meetRug);
-    const meetTable = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.08, 1.3), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
-    meetTable.position.set(-1.2, 0.76, 5.4); scene.add(meetTable);
-    const meetLeg = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.74, 0.5), trimMat);
-    meetLeg.position.set(-1.2, 0.37, 5.4); scene.add(meetLeg);
-
-    // Sofa Lounge Santai (X = 4.8, Z = 5.6)
+    // Sofa Lounge Santai (X = 1.2, Z = 5.6)
     const loungeRug = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.02, 2.8), new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.9 }));
-    loungeRug.position.set(4.8, 0.01, 5.6); scene.add(loungeRug);
+    loungeRug.position.set(1.2, 0.01, 5.6); scene.add(loungeRug);
     const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.42, 0.85), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 }));
-    sofaBase.position.set(4.8, 0.21, 6.4); scene.add(sofaBase);
+    sofaBase.position.set(1.2, 0.21, 6.4); scene.add(sofaBase);
     const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.55, 0.22), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 }));
-    sofaBack.position.set(4.8, 0.62, 6.72); scene.add(sofaBack);
+    sofaBack.position.set(1.2, 0.62, 6.72); scene.add(sofaBack);
     const coffeeTable = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.36, 0.55), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 }));
-    coffeeTable.position.set(4.8, 0.18, 5.35); scene.add(coffeeTable);
+    coffeeTable.position.set(1.2, 0.18, 5.35); scene.add(coffeeTable);
 
     // Rak Server Cloud & Rendering (X = -11.2, Z = -6.5)
     const serverRack = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.2, 0.85), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7, roughness: 0.3 }));
@@ -546,8 +543,8 @@
       scene.add(potGrp);
     }
     buatTanamanPot(-11.4, 6.8);
-    buatTanamanPot(2.2, 6.6);
-    buatTanamanPot(4.7, -2.0);
+    buatTanamanPot(4.6, 6.6);
+    buatTanamanPot(4.5, -7.0);
 
     // =========================================================
     // ZONA KERJA STAF & NAVIGASI ANTI-NYANGKUT
@@ -558,7 +555,7 @@
       raka:  { x: -4.4, z: -4.2, aisleX: -2.2, corridorZ: -1.4, peer: 'nara' },
       sari:  { x: -8.6, z:  0.8, aisleX: -6.6, corridorZ:  3.0, peer: 'kira' },
       kira:  { x: -4.4, z:  0.8, aisleX: -2.2, corridorZ:  3.0, peer: 'sari' },
-      damar: { x:  9.2, z: -5.4, aisleX:  6.8, corridorZ: -1.4, peer: 'raka', inManagerRoom: true }
+      damar: { x:  9.2, z:  4.6, aisleX:  6.8, corridorZ:  0.8, peer: 'raka', inManagerRoom: true }
     };
 
     const obrolanSantaiBank = {
@@ -588,19 +585,18 @@
 
     // Collider Meja & Dinding agar karakter tidak pernah tembus atau nyangkut
     const obstacleBoxes = [
-      // 5 Meja Kerja
       ...Object.values(deskZones).map(z => ({
         minX: z.x - 1.25, maxX: z.x + 1.25,
         minZ: z.z - 0.05, maxZ: z.z + 1.25
       })),
-      // Dinding Kiri Ruang Manajer (X = 5.5, Z = -7.8..-2.8)
-      { minX: 5.25, maxX: 5.75, minZ: -7.9, maxZ: -2.65 },
-      // Dinding Depan Ruang Manajer sebelah kanan pintu (X = 7.5..13.0, Z = -2.8)
-      { minX: 7.45, maxX: 13.0, minZ: -3.05, maxZ: -2.55 },
-      // Dinding Kiri Toilet (X = 9.2, Z = -1.6..2.4)
-      { minX: 8.95, maxX: 9.45, minZ: -1.7, maxZ: 2.5 },
-      // Meja Rapat
-      { minX: -2.75, maxX: 0.35, minZ: 4.65, maxZ: 6.15 }
+      // Dinding Kiri Ruang Manajer (X = 5.5, Z = 2.2..7.6)
+      { minX: 5.25, maxX: 5.75, minZ: 2.1, maxZ: 7.7 },
+      // Dinding Belakang Ruang Manajer sebelah kanan pintu (X = 7.45..13.0, Z = 2.2)
+      { minX: 7.45, maxX: 13.0, minZ: 1.95, maxZ: 2.45 },
+      // Dinding Kiri Toilet (X = 9.2, Z = -7.8..-3.7)
+      { minX: 8.95, maxX: 9.45, minZ: -7.8, maxZ: -3.55 },
+      // Meja Rapat (X = -6.2, Z = 5.6)
+      { minX: -7.65, maxX: -4.75, minZ: 4.85, maxZ: 6.35 }
     ];
 
     function cegahTembusRintangan(pos, ag) {
@@ -742,49 +738,50 @@
       ag.bottleProp.visible = false;
     }
 
-    // Rute berbasis koridor utama sehingga dijamin bebas tabrakan / tidak nyangkut
+    // Rute berbasis koridor utama sesuai denah baru
     function buatRuteAman(ag, tujuanAkhir, jenisTujuan) {
       const rute = [];
 
       if (ag.inManagerRoom) {
-        // Keluar lewat pintu kaca ruang manajer (X=6.8, Z=-2.8) menuju koridor utama (Z=-1.4)
-        rute.push(new THREE.Vector3(6.8, 0, -5.4));
-        rute.push(new THREE.Vector3(6.8, 0, -2.8));
-        rute.push(new THREE.Vector3(6.8, 0, -1.4));
+        // Keluar lewat pintu kaca ruang manajer (X=6.8, Z=2.2) menuju koridor utama (Z=0.8)
+        rute.push(new THREE.Vector3(6.8, 0, 4.4));
+        rute.push(new THREE.Vector3(6.8, 0, 2.2));
+        rute.push(new THREE.Vector3(6.8, 0, 0.8));
       } else {
         rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z));
         rute.push(new THREE.Vector3(ag.aisleX, 0, ag.corridorZ));
       }
 
       if (jenisTujuan === 'TOILET') {
-        rute.push(new THREE.Vector3(7.8, 0, ag.corridorZ));
-        rute.push(new THREE.Vector3(7.8, 0, 3.2));
-        rute.push(new THREE.Vector3(9.95, 0, 3.2));
-        rute.push(new THREE.Vector3(9.95, 0, 1.5));
-        rute.push(new THREE.Vector3(11.2, 0, 0.5));
+        // Toilet di sudut belakang-kanan (Pintu di X=9.95, Z=-3.7)
+        rute.push(new THREE.Vector3(7.6, 0, ag.corridorZ));
+        rute.push(new THREE.Vector3(7.6, 0, -2.5));
+        rute.push(new THREE.Vector3(9.95, 0, -2.5));
+        rute.push(new THREE.Vector3(9.95, 0, -4.4));
+        rute.push(new THREE.Vector3(11.2, 0, -5.6));
       } else if (jenisTujuan === 'COFFEE' || jenisTujuan === 'WATER_SNACK') {
-        rute.push(new THREE.Vector3(7.8, 0, ag.corridorZ));
-        rute.push(new THREE.Vector3(7.8, 0, 4.8));
+        // Pantry di belakang-tengah (X=5.8..7.6, Z=-6.0)
+        rute.push(new THREE.Vector3(7.2, 0, ag.corridorZ));
+        rute.push(new THREE.Vector3(7.2, 0, -5.8));
         rute.push(tujuanAkhir.clone());
       } else if (jenisTujuan === 'LOUNGE_PHONE') {
-        rute.push(new THREE.Vector3(4.8, 0, ag.corridorZ));
-        rute.push(new THREE.Vector3(4.8, 0, 4.5));
+        rute.push(new THREE.Vector3(1.2, 0, ag.corridorZ));
+        rute.push(new THREE.Vector3(1.2, 0, 4.5));
       } else if (jenisTujuan === 'MEETING_TABLE') {
-        rute.push(new THREE.Vector3(-1.2, 0, ag.corridorZ));
-        rute.push(new THREE.Vector3(-1.2, 0, 4.1));
+        rute.push(new THREE.Vector3(-6.2, 0, ag.corridorZ));
+        rute.push(new THREE.Vector3(-6.2, 0, 4.2));
       } else if (jenisTujuan === 'WINDOW_GAZE') {
         rute.push(new THREE.Vector3(-11.2, 0, ag.corridorZ));
         rute.push(new THREE.Vector3(-11.4, 0, -1.2));
       } else if (jenisTujuan === 'STRETCH') {
         if (ag.inManagerRoom) {
           rute.length = 0;
-          rute.push(new THREE.Vector3(6.8, 0, -5.0));
+          rute.push(new THREE.Vector3(6.8, 0, 4.4));
         } else {
           rute.length = 0;
           rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z - 0.15));
         }
       } else if (jenisTujuan === 'WHITEBOARD') {
-        // Jalur bersih melalui lorong X = -2.2 menuju papan ide di Z = -6.4
         rute.push(new THREE.Vector3(-2.2, 0, ag.corridorZ));
         rute.push(new THREE.Vector3(-2.2, 0, -6.3));
       } else if (jenisTujuan === 'CHECK_AC') {
@@ -792,7 +789,7 @@
         rute.push(new THREE.Vector3(-6.6, 0, -6.3));
       } else if (jenisTujuan === 'PHONE_PACE') {
         rute.push(new THREE.Vector3(-2.2, 0, 3.0));
-        rute.push(new THREE.Vector3(3.8, 0, 3.0));
+        rute.push(new THREE.Vector3(3.6, 0, 3.0));
         rute.push(new THREE.Vector3(-1.5, 0, 3.0));
       } else if (jenisTujuan === 'CHAT_PEER') {
         const peerZone = deskZones[ag.peerId];
@@ -806,11 +803,12 @@
         rute.push(new THREE.Vector3(-6.6, 0, 3.0));
         rute.push(new THREE.Vector3(-6.6, 0, 0.8));
       } else if (jenisTujuan === 'REPORT_MANAGER') {
+        // Masuk ruang kaca Damar lewat pintu di X=6.8, Z=2.2
         rute.push(new THREE.Vector3(6.8, 0, ag.corridorZ));
-        rute.push(new THREE.Vector3(6.8, 0, -2.8));
-        rute.push(new THREE.Vector3(6.8, 0, -5.0));
+        rute.push(new THREE.Vector3(6.8, 0, 2.2));
+        rute.push(new THREE.Vector3(6.8, 0, 4.4));
       } else if (jenisTujuan === 'SUPERVISE') {
-        rute.push(new THREE.Vector3(-2.2, 0, -1.4));
+        rute.push(new THREE.Vector3(-2.2, 0, 0.8));
       }
 
       ag.waypoints = rute;
@@ -819,23 +817,23 @@
     function buatRutePulang(ag, dariToilet = false) {
       const rute = [];
       if (dariToilet) {
-        rute.push(new THREE.Vector3(9.95, 0, 1.5));
-        rute.push(new THREE.Vector3(9.95, 0, 3.2));
-        rute.push(new THREE.Vector3(7.8, 0, 3.2));
-      } else if (ag.breakType === 'WHITEBOARD' || ag.breakType === 'CHECK_AC') {
+        rute.push(new THREE.Vector3(9.95, 0, -4.4));
+        rute.push(new THREE.Vector3(9.95, 0, -2.5));
+        rute.push(new THREE.Vector3(7.6, 0, -2.5));
+      } else if (ag.breakType === 'WHITEBOARD' || ag.breakType === 'CHECK_AC' || ag.breakType === 'COFFEE' || ag.breakType === 'WATER_SNACK') {
         rute.push(new THREE.Vector3(ag.root.position.x, 0, -1.4));
       } else if (ag.breakType === 'REPORT_MANAGER') {
-        rute.push(new THREE.Vector3(6.8, 0, -2.8));
-        rute.push(new THREE.Vector3(6.8, 0, -1.4));
+        rute.push(new THREE.Vector3(6.8, 0, 2.2));
+        rute.push(new THREE.Vector3(6.8, 0, 0.8));
       } else if (ag.breakType !== 'STRETCH') {
         const safeZ = (ag.root.position.z < 0.5) ? -1.4 : 3.0;
         rute.push(new THREE.Vector3(ag.root.position.x, 0, safeZ));
       }
 
       if (ag.inManagerRoom) {
-        rute.push(new THREE.Vector3(6.8, 0, -1.4));
-        rute.push(new THREE.Vector3(6.8, 0, -2.8));
-        rute.push(new THREE.Vector3(6.8, 0, -5.4));
+        rute.push(new THREE.Vector3(6.8, 0, 0.8));
+        rute.push(new THREE.Vector3(6.8, 0, 2.2));
+        rute.push(new THREE.Vector3(6.8, 0, 4.4));
         rute.push(ag.homePos.clone());
       } else {
         if (ag.breakType !== 'STRETCH') {
@@ -932,7 +930,7 @@
       });
 
       officeCeilingLight.intensity = isOfficeOpenNow ? 0.9 : 0.08;
-      managerRoomLight.intensity = isOfficeOpenNow ? 0.8 : 0.08;
+      managerRoomLight.intensity = isOfficeOpenNow ? 0.85 : 0.08;
       acLeds.forEach(led => led.color.setHex(isOfficeOpenNow ? 0x22c55e : 0x1e293b));
 
       const jumlahYangAktifLuarMeja = Object.values(agents3D).filter(a => a.mode.startsWith('BREAK_')).length;
@@ -1028,10 +1026,10 @@
                 ag.phoneProp.visible = true;
                 ag.localBubble = '📞 Terima telepon koordinasi konten...';
               } else if (ag.breakType === 'WATER_SNACK') {
-                buatRuteAman(ag, new THREE.Vector3(9.4, 0, 5.5), 'WATER_SNACK');
+                buatRuteAman(ag, new THREE.Vector3(5.8, 0, -6.0), 'WATER_SNACK');
                 ag.localBubble = '💧 Mengambil air minum di dispenser...';
               } else if (ag.breakType === 'COFFEE') {
-                buatRuteAman(ag, new THREE.Vector3(10.8, 0, 5.5), 'COFFEE');
+                buatRuteAman(ag, new THREE.Vector3(7.2, 0, -6.0), 'COFFEE');
                 ag.localBubble = '☕ Bikin kopi hangat di pantry...';
               } else if (ag.breakType === 'CHECK_AC') {
                 buatRuteAman(ag, null, 'CHECK_AC');
@@ -1058,8 +1056,8 @@
           }
         }
 
-        // Deteksi jarak ke pintu toilet (X=9.95, Z=2.4)
-        const distToToiletDoor = Math.hypot(ag.root.position.x - 9.95, ag.root.position.z - 2.4);
+        // Deteksi jarak ke pintu toilet (X=9.95, Z=-3.7)
+        const distToToiletDoor = Math.hypot(ag.root.position.x - 9.95, ag.root.position.z - (-3.7));
         if (distToToiletDoor < 1.25 && ag.waypoints.length > 0) {
           pintuToiletHarusBuka = true;
         }
@@ -1067,8 +1065,8 @@
           adaDiDalamToilet = true;
         }
 
-        // Deteksi jarak ke pintu kaca ruang manajer (X=6.8, Z=-2.8)
-        const distToMgrDoor = Math.hypot(ag.root.position.x - 6.8, ag.root.position.z - (-2.8));
+        // Deteksi jarak ke pintu kaca ruang manajer (X=6.8, Z=2.2)
+        const distToMgrDoor = Math.hypot(ag.root.position.x - 6.8, ag.root.position.z - 2.2);
         if (distToMgrDoor < 1.25 && ag.waypoints.length > 0) {
           pintuManajerHarusBuka = true;
         }
@@ -1122,9 +1120,11 @@
 
             if (ag.breakType === 'COFFEE') {
               ag.coffeeCup.visible = true;
+              ag.root.rotation.y = Math.PI;
               ag.localBubble = '☕ Menikmati kopi hangat...';
             } else if (ag.breakType === 'WATER_SNACK') {
               ag.bottleProp.visible = true;
+              ag.root.rotation.y = Math.PI;
               ag.localBubble = '💧 Minum air segar dulu...';
             } else if (ag.breakType === 'TOILET') {
               ag.localBubble = '🚻 Di dalam toilet (Pintu & atap tertutup)';
@@ -1253,7 +1253,7 @@
       toiletDoorPivot.rotation.y += (targetToiletAngle - toiletDoorPivot.rotation.y) * 0.15;
       toiletStatusLight.material.color.setHex(adaDiDalamToilet ? 0xef4444 : 0x22c55e);
 
-      const targetMgrAngle = pintuManajerHarusBuka ? (-Math.PI / 2.2) : 0;
+      const targetMgrAngle = pintuManajerHarusBuka ? (Math.PI / 2.2) : 0;
       mgrDoorPivot.rotation.y += (targetMgrAngle - mgrDoorPivot.rotation.y) * 0.15;
     }
 
