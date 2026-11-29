@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 00:01:09 WIB",
+  "last_updated": "2026-11-30 00:01:20 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[00:01:20 WIB] Raka mengunduh & menyusun Sub Indo untuk '【FULL】He Abandoned Me at the Altar… Then...'",
+    "[00:01:19 WIB] Raka mengaudit kandidat #17 (1 jam 22 mnt): '【FULL】He Abandoned Me at the Altar… Then...'",
+    "[00:01:19 WIB] Kandidat #16 dilewati (ERROR: [youtube] bAjeNeQ9DGc: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[00:01:09 WIB] Raka mengunduh & menyusun Sub Indo untuk '【FULL MOVIE】My Ex Dumped Me for Being Po...'",
     "[00:01:07 WIB] Raka mengaudit kandidat #16 (1 jam 30 mnt): '【FULL MOVIE】My Ex Dumped Me for Being Po...'",
     "[00:01:07 WIB] Kandidat #15 dilewati (ERROR: [youtube] lH2Y45Vci6w: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
@@ -112,10 +115,7 @@
     "[23:59:23 WIB] Raka mengaudit kandidat #7 (1 jam 42 mnt): 'He Said I Wasn’t Smart Enough for Cambri...'",
     "[23:59:23 WIB] Kandidat #6 dilewati (ERROR: [youtube] 8yfsneaMun4: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[23:59:13 WIB] Raka mengunduh & menyusun Sub Indo untuk '[FULL] This Young Woman Is a Great Witch...'",
-    "[23:59:11 WIB] Raka mengaudit kandidat #6 (1 jam 1 mnt): '[FULL] This Young Woman Is a Great Witch...'",
-    "[23:59:11 WIB] Kandidat #5 dilewati (ERROR: [youtube] QfZsicnqhWA: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
-    "[23:59:02 WIB] Raka mengunduh & menyusun Sub Indo untuk 'She Was Humiliated at School—Then Her 8 ...'",
-    "[23:59:00 WIB] Raka mengaudit kandidat #5 (16.0 mnt): 'She Was Humiliated at School—Then Her 8 ...'"
+    "[23:59:11 WIB] Raka mengaudit kandidat #6 (1 jam 1 mnt): '[FULL] This Young Woman Is a Great Witch...'"
   ],
   "crew": {
     "nara": {
@@ -130,7 +130,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #16 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #17 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
