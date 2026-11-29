@@ -41,8 +41,8 @@ DURASI_SHORTS_MAX = 170
 DURASI_PANJANG_MIN = 240
 DURASI_PANJANG_MAX = 10800  # 3 Jam (180 menit)
 
-MIN_VIEWS_PANJANG = 3000
-MIN_VIEWS_SHORTS = 5000
+MIN_VIEWS_PANJANG = 2000
+MIN_VIEWS_SHORTS = 3000
 
 
 def waktu_wib():
@@ -122,7 +122,7 @@ def load_state():
     return {
         "office_open": True,
         "last_updated": "",
-        "active_work": 0,
+        "active_work": 1,
         "tokens_used": 0,
         "daily_quota": {"date": hari_ini, "long_count": 0, "shorts_count": 0},
         "uploaded_ids": [],
@@ -134,9 +134,9 @@ def load_state():
         "latest_seo": {},
         "logs": [],
         "crew": {
-            "nara": {"name": "Nara", "role": "AI Drama & Copyright Scout", "division": "Riset China & Barat AI", "status": "Standby", "bubble": "Siap berburu drama AI"},
-            "raka": {"name": "Raka", "role": "Copyright Audit & Batch Sub ID", "division": "Produksi Media AI", "status": "Standby", "bubble": "Siap audit & sub Indo cepat"},
-            "sari": {"name": "Sari", "role": "YouTube SEO & Shorts Router", "division": "Distribusi & Cek Status", "status": "Standby", "bubble": "Siap publikasi 1 Panjang & 1 Shorts/hari"},
+            "nara": {"name": "Nara", "role": "AI Drama & Copyright Scout", "division": "Riset China & Barat AI", "status": "Working", "bubble": "Berburu kandidat drama AI"},
+            "raka": {"name": "Raka", "role": "Copyright Audit & Batch Sub ID", "division": "Produksi Media AI", "status": "Working", "bubble": "Menyiapkan audit & sub Indo"},
+            "sari": {"name": "Sari", "role": "YouTube SEO & Shorts Router", "division": "Distribusi & Cek Status", "status": "Working", "bubble": "Menyiapkan slot upload harian"},
             "kira": {"name": "Kira", "role": "23H Community & Claim Specialist", "division": "Siaga Komen 23 Jam", "status": "Working", "bubble": "Siaga 23 jam memantau komentar"},
             "damar": {"name": "Damar", "role": "Head of Production & Auditor", "division": "Audit Takedown & Kuota Harian", "status": "Monitoring", "bubble": "Mengawasi kualitas & kuota harian"}
         }
@@ -190,7 +190,6 @@ def get_youtube_service():
 
 
 def ambil_daftar_judul_channel_live(youtube, state):
-    """Mengambil seluruh judul video yang sudah ada di channel agar tidak pernah upload ulang."""
     semua_judul = list(state.get("uploaded_titles", []))
     for h in state.get("published_history", []):
         if h.get("title"):
@@ -281,28 +280,33 @@ def buat_subtitel_indo_cepat(video_path, srt_path):
 
 
 def unduh_video_dengan_fallback(url, video_path, cookies_path):
-    percobaan_opsi = [
-        {
-            "format": "best[height<=720]/best",
-            "extractor_args": {"youtube": {"player_client": ["tv_embedded", "web_safari"]}},
-            "use_cookies": False,
-        },
-        {
-            "format": "bestvideo[height<=720]+bestaudio/best[height<=720]/best",
-            "extractor_args": {"youtube": {"player_client": ["web_safari", "mweb", "web"]}},
-            "use_cookies": True,
-        },
-        {
-            "format": None,
-            "extractor_args": {},
-            "use_cookies": True,
-        },
-        {
-            "format": None,
-            "extractor_args": {},
-            "use_cookies": False,
-        },
-    ]
+    is_yt = ("youtube.com" in url) or ("youtu.be" in url)
+    if is_yt:
+        percobaan_opsi = [
+            {
+                "format": "best[height<=720][ext=mp4]/best[height<=720]/best",
+                "extractor_args": {"youtube": {"player_client": ["android_vr", "tv_embedded", "ios", "web_safari"]}},
+                "use_cookies": False,
+            },
+            {
+                "format": "bestvideo[height<=720]+bestaudio/best[height<=720]/best",
+                "extractor_args": {"youtube": {"player_client": ["web_safari", "mweb", "android"]}},
+                "use_cookies": True,
+            },
+            {
+                "format": "best[height<=480]/best",
+                "extractor_args": {"youtube": {"player_client": ["ios", "android_vr"]}},
+                "use_cookies": True,
+            },
+        ]
+    else:
+        percobaan_opsi = [
+            {
+                "format": "best[height<=720]/best",
+                "extractor_args": {},
+                "use_cookies": False,
+            }
+        ]
 
     error_terakhir = "Gagal mengunduh video"
     for cfg in percobaan_opsi:
@@ -313,12 +317,17 @@ def unduh_video_dengan_fallback(url, video_path, cookies_path):
             "no_warnings": True,
             "nocheckcertificate": True,
             "geo_bypass": True,
+            "socket_timeout": 20,
+            "retries": 2,
+            "http_headers": {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            }
         }
         if cfg["format"]:
             ydl_opts["format"] = cfg["format"]
         if cfg["extractor_args"]:
             ydl_opts["extractor_args"] = cfg["extractor_args"]
-        if cfg["use_cookies"] and cookies_path and "youtube.com" in url:
+        if cfg["use_cookies"] and cookies_path and is_yt:
             ydl_opts["cookiefile"] = cookies_path
 
         try:
@@ -347,7 +356,7 @@ def susun_balasan_santai_kira(penulis, teks_komen, judul_video=""):
                 f"Aturan:\n"
                 f"- Maksimal 1-2 kalimat singkat (maksimal 180 karakter) dengan 1-2 emoji yang pas.\n"
                 f"- Panggil penonton dengan nama '{nama}'.\n"
-                f"- Tanggapin langsung maksud komentarnya (kalau komplain/request genre, iyakan & catat; kalau kesal sama tokoh jahat, ikut nimbrung; kalau nanya part 2, suruh tunggu).\n"
+                f"- Tanggapin langsung maksud komentarnya.\n"
                 f"- Jangan gunakan tanda kutip di awal/akhir balasan.\n\n"
                 f"Judul Video: {judul_video}\n"
                 f"Komentar dari {nama}: {teks_komen}"
@@ -369,98 +378,24 @@ def susun_balasan_santai_kira(penulis, teks_komen, judul_video=""):
             pass
 
     t = teks_komen.lower().strip()
-    if any(k in t for k in ["drama barat", "bule", "america", "inggris", "barat terus", "luar negeri"]):
-        inti = [
-            f"Siap {nama}! Masukannya langsung dicatat tim riset, slot berikutnya kita perbanyak drama China AI-nya ya 🔥",
-            f"Wkwk oke {nama}, siap laksanakan! Abis ini kita selingin dracin AI yang plot twist-nya gokil 🙌",
-            f"Noted {nama}! Makasih sarannya, tim kurasi lagi nyiapin stok drama China terbaru buat next upload ✨"
-        ]
-    elif any(k in t for k in ["drama china", "dracin", "china terus", "cina"]):
-        inti = [
-            f"Siap {nama}! Nanti kita selingin juga drama versi Barat biar makin variatif tontonannya 😉",
-            f"Oke {nama}, ditampung sarannya! Stay tune buat variasi cerita berikutnya ya 🔥"
-        ]
-    elif any(k in t for k in ["kerajaan", "silat", "wuxia", "ceo", "presdir", "miliarder", "balas dendam", "reinkarnasi", "time travel"]):
-        inti = [
-            f"Wah selera kita sama nih {nama}! Tema kayak gitu emang paling candu kalau ditonton maraton 🔥",
-            f"Siap {nama}, genre favorit penonton setia kita tuh! Ditunggu stok judul barunya ya ✨"
-        ]
-    elif any(k in t for k in ["lanjut", "part 2", "part2", "episode", "eps", "kelanjutan", "mana lagi", "upload lagi", "gantung", "bersambung", "full movie", "tamat"]):
-        inti = [
+    if any(k in t for k in ["lanjut", "part 2", "episode", "eps", "kelanjutan", "mana lagi", "upload lagi", "gantung", "full movie"]):
+        return random.choice([
             f"Sabar ya {nama}, tim sub Indo kita lagi ngebut ngerjain lanjutannya nih! Nyalain lonceng biar gak ketinggalan 🔔",
-            f"Wkwk sengaja dibikin penasaran dikit {nama} 😄 Ditunggu aja kelanjutannya di upload berikutnya ya 🔥",
             f"Gas {nama}! Komen kamu bikin tim makin semangat garap episode selanjutnya 💪✨"
-        ]
-    elif any(k in t for k in ["judul", "apa judulnya", "judul asli", "nama pemeran", "siapa aktor", "siapa aktris", "link", "nonton dimana"]):
-        inti = [
-            f"Judul versi Indonesia-nya udah kita tulis lengkap di judul & deskripsi atas ya {nama} ✨",
-            f"Cek di deskripsi video atas ya {nama}, udah kita cantumin detail ceritanya di situ 🙌"
-        ]
-    elif any(k in t for k in ["sub", "subtitle", "terjemahan", "teks", "typo", "salah arti", "kecepetan"]):
-        inti = [
-            f"Waduh makasih banget koreksinya {nama}! Langsung jadi catatan buat Raka (tim sub Indo kita) biar makin rapi 🙏",
-            f"Siap {nama}, makasih udah teliti nontonnya! Bakal kita perbaiki lagi kualitas teksnya di rilisan berikutnya ✨"
-        ]
-    elif any(k in t for k in ["suara", "audio", "dubbing", "kecil", "gak jelas", "kresek", "bisu", "hilang", "buram", "hd"]):
-        inti = [
-            f"Makasih infonya {nama}! Langsung kita evaluasi settingan audio & render-nya buat video berikutnya 🙏",
-            f"Waduh maaf ya kalau kurang nyaman {nama}, masukan ini langsung kita bawa ke evaluasi tim teknis ✨"
-        ]
-    elif any(k in t for k in ["kesel", "emosi", "darah tinggi", "greget", "jahat banget", "pelakor", "mertua", "sombong", "songong", "pengen nabok", "kurang ajar"]):
-        inti = [
-            f"Sabar {nama}, tarik napas dulu wkwk! Emang paling enak liat karma buat tokoh yang sombong kayak gitu 😂🔥",
-            f"Asli {nama}, mimin aja pas ngedit ikutan naik darah liat kelakuannya 😂 Tungguin pembalasannya!",
-            f"Wkwk kena mental juga kan liat tingkahnya {nama}? Tenang, karma-nya pedes banget kok 🙌"
-        ]
-    elif any(k in t for k in ["baper", "sedih", "nangis", "mewek", "terharu", "romantis", "so sweet", "gemes", "senyum", "cinta"]):
-        inti = [
-            f"Siapin tisu {nama} 😭 Bagian ini emang ngena banget di hati sih, makasih udah nemenin nonton 🙌",
-            f"Wkwk ikut senyum-senyum sendiri ya {nama}? Chemistry-nya emang dapet banget di adegan ini ✨"
-        ]
-    elif any(k in t for k in ["ai", "buatan ai", "animasi", "wajah", "muka", "tangan", "jari", "robot", "realistis", "mirip asli"]):
-        inti = [
-            f"Teknologi AI sekarang makin gila kan {nama} 😄 Kita kurasi yang visual & alurnya paling mulus buat ditonton!",
-            f"Wkwk mata jeli banget nih {nama}! Namanya juga drama AI, yang penting jalan ceritanya tetap seru buat nemenin santai 🔥"
-        ]
-    elif any(k in t for k in ["begadang", "ngantuk", "tidur", "sahur", "kerja", "lembur", "gabut", "rebahan", "makan", "kopi", "hujan", "jam "]):
-        inti = [
-            f"Wah pas banget nih ditemenin drama seru {nama} ☕ Jangan lupa istirahat juga ya, makasih udah mampir!",
-            f"Teman setia pas lagi santai nih {nama} 😄 Selamat menikmati ceritanya sampai habis ya 🙌"
-        ]
-    elif any(k in t for k in ["seru", "keren", "bagus", "mantap", "gokil", "pecah", "plot twist", "gak ketebak", "terbaik", "suka banget", "candu", "nagih"]):
-        inti = [
+        ])
+    elif any(k in t for k in ["seru", "keren", "bagus", "mantap", "gokil", "pecah", "plot twist", "suka banget", "candu"]):
+        return random.choice([
             f"Kan! Emang di luar dugaan banget alurnya {nama} 🔥 Makasih banyak udah nonton sampai habis!",
-            f"Setuju banget {nama}! Tim kurasi kita seneng banget kalau pilihan ceritanya cocok sama selera kamu 🙌",
-            f"Asli {nama}, sekali klik auto keterusan nonton sampai tamat ya wkwk ✨"
-        ]
-    elif any(k in t for k in ["min", "mimin", "admin", "channel", "semangat", "sukses", "subscribe", "hadir", "absen"]):
-        inti = [
-            f"Hadir {nama}! Makasih banyak support-nya buat channel kita, sehat & lancar terus rezekinya ya 🙌✨",
-            f"Siap {nama}, salam kenal! Makasih udah jadi bagian dari penonton setia Zona Nganggur 🔥"
-        ]
-    elif "?" in t:
-        inti = [
-            f"Halo {nama}! Pantau terus tab Video & Playlist kita ya, jadwal tayang baru rutin tiap hari kok ✨",
-            f"Wah pertanyaan menarik nih {nama}, ditunggu aja update episode terbarunya di channel kita ya 🙌"
-        ]
+            f"Setuju banget {nama}! Tim kurasi kita seneng banget kalau pilihan ceritanya cocok sama selera kamu 🙌"
+        ])
     else:
-        pancingan = [
-            "Menurut kamu bagian mana yang paling seru?",
-            "Next mau dibawain drama tema apa lagi nih?",
-            "Gimana akhir ceritanya menurut kamu, puas gak?",
-            "Jangan lupa mampir ke episode lainnya di playlist ya!"
-        ]
-        inti = [
-            f"Makasih banyak udah mampir nonton {nama}! {random.choice(pancingan)} 🙌",
-            f"Thank you udah nemenin nonton sampai habis {nama} ✨ {random.choice(pancingan)}",
-            f"Hadir terus nih {nama} 🔥 {random.choice(pancingan)}"
-        ]
-
-    return random.choice(inti)
+        return random.choice([
+            f"Makasih banyak udah mampir nonton {nama}! Next mau dibawain drama tema apa lagi nih? 🙌",
+            f"Thank you udah nemenin nonton sampai habis {nama} ✨ Jangan lupa mampir ke episode lainnya di playlist ya!"
+        ])
 
 
 def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
-    # Kira bertugas penuh 23 jam (status tetap Working/Siaga memantau komentar)
     set_staf(state, "kira", "Working", "Siaga 23 jam: Memeriksa komentar baru...", sync_github=True)
     balasan_baru = 0
     temuan_klaim_penonton = []
@@ -524,7 +459,7 @@ def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
                     tambah_log(state, f"Kira gagal cek komen video {vid_id}: {pesan_err[:70]}")
                 continue
     except Exception as e:
-        tambah_log(state, f"Kira error akses komentar (cek scope youtube.force-ssl): {str(e)[:75]}")
+        tambah_log(state, f"Kira error akses komentar: {str(e)[:75]}")
     finally:
         ket_selesai = (
             f"Siaga 23 Jam • Baru balas {balasan_baru} komen"
@@ -657,6 +592,7 @@ def cari_kandidat_ai_dailymotion(kueri, uploaded_ids, daftar_judul_lama, mode_sh
                     "views": views,
                     "duration": dur,
                     "is_short": mode_shorts,
+                    "source": "dailymotion",
                     "engagement_score": eng_score,
                     "dub_type": f"{label_tipe} ({format_label_durasi(dur)} • {views:,} views)"
                 })
@@ -694,10 +630,11 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts, daft
     else:
         random.shuffle(kueri_pencarian)
 
-    kandidat_mentah = []
+    kandidat_yt = []
+    kandidat_dm = []
     label_mode = "SHORTS (<3 mnt)" if mode_shorts else "DRAMA PANJANG (4 mnt - 3 JAM)"
 
-    for percobaan, kueri in enumerate(kueri_pencarian[:5], start=1):
+    for percobaan, kueri in enumerate(kueri_pencarian[:6], start=1):
         set_staf(state, "nara", "Working", f"Riset {label_mode} #{percobaan}...")
         tambah_log(state, f"Nara mencari kandidat unik ({label_mode}) #{percobaan}: '{kueri}'...")
         ydl_opts = {
@@ -711,7 +648,7 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts, daft
             ydl_opts["cookiefile"] = cookies_path
 
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(f"ytsearch25:{kueri}", download=False)
+            info = ydl.extract_info(f"ytsearch30:{kueri}", download=False)
             for e in (info or {}).get("entries") or []:
                 if not e or not e.get("id") or e["id"] in state["uploaded_ids"] or e.get("is_live"):
                     continue
@@ -735,31 +672,36 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts, daft
 
                 eng_score = hitung_skor_engagement(views or 5000, 0, 0, 0, skor_bonus)
                 label_tipe = "Drama AI" if skor_bonus >= 2 else "Micro-Drama"
-                kandidat_mentah.append({
+                kandidat_yt.append({
                     "id": e["id"],
                     "title": judul,
                     "url": f"https://www.youtube.com/watch?v={e['id']}",
                     "views": views or 5000,
                     "duration": dur,
                     "is_short": mode_shorts,
+                    "source": "youtube",
                     "engagement_score": eng_score,
                     "dub_type": f"{label_tipe} ({format_label_durasi(dur) if dur else 'Full'} • {(views or 5000):,} views)"
                 })
-        if len(kandidat_mentah) >= 12:
+        if len(kandidat_yt) >= 15:
             break
 
-    for percobaan, kueri in enumerate(kueri_pencarian[:4], start=1):
+    for kueri in kueri_pencarian[:4]:
         dm_list = cari_kandidat_ai_dailymotion(kueri, state["uploaded_ids"], daftar_judul_lama, mode_shorts)
         for item in dm_list:
-            if not any(k["id"] == item["id"] for k in kandidat_mentah):
-                kandidat_mentah.append(item)
-        if len(kandidat_mentah) >= 16:
+            if not any(k["id"] == item["id"] for k in kandidat_dm):
+                kandidat_dm.append(item)
+        if len(kandidat_dm) >= 12:
             break
 
-    kandidat_mentah.sort(key=lambda x: x["engagement_score"], reverse=True)
+    kandidat_yt.sort(key=lambda x: x["engagement_score"], reverse=True)
+    kandidat_dm.sort(key=lambda x: x["engagement_score"], reverse=True)
+
+    # Prioritaskan kandidat YouTube lebih dulu (lebih tahan IP cloud), diselingi Dailymotion sebagai cadangan
+    gabungan_terurut = kandidat_yt + kandidat_dm
     kandidat_beragam = []
     seri_terpakai = set()
-    for item in kandidat_mentah:
+    for item in gabungan_terurut:
         kunci = ambil_kunci_seri(item["title"])
         if kunci in seri_terpakai:
             continue
@@ -796,13 +738,40 @@ def audit_copyright_raka(info_dict, mode_shorts, daftar_judul_lama):
     return True, "Lolos audit unik, channel, bahasa & durasi"
 
 
+def terapkan_status_akhir_tim(state):
+    """Memastikan karyawan TETAP BEKERJA (Working) selama kuota harian 1 Panjang + 1 Shorts belum tuntas."""
+    q = state["daily_quota"]
+    belum_panjang = q["long_count"] < 1
+    belum_shorts = q["shorts_count"] < 1
+    ada_tanggungan = belum_panjang or belum_shorts
+
+    if ada_tanggungan:
+        sisa_str = []
+        if belum_panjang:
+            sisa_str.append("Panjang 0/1")
+        if belum_shorts:
+            sisa_str.append("Shorts 0/1")
+        teks_sisa = " & ".join(sisa_str)
+
+        state["active_work"] = 1
+        set_staf(state, "nara", "Working", f"Terus menyaring kandidat unik ({teks_sisa})")
+        set_staf(state, "raka", "Working", f"Siap audit & sub Indo ({teks_sisa})")
+        set_staf(state, "sari", "Working", f"Menyiapkan jadwal tayang ({teks_sisa})")
+        set_staf(state, "damar", "Monitoring", f"Mengawal target belum selesai: {teks_sisa}")
+    else:
+        state["active_work"] = 0
+        set_staf(state, "nara", "Standby", "Target harian 1/1 Panjang & 1/1 Shorts tuntas!")
+        set_staf(state, "raka", "Standby", "Produksi sub Indo hari ini selesai 100%")
+        set_staf(state, "sari", "Standby", "Kuota tayang hari ini terpenuhi (1/1 & 1/1)")
+        set_staf(state, "damar", "Monitoring", "Kuota Hari Ini Selesai: Panjang 1/1 • Shorts 1/1")
+
+
 def jalankan_shift_kantor():
     state = load_state()
     sekarang = waktu_wib()
     jam = sekarang.hour
     hari_ini = sekarang.strftime("%Y-%m-%d")
 
-    # Jam kerja 23 jam: aktif pukul 06:00 - 04:59 WIB, tutup istirahat pukul 05:00 - 05:59 WIB
     if jam == 5:
         state["office_open"] = False
         state["active_work"] = 0
@@ -823,21 +792,15 @@ def jalankan_shift_kantor():
     youtube = get_youtube_service()
     if not youtube:
         tambah_log(state, "Peringatan: YOUTUBE_TOKEN_JSON belum dipasang di GitHub Secrets.", sync_github=True)
-        state["active_work"] = 0
+        terapkan_status_akhir_tim(state)
         save_state(state, sync_github=True)
         return
 
     cookies_path = siapkan_cookies_youtube()
-
-    # Sinkronkan daftar judul live dari YouTube agar anti-duplikat 100% akurat
     daftar_judul_lama = ambil_daftar_judul_channel_live(youtube, state)
 
-    # 1. Damar mengaudit takedown/blokir
     alert_takedown = audit_takedown_damar(youtube, state)
 
-    # 2. Tentukan apakah hari ini perlu upload 1 Video Panjang atau 1 Video Shorts
-    #    - Video Panjang dijadwalkan mulai jam 07:00 WIB (atau retry otomatis sampai tercapai 1/1)
-    #    - Video Shorts dijadwalkan mulai jam 15:00 WIB (atau retry otomatis sampai tercapai 1/1)
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
     is_manual = (event_name == "workflow_dispatch")
 
@@ -854,21 +817,21 @@ def jalankan_shift_kantor():
         target_kw = os.environ.get("TARGET_KEYWORD", "").strip()
         jenis_tayangan = "YouTube Shorts (<3 menit)" if mode_shorts else "Drama Panjang (4 menit - 3 Jam)"
 
-        set_staf(state, "damar", "Monitoring", f"Mengawasi produksi kuota harian: {jenis_tayangan}")
+        set_staf(state, "damar", "Monitoring", f"Mengawasi produksi wajib: {jenis_tayangan}")
         kandidat = riset_drama_ai_nara(state, target_kw, cookies_path, mode_shorts, daftar_judul_lama)
 
         if not kandidat:
-            set_staf(state, "nara", "Standby", f"Belum ada kandidat unik {jenis_tayangan}")
+            set_staf(state, "nara", "Working", f"Memperluas pencarian {jenis_tayangan}...")
             tambah_log(state, f"Nara belum menemukan kandidat baru (non-duplikat) untuk {jenis_tayangan}.", sync_github=True)
         else:
             state["watchlist"] = kandidat[:5]
-            set_staf(state, "nara", "Standby", f"Mengunci {len(kandidat)} kandidat unik {jenis_tayangan}")
+            set_staf(state, "nara", "Working", f"Mengawal {len(kandidat)} kandidat unik ke meja Raka")
             tambah_log(state, f"Nara mengunci {len(kandidat)} kandidat baru & menyerahkan ke Raka.", sync_github=True)
 
             os.makedirs(TEMP_DIR, exist_ok=True)
             berhasil_produksi = False
 
-            for urutan, terpilih in enumerate(kandidat[:10], start=1):
+            for urutan, terpilih in enumerate(kandidat[:18], start=1):
                 video_path = os.path.join(TEMP_DIR, f"{terpilih['id']}.mp4")
                 srt_path = os.path.join(TEMP_DIR, f"{terpilih['id']}_id.srt")
 
@@ -881,7 +844,8 @@ def jalankan_shift_kantor():
                         "no_warnings": True,
                         "skip_download": True,
                         "ignore_no_formats_error": True,
-                        "extractor_args": {"youtube": {"player_client": ["tv_embedded", "web_safari"]}}
+                        "socket_timeout": 15,
+                        "extractor_args": {"youtube": {"player_client": ["android_vr", "tv_embedded", "web_safari"]}}
                     }
 
                     with yt_dlp.YoutubeDL(ydl_check_opts) as ydl_chk:
@@ -896,7 +860,6 @@ def jalankan_shift_kantor():
                     unduh_video_dengan_fallback(terpilih["url"], video_path, cookies_path)
 
                     buat_subtitel_indo_cepat(video_path, srt_path)
-                    set_staf(state, "raka", "Standby", "Lolos audit & Sub Indo siap")
 
                     set_staf(state, "sari", "Working", f"Mengunggah kuota harian ({'Shorts 1/1' if mode_shorts else 'Panjang 1/1'})...")
                     tambah_log(state, f"Sari sedang mengunggah ke YouTube ({jenis_tayangan})...", sync_github=True)
@@ -960,14 +923,12 @@ def jalankan_shift_kantor():
                             status_tayang = f"TERBLOKIR {len(blocked_now)} NEGARA"
                             alert_takedown.append(f"• {judul_seo} -> {status_tayang}")
 
-                    # Catat ID & Judul agar tidak pernah di-upload ulang selamanya
                     if terpilih["id"] not in state["uploaded_ids"]:
                         state["uploaded_ids"].append(terpilih["id"])
                     state["uploaded_titles"].append(terpilih["title"])
                     state["uploaded_titles"].append(judul_seo)
                     state["uploaded_titles"] = list(dict.fromkeys(state["uploaded_titles"]))[-300:]
 
-                    # Perbarui kuota harian
                     if mode_shorts:
                         state["daily_quota"]["shorts_count"] += 1
                     else:
@@ -988,7 +949,6 @@ def jalankan_shift_kantor():
                         "youtube_title": judul_seo,
                         "youtube_url": link_hasil
                     }
-                    set_staf(state, "sari", "Standby", f"Kuota terpenuhi: {'Shorts 1/1' if mode_shorts else 'Panjang 1/1'}")
                     tambah_log(state, f"Sari menerbitkan {jenis_tayangan}: {link_hasil} [{status_tayang}]", sync_github=True)
                     laporan_video = (
                         f"{jenis_tayangan} Tayang: {judul_seo}\n"
@@ -1007,19 +967,15 @@ def jalankan_shift_kantor():
                             os.remove(f_tmp)
 
             if not berhasil_produksi:
-                set_staf(state, "raka", "Standby", "Menunggu siklus berikutnya")
-                set_staf(state, "sari", "Standby", "Kuota harian belum terisi")
-                laporan_video = f"Belum ada kandidat {jenis_tayangan} yang lolos audit pada siklus ini; akan diulang siklus berikutnya."
+                laporan_video = f"Kandidat {jenis_tayangan} pada putaran ini terhalang unduhan; tim tetap aktif bekerja melanjutkan percobaan siklus berikutnya."
 
-    # 3. Kira bertugas aktif 23 jam penuh untuk memantau & membalas komentar
     total_balasan, laporan_klaim_kira = jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state)
 
     if cookies_path and os.path.exists(cookies_path):
         os.remove(cookies_path)
 
-    state["active_work"] = 0
-    q_akhir = state["daily_quota"]
-    set_staf(state, "damar", "Monitoring", f"Kuota Hari Ini: Panjang {q_akhir['long_count']}/1 • Shorts {q_akhir['shorts_count']}/1")
+    # Terapkan status tim: TETAP WORKING jika kuota hari ini belum 1/1 Panjang & 1/1 Shorts!
+    terapkan_status_akhir_tim(state)
 
     if alert_takedown:
         blok_takedown = "\n\n⚠️ PERINGATAN TAKEDOWN / BLOKIR VIDEO:\n" + "\n".join(alert_takedown)
