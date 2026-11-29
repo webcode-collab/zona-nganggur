@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 09:02:00 WIB",
-  "active_work": 1,
+  "last_updated": "2026-11-29 09:02:02 WIB",
+  "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -68,6 +68,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=7yvqM9YLRNw"
   },
   "logs": [
+    "[09:02:02 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[09:02:00 WIB] Sari menerbitkan Drama AI Panjang (Video Reguler 4-35 menit): https://www.youtube.com/watch?v=7yvqM9YLRNw [Aman & Publik]",
     "[09:01:52 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (Video Reguler 4-35 menit))...",
     "[09:01:28 WIB] Raka mengunduh & menyusun Sub Indo untuk '\"J'ai vu des bébés morts\" : cette médeci...'",
@@ -96,8 +97,7 @@
     "[06:37:42 WIB] Damar mengirim laporan operasional ke HP Bos.",
     "[06:37:41 WIB] Kandidat #15 dilewati (ERROR: [youtube] HHIy3-vUlHk: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
     "[06:37:40 WIB] Raka mengunduh kandidat #15: 'They Slammed the Bride's Face Into a 6-Tier C...'",
-    "[06:37:40 WIB] Kandidat #14 dilewati (ERROR: [youtube] hm_s9aKBKek: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya...",
-    "[06:37:39 WIB] Raka mengunduh kandidat #14: 'AI-generated 'micro-dramas' on Chinese social...'"
+    "[06:37:40 WIB] Kandidat #14 dilewati (ERROR: [youtube] hm_s9aKBKek: Sign in to confirm you’re not a bot. Use --co), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -133,7 +133,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi Drama AI Panjang (Video Reguler 4-35 menit)"
+      "bubble": "Audit selesai & laporan terkirim ke HP Bos"
     }
   },
   "published_history": [
