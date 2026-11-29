@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:56:38 WIB",
+  "last_updated": "2026-11-29 20:58:50 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:58:50 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:56:38 WIB] Raka mengunduh & menyusun Sub Indo untuk 'He Gave Her My Room. I Took Back My Life...'",
     "[20:56:37 WIB] Raka mengaudit kandidat #14 (53.1 mnt): 'He Gave Her My Room. I Took Back My Life...'",
     "[20:56:37 WIB] Kandidat #13 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
@@ -114,8 +115,7 @@
     "[20:41:44 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
     "[20:41:43 WIB] Raka mengaudit kandidat #6 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
     "[20:41:43 WIB] Kandidat #5 dilewati (ERROR: [youtube] a-GCuE-Skyw: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
-    "[20:41:35 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Billionaire Pioneer Season 3 Indones...'",
-    "[20:41:34 WIB] Raka mengaudit kandidat #5 (56.1 mnt): 'The Billionaire Pioneer Season 3 Indones...'"
+    "[20:41:35 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Billionaire Pioneer Season 3 Indones...'"
   ],
   "crew": {
     "nara": {
