@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:11:42 WIB",
+  "last_updated": "2026-11-29 20:16:09 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:16:09 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:11:42 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Lion God Goes Full Beast Mode | The ...'",
     "[20:11:41 WIB] Raka mengaudit kandidat #9 (1 jam 20 mnt): 'The Lion God Goes Full Beast Mode | The ...'",
     "[20:11:41 WIB] Kandidat #8 dilewati (ERROR: [youtube] a-GCuE-Skyw: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
@@ -108,8 +109,7 @@
     "[19:53:47 WIB] Kandidat #2 dilewati (ERROR: [youtube] 5jV3TRwXBZ4: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
     "[19:53:35 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[19:53:33 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
-    "[19:53:33 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
-    "[19:53:31 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'"
+    "[19:53:33 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -123,8 +123,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Working",
-      "bubble": "Mengunduh kandidat #9 & meracik Sub Indo..."
+      "status": "Standby",
+      "bubble": "Lolos audit & Sub Indo siap"
     },
     "sari": {
       "name": "Sari",
