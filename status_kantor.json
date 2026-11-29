@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 10:24:47 WIB",
+  "last_updated": "2026-11-29 10:26:57 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -70,6 +70,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=4VE8fySnLgU"
   },
   "logs": [
+    "[10:26:57 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (4 menit - 3 Jam))...",
     "[10:24:47 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Forced to be Helen of Troy: Full Drama...'",
     "[10:24:45 WIB] Raka mengaudit kandidat #1 (1 jam 18 mnt): 'Forced to be Helen of Troy: Full Drama...'",
     "[10:24:43 WIB] Nara mengunci 5 kandidat drama AI China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
@@ -98,8 +99,7 @@
     "[09:15:51 WIB] Shift kantor dimulai — seluruh tim AI aktif.",
     "[09:02:02 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[09:02:00 WIB] Sari menerbitkan Drama AI Panjang (Video Reguler 4-35 menit): https://www.youtube.com/watch?v=7yvqM9YLRNw [Aman & Publik]",
-    "[09:01:52 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (Video Reguler 4-35 menit))...",
-    "[09:01:28 WIB] Raka mengunduh & menyusun Sub Indo untuk '\"J'ai vu des bébés morts\" : cette médeci...'"
+    "[09:01:52 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (Video Reguler 4-35 menit))..."
   ],
   "crew": {
     "nara": {
@@ -113,15 +113,15 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Working",
-      "bubble": "Mengunduh kandidat #1 & meracik Sub Indo..."
+      "status": "Standby",
+      "bubble": "Lolos audit & Sub Indo siap"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
-      "status": "Standby",
-      "bubble": "Tayang di Video Reguler"
+      "status": "Working",
+      "bubble": "Mengunggah ke Video Reguler..."
     },
     "kira": {
       "name": "Kira",
