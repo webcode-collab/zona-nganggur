@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:08:47 WIB",
+  "last_updated": "2026-11-29 20:09:49 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:09:49 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:08:47 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Diungkap Rigen, Babe Cabita Meninggal Ak...'",
     "[20:08:46 WIB] Raka mengaudit kandidat #5 (4.7 mnt): 'Diungkap Rigen, Babe Cabita Meninggal Ak...'",
     "[20:08:46 WIB] Kandidat #4 dilewati (ERROR: [dailymotion] xahcapa: Not found.), lanjut berikutnya...",
@@ -108,8 +109,7 @@
     "[19:43:16 WIB] Kandidat #9 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
     "[19:43:15 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[19:41:27 WIB] Raka mengunduh & menyusun Sub Indo untuk '[ALL EPISODES] Found In The Snow The Bil...'",
-    "[19:41:26 WIB] Raka mengaudit kandidat #9 (1 jam 24 mnt): '[ALL EPISODES] Found In The Snow The Bil...'",
-    "[19:41:26 WIB] Kandidat #8 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya..."
+    "[19:41:26 WIB] Raka mengaudit kandidat #9 (1 jam 24 mnt): '[ALL EPISODES] Found In The Snow The Bil...'"
   ],
   "crew": {
     "nara": {
@@ -123,15 +123,15 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Working",
-      "bubble": "Mengunduh kandidat #5 & meracik Sub Indo..."
+      "status": "Standby",
+      "bubble": "Lolos audit & Sub Indo siap"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
-      "status": "Standby",
-      "bubble": "Menunggu bahan lolos audit"
+      "status": "Working",
+      "bubble": "Mengunggah kuota harian (Panjang 1/1)..."
     },
     "kira": {
       "name": "Kira",
