@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 23:58:51 WIB",
+  "last_updated": "2026-11-29 23:59:02 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[23:59:02 WIB] Raka mengunduh & menyusun Sub Indo untuk 'She Was Humiliated at School—Then Her 8 ...'",
+    "[23:59:00 WIB] Raka mengaudit kandidat #5 (16.0 mnt): 'She Was Humiliated at School—Then Her 8 ...'",
+    "[23:59:00 WIB] Kandidat #4 dilewati (ERROR: [youtube] zViG3A8YHZo: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[23:58:51 WIB] Raka mengunduh & menyusun Sub Indo untuk 'My New Family Completely Changed Me… But...'",
     "[23:58:50 WIB] Raka mengaudit kandidat #4 (40.2 mnt): 'My New Family Completely Changed Me… But...'",
     "[23:58:50 WIB] Kandidat #3 dilewati (ERROR: [youtube] iqlSvK0sH60: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
@@ -112,10 +115,7 @@
     "[21:01:14 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:58:53 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Falling for My Alpha Roomie All 30 EP (F...'",
     "[20:58:52 WIB] Raka mengaudit kandidat #15 (1 jam 7 mnt): 'Falling for My Alpha Roomie All 30 EP (F...'",
-    "[20:58:52 WIB] Kandidat #14 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
-    "[20:58:50 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
-    "[20:56:38 WIB] Raka mengunduh & menyusun Sub Indo untuk 'He Gave Her My Room. I Took Back My Life...'",
-    "[20:56:37 WIB] Raka mengaudit kandidat #14 (53.1 mnt): 'He Gave Her My Room. I Took Back My Life...'"
+    "[20:58:52 WIB] Kandidat #14 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -130,7 +130,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #4 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #5 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
