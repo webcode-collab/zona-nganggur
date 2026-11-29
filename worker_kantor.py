@@ -643,8 +643,7 @@ def jalankan_shift_kantor():
                         "quiet": True,
                         "no_warnings": True,
                         "skip_download": True,
-                        "ignore_no_formats_error": True,
-                        "extractor_args": {"youtube": {"player_client": ["web", "android"]}}
+                        "ignore_no_formats_error": True
                     }
                     if cookies_path and "youtube.com" in terpilih["url"]:
                         ydl_check_opts["cookiefile"] = cookies_path
@@ -659,18 +658,16 @@ def jalankan_shift_kantor():
                     tambah_log(state, f"Raka mengunduh & menyusun Sub Indo untuk '{terpilih['title'][:40]}...'", sync_github=True)
 
                     ydl_dl_opts = {
-                        "format": "bv*[height<=720]+ba/b[height<=720]/bv*+ba/b",
+                        "format": "best[height<=720]/bestvideo[height<=720]+bestaudio/best",
                         "outtmpl": video_path,
                         "merge_output_format": "mp4",
                         "quiet": True,
                         "no_warnings": True,
                         "nocheckcertificate": True,
-                        "geo_bypass": True,
-                        "extractor_args": {"youtube": {"player_client": ["web", "android"]}}
+                        "geo_bypass": True
                     }
                     if cookies_path and "youtube.com" in terpilih["url"]:
                         ydl_dl_opts["cookiefile"] = cookies_path
-
                     with yt_dlp.YoutubeDL(ydl_dl_opts) as ydl_dl:
                         ydl_dl.download([terpilih["url"]])
 
