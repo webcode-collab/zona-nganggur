@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 19:43:17 WIB",
+  "last_updated": "2026-11-29 19:45:30 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[19:45:30 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[19:43:17 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Undead and Overpowered | Full Series | S...'",
     "[19:43:16 WIB] Raka mengaudit kandidat #10 (1 jam 37 mnt): 'Undead and Overpowered | Full Series | S...'",
     "[19:43:16 WIB] Kandidat #9 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
@@ -103,8 +104,7 @@
     "[19:37:18 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
     "[19:37:18 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
     "[19:37:17 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
-    "[19:37:15 WIB] Nara mengunci 25 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
-    "[19:37:10 WIB] Nara mencari drama (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'..."
+    "[19:37:15 WIB] Nara mengunci 25 kandidat drama China/Barat (Engagement tertinggi) & menyerahkan ke Raka."
   ],
   "crew": {
     "nara": {
@@ -118,8 +118,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Working",
-      "bubble": "Mengunduh kandidat #10 & meracik Sub Indo..."
+      "status": "Standby",
+      "bubble": "Lolos audit & Sub Indo siap"
     },
     "sari": {
       "name": "Sari",
