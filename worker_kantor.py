@@ -2,6 +2,7 @@ import os
 import json
 import time
 import random
+import re
 import subprocess
 import urllib.request
 import urllib.parse
@@ -225,25 +226,21 @@ def buat_subtitel_indo_cepat(video_path, srt_path):
 def unduh_video_dengan_fallback(url, video_path, cookies_path):
     """Mencoba beberapa kombinasi client yt-dlp agar tidak terkena blokir format datacenter GitHub Actions."""
     percobaan_opsi = [
-        # 1. Client tv_embedded + web_safari TANPA cookies (sering lolos pembatasan PO Token di IP cloud)
         {
             "format": "best[height<=720]/best",
             "extractor_args": {"youtube": {"player_client": ["tv_embedded", "web_safari"]}},
             "use_cookies": False,
         },
-        # 2. Client default + cookies tanpa batasan format ketat
         {
             "format": "bestvideo[height<=720]+bestaudio/best[height<=720]/best",
             "extractor_args": {"youtube": {"player_client": ["web_safari", "mweb", "web"]}},
             "use_cookies": True,
         },
-        # 3. Client default murni (biarkan yt-dlp + EJS solver memilih format apa pun yang muncul)
         {
             "format": None,
             "extractor_args": {},
             "use_cookies": True,
         },
-        # 4. Client default murni tanpa cookies
         {
             "format": None,
             "extractor_args": {},
@@ -279,20 +276,44 @@ def unduh_video_dengan_fallback(url, video_path, cookies_path):
     raise RuntimeError(error_terakhir)
 
 
-import random
-import re
-
 def susun_balasan_santai_kira(penulis, teks_komen, judul_video=""):
-    # Bersihkan nama penulis agar akrab (ambil nama depan, hindari simbol/angka aneh)
     nama_raw = re.sub(r'[^a-zA-Z0-9\s]', '', str(penulis or "")).strip()
     nama = nama_raw.split()[0].capitalize() if nama_raw else "Kak"
     if len(nama) <= 2 or nama.lower() in ["user", "akun", "channel"]:
         nama = "Kak"
 
-    t = teks_komen.lower().strip()
-    judul_pendek = (judul_video[:38] + "...") if len(judul_video) > 38 else judul_video
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if api_key:
+        try:
+            prompt = (
+                f"Kamu adalah Kira, admin komunitas channel YouTube 'Zona Nganggur' yang menayangkan drama pendek/panjang AI sub Indo.\n"
+                f"Tugasmu: Balas komentar penonton di bawah ini dengan gaya bahasa Indonesia yang santai, ramah, hangat, agak gaul/akrab seperti admin manusia asli (bukan robot/kaku).\n"
+                f"Aturan:\n"
+                f"- Maksimal 1-2 kalimat singkat (maksimal 180 karakter) dengan 1-2 emoji yang pas.\n"
+                f"- Panggil penonton dengan nama '{nama}'.\n"
+                f"- Tanggapin langsung maksud komentarnya (kalau komplain/request genre, iyakan & catat; kalau kesal sama tokoh jahat, ikut nimbrung; kalau nanya part 2, suruh tunggu).\n"
+                f"- Jangan gunakan tanda kutip di awal/akhir balasan.\n\n"
+                f"Judul Video: {judul_video}\n"
+                f"Komentar dari {nama}: {teks_komen}"
+            )
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+            payload = json.dumps({
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.85, "maxOutputTokens": 120}
+            }).encode("utf-8")
 
-    # 1. Request / Komplain Genre (Barat vs China vs Korea vs Kerajaan/CEO)
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                hasil = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                hasil = hasil.strip('"').strip("'")
+                if hasil:
+                    return hasil
+        except Exception:
+            pass
+
+    t = teks_komen.lower().strip()
+
     if any(k in t for k in ["drama barat", "bule", "america", "inggris", "barat terus", "luar negeri"]):
         inti = [
             f"Siap {nama}! Masukannya langsung dicatat tim riset, slot berikutnya kita perbanyak drama China AI-nya ya 🔥",
@@ -309,23 +330,17 @@ def susun_balasan_santai_kira(penulis, teks_komen, judul_video=""):
             f"Wah selera kita sama nih {nama}! Tema kayak gitu emang paling candu kalau ditonton maraton 🔥",
             f"Siap {nama}, genre favorit penonton setia kita tuh! Ditunggu stok judul barunya ya ✨"
         ]
-
-    # 2. Minta Lanjut / Part 2 / Episode Berikutnya / Tamat
     elif any(k in t for k in ["lanjut", "part 2", "part2", "episode", "eps", "kelanjutan", "mana lagi", "upload lagi", "gantung", "bersambung", "full movie", "tamat"]):
         inti = [
             f"Sabar ya {nama}, tim sub Indo kita lagi ngebut ngerjain lanjutannya nih! Nyalain lonceng biar gak ketinggalan 🔔",
             f"Wkwk sengaja dibikin penasaran dikit {nama} 😄 Ditunggu aja kelanjutannya di upload berikutnya ya 🔥",
             f"Gas {nama}! Komen kamu bikin tim makin semangat garap episode selanjutnya 💪✨"
         ]
-
-    # 3. Tanya Judul Asli / Nama Pemeran / Sumber Drama
     elif any(k in t for k in ["judul", "apa judulnya", "judul asli", "nama pemeran", "siapa aktor", "siapa aktris", "link", "nonton dimana"]):
         inti = [
             f"Judul versi Indonesia-nya udah kita tulis lengkap di judul & deskripsi atas ya {nama} ✨",
             f"Cek di deskripsi video atas ya {nama}, udah kita cantumin detail ceritanya di situ 🙌"
         ]
-
-    # 4. Keluhan / Masukan Teknis (Subtitle, Dubbing, Audio, Resolusi, Kecepatan)
     elif any(k in t for k in ["sub", "subtitle", "terjemahan", "teks", "typo", "salah arti", "kecepetan"]):
         inti = [
             f"Waduh makasih banget koreksinya {nama}! Langsung jadi catatan buat Raka (tim sub Indo kita) biar makin rapi 🙏",
@@ -336,59 +351,43 @@ def susun_balasan_santai_kira(penulis, teks_komen, judul_video=""):
             f"Makasih infonya {nama}! Langsung kita evaluasi settingan audio & render-nya buat video berikutnya 🙏",
             f"Waduh maaf ya kalau kurang nyaman {nama}, masukan ini langsung kita bawa ke evaluasi tim teknis ✨"
         ]
-
-    # 5. Reaksi Emosi Marah / Kesal ke Tokoh Antagonis / Pelakor / Mertua Jahat
     elif any(k in t for k in ["kesel", "emosi", "darah tinggi", "greget", "jahat banget", "pelakor", "mertua", "sombong", "songong", "pengen nabok", "kurang ajar"]):
         inti = [
             f"Sabar {nama}, tarik napas dulu wkwk! Emang paling enak liat karma buat tokoh yang sombong kayak gitu 😂🔥",
             f"Asli {nama}, mimin aja pas ngedit ikutan naik darah liat kelakuannya 😂 Tungguin pembalasannya!",
             f"Wkwk kena mental juga kan liat tingkahnya {nama}? Tenang, karma-nya pedes banget kok 🙌"
         ]
-
-    # 6. Reaksi Baper / Sedih / Nangis / Romantis
     elif any(k in t for k in ["baper", "sedih", "nangis", "mewek", "terharu", "romantis", "so sweet", "gemes", "senyum", "cinta"]):
         inti = [
             f"Siapin tisu {nama} 😭 Bagian ini emang ngena banget di hati sih, makasih udah nemenin nonton 🙌",
             f"Wkwk ikut senyum-senyum sendiri ya {nama}? Chemistry-nya emang dapet banget di adegan ini ✨"
         ]
-
-    # 7. Komentar soal AI / Visual / Animasi / Dubbing AI
     elif any(k in t for k in ["ai", "buatan ai", "animasi", "wajah", "muka", "tangan", "jari", "robot", "realistis", "mirip asli"]):
         inti = [
             f"Teknologi AI sekarang makin gila kan {nama} 😄 Kita kurasi yang visual & alurnya paling mulus buat ditonton!",
             f"Wkwk mata jeli banget nih {nama}! Namanya juga drama AI, yang penting jalan ceritanya tetap seru buat nemenin santai 🔥"
         ]
-
-    # 8. Penonton Nonton Sambil Aktivitas (Begadang, Kerja, Rebahan, Makan, Hujan)
     elif any(k in t for k in ["begadang", "ngantuk", "tidur", "sahur", "kerja", "lembur", "gabut", "rebahan", "makan", "kopi", "hujan", "jam "]):
         inti = [
             f"Wah pas banget nih ditemenin drama seru {nama} ☕ Jangan lupa istirahat juga ya, makasih udah mampir!",
             f"Teman setia pas lagi santai nih {nama} 😄 Selamat menikmati ceritanya sampai habis ya 🙌"
         ]
-
-    # 9. Pujian Alur Cerita / Plot Twist / Rekomendasi
     elif any(k in t for k in ["seru", "keren", "bagus", "mantap", "gokil", "pecah", "plot twist", "gak ketebak", "terbaik", "suka banget", "candu", "nagih"]):
         inti = [
             f"Kan! Emang di luar dugaan banget alurnya {nama} 🔥 Makasih banyak udah nonton sampai habis!",
             f"Setuju banget {nama}! Tim kurasi kita seneng banget kalau pilihan ceritanya cocok sama selera kamu 🙌",
             f"Asli {nama}, sekali klik auto keterusan nonton sampai tamat ya wkwk ✨"
         ]
-
-    # 10. Apresiasi ke Admin / Channel / Minta Disapa / Absen Kota
     elif any(k in t for k in ["min", "mimin", "admin", "channel", "semangat", "sukses", "subscribe", "hadir", "absen"]):
         inti = [
             f"Hadir {nama}! Makasih banyak support-nya buat channel kita, sehat & lancar terus rezekinya ya 🙌✨",
             f"Siap {nama}, salam kenal! Makasih udah jadi bagian dari penonton setia Zona Nganggur 🔥"
         ]
-
-    # 11. Pertanyaan Umum (Mengandung tanda tanya)
     elif "?" in t:
         inti = [
             f"Halo {nama}! Pantau terus tab Video & Playlist kita ya, jadwal tayang baru rutin tiap hari kok ✨",
             f"Wah pertanyaan menarik nih {nama}, ditunggu aja update episode terbarunya di channel kita ya 🙌"
         ]
-
-    # 12. Komentar Sangat Pendek / Emoji Saja (Fallback Cerdas & Mengundang Interaksi)
     else:
         pancingan = [
             "Menurut kamu bagian mana yang paling seru?",
@@ -404,6 +403,7 @@ def susun_balasan_santai_kira(penulis, teks_komen, judul_video=""):
 
     return random.choice(inti)
 
+
 def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
     set_staf(state, "kira", "Working", "Baca komen & cek laporan klaim...", sync_github=True)
     balasan_baru = 0
@@ -417,7 +417,7 @@ def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
 
         my_channel_id = items[0]["id"]
         uploads_id = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
-        pl_res = youtube.playlistItems().list(part="snippet", playlistId=uploads_id, maxResults=8).execute()
+        pl_res = youtube.playlistItems().list(part="snippet", playlistId=uploads_id, maxResults=10).execute()
 
         for item in pl_res.get("items", []):
             vid_id = item["snippet"]["resourceId"]["videoId"]
@@ -460,7 +460,7 @@ def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
                     state["replied_comment_ids"].append(cid)
                     state["replied_comment_ids"] = state["replied_comment_ids"][-500:]
                     balasan_baru += 1
-                    tambah_log(state, f"Kira bales komen {penulis}: '{balasan[:35]}...'")
+                    tambah_log(state, f"Kira bales komen {penulis}: '{balasan[:45]}...'")
                     time.sleep(1.5)
             except Exception as err_vid:
                 pesan_err = str(err_vid)
@@ -474,6 +474,7 @@ def jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state):
         set_staf(state, "kira", "Standby", ket_selesai, sync_github=True)
 
     return balasan_baru, temuan_klaim_penonton
+
 
 def audit_takedown_damar(youtube, state):
     set_staf(state, "damar", "Working", "Mengaudit status takedown & blokir video...")
@@ -681,7 +682,6 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts):
         if len(kandidat_mentah) >= 12:
             break
 
-    # Selalu gabungkan kandidat dari Dailymotion sebagai cadangan andal jika YouTube dibatasi IP cloud
     for percobaan, kueri in enumerate(kueri_pencarian[:4], start=1):
         dm_list = cari_kandidat_ai_dailymotion(kueri, state["uploaded_ids"], mode_shorts)
         for item in dm_list:
@@ -731,6 +731,7 @@ def jalankan_shift_kantor():
     state = load_state()
     sekarang = waktu_wib()
     jam = sekarang.hour
+    menit = sekarang.minute
 
     # Jam kerja 23 jam: aktif pukul 06:00 - 04:59 WIB, tutup istirahat pukul 05:00 - 05:59 WIB
     if jam == 5:
@@ -754,14 +755,16 @@ def jalankan_shift_kantor():
 
     cookies_path = siapkan_cookies_youtube()
 
+    # 1. Damar mengaudit takedown/blokir
     alert_takedown = audit_takedown_damar(youtube, state)
-    total_balasan, laporan_klaim_kira = jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state)
 
+    # 2. Cek jadwal upload (hanya di 20 menit pertama jam target agar cron per-15 menit tidak double upload)
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    is_slot_panjang = (jam in [7, 15, 23, 3]) or (event_name == "workflow_dispatch")
-    is_slot_shorts = (jam in [11, 19, 1]) and not is_slot_panjang
+    is_manual = (event_name == "workflow_dispatch")
+    is_slot_panjang = (jam in [7, 15, 23, 3] and menit < 20) or is_manual
+    is_slot_shorts = (jam in [11, 19, 1] and menit < 20) and not is_slot_panjang
 
-    laporan_video = "Tidak ada jadwal unggah video pada jam ini (Fokus audit keamanan & interaksi)."
+    laporan_video = "Tidak ada jadwal unggah video pada siklus ini (Fokus audit keamanan & interaksi Kira)."
 
     if is_slot_panjang or is_slot_shorts:
         mode_shorts = is_slot_shorts
@@ -907,6 +910,9 @@ def jalankan_shift_kantor():
                 set_staf(state, "raka", "Standby", "Menunggu shift berikutnya")
                 set_staf(state, "sari", "Standby", "Menunggu bahan lolos audit")
                 laporan_video = f"Belum ada kandidat {jenis_tayangan} yang lolos audit pada shift ini; akan diulang shift berikutnya."
+
+    # 3. Kira selalu berjalan di setiap siklus (setelah Sari selesai upload) untuk membalas komentar
+    total_balasan, laporan_klaim_kira = jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state)
 
     if cookies_path and os.path.exists(cookies_path):
         os.remove(cookies_path)
