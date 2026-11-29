@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:50:05 WIB",
+  "last_updated": "2026-11-29 20:52:36 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:52:36 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:50:05 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Invincible Werewolf The Gorgeous CEO's B...'",
     "[20:50:04 WIB] Raka mengaudit kandidat #11 (1 jam 9 mnt): 'Invincible Werewolf The Gorgeous CEO's B...'",
     "[20:50:04 WIB] Kandidat #10 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
@@ -114,8 +115,7 @@
     "[20:41:07 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Dulu Aku Ayah Miskin! Kini Aku Jadi Mili...'",
     "[20:41:06 WIB] Raka mengaudit kandidat #2 (2 jam 15 mnt): 'Dulu Aku Ayah Miskin! Kini Aku Jadi Mili...'",
     "[20:41:06 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
-    "[20:41:04 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
-    "[20:41:03 WIB] Nara mengunci 22 kandidat baru & menyerahkan ke Raka."
+    "[20:41:04 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'"
   ],
   "crew": {
     "nara": {
