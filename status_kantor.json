@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 19:39:34 WIB",
+  "last_updated": "2026-11-29 19:39:37 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[19:39:37 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Hit by the Campus Queen, Beauties Chase ...'",
+    "[19:39:36 WIB] Raka mengaudit kandidat #8 (1 jam 16 mnt): 'Hit by the Campus Queen, Beauties Chase ...'",
+    "[19:39:36 WIB] Kandidat #7 dilewati (ERROR: [dailymotion] xahcapa: Not found.), lanjut berikutnya...",
+    "[19:39:36 WIB] Raka mengaudit kandidat #7 (1 jam 7 mnt): 'Taste Me Sylvia and Elena - Full Movie |...'",
+    "[19:39:36 WIB] Kandidat #6 dilewati (ERROR: [dailymotion] xay92xe: Not found.), lanjut berikutnya...",
+    "[19:39:36 WIB] Raka mengaudit kandidat #6 (1 jam 48 mnt): 'when housewives turn deadly_full drama #...'",
+    "[19:39:36 WIB] Kandidat #5 dilewati (ERROR: [dailymotion] xb3lcfi: Not found.), lanjut berikutnya...",
+    "[19:39:35 WIB] Raka mengaudit kandidat #5 (26.1 mnt): 'i spoke baby dragon and won everyone ove...'",
+    "[19:39:35 WIB] Kandidat #4 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
     "[19:39:34 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[19:37:46 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
     "[19:37:44 WIB] Raka mengaudit kandidat #4 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'",
@@ -95,16 +104,7 @@
     "[15:15:25 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[15:15:23 WIB] Sari menerbitkan Drama Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=ZRTXPP4XS4M [Aman & Publik]",
     "[15:15:14 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
-    "[15:14:05 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Titans Comeback Lewat Single \"Tak Ad...'",
-    "[15:14:04 WIB] Raka mengaudit kandidat #7 (6.1 mnt): 'The Titans Comeback Lewat Single \"Tak Ad...'",
-    "[15:14:04 WIB] Kandidat #6 dilewati (ERROR: [youtube] wJPuSQY-rx8: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
-    "[15:13:53 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL EPISODE: SANG PERINTIS MILIARDER S4...'",
-    "[15:13:52 WIB] Raka mengaudit kandidat #6 (2 jam 16 mnt): 'FULL EPISODE: SANG PERINTIS MILIARDER S4...'",
-    "[15:13:52 WIB] Kandidat #5 dilewati (ERROR: [youtube] 2KsepTJlIw4: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
-    "[15:13:40 WIB] Raka mengunduh & menyusun Sub Indo untuk 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
-    "[15:13:39 WIB] Raka mengaudit kandidat #5 (2 jam 13 mnt): 'FULL HD | SUB INDO SANG PERINTIS MILIARD...'",
-    "[15:13:39 WIB] Kandidat #4 dilewati (ERROR: [youtube] a-GCuE-Skyw: Sign in to confirm you’re not a bot. This helps protect our commu), lanjut berikutnya...",
-    "[15:13:30 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Billionaire Pioneer Season 3 Indones...'"
+    "[15:14:05 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Titans Comeback Lewat Single \"Tak Ad...'"
   ],
   "crew": {
     "nara": {
@@ -118,8 +118,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Standby",
-      "bubble": "Lolos audit & Sub Indo siap"
+      "status": "Working",
+      "bubble": "Mengunduh kandidat #8 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
