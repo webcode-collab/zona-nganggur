@@ -43,6 +43,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           WA_API_TOKEN: ${{ secrets.WA_API_TOKEN }}
           WA_TARGET_NUMBER: ${{ secrets.WA_TARGET_NUMBER }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TARGET_KEYWORD: ${{ github.event.inputs.keyword || 'Sang Perintis Miliarder drama china ai' }}
           REGION_DUB: ${{ github.event.inputs.region_dub || 'china' }}
         run: python worker_kantor.py
