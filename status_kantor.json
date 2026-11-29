@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 21:05:00 WIB",
+  "last_updated": "2026-11-29 21:05:03 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[21:05:03 WIB] Raka mengunduh & menyusun Sub Indo untuk 'They Gave Me Ashes I Woke a Dragon (Shor...'",
+    "[21:05:02 WIB] Raka mengaudit kandidat #17 (1 jam 26 mnt): 'They Gave Me Ashes I Woke a Dragon (Shor...'",
+    "[21:05:02 WIB] Kandidat #16 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
     "[21:05:00 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[21:01:18 WIB] Raka mengunduh & menyusun Sub Indo untuk 'The Mafia Boss Unexpected Bride: Full St...'",
     "[21:01:16 WIB] Raka mengaudit kandidat #16 (1 jam 33 mnt): 'The Mafia Boss Unexpected Bride: Full St...'",
@@ -112,10 +115,7 @@
     "[20:47:41 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:44:45 WIB] Raka mengunduh & menyusun Sub Indo untuk 'My Husbands Wanna Give Me Children | Ful...'",
     "[20:44:43 WIB] Raka mengaudit kandidat #9 (1 jam 4 mnt): 'My Husbands Wanna Give Me Children | Ful...'",
-    "[20:44:43 WIB] Kandidat #8 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
-    "[20:44:41 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
-    "[20:42:06 WIB] Raka mengunduh & menyusun Sub Indo untuk 'My Bestie and My Billionaire Fiancé #eng...'",
-    "[20:42:04 WIB] Raka mengaudit kandidat #8 (1 jam 8 mnt): 'My Bestie and My Billionaire Fiancé #eng...'"
+    "[20:44:43 WIB] Kandidat #8 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -130,7 +130,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #16 & meracik Sub Indo..."
+      "bubble": "Mengunduh kandidat #17 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
