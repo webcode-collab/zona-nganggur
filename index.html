@@ -82,6 +82,7 @@
     <div class="badges">
       <span>🏢 <strong>ZONA NGANGGUR — AI DRAMA STUDIO (YT)</strong></span>
       <span class="badge green" id="crew-active">SHIFT AKTIF 23 JAM (06:00-05:00 WIB)</span>
+      <span class="badge" id="quota-badge">🎯 Kuota Hari Ini: Panjang 0/1 • Shorts 0/1</span>
       <span class="badge" id="realtime-clock">🕒 Memuat Jam WIB...</span>
       <span class="badge weather" id="weather-badge">🌧️ Pontianak: 27°C • Memuat Cuaca...</span>
     </div>
@@ -96,13 +97,13 @@
       <div id="label-nara" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Nara (AI Drama Scout)</div></div>
       <div id="label-raka" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Raka (Audit & Sub ID)</div></div>
       <div id="label-sari" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Sari (YT Publisher)</div></div>
-      <div id="label-kira" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Kira (Community)</div></div>
+      <div id="label-kira" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Kira (Community 23H)</div></div>
       <div id="label-damar" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot monitoring"></span>Damar (Manager)</div></div>
 
       <div class="command-box">
         <div class="cloud-info">
-          ☁️ <strong>Server Cloud Otomatis 23 Jam (06:00 - 05:00 WIB)</strong><br/>
-          Drama Panjang (07, 15, 23, 03 WIB) • Shorts (11, 19, 01 WIB)
+          ☁️ <strong>Target Harian: 1 Drama Panjang (07:00 WIB) + 1 Shorts (15:00 WIB)</strong><br/>
+          Anti-Duplikat Ketat • Kira Siaga 23 Jam (06:00 - 05:00 WIB) Membalas Komentar
         </div>
         <button onclick="mulaiKerja()">🚀 Jalankan Shift Manual di GitHub</button>
       </div>
@@ -223,24 +224,24 @@
       canvas.width = 512; canvas.height = 256;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 512, 256);
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 22px sans-serif';
-      ctx.fillText('TARGET KONTEN DRAMA AI (23 JAM)', 24, 38);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('SOP HARIAN ZONA NGANGGUR (23 JAM)', 24, 38);
       ctx.fillStyle = '#ef4444'; ctx.fillRect(24, 52, 464, 4);
-      ctx.fillStyle = '#0284c7'; ctx.fillRect(30, 75, 195, 65);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 16px sans-serif';
-      ctx.fillText('DRAMA PANJANG', 45, 102);
-      ctx.font = '14px sans-serif'; ctx.fillText('07, 15, 23, 03 WIB', 45, 125);
-      ctx.fillStyle = '#16a34a'; ctx.fillRect(265, 75, 215, 65);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 16px sans-serif';
-      ctx.fillText('SHORTS VIRAL', 280, 102);
-      ctx.font = '14px sans-serif'; ctx.fillText('11, 19, 01 WIB', 280, 125);
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(30, 75, 205, 65);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
+      ctx.fillText('1 DRAMA PANJANG/HARI', 42, 102);
+      ctx.font = '13px sans-serif'; ctx.fillText('Mulai 07:00 WIB (Unik)', 42, 124);
+      ctx.fillStyle = '#16a34a'; ctx.fillRect(260, 75, 220, 65);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
+      ctx.fillText('1 SHORTS VIRAL/HARI', 275, 102);
+      ctx.font = '13px sans-serif'; ctx.fillText('Mulai 15:00 WIB (Unik)', 275, 124);
       ctx.fillStyle = '#f59e0b'; ctx.fillRect(30, 160, 130, 65);
       ctx.fillStyle = '#8b5cf6'; ctx.fillRect(185, 160, 130, 65);
       ctx.fillStyle = '#ec4899'; ctx.fillRect(340, 160, 140, 65);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px sans-serif';
-      ctx.fillText('1. Riset Nara', 45, 198);
-      ctx.fillText('2. Sub ID Raka', 195, 198);
-      ctx.fillText('3. SEO Sari', 365, 198);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('Nara: Anti-Duplikat', 38, 198);
+      ctx.fillText('Raka: Sub ID Cepat', 193, 198);
+      ctx.fillText('Kira: Siaga 23 Jam', 352, 198);
       return new THREE.CanvasTexture(canvas);
     }
 
@@ -385,7 +386,7 @@
     const winBackGlass = new THREE.Mesh(new THREE.BoxGeometry(4.9, 2.45, 0.06), glassMat);
     winBackGlass.position.set(2.5, 2.12, -7.85); scene.add(winBackGlass);
 
-    // Papan Whiteboard / Strategi Konten di Area Bebas Dinding Belakang (X = -2.2, Z = -7.65)
+    // Papan Whiteboard / SOP Harian di Dinding Belakang (X = -2.2, Z = -7.65)
     const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.65, 0.08), trimMat);
     boardFrame.position.set(-2.2, 2.05, -7.66); scene.add(boardFrame);
     const boardSurface = new THREE.Mesh(new THREE.BoxGeometry(3.25, 1.50, 0.09), new THREE.MeshStandardMaterial({ map: boardTexture, roughness: 0.25 }));
@@ -415,29 +416,23 @@
     const toiletFloor = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.03, 4.0), new THREE.MeshStandardMaterial({ color: 0xcbd5e1 }));
     toiletFloor.position.set(11.2, 0.015, -5.7); scene.add(toiletFloor);
 
-    // Dinding Sisi Kiri Toilet (Full 3.8m)
     const toiletWallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.20, 3.8, 4.0), wallMat);
     toiletWallLeft.position.set(9.2, 1.9, -5.7); scene.add(toiletWallLeft);
 
-    // Dinding Sisi Kanan Toilet (Full 3.8m)
     const toiletWallRight = new THREE.Mesh(new THREE.BoxGeometry(0.20, 3.8, 4.0), wallMat);
     toiletWallRight.position.set(13.2, 1.9, -5.7); scene.add(toiletWallRight);
 
-    // Dinding Depan Toilet + Kusen Atas Pintu (Z = -3.7)
     const toiletWallFrontRight = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.8, 0.20), wallMat);
     toiletWallFrontRight.position.set(11.9, 1.9, -3.7); scene.add(toiletWallFrontRight);
     const toiletHeader = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.4, 0.20), wallMat);
     toiletHeader.position.set(9.95, 3.1, -3.7); scene.add(toiletHeader);
 
-    // PLAFON / ATAP PENUTUP TOILET (Tertutup Rapat Bagian Atasnya)
     const toiletCeiling = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.22, 4.2), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 }));
     toiletCeiling.position.set(11.2, 3.85, -5.7); scene.add(toiletCeiling);
 
-    // Lampu Indikator Toilet (Hijau = Kosong, Merah = Terisi)
     const toiletStatusLight = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.16, 0.24), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
     toiletStatusLight.position.set(9.95, 2.55, -3.7); scene.add(toiletStatusLight);
 
-    // Pintu Toilet (Z = -3.7)
     const toiletDoorPivot = new THREE.Group();
     toiletDoorPivot.position.set(10.55, 0, -3.7);
     const toiletDoorMesh = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.38, 0.08), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.4 }));
@@ -461,12 +456,10 @@
 
     // =========================================================
     // RUANGAN MANAJER (DAMAR) BERDINDING KACA DI DEPAN-KANAN (X: 5.5..12.8, Z: 2.2..7.6)
-    // Terbuka penuh menghadap kamera & area kerja tanpa terhalang apa pun!
     // =========================================================
     const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.025, 5.4), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
     mgrFloor.position.set(9.15, 0.012, 4.9); scene.add(mgrFloor);
 
-    // Dinding Kaca Sisi Kiri Ruang Manajer (X = 5.5, Z = 2.2..7.6)
     const mgrWallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.78, 5.4), trimMat);
     mgrWallLeftBottom.position.set(5.5, 0.39, 4.9); scene.add(mgrWallLeftBottom);
     const mgrWallLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.30, 5.4), trimMat);
@@ -478,7 +471,6 @@
       post.position.set(5.5, 1.8, z); scene.add(post);
     }
 
-    // Dinding Kaca Sisi Belakang Ruang Manajer (Z = 2.2, X = 5.5..12.8, Pintu Kaca di X = 6.2..7.4)
     const mgrWallBackBottom = new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.78, 0.14), trimMat);
     mgrWallBackBottom.position.set(10.15, 0.39, 2.2); scene.add(mgrWallBackBottom);
     const mgrWallBackTop = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.30, 0.14), trimMat);
@@ -488,7 +480,6 @@
     const mgrDoorHeader = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.75, 0.14), trimMat);
     mgrDoorHeader.position.set(6.8, 2.95, 2.2); scene.add(mgrDoorHeader);
 
-    // Pintu Kaca Ruang Manajer (Z = 2.2)
     const mgrDoorPivot = new THREE.Group();
     mgrDoorPivot.position.set(7.42, 0, 2.2);
     const mgrDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.22, 2.55, 0.06), glassMat);
@@ -499,7 +490,6 @@
     mgrDoorPivot.add(mgrDoorRim);
     scene.add(mgrDoorPivot);
 
-    // Rak Arsip & Penghargaan YouTube di Ruang Manajer
     const mgrBookshelf = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.1, 0.45), new THREE.MeshStandardMaterial({ color: 0x334155 }));
     mgrBookshelf.position.set(11.6, 1.05, 6.7); scene.add(mgrBookshelf);
     const ytPlayButton = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.28, 0.05), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8, roughness: 0.2 }));
@@ -508,7 +498,6 @@
     // =========================================================
     // MEJA RAPAT & SOFA LOUNGE DI AREA DEPAN-TENGAH (X: -8.5..4.5, Z: 4.5..7.5)
     // =========================================================
-    // Meja Rapat / Brainstorming (X = -6.2, Z = 5.6)
     const meetRug = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.02, 2.8), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 }));
     meetRug.position.set(-6.2, 0.01, 5.6); scene.add(meetRug);
     const meetTable = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.08, 1.2), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
@@ -516,7 +505,6 @@
     const meetLeg = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.74, 0.48), trimMat);
     meetLeg.position.set(-6.2, 0.37, 5.6); scene.add(meetLeg);
 
-    // Sofa Lounge Santai (X = 1.2, Z = 5.6)
     const loungeRug = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.02, 2.8), new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.9 }));
     loungeRug.position.set(1.2, 0.01, 5.6); scene.add(loungeRug);
     const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.42, 0.85), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 }));
@@ -526,13 +514,11 @@
     const coffeeTable = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.36, 0.55), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 }));
     coffeeTable.position.set(1.2, 0.18, 5.35); scene.add(coffeeTable);
 
-    // Rak Server Cloud & Rendering (X = -11.2, Z = -6.5)
     const serverRack = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.2, 0.85), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7, roughness: 0.3 }));
     serverRack.position.set(-11.2, 1.1, -6.5); scene.add(serverRack);
     const serverLed = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.6, 0.05), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
     serverLed.position.set(-10.7, 1.1, -6.5); scene.add(serverLed);
 
-    // Tanaman Hias Sudut Ruangan
     function buatTanamanPot(x, z) {
       const potGrp = new THREE.Group();
       potGrp.position.set(x, 0, z);
@@ -547,7 +533,7 @@
     buatTanamanPot(4.5, -7.0);
 
     // =========================================================
-    // ZONA KERJA STAF & NAVIGASI ANTI-NYANGKUT
+    // ZONA KERJA STAF & NAVIGASI KORIDOR TENGAH (Z = 0.0) ANTI-NYANGKUT
     // =========================================================
     const agents3D = {};
     const deskZones = {
@@ -555,51 +541,45 @@
       raka:  { x: -4.4, z: -4.2, aisleX: -2.2, corridorZ: -1.4, peer: 'nara' },
       sari:  { x: -8.6, z:  0.8, aisleX: -6.6, corridorZ:  3.0, peer: 'kira' },
       kira:  { x: -4.4, z:  0.8, aisleX: -2.2, corridorZ:  3.0, peer: 'sari' },
-      damar: { x:  9.2, z:  4.6, aisleX:  6.8, corridorZ:  0.8, peer: 'raka', inManagerRoom: true }
+      damar: { x:  9.2, z:  4.6, aisleX:  6.8, corridorZ:  0.0, peer: 'raka', inManagerRoom: true }
     };
 
     const obrolanSantaiBank = {
       nara_raka: [
-        ["💬 Eh Rak, drama AI barusan plot twist-nya gila sih!", "💬 Wkwk iya Nar, sub Indo-nya pas banget lagi!"],
+        ["💬 Rak, judul yang barusan lolos cek anti-duplikat!", "💬 Mantap Nar, langsung kubuatin Sub Indo-nya!"],
         ["💬 Nanti cariin yang tema CEO menyamar lagi ya Nar", "💬 Siap, udah masuk list kurasi berikutnya!"],
-        ["💬 Kira-kira durasi 1 jam lebih rame gak ya?", "💬 Rame banget, penonton suka maraton sampe tamat!"]
+        ["💬 Kuota 1 drama panjang hari ini aman terkendali", "💬 Betul, tinggal jaga kualitas terjemahannya!"]
       ],
       raka_nara: [
         ["💬 Nar, audio kandidat tadi jernih banget transkripsinya", "💬 Mantap, berarti lolos filter kualitas!"],
         ["💬 Istirahat mata bentar Nar, dari tadi mantengin layar", "💬 Iya nih, sambil ngobrol bentar biar seger 😄"]
       ],
       sari_kira: [
-        ["💬 Kir, judul video barusan udah klikbait belum?", "💬 Udah pas Sar, komen di bawah langsung rame nanya part 2!"],
-        ["💬 Penonton banyak yang minta lanjut episode gak?", "💬 Banyak banget! Udah kubalesin satu-satu tadi ✨"],
-        ["💬 Thumbnail-nya kelihatan jelas kan di HP?", "💬 Jelas banget Sar, kontrasnya dapet!"]
+        ["💬 Kir, komen di video baru langsung rame gak?", "💬 Rame banget Sar! Udah kubalesin satu-satu ✨"],
+        ["💬 Penonton banyak yang request drama China lagi?", "💬 Iya, udah kucatat dan kubales ramah tadi 🔥"]
       ],
       kira_sari: [
-        ["💬 Sar, penonton nanyain kapan Shorts baru tayang nih", "💬 Aman Kir, slot jam berikutnya langsung meluncur!"],
-        ["💬 Lucu-lucu komen penonton hari ini wkwk", "💬 Bener, bikin semangat produksi terus!"]
+        ["💬 Sar, penonton nanyain kapan Shorts hari ini tayang nih", "💬 Jam 3 sore meluncur Kir, siap-siap balesin komennya!"],
+        ["💬 Lucu-lucu komen penonton hari ini wkwk", "💬 Bener, bikin semangat jaga channel terus!"]
       ],
       damar_raka: [
-        ["💬 Gimana audit hak cipta hari ini Rak, aman?", "💬 Aman semua Bos, kanal OTT resmi udah disaring!"],
-        ["💬 Mantap, jaga kualitas sub Indo biar penonton betah", "💬 Siap Pak Damar, semua terjemahan rapi!"]
+        ["💬 Gimana audit hak cipta & anti-duplikat hari ini Rak?", "💬 Aman semua Bos, 0 video kembar!"],
+        ["💬 Mantap, jaga kuota 1 Panjang + 1 Shorts biar konsisten", "💬 Siap Pak Damar, semua terukur rapi!"]
       ]
     };
 
-    // Collider Meja & Dinding agar karakter tidak pernah tembus atau nyangkut
     const obstacleBoxes = [
       ...Object.values(deskZones).map(z => ({
         minX: z.x - 1.25, maxX: z.x + 1.25,
         minZ: z.z - 0.05, maxZ: z.z + 1.25
       })),
-      // Dinding Kiri Ruang Manajer (X = 5.5, Z = 2.2..7.6)
       { minX: 5.25, maxX: 5.75, minZ: 2.1, maxZ: 7.7 },
-      // Dinding Belakang Ruang Manajer sebelah kanan pintu (X = 7.45..13.0, Z = 2.2)
       { minX: 7.45, maxX: 13.0, minZ: 1.95, maxZ: 2.45 },
-      // Dinding Kiri Toilet (X = 9.2, Z = -7.8..-3.7)
       { minX: 8.95, maxX: 9.45, minZ: -7.8, maxZ: -3.55 },
-      // Meja Rapat (X = -6.2, Z = 5.6)
       { minX: -7.65, maxX: -4.75, minZ: 4.85, maxZ: 6.35 }
     ];
 
-    function cegahTembusRintangan(pos, ag) {
+    function cegahTembusRintangan(pos) {
       for (const box of obstacleBoxes) {
         if (pos.x > box.minX && pos.x < box.maxX && pos.z > box.minZ && pos.z < box.maxZ) {
           const dLeft = Math.abs(pos.x - box.minX);
@@ -713,10 +693,10 @@
         inManagerRoom: Boolean(zone.inManagerRoom),
         waypoints: [],
         prevServerStatus: 'Standby',
-        serverStatus: 'Standby',
+        serverStatus: id === 'kira' ? 'Working' : 'Standby',
         serverBubble: '',
         mode: 'AT_DESK',
-        timer: 12 + Math.random() * 16,
+        timer: 14 + Math.random() * 18,
         localBubble: '',
         breakType: '',
         chatPartner: null,
@@ -738,12 +718,11 @@
       ag.bottleProp.visible = false;
     }
 
-    // Rute berbasis koridor utama sesuai denah baru
+    // Semua rute lintas ruangan wajib melewati koridor tengah Z = 0.0 agar tidak pernah menabrak kaca ruang Damar
     function buatRuteAman(ag, tujuanAkhir, jenisTujuan) {
       const rute = [];
 
       if (ag.inManagerRoom) {
-        // Keluar lewat pintu kaca ruang manajer (X=6.8, Z=2.2) menuju koridor tengah (Z=0.0)
         rute.push(new THREE.Vector3(6.8, 0, 4.4));
         rute.push(new THREE.Vector3(6.8, 0, 2.2));
         rute.push(new THREE.Vector3(6.8, 0, 0.0));
@@ -753,7 +732,6 @@
       }
 
       if (jenisTujuan === 'TOILET') {
-        // Wajib lewat koridor tengah (Z=0.0) agar tidak menabrak kaca ruang Damar di Z=2.2..7.6
         rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
         rute.push(new THREE.Vector3(7.6, 0, 0.0));
         rute.push(new THREE.Vector3(7.6, 0, -2.5));
@@ -850,38 +828,6 @@
       ag.waypoints = rute;
     }
 
-    function buatRutePulang(ag, dariToilet = false) {
-      const rute = [];
-      if (dariToilet) {
-        rute.push(new THREE.Vector3(9.95, 0, -4.4));
-        rute.push(new THREE.Vector3(9.95, 0, -2.5));
-        rute.push(new THREE.Vector3(7.6, 0, -2.5));
-      } else if (ag.breakType === 'WHITEBOARD' || ag.breakType === 'CHECK_AC' || ag.breakType === 'COFFEE' || ag.breakType === 'WATER_SNACK') {
-        rute.push(new THREE.Vector3(ag.root.position.x, 0, -1.4));
-      } else if (ag.breakType === 'REPORT_MANAGER') {
-        rute.push(new THREE.Vector3(6.8, 0, 2.2));
-        rute.push(new THREE.Vector3(6.8, 0, 0.8));
-      } else if (ag.breakType !== 'STRETCH') {
-        const safeZ = (ag.root.position.z < 0.5) ? -1.4 : 3.0;
-        rute.push(new THREE.Vector3(ag.root.position.x, 0, safeZ));
-      }
-
-      if (ag.inManagerRoom) {
-        rute.push(new THREE.Vector3(6.8, 0, 0.8));
-        rute.push(new THREE.Vector3(6.8, 0, 2.2));
-        rute.push(new THREE.Vector3(6.8, 0, 4.4));
-        rute.push(ag.homePos.clone());
-      } else {
-        if (ag.breakType !== 'STRETCH') {
-          rute.push(new THREE.Vector3(ag.aisleX, 0, ag.corridorZ));
-          rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z));
-        }
-        rute.push(ag.homePos.clone());
-      }
-
-      ag.waypoints = rute;
-    }
-
     let globalProjectBusy = false;
     let isOfficeOpenNow = true;
 
@@ -894,14 +840,14 @@
         sembunyikanSemuaProp(ag);
         buatRuteAman(ag, null, 'HANDOVER_RAKA');
         ag.folderProp.visible = true;
-        ag.localBubble = '📋 Mengantar list drama ke Raka...';
+        ag.localBubble = '📋 Mengantar kandidat unik ke Raka...';
       } else if (id === 'raka' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
         ag.mode = 'HANDOVER_GO';
         sembunyikanSemuaProp(ag);
         buatRuteAman(ag, null, 'HANDOVER_SARI');
         ag.folderProp.visible = true;
         ag.localBubble = '🎬 Mengoper video & Sub Indo ke Sari...';
-      } else if (statusBaru === 'Working' && ag.mode !== 'AT_DESK' && ag.mode !== 'BREAK_BACK') {
+      } else if (statusBaru === 'Working' && id !== 'kira' && ag.mode !== 'AT_DESK' && ag.mode !== 'BREAK_BACK') {
         const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
         ag.mode = 'BREAK_BACK';
         buatRutePulang(ag, dariToilet);
@@ -981,7 +927,7 @@
           continue;
         }
 
-        if (globalProjectBusy && (ag.mode === 'BREAK_GO' || ag.mode === 'BREAK_STAY')) {
+        if (globalProjectBusy && id !== 'kira' && (ag.mode === 'BREAK_GO' || ag.mode === 'BREAK_STAY')) {
           const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
           ag.mode = 'BREAK_BACK';
           buatRutePulang(ag, dariToilet);
@@ -995,26 +941,30 @@
           ag.localBubble = '👀 Keluar ruang kaca mengawasi produksi...';
         }
 
-        if (!globalProjectBusy && ag.serverStatus !== 'Working') {
+        // Kira tetap bisa minum/toilet singkat sesekali meski siaga 23 jam, staf lain saat tidak busy
+        const bolehAktivitasLuarMeja = (id === 'kira') || (!globalProjectBusy && ag.serverStatus !== 'Working');
+        if (bolehAktivitasLuarMeja) {
           ag.timer -= dt;
           if (ag.timer <= 0) {
             if (ag.mode === 'AT_DESK' && jumlahYangAktifLuarMeja < 2) {
               const pilihanAktivitas = ag.inManagerRoom
                 ? ['SUPERVISE', 'WHITEBOARD', 'STRETCH', 'COFFEE', 'PHONE_PACE', 'TOILET']
-                : [
-                    'CHAT_PEER',
-                    'WHITEBOARD',
-                    'REPORT_MANAGER',
-                    'MEETING_TABLE',
-                    'STRETCH',
-                    'WINDOW_GAZE',
-                    'LOUNGE_PHONE',
-                    'PHONE_PACE',
-                    'WATER_SNACK',
-                    'COFFEE',
-                    'CHECK_AC',
-                    'TOILET'
-                  ];
+                : (id === 'kira'
+                    ? ['STRETCH', 'WATER_SNACK', 'COFFEE', 'TOILET', 'REPORT_MANAGER']
+                    : [
+                        'CHAT_PEER',
+                        'WHITEBOARD',
+                        'REPORT_MANAGER',
+                        'MEETING_TABLE',
+                        'STRETCH',
+                        'WINDOW_GAZE',
+                        'LOUNGE_PHONE',
+                        'PHONE_PACE',
+                        'WATER_SNACK',
+                        'COFFEE',
+                        'CHECK_AC',
+                        'TOILET'
+                      ]);
               const acak = pilihanAktivitas[Math.floor(Math.random() * pilihanAktivitas.length)];
               const peerAg = agents3D[ag.peerId];
 
@@ -1030,7 +980,7 @@
               if (ag.breakType === 'CHAT_PEER') {
                 buatRuteAman(ag, null, 'CHAT_PEER');
                 const keyPair = `${id}_${ag.peerId}`;
-                const daftarDialog = obrolanSantaiBank[keyPair] || [["💬 Gimana progres drama hari ini?", "💬 Aman lancar, tinggal nunggu slot upload!"]];
+                const daftarDialog = obrolanSantaiBank[keyPair] || [["💬 Gimana progres hari ini?", "💬 Aman lancar sesuai SOP harian!"]];
                 const dialogTerpilih = daftarDialog[Math.floor(Math.random() * daftarDialog.length)];
                 ag.localBubble = `🚶 Menghampiri ${peerAg.id.charAt(0).toUpperCase() + peerAg.id.slice(1)}...`;
                 ag.chatPartner = peerAg;
@@ -1056,11 +1006,11 @@
                 ag.localBubble = '📱 Cek tren drama viral di sofa santai...';
               } else if (ag.breakType === 'WHITEBOARD') {
                 buatRuteAman(ag, null, 'WHITEBOARD');
-                ag.localBubble = '📊 Mengecek papan ide & jadwal konten...';
+                ag.localBubble = '📊 Mengecek SOP kuota 1 Panjang & 1 Shorts...';
               } else if (ag.breakType === 'PHONE_PACE') {
                 buatRuteAman(ag, null, 'PHONE_PACE');
                 ag.phoneProp.visible = true;
-                ag.localBubble = '📞 Terima telepon koordinasi konten...';
+                ag.localBubble = '📞 Koordinasi riset judul unik...';
               } else if (ag.breakType === 'WATER_SNACK') {
                 buatRuteAman(ag, new THREE.Vector3(5.8, 0, -6.0), 'WATER_SNACK');
                 ag.localBubble = '💧 Mengambil air minum di dispenser...';
@@ -1092,7 +1042,6 @@
           }
         }
 
-        // Deteksi jarak ke pintu toilet (X=9.95, Z=-3.7)
         const distToToiletDoor = Math.hypot(ag.root.position.x - 9.95, ag.root.position.z - (-3.7));
         if (distToToiletDoor < 1.25 && ag.waypoints.length > 0) {
           pintuToiletHarusBuka = true;
@@ -1101,7 +1050,6 @@
           adaDiDalamToilet = true;
         }
 
-        // Deteksi jarak ke pintu kaca ruang manajer (X=6.8, Z=2.2)
         const distToMgrDoor = Math.hypot(ag.root.position.x - 6.8, ag.root.position.z - 2.2);
         if (distToMgrDoor < 1.25 && ag.waypoints.length > 0) {
           pintuManajerHarusBuka = true;
@@ -1116,7 +1064,7 @@
             const dir = new THREE.Vector3().subVectors(nextPt, ag.root.position).normalize();
             const speed = (ag.breakType === 'PHONE_PACE' && ag.mode === 'BREAK_GO') ? 1.5 : 2.45;
             ag.root.position.addScaledVector(dir, speed * dt);
-            cegahTembusRintangan(ag.root.position, ag);
+            cegahTembusRintangan(ag.root.position);
             ag.root.rotation.y = Math.atan2(dir.x, dir.z);
 
             ag.legL.rotation.x = Math.sin(t * 10) * 0.55;
@@ -1145,14 +1093,14 @@
           } else if (ag.mode === 'HANDOVER_BACK' || ag.mode === 'BREAK_BACK') {
             ag.mode = 'AT_DESK';
             ag.breakType = '';
-            ag.timer = 18 + Math.random() * 25;
+            ag.timer = (id === 'kira') ? (35 + Math.random() * 30) : (18 + Math.random() * 25);
             ag.localBubble = '';
             ag.root.rotation.y = 0;
             ag.armR.rotation.z = 0;
             ag.armL.rotation.z = 0;
           } else if (ag.mode === 'BREAK_GO') {
             ag.mode = 'BREAK_STAY';
-            ag.timer = 7.5;
+            ag.timer = 7.0;
 
             if (ag.breakType === 'COFFEE') {
               ag.coffeeCup.visible = true;
@@ -1163,35 +1111,35 @@
               ag.root.rotation.y = Math.PI;
               ag.localBubble = '💧 Minum air segar dulu...';
             } else if (ag.breakType === 'TOILET') {
-              ag.localBubble = '🚻 Di dalam toilet (Pintu & atap tertutup)';
+              ag.localBubble = '🚻 Di dalam toilet';
             } else if (ag.breakType === 'WINDOW_GAZE') {
               ag.root.rotation.y = -Math.PI / 2;
               ag.localBubble = weatherState.is_raining ? '🌧️ Hujan Pontianak bikin adem...' : '🌤️ Suasana luar cerah banget...';
             } else if (ag.breakType === 'WHITEBOARD') {
               ag.root.rotation.y = Math.PI;
-              ag.localBubble = '📊 Menyusun ide judul drama viral...';
+              ag.localBubble = '📊 Mengecek target 1 Panjang & 1 Shorts...';
             } else if (ag.breakType === 'REPORT_MANAGER') {
               ag.root.rotation.y = Math.PI / 2;
-              ag.localBubble = '📂 Laporan performa channel aman Pak Damar!';
+              ag.localBubble = '📂 Laporan interaksi & channel aman Pak Damar!';
             } else if (ag.breakType === 'MEETING_TABLE') {
               ag.root.rotation.y = 0;
-              ag.localBubble = '📝 Merancang alur Shorts berikutnya...';
+              ag.localBubble = '📝 Merancang alur konten besok...';
             } else if (ag.breakType === 'CHECK_AC') {
               ag.root.rotation.y = Math.PI;
               ag.localBubble = '❄️ Suhu ruangan pas 24°C...';
             } else if (ag.breakType === 'LOUNGE_PHONE') {
               ag.root.rotation.y = 0;
               ag.phoneProp.visible = true;
-              ag.localBubble = '📱 Membalas chat & cek analitik YT...';
+              ag.localBubble = '📱 Cek analitik YouTube Studio...';
             } else if (ag.breakType === 'PHONE_PACE') {
               ag.phoneProp.visible = true;
-              ag.localBubble = '📞 Oke siap, langsung kita eksekusi!';
+              ag.localBubble = '📞 Oke siap, lanjut pantau!';
             } else if (ag.breakType === 'STRETCH') {
               ag.root.rotation.y = 0.4;
               ag.localBubble = '🙆 Peregangan tangan & punggung...';
             } else if (ag.breakType === 'SUPERVISE') {
               ag.root.rotation.y = -Math.PI / 2;
-              ag.localBubble = '👀 Semua tim bekerja sesuai jadwal!';
+              ag.localBubble = '👀 Semua tim bekerja sesuai SOP!';
             } else if (ag.breakType === 'CHAT_PEER') {
               ag.localBubble = ag.pendingChatLine;
               if (ag.chatPartner) {
@@ -1214,9 +1162,9 @@
             ag.armL.rotation.z = 0;
             ag.armR.rotation.z = 0;
 
-            if (ag.serverStatus === 'Working') {
-              ag.armL.rotation.x = -Math.PI / 3 + Math.sin(t * 22) * 0.12;
-              ag.armR.rotation.x = -Math.PI / 3 + Math.cos(t * 22) * 0.12;
+            if (ag.serverStatus === 'Working' || id === 'kira') {
+              ag.armL.rotation.x = -Math.PI / 3 + Math.sin(t * 20) * 0.10;
+              ag.armR.rotation.x = -Math.PI / 3 + Math.cos(t * 20) * 0.10;
               ag.screenMat.color.setHex(0xffffff);
               ag.screenMat.emissiveIntensity = 0.85 + Math.sin(t * 8) * 0.12;
             } else {
@@ -1269,7 +1217,7 @@
           el.style.top = `${y}px`;
           const bubbleEl = el.querySelector('.bubble');
           const dotEl = el.querySelector('.dot');
-          const teks = ag.serverStatus === 'Working' ? ag.serverBubble : (ag.localBubble || ag.serverBubble);
+          const teks = ag.localBubble || ag.serverBubble || (id === 'kira' ? 'Siaga 23 Jam • Pantau Komentar' : '');
 
           if (teks) {
             bubbleEl.style.display = 'block';
@@ -1278,8 +1226,8 @@
             bubbleEl.style.display = 'none';
           }
 
-          if (ag.serverStatus === 'Working') dotEl.className = 'dot working';
-          else if (ag.mode.startsWith('BREAK_')) dotEl.className = 'dot break';
+          if (ag.mode.startsWith('BREAK_')) dotEl.className = 'dot break';
+          else if (ag.serverStatus === 'Working' || id === 'kira') dotEl.className = 'dot working';
           else if (ag.serverStatus === 'Monitoring') dotEl.className = 'dot monitoring';
           else dotEl.className = 'dot';
         }
@@ -1327,6 +1275,11 @@
           ? `SHIFT AKTIF 23 JAM (06:00-05:00 WIB)`
           : `ISTIRAHAT KANTOR (05:00-06:00 WIB)`;
 
+        if (state.daily_quota) {
+          document.getElementById('quota-badge').innerText =
+            `🎯 Kuota (${state.daily_quota.date}): Panjang ${state.daily_quota.long_count}/1 • Shorts ${state.daily_quota.shorts_count}/1`;
+        }
+
         document.getElementById('last-sync-text').innerText = state.last_updated
           ? `Sync Shift: ${state.last_updated}`
           : 'Cloud GitHub Aktif';
@@ -1337,21 +1290,22 @@
         for (const [key, info] of Object.entries(state.crew)) {
           if (isOfficeOpenNow) picuEstafetKerja(key, info.status);
           const ag = agents3D[key];
+          const statusEfektif = (key === 'kira' && isOfficeOpenNow) ? 'Working' : (isOfficeOpenNow ? info.status : 'Off-Duty');
           if (ag) {
             ag.root.visible = isOfficeOpenNow;
-            ag.serverStatus = isOfficeOpenNow ? info.status : 'Off-Duty';
+            ag.serverStatus = statusEfektif;
             ag.serverBubble = isOfficeOpenNow ? info.bubble : '';
           }
           const elLabel = document.getElementById(`label-${key}`);
           if (elLabel) elLabel.style.display = isOfficeOpenNow ? 'flex' : 'none';
 
           const statusTampil = isOfficeOpenNow
-            ? (info.status === 'Working' ? info.bubble : (ag && ag.localBubble ? ag.localBubble : (info.bubble || 'Standby di meja')))
+            ? (ag && ag.localBubble ? ag.localBubble : (info.bubble || (key === 'kira' ? 'Siaga 23 Jam memantau komentar' : 'Standby di meja')))
             : 'Istirahat Sistem (05:00 - 06:00 WIB)';
 
           crewList.innerHTML += `
             <div class="crew-card">
-              <div class="crew-header"><span>${info.name}</span><span style="color:${isOfficeOpenNow ? '#3fb950' : '#f85149'}">${isOfficeOpenNow ? info.status : 'Off-Duty'}</span></div>
+              <div class="crew-header"><span>${info.name}</span><span style="color:${isOfficeOpenNow ? '#3fb950' : '#f85149'}">${statusEfektif}</span></div>
               <div class="crew-role">${info.role} • ${info.division}</div>
               <div class="crew-status">${statusTampil}</div>
             </div>
