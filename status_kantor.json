@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 10:24:43 WIB",
+  "last_updated": "2026-11-29 10:24:47 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -70,6 +70,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=4VE8fySnLgU"
   },
   "logs": [
+    "[10:24:47 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Forced to be Helen of Troy: Full Drama...'",
+    "[10:24:45 WIB] Raka mengaudit kandidat #1 (1 jam 18 mnt): 'Forced to be Helen of Troy: Full Drama...'",
     "[10:24:43 WIB] Nara mengunci 5 kandidat drama AI China/Barat (Engagement tertinggi) & menyerahkan ke Raka.",
     "[10:24:43 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #7: 'ai short drama full movie'...",
     "[10:24:42 WIB] Nara memindai drama China & Barat AI (EPISODE/KOMPILASI PANJANG (4 mnt - 3 JAM)) #6: 'western realistic ai movie full'...",
@@ -97,9 +99,7 @@
     "[09:02:02 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[09:02:00 WIB] Sari menerbitkan Drama AI Panjang (Video Reguler 4-35 menit): https://www.youtube.com/watch?v=7yvqM9YLRNw [Aman & Publik]",
     "[09:01:52 WIB] Sari sedang mengunggah ke YouTube (Drama AI Panjang (Video Reguler 4-35 menit))...",
-    "[09:01:28 WIB] Raka mengunduh & menyusun Sub Indo untuk '\"J'ai vu des bébés morts\" : cette médeci...'",
-    "[09:01:26 WIB] Raka mengaudit hak cipta kandidat #1: '\"J'ai vu des bébés morts\" : cette médecin ...'",
-    "[09:01:25 WIB] Nara mengunci 11 kandidat Drama AI Panjang (Video Reguler 4-35 menit) dan menyerahkan ke Raka."
+    "[09:01:28 WIB] Raka mengunduh & menyusun Sub Indo untuk '\"J'ai vu des bébés morts\" : cette médeci...'"
   ],
   "crew": {
     "nara": {
@@ -113,8 +113,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Standby",
-      "bubble": "Lolos audit & Sub Indo siap"
+      "status": "Working",
+      "bubble": "Mengunduh kandidat #1 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
