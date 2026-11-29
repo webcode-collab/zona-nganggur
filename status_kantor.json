@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:09:49 WIB",
+  "last_updated": "2026-11-29 20:09:52 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -75,6 +75,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:09:52 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Alpha, You Marked the Wrong Bride | Full...'",
+    "[20:09:51 WIB] Raka mengaudit kandidat #7 (1 jam 13 mnt): 'Alpha, You Marked the Wrong Bride | Full...'",
+    "[20:09:51 WIB] Kandidat #6 dilewati (ERROR: [dailymotion] xap3jka: Not found.), lanjut berikutnya...",
+    "[20:09:50 WIB] Raka mengaudit kandidat #6 (1 jam 35 mnt): 'The Veteran's Promise - Full Episode (EN...'",
+    "[20:09:50 WIB] Kandidat #5 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
     "[20:09:49 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[20:08:47 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Diungkap Rigen, Babe Cabita Meninggal Ak...'",
     "[20:08:46 WIB] Raka mengaudit kandidat #5 (4.7 mnt): 'Diungkap Rigen, Babe Cabita Meninggal Ak...'",
@@ -104,12 +109,7 @@
     "[19:45:33 WIB] Damar mengirim laporan operasional & audit keamanan ke HP Bos.",
     "[19:45:32 WIB] Kandidat #10 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
     "[19:45:30 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
-    "[19:43:17 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Undead and Overpowered | Full Series | S...'",
-    "[19:43:16 WIB] Raka mengaudit kandidat #10 (1 jam 37 mnt): 'Undead and Overpowered | Full Series | S...'",
-    "[19:43:16 WIB] Kandidat #9 dilewati (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they m), lanjut berikutnya...",
-    "[19:43:15 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
-    "[19:41:27 WIB] Raka mengunduh & menyusun Sub Indo untuk '[ALL EPISODES] Found In The Snow The Bil...'",
-    "[19:41:26 WIB] Raka mengaudit kandidat #9 (1 jam 24 mnt): '[ALL EPISODES] Found In The Snow The Bil...'"
+    "[19:43:17 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Undead and Overpowered | Full Series | S...'"
   ],
   "crew": {
     "nara": {
@@ -123,8 +123,8 @@
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
-      "status": "Standby",
-      "bubble": "Lolos audit & Sub Indo siap"
+      "status": "Working",
+      "bubble": "Mengunduh kandidat #7 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
