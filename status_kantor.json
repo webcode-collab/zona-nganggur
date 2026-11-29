@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-29 20:08:10 WIB",
+  "last_updated": "2026-11-29 20:08:18 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -23,51 +23,51 @@
       "id": "Wzgjug1foF0",
       "title": "Billionaire Reincarnation: Once Mocked for Faking Wealth, Now the King of Investment! #cdrama",
       "url": "https://www.youtube.com/watch?v=Wzgjug1foF0",
-      "views": 1653932,
+      "views": 1654092,
       "duration": 5282,
       "is_short": false,
-      "engagement_score": 1653932,
-      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,653,932 views)"
+      "engagement_score": 1654092,
+      "dub_type": "Micro-Drama (1 jam 28 mnt • 1,654,092 views)"
+    },
+    {
+      "id": "R5RMXzwXWbk",
+      "title": "Dulu Aku Ayah Miskin! Kini Aku Jadi Miliarder untuk Membalas Jasa Wanita yang Menolong Putriku!",
+      "url": "https://www.youtube.com/watch?v=R5RMXzwXWbk",
+      "views": 516630,
+      "duration": 8114,
+      "is_short": false,
+      "engagement_score": 516630,
+      "dub_type": "Micro-Drama (2 jam 15 mnt • 516,630 views)"
     },
     {
       "id": "5jV3TRwXBZ4",
       "title": "SANG PERINTIS MILIARDER S3 Dubbing INDO FULL EPISODE.",
       "url": "https://www.youtube.com/watch?v=5jV3TRwXBZ4",
-      "views": 512376,
+      "views": 512464,
       "duration": 7882,
       "is_short": false,
-      "engagement_score": 512376,
-      "dub_type": "Micro-Drama (2 jam 11 mnt • 512,376 views)"
+      "engagement_score": 512464,
+      "dub_type": "Micro-Drama (2 jam 11 mnt • 512,464 views)"
     },
     {
-      "id": "dm_xbt85ta",
-      "title": "Sold to the Alpha Who Swore to Kill Me (Full Episodes) - Short Drama",
-      "url": "https://www.dailymotion.com/video/xbt85ta",
-      "views": 96451,
-      "duration": 3670,
+      "id": "dm_xahcapa",
+      "title": "Taste Me Sylvia and Elena - Full Movie | HD Short Drama Series",
+      "url": "https://www.dailymotion.com/video/xahcapa",
+      "views": 75253,
+      "duration": 4053,
       "is_short": false,
-      "engagement_score": 124355,
-      "dub_type": "Micro-Drama (1 jam 1 mnt • 96,451 views)"
+      "engagement_score": 77975,
+      "dub_type": "Micro-Drama (1 jam 7 mnt • 75,253 views)"
     },
     {
-      "id": "dm_xb3lcfi",
-      "title": "i spoke baby dragon and won everyone over_full ep",
-      "url": "https://www.dailymotion.com/video/xb3lcfi",
-      "views": 105079,
-      "duration": 1565,
+      "id": "dm_x8wjpq2",
+      "title": "Diungkap Rigen, Babe Cabita Meninggal Akibat Leukimia",
+      "url": "https://www.dailymotion.com/video/x8wjpq2",
+      "views": 57175,
+      "duration": 279,
       "is_short": false,
-      "engagement_score": 111826,
-      "dub_type": "Micro-Drama (26.1 mnt • 105,079 views)"
-    },
-    {
-      "id": "dm_xay92xe",
-      "title": "when housewives turn deadly_full drama #SacredHeart",
-      "url": "https://www.dailymotion.com/video/xay92xe",
-      "views": 89314,
-      "duration": 6514,
-      "is_short": false,
-      "engagement_score": 94171,
-      "dub_type": "Micro-Drama (1 jam 48 mnt • 89,314 views)"
+      "engagement_score": 57471,
+      "dub_type": "Micro-Drama (4.7 mnt • 57,175 views)"
     }
   ],
   "latest_seo": {
@@ -75,6 +75,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[20:08:18 WIB] Nara mengunci 20 kandidat baru & menyerahkan ke Raka.",
+    "[20:08:13 WIB] Nara mencari kandidat unik (DRAMA PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[20:08:10 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[19:53:49 WIB] Raka mengunduh & menyusun Sub Indo untuk 'Sold to the Alpha Who Swore to Kill Me (...'",
     "[19:53:47 WIB] Raka mengaudit kandidat #3 (1 jam 1 mnt): 'Sold to the Alpha Who Swore to Kill Me (...'",
@@ -113,7 +115,7 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Standby",
-      "bubble": "Mengunci 23 kandidat Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Mengunci 20 kandidat unik Drama Panjang (4 menit - 3 Jam)"
     },
     "raka": {
       "name": "Raka",
@@ -141,7 +143,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Mengawasi produksi kuota harian: Drama Panjang (4 menit - 3 Jam)"
     }
   },
   "published_history": [
@@ -185,7 +187,23 @@
     "zG7XJwIYeg4",
     "ZRTXPP4XS4M"
   ],
-  "uploaded_titles": [],
+  "uploaded_titles": [
+    "WAVEBORN | Episode 3: The Survivor | Cinematic AI Micro Drama | Drama Pendek Sub Indo",
+    "\"J'ai vu des bébés morts\" : cette médecin partie à Gaza témoig | Drama Pendek Full Episode Sub Indo",
+    "My Mafia Fiancé Forgot Our Love - Full Drama English Subtitles | Drama Pendek Full Episode Sub Indo",
+    "Forced to be Helen of Troy: Full Drama | Drama Pendek Full Sub Indo",
+    "The Titans Comeback Lewat Single \"Tak Ada Rasa\" | Drama Pendek Full Sub Indo",
+    "Sold to the Alpha Who Swore to Kill Me (Full Episodes) - Short | Drama Pendek Full Sub Indo",
+    "Menteri Keuangan Purbaya dicopot??!! Ada Apa??? #viral",
+    "Ditanya Nyesal Ikut Pilpres 2024, Anies: Nyesal Enggak gak Milih Kemarin? #aniesbaswedan #prabowo",
+    "KDM: Ketika dia difitnah, dia memilih diam #kdm #prabowo",
+    "VIRALLL!! OKNUM KEPALA SEKOLAH DAN GURU TEREKAM CCTV #viral",
+    "ANIS : TIDAK SETUJU RUU PERAMAPSAN, KALAU..",
+    "yuk belajar menghitung #kids #viral #foryou",
+    "this modern house by @boxabl can literally fold up and ship anywhere! #Boxabl #Casita",
+    "motivasi",
+    "indonesian happy song for kids #song #shorts"
+  ],
   "daily_quota": {
     "date": "2026-11-29",
     "long_count": 0,
