@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 09:41:10 WIB",
+  "last_updated": "2026-11-30 09:41:41 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -22,59 +22,54 @@
   ],
   "watchlist": [
     {
-      "id": "mEVl0NS0vu8",
-      "title": "That's AI (2026) - Short Film",
-      "url": "https://www.youtube.com/watch?v=mEVl0NS0vu8",
-      "views": 6385144,
-      "duration": 125,
-      "is_short": true,
-      "source": "youtube",
-      "engagement_score": 6385144,
-      "dub_type": "Micro-Drama (2.1 mnt • 6,385,144 views)"
+      "id": "qVXG1XlPYcw",
+      "title": "Billionaire Pretended His Card Bounced... His Date Laughed on Camera, Then the Waitress Paid",
+      "url": "https://www.youtube.com/watch?v=qVXG1XlPYcw",
+      "views": 13006940,
+      "duration": 3083,
+      "is_short": false,
+      "engagement_score": 13006940,
+      "dub_type": "Drama Barat/Global AI (51.4 mnt • 13,006,940 views)"
     },
     {
-      "id": "4wFBA9-KyzY",
-      "title": "The Best AI Short Film You'll See Today (Seedance 2.5)",
-      "url": "https://www.youtube.com/watch?v=4wFBA9-KyzY",
-      "views": 153207,
-      "duration": 142,
-      "is_short": true,
-      "source": "youtube",
-      "engagement_score": 214489,
-      "dub_type": "Drama AI (2.4 mnt • 153,207 views)"
+      "id": "KMX8gl_kJcw",
+      "title": "The lazy twin | Full movie ",
+      "url": "https://www.youtube.com/watch?v=KMX8gl_kJcw",
+      "views": 4065863,
+      "duration": 2279,
+      "is_short": false,
+      "engagement_score": 4065863,
+      "dub_type": "Drama Barat/Global AI (38.0 mnt • 4,065,863 views)"
     },
     {
-      "id": "dm_x8wy6oa",
-      "title": "Lama Tak Terdengar Kabarnya, Wika Salim Ceritakan Kondisi Terkini Tukul Arwana Usai Idap Stroke",
-      "url": "https://www.dailymotion.com/video/x8wy6oa",
-      "views": 97794,
-      "duration": 135,
-      "is_short": true,
-      "source": "dailymotion",
-      "engagement_score": 98320,
-      "dub_type": "Micro-Drama (2.2 mnt • 97,794 views)"
+      "id": "PqBWNDtCYGQ",
+      "title": "【ENG DUB | FULL】He Never Knew He Had a Daughter Until She Suddenly Came to His Office！#drama",
+      "url": "https://www.youtube.com/watch?v=PqBWNDtCYGQ",
+      "views": 3942665,
+      "duration": 3437,
+      "is_short": false,
+      "engagement_score": 3942665,
+      "dub_type": "Drama Barat/Global AI (57.3 mnt • 3,942,665 views)"
     },
     {
-      "id": "dm_x91eh6s",
-      "title": "Satu Acara dengan Aaliyah Massaid dan Thariq Halilintar, Fuji Palingkan Muka: Sok Sibuk Sendiri",
-      "url": "https://www.dailymotion.com/video/x91eh6s",
-      "views": 53930,
-      "duration": 129,
-      "is_short": true,
-      "source": "dailymotion",
-      "engagement_score": 54236,
-      "dub_type": "Micro-Drama (2.1 mnt • 53,930 views)"
+      "id": "dORglB-UoHw",
+      "title": "A Homeless Girl Helped a Billionaire's Grandma Walk Again | Full Movie",
+      "url": "https://www.youtube.com/watch?v=dORglB-UoHw",
+      "views": 3876542,
+      "duration": 4486,
+      "is_short": false,
+      "engagement_score": 3876542,
+      "dub_type": "Drama Barat/Global AI (1 jam 14 mnt • 3,876,542 views)"
     },
     {
-      "id": "dm_x8xvl0m",
-      "title": "Polisi Tangkap Adik Kandung Arif Pembunuh Wanita Dalam Koper, Ini Peran Dan Tampangnya",
-      "url": "https://www.dailymotion.com/video/x8xvl0m",
-      "views": 52852,
-      "duration": 114,
-      "is_short": true,
-      "source": "dailymotion",
-      "engagement_score": 53132,
-      "dub_type": "Micro-Drama (1.9 mnt • 52,852 views)"
+      "id": "ffiUowqCdkg",
+      "title": "[ AI MOVIE ] The Alpha King Rejected the Wrong Bride… Now He Can't Let Her Go [PART 1]",
+      "url": "https://www.youtube.com/watch?v=ffiUowqCdkg",
+      "views": 1184137,
+      "duration": 1417,
+      "is_short": false,
+      "engagement_score": 1657791,
+      "dub_type": "Drama Barat/Global AI (23.6 mnt • 1,184,137 views)"
     }
   ],
   "latest_seo": {
@@ -82,6 +77,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[09:41:41 WIB] Rara selesai menganalisis 23 drama AI & menyerahkan ke Riko.",
+    "[09:41:38 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 - 75 mnt)) #4: 'ai generated drama full movie'...",
+    "[09:41:26 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 - 75 mnt)) #3: 'ai short film full movie western drama'...",
+    "[09:41:23 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 - 75 mnt)) #2: 'chinese ai short drama full episode eng sub'...",
+    "[09:41:12 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 - 75 mnt)) #1: 'Sang Perintis Miliarder'...",
     "[09:41:10 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[09:41:10 WIB] ALERT BOS JEM: • SANG PERINTIS MILIARDER S3 Dubbing INDO FULL ... (https://youtu.be/ZQvAA6Fy7Z4) -> Video hilang / Takedown permanen dari YouTube -> Kuota DRAMA PANJANG dikembalikan menjadi 0/1 (siap posting ulang)!",
     "[09:41:10 WIB] ALERT BOS JEM: • The Titans Comeback Lewat Single \"Tak Ada Ras... (https://youtu.be/ZRTXPP4XS4M) -> Video hilang / Takedown permanen dari YouTube",
@@ -111,12 +111,7 @@
     "[09:13:00 WIB] Raka mengaudit HD >=720p kandidat #13 (2.3 mnt): 'Tadinya Mau Ladeni Wartawan, Anang Herma...'",
     "[09:13:00 WIB] Kandidat #12 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
     "[09:12:59 WIB] Raka mengaudit HD >=720p kandidat #12 (2.6 mnt): 'Syok Tak Karuan, Eva Manurung Pingsan da...'",
-    "[09:12:59 WIB] Kandidat #11 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[09:12:58 WIB] Raka mengaudit HD >=720p kandidat #11 (1.8 mnt): 'Masih Bocil, Ameena Putri Aurel Hermansy...'",
-    "[09:12:58 WIB] Kandidat #10 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[09:12:57 WIB] Raka mengaudit HD >=720p kandidat #10 (2.5 mnt): 'Bayari Pernikahan dan Bulan Madu Karyawa...'",
-    "[09:12:57 WIB] Kandidat #9 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[09:12:56 WIB] Raka mengaudit HD >=720p kandidat #9 (2.4 mnt): 'Soraya Rasyid Sebut Tamara Tyasmara Butu...'"
+    "[09:12:59 WIB] Kandidat #11 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -124,7 +119,7 @@
       "role": "AI Drama China & Barat Analyst",
       "division": "Riset & Analisis Tren YouTube",
       "status": "Working",
-      "bubble": "Terus menganalisis drama AI HD (Shorts 0/1)"
+      "bubble": "Menyerahkan 23 kandidat hasil analisis ke Riko"
     },
     "riko": {
       "name": "Riko",
@@ -151,8 +146,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Working",
-      "bubble": "Mengaudit status takedown & blokir video..."
+      "status": "Monitoring",
+      "bubble": "Mengawasi produksi wajib: Drama Panjang (5 - 75 menit)"
     }
   },
   "published_history": [
