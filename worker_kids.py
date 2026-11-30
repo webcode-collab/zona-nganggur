@@ -87,7 +87,11 @@ def update_crew(state, member_id, status, bubble):
         state["crew"][member_id]["bubble"] = bubble
 
 def opsi_ytdlp_anti_bot():
-    opsi = ["--js-runtimes", "node", "--extractor-args", "youtube:player_client=web,mweb"]
+    opsi = [
+        "--js-runtimes", "node",
+        "--remote-components", "ejs:github",
+        "--extractor-args", "youtube:player_client=tv_embedded,web_safari,web"
+    ]
     if YOUTUBE_COOKIES_TXT:
         with open("yt_cookies_lt2.txt", "w", encoding="utf-8") as f:
             f.write(YOUTUBE_COOKIES_TXT)
@@ -305,7 +309,7 @@ def unduh_dan_rakit_hd(kandidat, mode_shorts, state):
             pass
 
     output_template = "temp_lt2_raw.%(ext)s"
-    format_selector = "bestvideo[height>=720][ext=mp4]+bestaudio[ext=m4a]/best[height>=720][ext=mp4]/best[height>=720]"
+    format_selector = "bestvideo[height>=720]+bestaudio/best[height>=720]/bestvideo+bestaudio/best"
 
     cmd = [
         "yt-dlp",
@@ -403,25 +407,33 @@ def main():
     hari_ini = waktu_wib().strftime("%Y-%m-%d")
     jam_sekarang = waktu_wib().hour
 
-    state = muat_json(STATUS_FILE, {
-        "office_open": True,
-        "last_updated": str_wib(),
-        "active_work": 1,
-        "need_backup_link": False,
-        "made_for_kids": MADE_FOR_KIDS,
-        "deleted_judol_count": 0,
-        "daily_quota": {"date": hari_ini, "long_count": 0, "shorts_count": 0},
-        "watchlist": [],
-        "latest_seo": {},
-        "logs": [],
-        "crew": {
-            "nana": {"name": "Nana", "role": "Kids & Family Trend Researcher", "division": "Riset Konten Anak & Keluarga Viral", "status": "Standby", "bubble": "Siap riset konten ramah anak"},
-            "bimo": {"name": "Bimo", "role": "HD Video Assembler & Quality Control", "division": "Unduh & Audit Resolusi HD (>=720p)", "status": "Standby", "bubble": "Siap rakit video HD"},
-            "dina": {"name": "Dina", "role": "Family SEO & Audience Specialist", "division": "Judul Menarik, SEO & Not Made for Kids", "status": "Standby", "bubble": "Siap optimasi SEO"},
-            "indah": {"name": "Indah", "role": "23H Community & Anti-Judol Moderator", "division": "Hapus Judol & Balas Komen (1-5 mnt)", "status": "Working", "bubble": "Siaga 23 jam sapu judol"},
-            "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Pengawasan Drama AI & Zona Anak", "status": "Monitoring", "bubble": "Mengawasi Lantai 2"}
-        }
-    })
+    state = muat_json(STATUS_FILE, {})
+    if not isinstance(state, dict):
+        state = {}
+
+    # Pastikan struktur crew selalu memakai peran Zona Anak (bukan Clipper Game)
+    default_crew = {
+        "nana": {"name": "Nana", "role": "Kids & Family Trend Researcher", "division": "Riset Konten Anak & Keluarga Viral", "status": "Standby", "bubble": "Siap riset konten ramah anak"},
+        "bimo": {"name": "Bimo", "role": "HD Video Assembler & Quality Control", "division": "Unduh & Audit Resolusi HD (>=720p)", "status": "Standby", "bubble": "Siap rakit video HD"},
+        "dina": {"name": "Dina", "role": "Family SEO & Audience Specialist", "division": "Judul Menarik, SEO & Not Made for Kids", "status": "Standby", "bubble": "Siap optimasi SEO"},
+        "indah": {"name": "Indah", "role": "23H Community & Anti-Judol Moderator", "division": "Hapus Judol & Balas Komen (1-5 mnt)", "status": "Working", "bubble": "Siaga 23 jam sapu judol"},
+        "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Pengawasan Drama AI & Zona Anak", "status": "Monitoring", "bubble": "Mengawasi Lantai 2"}
+    }
+    if "crew" not in state or not isinstance(state["crew"], dict):
+        state["crew"] = default_crew
+    else:
+        for k, v in default_crew.items():
+            if k not in state["crew"]:
+                state["crew"][k] = v
+            else:
+                state["crew"][k]["role"] = v["role"]
+                state["crew"][k]["division"] = v["division"]
+
+    state.setdefault("deleted_judol_count", 0)
+    state.setdefault("watchlist", [])
+    state.setdefault("latest_seo", {})
+    state.setdefault("logs", [])
+    state["made_for_kids"] = MADE_FOR_KIDS
 
     # Jam istirahat sistem 05:00 - 06:00 WIB
     if jam_sekarang == 5:
@@ -503,7 +515,6 @@ def main():
                 if os.path.exists(file_video):
                     os.remove(file_video)
 
-    # Bersihkan file cookies sementara sebelum git commit agar tidak ikut ter-push
     if os.path.exists("yt_cookies_lt2.txt"):
         try:
             os.remove("yt_cookies_lt2.txt")
