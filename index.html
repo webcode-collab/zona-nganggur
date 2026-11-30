@@ -100,11 +100,12 @@
       <div id="label-kira" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Kira (Community 23H)</div></div>
       <div id="label-damar" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot monitoring"></span>Damar (Manager)</div></div>
 
-      <div class="command-box">
+     <div class="command-box">
         <div class="cloud-info">
           ☁️ <strong>Target Harian: 1 Drama Panjang (07:00 WIB) + 1 Shorts (15:00 WIB)</strong><br/>
           Anti-Duplikat Ketat • Kira Siaga 23 Jam (06:00 - 05:00 WIB) Membalas Komentar
         </div>
+        <button style="background:#0284c7;" onclick="bantuRakaSignIn()">🔐 Sign-In & Bantu Raka Download</button>
         <button onclick="mulaiKerja()">🚀 Jalankan Shift Manual di GitHub</button>
       </div>
 
@@ -136,6 +137,9 @@
   </div>
 
   <script>
+    function bantuRakaSignIn() {
+      window.open('http://127.0.0.1:8505/proses', 'VerifikasiRaka', 'width=640,height=480');
+    }
     function updateJamWIB() {
       const now = new Date();
       const formatter = new Intl.DateTimeFormat('id-ID', {
