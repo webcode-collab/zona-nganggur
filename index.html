@@ -7,67 +7,93 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #0f1318; color: #e2e8f0; overflow: hidden; display: flex; flex-direction: column; height: 100vh; width: 100vw; }
     
-    .topbar { height: 46px; background: #161b22; border-bottom: 1px solid #2d333b; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 12px; flex-shrink: 0; z-index: 10; }
-    .badges { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .badge { background: #21262d; border: 1px solid #30363d; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+    /* TOPBAR: Satu baris rapi tanpa turun ke kanvas 3D */
+    .topbar {
+      min-height: 44px; background: #161b22; border-bottom: 1px solid #2d333b;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 14px; font-size: 11px; flex-shrink: 0; z-index: 20; gap: 8px;
+    }
+    .badges { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .badges::-webkit-scrollbar { display: none; }
+    .brand-title { font-size: 12px; white-space: nowrap; margin-right: 4px; }
+    .badge { background: #21262d; border: 1px solid #30363d; padding: 3px 8px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
     .badge.green { border-color: #2ea043; color: #3fb950; background: rgba(46, 160, 67, 0.12); }
     .badge.closed { border-color: #da3633; color: #f85149; background: rgba(218, 54, 51, 0.12); }
     .badge.weather { border-color: #0284c7; color: #38bdf8; background: rgba(2, 132, 199, 0.12); }
     .badge.judol { border-color: #e11d48; color: #fb7185; background: rgba(225, 29, 72, 0.12); }
     
-    .live-pill { display: inline-flex; align-items: center; gap: 6px; color: #3fb950; font-weight: 600; }
+    .live-pill { display: inline-flex; align-items: center; gap: 6px; color: #3fb950; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulseLive 1.4s infinite; }
     @keyframes pulseLive { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
 
-    .workspace { display: flex; flex: 1; position: relative; overflow: hidden; width: 100%; }
-    #canvas-container { flex: 1; position: relative; min-width: 0; background: #070b14; }
+    .workspace { display: flex; flex: 1; position: relative; overflow: hidden; width: 100%; min-height: 0; }
+    #canvas-container { flex: 1; position: relative; min-width: 0; background: #070b14; overflow: hidden; }
     
+    /* BALON TEKS 3D: Ringkas & tidak saling menumpuk berlebihan */
     .agent-label {
       position: absolute; transform: translate(-50%, -100%); pointer-events: none;
-      display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 5;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; z-index: 5;
+      transition: opacity 0.2s;
     }
     .bubble {
-      background: #ffffff; color: #0f172a; padding: 5px 11px; border-radius: 8px;
-      font-size: 11px; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,0.45);
-      white-space: nowrap; display: none; border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.95); color: #0f172a; padding: 3px 8px; border-radius: 6px;
+      font-size: 10px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      max-width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      display: none; border: 1px solid #cbd5e1;
     }
     .bubble::after {
-      content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
-      border-width: 5px 5px 0; border-style: solid; border-color: #ffffff transparent transparent;
+      content: ''; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+      border-width: 4px 4px 0; border-style: solid; border-color: rgba(255, 255, 255, 0.95) transparent transparent;
     }
     .nametag {
-      background: rgba(15, 23, 42, 0.9); border: 1px solid #475569; color: #f8fafc;
-      padding: 3px 10px; border-radius: 14px; font-size: 11px; font-weight: 500;
-      display: flex; align-items: center; gap: 6px; backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.88); border: 1px solid #475569; color: #f8fafc;
+      padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;
+      display: flex; align-items: center; gap: 5px; backdrop-filter: blur(4px); white-space: nowrap;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
-    .dot.working { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748b; flex-shrink: 0; }
+    .dot.working { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
     .dot.monitoring { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
     .dot.break { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
 
-    .command-box {
-      position: absolute; bottom: 16px; left: 16px; background: rgba(22, 27, 34, 0.95);
-      border: 1px solid #30363d; padding: 10px 14px; border-radius: 10px; display: flex; gap: 10px; align-items: center;
-      backdrop-filter: blur(8px); z-index: 10; box-shadow: 0 8px 24px rgba(0,0,0,0.5); flex-wrap: wrap;
+    /* TOMBOL KAMERA: Dipindah ke pojok kanan atas kanvas 3D agar tidak bentrok dengan panel bawah */
+    .cam-controls {
+      position: absolute; top: 12px; right: 12px; display: flex; gap: 5px; z-index: 12; flex-wrap: wrap; justify-content: flex-end;
     }
-    .cloud-info { font-size: 11px; color: #8b949e; }
-    button { background: #238636; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; }
+    .cam-btn {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; color: #e2e8f0;
+      padding: 5px 9px; font-size: 11px; border-radius: 6px; backdrop-filter: blur(6px);
+    }
+    .cam-btn:hover { background: #1e293b; border-color: #38bdf8; }
+
+    /* PANEL BAWAH KANVAS 3D: Terbentang rapi dari kiri ke kanan tanpa tabrakan */
+    .command-box {
+      position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(22, 27, 34, 0.92);
+      border: 1px solid #30363d; padding: 8px 12px; border-radius: 10px;
+      display: flex; gap: 10px; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(8px); z-index: 12; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .cloud-info { font-size: 11px; color: #94a3b8; line-height: 1.35; min-width: 0; }
+    .command-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    button { background: #238636; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 11px; white-space: nowrap; }
     button:hover { background: #2ea043; }
 
-    .cam-controls { position: absolute; bottom: 16px; right: 16px; display: flex; gap: 6px; z-index: 10; flex-wrap: wrap; }
-    .cam-btn { background: rgba(22, 27, 34, 0.88); border: 1px solid #30363d; color: #c9d1d9; padding: 6px 10px; font-size: 11px; }
-    .cam-btn:hover { background: #30363d; }
-
-    .right-panel { width: 365px; flex-shrink: 0; background: #161b22; border-left: 1px solid #2d333b; display: flex; flex-direction: column; padding: 14px; overflow-y: auto; z-index: 10; }
-    .panel-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8b949e; margin-bottom: 8px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-    .crew-card { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
-    .crew-header { display: flex; justify-content: space-between; font-weight: 600; font-size: 13px; }
-    .crew-role { font-size: 11px; color: #8b949e; }
+    /* PANEL KANAN: Lebar nyaman & scroll halus sehingga semua kartu + log terbaca jelas */
+    .right-panel {
+      width: 390px; flex-shrink: 0; background: #161b22; border-left: 1px solid #2d333b;
+      display: flex; flex-direction: column; padding: 12px 14px; overflow-y: auto; z-index: 10; gap: 6px;
+    }
+    .panel-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #8b949e;
+      margin-top: 4px; margin-bottom: 4px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+    }
+    .crew-card { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 7px 10px; margin-bottom: 5px; }
+    .crew-header { display: flex; justify-content: space-between; font-weight: 600; font-size: 12.5px; }
+    .crew-role { font-size: 10.5px; color: #8b949e; margin-top: 1px; }
     .crew-status { font-size: 11px; margin-top: 3px; color: #58a6ff; }
     
     /* Box Link Cadangan YT / FB */
     .backup-box {
-      background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 10px; margin-bottom: 10px;
+      background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 9px 10px; margin-bottom: 4px;
       transition: border-color 0.3s, box-shadow 0.3s;
     }
     .backup-box.alert-mode {
@@ -77,21 +103,27 @@
     .backup-row { display: flex; gap: 6px; margin-top: 6px; }
     .backup-input {
       flex: 1; background: #0d1117; border: 1px solid #30363d; color: #f8fafc;
-      padding: 6px 9px; border-radius: 6px; font-size: 11px; outline: none;
+      padding: 6px 9px; border-radius: 6px; font-size: 11px; outline: none; min-width: 0;
     }
     .backup-input:focus { border-color: #38bdf8; }
-    .backup-queue-list { margin-top: 7px; font-size: 11px; color: #94a3b8; max-height: 75px; overflow-y: auto; }
+    .backup-queue-list { margin-top: 6px; font-size: 11px; color: #94a3b8; max-height: 75px; overflow-y: auto; }
     .backup-q-item { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px dashed #2d333b; gap: 6px; }
     .backup-q-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #38bdf8; }
 
-    .watchlist-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px; font-size: 11px; max-height: 120px; overflow-y: auto; margin-bottom: 10px; }
+    .watchlist-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 75px; max-height: 135px; overflow-y: auto; }
     .watch-item { padding: 5px 0; border-bottom: 1px solid #21262d; }
+    .watch-item:last-child { border-bottom: none; }
     .watch-item a { color: #58a6ff; text-decoration: none; font-weight: 600; }
-    .watch-meta { color: #8b949e; font-size: 10px; }
+    .watch-meta { color: #8b949e; font-size: 10px; margin-top: 2px; }
 
-    .log-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px; font-size: 11px; height: 130px; overflow-y: auto; color: #c9d1d9; line-height: 1.4; }
+    .log-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 120px; max-height: 165px; overflow-y: auto; color: #c9d1d9; line-height: 1.45; }
     .log-box div { margin-bottom: 5px; border-bottom: 1px solid #161b22; padding-bottom: 4px; }
     .log-box div:first-child { color: #3fb950; font-weight: 600; }
+
+    .seo-footer-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px;
+      font-size: 11.5px; font-weight: 600; color: #3fb950; line-height: 1.4;
+    }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -100,42 +132,44 @@
 
   <div class="topbar">
     <div class="badges">
-      <span>🏢 <strong>ZONA NGANGGUR — DRAMA AI STUDIO (YT)</strong></span>
-      <span class="badge green" id="crew-active">SHIFT AKTIF 23 JAM (06:00-05:00 WIB)</span>
-      <span class="badge" id="quota-badge">🎯 Kuota Hari Ini: Panjang 0/1 • Shorts 0/1</span>
-      <span class="badge judol" id="judol-badge">🛡️ Judol Dihapus: 0</span>
-      <span class="badge" id="realtime-clock">🕒 Memuat Jam WIB...</span>
-      <span class="badge weather" id="weather-badge">🌧️ Pontianak: 27°C • Memuat Cuaca...</span>
+      <span class="brand-title">🏢 <strong>ZONA NGANGGUR — DRAMA AI STUDIO</strong></span>
+      <span class="badge green" id="crew-active">SHIFT 23 JAM (06:00-05:00 WIB)</span>
+      <span class="badge" id="quota-badge">🎯 Kuota: Panjang 0/1 • Shorts 0/1</span>
+      <span class="badge judol" id="judol-badge">🛡️ Judol: 0</span>
+      <span class="badge" id="realtime-clock">🕒 Memuat WIB...</span>
+      <span class="badge weather" id="weather-badge">🌤️ Pontianak: 31°C</span>
     </div>
     <div class="live-pill">
       <span class="live-dot"></span>
-      <span id="last-sync-text">Menghubungkan Stream Real-Time...</span>
+      <span id="last-sync-text">Sync Shift...</span>
     </div>
   </div>
 
   <div class="workspace">
     <div id="canvas-container">
-      <div id="label-rara" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Rara (AI Drama Analyst)</div></div>
-      <div id="label-riko" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Riko (Copyright & Downloader)</div></div>
-      <div id="label-putri" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Putri (YouTube SEO Expert)</div></div>
-      <div id="label-indah" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Indah (Community & Anti-Judol)</div></div>
-      <div id="label-bos_jem" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot monitoring"></span>Bos Jem (Head & Telegram)</div></div>
+      <div id="label-rara" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Rara</div></div>
+      <div id="label-riko" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Riko</div></div>
+      <div id="label-putri" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Putri</div></div>
+      <div id="label-indah" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Indah</div></div>
+      <div id="label-bos_jem" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot monitoring"></span>Bos Jem</div></div>
+
+      <div class="cam-controls">
+        <button class="cam-btn" onclick="setCameraView('overview')">🎥 Utama</button>
+        <button class="cam-btn" onclick="setCameraView('desks')">💻 Meja Tim</button>
+        <button class="cam-btn" onclick="setCameraView('manager')">👔 Bos Jem</button>
+        <button class="cam-btn" onclick="setCameraView('lounge')">🛋️ Rapat</button>
+        <button class="cam-btn" onclick="setCameraView('outdoor')">🌤️ Luar</button>
+      </div>
 
       <div class="command-box">
         <div class="cloud-info">
           ☁️ <strong>Target Harian: 1 Drama Panjang (5 mnt - 3 jam, HD >=720p) + 1 Shorts (HD >=720p)</strong><br/>
           Rara ➔ Riko (YT/FB HD) ➔ Putri (SEO) ➔ Indah (Hapus Judol & Balas 1–5 Mnt) ➔ Bos Jem
         </div>
-        <button style="background:#0284c7;" onclick="bantuRikoSignIn()">🔐 Sign-In & Bantu Riko Download</button>
-        <button onclick="mulaiKerja()">🚀 Jalankan Shift Manual di GitHub</button>
-      </div>
-
-      <div class="cam-controls">
-        <button class="cam-btn" onclick="setCameraView('overview')">🎥 Utama</button>
-        <button class="cam-btn" onclick="setCameraView('desks')">💻 Meja Tim</button>
-        <button class="cam-btn" onclick="setCameraView('manager')">👔 Ruang Bos Jem</button>
-        <button class="cam-btn" onclick="setCameraView('lounge')">🛋️ Rapat & Santai</button>
-        <button class="cam-btn" onclick="setCameraView('outdoor')">🌧️ Jendela Luar</button>
+        <div class="command-actions">
+          <button style="background:#0284c7;" onclick="bantuRikoSignIn()">🔐 Sign-In & Bantu Riko</button>
+          <button onclick="mulaiKerja()">🚀 Jalankan Shift Manual</button>
+        </div>
       </div>
     </div>
 
@@ -143,7 +177,7 @@
       <div class="panel-title">Tim Produksi & Aktivitas Real-Time</div>
       <div id="crew-list"></div>
 
-      <div class="panel-title" style="margin-top: 6px;">
+      <div class="panel-title">
         <span>🆘 Antrean Link Cadangan (YT / FB)</span>
         <span style="cursor:pointer; color:#38bdf8; font-size:10px;" onclick="aturTokenGitHub()">🔑 Token GH</span>
       </div>
@@ -167,8 +201,8 @@
       </div>
       <div class="log-box" id="activity-log"></div>
 
-      <div class="panel-title" style="margin-top: 8px;">Publikasi YouTube Terakhir</div>
-      <div id="seo-title" style="font-size: 12px; font-weight: 600; color: #3fb950; margin-top: 4px;">Belum ada publikasi pada sesi ini.</div>
+      <div class="panel-title">Publikasi YouTube Terakhir</div>
+      <div class="seo-footer-card" id="seo-title">Belum ada publikasi pada sesi ini.</div>
     </div>
   </div>
 
@@ -177,9 +211,6 @@
       window.open('http://127.0.0.1:8505/proses', 'VerifikasiRiko', 'width=640,height=480');
     }
 
-    // =========================================================================
-    // MANAJEMEN ANTREAN LINK CADANGAN YOUTUBE / FACEBOOK (JALUR B)
-    // =========================================================================
     const GH_OWNER = 'webcode-collab';
     const GH_REPO = 'zona-nganggur';
     const GH_QUEUE_PATH = 'antrean_link.json';
@@ -294,10 +325,8 @@
       const now = new Date();
       const formatter = new Intl.DateTimeFormat('id-ID', {
         timeZone: 'Asia/Pontianak',
-        weekday: 'short',
         day: '2-digit',
         month: 'short',
-        year: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
@@ -955,19 +984,19 @@
         sembunyikanSemuaProp(ag);
         buatRuteAman(ag, null, 'HANDOVER_RIKO');
         ag.folderProp.visible = true;
-        ag.localBubble = '📋 Mengantar analisis drama AI ke Riko...';
+        ag.localBubble = '📋 Mengantar analisis ke Riko...';
       } else if (id === 'riko' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
         ag.mode = 'HANDOVER_GO';
         sembunyikanSemuaProp(ag);
         buatRuteAman(ag, null, 'HANDOVER_PUTRI');
         ag.folderProp.visible = true;
-        ag.localBubble = '🎬 Mengoper video HD & Sub Indo ke Putri...';
+        ag.localBubble = '🎬 Mengoper video HD ke Putri...';
       } else if (statusBaru === 'Working' && id !== 'indah' && ag.mode !== 'AT_DESK' && ag.mode !== 'BREAK_BACK') {
         const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
         ag.mode = 'BREAK_BACK';
         buatRutePulang(ag, dariToilet);
         sembunyikanSemuaProp(ag);
-        ag.localBubble = 'Segera kembali ke meja kerja...';
+        ag.localBubble = 'Kembali ke meja kerja...';
       }
       ag.prevServerStatus = statusBaru;
     }
@@ -985,7 +1014,7 @@
         weatherState = { is_day: isDay, is_raining: isRaining, wind_speed: cur.wind_speed_10m || 5 };
 
         const icon = isRaining ? '🌧️' : (isDay ? '☀️' : '🌙');
-        const cond = isRaining ? 'Hujan Ringan' : (isDay ? 'Cerah Berawan' : 'Malam Berawan');
+        const cond = isRaining ? 'Hujan' : (isDay ? 'Cerah' : 'Malam');
         document.getElementById('weather-badge').innerText = `${icon} Pontianak: ${temp}°C • ${cond}`;
 
         if (isDay) {
@@ -1052,13 +1081,13 @@
           ag.mode = 'BREAK_BACK';
           buatRutePulang(ag, dariToilet);
           sembunyikanSemuaProp(ag);
-          ag.localBubble = 'Jam produksi aktif! Kembali ke meja...';
+          ag.localBubble = 'Jam produksi aktif! Kembali...';
         }
 
         if (id === 'bos_jem' && globalProjectBusy && ag.mode === 'AT_DESK' && Math.sin(t * 0.25) > 0.94) {
           ag.mode = 'SUPERVISE';
           buatRuteAman(ag, null, 'SUPERVISE');
-          ag.localBubble = '👀 Keluar ruang kaca mengawasi produksi...';
+          ag.localBubble = '👀 Mengawasi produksi...';
         }
 
         const bolehAktivitasLuarMeja = (id === 'indah') || (!globalProjectBusy && ag.serverStatus !== 'Working');
@@ -1092,43 +1121,43 @@
               } else if (ag.breakType === 'REPORT_MANAGER') {
                 buatRuteAman(ag, null, 'REPORT_MANAGER');
                 ag.folderProp.visible = true;
-                ag.localBubble = '📂 Masuk ruang kaca melapor ke Bos Jem...';
+                ag.localBubble = '📂 Melapor ke Bos Jem...';
               } else if (ag.breakType === 'MEETING_TABLE') {
                 buatRuteAman(ag, null, 'MEETING_TABLE');
                 ag.folderProp.visible = true;
-                ag.localBubble = '📝 Merapikan catatan di meja rapat...';
+                ag.localBubble = '📝 Catatan meja rapat...';
               } else if (ag.breakType === 'STRETCH') {
                 buatRuteAman(ag, null, 'STRETCH');
-                ag.localBubble = '🙆 Peregangan badan biar gak pegal...';
+                ag.localBubble = '🙆 Peregangan badan...';
               } else if (ag.breakType === 'WINDOW_GAZE') {
                 buatRuteAman(ag, null, 'WINDOW_GAZE');
-                ag.localBubble = weatherState.is_raining ? '🌧️ Melihat hujan di luar jendela...' : '🌤️ Menyegarkan mata lihat pemandangan luar...';
+                ag.localBubble = weatherState.is_raining ? '🌧️ Melihat hujan luar...' : '🌤️ Melihat pemandangan...';
               } else if (ag.breakType === 'LOUNGE_PHONE') {
                 buatRuteAman(ag, null, 'LOUNGE_PHONE');
                 ag.phoneProp.visible = true;
-                ag.localBubble = '📱 Cek tren drama viral di sofa santai...';
+                ag.localBubble = '📱 Cek tren drama viral...';
               } else if (ag.breakType === 'WHITEBOARD') {
                 buatRuteAman(ag, null, 'WHITEBOARD');
-                ag.localBubble = '📊 Mengecek SOP kuota 1 Panjang & 1 Shorts...';
+                ag.localBubble = '📊 Mengecek SOP harian...';
               } else if (ag.breakType === 'PHONE_PACE') {
                 buatRuteAman(ag, null, 'PHONE_PACE');
                 ag.phoneProp.visible = true;
-                ag.localBubble = '📞 Koordinasi riset drama China & Barat...';
+                ag.localBubble = '📞 Koordinasi riset...';
               } else if (ag.breakType === 'WATER_SNACK') {
                 buatRuteAman(ag, new THREE.Vector3(5.8, 0, -6.0), 'WATER_SNACK');
-                ag.localBubble = '💧 Mengambil air minum di dispenser...';
+                ag.localBubble = '💧 Mengambil air minum...';
               } else if (ag.breakType === 'COFFEE') {
                 buatRuteAman(ag, new THREE.Vector3(7.2, 0, -6.0), 'COFFEE');
-                ag.localBubble = '☕ Bikin kopi hangat di pantry...';
+                ag.localBubble = '☕ Bikin kopi di pantry...';
               } else if (ag.breakType === 'CHECK_AC') {
                 buatRuteAman(ag, null, 'CHECK_AC');
-                ag.localBubble = '❄️ Mengecek suhu AC ruangan...';
+                ag.localBubble = '❄️ Cek suhu AC...';
               } else if (ag.breakType === 'SUPERVISE') {
                 buatRuteAman(ag, null, 'SUPERVISE');
-                ag.localBubble = '👀 Berkeliling memantau area produksi...';
+                ag.localBubble = '👀 Memantau area produksi...';
               } else {
                 buatRuteAman(ag, null, 'TOILET');
-                ag.localBubble = '🚻 Ke toilet sebentar...';
+                ag.localBubble = '🚻 Ke toilet...';
               }
             } else if (ag.mode === 'BREAK_STAY' || ag.mode === 'SUPERVISE') {
               const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
@@ -1140,7 +1169,7 @@
               ag.mode = 'BREAK_BACK';
               buatRutePulang(ag, dariToilet);
               sembunyikanSemuaProp(ag);
-              ag.localBubble = 'Kembali ke meja kerja...';
+              ag.localBubble = 'Kembali ke meja...';
             }
           }
         }
@@ -1185,7 +1214,7 @@
             ag.mode = 'HANDOVER_BACK';
             buatRutePulang(ag, false);
             sembunyikanSemuaProp(ag);
-            ag.localBubble = 'Berkas diserahkan! Kembali ke meja...';
+            ag.localBubble = 'Berkas diserahkan!';
           } else if (ag.mode === 'HANDOVER_BACK' || ag.mode === 'BREAK_BACK') {
             ag.mode = 'AT_DESK';
             ag.breakType = '';
@@ -1201,41 +1230,41 @@
             if (ag.breakType === 'COFFEE') {
               ag.coffeeCup.visible = true;
               ag.root.rotation.y = Math.PI;
-              ag.localBubble = '☕ Menikmati kopi hangat...';
+              ag.localBubble = '☕ Menikmati kopi...';
             } else if (ag.breakType === 'WATER_SNACK') {
               ag.bottleProp.visible = true;
               ag.root.rotation.y = Math.PI;
-              ag.localBubble = '💧 Minum air segar dulu...';
+              ag.localBubble = '💧 Minum air segar...';
             } else if (ag.breakType === 'TOILET') {
               ag.localBubble = '🚻 Di dalam toilet';
             } else if (ag.breakType === 'WINDOW_GAZE') {
               ag.root.rotation.y = -Math.PI / 2;
-              ag.localBubble = weatherState.is_raining ? '🌧️ Hujan Pontianak bikin adem...' : '🌤️ Suasana luar cerah banget...';
+              ag.localBubble = weatherState.is_raining ? '🌧️ Hujan Pontianak...' : '🌤️ Suasana luar cerah...';
             } else if (ag.breakType === 'WHITEBOARD') {
               ag.root.rotation.y = Math.PI;
-              ag.localBubble = '📊 Mengecek target 1 Panjang & 1 Shorts HD...';
+              ag.localBubble = '📊 Cek target harian...';
             } else if (ag.breakType === 'REPORT_MANAGER') {
               ag.root.rotation.y = Math.PI / 2;
-              ag.localBubble = '📂 Laporan anti-judol & channel aman Bos Jem!';
+              ag.localBubble = '📂 Laporan aman Bos!';
             } else if (ag.breakType === 'MEETING_TABLE') {
               ag.root.rotation.y = 0;
-              ag.localBubble = '📝 Merancang alur konten besok...';
+              ag.localBubble = '📝 Merancang konten...';
             } else if (ag.breakType === 'CHECK_AC') {
               ag.root.rotation.y = Math.PI;
-              ag.localBubble = '❄️ Suhu ruangan pas 24°C...';
+              ag.localBubble = '❄️ Suhu ruangan 24°C...';
             } else if (ag.breakType === 'LOUNGE_PHONE') {
               ag.root.rotation.y = 0;
               ag.phoneProp.visible = true;
-              ag.localBubble = '📱 Cek analitik YouTube Studio...';
+              ag.localBubble = '📱 Cek analitik YT...';
             } else if (ag.breakType === 'PHONE_PACE') {
               ag.phoneProp.visible = true;
-              ag.localBubble = '📞 Oke siap, lanjut pantau!';
+              ag.localBubble = '📞 Oke siap, lanjut!';
             } else if (ag.breakType === 'STRETCH') {
               ag.root.rotation.y = 0.4;
-              ag.localBubble = '🙆 Peregangan tangan & punggung...';
+              ag.localBubble = '🙆 Peregangan...';
             } else if (ag.breakType === 'SUPERVISE') {
               ag.root.rotation.y = -Math.PI / 2;
-              ag.localBubble = '👀 Semua tim bekerja sesuai SOP!';
+              ag.localBubble = '👀 Semua sesuai SOP!';
             } else if (ag.breakType === 'CHAT_PEER') {
               ag.localBubble = ag.pendingChatLine;
               if (ag.chatPartner) {
@@ -1312,7 +1341,7 @@
           el.style.top = `${y}px`;
           const bubbleEl = el.querySelector('.bubble');
           const dotEl = el.querySelector('.dot');
-          const teks = ag.localBubble || ag.serverBubble || (id === 'indah' ? 'Siaga 23 Jam • Sapu Judol & Balas Komen' : '');
+          const teks = ag.localBubble || ag.serverBubble || (id === 'indah' ? 'Siaga 23 Jam • Anti-Judol' : '');
 
           if (teks) {
             bubbleEl.style.display = 'block';
@@ -1368,7 +1397,6 @@
           : true;
         globalProjectBusy = ((state.active_work === 1) || kuotaBelumTuntas) && isOfficeOpenNow;
 
-        // Sorot kotak link cadangan jika tim butuh bantuan
         const backupBox = document.getElementById('backup-box');
         const backupHint = document.getElementById('backup-hint');
         if (state.need_backup_link) {
@@ -1384,8 +1412,8 @@
         const badgeEl = document.getElementById('crew-active');
         badgeEl.className = isOfficeOpenNow ? 'badge green' : 'badge closed';
         badgeEl.innerText = isOfficeOpenNow
-          ? `SHIFT AKTIF 23 JAM (06:00-05:00 WIB)`
-          : `ISTIRAHAT KANTOR (05:00-06:00 WIB)`;
+          ? `SHIFT 23 JAM (06:00-05:00 WIB)`
+          : `ISTIRAHAT (05:00-06:00 WIB)`;
 
         if (state.daily_quota) {
           document.getElementById('quota-badge').innerText =
@@ -1393,11 +1421,11 @@
         }
 
         const judolTotal = state.deleted_judol_count || 0;
-        document.getElementById('judol-badge').innerText = `🛡️ Judol Dihapus: ${judolTotal}`;
+        document.getElementById('judol-badge').innerText = `🛡️ Judol: ${judolTotal}`;
 
         document.getElementById('last-sync-text').innerText = state.last_updated
-          ? `Sync Shift: ${state.last_updated}`
-          : 'Cloud GitHub Aktif';
+          ? `Sync: ${state.last_updated.split(' ')[1] || state.last_updated} WIB`
+          : 'Cloud Aktif';
 
         const crewList = document.getElementById('crew-list');
         crewList.innerHTML = '';
