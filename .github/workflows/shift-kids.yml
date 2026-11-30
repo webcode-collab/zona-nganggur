@@ -2,7 +2,6 @@ name: Shift Lantai 2 — Zona Anak (23 Jam)
 
 on:
   schedule:
-    # Berjalan otomatis setiap 5 menit (24 jam penuh; jam 05:00-06:00 WIB diatur istirahat di worker_kids.py)
     - cron: '*/5 * * * *'
   workflow_dispatch:
 
@@ -54,9 +53,13 @@ jobs:
           rm -f yt_cookies_lt2.txt temp_lt2_*
           git config --local user.email "action@github.com"
           git config --local user.name "Zona Anak Bot Lt.2"
-          git pull --rebase origin main || true
-          git add status_kids.json antrean_kids.json riwayat_kids.json || true
+          for f in status_kids.json antrean_kids.json riwayat_kids.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
           if ! git diff --staged --quiet; then
             git commit -m "Update status & log Lantai 2 (Zona Anak)"
-            git push origin main
           fi
+          git pull --rebase origin main || true
+          git push origin main
