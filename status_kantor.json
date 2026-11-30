@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 08:16:25 WIB",
+  "last_updated": "2026-11-30 08:23:08 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -82,6 +82,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[08:23:08 WIB] Shift kantor 23 jam aktif (Standar HD >=720p) — Kuota hari ini: Panjang (1/1), Shorts (0/1).",
     "[08:16:25 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
     "[08:16:20 WIB] Kandidat #18 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
     "[08:16:19 WIB] Raka mengaudit HD >=720p kandidat #18 (1.0 mnt): 'STY: Calvin Verdonk Dipastikan Absen Law...'",
@@ -115,8 +116,7 @@
     "[08:16:08 WIB] Raka mengaudit HD >=720p kandidat #4 (2.1 mnt): 'Satu Acara dengan Aaliyah Massaid dan Th...'",
     "[08:16:08 WIB] Kandidat #3 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
     "[08:16:07 WIB] Raka mengaudit HD >=720p kandidat #3 (2.2 mnt): 'Lama Tak Terdengar Kabarnya, Wika Salim ...'",
-    "[08:16:07 WIB] Kandidat #2 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:00 WIB] Raka mengaudit HD >=720p kandidat #2 (2.4 mnt): 'The Best AI Short Film You'll See Today ...'"
+    "[08:16:07 WIB] Kandidat #2 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
