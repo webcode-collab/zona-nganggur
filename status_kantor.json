@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 09:43:14 WIB",
+  "last_updated": "2026-11-30 11:06:47 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -77,6 +77,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[11:06:47 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[09:43:14 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[09:43:09 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[09:43:04 WIB] Riko menganalisis hak cipta kandidat #18 (52.1 mnt): 'No one could cure CEO's 30-year eating d...'",
@@ -110,8 +111,7 @@
     "[09:41:58 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 14 mnt): 'A Homeless Girl Helped a Billionaire's G...'",
     "[09:41:58 WIB] Kandidat #3 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
     "[09:41:52 WIB] Riko menganalisis hak cipta kandidat #3 (57.3 mnt): '【ENG DUB | FULL】He Never Knew He Had a D...'",
-    "[09:41:52 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[09:41:47 WIB] Riko menganalisis hak cipta kandidat #2 (38.0 mnt): 'The lazy twin | Full movie ...'"
+    "[09:41:52 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -146,8 +146,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Panjang 0/1 & Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
