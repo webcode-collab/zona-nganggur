@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 08:15:30 WIB",
+  "last_updated": "2026-11-30 08:15:52 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -22,6 +22,17 @@
   ],
   "watchlist": [
     {
+      "id": "mEVl0NS0vu8",
+      "title": "That's AI (2026) - Short Film",
+      "url": "https://www.youtube.com/watch?v=mEVl0NS0vu8",
+      "views": 6384172,
+      "duration": 125,
+      "is_short": true,
+      "source": "youtube",
+      "engagement_score": 6384172,
+      "dub_type": "Micro-Drama (2.1 mnt • 6,384,172 views)"
+    },
+    {
       "id": "4wFBA9-KyzY",
       "title": "The Best AI Short Film You'll See Today (Seedance 2.5)",
       "url": "https://www.youtube.com/watch?v=4wFBA9-KyzY",
@@ -33,48 +44,37 @@
       "dub_type": "Drama AI (2.4 mnt • 153,207 views)"
     },
     {
-      "id": "dm_x8sopxq",
-      "title": "Soraya Rasyid Sebut Tamara Tyasmara Butuh Kawalan Polisi Setelah Pacarnya Masuk Penjara",
-      "url": "https://www.dailymotion.com/video/x8sopxq",
-      "views": 24399,
-      "duration": 141,
+      "id": "dm_x8wy6oa",
+      "title": "Lama Tak Terdengar Kabarnya, Wika Salim Ceritakan Kondisi Terkini Tukul Arwana Usai Idap Stroke",
+      "url": "https://www.dailymotion.com/video/x8wy6oa",
+      "views": 97794,
+      "duration": 135,
       "is_short": true,
       "source": "dailymotion",
-      "engagement_score": 34326,
-      "dub_type": "Drama AI (2.4 mnt • 24,399 views)"
+      "engagement_score": 98320,
+      "dub_type": "Micro-Drama (2.2 mnt • 97,794 views)"
     },
     {
-      "id": "dm_x8t6ntw",
-      "title": "Atta Halilintar Panen Nyinyiran gegara Beri Ameena Kado Ultah Mobil Mewah",
-      "url": "https://www.dailymotion.com/video/x8t6ntw",
-      "views": 23092,
-      "duration": 119,
+      "id": "dm_x91eh6s",
+      "title": "Satu Acara dengan Aaliyah Massaid dan Thariq Halilintar, Fuji Palingkan Muka: Sok Sibuk Sendiri",
+      "url": "https://www.dailymotion.com/video/x91eh6s",
+      "views": 53930,
+      "duration": 129,
       "is_short": true,
       "source": "dailymotion",
-      "engagement_score": 23206,
-      "dub_type": "Micro-Drama (2.0 mnt • 23,092 views)"
+      "engagement_score": 54236,
+      "dub_type": "Micro-Drama (2.1 mnt • 53,930 views)"
     },
     {
-      "id": "dm_x93axb0",
-      "title": "Ratu Meta Beberkan Perjalanan Hijrah Zaskia Gotik",
-      "url": "https://www.dailymotion.com/video/x93axb0",
-      "views": 21928,
-      "duration": 145,
+      "id": "dm_x8xvl0m",
+      "title": "Polisi Tangkap Adik Kandung Arif Pembunuh Wanita Dalam Koper, Ini Peran Dan Tampangnya",
+      "url": "https://www.dailymotion.com/video/x8xvl0m",
+      "views": 52852,
+      "duration": 114,
       "is_short": true,
       "source": "dailymotion",
-      "engagement_score": 22056,
-      "dub_type": "Micro-Drama (2.4 mnt • 21,928 views)"
-    },
-    {
-      "id": "dm_x8m3rgp",
-      "title": "Mengenaskan! Pasutri di Banyuwangi Ditemukan Tewas, Istri Tergeletak dan Suami Tergantung",
-      "url": "https://www.dailymotion.com/video/x8m3rgp",
-      "views": 20512,
-      "duration": 105,
-      "is_short": true,
-      "source": "dailymotion",
-      "engagement_score": 20594,
-      "dub_type": "Micro-Drama (1.8 mnt • 20,512 views)"
+      "engagement_score": 53132,
+      "dub_type": "Micro-Drama (1.9 mnt • 52,852 views)"
     }
   ],
   "latest_seo": {
@@ -82,6 +82,13 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[08:15:52 WIB] Nara mengunci 18 kandidat baru & menyerahkan ke Raka.",
+    "[08:15:48 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #6: '短剧 霸总'...",
+    "[08:15:45 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #5: 'ai short drama realistic'...",
+    "[08:15:41 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #4: 'short drama vertical episode'...",
+    "[08:15:38 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #3: 'billionaire ceo short drama'...",
+    "[08:15:35 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #2: 'chinese short drama eng sub'...",
+    "[08:15:33 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #1: 'Sang Perintis Miliarder'...",
     "[08:15:30 WIB] Shift kantor 23 jam aktif (Standar HD >=720p) — Kuota hari ini: Panjang (1/1), Shorts (0/1).",
     "[08:13:15 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
     "[08:13:09 WIB] Kandidat #17 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
@@ -109,14 +116,7 @@
     "[08:12:58 WIB] Kandidat #6 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 280p (Wajib HD >= 720p)), lanjut berikutnya...",
     "[08:12:57 WIB] Raka mengaudit HD >=720p kandidat #6 (2.0 mnt): 'Hadir Sidang Perdana, Sexy Goath Ingin C...'",
     "[08:12:57 WIB] Kandidat #5 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:12:56 WIB] Raka mengaudit HD >=720p kandidat #5 (1.8 mnt): 'Mengenaskan! Pasutri di Banyuwangi Ditem...'",
-    "[08:12:56 WIB] Kandidat #4 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:12:55 WIB] Raka mengaudit HD >=720p kandidat #4 (2.4 mnt): 'Ratu Meta Beberkan Perjalanan Hijrah Zas...'",
-    "[08:12:54 WIB] Kandidat #3 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:12:53 WIB] Raka mengaudit HD >=720p kandidat #3 (2.0 mnt): 'Atta Halilintar Panen Nyinyiran gegara B...'",
-    "[08:12:53 WIB] Kandidat #2 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:12:52 WIB] Raka mengaudit HD >=720p kandidat #2 (2.4 mnt): 'Soraya Rasyid Sebut Tamara Tyasmara Butu...'",
-    "[08:12:52 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya..."
+    "[08:12:56 WIB] Raka mengaudit HD >=720p kandidat #5 (1.8 mnt): 'Mengenaskan! Pasutri di Banyuwangi Ditem...'"
   ],
   "crew": {
     "nara": {
@@ -124,7 +124,7 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Working",
-      "bubble": "Terus menyaring kandidat HD >=720p (Shorts 0/1)"
+      "bubble": "Mengawal 18 kandidat unik ke meja Raka"
     },
     "raka": {
       "name": "Raka",
@@ -152,7 +152,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "bubble": "Mengawasi produksi HD >=720p: YouTube Shorts (<3 menit)"
     }
   },
   "published_history": [
