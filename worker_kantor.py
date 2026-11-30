@@ -38,12 +38,12 @@ BLACKLIST_OTT_DAN_ASING = [
 
 DURASI_SHORTS_MIN = 30
 DURASI_SHORTS_MAX = 170
-DURASI_PANJANG_MIN = 240
-DURASI_PANJANG_MAX = 10800  # 3 Jam (180 menit)
+DURASI_PANJANG_MIN = 300   # Minimal 5 menit agar benar-benar video panjang
+DURASI_PANJANG_MAX = 4500  # Maksimal 75 menit agar unduhan HD 720p + Sub Indo cepat & anti-timeout
 
-MIN_VIEWS_PANJANG = 2000
+MIN_VIEWS_PANJANG = 1500
 MIN_VIEWS_SHORTS = 3000
-MIN_RESOLUSI_HD = 720  # Wajib HD 720p atau lebih (720p / 1080p / 4K)
+MIN_RESOLUSI_HD = 720  # Wajib HD 720p atau lebih (720p / 1080p)
 
 
 def waktu_wib():
@@ -112,7 +112,7 @@ def opsi_dasar_ytdlp(cookies_path=None, gunakan_cookies=True):
         "no_warnings": True,
         "nocheckcertificate": True,
         "geo_bypass": True,
-        "socket_timeout": 25,
+        "socket_timeout": 30,
         "retries": 2,
         "js_runtimes": {"deno": {}, "node": {}},
         "remote_components": ["ejs:github"],
@@ -123,7 +123,6 @@ def opsi_dasar_ytdlp(cookies_path=None, gunakan_cookies=True):
 
 
 def cek_resolusi_fisik_ffprobe(video_path):
-    """Membaca dimensi asli file MP4 memakai ffprobe dan memverifikasi >= 720p."""
     cmd = [
         "ffprobe", "-v", "error",
         "-select_streams", "v:0",
@@ -322,7 +321,6 @@ def unduh_video_dengan_fallback(url, video_path, cookies_path):
     """Mengunduh video HANYA dengan kualitas HD 720p atau lebih (720p / 1080p)."""
     is_yt = ("youtube.com" in url) or ("youtu.be" in url)
 
-    # Filter format yt-dlp yang mengizinkan >= 720p baik video horizontal (height>=720) maupun vertikal Shorts (width>=720)
     format_hd_wajib = (
         "bestvideo[height>=720][height<=1080][ext=mp4]+bestaudio[ext=m4a]/"
         "bestvideo[width>=720][width<=1080][ext=mp4]+bestaudio[ext=m4a]/"
@@ -677,7 +675,7 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts, daft
 
     kandidat_yt = []
     kandidat_dm = []
-    label_mode = "SHORTS (<3 mnt)" if mode_shorts else "DRAMA PANJANG (4 mnt - 3 JAM)"
+    label_mode = "SHORTS (<3 mnt)" if mode_shorts else "DRAMA PANJANG (5 - 75 mnt)"
 
     for percobaan, kueri in enumerate(kueri_pencarian[:6], start=1):
         set_staf(state, "nara", "Working", f"Riset HD >=720p ({label_mode}) #{percobaan}...")
@@ -686,14 +684,23 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts, daft
         ydl_opts["skip_download"] = True
         ydl_opts["ignoreerrors"] = True
         ydl_opts["extract_flat"] = "in_playlist"
+        ydl_opts["playlistend"] = 35
+
+        # Jika mencari Video Panjang, paksa URL pencarian YouTube memakai filter durasi panjang:
+        # sp=EgIYAQ%3D%3D (4 - 20 menit) dan sp=EgIYAg%3D%3D (> 20 menit)
+        if mode_shorts:
+            target_search = f"ytsearch35:{kueri}"
+        else:
+            filter_durasi_yt = "EgIYAQ%3D%3D" if percobaan % 2 == 1 else "EgIYAg%3D%3D"
+            target_search = f"https://www.youtube.com/results?search_query={urllib.parse.quote(kueri)}&sp={filter_durasi_yt}"
 
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(f"ytsearch30:{kueri}", download=False)
+            info = ydl.extract_info(target_search, download=False)
             for e in (info or {}).get("entries") or []:
-                if not e or not e.get("id") or e["id"] in state["uploaded_ids"] or e.get("is_live"):
+                if not e or not e.get("id") or len(e["id"]) != 11 or e["id"] in state["uploaded_ids"] or e.get("is_live"):
                     continue
                 dur = e.get("duration") or 0
-                if dur > 0 and not durasi_sesuai_target(dur, mode_shorts):
+                if dur <= 0 or not durasi_sesuai_target(dur, mode_shorts):
                     continue
                 views = e.get("view_count") or 0
                 min_v = MIN_VIEWS_SHORTS if mode_shorts else MIN_VIEWS_PANJANG
@@ -721,7 +728,7 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts, daft
                     "is_short": mode_shorts,
                     "source": "youtube",
                     "engagement_score": eng_score,
-                    "dub_type": f"{label_tipe} ({format_label_durasi(dur) if dur else 'Full'} • {(views or 5000):,} views)"
+                    "dub_type": f"{label_tipe} ({format_label_durasi(dur)} • {(views or 5000):,} views)"
                 })
         if len(kandidat_yt) >= 15:
             break
@@ -771,10 +778,9 @@ def audit_copyright_dan_hd_raka(info_dict, mode_shorts, daftar_judul_lama):
         return False, "Masuk daftar blokir OTT/bahasa asing"
 
     dur_asli = info_dict.get("duration") or 0
-    if dur_asli > 0 and not durasi_sesuai_target(dur_asli, mode_shorts):
+    if dur_asli <= 0 or not durasi_sesuai_target(dur_asli, mode_shorts):
         return False, f"Durasi ({format_label_durasi(dur_asli)}) di luar batas"
 
-    # Pemeriksaan ketat resolusi minimal HD 720p dari daftar format stream
     formats = info_dict.get("formats") or []
     resolusi_maks_terpendek = 0
     for fmt in formats:
@@ -859,6 +865,7 @@ def jalankan_shift_kantor():
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
     is_manual = (event_name == "workflow_dispatch")
 
+    # Prioritas utama: tuntaskan 1 Video Panjang dulu selama long_count < 1, baru Shorts
     perlu_panjang = (quota["long_count"] < 1) and (jam >= 7 or jam < 5 or is_manual)
     perlu_shorts = (not perlu_panjang) and (quota["shorts_count"] < 1) and (jam >= 15 or jam < 5 or is_manual)
 
@@ -870,7 +877,7 @@ def jalankan_shift_kantor():
     if perlu_panjang or perlu_shorts:
         mode_shorts = perlu_shorts
         target_kw = os.environ.get("TARGET_KEYWORD", "").strip()
-        jenis_tayangan = "YouTube Shorts (<3 menit)" if mode_shorts else "Drama Panjang (4 menit - 3 Jam)"
+        jenis_tayangan = "YouTube Shorts (<3 menit)" if mode_shorts else "Drama Panjang (5 - 75 menit)"
 
         set_staf(state, "damar", "Monitoring", f"Mengawasi produksi HD >=720p: {jenis_tayangan}")
         kandidat = riset_drama_ai_nara(state, target_kw, cookies_path, mode_shorts, daftar_judul_lama)
