@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 12:18:52 WIB",
+  "last_updated": "2026-11-30 12:18:55 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -77,6 +77,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[12:18:54 WIB] Indah MENGHAPUS komentar judol dari '@BangRevizzYT-f6i': 'Kunjungi situs maxwin, super win dan gacorrr...'",
     "[12:18:50 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[12:18:49 WIB] Link cadangan gagal diproses (ERROR: [youtube] zXv8IjCXj4U: Sign in to confirm you’re not a bot. This helps protect our ), cek antrean berikutnya...",
     "[12:18:43 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
@@ -110,8 +111,7 @@
     "[12:17:16 WIB] Kandidat #6 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[12:17:11 WIB] Riko menganalisis hak cipta kandidat #6 (45.2 mnt): 'Bridge Collapsed, He Let Me Go for His M...'",
     "[12:17:11 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[12:17:08 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 46 mnt): '[ENG SUB] Contract Marriage to the CEO… ...'",
-    "[12:17:08 WIB] Kandidat #4 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya..."
+    "[12:17:08 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 46 mnt): '[ENG SUB] Contract Marriage to the CEO… ...'"
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "23H Community & Anti-Judol Moderator",
       "division": "Moderasi Judol & Balas Komen (1-5 mnt)",
       "status": "Working",
-      "bubble": "Siaga 23 jam: Menyaring judol & cek jeda komen 1-5 mnt..."
+      "bubble": "Siaga 23 Jam • Hapus 1 judol, balas 0 komen"
     },
     "bos_jem": {
       "name": "Bos Jem",
@@ -229,7 +229,7 @@
     "long_count": 0,
     "shorts_count": 0
   },
-  "deleted_judol_count": 0,
+  "deleted_judol_count": 1,
   "alerted_videos": [
     "7yvqM9YLRNw",
     "zG7XJwIYeg4",
