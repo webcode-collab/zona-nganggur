@@ -66,7 +66,6 @@
     .crew-card .c-role { font-size: 0.72rem; color: #38bdf8; margin-bottom: 5px; }
     .crew-card .c-bubble { font-size: 0.76rem; color: #94a3b8; line-height: 1.35; }
   </style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 
@@ -92,11 +91,11 @@
       <button class="cam-btn" onclick="setCameraView('bos')">👔 Ruang Bos Jem</button>
     </div>
 
-    <div id="label-rara" class="agent-label"><div class="bubble">Menganalisis drama AI...</div><div class="nametag"><span class="dot working"></span>Rara (AI Drama Analyst)</div></div>
-    <div id="label-riko" class="agent-label"><div class="bubble">Audit hak cipta & ytdown.to</div><div class="nametag"><span class="dot working"></span>Riko (Copyright & ytdown.to)</div></div>
-    <div id="label-putri" class="agent-label"><div class="bubble">Menyiapkan SEO YouTube</div><div class="nametag"><span class="dot working"></span>Putri (YouTube SEO Expert)</div></div>
-    <div id="label-indah" class="agent-label"><div class="bubble">Siaga judol & komen 1-5 mnt</div><div class="nametag"><span class="dot working"></span>Indah (Community & Anti-Judol)</div></div>
-    <div id="label-bos_jem" class="agent-label"><div class="bubble">Mengawasi tim & Telegram</div><div class="nametag"><span class="dot monitoring"></span>Bos Jem (Head & Telegram)</div></div>
+    <div id="label-rara" class="agent-label" style="left:28%; top:42%;"><div class="bubble">Menganalisis drama AI...</div><div class="nametag"><span class="dot working"></span>Rara (AI Drama Analyst)</div></div>
+    <div id="label-riko" class="agent-label" style="left:42%; top:42%;"><div class="bubble">Audit hak cipta & ytdown.to</div><div class="nametag"><span class="dot working"></span>Riko (Copyright & ytdown.to)</div></div>
+    <div id="label-putri" class="agent-label" style="left:28%; top:64%;"><div class="bubble">Menyiapkan SEO YouTube</div><div class="nametag"><span class="dot working"></span>Putri (YouTube SEO Expert)</div></div>
+    <div id="label-indah" class="agent-label" style="left:42%; top:64%;"><div class="bubble">Siaga judol & komen 1-5 mnt</div><div class="nametag"><span class="dot working"></span>Indah (Community & Anti-Judol)</div></div>
+    <div id="label-bos_jem" class="agent-label" style="left:76%; top:58%;"><div class="bubble">Mengawasi tim & Telegram</div><div class="nametag"><span class="dot monitoring"></span>Bos Jem (Head & Telegram)</div></div>
   </div>
 
   <div class="dashboard">
@@ -157,13 +156,15 @@
     </div>
   </div>
 
+  <!-- SKRIP UTAMA: JAM WIB, KENDALI TOMBOL, & SINKRONISASI DATA LIVE -->
   <script>
     const REPO_OWNER = 'webcode-collab';
     const REPO_NAME = 'zona-nganggur';
     const WORKFLOW_FILE = 'shift_kantor.yml';
     const STATUS_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/status_kantor.json`;
+    const agents3D = {};
 
-    // 1. Jam WIB Real-Time (Independen agar tidak pernah terhenti)
+    // Jam WIB Real-Time
     function updateJamWIB() {
       const now = new Date();
       const wibTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
@@ -173,7 +174,6 @@
     setInterval(updateJamWIB, 1000);
     updateJamWIB();
 
-    // 2. Pencarian Otomatis Token Lama di Browser agar tidak perlu input ulang
     function ambilTokenTersimpan() {
       const kandidatKeys = ['gh_pat_zona', 'gh_token', 'github_token', 'ghp_token', 'zona_gh_token', 'pat', 'token'];
       for (const k of kandidatKeys) {
@@ -207,8 +207,8 @@
       let token = ambilTokenTersimpan();
       if (!token) {
         const tanya = confirm(
-          'Token GitHub belum tersimpan di versi halaman baru ini.\n\n' +
-          '• Klik OK untuk menempel Token GitHub (1x saja, selanjutnya otomatis).\n' +
+          'Token GitHub belum tersimpan di browser ini.\n\n' +
+          '• Klik OK untuk menempel Token GitHub (1x saja).\n' +
           '• Klik Cancel untuk langsung membuka halaman Run Workflow di GitHub tanpa perlu token.'
         );
         if (!tanya) {
@@ -242,61 +242,160 @@
       }
     }
 
-    // =========================================================
-    // 3. STUDIO KANTOR 3D HIDUP & SMOOTH (100% BEBAS BLOKIR CDN)
-    // =========================================================
-    const container = document.getElementById('canvas-container');
-    const agents3D = {};
-    let camera, scene, renderer;
+    async function syncState() {
+      try {
+        const res = await fetch(`${STATUS_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const state = await res.json();
 
-    // Variabel Kamera Orbit Halus Bawaan (Mouse Drag + Scroll Zoom)
-    let camYaw = 0.0;
-    let camPitch = 0.56;
-    let camDist = 23.5;
-    let camTarget = new THREE.Vector3(0, 1.1, -0.5);
-    let desiredYaw = 0.0;
-    let desiredPitch = 0.56;
-    let desiredDist = 23.5;
-    let desiredTarget = new THREE.Vector3(0, 1.1, -0.5);
+        const dotEl = document.getElementById('office-dot');
+        const statusTxt = document.getElementById('office-status-text');
+        if (state.office_open) {
+          dotEl.className = 'status-dot';
+          statusTxt.textContent = 'Kantor AI Zona Nganggur — Operasional 23 Jam Aktif';
+        } else {
+          dotEl.className = 'status-dot closed';
+          statusTxt.textContent = 'Kantor AI Istirahat (05:00 - 06:00 WIB)';
+        }
+        document.getElementById('last-sync-text').textContent = `Update terakhir: ${state.last_updated || '-'}`;
 
-    function setCameraView(mode) {
-      if (mode === 'overview') {
-        desiredYaw = 0.0;
-        desiredPitch = 0.56;
-        desiredDist = 23.5;
-        desiredTarget.set(0, 1.1, -0.5);
-      } else if (mode === 'production') {
-        desiredYaw = -0.18;
-        desiredPitch = 0.52;
-        desiredDist = 14.5;
-        desiredTarget.set(-6.4, 1.0, -1.6);
-      } else if (mode === 'bos') {
-        desiredYaw = 0.35;
-        desiredPitch = 0.50;
-        desiredDist = 14.0;
-        desiredTarget.set(8.8, 1.1, 4.2);
+        const q = state.daily_quota || { long_count: 0, shorts_count: 0 };
+        const qLongEl = document.getElementById('quota-long');
+        const qShortsEl = document.getElementById('quota-shorts');
+        qLongEl.textContent = `${q.long_count || 0} / 1`;
+        qLongEl.className = `q-val ${(q.long_count || 0) >= 1 ? 'done' : ''}`;
+        qShortsEl.textContent = `${q.shorts_count || 0} / 1`;
+        qShortsEl.className = `q-val ${(q.shorts_count || 0) >= 1 ? 'done' : ''}`;
+
+        const judolTotal = state.deleted_judol_count || 0;
+        document.getElementById('quota-judol').textContent = judolTotal;
+        document.getElementById('judol-badge').textContent = `${judolTotal} dihapus`;
+
+        const pubBox = document.getElementById('latest-pub-content');
+        if (state.latest_seo && state.latest_seo.youtube_url) {
+          pubBox.innerHTML = `<a href="${state.latest_seo.youtube_url}" target="_blank" rel="noopener" style="color:#38bdf8; font-weight:600; text-decoration:none;">${state.latest_seo.youtube_title} ↗</a>`;
+        }
+
+        const crew = state.crew || {};
+        const crewCardsEl = document.getElementById('crew-cards');
+        crewCardsEl.innerHTML = '';
+
+        ['rara', 'riko', 'putri', 'indah', 'bos_jem'].forEach((id) => {
+          const info = crew[id];
+          if (!info) return;
+
+          const stLower = (info.status || 'Working').toLowerCase().replace(/\s+/g, '-');
+          const labelEl = document.getElementById(`label-${id}`);
+          if (labelEl) {
+            const dot = labelEl.querySelector('.dot');
+            if (dot) dot.className = `dot ${stLower}`;
+            const bEl = labelEl.querySelector('.bubble');
+            if (bEl && (!agents3D[id] || !agents3D[id].localBubble)) {
+              bEl.textContent = info.bubble || '';
+            }
+          }
+
+          if (agents3D[id]) {
+            agents3D[id].serverBubble = info.bubble || '';
+            agents3D[id].prevServerStatus = info.status;
+          }
+
+          const card = document.createElement('div');
+          card.className = 'crew-card';
+          card.innerHTML = `
+            <div class="c-head">
+              <span>${info.name}</span>
+              <span class="pill">${info.status}</span>
+            </div>
+            <div class="c-role">${info.role}</div>
+            <div class="c-bubble">${info.bubble}</div>
+          `;
+          crewCardsEl.appendChild(card);
+        });
+
+        const watchEl = document.getElementById('watchlist-container');
+        if (state.watchlist && state.watchlist.length > 0) {
+          watchEl.innerHTML = state.watchlist.map((item, i) => `
+            <div class="watch-item">
+              <div style="overflow:hidden; text-overflow:ellipsis;">
+                <a href="${item.url}" target="_blank" rel="noopener">#${i + 1} ${item.title}</a>
+                <div style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">${item.dub_type || ''}</div>
+              </div>
+              <span class="pill">Skor: ${(item.engagement_score || 0).toLocaleString()}</span>
+            </div>
+          `).join('');
+        }
+
+        const logEl = document.getElementById('log-list');
+        if (state.logs && state.logs.length > 0) {
+          logEl.innerHTML = state.logs.map((line) => `<li>${line}</li>`).join('');
+        }
+      } catch (e) {
+        console.warn('Sync status_kantor.json:', e);
       }
     }
 
-    function init3DStudio() {
-      if (typeof THREE === 'undefined') {
-        document.getElementById('last-sync-text').textContent = 'Pustaka 3D gagal dimuat, mode panel aktif.';
+    syncState();
+    setInterval(syncState, 15000);
+  </script>
+
+  <!-- SKRIP 3D TERPISAH DENGAN MULTI-FALLBACK CDN -->
+  <script>
+    let desiredYaw = 0.0;
+    let desiredPitch = 0.56;
+    let desiredDist = 23.5;
+    let desiredTargetObj = { x: 0, y: 1.1, z: -0.5 };
+
+    function setCameraView(mode) {
+      if (mode === 'overview') {
+        desiredYaw = 0.0; desiredPitch = 0.56; desiredDist = 23.5;
+        desiredTargetObj = { x: 0, y: 1.1, z: -0.5 };
+      } else if (mode === 'production') {
+        desiredYaw = -0.18; desiredPitch = 0.52; desiredDist = 14.5;
+        desiredTargetObj = { x: -6.4, y: 1.0, z: -1.6 };
+      } else if (mode === 'bos') {
+        desiredYaw = 0.35; desiredPitch = 0.50; desiredDist = 14.0;
+        desiredTargetObj = { x: 8.8, y: 1.1, z: 4.2 };
+      }
+    }
+
+    function muatThreeJS(urls, index) {
+      if (typeof THREE !== 'undefined') {
+        init3DStudio();
         return;
       }
+      if (index >= urls.length) {
+        console.warn('Semua CDN Three.js tidak terjangkau.');
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = urls[index];
+      s.onload = () => init3DStudio();
+      s.onerror = () => muatThreeJS(urls, index + 1);
+      document.head.appendChild(s);
+    }
 
-      scene = new THREE.Scene();
+    function init3DStudio() {
+      if (typeof THREE === 'undefined') return;
+      const container = document.getElementById('canvas-container');
+
+      let camYaw = desiredYaw;
+      let camPitch = desiredPitch;
+      let camDist = desiredDist;
+      const camTarget = new THREE.Vector3(desiredTargetObj.x, desiredTargetObj.y, desiredTargetObj.z);
+
+      const scene = new THREE.Scene();
       scene.fog = new THREE.FogExp2(0x070b14, 0.013);
 
-      camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 140);
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 140);
 
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       container.appendChild(renderer.domElement);
 
-      // Kontrol Putar 360° & Zoom Bawaan (Tanpa OrbitControls eksternal)
       let isDragging = false;
       let prevX = 0;
       let prevY = 0;
@@ -321,8 +420,7 @@
         desiredDist = Math.max(9, Math.min(34, desiredDist + e.deltaY * 0.012));
       }, { passive: false });
 
-      // Pencahayaan Studio
-      const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x0f172a, 0.78);
+      const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x0f172a, 0.8);
       scene.add(hemiLight);
 
       const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
@@ -345,7 +443,6 @@
       studioAmber.position.set(8.5, 5.5, 3);
       scene.add(studioAmber);
 
-      // Lantai & Karpet Zona Kerja
       const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(34, 24),
         new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.65, metalness: 0.15 })
@@ -376,7 +473,6 @@
       gridHelper.position.y = 0.003;
       scene.add(gridHelper);
 
-      // Dinding Belakang & TV Monitoring
       const backWall = new THREE.Mesh(
         new THREE.BoxGeometry(34, 5.4, 0.35),
         new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 })
@@ -399,7 +495,6 @@
       wallTVScreen.position.set(-1.5, 3.1, -10.85);
       scene.add(wallTVScreen);
 
-      // Partisi Kaca Ruang Bos Jem
       const glassMat = new THREE.MeshPhysicalMaterial({
         color: 0x38bdf8, transparent: true, opacity: 0.16, roughness: 0.08, metalness: 0.1
       });
@@ -421,7 +516,6 @@
       topBeamSide.position.set(5.4, 3.6, 5.1);
       scene.add(topBeamSide);
 
-      // Rak Server & LED Berkedip
       const serverRack = new THREE.Mesh(
         new THREE.BoxGeometry(1.7, 3.6, 1.2),
         new THREE.MeshStandardMaterial({ color: 0x020617, metalness: 0.7, roughness: 0.25 })
@@ -441,7 +535,6 @@
         serverLeds.push(led);
       }
 
-      // Pantry, Mesin Kopi & Sofa Lounge
       const pantryCounter = new THREE.Mesh(
         new THREE.BoxGeometry(3.2, 1.0, 1.1),
         new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4 })
@@ -678,7 +771,7 @@
           mode: 'AT_DESK',
           waypoints: [],
           interactTimer: 0,
-          nextIdleActionTimer: 4 + Math.random() * 10,
+          nextIdleActionTimer: 3 + Math.random() * 8,
           prevServerStatus: 'Working',
           serverBubble: '',
           localBubble: '',
@@ -725,7 +818,7 @@
         ag.nextIdleActionTimer -= dt;
         if (ag.nextIdleActionTimer > 0) return;
 
-        ag.nextIdleActionTimer = 14 + Math.random() * 18;
+        ag.nextIdleActionTimer = 12 + Math.random() * 16;
         const acak = Math.random();
 
         if (ag.id === 'bos_jem') {
@@ -774,24 +867,23 @@
         lastFrameTime = now;
         const nowSec = now * 0.001;
 
-        // Interpolasi Kamera Halus
         camYaw = lerpAngle(camYaw, desiredYaw, dt * 6);
         camPitch += (desiredPitch - camPitch) * dt * 6;
         camDist += (desiredDist - camDist) * dt * 6;
-        camTarget.lerp(desiredTarget, dt * 6);
+        camTarget.x += (desiredTargetObj.x - camTarget.x) * dt * 6;
+        camTarget.y += (desiredTargetObj.y - camTarget.y) * dt * 6;
+        camTarget.z += (desiredTargetObj.z - camTarget.z) * dt * 6;
 
         camera.position.x = camTarget.x + camDist * Math.sin(camYaw) * Math.cos(camPitch);
         camera.position.y = camTarget.y + camDist * Math.sin(camPitch);
         camera.position.z = camTarget.z + camDist * Math.cos(camYaw) * Math.cos(camPitch);
         camera.lookAt(camTarget);
 
-        // LED Server & TV Dinding Hidup
         serverLeds.forEach((led, idx) => {
           led.visible = Math.sin(nowSec * 6 + idx * 1.7) > -0.3;
         });
         wallTVScreen.material.emissiveIntensity = 0.48 + Math.sin(nowSec * 2.2) * 0.1;
 
-        // Update Staf 3D
         Object.values(agents3D).forEach((ag, idx) => {
           jalankanAktivitasKantorHidup(ag, dt);
 
@@ -871,7 +963,6 @@
             }
           }
 
-          // Sinkronisasi Posisi Label HTML di atas Kepala Staf
           const el = document.getElementById(`label-${ag.id}`);
           if (el) {
             const pos = ag.group.position.clone();
@@ -900,106 +991,11 @@
       });
     }
 
-    try {
-      init3DStudio();
-    } catch (err3D) {
-      console.error('Error 3D Studio:', err3D);
-    }
-
-    // =========================================================
-    // 4. SINKRONISASI DATA LIVE DARI status_kantor.json
-    // =========================================================
-    async function syncState() {
-      try {
-        const res = await fetch(`${STATUS_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) return;
-        const state = await res.json();
-
-        const dotEl = document.getElementById('office-dot');
-        const statusTxt = document.getElementById('office-status-text');
-        if (state.office_open) {
-          dotEl.className = 'status-dot';
-          statusTxt.textContent = 'Kantor AI Zona Nganggur — Operasional 23 Jam Aktif';
-        } else {
-          dotEl.className = 'status-dot closed';
-          statusTxt.textContent = 'Kantor AI Istirahat (05:00 - 06:00 WIB)';
-        }
-        document.getElementById('last-sync-text').textContent = `Update terakhir: ${state.last_updated || '-'}`;
-
-        const q = state.daily_quota || { long_count: 0, shorts_count: 0 };
-        const qLongEl = document.getElementById('quota-long');
-        const qShortsEl = document.getElementById('quota-shorts');
-        qLongEl.textContent = `${q.long_count || 0} / 1`;
-        qLongEl.className = `q-val ${(q.long_count || 0) >= 1 ? 'done' : ''}`;
-        qShortsEl.textContent = `${q.shorts_count || 0} / 1`;
-        qShortsEl.className = `q-val ${(q.shorts_count || 0) >= 1 ? 'done' : ''}`;
-
-        const judolTotal = state.deleted_judol_count || 0;
-        document.getElementById('quota-judol').textContent = judolTotal;
-        document.getElementById('judol-badge').textContent = `${judolTotal} dihapus`;
-
-        const pubBox = document.getElementById('latest-pub-content');
-        if (state.latest_seo && state.latest_seo.youtube_url) {
-          pubBox.innerHTML = `<a href="${state.latest_seo.youtube_url}" target="_blank" rel="noopener" style="color:#38bdf8; font-weight:600; text-decoration:none;">${state.latest_seo.youtube_title} ↗</a>`;
-        }
-
-        const crew = state.crew || {};
-        const crewCardsEl = document.getElementById('crew-cards');
-        crewCardsEl.innerHTML = '';
-
-        ['rara', 'riko', 'putri', 'indah', 'bos_jem'].forEach((id) => {
-          const info = crew[id];
-          if (!info) return;
-
-          const stLower = (info.status || 'Working').toLowerCase().replace(/\s+/g, '-');
-          const labelEl = document.getElementById(`label-${id}`);
-          if (labelEl) {
-            const dot = labelEl.querySelector('.dot');
-            if (dot) dot.className = `dot ${stLower}`;
-          }
-
-          if (agents3D[id]) {
-            agents3D[id].serverBubble = info.bubble || '';
-            agents3D[id].prevServerStatus = info.status;
-          }
-
-          const card = document.createElement('div');
-          card.className = 'crew-card';
-          card.innerHTML = `
-            <div class="c-head">
-              <span>${info.name}</span>
-              <span class="pill">${info.status}</span>
-            </div>
-            <div class="c-role">${info.role}</div>
-            <div class="c-bubble">${info.bubble}</div>
-          `;
-          crewCardsEl.appendChild(card);
-        });
-
-        const watchEl = document.getElementById('watchlist-container');
-        if (state.watchlist && state.watchlist.length > 0) {
-          watchEl.innerHTML = state.watchlist.map((item, i) => `
-            <div class="watch-item">
-              <div style="overflow:hidden; text-overflow:ellipsis;">
-                <a href="${item.url}" target="_blank" rel="noopener">#${i + 1} ${item.title}</a>
-                <div style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">${item.dub_type || ''}</div>
-              </div>
-              <span class="pill">Skor: ${(item.engagement_score || 0).toLocaleString()}</span>
-            </div>
-          `).join('');
-        }
-
-        const logEl = document.getElementById('log-list');
-        if (state.logs && state.logs.length > 0) {
-          logEl.innerHTML = state.logs.map((line) => `<li>${line}</li>`).join('');
-        }
-      } catch (e) {
-        console.warn('Sync status_kantor.json:', e);
-      }
-    }
-
-    syncState();
-    setInterval(syncState, 15000);
+    muatThreeJS([
+      'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+      'https://unpkg.com/three@0.128.0/build/three.min.js',
+      'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'
+    ], 0);
   </script>
 </body>
 </html>
