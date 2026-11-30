@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 09:24:18 WIB",
+  "last_updated": "2026-11-30 09:41:10 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -82,6 +82,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[09:41:10 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
+    "[09:41:10 WIB] ALERT BOS JEM: • SANG PERINTIS MILIARDER S3 Dubbing INDO FULL ... (https://youtu.be/ZQvAA6Fy7Z4) -> Video hilang / Takedown permanen dari YouTube -> Kuota DRAMA PANJANG dikembalikan menjadi 0/1 (siap posting ulang)!",
+    "[09:41:10 WIB] ALERT BOS JEM: • The Titans Comeback Lewat Single \"Tak Ada Ras... (https://youtu.be/ZRTXPP4XS4M) -> Video hilang / Takedown permanen dari YouTube",
+    "[09:41:10 WIB] ALERT BOS JEM: • Forced to be Helen of Troy: Full Drama | Dram... (https://youtu.be/zG7XJwIYeg4) -> Video hilang / Takedown permanen dari YouTube",
+    "[09:41:10 WIB] ALERT BOS JEM: • \"J'ai vu des bébés morts\" : cette médecin par... (https://youtu.be/7yvqM9YLRNw) -> Video hilang / Takedown permanen dari YouTube",
     "[09:24:18 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[09:24:10 WIB] Rara belum menemukan kandidat baru HD >=720p untuk YouTube Shorts (<3 menit).",
     "[09:24:07 WIB] Rara menganalisis tren YouTube (SHORTS (<3 mnt)) #6: 'AI短剧 霸总'...",
@@ -111,12 +116,7 @@
     "[09:12:58 WIB] Kandidat #10 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
     "[09:12:57 WIB] Raka mengaudit HD >=720p kandidat #10 (2.5 mnt): 'Bayari Pernikahan dan Bulan Madu Karyawa...'",
     "[09:12:57 WIB] Kandidat #9 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[09:12:56 WIB] Raka mengaudit HD >=720p kandidat #9 (2.4 mnt): 'Soraya Rasyid Sebut Tamara Tyasmara Butu...'",
-    "[09:12:56 WIB] Kandidat #8 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[09:12:55 WIB] Raka mengaudit HD >=720p kandidat #8 (2.1 mnt): 'Serasa Nenteng Toyota Avanza, Potret Nia...'",
-    "[09:12:55 WIB] Kandidat #7 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[09:12:54 WIB] Raka mengaudit HD >=720p kandidat #7 (1.9 mnt): 'Anak Putuskan Lepas Hijab, Atalia Prarat...'",
-    "[09:12:54 WIB] Kandidat #6 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya..."
+    "[09:12:56 WIB] Raka mengaudit HD >=720p kandidat #9 (2.4 mnt): 'Soraya Rasyid Sebut Tamara Tyasmara Butu...'"
   ],
   "crew": {
     "rara": {
@@ -151,8 +151,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -167,7 +167,8 @@
       "title": "\"J'ai vu des bébés morts\" : cette médecin partie à Gaza témoig | Drama Pendek Full Episode Sub Indo",
       "format": "Video Panjang",
       "published_at": "2026-11-29 09:01 WIB",
-      "expected_public": true
+      "expected_public": true,
+      "status_takedown": "takedown"
     },
     {
       "yt_id": "4VE8fySnLgU",
@@ -181,14 +182,16 @@
       "title": "Forced to be Helen of Troy: Full Drama | Drama Pendek Full Sub Indo",
       "format": "Video Panjang",
       "published_at": "2026-11-29 10:24 WIB",
-      "expected_public": true
+      "expected_public": true,
+      "status_takedown": "takedown"
     },
     {
       "yt_id": "ZRTXPP4XS4M",
       "title": "The Titans Comeback Lewat Single \"Tak Ada Rasa\" | Drama Pendek Full Sub Indo",
       "format": "Video Panjang",
       "published_at": "2026-11-29 15:12 WIB",
-      "expected_public": true
+      "expected_public": true,
+      "status_takedown": "takedown"
     },
     {
       "yt_id": "ZQvAA6Fy7Z4",
@@ -196,7 +199,9 @@
       "title": "SANG PERINTIS MILIARDER S3 Dubbing INDO FULL EPISODE. | Drama Pendek Full Sub Indo",
       "format": "Video Panjang",
       "published_at": "2026-11-30 07:41 WIB",
-      "expected_public": true
+      "expected_public": true,
+      "status_takedown": "takedown",
+      "quota_refunded": true
     }
   ],
   "blocked_videos": [
@@ -226,8 +231,14 @@
   ],
   "daily_quota": {
     "date": "2026-11-30",
-    "long_count": 1,
+    "long_count": 0,
     "shorts_count": 0
   },
-  "deleted_judol_count": 0
+  "deleted_judol_count": 0,
+  "alerted_videos": [
+    "7yvqM9YLRNw",
+    "zG7XJwIYeg4",
+    "ZRTXPP4XS4M",
+    "ZQvAA6Fy7Z4"
+  ]
 }
