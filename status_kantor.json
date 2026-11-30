@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 19:51:05 WIB",
+  "last_updated": "2026-11-30 19:54:05 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -78,6 +78,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=SqtMc9xzCpE"
   },
   "logs": [
+    "[19:54:05 WIB] Riko menyerahkan video HD (720x1282) & Sub Indo ke Putri!",
+    "[19:51:36 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
+    "[19:51:09 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[19:51:09 WIB] Riko memproses link cadangan Facebook: '1M views · 14K reactions | Judul : The Contra...'",
     "[19:51:05 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
     "[19:51:05 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 206p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[19:51:01 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 3 mnt): '🔥Uncle, you look just like me！#Shorts#Dr...'",
@@ -108,11 +112,7 @@
     "[19:50:11 WIB] Kandidat #5 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
     "[19:50:07 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 22 mnt): 'CEO ex Humiliates Me With Germany Menu——...'",
     "[19:50:06 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[19:50:02 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'",
-    "[19:50:02 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[19:49:57 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 35 mnt): 'After 12 Years, She Caught Her Billionai...'",
-    "[19:49:57 WIB] Kandidat #2 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
-    "[19:49:52 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 58 mnt): 'Reborn, She Dates Her Brother's Rival—Th...'"
+    "[19:50:02 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'"
   ],
   "crew": {
     "rara": {
@@ -127,7 +127,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
