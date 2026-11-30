@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 12:18:08 WIB",
+  "last_updated": "2026-11-30 12:18:49 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -77,6 +77,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[12:18:49 WIB] Link cadangan gagal diproses (ERROR: [youtube] zXv8IjCXj4U: Sign in to confirm you’re not a bot. This helps protect our ), cek antrean berikutnya...",
+    "[12:18:43 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[12:18:13 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
+    "[12:18:13 WIB] Riko memproses link cadangan YouTube: 'SUB INDO - SANG PERINTIS MILIARDER SEASON 3...'",
     "[12:18:08 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
     "[12:18:08 WIB] Kandidat #18 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
     "[12:18:04 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 19 mnt): '💥He Saved His Childhood Friend, Not His ...'",
@@ -107,11 +111,7 @@
     "[12:17:11 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[12:17:08 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 46 mnt): '[ENG SUB] Contract Marriage to the CEO… ...'",
     "[12:17:08 WIB] Kandidat #4 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
-    "[12:17:03 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 22 mnt): 'CEO ex Humiliates Me With Germany Menu——...'",
-    "[12:17:03 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[12:16:59 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'",
-    "[12:16:59 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[12:16:53 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 35 mnt): 'After 12 Years, She Caught Her Billionai...'"
+    "[12:17:03 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 22 mnt): 'CEO ex Humiliates Me With Germany Menu——...'"
   ],
   "crew": {
     "rara": {
@@ -126,7 +126,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
