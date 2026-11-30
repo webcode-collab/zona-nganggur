@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 08:24:18 WIB",
+  "last_updated": "2026-11-30 09:12:38 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -25,12 +25,12 @@
       "id": "mEVl0NS0vu8",
       "title": "That's AI (2026) - Short Film",
       "url": "https://www.youtube.com/watch?v=mEVl0NS0vu8",
-      "views": 6384358,
+      "views": 6385144,
       "duration": 125,
       "is_short": true,
       "source": "youtube",
-      "engagement_score": 6384358,
-      "dub_type": "Micro-Drama (2.1 mnt • 6,384,358 views)"
+      "engagement_score": 6385144,
+      "dub_type": "Micro-Drama (2.1 mnt • 6,385,144 views)"
     },
     {
       "id": "4wFBA9-KyzY",
@@ -44,37 +44,37 @@
       "dub_type": "Drama AI (2.4 mnt • 153,207 views)"
     },
     {
-      "id": "dm_x902gj2",
-      "title": "ECTLS - Pourquoi les pupilles des chats sont-elles verticales ?",
-      "url": "https://www.dailymotion.com/video/x902gj2",
-      "views": 1108776,
-      "duration": 34,
+      "id": "dm_x8wy6oa",
+      "title": "Lama Tak Terdengar Kabarnya, Wika Salim Ceritakan Kondisi Terkini Tukul Arwana Usai Idap Stroke",
+      "url": "https://www.dailymotion.com/video/x8wy6oa",
+      "views": 97794,
+      "duration": 135,
       "is_short": true,
       "source": "dailymotion",
-      "engagement_score": 1114918,
-      "dub_type": "Micro-Drama (0.6 mnt • 1,108,776 views)"
+      "engagement_score": 98320,
+      "dub_type": "Micro-Drama (2.2 mnt • 97,794 views)"
     },
     {
-      "id": "dm_x8zs3ka",
-      "title": "Deux entreprises ont désormais un an pour concevoir le futur avion militaire américain à décollage vertical",
-      "url": "https://www.dailymotion.com/video/x8zs3ka",
-      "views": 721295,
-      "duration": 71,
+      "id": "dm_x91eh6s",
+      "title": "Satu Acara dengan Aaliyah Massaid dan Thariq Halilintar, Fuji Palingkan Muka: Sok Sibuk Sendiri",
+      "url": "https://www.dailymotion.com/video/x91eh6s",
+      "views": 53930,
+      "duration": 129,
       "is_short": true,
       "source": "dailymotion",
-      "engagement_score": 725273,
-      "dub_type": "Micro-Drama (1.2 mnt • 721,295 views)"
+      "engagement_score": 54236,
+      "dub_type": "Micro-Drama (2.1 mnt • 53,930 views)"
     },
     {
-      "id": "dm_x7wuf1q",
-      "title": "10 books written by CEOs of large companies",
-      "url": "https://www.dailymotion.com/video/x7wuf1q",
-      "views": 661320,
-      "duration": 48,
+      "id": "dm_x8xvl0m",
+      "title": "Polisi Tangkap Adik Kandung Arif Pembunuh Wanita Dalam Koper, Ini Peran Dan Tampangnya",
+      "url": "https://www.dailymotion.com/video/x8xvl0m",
+      "views": 52852,
+      "duration": 114,
       "is_short": true,
       "source": "dailymotion",
-      "engagement_score": 662798,
-      "dub_type": "Micro-Drama (0.8 mnt • 661,320 views)"
+      "engagement_score": 53132,
+      "dub_type": "Micro-Drama (1.9 mnt • 52,852 views)"
     }
   ],
   "latest_seo": {
@@ -82,41 +82,41 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
-    "[08:24:18 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
-    "[08:24:11 WIB] Kandidat #13 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 272p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:24:10 WIB] Raka mengaudit HD >=720p kandidat #13 (0.5 mnt): 'Dailymotion vertical demo video...'",
-    "[08:24:10 WIB] Kandidat #12 dilewati (Resolusi fisik file hanya 848x480 (di bawah standar wajib 720p)), lanjut berikutnya...",
-    "[08:24:03 WIB] Raka mengunduh kualitas HD >=720p untuk 'This is the #1 quality that makes a good...'",
-    "[08:24:02 WIB] Raka mengaudit HD >=720p kandidat #12 (1.1 mnt): 'This is the #1 quality that makes a good...'",
-    "[08:24:02 WIB] Kandidat #11 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 480p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:24:01 WIB] Raka mengaudit HD >=720p kandidat #11 (1.8 mnt): 'Marriott’s CEO spoke out about DEI. The ...'",
-    "[08:24:01 WIB] Kandidat #10 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 480p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:24:00 WIB] Raka mengaudit HD >=720p kandidat #10 (2.1 mnt): 'JG Summit CEO Lance Gokongwei Talks Abou...'",
-    "[08:24:00 WIB] Kandidat #9 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:23:59 WIB] Raka mengaudit HD >=720p kandidat #9 (0.7 mnt): 'X CEO defends Elon Musk’s expletive-ridd...'",
-    "[08:23:59 WIB] Kandidat #8 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 272p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:23:58 WIB] Raka mengaudit HD >=720p kandidat #8 (1.1 mnt): 'Les homards, les poulpes et les crabes s...'",
-    "[08:23:58 WIB] Kandidat #7 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 480p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:23:57 WIB] Raka mengaudit HD >=720p kandidat #7 (0.6 mnt): 'Build a Thicker Back: The Ultimate Rows ...'",
-    "[08:23:57 WIB] Kandidat #6 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 480p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:23:56 WIB] Raka mengaudit HD >=720p kandidat #6 (0.7 mnt): 'Tesla Faces 'Terrible' Outlook as Favora...'",
-    "[08:23:56 WIB] Kandidat #5 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 480p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:23:55 WIB] Raka mengaudit HD >=720p kandidat #5 (0.8 mnt): '10 books written by CEOs of large compan...'",
-    "[08:23:55 WIB] Kandidat #4 dilewati (Resolusi fisik file hanya 848x480 (di bawah standar wajib 720p)), lanjut berikutnya...",
-    "[08:23:45 WIB] Raka mengunduh kualitas HD >=720p untuk 'Deux entreprises ont désormais un an pou...'",
-    "[08:23:44 WIB] Raka mengaudit HD >=720p kandidat #4 (1.2 mnt): 'Deux entreprises ont désormais un an pou...'",
-    "[08:23:44 WIB] Kandidat #3 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 272p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:23:43 WIB] Raka mengaudit HD >=720p kandidat #3 (0.6 mnt): 'ECTLS - Pourquoi les pupilles des chats ...'",
-    "[08:23:43 WIB] Kandidat #2 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:23:38 WIB] Raka mengaudit HD >=720p kandidat #2 (2.4 mnt): 'The Best AI Short Film You'll See Today ...'",
-    "[08:23:38 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:23:33 WIB] Raka mengaudit HD >=720p kandidat #1 (2.1 mnt): 'That's AI (2026) - Short Film...'",
-    "[08:23:31 WIB] Nara mengunci 13 kandidat baru & menyerahkan ke Raka.",
-    "[08:23:24 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #6: '短剧 霸总'...",
-    "[08:23:21 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #5: 'ai short drama realistic'...",
-    "[08:23:18 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #4: 'short drama vertical episode'...",
-    "[08:23:15 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #3: 'billionaire ceo short drama'...",
-    "[08:23:13 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #2: 'chinese short drama eng sub'..."
+    "[09:12:38 WIB] Nara mengunci 18 kandidat baru & menyerahkan ke Raka.",
+    "[09:12:34 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #6: '短剧 霸总'...",
+    "[09:12:32 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #5: 'ai short drama realistic'...",
+    "[09:12:29 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #4: 'short drama vertical episode'...",
+    "[09:12:25 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #3: 'billionaire ceo short drama'...",
+    "[09:12:23 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #2: 'chinese short drama eng sub'...",
+    "[09:12:20 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #1: 'Sang Perintis Miliarder'...",
+    "[09:12:20 WIB] ALERT DAMAR: • SANG PERINTIS MILIARDER S3 Dubbing INDO FULL ... (https://youtu.be/ZQvAA6Fy7Z4) -> Video hilang / Takedown permanen dari YouTube",
+    "[09:12:19 WIB] Shift kantor 23 jam aktif (Standar HD >=720p) — Kuota hari ini: Panjang (1/1), Shorts (0/1).",
+    "[08:16:25 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
+    "[08:16:20 WIB] Kandidat #18 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:19 WIB] Raka mengaudit HD >=720p kandidat #18 (1.0 mnt): 'STY: Calvin Verdonk Dipastikan Absen Law...'",
+    "[08:16:19 WIB] Kandidat #17 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:18 WIB] Raka mengaudit HD >=720p kandidat #17 (2.7 mnt): 'Pesan Janggal Pegi Setiawan ke Sang Ibu,...'",
+    "[08:16:18 WIB] Kandidat #16 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:18 WIB] Raka mengaudit HD >=720p kandidat #16 (1.8 mnt): 'Mengenaskan! Pasutri di Banyuwangi Ditem...'",
+    "[08:16:18 WIB] Kandidat #15 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:17 WIB] Raka mengaudit HD >=720p kandidat #15 (2.4 mnt): 'Ratu Meta Beberkan Perjalanan Hijrah Zas...'",
+    "[08:16:17 WIB] Kandidat #14 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:16 WIB] Raka mengaudit HD >=720p kandidat #14 (2.0 mnt): 'Atta Halilintar Panen Nyinyiran gegara B...'",
+    "[08:16:16 WIB] Kandidat #13 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:15 WIB] Raka mengaudit HD >=720p kandidat #13 (2.3 mnt): 'Tadinya Mau Ladeni Wartawan, Anang Herma...'",
+    "[08:16:15 WIB] Kandidat #12 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:14 WIB] Raka mengaudit HD >=720p kandidat #12 (2.6 mnt): 'Syok Tak Karuan, Eva Manurung Pingsan da...'",
+    "[08:16:14 WIB] Kandidat #11 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:14 WIB] Raka mengaudit HD >=720p kandidat #11 (1.8 mnt): 'Masih Bocil, Ameena Putri Aurel Hermansy...'",
+    "[08:16:14 WIB] Kandidat #10 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:13 WIB] Raka mengaudit HD >=720p kandidat #10 (2.5 mnt): 'Bayari Pernikahan dan Bulan Madu Karyawa...'",
+    "[08:16:13 WIB] Kandidat #9 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:12 WIB] Raka mengaudit HD >=720p kandidat #9 (2.4 mnt): 'Soraya Rasyid Sebut Tamara Tyasmara Butu...'",
+    "[08:16:12 WIB] Kandidat #8 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:11 WIB] Raka mengaudit HD >=720p kandidat #8 (2.1 mnt): 'Serasa Nenteng Toyota Avanza, Potret Nia...'",
+    "[08:16:11 WIB] Kandidat #7 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:16:10 WIB] Raka mengaudit HD >=720p kandidat #7 (1.9 mnt): 'Anak Putuskan Lepas Hijab, Atalia Prarat...'",
+    "[08:16:10 WIB] Kandidat #6 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -124,7 +124,7 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Working",
-      "bubble": "Terus menyaring kandidat HD >=720p (Shorts 0/1)"
+      "bubble": "Mengawal 18 kandidat unik ke meja Raka"
     },
     "raka": {
       "name": "Raka",
@@ -152,7 +152,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "bubble": "Mengawasi produksi HD >=720p: YouTube Shorts (<3 menit)"
     }
   },
   "published_history": [
