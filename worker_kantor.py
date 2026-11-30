@@ -43,6 +43,7 @@ DURASI_PANJANG_MAX = 10800  # 3 Jam (180 menit)
 
 MIN_VIEWS_PANJANG = 2000
 MIN_VIEWS_SHORTS = 3000
+MIN_RESOLUSI_HD = 720  # Wajib HD 720p atau lebih (720p / 1080p / 4K)
 
 
 def waktu_wib():
@@ -121,6 +122,28 @@ def opsi_dasar_ytdlp(cookies_path=None, gunakan_cookies=True):
     return opts
 
 
+def cek_resolusi_fisik_ffprobe(video_path):
+    """Membaca dimensi asli file MP4 memakai ffprobe dan memverifikasi >= 720p."""
+    cmd = [
+        "ffprobe", "-v", "error",
+        "-select_streams", "v:0",
+        "-show_entries", "stream=width,height",
+        "-of", "json", video_path
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
+    info = json.loads(res.stdout or "{}")
+    streams = info.get("streams", [])
+    if not streams:
+        raise RuntimeError("Stream video tidak terbaca oleh ffprobe")
+
+    w = int(streams[0].get("width") or 0)
+    h = int(streams[0].get("height") or 0)
+    sisi_pendek = min(w, h)
+    if sisi_pendek < MIN_RESOLUSI_HD:
+        raise RuntimeError(f"Resolusi fisik file hanya {w}x{h} (di bawah standar wajib 720p)")
+    return w, h
+
+
 def load_state():
     hari_ini = waktu_wib().strftime("%Y-%m-%d")
     if os.path.exists(STATE_FILE):
@@ -150,11 +173,11 @@ def load_state():
         "latest_seo": {},
         "logs": [],
         "crew": {
-            "nara": {"name": "Nara", "role": "AI Drama & Copyright Scout", "division": "Riset China & Barat AI", "status": "Working", "bubble": "Berburu kandidat drama AI"},
-            "raka": {"name": "Raka", "role": "Copyright Audit & Batch Sub ID", "division": "Produksi Media AI", "status": "Working", "bubble": "Menyiapkan audit & sub Indo"},
+            "nara": {"name": "Nara", "role": "AI Drama & Copyright Scout", "division": "Riset China & Barat AI", "status": "Working", "bubble": "Berburu kandidat drama AI HD (>=720p)"},
+            "raka": {"name": "Raka", "role": "Copyright Audit & Batch Sub ID", "division": "Produksi Media AI", "status": "Working", "bubble": "Menyiapkan audit HD >=720p & sub Indo"},
             "sari": {"name": "Sari", "role": "YouTube SEO & Shorts Router", "division": "Distribusi & Cek Status", "status": "Working", "bubble": "Menyiapkan slot upload harian"},
             "kira": {"name": "Kira", "role": "23H Community & Claim Specialist", "division": "Siaga Komen 23 Jam", "status": "Working", "bubble": "Siaga 23 jam memantau komentar"},
-            "damar": {"name": "Damar", "role": "Head of Production & Auditor", "division": "Audit Takedown & Kuota Harian", "status": "Monitoring", "bubble": "Mengawasi kualitas & kuota harian"}
+            "damar": {"name": "Damar", "role": "Head of Production & Auditor", "division": "Audit Takedown & Kuota Harian", "status": "Monitoring", "bubble": "Mengawasi kualitas HD >=720p & kuota"}
         }
     }
 
@@ -296,26 +319,37 @@ def buat_subtitel_indo_cepat(video_path, srt_path):
 
 
 def unduh_video_dengan_fallback(url, video_path, cookies_path):
+    """Mengunduh video HANYA dengan kualitas HD 720p atau lebih (720p / 1080p)."""
     is_yt = ("youtube.com" in url) or ("youtu.be" in url)
+
+    # Filter format yt-dlp yang mengizinkan >= 720p baik video horizontal (height>=720) maupun vertikal Shorts (width>=720)
+    format_hd_wajib = (
+        "bestvideo[height>=720][height<=1080][ext=mp4]+bestaudio[ext=m4a]/"
+        "bestvideo[width>=720][width<=1080][ext=mp4]+bestaudio[ext=m4a]/"
+        "bestvideo[height>=720]+bestaudio/"
+        "bestvideo[width>=720]+bestaudio/"
+        "best[height>=720]/best[width>=720]"
+    )
+
     if is_yt:
         percobaan_opsi = [
             {
-                "format": "bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720][ext=mp4]/best[height<=720]/best",
+                "format": format_hd_wajib,
                 "extractor_args": {"youtube": {"player_client": ["web", "mweb"]}},
                 "use_cookies": True,
             },
             {
-                "format": "best[height<=720]/best",
+                "format": format_hd_wajib,
                 "extractor_args": {"youtube": {"player_client": ["tv_embedded", "android_vr"]}},
                 "use_cookies": True,
             },
             {
-                "format": "best[height<=720]/best",
+                "format": format_hd_wajib,
                 "extractor_args": {"youtube": {"player_client": ["tv_embedded", "android_vr"]}},
                 "use_cookies": False,
             },
             {
-                "format": "best[height<=480]/best",
+                "format": format_hd_wajib,
                 "extractor_args": {"youtube": {"player_client": ["ios", "web_safari"]}},
                 "use_cookies": True,
             },
@@ -323,28 +357,30 @@ def unduh_video_dengan_fallback(url, video_path, cookies_path):
     else:
         percobaan_opsi = [
             {
-                "format": "best[height<=720]/best",
+                "format": format_hd_wajib,
                 "extractor_args": {},
                 "use_cookies": False,
             }
         ]
 
-    error_terakhir = "Gagal mengunduh video"
+    error_terakhir = "Tidak tersedia aliran video HD >= 720p"
     for cfg in percobaan_opsi:
         ydl_opts = opsi_dasar_ytdlp(cookies_path=cookies_path, gunakan_cookies=(cfg["use_cookies"] and is_yt))
         ydl_opts["outtmpl"] = video_path
         ydl_opts["merge_output_format"] = "mp4"
-        if cfg["format"]:
-            ydl_opts["format"] = cfg["format"]
+        ydl_opts["format"] = cfg["format"]
         if cfg["extractor_args"]:
             ydl_opts["extractor_args"] = cfg["extractor_args"]
 
         try:
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 ydl.download([url])
-            if os.path.exists(video_path) and os.path.getsize(video_path) > 10000:
-                return
+            if os.path.exists(video_path) and os.path.getsize(video_path) > 50000:
+                w, h = cek_resolusi_fisik_ffprobe(video_path)
+                return w, h
         except Exception as e:
+            if os.path.exists(video_path):
+                os.remove(video_path)
             error_terakhir = str(e).replace("\n", " ")[:110]
 
     raise RuntimeError(error_terakhir)
@@ -644,8 +680,8 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts, daft
     label_mode = "SHORTS (<3 mnt)" if mode_shorts else "DRAMA PANJANG (4 mnt - 3 JAM)"
 
     for percobaan, kueri in enumerate(kueri_pencarian[:6], start=1):
-        set_staf(state, "nara", "Working", f"Riset {label_mode} #{percobaan}...")
-        tambah_log(state, f"Nara mencari kandidat unik ({label_mode}) #{percobaan}: '{kueri}'...")
+        set_staf(state, "nara", "Working", f"Riset HD >=720p ({label_mode}) #{percobaan}...")
+        tambah_log(state, f"Nara mencari kandidat HD >=720p ({label_mode}) #{percobaan}: '{kueri}'...")
         ydl_opts = opsi_dasar_ytdlp(cookies_path=cookies_path, gunakan_cookies=True)
         ydl_opts["skip_download"] = True
         ydl_opts["ignoreerrors"] = True
@@ -714,7 +750,7 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts, daft
     return kandidat_beragam
 
 
-def audit_copyright_raka(info_dict, mode_shorts, daftar_judul_lama):
+def audit_copyright_dan_hd_raka(info_dict, mode_shorts, daftar_judul_lama):
     judul_full = str(info_dict.get("title") or "")
     if apakah_judul_duplikat(judul_full, daftar_judul_lama):
         return False, "Judul sudah pernah di-upload ke channel (Anti-Duplikat)"
@@ -738,11 +774,28 @@ def audit_copyright_raka(info_dict, mode_shorts, daftar_judul_lama):
     if dur_asli > 0 and not durasi_sesuai_target(dur_asli, mode_shorts):
         return False, f"Durasi ({format_label_durasi(dur_asli)}) di luar batas"
 
-    return True, "Lolos audit unik, channel, bahasa & durasi"
+    # Pemeriksaan ketat resolusi minimal HD 720p dari daftar format stream
+    formats = info_dict.get("formats") or []
+    resolusi_maks_terpendek = 0
+    for fmt in formats:
+        w = fmt.get("width") or 0
+        h = fmt.get("height") or 0
+        if w > 0 and h > 0:
+            resolusi_maks_terpendek = max(resolusi_maks_terpendek, min(w, h))
+
+    if resolusi_maks_terpendek == 0:
+        w_top = info_dict.get("width") or 0
+        h_top = info_dict.get("height") or 0
+        if w_top > 0 and h_top > 0:
+            resolusi_maks_terpendek = min(w_top, h_top)
+
+    if resolusi_maks_terpendek > 0 and resolusi_maks_terpendek < MIN_RESOLUSI_HD:
+        return False, f"Resolusi maksimal hanya {resolusi_maks_terpendek}p (Wajib HD >= 720p)"
+
+    return True, f"Lolos audit HD ({resolusi_maks_terpendek or '>=720'}p), unik, bahasa & durasi"
 
 
 def terapkan_status_akhir_tim(state):
-    """Memastikan karyawan TETAP BEKERJA (Working) selama kuota harian 1 Panjang + 1 Shorts belum tuntas."""
     q = state["daily_quota"]
     belum_panjang = q["long_count"] < 1
     belum_shorts = q["shorts_count"] < 1
@@ -757,14 +810,14 @@ def terapkan_status_akhir_tim(state):
         teks_sisa = " & ".join(sisa_str)
 
         state["active_work"] = 1
-        set_staf(state, "nara", "Working", f"Terus menyaring kandidat unik ({teks_sisa})")
-        set_staf(state, "raka", "Working", f"Siap audit & sub Indo ({teks_sisa})")
+        set_staf(state, "nara", "Working", f"Terus menyaring kandidat HD >=720p ({teks_sisa})")
+        set_staf(state, "raka", "Working", f"Siap audit HD >=720p & sub Indo ({teks_sisa})")
         set_staf(state, "sari", "Working", f"Menyiapkan jadwal tayang ({teks_sisa})")
         set_staf(state, "damar", "Monitoring", f"Mengawal target belum selesai: {teks_sisa}")
     else:
         state["active_work"] = 0
         set_staf(state, "nara", "Standby", "Target harian 1/1 Panjang & 1/1 Shorts tuntas!")
-        set_staf(state, "raka", "Standby", "Produksi sub Indo hari ini selesai 100%")
+        set_staf(state, "raka", "Standby", "Produksi HD >=720p hari ini selesai 100%")
         set_staf(state, "sari", "Standby", "Kuota tayang hari ini terpenuhi (1/1 & 1/1)")
         set_staf(state, "damar", "Monitoring", "Kuota Hari Ini Selesai: Panjang 1/1 • Shorts 1/1")
 
@@ -788,7 +841,7 @@ def jalankan_shift_kantor():
     quota = state["daily_quota"]
     tambah_log(
         state,
-        f"Shift kantor 23 jam aktif — Kuota hari ini: Panjang ({quota['long_count']}/1), Shorts ({quota['shorts_count']}/1).",
+        f"Shift kantor 23 jam aktif (Standar HD >=720p) — Kuota hari ini: Panjang ({quota['long_count']}/1), Shorts ({quota['shorts_count']}/1).",
         sync_github=True
     )
 
@@ -800,9 +853,6 @@ def jalankan_shift_kantor():
         return
 
     cookies_path = siapkan_cookies_youtube()
-    if cookies_path:
-        tambah_log(state, "Cookies YouTube & JS Challenge Solver aktif untuk sesi produksi.")
-
     daftar_judul_lama = ambil_daftar_judul_channel_live(youtube, state)
     alert_takedown = audit_takedown_damar(youtube, state)
 
@@ -822,12 +872,12 @@ def jalankan_shift_kantor():
         target_kw = os.environ.get("TARGET_KEYWORD", "").strip()
         jenis_tayangan = "YouTube Shorts (<3 menit)" if mode_shorts else "Drama Panjang (4 menit - 3 Jam)"
 
-        set_staf(state, "damar", "Monitoring", f"Mengawasi produksi wajib: {jenis_tayangan}")
+        set_staf(state, "damar", "Monitoring", f"Mengawasi produksi HD >=720p: {jenis_tayangan}")
         kandidat = riset_drama_ai_nara(state, target_kw, cookies_path, mode_shorts, daftar_judul_lama)
 
         if not kandidat:
-            set_staf(state, "nara", "Working", f"Memperluas pencarian {jenis_tayangan}...")
-            tambah_log(state, f"Nara belum menemukan kandidat baru (non-duplikat) untuk {jenis_tayangan}.", sync_github=True)
+            set_staf(state, "nara", "Working", f"Memperluas pencarian HD >=720p {jenis_tayangan}...")
+            tambah_log(state, f"Nara belum menemukan kandidat baru HD >=720p untuk {jenis_tayangan}.", sync_github=True)
         else:
             state["watchlist"] = kandidat[:5]
             set_staf(state, "nara", "Working", f"Mengawal {len(kandidat)} kandidat unik ke meja Raka")
@@ -841,8 +891,8 @@ def jalankan_shift_kantor():
                 srt_path = os.path.join(TEMP_DIR, f"{terpilih['id']}_id.srt")
 
                 try:
-                    set_staf(state, "raka", "Working", f"Audit unik, bahasa & durasi kandidat #{urutan}...")
-                    tambah_log(state, f"Raka mengaudit kandidat #{urutan} ({format_label_durasi(terpilih['duration'])}): '{terpilih['title'][:40]}...'")
+                    set_staf(state, "raka", "Working", f"Audit HD >=720p & bahasa kandidat #{urutan}...")
+                    tambah_log(state, f"Raka mengaudit HD >=720p kandidat #{urutan} ({format_label_durasi(terpilih['duration'])}): '{terpilih['title'][:40]}...'")
 
                     is_yt = ("youtube.com" in terpilih["url"]) or ("youtu.be" in terpilih["url"])
                     ydl_check_opts = opsi_dasar_ytdlp(cookies_path=cookies_path, gunakan_cookies=is_yt)
@@ -853,19 +903,20 @@ def jalankan_shift_kantor():
 
                     with yt_dlp.YoutubeDL(ydl_check_opts) as ydl_chk:
                         meta_lengkap = ydl_chk.extract_info(terpilih["url"], download=False)
-                        lolos_hak_cipta, alasan_audit = audit_copyright_raka(meta_lengkap or {}, mode_shorts, daftar_judul_lama)
-                        if not lolos_hak_cipta:
+                        lolos_audit, alasan_audit = audit_copyright_dan_hd_raka(meta_lengkap or {}, mode_shorts, daftar_judul_lama)
+                        if not lolos_audit:
                             raise RuntimeError(f"Ditolak audit Raka: {alasan_audit}")
 
-                    set_staf(state, "raka", "Working", f"Mengunduh kandidat #{urutan} & meracik Sub Indo...")
-                    tambah_log(state, f"Raka mengunduh & menyusun Sub Indo untuk '{terpilih['title'][:40]}...'", sync_github=True)
+                    set_staf(state, "raka", "Working", f"Mengunduh HD >=720p kandidat #{urutan} & Sub Indo...")
+                    tambah_log(state, f"Raka mengunduh kualitas HD >=720p untuk '{terpilih['title'][:40]}...'", sync_github=True)
 
-                    unduh_video_dengan_fallback(terpilih["url"], video_path, cookies_path)
+                    lebar_px, tinggi_px = unduh_video_dengan_fallback(terpilih["url"], video_path, cookies_path)
+                    tambah_log(state, f"Verifikasi fisik lolos: {lebar_px}x{tinggi_px} (HD >=720p). Meracik Sub Indo...")
 
                     buat_subtitel_indo_cepat(video_path, srt_path)
 
-                    set_staf(state, "sari", "Working", f"Mengunggah kuota harian ({'Shorts 1/1' if mode_shorts else 'Panjang 1/1'})...")
-                    tambah_log(state, f"Sari sedang mengunggah ke YouTube ({jenis_tayangan})...", sync_github=True)
+                    set_staf(state, "sari", "Working", f"Mengunggah HD ({lebar_px}x{tinggi_px}) ke YouTube...")
+                    tambah_log(state, f"Sari sedang mengunggah ke YouTube ({jenis_tayangan} • {lebar_px}x{tinggi_px})...", sync_github=True)
 
                     judul_bersih = terpilih["title"][:62]
 
@@ -873,14 +924,14 @@ def jalankan_shift_kantor():
                         judul_seo = f"{judul_bersih} | Sub Indo #Shorts"
                         deskripsi_seo = (
                             f"{judul_bersih} (Subtitle Bahasa Indonesia)\n"
-                            f"Tayangan drama pendek yang telah melalui kurasi dan penerjemahan Subtitle Bahasa Indonesia.\n\n"
+                            f"Tayangan drama pendek kualitas HD yang telah melalui kurasi dan penerjemahan Subtitle Bahasa Indonesia.\n\n"
                             f"#Shorts #DramaPendek #ShortDrama #SubIndo #AlurCerita"
                         )
                         tags_seo = ["Shorts", "Drama Pendek", "Short Drama", "Sub Indo", "Alur Cerita"]
                     else:
                         judul_seo = f"{judul_bersih} | Drama Pendek Full Sub Indo"
                         deskripsi_seo = (
-                            f"Nonton {judul_bersih} — Full Episode dengan terjemahan Subtitle Bahasa Indonesia.\n"
+                            f"Nonton {judul_bersih} — Full Episode kualitas HD dengan terjemahan Subtitle Bahasa Indonesia.\n"
                             f"Tayangan drama pendek pilihan yang dikurasi dengan takarir Bahasa Indonesia.\n\n"
                             f"Diproduksi otomatis oleh Studio Zona Nganggur.\n"
                             f"#DramaPendek #ShortDrama #FullEpisode #SubIndo #AlurCeritaDrama #Miliarder"
@@ -941,6 +992,7 @@ def jalankan_shift_kantor():
                         "yt_id": yt_new_id,
                         "source_id": terpilih["id"],
                         "title": judul_seo,
+                        "resolution": f"{lebar_px}x{tinggi_px}",
                         "format": "Shorts" if mode_shorts else "Video Panjang",
                         "published_at": sekarang.strftime("%Y-%m-%d %H:%M WIB"),
                         "expected_public": True
@@ -952,9 +1004,9 @@ def jalankan_shift_kantor():
                         "youtube_title": judul_seo,
                         "youtube_url": link_hasil
                     }
-                    tambah_log(state, f"Sari menerbitkan {jenis_tayangan}: {link_hasil} [{status_tayang}]", sync_github=True)
+                    tambah_log(state, f"Sari menerbitkan {jenis_tayangan} ({lebar_px}x{tinggi_px}): {link_hasil} [{status_tayang}]", sync_github=True)
                     laporan_video = (
-                        f"{jenis_tayangan} Tayang: {judul_seo}\n"
+                        f"{jenis_tayangan} Tayang ({lebar_px}x{tinggi_px}): {judul_seo}\n"
                         f"Kuota Hari Ini ({hari_ini}): Panjang {state['daily_quota']['long_count']}/1 • Shorts {state['daily_quota']['shorts_count']}/1\n"
                         f"Status Hak Cipta: {status_tayang}\nLink: {link_hasil}"
                     )
@@ -970,7 +1022,7 @@ def jalankan_shift_kantor():
                             os.remove(f_tmp)
 
             if not berhasil_produksi:
-                laporan_video = f"Kandidat {jenis_tayangan} pada putaran ini terhalang unduhan; tim tetap aktif bekerja melanjutkan percobaan siklus berikutnya."
+                laporan_video = f"Kandidat HD >=720p untuk {jenis_tayangan} belum tercapai pada putaran ini; tim terus menyaring siklus berikutnya."
 
     total_balasan, laporan_klaim_kira = jalankan_balas_komentar_dan_pantau_klaim_kira(youtube, state)
 
