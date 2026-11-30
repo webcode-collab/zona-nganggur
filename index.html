@@ -58,19 +58,38 @@
     .cam-btn { background: rgba(22, 27, 34, 0.88); border: 1px solid #30363d; color: #c9d1d9; padding: 6px 10px; font-size: 11px; }
     .cam-btn:hover { background: #30363d; }
 
-    .right-panel { width: 355px; flex-shrink: 0; background: #161b22; border-left: 1px solid #2d333b; display: flex; flex-direction: column; padding: 14px; overflow-y: auto; z-index: 10; }
+    .right-panel { width: 365px; flex-shrink: 0; background: #161b22; border-left: 1px solid #2d333b; display: flex; flex-direction: column; padding: 14px; overflow-y: auto; z-index: 10; }
     .panel-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8b949e; margin-bottom: 8px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
     .crew-card { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
     .crew-header { display: flex; justify-content: space-between; font-weight: 600; font-size: 13px; }
     .crew-role { font-size: 11px; color: #8b949e; }
     .crew-status { font-size: 11px; margin-top: 3px; color: #58a6ff; }
     
-    .watchlist-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px; font-size: 11px; max-height: 140px; overflow-y: auto; margin-bottom: 10px; }
+    /* Box Link Cadangan YT / FB */
+    .backup-box {
+      background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 10px; margin-bottom: 10px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .backup-box.alert-mode {
+      border-color: #f59e0b;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+    }
+    .backup-row { display: flex; gap: 6px; margin-top: 6px; }
+    .backup-input {
+      flex: 1; background: #0d1117; border: 1px solid #30363d; color: #f8fafc;
+      padding: 6px 9px; border-radius: 6px; font-size: 11px; outline: none;
+    }
+    .backup-input:focus { border-color: #38bdf8; }
+    .backup-queue-list { margin-top: 7px; font-size: 11px; color: #94a3b8; max-height: 75px; overflow-y: auto; }
+    .backup-q-item { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px dashed #2d333b; gap: 6px; }
+    .backup-q-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #38bdf8; }
+
+    .watchlist-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px; font-size: 11px; max-height: 120px; overflow-y: auto; margin-bottom: 10px; }
     .watch-item { padding: 5px 0; border-bottom: 1px solid #21262d; }
     .watch-item a { color: #58a6ff; text-decoration: none; font-weight: 600; }
     .watch-meta { color: #8b949e; font-size: 10px; }
 
-    .log-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px; font-size: 11px; height: 145px; overflow-y: auto; color: #c9d1d9; line-height: 1.4; }
+    .log-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px; font-size: 11px; height: 130px; overflow-y: auto; color: #c9d1d9; line-height: 1.4; }
     .log-box div { margin-bottom: 5px; border-bottom: 1px solid #161b22; padding-bottom: 4px; }
     .log-box div:first-child { color: #3fb950; font-weight: 600; }
   </style>
@@ -97,15 +116,15 @@
   <div class="workspace">
     <div id="canvas-container">
       <div id="label-rara" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Rara (AI Drama Analyst)</div></div>
-      <div id="label-riko" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Riko (Copyright & ytdown.to)</div></div>
+      <div id="label-riko" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Riko (Copyright & Downloader)</div></div>
       <div id="label-putri" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Putri (YouTube SEO Expert)</div></div>
       <div id="label-indah" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Indah (Community & Anti-Judol)</div></div>
       <div id="label-bos_jem" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot monitoring"></span>Bos Jem (Head & Telegram)</div></div>
 
       <div class="command-box">
         <div class="cloud-info">
-          ☁️ <strong>Target Harian: 1 Drama Panjang (HD >=720p) + 1 Shorts (HD >=720p)</strong><br/>
-          Rara ➔ Riko (ytdown.to) ➔ Putri (SEO) ➔ Indah (Hapus Judol & Balas 1–5 Mnt) ➔ Bos Jem
+          ☁️ <strong>Target Harian: 1 Drama Panjang (5 mnt - 3 jam, HD >=720p) + 1 Shorts (HD >=720p)</strong><br/>
+          Rara ➔ Riko (YT/FB HD) ➔ Putri (SEO) ➔ Indah (Hapus Judol & Balas 1–5 Mnt) ➔ Bos Jem
         </div>
         <button style="background:#0284c7;" onclick="bantuRikoSignIn()">🔐 Sign-In & Bantu Riko Download</button>
         <button onclick="mulaiKerja()">🚀 Jalankan Shift Manual di GitHub</button>
@@ -124,7 +143,22 @@
       <div class="panel-title">Tim Produksi & Aktivitas Real-Time</div>
       <div id="crew-list"></div>
 
-      <div class="panel-title" style="margin-top: 8px;">Top Engagement Drama AI (Hasil Rara)</div>
+      <div class="panel-title" style="margin-top: 6px;">
+        <span>🆘 Antrean Link Cadangan (YT / FB)</span>
+        <span style="cursor:pointer; color:#38bdf8; font-size:10px;" onclick="aturTokenGitHub()">🔑 Token GH</span>
+      </div>
+      <div class="backup-box" id="backup-box">
+        <div id="backup-hint" style="font-size:11px; color:#94a3b8;">
+          Dipakai otomatis oleh Riko jika pencarian/verifikasi utama terkendala.
+        </div>
+        <div class="backup-row">
+          <input type="url" id="backup-url-input" class="backup-input" placeholder="Tempel link YouTube atau Facebook..." />
+          <button style="padding:6px 10px; font-size:11px; background:#0284c7;" onclick="tambahLinkCadangan()">+ Antre</button>
+        </div>
+        <div class="backup-queue-list" id="backup-queue-list">Memuat antrean...</div>
+      </div>
+
+      <div class="panel-title">Top Engagement Drama AI (Hasil Rara)</div>
       <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu laporan riset shift berikutnya.</div></div>
 
       <div class="panel-title">
@@ -141,6 +175,119 @@
   <script>
     function bantuRikoSignIn() {
       window.open('http://127.0.0.1:8505/proses', 'VerifikasiRiko', 'width=640,height=480');
+    }
+
+    // =========================================================================
+    // MANAJEMEN ANTREAN LINK CADANGAN YOUTUBE / FACEBOOK (JALUR B)
+    // =========================================================================
+    const GH_OWNER = 'webcode-collab';
+    const GH_REPO = 'zona-nganggur';
+    const GH_QUEUE_PATH = 'antrean_link.json';
+
+    function aturTokenGitHub() {
+      const lama = localStorage.getItem('gh_pat_zona') || '';
+      const baru = prompt(
+        'Masukkan GitHub Personal Access Token (izin Contents: Read & Write) agar browser bisa menyimpan link cadangan ke antrean_link.json:',
+        lama
+      );
+      if (baru !== null) {
+        localStorage.setItem('gh_pat_zona', baru.trim());
+        alert('Token GitHub tersimpan di browser ini!');
+      }
+    }
+
+    async function ambilAntreanDariGitHub() {
+      const token = localStorage.getItem('gh_pat_zona') || '';
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
+      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_QUEUE_PATH}?t=${Date.now()}`;
+      const res = await fetch(apiUrl, { headers, cache: 'no-store' });
+      if (!res.ok) return { queue: [], sha: null };
+      const data = await res.json();
+      const decoded = JSON.parse(atob(data.content.replace(/\n/g, '')));
+      return { queue: decoded.queue || [], sha: data.sha };
+    }
+
+    async function simpanAntreanKeGitHub(queueBaru, shaLama) {
+      let token = localStorage.getItem('gh_pat_zona') || '';
+      if (!token) {
+        aturTokenGitHub();
+        token = localStorage.getItem('gh_pat_zona') || '';
+        if (!token) return false;
+      }
+
+      const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify({ queue: queueBaru }, null, 2))));
+      const body = {
+        message: 'Update antrean link cadangan YT/FB dari Web Kantor',
+        content: contentB64
+      };
+      if (shaLama) body.sha = shaLama;
+
+      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_QUEUE_PATH}`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      return res.ok;
+    }
+
+    async function tambahLinkCadangan() {
+      const input = document.getElementById('backup-url-input');
+      const url = input.value.trim();
+      if (!url || (!url.includes('youtube.com') && !url.includes('youtu.be') && !url.includes('facebook.com') && !url.includes('fb.watch'))) {
+        alert('Masukkan link YouTube atau Facebook yang valid!');
+        return;
+      }
+      input.disabled = true;
+      try {
+        const { queue, sha } = await ambilAntreanDariGitHub();
+        if (!queue.includes(url)) queue.push(url);
+        const ok = await simpanAntreanKeGitHub(queue, sha);
+        if (ok) {
+          input.value = '';
+          renderAntreanLink(queue);
+        } else {
+          alert('Gagal menyimpan ke GitHub. Pastikan Token GitHub memiliki izin Contents: Read & Write.');
+        }
+      } finally {
+        input.disabled = false;
+      }
+    }
+
+    async function hapusLinkCadangan(idx) {
+      const { queue, sha } = await ambilAntreanDariGitHub();
+      queue.splice(idx, 1);
+      const ok = await simpanAntreanKeGitHub(queue, sha);
+      if (ok) renderAntreanLink(queue);
+    }
+
+    function renderAntreanLink(queue) {
+      const box = document.getElementById('backup-queue-list');
+      if (!queue || queue.length === 0) {
+        box.innerHTML = '<div style="color:#64748b;">Antrean link cadangan kosong.</div>';
+        return;
+      }
+      box.innerHTML = queue.map((u, idx) => `
+        <div class="backup-q-item">
+          <span title="${u}">${idx + 1}. ${u}</span>
+          <button style="background:#da3633; padding:2px 6px; font-size:10px;" onclick="hapusLinkCadangan(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    async function muatAntreanTampilan() {
+      try {
+        const res = await fetch(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_QUEUE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          renderAntreanLink(data.queue || []);
+        }
+      } catch (e) {}
     }
 
     function updateJamWIB() {
@@ -237,7 +384,7 @@
       ctx.fillStyle = '#0284c7'; ctx.fillRect(30, 75, 205, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
       ctx.fillText('1 DRAMA PANJANG/HARI', 42, 102);
-      ctx.font = '13px sans-serif'; ctx.fillText('HD >=720p (Sub Indo)', 42, 124);
+      ctx.font = '13px sans-serif'; ctx.fillText('5 Mnt - 3 Jam (HD >=720p)', 42, 124);
       ctx.fillStyle = '#16a34a'; ctx.fillRect(260, 75, 220, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
       ctx.fillText('1 SHORTS VIRAL/HARI', 275, 102);
@@ -247,7 +394,7 @@
       ctx.fillStyle = '#ec4899'; ctx.fillRect(340, 160, 140, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
       ctx.fillText('Rara: Riset AI', 44, 198);
-      ctx.fillText('Riko: ytdown.to', 193, 198);
+      ctx.fillText('Riko: YT / FB HD', 193, 198);
       ctx.fillText('Indah: Anti-Judol', 348, 198);
       return new THREE.CanvasTexture(canvas);
     }
@@ -268,7 +415,6 @@
     managerRoomLight.position.set(9.0, 3.5, 4.8);
     scene.add(managerRoomLight);
 
-    // Lingkungan Luar
     const outdoorGround = new THREE.Mesh(
       new THREE.PlaneGeometry(110, 110),
       new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.25 })
@@ -356,9 +502,6 @@
     const rainSystem = new THREE.Points(rainGeo, rainMat);
     scene.add(rainSystem);
 
-    // =========================================================
-    // BANGUNAN KANTOR 26m x 16m (X[-12.5..13.5], Z[-8.0..8.0])
-    // =========================================================
     const floor = new THREE.Mesh(
       new THREE.BoxGeometry(26, 0.3, 16),
       new THREE.MeshStandardMaterial({ map: buatTeksturKayu(), roughness: 0.45 })
@@ -369,7 +512,6 @@
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 });
     const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.18, roughness: 0.08 });
 
-    // Dinding Kaca Luar Sisi Kiri (X = -12.35, Z = -8..8)
     const wallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.9, 16), wallMat);
     wallLeftBottom.position.set(-12.35, 0.45, 0); scene.add(wallLeftBottom);
     const wallLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.45, 16), wallMat);
@@ -381,7 +523,6 @@
       mullion.position.set(-12.35, 2.12, z); scene.add(mullion);
     }
 
-    // Dinding Belakang (Z = -7.85, X = -12.5..13.5)
     const wallBackLeft = new THREE.Mesh(new THREE.BoxGeometry(12.5, 3.8, 0.3), wallMat);
     wallBackLeft.position.set(-6.25, 1.9, -7.85); scene.add(wallBackLeft);
     const wallBackRight = new THREE.Mesh(new THREE.BoxGeometry(8.5, 3.8, 0.3), wallMat);
@@ -393,13 +534,11 @@
     const winBackGlass = new THREE.Mesh(new THREE.BoxGeometry(4.9, 2.45, 0.06), glassMat);
     winBackGlass.position.set(2.5, 2.12, -7.85); scene.add(winBackGlass);
 
-    // Papan Whiteboard / SOP Harian di Dinding Belakang (X = -2.2, Z = -7.65)
     const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.65, 0.08), trimMat);
     boardFrame.position.set(-2.2, 2.05, -7.66); scene.add(boardFrame);
     const boardSurface = new THREE.Mesh(new THREE.BoxGeometry(3.25, 1.50, 0.09), new THREE.MeshStandardMaterial({ map: boardTexture, roughness: 0.25 }));
     boardSurface.position.set(-2.2, 2.05, -7.65); scene.add(boardSurface);
 
-    // Unit AC Ruangan
     const acLeds = [];
     function buatUnitAC(x, y, z) {
       const acGroup = new THREE.Group();
@@ -417,26 +556,18 @@
     buatUnitAC(-8.2, 3.25, -7.55);
     buatUnitAC(6.8, 3.25, -7.55);
 
-    // =========================================================
-    // TOILET TERTUTUP PENUH DI SUDUT BELAKANG-KANAN (X: 9.2..13.2, Z: -7.7..-3.7)
-    // =========================================================
     const toiletFloor = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.03, 4.0), new THREE.MeshStandardMaterial({ color: 0xcbd5e1 }));
     toiletFloor.position.set(11.2, 0.015, -5.7); scene.add(toiletFloor);
-
     const toiletWallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.20, 3.8, 4.0), wallMat);
     toiletWallLeft.position.set(9.2, 1.9, -5.7); scene.add(toiletWallLeft);
-
     const toiletWallRight = new THREE.Mesh(new THREE.BoxGeometry(0.20, 3.8, 4.0), wallMat);
     toiletWallRight.position.set(13.2, 1.9, -5.7); scene.add(toiletWallRight);
-
     const toiletWallFrontRight = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.8, 0.20), wallMat);
     toiletWallFrontRight.position.set(11.9, 1.9, -3.7); scene.add(toiletWallFrontRight);
     const toiletHeader = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.4, 0.20), wallMat);
     toiletHeader.position.set(9.95, 3.1, -3.7); scene.add(toiletHeader);
-
     const toiletCeiling = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.22, 4.2), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 }));
     toiletCeiling.position.set(11.2, 3.85, -5.7); scene.add(toiletCeiling);
-
     const toiletStatusLight = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.16, 0.24), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
     toiletStatusLight.position.set(9.95, 2.55, -3.7); scene.add(toiletStatusLight);
 
@@ -447,9 +578,6 @@
     toiletDoorPivot.add(toiletDoorMesh);
     scene.add(toiletDoorPivot);
 
-    // =========================================================
-    // PANTRY & DISPENSER AIR (BELAKANG-TENGAH X: 5.2..8.9, Z: -7.5..-4.5)
-    // =========================================================
     const pantryFloor = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.03, 3.2), new THREE.MeshStandardMaterial({ color: 0x334155 }));
     pantryFloor.position.set(7.05, 0.015, -6.0); scene.add(pantryFloor);
     const counter = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.95, 0.75), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
@@ -461,12 +589,8 @@
     const waterGallon = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.45, 16), new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 }));
     waterGallon.position.set(5.8, 1.25, -7.1); scene.add(waterGallon);
 
-    // =========================================================
-    // RUANGAN BOS JEM BERDINDING KACA DI DEPAN-KANAN (X: 5.5..12.8, Z: 2.2..7.6)
-    // =========================================================
     const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.025, 5.4), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
     mgrFloor.position.set(9.15, 0.012, 4.9); scene.add(mgrFloor);
-
     const mgrWallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.78, 5.4), trimMat);
     mgrWallLeftBottom.position.set(5.5, 0.39, 4.9); scene.add(mgrWallLeftBottom);
     const mgrWallLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.30, 5.4), trimMat);
@@ -502,9 +626,6 @@
     const ytPlayButton = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.28, 0.05), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8, roughness: 0.2 }));
     ytPlayButton.position.set(11.6, 2.35, 6.7); scene.add(ytPlayButton);
 
-    // =========================================================
-    // MEJA RAPAT & SOFA LOUNGE DI AREA DEPAN-TENGAH (X: -8.5..4.5, Z: 4.5..7.5)
-    // =========================================================
     const meetRug = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.02, 2.8), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 }));
     meetRug.position.set(-6.2, 0.01, 5.6); scene.add(meetRug);
     const meetTable = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.08, 1.2), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
@@ -539,9 +660,6 @@
     buatTanamanPot(4.6, 6.6);
     buatTanamanPot(4.5, -7.0);
 
-    // =========================================================
-    // ZONA KERJA STAF & NAVIGASI KORIDOR TENGAH (Z = 0.0) ANTI-NYANGKUT
-    // =========================================================
     const agents3D = {};
     const deskZones = {
       rara:    { x: -8.6, z: -4.2, aisleX: -6.6, corridorZ: -1.4, peer: 'riko' },
@@ -553,25 +671,20 @@
 
     const obrolanSantaiBank = {
       rara_riko: [
-        ["💬 Rik, judul drama China/Barat ini baru rilis!", "💬 Mantap Ra, langsung kuaudit & unduh HD via ytdown.to!"],
-        ["💬 Nanti cariin yang alur CEO menyamar lagi ya Ra", "💬 Siap, udah masuk list kurasi berikutnya!"],
-        ["💬 Kuota 1 drama panjang HD hari ini aman terkendali", "💬 Betul, tinggal pastikan resolusi >= 720p & Sub Indo!"]
+        ["💬 Rik, judul drama China/Barat ini baru rilis!", "💬 Mantap Ra, langsung kuaudit & unduh HD!"],
+        ["💬 Kalau YouTube ketat, tinggal ambil dari antrean link FB/YT", "💬 Siap Ra, jalur cadangan selalu stanby!"]
       ],
       riko_rara: [
-        ["💬 Ra, audio kandidat tadi jernih banget buat Sub Indo", "💬 Mantap, berarti lolos filter kualitas!"],
-        ["💬 Istirahat mata bentar Ra, dari tadi mantengin layar", "💬 Iya nih, sambil ngobrol bentar biar seger 😄"]
+        ["💬 Ra, audio kandidat tadi jernih banget buat Sub Indo", "💬 Mantap, berarti lolos filter kualitas!"]
       ],
       putri_indah: [
-        ["💬 Ndah, komen di video baru langsung rame gak?", "💬 Rame banget Put! Spam judol langsung kuhapus & komen kubales ✨"],
-        ["💬 Penonton banyak yang request drama baru lagi?", "💬 Iya, udah kucatat dan kubales ramah dalam 1-5 menit 🔥"]
+        ["💬 Ndah, komen di video baru langsung rame gak?", "💬 Rame banget Put! Spam judol langsung kuhapus & komen kubales ✨"]
       ],
       indah_putri: [
-        ["💬 Put, penonton nanyain kapan Shorts hari ini tayang nih", "💬 Jam 3 sore meluncur Ndah, siap-siap sapu bersih judol ya!"],
-        ["💬 Ada 2 komen judol barusan, langsung lenyap seketika wkwk", "💬 Keren Ndah, kolom komentar bersih banget!"]
+        ["💬 Put, penonton nanyain kapan Shorts hari ini tayang nih", "💬 Jam 3 sore meluncur Ndah, siap-siap sapu bersih judol ya!"]
       ],
       bos_jem_riko: [
-        ["💬 Gimana audit hak cipta & unduhan ytdown.to hari ini Rik?", "💬 Aman semua Bos, resolusi HD >= 720p tanpa watermark!"],
-        ["💬 Mantap, semua laporan estafet langsung masuk Telegram saya", "💬 Siap Bos Jem, semua terukur rapi!"]
+        ["💬 Gimana audit hak cipta & unduhan hari ini Rik?", "💬 Aman semua Bos, resolusi HD >= 720p tanpa watermark!"]
       ]
     };
 
@@ -727,7 +840,6 @@
 
     function buatRuteAman(ag, tujuanAkhir, jenisTujuan) {
       const rute = [];
-
       if (ag.inManagerRoom) {
         rute.push(new THREE.Vector3(6.8, 0, 4.4));
         rute.push(new THREE.Vector3(6.8, 0, 2.2));
@@ -760,11 +872,8 @@
         rute.push(new THREE.Vector3(-11.4, 0, -1.2));
       } else if (jenisTujuan === 'STRETCH') {
         rute.length = 0;
-        if (ag.inManagerRoom) {
-          rute.push(new THREE.Vector3(6.8, 0, 4.4));
-        } else {
-          rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z - 0.15));
-        }
+        if (ag.inManagerRoom) rute.push(new THREE.Vector3(6.8, 0, 4.4));
+        else rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z - 0.15));
       } else if (jenisTujuan === 'WHITEBOARD') {
         rute.push(new THREE.Vector3(-2.2, 0, ag.corridorZ));
         rute.push(new THREE.Vector3(-2.2, 0, -6.3));
@@ -961,28 +1070,12 @@
                 ? ['SUPERVISE', 'WHITEBOARD', 'STRETCH', 'COFFEE', 'PHONE_PACE', 'TOILET']
                 : (id === 'indah'
                     ? ['STRETCH', 'WATER_SNACK', 'COFFEE', 'TOILET', 'REPORT_MANAGER']
-                    : [
-                        'CHAT_PEER',
-                        'WHITEBOARD',
-                        'REPORT_MANAGER',
-                        'MEETING_TABLE',
-                        'STRETCH',
-                        'WINDOW_GAZE',
-                        'LOUNGE_PHONE',
-                        'PHONE_PACE',
-                        'WATER_SNACK',
-                        'COFFEE',
-                        'CHECK_AC',
-                        'TOILET'
-                      ]);
+                    : ['CHAT_PEER', 'WHITEBOARD', 'REPORT_MANAGER', 'MEETING_TABLE', 'STRETCH', 'WINDOW_GAZE', 'LOUNGE_PHONE', 'PHONE_PACE', 'WATER_SNACK', 'COFFEE', 'CHECK_AC', 'TOILET']);
               const acak = pilihanAktivitas[Math.floor(Math.random() * pilihanAktivitas.length)];
               const peerAg = agents3D[ag.peerId];
 
-              if (acak === 'CHAT_PEER' && (!peerAg || peerAg.mode !== 'AT_DESK')) {
-                ag.breakType = 'STRETCH';
-              } else {
-                ag.breakType = acak;
-              }
+              if (acak === 'CHAT_PEER' && (!peerAg || peerAg.mode !== 'AT_DESK')) ag.breakType = 'STRETCH';
+              else ag.breakType = acak;
 
               ag.mode = 'BREAK_GO';
               sembunyikanSemuaProp(ag);
@@ -1053,17 +1146,11 @@
         }
 
         const distToToiletDoor = Math.hypot(ag.root.position.x - 9.95, ag.root.position.z - (-3.7));
-        if (distToToiletDoor < 1.25 && ag.waypoints.length > 0) {
-          pintuToiletHarusBuka = true;
-        }
-        if (ag.mode === 'BREAK_STAY' && ag.breakType === 'TOILET') {
-          adaDiDalamToilet = true;
-        }
+        if (distToToiletDoor < 1.25 && ag.waypoints.length > 0) pintuToiletHarusBuka = true;
+        if (ag.mode === 'BREAK_STAY' && ag.breakType === 'TOILET') adaDiDalamToilet = true;
 
         const distToMgrDoor = Math.hypot(ag.root.position.x - 6.8, ag.root.position.z - 2.2);
-        if (distToMgrDoor < 1.25 && ag.waypoints.length > 0) {
-          pintuManajerHarusBuka = true;
-        }
+        if (distToMgrDoor < 1.25 && ag.waypoints.length > 0) pintuManajerHarusBuka = true;
 
         if (ag.waypoints.length > 0) {
           const nextPt = ag.waypoints[0];
@@ -1081,9 +1168,8 @@
             ag.legR.rotation.x = -Math.sin(t * 10) * 0.55;
             ag.armL.rotation.x = -Math.sin(t * 10) * 0.42;
 
-            if (ag.folderProp.visible) {
-              ag.armR.rotation.x = -Math.PI / 3;
-            } else if (ag.phoneProp.visible && ag.breakType === 'PHONE_PACE') {
+            if (ag.folderProp.visible) ag.armR.rotation.x = -Math.PI / 3;
+            else if (ag.phoneProp.visible && ag.breakType === 'PHONE_PACE') {
               ag.armR.rotation.x = -Math.PI / 1.35;
               ag.armR.rotation.z = 0.25;
             } else {
@@ -1186,7 +1272,6 @@
           } else {
             ag.screenMat.color.setHex(0x05080f);
             ag.screenMat.emissiveIntensity = 0.0;
-
             ag.body.position.y = Math.sin(t * 2.5) * 0.015;
             ag.legL.rotation.x = 0;
             ag.legR.rotation.x = 0;
@@ -1283,6 +1368,19 @@
           : true;
         globalProjectBusy = ((state.active_work === 1) || kuotaBelumTuntas) && isOfficeOpenNow;
 
+        // Sorot kotak link cadangan jika tim butuh bantuan
+        const backupBox = document.getElementById('backup-box');
+        const backupHint = document.getElementById('backup-hint');
+        if (state.need_backup_link) {
+          backupBox.classList.add('alert-mode');
+          backupHint.style.color = '#fbbf24';
+          backupHint.innerText = '⚠️ Tim mentok verifikasi! Tempel link YouTube atau Facebook di bawah agar Riko segera unduh:';
+        } else {
+          backupBox.classList.remove('alert-mode');
+          backupHint.style.color = '#94a3b8';
+          backupHint.innerText = 'Dipakai otomatis oleh Riko jika pencarian/verifikasi utama terkendala.';
+        }
+
         const badgeEl = document.getElementById('crew-active');
         badgeEl.className = isOfficeOpenNow ? 'badge green' : 'badge closed';
         badgeEl.innerText = isOfficeOpenNow
@@ -1306,7 +1404,7 @@
 
         const crewMap = {
           rara:    state.crew.rara    || state.crew.nara  || { name: 'Rara',    role: 'AI Drama China & Barat Analyst', division: 'Riset & Analisis Tren YouTube', status: 'Working', bubble: 'Menganalisis drama China & Barat AI HD (>=720p)' },
-          riko:    state.crew.riko    || state.crew.raka  || { name: 'Riko',    role: 'Copyright Analyst & ytdown.to Acquisition', division: 'Audit Hak Cipta & Unduhan', status: 'Working', bubble: 'Siap audit hak cipta & unduh via ytdown.to' },
+          riko:    state.crew.riko    || state.crew.raka  || { name: 'Riko',    role: 'Copyright Analyst & Downloader (YT/FB)', division: 'Audit Hak Cipta & Unduhan', status: 'Working', bubble: 'Siap audit hak cipta & unduh video HD' },
           putri:   state.crew.putri   || state.crew.sari  || { name: 'Putri',   role: 'YouTube SEO & Publishing Expert', division: 'Optimasi SEO & Publikasi', status: 'Working', bubble: 'Menyiapkan metadata SEO & jadwal tayang' },
           indah:   state.crew.indah   || state.crew.kira  || { name: 'Indah',   role: '23H Community & Anti-Judol Moderator', division: 'Moderasi Judol & Balas Komen (1-5 mnt)', status: 'Working', bubble: 'Siaga 23 jam hapus judol & balas komen' },
           bos_jem: state.crew.bos_jem || state.crew.damar || { name: 'Bos Jem', role: 'Head of Studio & Telegram Reporter', division: 'Pengawasan & Laporan Telegram', status: 'Monitoring', bubble: 'Mengawasi seluruh tim & laporan Telegram' }
@@ -1365,7 +1463,9 @@
     }
 
     setInterval(syncState, 3000);
+    setInterval(muatAntreanTampilan, 6000);
     syncState();
+    muatAntreanTampilan();
 
     function mulaiKerja() {
       window.open('https://github.com/webcode-collab/zona-nganggur/actions', '_blank');
