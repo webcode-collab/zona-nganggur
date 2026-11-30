@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 11:08:56 WIB",
+  "last_updated": "2026-11-30 11:37:49 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -77,6 +77,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[11:37:49 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[11:08:56 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[11:08:51 WIB] Kandidat #18 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[11:08:46 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 10 mnt): 'Bullied Over a 1-Yuan Toilet Cleaning Fe...'",
@@ -110,8 +111,7 @@
     "[11:07:41 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 7 mnt): 'He Dumped His Pregnant Wife for a Rich W...'",
     "[11:07:41 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[11:07:37 WIB] Riko menganalisis hak cipta kandidat #3 (23.6 mnt): '[ AI MOVIE ] The Alpha King Rejected the...'",
-    "[11:07:37 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[11:07:33 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 14 mnt): 'A Homeless Girl Helped a Billionaire's G...'"
+    "[11:07:37 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -146,8 +146,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Panjang 0/1 & Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
