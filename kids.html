@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Zona Nganggur — Lantai 2: Clipper Game & Animasi Studio</title>
+  <title>Zona Nganggur — Lantai 2: Zona Anak & Keluarga Studio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #0f1318; color: #e2e8f0; overflow: hidden; display: flex; flex-direction: column; height: 100vh; width: 100vw; }
@@ -132,7 +132,7 @@
 
   <div class="topbar">
     <div class="badges">
-      <span class="brand-title">🎮 <strong>LT. 2 — CLIPPER GAME & ANIMASI STUDIO</strong></span>
+      <span class="brand-title">🌟 <strong>LT. 2 — ZONA ANAK (RAMAH ANAK & KELUARGA)</strong></span>
       <a href="./index.html" class="floor-switch-btn" title="Turun ke Gedung Lantai 1: Drama AI">🔽 Turun ke Lt. 1 (Drama AI)</a>
       <span class="badge green" id="crew-active">SHIFT 23 JAM</span>
       <span class="badge" id="quota-badge">🎯 Panjang 0/1 • Shorts 0/1</span>
@@ -158,14 +158,14 @@
         <button class="cam-btn" onclick="setCameraView('overview')">🎥 Utama</button>
         <button class="cam-btn" onclick="setCameraView('desks')">💻 Meja Tim</button>
         <button class="cam-btn" onclick="setCameraView('manager')">👔 Bos Jem</button>
-        <button class="cam-btn" onclick="setCameraView('stairs')">🪜 Tangga Lt.1</button>
+        <button class="cam-btn" onclick="setCameraView('stairs')">🪜 Lubang Tangga</button>
         <button class="cam-btn" onclick="setCameraView('outdoor')">🌤️ Luar Lt.2</button>
       </div>
 
       <div class="command-box">
         <div class="cloud-info">
-          🎮 <strong>Lantai 2 (Clipper Game & Animasi): Not Made for Kids • Fitur & Komentar Aktif Penuh</strong><br/>
-          Nana (Game Hunter) ➔ Bimo (Clip HD) ➔ Dina (SEO) ➔ Indah (Anti-Judol & Balas Komen 1–5 Mnt) ➔ Bos Jem
+          🌟 <strong>Lantai 2 (Zona Anak & Keluarga): Not Made for Kids • Komentar & Monetisasi Aktif Penuh</strong><br/>
+          Nana (Riset Konten) ➔ Bimo (HD >=720p) ➔ Dina (SEO) ➔ Indah (Anti-Judol & Balas Komen 1–5 Mnt) ➔ Bos Jem
         </div>
         <div class="command-actions">
           <button onclick="mulaiKerja()">🚀 Shift Lt. 2</button>
@@ -174,26 +174,26 @@
     </div>
 
     <div class="right-panel">
-      <div class="panel-title">Tim Lantai 2 — Clipper Game & Moderasi</div>
+      <div class="panel-title">Tim Lantai 2 — Zona Anak & Moderasi</div>
       <div id="crew-list"></div>
 
       <div class="panel-title">
-        <span>🆘 Antrean Link Klip Game / Animasi</span>
+        <span>🆘 Antrean Link Konten Ramah Anak</span>
         <span style="cursor:pointer; color:#38bdf8; font-size:10px;" onclick="aturTokenGitHub()">🔑 Token GH</span>
       </div>
       <div class="backup-box" id="backup-box">
         <div id="backup-hint" style="font-size:11px; color:#94a3b8;">
-          Dipakai otomatis oleh Bimo jika pencarian klip game/animasi utama terkendala.
+          Dipakai otomatis oleh Bimo jika pencarian konten ramah anak utama terkendala.
         </div>
         <div class="backup-row">
-          <input type="url" id="backup-url-input" class="backup-input" placeholder="Tempel link gameplay YouTube / Facebook..." />
+          <input type="url" id="backup-url-input" class="backup-input" placeholder="Tempel link video YouTube ramah anak..." />
           <button style="padding:6px 10px; font-size:11px; background:#0284c7;" onclick="tambahLinkCadangan()">+ Antre</button>
         </div>
         <div class="backup-queue-list" id="backup-queue-list">Memuat antrean...</div>
       </div>
 
-      <div class="panel-title">Top Momen Viral Game (Hasil Nana)</div>
-      <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu laporan riset gameplay Lantai 2.</div></div>
+      <div class="panel-title">Top Konten Ramah Anak Viral (Hasil Nana)</div>
+      <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu laporan riset konten Lantai 2.</div></div>
 
       <div class="panel-title">
         <span>Live Production & Comment Log (Lt. 2)</span>
@@ -316,7 +316,7 @@
     updateJamWIB();
 
     // =========================================================================
-    // THREE.JS — LANTAI 2 STUDIO (SUASANA IDENTIK & MEWAH SEPERTI LANTAI 1)
+    // THREE.JS — LANTAI 2 STUDIO (SUASANA LANTAI 1 + LUBANG TANGGA NYATA)
     // =========================================================================
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
@@ -348,7 +348,7 @@
       if (mode === 'overview') { camera.position.set(17.5, 14.5, 21.5); controls.target.set(0.0, 1.1, 0.0); }
       if (mode === 'desks')    { camera.position.set(-4.5, 7.2, 10.5);  controls.target.set(-6.2, 1.1, -1.8); }
       if (mode === 'manager')  { camera.position.set(13.8, 6.8, 13.5);  controls.target.set(8.8, 1.2, 4.8); }
-      if (mode === 'stairs')   { camera.position.set(14.5, 6.2, 4.5);   controls.target.set(11.5, 0.2, -1.2); }
+      if (mode === 'stairs')   { camera.position.set(15.2, 7.5, 4.8);   controls.target.set(11.8, -0.5, -1.0); }
       if (mode === 'outdoor')  { camera.position.set(-4.5, 3.6, 5.5);   controls.target.set(-18.0, 1.0, -2.0); }
     }
 
@@ -389,11 +389,11 @@
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 512, 256);
       ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('LANTAI 2 — DIVISI CLIPPER GAME & ANIMASI', 24, 38);
+      ctx.fillText('LANTAI 2 — ZONA ANAK & KELUARGA', 24, 38);
       ctx.fillStyle = '#f59e0b'; ctx.fillRect(24, 52, 464, 4);
       ctx.fillStyle = '#0284c7'; ctx.fillRect(30, 75, 205, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('CLIPPER GAME & ANIMASI', 42, 102);
+      ctx.fillText('KONTEN RAMAH ANAK', 42, 102);
       ctx.font = '13px sans-serif'; ctx.fillText('Not Made for Kids • HD >=720p', 42, 124);
       ctx.fillStyle = '#ec4899'; ctx.fillRect(260, 75, 220, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
@@ -403,9 +403,9 @@
       ctx.fillStyle = '#3b82f6'; ctx.fillRect(185, 160, 130, 65);
       ctx.fillStyle = '#8b5cf6'; ctx.fillRect(340, 160, 140, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('Nana: Game Hunt', 40, 198);
-      ctx.fillText('Bimo: Cut & HD', 193, 198);
-      ctx.fillText('Dina: Gaming SEO', 348, 198);
+      ctx.fillText('Nana: Riset Anak', 38, 198);
+      ctx.fillText('Bimo: Audit HD', 193, 198);
+      ctx.fillText('Dina: Family SEO', 348, 198);
       return new THREE.CanvasTexture(canvas);
     }
 
@@ -513,31 +513,67 @@
     const rainSystem = new THREE.Points(rainGeo, rainMat);
     scene.add(rainSystem);
 
-    // LANTAI KAYU STUDIO LANTAI 2
-    const floor = new THREE.Mesh(
-      new THREE.BoxGeometry(26, 0.3, 16),
-      new THREE.MeshStandardMaterial({ map: buatTeksturKayu(), roughness: 0.45 })
-    );
-    floor.position.set(0.5, -0.15, 0); floor.receiveShadow = true; scene.add(floor);
-
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.75 });
+    // =========================================================================
+    // LANTAI KAYU STUDIO LANTAI 2 DENGAN LUBANG TANGGA NYATA (X: 10.6..13.2, Z: -3.2..1.6)
+    // =========================================================================
+    const woodFloorMat = new THREE.MeshStandardMaterial({ map: buatTeksturKayu(), roughness: 0.45 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.75 });
     const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.18, roughness: 0.08 });
 
-    // TANGGA TURUN KE LANTAI 1 DI SISI KANAN GEDUNG
+    // 1. Bagian lantai utama di sebelah kiri lubang tangga (X: -12.5 s/d 10.6 -> lebar 23.1, pusat X = -0.95)
+    const floorMain = new THREE.Mesh(new THREE.BoxGeometry(23.1, 0.3, 16.0), woodFloorMat);
+    floorMain.position.set(-0.95, -0.15, 0); floorMain.receiveShadow = true; scene.add(floorMain);
+
+    // 2. Bagian lantai di belakang lubang tangga (area toilet, X: 10.6 s/d 13.5 -> lebar 2.9, Z: -8.0 s/d -3.2 -> panjang 4.8)
+    const floorBackStair = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.3, 4.8), woodFloorMat);
+    floorBackStair.position.set(12.05, -0.15, -5.6); floorBackStair.receiveShadow = true; scene.add(floorBackStair);
+
+    // 3. Bagian lantai di depan lubang tangga (area ruang Bos Jem, X: 10.6 s/d 13.5 -> lebar 2.9, Z: 1.6 s/d 8.0 -> panjang 6.4)
+    const floorFrontStair = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.3, 6.4), woodFloorMat);
+    floorFrontStair.position.set(12.05, -0.15, 4.8); floorFrontStair.receiveShadow = true; scene.add(floorFrontStair);
+
+    // 4. Bibir tipis di tepi paling kanan lubang tangga (X: 13.2 s/d 13.5 -> lebar 0.3, Z: -3.2 s/d 1.6 -> panjang 4.8)
+    const floorRightEdge = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 4.8), woodFloorMat);
+    floorRightEdge.position.set(13.35, -0.15, -0.8); floorRightEdge.receiveShadow = true; scene.add(floorRightEdge);
+
+    // DINDING TEROWONGAN LUBANG TANGGA + ANAK TANGGA TURUN KE LANTAI 1
+    const shaftWallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.2, 4.8), trimMat);
+    shaftWallLeft.position.set(10.6, -1.6, -0.8); scene.add(shaftWallLeft);
+    const shaftWallBack = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.2, 0.14), trimMat);
+    shaftWallBack.position.set(11.9, -1.6, -3.2); scene.add(shaftWallBack);
+    const shaftWallRight = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.2, 4.8), trimMat);
+    shaftWallRight.position.set(13.2, -1.6, -0.8); scene.add(shaftWallRight);
+
+    // Pagar pengaman kaca & tiang besi di sekeliling lubang tangga (sisi kiri X=10.6 & sisi depan Z=1.6, sisi belakang Z=-3.2 adalah pintu masuk tangga)
+    const railLeftGlass = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.85, 4.8), glassMat);
+    railLeftGlass.position.set(10.6, 0.45, -0.8); scene.add(railLeftGlass);
+    const railLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.07, 4.85), trimMat);
+    railLeftTop.position.set(10.6, 0.90, -0.8); scene.add(railLeftTop);
+
+    const railFrontGlass = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.85, 0.05), glassMat);
+    railFrontGlass.position.set(11.9, 0.45, 1.6); scene.add(railFrontGlass);
+    const railFrontTop = new THREE.Mesh(new THREE.BoxGeometry(2.70, 0.07, 0.10), trimMat);
+    railFrontTop.position.set(11.9, 0.90, 1.6); scene.add(railFrontTop);
+
+    // Tiang-tiang pagar pengaman
+    [[10.6, -3.2], [10.6, -0.8], [10.6, 1.6], [13.2, 1.6]].forEach(([px, pz]) => {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.95, 0.10), trimMat);
+      post.position.set(px, 0.475, pz);
+      scene.add(post);
+    });
+
+    // Anak tangga menuruni lubang tangga (mulai dari bibir atas Z=-2.9 turun ke Z=1.2)
     const stairGroup = new THREE.Group();
-    stairGroup.position.set(11.8, 0, -2.6);
-    for (let s = 0; s < 10; s++) {
+    stairGroup.position.set(11.9, 0, -2.9);
+    for (let s = 0; s < 11; s++) {
       const step = new THREE.Mesh(
-        new THREE.BoxGeometry(1.6, 0.14, 0.36),
-        new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.4 })
+        new THREE.BoxGeometry(2.35, 0.14, 0.38),
+        new THREE.MeshStandardMaterial({ color: (s % 2 === 0) ? 0x3b82f6 : 0x2563eb, roughness: 0.4 })
       );
-      step.position.set(0, -0.15 - s * 0.31, s * 0.34);
+      step.position.set(0, -0.12 - s * 0.31, s * 0.38);
       stairGroup.add(step);
     }
-    const stairRail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.9, 3.8), trimMat);
-    stairRail.position.set(-0.85, 0.45, 1.6);
-    stairGroup.add(stairRail);
     scene.add(stairGroup);
 
     const wallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.9, 16), wallMat);
@@ -698,19 +734,21 @@
     };
 
     const obrolanSantaiBank = {
-      nana_bimo: [["💬 Bim, momen boss fight ini epik banget buat Shorts!", "💬 Gas Na, langsung kupotong & render 1080p!"]],
-      bimo_nana: [["💬 Na, audio gameplay tadi jernih banget!", "💬 Mantap, siap naik tayang Lantai 2!"]],
-      dina_indah: [["💬 Ndah, komen di klip game baru rame gak?", "💬 Rame banget Din! Spam judol langsung kuhapus ✨"]],
-      indah_dina: [["💬 Din, penonton nanyain judul game di klip tadi nih", "💬 Sudah kutambahkan di deskripsi & tag Ndah!"]],
-      bos_jem_bimo: [["💬 Gimana performa Lantai 2 Clipper Game?", "💬 Aman Bos, upload jalan & Indah sapu bersih judol!"]]
+      nana_bimo: [["💬 Bim, animasi petualangan ini ceritanya seru & aman buat keluarga!", "💬 Siap Na, langsung kuaudit resolusi HD 1080p!"]],
+      bimo_nana: [["💬 Na, audio cerita dongeng tadi jernih banget!", "💬 Mantap, siap lanjut ke meja Dina!"]],
+      dina_indah: [["💬 Ndah, komen di video cerita anak baru rame gak?", "💬 Rame & positif Din! Spam judol langsung kuhapus ✨"]],
+      indah_dina: [["💬 Din, penonton pada suka cerita baru tadi nih", "💬 Alhamdulillah, sudah kupin komentar ramah terbaiknya Ndah!"]],
+      bos_jem_bimo: [["💬 Gimana performa Lantai 2 Zona Anak?", "💬 Aman Bos, upload jalan & Indah sapu bersih judol!"]]
     };
 
+    // Kotak tabrakan (termasuk lubang tangga agar staf tidak berjalan melintasi lubang tangga)
     const obstacleBoxes = [
       ...Object.values(deskZones).map(z => ({ minX: z.x - 1.25, maxX: z.x + 1.25, minZ: z.z - 0.05, maxZ: z.z + 1.25 })),
       { minX: 5.25, maxX: 5.75, minZ: 2.1, maxZ: 7.7 },
       { minX: 7.45, maxX: 13.0, minZ: 1.95, maxZ: 2.45 },
       { minX: 8.95, maxX: 9.45, minZ: -7.8, maxZ: -3.55 },
-      { minX: -7.65, maxX: -4.75, minZ: 4.85, maxZ: 6.35 }
+      { minX: -7.65, maxX: -4.75, minZ: 4.85, maxZ: 6.35 },
+      { minX: 10.45, maxX: 13.35, minZ: -3.35, maxZ: 1.75 }
     ];
 
     function cegahTembusRintangan(pos) {
@@ -818,7 +856,8 @@
         peerId: zone.peer, inManagerRoom: Boolean(zone.inManagerRoom),
         waypoints: [], prevServerStatus: 'Standby', serverStatus: id === 'indah' ? 'Working' : 'Standby',
         serverBubble: '', mode: 'AT_DESK', timer: 14 + Math.random() * 18,
-        localBubble: '', breakType: '', chatPartner: null, pendingChatLine: '', chatReplyText: ''
+        localBubble: '', breakType: '', chatPartner: null, pendingChatLine: '', chatReplyText: '',
+        reportOutside: false
       };
     }
 
@@ -830,6 +869,13 @@
 
     function sembunyikanSemuaProp(ag) {
       ag.coffeeCup.visible = false; ag.folderProp.visible = false; ag.phoneProp.visible = false; ag.bottleProp.visible = false;
+    }
+
+    // Helper: cek apakah Bos Jem sedang berada di dalam ruang kacanya atau sedang keliling di luar
+    function isBosJemDiDalamKantor() {
+      const bos = agents3D['bos_jem'];
+      if (!bos) return true;
+      return (bos.root.position.x > 5.55 && bos.root.position.z > 2.25);
     }
 
     function buatRuteAman(ag, tujuanAkhir, jenisTujuan) {
@@ -858,7 +904,19 @@
       } else if (jenisTujuan === 'HANDOVER_DINA') {
         rute.push(new THREE.Vector3(-2.2, 0, 3.0), new THREE.Vector3(-6.6, 0, 3.0), new THREE.Vector3(-6.6, 0, 0.8));
       } else if (jenisTujuan === 'REPORT_MANAGER') {
-        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 4.4));
+        const bos = agents3D['bos_jem'];
+        if (bos && !isBosJemDiDalamKantor()) {
+          // Bos Jem sedang berada di luar ruangan kaca: hampiri langsung posisi Bos Jem di area luar!
+          ag.reportOutside = true;
+          const bx = Math.max(-10.5, Math.min(8.5, bos.root.position.x));
+          const bz = Math.max(-5.5, Math.min(4.0, bos.root.position.z));
+          const offsetX = (bx > -1.0) ? -0.95 : 0.95;
+          rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(bx + offsetX, 0, 0.0), new THREE.Vector3(bx + offsetX, 0, bz));
+        } else {
+          // Bos Jem sedang di dalam ruang kacanya: masuk lewat pintu ruang Bos Jem
+          ag.reportOutside = false;
+          rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(7.4, 0, 4.4));
+        }
       } else if (jenisTujuan === 'SUPERVISE') {
         rute.push(new THREE.Vector3(-2.2, 0, 0.0));
       }
@@ -872,7 +930,11 @@
       } else if (ag.breakType === 'WHITEBOARD' || ag.breakType === 'COFFEE' || ag.breakType === 'WATER_SNACK') {
         rute.push(new THREE.Vector3(ag.root.position.x, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
       } else if (ag.breakType === 'REPORT_MANAGER') {
-        rute.push(new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
+        if (ag.reportOutside) {
+          rute.push(new THREE.Vector3(ag.root.position.x, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
+        } else {
+          rute.push(new THREE.Vector3(6.8, 0, 4.4), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
+        }
       } else if (ag.breakType !== 'STRETCH') {
         const safeZ = (ag.root.position.z < 0.5) ? -1.4 : 3.0;
         rute.push(new THREE.Vector3(ag.root.position.x, 0, safeZ));
@@ -896,9 +958,9 @@
       const ag = agents3D[id];
       if (!ag) return;
       if (id === 'nana' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_BIMO'); ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar klip game ke Bimo...';
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_BIMO'); ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar materi anak ke Bimo...';
       } else if (id === 'bimo' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_DINA'); ag.folderProp.visible = true; ag.localBubble = '🎬 Mengoper render HD ke Dina...';
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_DINA'); ag.folderProp.visible = true; ag.localBubble = '🎬 Mengoper hasil HD ke Dina...';
       } else if (statusBaru === 'Working' && id !== 'indah' && ag.mode !== 'AT_DESK' && ag.mode !== 'BREAK_BACK') {
         const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
         ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Kembali ke meja kerja...';
@@ -976,7 +1038,7 @@
         }
 
         if (id === 'bos_jem' && globalProjectBusy && ag.mode === 'AT_DESK' && Math.sin(t * 0.25) > 0.94) {
-          ag.mode = 'SUPERVISE'; buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Mengawasi clipper game...';
+          ag.mode = 'SUPERVISE'; buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Mengawasi produksi Zona Anak...';
         }
 
         const bolehAktivitasLuarMeja = (id === 'indah') || (!globalProjectBusy && ag.serverStatus !== 'Working');
@@ -995,12 +1057,13 @@
 
               if (ag.breakType === 'CHAT_PEER') {
                 buatRuteAman(ag, null, 'CHAT_PEER');
-                const daftarDialog = obrolanSantaiBank[`${id}_${ag.peerId}`] || [["💬 Gimana progres klip game hari ini?", "💬 Aman lancar siap tayang!"]];
+                const daftarDialog = obrolanSantaiBank[`${id}_${ag.peerId}`] || [["💬 Gimana progres konten anak hari ini?", "💬 Aman lancar siap tayang!"]];
                 const dialogTerpilih = daftarDialog[Math.floor(Math.random() * daftarDialog.length)];
                 ag.localBubble = `🚶 Menghampiri ${namaKapital(peerAg.id)}...`;
                 ag.chatPartner = peerAg; ag.pendingChatLine = dialogTerpilih[0]; ag.chatReplyText = dialogTerpilih[1];
               } else if (ag.breakType === 'REPORT_MANAGER') {
-                buatRuteAman(ag, null, 'REPORT_MANAGER'); ag.folderProp.visible = true; ag.localBubble = '📂 Melapor ke Bos Jem...';
+                buatRuteAman(ag, null, 'REPORT_MANAGER'); ag.folderProp.visible = true;
+                ag.localBubble = isBosJemDiDalamKantor() ? '📂 Melapor ke ruang Bos Jem...' : '📂 Menemui Bos Jem di area luar...';
               } else if (ag.breakType === 'STRETCH') {
                 buatRuteAman(ag, null, 'STRETCH'); ag.localBubble = '🙆 Peregangan badan...';
               } else if (ag.breakType === 'WHITEBOARD') {
@@ -1010,7 +1073,7 @@
               } else if (ag.breakType === 'COFFEE') {
                 buatRuteAman(ag, new THREE.Vector3(7.2, 0, -6.0), 'COFFEE'); ag.localBubble = '☕ Bikin kopi di pantry...';
               } else if (ag.breakType === 'SUPERVISE') {
-                buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Memantau area clipper...';
+                buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Memantau studio Lantai 2...';
               } else {
                 buatRuteAman(ag, null, 'TOILET'); ag.localBubble = '🚻 Ke toilet...';
               }
@@ -1019,6 +1082,17 @@
               if (ag.chatPartner) { ag.chatPartner.localBubble = ''; ag.chatPartner.root.rotation.y = 0; ag.chatPartner = null; }
               ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Kembali ke meja...';
             }
+          }
+        }
+
+        // Jika staf sedang berjalan melapor dan posisi Bos Jem bergeser di luar ruangan, perbarui titik tujuan akhir agar tepat menemui Bos Jem
+        if (ag.mode === 'BREAK_GO' && ag.breakType === 'REPORT_MANAGER' && ag.waypoints.length === 1 && ag.reportOutside) {
+          const bos = agents3D['bos_jem'];
+          if (bos && !isBosJemDiDalamKantor()) {
+            const bx = Math.max(-10.5, Math.min(8.5, bos.root.position.x));
+            const bz = Math.max(-5.5, Math.min(4.0, bos.root.position.z));
+            const offsetX = (bx > -1.0) ? -0.95 : 0.95;
+            ag.waypoints[0].set(bx + offsetX, 0, bz);
           }
         }
 
@@ -1041,7 +1115,8 @@
         } else {
           if (ag.mode === 'HANDOVER_GO') { ag.mode = 'HANDOVER_BACK'; buatRutePulang(ag, false); sembunyikanSemuaProp(ag); ag.localBubble = 'Berkas diserahkan!'; }
           else if (ag.mode === 'HANDOVER_BACK' || ag.mode === 'BREAK_BACK') {
-            ag.mode = 'AT_DESK'; ag.breakType = ''; ag.timer = (id === 'indah') ? (35 + Math.random() * 30) : (18 + Math.random() * 25);
+            ag.mode = 'AT_DESK'; ag.breakType = ''; ag.reportOutside = false;
+            ag.timer = (id === 'indah') ? (35 + Math.random() * 30) : (18 + Math.random() * 25);
             ag.localBubble = ''; ag.root.rotation.y = 0; ag.armR.rotation.z = 0; ag.armL.rotation.z = 0;
           } else if (ag.mode === 'BREAK_GO') {
             ag.mode = 'BREAK_STAY'; ag.timer = 7.0;
@@ -1049,7 +1124,20 @@
             else if (ag.breakType === 'WATER_SNACK') { ag.bottleProp.visible = true; ag.root.rotation.y = Math.PI; ag.localBubble = '💧 Minum air segar...'; }
             else if (ag.breakType === 'TOILET') { ag.localBubble = '🚻 Di dalam toilet'; }
             else if (ag.breakType === 'WHITEBOARD') { ag.root.rotation.y = Math.PI; ag.localBubble = '📊 Cek target Lantai 2...'; }
-            else if (ag.breakType === 'REPORT_MANAGER') { ag.root.rotation.y = Math.PI / 2; ag.localBubble = '📂 Laporan Lantai 2 aman Bos!'; }
+            else if (ag.breakType === 'REPORT_MANAGER') {
+              const bos = agents3D['bos_jem'];
+              if (bos) {
+                // Hadapkan staf langsung ke wajah Bos Jem (baik di dalam ruang kaca maupun di area luar)
+                const dx = bos.root.position.x - ag.root.position.x;
+                const dz = bos.root.position.z - ag.root.position.z;
+                ag.root.rotation.y = Math.atan2(dx, dz);
+                if (bos.mode !== 'AT_DESK') {
+                  bos.root.rotation.y = Math.atan2(-dx, -dz);
+                  bos.localBubble = '👍 Bagus, lanjutkan produksi Lt.2!';
+                }
+              }
+              ag.localBubble = '📂 Laporan Lantai 2 aman Bos!';
+            }
             else if (ag.breakType === 'STRETCH') { ag.root.rotation.y = 0.4; ag.localBubble = '🙆 Peregangan...'; }
             else if (ag.breakType === 'SUPERVISE') { ag.root.rotation.y = -Math.PI / 2; ag.localBubble = '👀 Semua sesuai SOP!'; }
             else if (ag.breakType === 'CHAT_PEER') {
@@ -1139,11 +1227,11 @@
         if (state.need_backup_link) {
           backupBox.classList.add('alert-mode');
           backupHint.style.color = '#fbbf24';
-          backupHint.innerText = '⚠️ Tim mentok verifikasi! Tempel link gameplay YouTube/Facebook di bawah agar Bimo segera unduh:';
+          backupHint.innerText = '⚠️ Tim mentok verifikasi! Tempel link video ramah anak YouTube/Facebook di bawah agar Bimo segera unduh:';
         } else {
           backupBox.classList.remove('alert-mode');
           backupHint.style.color = '#94a3b8';
-          backupHint.innerText = 'Dipakai otomatis oleh Bimo jika pencarian klip game/animasi utama terkendala.';
+          backupHint.innerText = 'Dipakai otomatis oleh Bimo jika pencarian konten ramah anak utama terkendala.';
         }
 
         const badgeEl = document.getElementById('crew-active');
@@ -1162,11 +1250,11 @@
 
         const crewData = state.crew || {};
         const crewMap = {
-          nana:    crewData.nana    || { name: 'Nana',    role: 'Game Trend & Viral Moment Hunter', division: 'Riset Gameplay Viral & Momen Epik', status: 'Working', bubble: 'Mencari momen gameplay HD seru' },
-          bimo:    crewData.bimo    || { name: 'Bimo',    role: 'Clip Cutter & HD Assembler', division: 'Pemotongan Klip & Render HD (>=720p)', status: 'Working', bubble: 'Memotong bagian klimaks & render HD' },
-          dina:    crewData.dina    || { name: 'Dina',    role: 'Gaming SEO & Audience Specialist', division: 'Judul Viral, Tag Game & Not Made for Kids', status: 'Working', bubble: 'Menyiapkan judul gaming SEO' },
-          indah:   crewData.indah   || { name: 'Indah',   role: '23H Gaming Community & Anti-Judol Moderator', division: 'Hapus Judol & Balas Komen (1-5 mnt)', status: 'Working', bubble: 'Siaga 23 jam sapu judol & balas komen' },
-          bos_jem: crewData.bos_jem || { name: 'Bos Jem', role: 'Head of Studio (Lantai 1 & 2)', division: 'Pengawasan Drama AI & Game Clipper', status: 'Monitoring', bubble: 'Mengawasi produksi Lantai 2' }
+          nana:    crewData.nana    || { name: 'Nana',    role: 'Kids & Family Trend Researcher', division: 'Riset Konten Anak & Keluarga Viral', status: 'Working', bubble: 'Mencari animasi & cerita ramah anak viral HD' },
+          bimo:    crewData.bimo    || { name: 'Bimo',    role: 'HD Video Assembler & Quality Control', division: 'Unduh & Audit Resolusi HD (>=720p)', status: 'Working', bubble: 'Memastikan kualitas video jernih >=720p' },
+          dina:    crewData.dina    || { name: 'Dina',    role: 'Family SEO & Audience Specialist', division: 'Judul Menarik, SEO & Not Made for Kids', status: 'Working', bubble: 'Menyiapkan judul ramah keluarga' },
+          indah:   crewData.indah   || { name: 'Indah',   role: '23H Community & Anti-Judol Moderator', division: 'Hapus Judol & Balas Komen (1-5 mnt)', status: 'Working', bubble: 'Siaga 23 jam sapu judol & balas komen' },
+          bos_jem: crewData.bos_jem || { name: 'Bos Jem', role: 'Head of Studio (Lantai 1 & 2)', division: 'Pengawasan Drama AI & Zona Anak', status: 'Monitoring', bubble: 'Mengawasi produksi Lantai 2' }
         };
 
         for (const [key, info] of Object.entries(crewMap)) {
@@ -1192,7 +1280,7 @@
           watchBox.innerHTML = state.watchlist.map((v, i) => `
             <div class="watch-item">
               <div>${i + 1}. <a href="${v.url}" target="_blank" rel="noopener">${v.title}</a></div>
-              <div class="watch-meta">🔥 Engagement: ${Number(v.engagement_score).toLocaleString()} • ${v.dub_type || 'Gameplay HD'}</div>
+              <div class="watch-meta">🔥 Engagement: ${Number(v.engagement_score).toLocaleString()} • ${v.dub_type || 'Ramah Anak HD'}</div>
             </div>
           `).join('');
         }
