@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 08:23:08 WIB",
+  "last_updated": "2026-11-30 08:23:31 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -25,12 +25,12 @@
       "id": "mEVl0NS0vu8",
       "title": "That's AI (2026) - Short Film",
       "url": "https://www.youtube.com/watch?v=mEVl0NS0vu8",
-      "views": 6384172,
+      "views": 6384358,
       "duration": 125,
       "is_short": true,
       "source": "youtube",
-      "engagement_score": 6384172,
-      "dub_type": "Micro-Drama (2.1 mnt • 6,384,172 views)"
+      "engagement_score": 6384358,
+      "dub_type": "Micro-Drama (2.1 mnt • 6,384,358 views)"
     },
     {
       "id": "4wFBA9-KyzY",
@@ -44,37 +44,37 @@
       "dub_type": "Drama AI (2.4 mnt • 153,207 views)"
     },
     {
-      "id": "dm_x8wy6oa",
-      "title": "Lama Tak Terdengar Kabarnya, Wika Salim Ceritakan Kondisi Terkini Tukul Arwana Usai Idap Stroke",
-      "url": "https://www.dailymotion.com/video/x8wy6oa",
-      "views": 97794,
-      "duration": 135,
+      "id": "dm_x902gj2",
+      "title": "ECTLS - Pourquoi les pupilles des chats sont-elles verticales ?",
+      "url": "https://www.dailymotion.com/video/x902gj2",
+      "views": 1108776,
+      "duration": 34,
       "is_short": true,
       "source": "dailymotion",
-      "engagement_score": 98320,
-      "dub_type": "Micro-Drama (2.2 mnt • 97,794 views)"
+      "engagement_score": 1114918,
+      "dub_type": "Micro-Drama (0.6 mnt • 1,108,776 views)"
     },
     {
-      "id": "dm_x91eh6s",
-      "title": "Satu Acara dengan Aaliyah Massaid dan Thariq Halilintar, Fuji Palingkan Muka: Sok Sibuk Sendiri",
-      "url": "https://www.dailymotion.com/video/x91eh6s",
-      "views": 53930,
-      "duration": 129,
+      "id": "dm_x8zs3ka",
+      "title": "Deux entreprises ont désormais un an pour concevoir le futur avion militaire américain à décollage vertical",
+      "url": "https://www.dailymotion.com/video/x8zs3ka",
+      "views": 721295,
+      "duration": 71,
       "is_short": true,
       "source": "dailymotion",
-      "engagement_score": 54236,
-      "dub_type": "Micro-Drama (2.1 mnt • 53,930 views)"
+      "engagement_score": 725273,
+      "dub_type": "Micro-Drama (1.2 mnt • 721,295 views)"
     },
     {
-      "id": "dm_x8xvl0m",
-      "title": "Polisi Tangkap Adik Kandung Arif Pembunuh Wanita Dalam Koper, Ini Peran Dan Tampangnya",
-      "url": "https://www.dailymotion.com/video/x8xvl0m",
-      "views": 52852,
-      "duration": 114,
+      "id": "dm_x7wuf1q",
+      "title": "10 books written by CEOs of large companies",
+      "url": "https://www.dailymotion.com/video/x7wuf1q",
+      "views": 661320,
+      "duration": 48,
       "is_short": true,
       "source": "dailymotion",
-      "engagement_score": 53132,
-      "dub_type": "Micro-Drama (1.9 mnt • 52,852 views)"
+      "engagement_score": 662798,
+      "dub_type": "Micro-Drama (0.8 mnt • 661,320 views)"
     }
   ],
   "latest_seo": {
@@ -82,6 +82,14 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[08:23:31 WIB] Nara mengunci 13 kandidat baru & menyerahkan ke Raka.",
+    "[08:23:24 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #6: '短剧 霸总'...",
+    "[08:23:21 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #5: 'ai short drama realistic'...",
+    "[08:23:18 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #4: 'short drama vertical episode'...",
+    "[08:23:15 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #3: 'billionaire ceo short drama'...",
+    "[08:23:13 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #2: 'chinese short drama eng sub'...",
+    "[08:23:10 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #1: 'Sang Perintis Miliarder'...",
+    "[08:23:10 WIB] ALERT DAMAR: • SANG PERINTIS MILIARDER S3 Dubbing INDO FULL ... (https://youtu.be/ZQvAA6Fy7Z4) -> Video hilang / Takedown permanen dari YouTube",
     "[08:23:08 WIB] Shift kantor 23 jam aktif (Standar HD >=720p) — Kuota hari ini: Panjang (1/1), Shorts (0/1).",
     "[08:16:25 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
     "[08:16:20 WIB] Kandidat #18 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
@@ -108,15 +116,7 @@
     "[08:16:11 WIB] Raka mengaudit HD >=720p kandidat #8 (2.1 mnt): 'Serasa Nenteng Toyota Avanza, Potret Nia...'",
     "[08:16:11 WIB] Kandidat #7 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
     "[08:16:10 WIB] Raka mengaudit HD >=720p kandidat #7 (1.9 mnt): 'Anak Putuskan Lepas Hijab, Atalia Prarat...'",
-    "[08:16:10 WIB] Kandidat #6 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:09 WIB] Raka mengaudit HD >=720p kandidat #6 (2.6 mnt): 'Intip Isi Seserahan Gilga Sahid buat Hap...'",
-    "[08:16:09 WIB] Kandidat #5 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:09 WIB] Raka mengaudit HD >=720p kandidat #5 (1.9 mnt): 'Polisi Tangkap Adik Kandung Arif Pembunu...'",
-    "[08:16:09 WIB] Kandidat #4 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:08 WIB] Raka mengaudit HD >=720p kandidat #4 (2.1 mnt): 'Satu Acara dengan Aaliyah Massaid dan Th...'",
-    "[08:16:08 WIB] Kandidat #3 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:07 WIB] Raka mengaudit HD >=720p kandidat #3 (2.2 mnt): 'Lama Tak Terdengar Kabarnya, Wika Salim ...'",
-    "[08:16:07 WIB] Kandidat #2 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya..."
+    "[08:16:10 WIB] Kandidat #6 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -124,7 +124,7 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Working",
-      "bubble": "Terus menyaring kandidat HD >=720p (Shorts 0/1)"
+      "bubble": "Mengawal 13 kandidat unik ke meja Raka"
     },
     "raka": {
       "name": "Raka",
@@ -152,7 +152,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "bubble": "Mengawasi produksi HD >=720p: YouTube Shorts (<3 menit)"
     }
   },
   "published_history": [
@@ -202,7 +202,8 @@
   "blocked_videos": [
     "7yvqM9YLRNw",
     "zG7XJwIYeg4",
-    "ZRTXPP4XS4M"
+    "ZRTXPP4XS4M",
+    "ZQvAA6Fy7Z4"
   ],
   "uploaded_titles": [
     "WAVEBORN | Episode 3: The Survivor | Cinematic AI Micro Drama | Drama Pendek Sub Indo",
