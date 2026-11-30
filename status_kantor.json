@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 12:36:57 WIB",
+  "last_updated": "2026-11-30 19:43:20 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -78,6 +78,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=SqtMc9xzCpE"
   },
   "logs": [
+    "[19:43:20 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
+    "[19:43:20 WIB] ALERT BOS JEM: • 90K views · 1.4K reactions | Sang perintis mi... (https://youtu.be/SqtMc9xzCpE) -> Diblokir di 1 negara (RU) -> Kuota DRAMA PANJANG dikembalikan menjadi 0/1 (siap posting ulang)!",
     "[12:36:57 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[12:36:51 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/watch?v=SqtMc9xzCpE [Aman & Publik]",
     "[12:36:37 WIB] Putri mengunggah dengan SEO optimal: '90K views · 1.4K reactions | Sang perintis miliard...'",
@@ -110,9 +112,7 @@
     "[12:28:38 WIB] Riko menganalisis hak cipta kandidat #10 (1 jam 31 mnt): 'Reborn as a Poor Wife Eating Leftovers—I...'",
     "[12:28:38 WIB] Kandidat #9 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[12:28:33 WIB] Riko menganalisis hak cipta kandidat #9 (2 jam 8 mnt): 'Reborn into famine, she unlocks a space ...'",
-    "[12:28:33 WIB] Kandidat #8 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[12:28:29 WIB] Riko menganalisis hak cipta kandidat #8 (2 jam 24 mnt): 'Reborn, She Turns Away from the Man She ...'",
-    "[12:28:29 WIB] Kandidat #7 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[12:28:33 WIB] Kandidat #8 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -147,8 +147,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -207,14 +207,16 @@
       "format": "Video Panjang",
       "published_at": "2026-11-30 12:30 WIB",
       "expected_public": true,
-      "quota_refunded": false
+      "quota_refunded": true,
+      "status_takedown": "takedown"
     }
   ],
   "blocked_videos": [
     "7yvqM9YLRNw",
     "zG7XJwIYeg4",
     "ZRTXPP4XS4M",
-    "ZQvAA6Fy7Z4"
+    "ZQvAA6Fy7Z4",
+    "SqtMc9xzCpE"
   ],
   "uploaded_titles": [
     "WAVEBORN | Episode 3: The Survivor | Cinematic AI Micro Drama | Drama Pendek Sub Indo",
@@ -239,7 +241,7 @@
   ],
   "daily_quota": {
     "date": "2026-11-30",
-    "long_count": 1,
+    "long_count": 0,
     "shorts_count": 0
   },
   "deleted_judol_count": 1,
@@ -247,7 +249,8 @@
     "7yvqM9YLRNw",
     "zG7XJwIYeg4",
     "ZRTXPP4XS4M",
-    "ZQvAA6Fy7Z4"
+    "ZQvAA6Fy7Z4",
+    "SqtMc9xzCpE"
   ],
   "need_backup_link": false
 }
