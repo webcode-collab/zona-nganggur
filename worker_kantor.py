@@ -183,6 +183,7 @@ def load_state():
             data.setdefault("uploaded_titles", [])
             data.setdefault("published_history", [])
             data.setdefault("blocked_videos", [])
+            data.setdefault("alerted_videos", [])
             data.setdefault("replied_comment_ids", [])
             data.setdefault("deleted_judol_count", 0)
             quota = data.get("daily_quota", {})
@@ -203,6 +204,7 @@ def load_state():
         "uploaded_titles": [],
         "published_history": [],
         "blocked_videos": [],
+        "alerted_videos": [],
         "replied_comment_ids": [],
         "watchlist": [],
         "latest_seo": {},
@@ -707,7 +709,7 @@ def audit_takedown_bos_jem(youtube, state):
     """
     Bos Jem mengaudit status video. Jika video yang di-upload HARI INI terdeteksi
     dihapus / di-takedown / ditolak / dikunci private, kuota hari ini otomatis
-    dikurangi kembali (1/1 -> 0/1) agar tim segera memposting video pengganti!
+    dikurangi kembali (1/1 -> 0/1) agar tim segera memposting video pengganti.
     """
     set_staf(state, "bos_jem", "Working", "Mengaudit status takedown & blokir video...")
     peringatan_baru = []
@@ -754,11 +756,11 @@ def audit_takedown_bos_jem(youtube, state):
                 elif blocked_regions:
                     masalah = f"Diblokir di {len(blocked_regions)} negara ({', '.join(blocked_regions[:5])})"
 
-            if masalah and yid not in state["blocked_videos"]:
-                state["blocked_videos"].append(yid)
+            if masalah:
+                if yid not in state["blocked_videos"]:
+                    state["blocked_videos"].append(yid)
                 catatan["status_takedown"] = "takedown"
 
-                # Jika video yang dihapus/takedown adalah postingan HARI INI, buka kembali kuotanya!
                 pub_date = str(catatan.get("published_at", ""))[:10]
                 is_shorts_video = (catatan.get("format") == "Shorts")
                 info_reset_kuota = ""
@@ -772,9 +774,11 @@ def audit_takedown_bos_jem(youtube, state):
                         quota["long_count"] -= 1
                         info_reset_kuota = " -> Kuota DRAMA PANJANG dikembalikan menjadi 0/1 (siap posting ulang)!"
 
-                pesan_alert = f"• {judul[:45]}... (https://youtu.be/{yid}) -> {masalah}{info_reset_kuota}"
-                peringatan_baru.append(pesan_alert)
-                tambah_log(state, f"ALERT BOS JEM: {pesan_alert}")
+                if info_reset_kuota or yid not in state.get("alerted_videos", []):
+                    state.setdefault("alerted_videos", []).append(yid)
+                    pesan_alert = f"• {judul[:45]}... (https://youtu.be/{yid}) -> {masalah}{info_reset_kuota}"
+                    peringatan_baru.append(pesan_alert)
+                    tambah_log(state, f"ALERT BOS JEM: {pesan_alert}")
 
     except Exception as e:
         tambah_log(state, f"Bos Jem melewati audit API video: {str(e)[:60]}")
@@ -1051,7 +1055,6 @@ def jalankan_shift_kantor():
         save_state(state, sync_github=True)
         return
 
-    # Audit takedown/penghapusan video DULU agar kuota langsung terbuka jika ada video hari ini yang hilang
     alert_takedown = audit_takedown_bos_jem(youtube, state)
 
     tambah_log(
@@ -1170,7 +1173,6 @@ def jalankan_shift_kantor():
                     state["uploaded_titles"].append(judul_seo)
                     state["uploaded_titles"] = list(dict.fromkeys(state["uploaded_titles"]))[-300:]
 
-                    # Hanya hitung kuota jika video tidak langsung di-takedown saat pemeriksaan awal
                     if not kena_takedown_langsung:
                         if mode_shorts:
                             state["daily_quota"]["shorts_count"] += 1
@@ -1191,6 +1193,7 @@ def jalankan_shift_kantor():
 
                     if kena_takedown_langsung:
                         state["blocked_videos"].append(yt_new_id)
+                        state.setdefault("alerted_videos", []).append(yt_new_id)
                         raise RuntimeError(f"Video langsung ditolak/takedown setelah upload ({status_tayang})")
 
                     link_hasil = f"https://www.youtube.com/shorts/{yt_new_id}" if mode_shorts else f"https://www.youtube.com/watch?v={yt_new_id}"
