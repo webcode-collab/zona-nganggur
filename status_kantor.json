@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 07:41:24 WIB",
+  "last_updated": "2026-11-30 07:41:37 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZRTXPP4XS4M"
   },
   "logs": [
+    "[07:41:37 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[07:41:32 WIB] Raka mengaudit kandidat #2 (2 jam 11 mnt): 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
+    "[07:41:32 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Masuk daftar blokir OTT/bahasa asing), lanjut berikutnya...",
+    "[07:41:26 WIB] Raka mengaudit kandidat #1 (1 jam 28 mnt): 'Billionaire Reincarnation: Once Mocked f...'",
     "[07:41:24 WIB] Nara mengunci 29 kandidat baru & menyerahkan ke Raka.",
     "[07:41:19 WIB] Nara mencari kandidat unik (DRAMA PANJANG (4 mnt - 3 JAM)) #1: 'Sang Perintis Miliarder'...",
     "[07:41:19 WIB] Cookies YouTube & JS Challenge Solver aktif untuk sesi produksi.",
@@ -111,11 +115,7 @@
     "[00:00:18 WIB] Raka mengaudit kandidat #12 (1 jam 52 mnt): '【ENG DUB】He Gave Up His Art For Their 15...'",
     "[00:00:18 WIB] Kandidat #11 dilewati (ERROR: [youtube] gkRXl9lDReY: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[00:00:09 WIB] Raka mengunduh & menyusun Sub Indo untuk 'He Dumped His Pregnant Wife for a Rich W...'",
-    "[00:00:07 WIB] Raka mengaudit kandidat #11 (1 jam 7 mnt): 'He Dumped His Pregnant Wife for a Rich W...'",
-    "[00:00:07 WIB] Kandidat #10 dilewati (ERROR: [youtube] ffiUowqCdkg: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
-    "[23:59:57 WIB] Raka mengunduh & menyusun Sub Indo untuk '[ AI MOVIE ] The Alpha King Rejected the...'",
-    "[23:59:55 WIB] Raka mengaudit kandidat #10 (23.6 mnt): '[ AI MOVIE ] The Alpha King Rejected the...'",
-    "[23:59:55 WIB] Kandidat #9 dilewati (ERROR: [youtube] Wkyx__T97gI: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya..."
+    "[00:00:07 WIB] Raka mengaudit kandidat #11 (1 jam 7 mnt): 'He Dumped His Pregnant Wife for a Rich W...'"
   ],
   "crew": {
     "nara": {
@@ -130,7 +130,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Siap audit & sub Indo (Panjang 0/1 & Shorts 0/1)"
+      "bubble": "Mengunduh kandidat #2 & meracik Sub Indo..."
     },
     "sari": {
       "name": "Sari",
