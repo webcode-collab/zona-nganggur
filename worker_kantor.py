@@ -445,7 +445,7 @@ def unduh_video_dan_sub_via_ytdown_riko(url, video_path, srt_path, cookies_path,
 
             tombol_hd = page.locator("a:has-text('1080'), button:has-text('1080'), a:has-text('720'), button:has-text('720')").first
             if tombol_hd.count() > 0:
-                with page.expect_download(timeout=180000) as dl_info:
+                with page.expect_download(timeout=300000) as dl_info:
                     tombol_hd.click()
                 download = dl_info.value
                 download.save_as(video_path)
