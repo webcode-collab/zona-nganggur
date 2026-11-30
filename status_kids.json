@@ -1,8 +1,10 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 14:40:00 WIB",
+  "last_updated": "2026-11-30 15:00:00 WIB",
   "active_work": 1,
   "need_backup_link": false,
+  "made_for_kids": false,
+  "deleted_judol_count": 0,
   "daily_quota": {
     "date": "2026-11-30",
     "long_count": 0,
@@ -11,36 +13,43 @@
   "watchlist": [],
   "latest_seo": {},
   "logs": [
-    "[14:40:00 WIB] Lantai 2 Divisi YouTube Kids (Zona Anak) resmi dibuka & siap produksi animasi 3D ramah anak."
+    "[15:00:00 WIB] Lantai 2 (Divisi Clipper Game & Animasi) aktif penuh bersama Indah (Anti-Judol & Balas Komen 1-5 mnt)."
   ],
   "crew": {
     "nana": {
       "name": "Nana",
-      "role": "3D Kids Animation & Edu Analyst",
-      "division": "Riset Animasi & Lagu Edukasi Anak",
+      "role": "Game Trend & Viral Moment Hunter",
+      "division": "Riset Gameplay Viral & Momen Epik",
       "status": "Working",
-      "bubble": "Menganalisis tren animasi 3D edukasi anak aman (Made for Kids)"
+      "bubble": "Mencari momen gameplay HD paling seru & retensi tinggi"
     },
     "bimo": {
       "name": "Bimo",
-      "role": "Kids Audio & Visual Assembler",
-      "division": "Unduhan HD & Perakitan Visual 3D",
+      "role": "Clip Cutter & HD Assembler",
+      "division": "Pemotongan Klip & Render HD (>=720p)",
       "status": "Working",
-      "bubble": "Menyiapkan visual HD cerah & musik ceria ramah anak"
+      "bubble": "Memotong bagian klimaks & merapikan rasio Shorts/Long"
     },
     "dina": {
       "name": "Dina",
-      "role": "COPPA Compliance & Kids SEO",
-      "division": "Audit Keamanan Anak & Metadata",
+      "role": "Gaming SEO & Audience Specialist",
+      "division": "Judul Viral, Tag Game & Not Made for Kids",
       "status": "Working",
-      "bubble": "Memastikan 100% aman COPPA & setelan Made for Kids aktif"
+      "bubble": "Menyiapkan judul gaming SEO & setelan fitur penuh"
+    },
+    "indah": {
+      "name": "Indah",
+      "role": "23H Gaming Community & Anti-Judol Moderator",
+      "division": "Hapus Judol & Balas Komen (1-5 mnt)",
+      "status": "Working",
+      "bubble": "Siaga 23 jam sapu judol & balas komen penonton game"
     },
     "bos_jem": {
       "name": "Bos Jem",
       "role": "Head of Studio (Lantai 1 & 2)",
-      "division": "Pengawasan Lintas Lantai",
+      "division": "Pengawasan Drama AI & Game Clipper",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi Lantai 2 YouTube Kids"
+      "bubble": "Mengawasi produksi & interaksi komentar Lantai 2"
     }
   }
 }
