@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 08:24:03 WIB",
+  "last_updated": "2026-11-30 08:24:11 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -82,6 +82,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[08:24:11 WIB] Kandidat #13 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 272p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:24:10 WIB] Raka mengaudit HD >=720p kandidat #13 (0.5 mnt): 'Dailymotion vertical demo video...'",
+    "[08:24:10 WIB] Kandidat #12 dilewati (Resolusi fisik file hanya 848x480 (di bawah standar wajib 720p)), lanjut berikutnya...",
     "[08:24:03 WIB] Raka mengunduh kualitas HD >=720p untuk 'This is the #1 quality that makes a good...'",
     "[08:24:02 WIB] Raka mengaudit HD >=720p kandidat #12 (1.1 mnt): 'This is the #1 quality that makes a good...'",
     "[08:24:02 WIB] Kandidat #11 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 480p (Wajib HD >= 720p)), lanjut berikutnya...",
@@ -113,10 +116,7 @@
     "[08:23:18 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #4: 'short drama vertical episode'...",
     "[08:23:15 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #3: 'billionaire ceo short drama'...",
     "[08:23:13 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #2: 'chinese short drama eng sub'...",
-    "[08:23:10 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #1: 'Sang Perintis Miliarder'...",
-    "[08:23:10 WIB] ALERT DAMAR: • SANG PERINTIS MILIARDER S3 Dubbing INDO FULL ... (https://youtu.be/ZQvAA6Fy7Z4) -> Video hilang / Takedown permanen dari YouTube",
-    "[08:23:08 WIB] Shift kantor 23 jam aktif (Standar HD >=720p) — Kuota hari ini: Panjang (1/1), Shorts (0/1).",
-    "[08:16:25 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos."
+    "[08:23:10 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #1: 'Sang Perintis Miliarder'..."
   ],
   "crew": {
     "nara": {
@@ -131,7 +131,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh HD >=720p kandidat #12 & Sub Indo..."
+      "bubble": "Audit HD >=720p & bahasa kandidat #13..."
     },
     "sari": {
       "name": "Sari",
@@ -145,7 +145,7 @@
       "role": "Community & Comment Specialist",
       "division": "Interaksi Penonton",
       "status": "Working",
-      "bubble": "Siaga 23 Jam • Memantau komentar penonton"
+      "bubble": "Siaga 23 jam: Memeriksa komentar baru..."
     },
     "damar": {
       "name": "Damar",
