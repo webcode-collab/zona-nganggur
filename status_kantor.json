@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 19:54:31 WIB",
+  "last_updated": "2026-11-30 22:24:46 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -79,6 +79,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=aejx26PqoAM"
   },
   "logs": [
+    "[22:24:46 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
+    "[22:24:46 WIB] ALERT BOS JEM: • 1M views · 14K reactions | Judul : The Contra... (https://youtu.be/aejx26PqoAM) -> Diblokir di 248 negara (AD, AE, AF, AG, AI) -> Kuota DRAMA PANJANG dikembalikan menjadi 0/1 (siap posting ulang)!",
     "[19:54:31 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[19:54:22 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (720x1282): https://www.youtube.com/watch?v=aejx26PqoAM [Aman & Publik]",
     "[19:54:06 WIB] Putri mengunggah dengan SEO optimal: '1M views · 14K reactions | Judul : The Contract of...'",
@@ -111,9 +113,7 @@
     "[19:50:21 WIB] Riko menganalisis hak cipta kandidat #8 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'",
     "[19:50:21 WIB] Kandidat #7 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[19:50:15 WIB] Riko menganalisis hak cipta kandidat #7 (45.2 mnt): 'Bridge Collapsed, He Let Me Go for His M...'",
-    "[19:50:15 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[19:50:11 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 46 mnt): '[ENG SUB] Contract Marriage to the CEO… ...'",
-    "[19:50:11 WIB] Kandidat #5 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya..."
+    "[19:50:15 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -148,8 +148,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -219,7 +219,8 @@
       "format": "Video Panjang",
       "published_at": "2026-11-30 19:51 WIB",
       "expected_public": true,
-      "quota_refunded": false
+      "quota_refunded": true,
+      "status_takedown": "takedown"
     }
   ],
   "blocked_videos": [
@@ -227,7 +228,8 @@
     "zG7XJwIYeg4",
     "ZRTXPP4XS4M",
     "ZQvAA6Fy7Z4",
-    "SqtMc9xzCpE"
+    "SqtMc9xzCpE",
+    "aejx26PqoAM"
   ],
   "uploaded_titles": [
     "WAVEBORN | Episode 3: The Survivor | Cinematic AI Micro Drama | Drama Pendek Sub Indo",
@@ -255,7 +257,7 @@
   ],
   "daily_quota": {
     "date": "2026-11-30",
-    "long_count": 1,
+    "long_count": 0,
     "shorts_count": 0
   },
   "deleted_judol_count": 1,
@@ -264,7 +266,8 @@
     "zG7XJwIYeg4",
     "ZRTXPP4XS4M",
     "ZQvAA6Fy7Z4",
-    "SqtMc9xzCpE"
+    "SqtMc9xzCpE",
+    "aejx26PqoAM"
   ],
   "need_backup_link": false
 }
