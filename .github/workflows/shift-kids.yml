@@ -1,33 +1,45 @@
-name: Shift Lantai 2 — Clipper Game & Animasi
+name: Shift Lantai 2 — Zona Anak (23 Jam)
 
 on:
   schedule:
-    - cron: '12,37 * * * *'
+    # Berjalan otomatis setiap 5 menit (24 jam penuh; jam 05:00-06:00 WIB diatur istirahat di worker_kids.py)
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: shift-lantai-2-zona-anak
+  cancel-in-progress: false
+
 jobs:
-  produksi-lantai-2:
+  run-studio-lt2:
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg & Dependensi Python
+      - name: Install FFmpeg & Node.js (Runtime Anti-Bot yt-dlp)
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install --upgrade yt-dlp requests google-api-python-client google-auth google-auth-oauthlib
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg nodejs
 
-      - name: Jalankan Worker Lantai 2 (Clipper Game & Indah Anti-Judol)
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -U yt-dlp requests google-auth google-auth-oauthlib google-auth-httplib2 google-api-python-client
+
+      - name: Jalankan Tim Lantai 2 (Nana, Bimo, Dina, Indah, Bos Jem)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_TOKEN_KIDS_JSON: ${{ secrets.YOUTUBE_TOKEN_KIDS_JSON }}
@@ -37,11 +49,14 @@ jobs:
         run: |
           python worker_kids.py
 
-      - name: Simpan Status & Log Lantai 2 ke GitHub
+      - name: Sinkronisasi Status & Riwayat ke GitHub
         run: |
+          rm -f yt_cookies_lt2.txt temp_lt2_*
           git config --local user.email "action@github.com"
-          git config --local user.name "Zona Nganggur Lt2 Bot"
-          git add status_kids.json antrean_kids.json riwayat_kids.json || true
-          git commit -m "Update status operasional Lantai 2 [skip ci]" || exit 0
+          git config --local user.name "Zona Anak Bot Lt.2"
           git pull --rebase origin main || true
-          git push
+          git add status_kids.json antrean_kids.json riwayat_kids.json || true
+          if ! git diff --staged --quiet; then
+            git commit -m "Update status & log Lantai 2 (Zona Anak)"
+            git push origin main
+          fi
