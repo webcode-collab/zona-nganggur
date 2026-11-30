@@ -1,7 +1,6 @@
 import os
 import re
 import json
-import time
 import glob
 import random
 import subprocess
@@ -22,16 +21,17 @@ YOUTUBE_TOKEN_KIDS_JSON = os.environ.get("YOUTUBE_TOKEN_KIDS_JSON", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
-# Lantai 2 menggunakan audience umum agar komentar & monetisasi aktif penuh
+# Tetap False (Not Made for Kids) agar komentar, lonceng, & monetisasi aktif penuh
 MADE_FOR_KIDS = False
 
-KATA_KUNCI_GAME = [
-    "epic boss fight gameplay no commentary 4k",
-    "best gaming moments compilation hd",
-    "satisfying simulation game gameplay 60fps",
-    "indie adventure game full gameplay hd",
-    "3d animation short film action fantasy hd",
-    "train simulator realistic gameplay hd"
+# Kata kunci konten ramah anak & keluarga (animasi petualangan, dongeng, sains seru, hewan lucu)
+KATA_KUNCI_ANAK = [
+    "animasi petualangan keluarga sub indo hd",
+    "cerita dongeng fantasi animasi 3d sub indo",
+    "fakta unik hewan lucu untuk semua umur hd",
+    "eksperimen sains seru dan kreatif hd",
+    "film pendek animasi 3d tanpa dialog inspiratif hd",
+    "kereta api mainan dan miniatur petualangan hd"
 ]
 
 POLA_JUDOL = re.compile(
@@ -134,11 +134,9 @@ def moderasi_dan_balas_komentar(youtube, state):
             author_channel = c_snip.get("authorChannelId", {}).get("value", "")
             teks_asli = c_snip.get("textOriginal", "")
 
-            # Abaikan komentar milik channel sendiri
             if author_channel == channel_id:
                 continue
 
-            # Cek indikasi judol (normalisasi karakter unicode/spasi)
             teks_bersih = re.sub(r"[^a-zA-Z0-9\s]", "", teks_asli)
             if POLA_JUDOL.search(teks_asli) or POLA_JUDOL.search(teks_bersih):
                 try:
@@ -151,7 +149,6 @@ def moderasi_dan_balas_komentar(youtube, state):
                 except Exception as e:
                     print(f"[Gagal hapus judol] {e}")
 
-            # Cek apakah sudah pernah dibalas oleh channel kita
             sudah_dibalas = False
             for rep in item.get("replies", {}).get("comments", []):
                 rep_author = rep["snippet"].get("authorChannelId", {}).get("value", "")
@@ -161,13 +158,13 @@ def moderasi_dan_balas_komentar(youtube, state):
 
             if not sudah_dibalas and komentar_dibalas < 5:
                 prompt = (
-                    "Kamu adalah admin komunitas channel YouTube gaming & animasi 3D yang ramah dan seru. "
-                    f"Balas komentar penonton berikut dalam bahasa Indonesia santai (maksimal 18 kata, tanpa hashtag, tanpa link):\n"
+                    "Kamu adalah admin channel YouTube hiburan ramah anak & keluarga (Zona Anak) yang sopan, ceria, dan positif. "
+                    f"Balas komentar penonton berikut dalam bahasa Indonesia ramah (maksimal 18 kata, tanpa hashtag, tanpa link):\n"
                     f"Komentar: \"{teks_asli}\""
                 )
                 balasan = panggil_gemini(prompt)
                 if not balasan:
-                    balasan = "Terima kasih sudah mampir nonton! Momen mana yang paling seru menurutmu?"
+                    balasan = "Terima kasih sudah menonton! Bagian mana dari cerita ini yang paling kamu suka?"
                 try:
                     youtube.comments().insert(
                         part="snippet",
@@ -191,32 +188,37 @@ def moderasi_dan_balas_komentar(youtube, state):
     except Exception as e:
         print(f"[Moderasi Lt.2 Error] {e}")
 
-def cari_kandidat_gameplay(mode_shorts, riwayat_ids, state):
-    """Nana mencari kandidat video gameplay / animasi HD (>=720p)."""
-    update_crew(state, "nana", "Working", f"Mencari kandidat {'Shorts' if mode_shorts else 'Gameplay Panjang'} HD...")
+def deteksi_bahasa_indonesia(judul):
+    kata_indo = ["sub indo", "bahasa indonesia", "dubbing", "cerita", "petualangan", "dongeng", "fakta", "hewan", "lucu", "seru", "anak"]
+    j_low = judul.lower()
+    return any(k in j_low for k in kata_indo)
 
-    # Cek antrean link manual dari dashboard Lantai 2 terlebih dahulu
+def cari_kandidat_konten_anak(mode_shorts, riwayat_ids, state):
+    """Nana meriset konten ramah anak & keluarga viral HD (>=720p), mirip pola Lantai 1."""
+    update_crew(state, "nana", "Working", f"Riset konten ramah anak {'Shorts' if mode_shorts else 'Panjang'} HD...")
+
+    # Cek antrean link cadangan dari dashboard Lantai 2 terlebih dahulu
     q_data = muat_json(QUEUE_FILE, {"queue": []})
     queue = q_data.get("queue", [])
     if queue:
         url_prioritas = queue.pop(0)
         simpan_json(QUEUE_FILE, {"queue": queue})
-        tambah_log(state, f"Nana mengambil link antrean Lantai 2: {url_prioritas}")
+        tambah_log(state, f"Nana mengambil link cadangan Lantai 2: {url_prioritas}")
         return {
             "url": url_prioritas,
-            "title": "Klip Pilihan Antrean Lantai 2",
+            "title": "Konten Pilihan Antrean Lantai 2",
             "id": url_prioritas,
             "engagement_score": 99999,
-            "dub_type": "Antrean Manual Lt.2"
+            "dub_type": "Link Cadangan Lt.2"
         }
 
-    kueri = random.choice(KATA_KUNCI_GAME)
+    kueri = random.choice(KATA_KUNCI_ANAK)
     if mode_shorts:
         kueri += " #shorts"
 
     cmd = [
         "yt-dlp",
-        f"ytsearch12:{kueri}",
+        f"ytsearch15:{kueri}",
         "--dump-json",
         "--flat-playlist",
         "--no-warnings"
@@ -248,21 +250,25 @@ def cari_kandidat_gameplay(mode_shorts, riwayat_ids, state):
                 if not (300 <= dur <= 10800):
                     continue
 
+            is_indo = deteksi_bahasa_indonesia(title)
+            skor = views * (2 if is_indo else 1)
+            label_bahasa = "Sub/Dub Indo HD" if is_indo else "Visual Universal HD"
+
             url = f"https://www.youtube.com/watch?v={vid_id}"
             kandidat_valid.append({
                 "id": vid_id,
                 "url": url,
                 "title": title,
                 "duration": dur,
-                "engagement_score": views,
-                "dub_type": "Gameplay / Animasi HD"
+                "engagement_score": skor,
+                "dub_type": label_bahasa
             })
             if len(watchlist) < 5:
                 watchlist.append({
                     "title": title,
                     "url": url,
                     "engagement_score": views,
-                    "dub_type": "Shorts HD" if mode_shorts else "Gameplay HD"
+                    "dub_type": label_bahasa
                 })
         except Exception:
             continue
@@ -278,8 +284,8 @@ def cari_kandidat_gameplay(mode_shorts, riwayat_ids, state):
     update_crew(state, "nana", "Standby", f"Kandidat terpilih: {terpilih['title'][:38]}...")
     return terpilih
 
-def unduh_video_hd(kandidat, mode_shorts, state):
-    """Bimo mengunduh dan memastikan resolusi minimal HD 720p."""
+def unduh_dan_rakit_hd(kandidat, mode_shorts, state):
+    """Bimo mengunduh & memastikan kualitas gambar minimal HD 720p."""
     update_crew(state, "bimo", "Working", "Mengunduh & merakit video HD (>=720p)...")
     for f in glob.glob("temp_lt2_*"):
         try:
@@ -310,7 +316,6 @@ def unduh_video_hd(kandidat, mode_shorts, state):
         return None
 
     raw_file = files[0]
-    # Verifikasi tinggi piksel >= 720p menggunakan ffprobe
     try:
         probe = subprocess.check_output([
             "ffprobe", "-v", "error", "-select_streams", "v:0",
@@ -328,14 +333,14 @@ def unduh_video_hd(kandidat, mode_shorts, state):
     return raw_file
 
 def buat_metadata_seo(judul_asal, mode_shorts, state):
-    """Dina menyusun judul, deskripsi, dan tag SEO gaming/animasi."""
-    update_crew(state, "dina", "Working", "Menyusun judul viral & SEO gaming...")
-    jenis = "YouTube Shorts (vertikal singkat)" if mode_shorts else "Video Gameplay / Animasi Panjang"
+    """Dina menyusun judul & SEO ramah keluarga (Not Made for Kids)."""
+    update_crew(state, "dina", "Working", "Menyusun judul menarik & SEO ramah keluarga...")
+    jenis = "YouTube Shorts (vertikal singkat)" if mode_shorts else "Video Panjang Hiburan & Edukasi Keluarga"
     prompt = (
-        f"Buatkan metadata SEO YouTube bahasa Indonesia yang menarik dan klik-worthy untuk {jenis} berdasarkan judul referensi:\n"
+        f"Buatkan metadata SEO YouTube bahasa Indonesia yang menarik, positif, dan ramah keluarga untuk {jenis} berdasarkan judul referensi:\n"
         f"\"{judul_asal}\"\n\n"
         "Balas HANYA dalam format JSON valid tanpa markdown:\n"
-        "{\"title\": \"judul maksimal 85 karakter\", \"description\": \"deskripsi singkat 2 paragraf + ajakan subscribe\", \"tags\": [\"gaming\", \"gameplay\", \"animasi3d\"]}"
+        "{\"title\": \"judul maksimal 85 karakter\", \"description\": \"deskripsi singkat 2 paragraf + ajakan subscribe\", \"tags\": [\"animasi\", \"ceritapendek\", \"hiburankeluarga\"]}"
     )
     hasil = panggil_gemini(prompt)
     try:
@@ -345,11 +350,11 @@ def buat_metadata_seo(judul_asal, mode_shorts, state):
             meta["title"] = (meta["title"][:76] + " #Shorts").strip()
         return meta
     except Exception:
-        prefix = "Momen Epik Gameplay! " if not mode_shorts else "Detik-Detik Paling Seru! #Shorts "
+        prefix = "Kisah Seru & Menarik! " if not mode_shorts else "Momen Seru & Lucu! #Shorts "
         return {
             "title": (prefix + judul_asal)[:85],
-            "description": f"{judul_asal}\n\nJangan lupa like, komentar, dan subscribe untuk klip game dan animasi HD seru lainnya!",
-            "tags": ["gaming", "gameplay", "clips", "shorts" if mode_shorts else "walkthrough"]
+            "description": f"{judul_asal}\n\nSelamat menonton! Jangan lupa like, komentar, dan subscribe channel Zona Anak untuk cerita seru lainnya.",
+            "tags": ["animasi", "petualangan", "edukasi", "shorts" if mode_shorts else "ceritaanak"]
         }
 
 def upload_ke_youtube(youtube, file_path, meta, state):
@@ -359,7 +364,7 @@ def upload_ke_youtube(youtube, file_path, meta, state):
             "title": meta["title"],
             "description": meta["description"],
             "tags": meta.get("tags", []),
-            "categoryId": "20"  # Kategori 20 = Gaming
+            "categoryId": "24"  # Kategori 24 = Entertainment (Hiburan Umum / Keluarga)
         },
         "status": {
             "privacyStatus": "public",
@@ -398,11 +403,11 @@ def main():
         "latest_seo": {},
         "logs": [],
         "crew": {
-            "nana": {"name": "Nana", "role": "Game Trend & Viral Moment Hunter", "division": "Riset Gameplay Viral & Momen Epik", "status": "Standby", "bubble": "Siap riset gameplay"},
-            "bimo": {"name": "Bimo", "role": "Clip Cutter & HD Assembler", "division": "Pemotongan Klip & Render HD (>=720p)", "status": "Standby", "bubble": "Siap render HD"},
-            "dina": {"name": "Dina", "role": "Gaming SEO & Audience Specialist", "division": "Judul Viral, Tag Game & Not Made for Kids", "status": "Standby", "bubble": "Siap optimasi SEO"},
-            "indah": {"name": "Indah", "role": "23H Gaming Community & Anti-Judol Moderator", "division": "Hapus Judol & Balas Komen (1-5 mnt)", "status": "Working", "bubble": "Siaga 23 jam sapu judol"},
-            "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Pengawasan Drama AI & Game Clipper", "status": "Monitoring", "bubble": "Mengawasi Lantai 2"}
+            "nana": {"name": "Nana", "role": "Kids & Family Trend Researcher", "division": "Riset Konten Anak & Keluarga Viral", "status": "Standby", "bubble": "Siap riset konten ramah anak"},
+            "bimo": {"name": "Bimo", "role": "HD Video Assembler & Quality Control", "division": "Unduh & Audit Resolusi HD (>=720p)", "status": "Standby", "bubble": "Siap rakit video HD"},
+            "dina": {"name": "Dina", "role": "Family SEO & Audience Specialist", "division": "Judul Menarik, SEO & Not Made for Kids", "status": "Standby", "bubble": "Siap optimasi SEO"},
+            "indah": {"name": "Indah", "role": "23H Community & Anti-Judol Moderator", "division": "Hapus Judol & Balas Komen (1-5 mnt)", "status": "Working", "bubble": "Siaga 23 jam sapu judol"},
+            "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Pengawasan Drama AI & Zona Anak", "status": "Monitoring", "bubble": "Mengawasi Lantai 2"}
         }
     })
 
@@ -416,7 +421,6 @@ def main():
 
     state["office_open"] = True
 
-    # Reset kuota jika berganti tanggal WIB
     quota = state.get("daily_quota", {})
     if quota.get("date") != hari_ini:
         quota = {"date": hari_ini, "long_count": 0, "shorts_count": 0}
@@ -427,10 +431,10 @@ def main():
 
     youtube = get_youtube_service()
 
-    # 1. Indah selalu memoderasi judol & membalas komentar setiap kali shift berjalan
+    # 1. Indah memoderasi judol & membalas komentar penonton
     moderasi_dan_balas_komentar(youtube, state)
 
-    # 2. Tentukan target produksi Lantai 2 yang belum terpenuhi hari ini
+    # 2. Cek kuota harian Lantai 2 (1 Shorts + 1 Video Panjang)
     target_mode = None
     if quota.get("shorts_count", 0) < 1:
         target_mode = "shorts"
@@ -449,13 +453,13 @@ def main():
     is_shorts = (target_mode == "shorts")
     tambah_log(state, f"Memulai shift produksi Lantai 2 ({'Shorts' if is_shorts else 'Panjang'})...")
 
-    kandidat = cari_kandidat_gameplay(is_shorts, uploaded_ids, state)
+    kandidat = cari_kandidat_konten_anak(is_shorts, uploaded_ids, state)
     if not kandidat:
         state["need_backup_link"] = True
         tambah_log(state, "Belum ditemukan kandidat baru. Menunggu link cadangan di antrean_kids.json.")
-        kirim_telegram("⚠️ <b>[LANTAI 2 — CLIPPER GAME]</b> Tim belum menemukan kandidat baru. Tempel link gameplay di dashboard Lantai 2!")
+        kirim_telegram("⚠️ <b>[LANTAI 2 — ZONA ANAK]</b> Tim belum menemukan kandidat baru. Tempel link video ramah anak di dashboard Lantai 2!")
     else:
-        file_video = unduh_video_hd(kandidat, is_shorts, state)
+        file_video = unduh_dan_rakit_hd(kandidat, is_shorts, state)
         if not file_video:
             state["need_backup_link"] = True
             tambah_log(state, "Unduhan gagal/resolusi <720p. Meminta link cadangan di Lantai 2.")
@@ -475,7 +479,7 @@ def main():
 
                 tambah_log(state, f"SUKSES TAYANG LT.2: {meta['title']} ({yt_url})")
                 kirim_telegram(
-                    f"🎮 <b>[LANTAI 2 — CLIPPER GAME TAYANG]</b>\n"
+                    f"🌟 <b>[LANTAI 2 — ZONA ANAK TAYANG]</b>\n"
                     f"• Format: {'Shorts HD' if is_shorts else 'Video Panjang HD'}\n"
                     f"• Judul: {meta['title']}\n"
                     f"• Link: {yt_url}\n"
