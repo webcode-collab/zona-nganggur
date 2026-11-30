@@ -91,7 +91,6 @@ def deteksi_komentar_judol(teks):
     if not teks:
         return False
     t_lower = teks.lower()
-    # Deteksi huruf unicode dekoratif (sering dipakai akun bot judol seperti 𝐆𝐀𝐂𝐎𝐑 / 𝐒𝐋𝐎𝐓)
     ada_unicode_aneh = any(0x1D400 <= ord(ch) <= 0x1D7FF or 0x24B6 <= ord(ch) <= 0x24E9 for ch in teks)
     bersih = re.sub(r'[^a-z0-9\s]', '', t_lower)
 
@@ -190,7 +189,6 @@ def load_state():
             if quota.get("date") != hari_ini:
                 data["daily_quota"] = {"date": hari_ini, "long_count": 0, "shorts_count": 0}
                 data["deleted_judol_count"] = 0
-            # Migrasi otomatis jika masih memakai crew lama
             if "rara" not in data.get("crew", {}):
                 data["crew"] = default_crew()
             return data
@@ -443,7 +441,6 @@ def unduh_video_dan_sub_via_ytdown_riko(url, video_path, srt_path, cookies_path,
 
             page.wait_for_timeout(7000)
 
-            # Cari tombol download kualitas HD (1080p / 720p)
             tombol_hd = page.locator("a:has-text('1080'), button:has-text('1080'), a:has-text('720'), button:has-text('720')").first
             if tombol_hd.count() > 0:
                 with page.expect_download(timeout=180000) as dl_info:
@@ -454,7 +451,6 @@ def unduh_video_dan_sub_via_ytdown_riko(url, video_path, srt_path, cookies_path,
                     berhasil_ytdown = True
                     tambah_log(state, "Riko berhasil mengunduh video HD dari app.ytdown.to/en38/!")
 
-            # Cek apakah ada tombol unduh subtitle (.srt / Subtitle) di halaman ytdown.to
             tombol_sub = page.locator("a:has-text('SRT'), a:has-text('Subtitle'), button:has-text('SRT'), button:has-text('Subtitle')").first
             if berhasil_ytdown and tombol_sub.count() > 0:
                 try:
@@ -472,7 +468,6 @@ def unduh_video_dan_sub_via_ytdown_riko(url, video_path, srt_path, cookies_path,
     except Exception as err_pw:
         tambah_log(state, f"Info browser ytdown.to ({str(err_pw)[:65]}), Riko melanjutkan jalur cadangan...")
 
-    # Jika ytdown.to meminta interaksi manusia di server cloud, gunakan jalur cadangan HD >= 720p
     if not berhasil_ytdown:
         is_yt = ("youtube.com" in url) or ("youtu.be" in url)
         format_hd_wajib = (
@@ -504,7 +499,6 @@ def unduh_video_dan_sub_via_ytdown_riko(url, video_path, srt_path, cookies_path,
                 with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                     ydl.download([url])
                 if os.path.exists(video_path) and os.path.getsize(video_path) > 50000:
-                    # Cek apakah file subtitle ikut terunduh
                     base_no_ext = video_path.replace(".mp4", "")
                     for lang_code in ["id", "en", "zh-Hans", "zh"]:
                         kandidat_sub = f"{base_no_ext}.{lang_code}.srt"
@@ -524,10 +518,8 @@ def unduh_video_dan_sub_via_ytdown_riko(url, video_path, srt_path, cookies_path,
         if not (os.path.exists(video_path) and os.path.getsize(video_path) > 50000):
             raise RuntimeError(error_terakhir)
 
-    # Verifikasi fisik wajib HD >= 720p
     w, h = cek_resolusi_fisik_ffprobe(video_path)
 
-    # Jika subtitle belum tersedia dari unduhan, Riko membuatkannya dari audio
     if not (os.path.exists(srt_path) and os.path.getsize(srt_path) > 20):
         tambah_log(state, "Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...")
         buat_subtitel_indo_cadangan(video_path, srt_path)
@@ -591,11 +583,6 @@ def susun_balasan_ramah_indah(penulis, teks_komen, judul_video=""):
 
 
 def jalankan_moderasi_judol_dan_balas_indah(youtube, state):
-    """
-    Indah memantau seluruh komentar 23 jam:
-    1. Komentar iklan judol langsung dihapus seketika.
-    2. Komentar penonton normal dibalas dengan jeda 1-5 menit setelah komentar masuk.
-    """
     set_staf(state, "indah", "Working", "Siaga 23 jam: Menyaring judol & cek jeda komen 1-5 mnt...", sync_github=True)
     balasan_baru = 0
     judol_dihapus = 0
@@ -634,7 +621,6 @@ def jalankan_moderasi_judol_dan_balas_indah(youtube, state):
                     if author_id == my_channel_id:
                         continue
 
-                    # 1. Cek iklan judol -> langsung hapus!
                     if deteksi_komentar_judol(teks_komen):
                         try:
                             youtube.comments().setModerationStatus(
@@ -670,7 +656,6 @@ def jalankan_moderasi_judol_dan_balas_indah(youtube, state):
                         state["replied_comment_ids"].append(cid)
                         continue
 
-                    # 2. Terapkan aturan jeda 1 - 5 menit setelah komentar netizen masuk
                     umur_detik = 999
                     if published_at_str:
                         try:
@@ -679,11 +664,10 @@ def jalankan_moderasi_judol_dan_balas_indah(youtube, state):
                         except Exception:
                             umur_detik = 180
 
-                    jeda_target_detik = random.randint(60, 300)  # 1 - 5 menit
+                    jeda_target_detik = random.randint(60, 300)
                     if umur_detik < 60:
                         sisa_tunggu = int(jeda_target_detik - umur_detik)
                         if sisa_tunggu <= 95:
-                            # Tunggu langsung dalam sesi ini agar terbalas tepat di rentang 1-5 menit
                             tambah_log(state, f"Indah menunggu jeda alami {sisa_tunggu} dtk sebelum membalas {penulis}...")
                             time.sleep(sisa_tunggu)
                         else:
@@ -720,11 +704,19 @@ def jalankan_moderasi_judol_dan_balas_indah(youtube, state):
 
 
 def audit_takedown_bos_jem(youtube, state):
+    """
+    Bos Jem mengaudit status video. Jika video yang di-upload HARI INI terdeteksi
+    dihapus / di-takedown / ditolak / dikunci private, kuota hari ini otomatis
+    dikurangi kembali (1/1 -> 0/1) agar tim segera memposting video pengganti!
+    """
     set_staf(state, "bos_jem", "Working", "Mengaudit status takedown & blokir video...")
     peringatan_baru = []
     riwayat = state.get("published_history", [])
     if not riwayat:
         return []
+
+    hari_ini = waktu_wib().strftime("%Y-%m-%d")
+    quota = state["daily_quota"]
 
     cek_list = riwayat[-15:]
     ids_str = ",".join([v["yt_id"] for v in cek_list if v.get("yt_id")])
@@ -764,7 +756,23 @@ def audit_takedown_bos_jem(youtube, state):
 
             if masalah and yid not in state["blocked_videos"]:
                 state["blocked_videos"].append(yid)
-                pesan_alert = f"• {judul[:45]}... (https://youtu.be/{yid}) -> {masalah}"
+                catatan["status_takedown"] = "takedown"
+
+                # Jika video yang dihapus/takedown adalah postingan HARI INI, buka kembali kuotanya!
+                pub_date = str(catatan.get("published_at", ""))[:10]
+                is_shorts_video = (catatan.get("format") == "Shorts")
+                info_reset_kuota = ""
+
+                if pub_date == hari_ini and not catatan.get("quota_refunded", False):
+                    catatan["quota_refunded"] = True
+                    if is_shorts_video and quota.get("shorts_count", 0) > 0:
+                        quota["shorts_count"] -= 1
+                        info_reset_kuota = " -> Kuota SHORTS dikembalikan menjadi 0/1 (siap posting ulang)!"
+                    elif not is_shorts_video and quota.get("long_count", 0) > 0:
+                        quota["long_count"] -= 1
+                        info_reset_kuota = " -> Kuota DRAMA PANJANG dikembalikan menjadi 0/1 (siap posting ulang)!"
+
+                pesan_alert = f"• {judul[:45]}... (https://youtu.be/{yid}) -> {masalah}{info_reset_kuota}"
                 peringatan_baru.append(pesan_alert)
                 tambah_log(state, f"ALERT BOS JEM: {pesan_alert}")
 
@@ -1035,11 +1043,6 @@ def jalankan_shift_kantor():
     state["office_open"] = True
     state["active_work"] = 1
     quota = state["daily_quota"]
-    tambah_log(
-        state,
-        f"Shift kantor 23 jam aktif — Kuota hari ini: Panjang ({quota['long_count']}/1), Shorts ({quota['shorts_count']}/1).",
-        sync_github=True
-    )
 
     youtube = get_youtube_service()
     if not youtube:
@@ -1048,9 +1051,17 @@ def jalankan_shift_kantor():
         save_state(state, sync_github=True)
         return
 
+    # Audit takedown/penghapusan video DULU agar kuota langsung terbuka jika ada video hari ini yang hilang
+    alert_takedown = audit_takedown_bos_jem(youtube, state)
+
+    tambah_log(
+        state,
+        f"Shift kantor 23 jam aktif — Kuota hari ini: Panjang ({quota['long_count']}/1), Shorts ({quota['shorts_count']}/1).",
+        sync_github=True
+    )
+
     cookies_path = siapkan_cookies_youtube()
     daftar_judul_lama = ambil_daftar_judul_channel_live(youtube, state)
-    alert_takedown = audit_takedown_bos_jem(youtube, state)
 
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
     is_manual = (event_name == "workflow_dispatch")
@@ -1139,13 +1150,16 @@ def jalankan_shift_kantor():
                     time.sleep(6)
                     cek_post = youtube.videos().list(part="status,contentDetails", id=yt_new_id).execute()
                     status_tayang = "Aman & Publik"
+                    kena_takedown_langsung = False
+
                     if cek_post.get("items"):
                         st_item = cek_post["items"][0].get("status", {})
                         cd_item = cek_post["items"][0].get("contentDetails", {})
                         blocked_now = cd_item.get("regionRestriction", {}).get("blocked", [])
-                        if st_item.get("uploadStatus") == "rejected":
+                        if st_item.get("uploadStatus") in ["rejected", "deleted", "failed"]:
+                            kena_takedown_langsung = True
                             status_tayang = f"DITOLAK YOUTUBE ({st_item.get('rejectionReason', 'Copyright')})"
-                            alert_takedown.append(f"• {judul_seo} -> {status_tayang}")
+                            alert_takedown.append(f"• {judul_seo} -> {status_tayang} (Kuota tidak dipotong, mencari pengganti)")
                         elif blocked_now:
                             status_tayang = f"TERBLOKIR {len(blocked_now)} NEGARA"
                             alert_takedown.append(f"• {judul_seo} -> {status_tayang}")
@@ -1156,10 +1170,12 @@ def jalankan_shift_kantor():
                     state["uploaded_titles"].append(judul_seo)
                     state["uploaded_titles"] = list(dict.fromkeys(state["uploaded_titles"]))[-300:]
 
-                    if mode_shorts:
-                        state["daily_quota"]["shorts_count"] += 1
-                    else:
-                        state["daily_quota"]["long_count"] += 1
+                    # Hanya hitung kuota jika video tidak langsung di-takedown saat pemeriksaan awal
+                    if not kena_takedown_langsung:
+                        if mode_shorts:
+                            state["daily_quota"]["shorts_count"] += 1
+                        else:
+                            state["daily_quota"]["long_count"] += 1
 
                     state["published_history"].append({
                         "yt_id": yt_new_id,
@@ -1168,9 +1184,14 @@ def jalankan_shift_kantor():
                         "resolution": f"{lebar_px}x{tinggi_px}",
                         "format": "Shorts" if mode_shorts else "Video Panjang",
                         "published_at": sekarang.strftime("%Y-%m-%d %H:%M WIB"),
-                        "expected_public": True
+                        "expected_public": True,
+                        "quota_refunded": kena_takedown_langsung
                     })
                     state["published_history"] = state["published_history"][-80:]
+
+                    if kena_takedown_langsung:
+                        state["blocked_videos"].append(yt_new_id)
+                        raise RuntimeError(f"Video langsung ditolak/takedown setelah upload ({status_tayang})")
 
                     link_hasil = f"https://www.youtube.com/shorts/{yt_new_id}" if mode_shorts else f"https://www.youtube.com/watch?v={yt_new_id}"
                     state["latest_seo"] = {
@@ -1197,7 +1218,6 @@ def jalankan_shift_kantor():
             if not berhasil_produksi:
                 laporan_video = f"Kandidat HD >=720p untuk {jenis_tayangan} masih disaring; Rara, Riko & Putri tetap bekerja pada siklus berikutnya."
 
-    # Indah bertugas 23 jam menghapus komentar judol & membalas komentar netizen (jeda 1-5 menit)
     total_balasan, total_judol_hapus, laporan_klaim_indah = jalankan_moderasi_judol_dan_balas_indah(youtube, state)
 
     if cookies_path and os.path.exists(cookies_path):
