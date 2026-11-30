@@ -25,15 +25,20 @@ jobs:
       - name: Ambil Kode Kantor
         uses: actions/checkout@v4
 
-      - name: Siapkan Python 3.11 & FFmpeg
+      - name: Siapkan Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
+      - name: Siapkan Deno Runtime (JS Solver YouTube)
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
       - name: Instal FFmpeg & Pustaka Produksi
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg nodejs
-          pip install --upgrade "yt-dlp[default]" faster-whisper deep-translator moviepy google-api-python-client google-auth-oauthlib
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install --upgrade "yt-dlp[default]" yt-dlp-ejs faster-whisper deep-translator moviepy google-api-python-client google-auth-oauthlib
 
       - name: Jalankan Shift Karyawan AI
         env:
