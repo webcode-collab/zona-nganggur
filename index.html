@@ -1304,7 +1304,15 @@
         const crewList = document.getElementById('crew-list');
         crewList.innerHTML = '';
 
-        for (const [key, info] of Object.entries(state.crew)) {
+        const crewMap = {
+          rara:    state.crew.rara    || state.crew.nara  || { name: 'Rara',    role: 'AI Drama China & Barat Analyst', division: 'Riset & Analisis Tren YouTube', status: 'Working', bubble: 'Menganalisis drama China & Barat AI HD (>=720p)' },
+          riko:    state.crew.riko    || state.crew.raka  || { name: 'Riko',    role: 'Copyright Analyst & ytdown.to Acquisition', division: 'Audit Hak Cipta & Unduhan', status: 'Working', bubble: 'Siap audit hak cipta & unduh via ytdown.to' },
+          putri:   state.crew.putri   || state.crew.sari  || { name: 'Putri',   role: 'YouTube SEO & Publishing Expert', division: 'Optimasi SEO & Publikasi', status: 'Working', bubble: 'Menyiapkan metadata SEO & jadwal tayang' },
+          indah:   state.crew.indah   || state.crew.kira  || { name: 'Indah',   role: '23H Community & Anti-Judol Moderator', division: 'Moderasi Judol & Balas Komen (1-5 mnt)', status: 'Working', bubble: 'Siaga 23 jam hapus judol & balas komen' },
+          bos_jem: state.crew.bos_jem || state.crew.damar || { name: 'Bos Jem', role: 'Head of Studio & Telegram Reporter', division: 'Pengawasan & Laporan Telegram', status: 'Monitoring', bubble: 'Mengawasi seluruh tim & laporan Telegram' }
+        };
+
+        for (const [key, info] of Object.entries(crewMap)) {
           if (isOfficeOpenNow) picuEstafetKerja(key, info.status);
           const ag = agents3D[key];
           const statusEfektif = (key === 'indah' && isOfficeOpenNow) ? 'Working' : (isOfficeOpenNow ? info.status : 'Off-Duty');
