@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 09:13:11 WIB",
+  "last_updated": "2026-11-30 09:23:48 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -82,6 +82,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[09:23:48 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (1/1), Shorts (0/1).",
     "[09:13:11 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
     "[09:13:06 WIB] Kandidat #18 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
     "[09:13:05 WIB] Raka mengaudit HD >=720p kandidat #18 (1.0 mnt): 'STY: Calvin Verdonk Dipastikan Absen Law...'",
@@ -115,44 +116,43 @@
     "[09:12:51 WIB] Raka mengaudit HD >=720p kandidat #4 (2.1 mnt): 'Satu Acara dengan Aaliyah Massaid dan Th...'",
     "[09:12:51 WIB] Kandidat #3 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
     "[09:12:50 WIB] Raka mengaudit HD >=720p kandidat #3 (2.2 mnt): 'Lama Tak Terdengar Kabarnya, Wika Salim ...'",
-    "[09:12:50 WIB] Kandidat #2 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[09:12:44 WIB] Raka mengaudit HD >=720p kandidat #2 (2.4 mnt): 'The Best AI Short Film You'll See Today ...'"
+    "[09:12:50 WIB] Kandidat #2 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya..."
   ],
   "crew": {
-    "nara": {
-      "name": "Nara",
-      "role": "Viral Engagement Analyst",
-      "division": "Riset & Kurasi",
+    "rara": {
+      "name": "Rara",
+      "role": "AI Drama China & Barat Analyst",
+      "division": "Riset & Analisis Tren YouTube",
       "status": "Working",
-      "bubble": "Terus menyaring kandidat HD >=720p (Shorts 0/1)"
+      "bubble": "Menganalisis drama China & Barat AI HD (>=720p)"
     },
-    "raka": {
-      "name": "Raka",
-      "role": "Cloud Acquisition & Sub ID",
-      "division": "Produksi Media",
+    "riko": {
+      "name": "Riko",
+      "role": "Copyright Analyst & ytdown.to Acquisition",
+      "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Siap audit HD >=720p & sub Indo (Shorts 0/1)"
+      "bubble": "Siap audit hak cipta & unduh via ytdown.to"
     },
-    "sari": {
-      "name": "Sari",
-      "role": "YouTube SEO & Publisher",
-      "division": "Distribusi Channel",
+    "putri": {
+      "name": "Putri",
+      "role": "YouTube SEO & Publishing Expert",
+      "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Menyiapkan jadwal tayang (Shorts 0/1)"
+      "bubble": "Menyiapkan metadata SEO & jadwal tayang"
     },
-    "kira": {
-      "name": "Kira",
-      "role": "Community & Comment Specialist",
-      "division": "Interaksi Penonton",
+    "indah": {
+      "name": "Indah",
+      "role": "23H Community & Anti-Judol Moderator",
+      "division": "Moderasi Judol & Balas Komen (1-5 mnt)",
       "status": "Working",
-      "bubble": "Siaga 23 Jam • Memantau komentar penonton"
+      "bubble": "Siaga 23 jam hapus judol & balas komen"
     },
-    "damar": {
-      "name": "Damar",
-      "role": "Head of Production & Reporter",
-      "division": "Manajemen Eksekutif",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+    "bos_jem": {
+      "name": "Bos Jem",
+      "role": "Head of Studio & Telegram Reporter",
+      "division": "Pengawasan & Laporan Telegram",
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -228,5 +228,6 @@
     "date": "2026-11-30",
     "long_count": 1,
     "shorts_count": 0
-  }
+  },
+  "deleted_judol_count": 0
 }
