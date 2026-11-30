@@ -18,20 +18,21 @@ HISTORY_FILE = "riwayat_kids.json"
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 YOUTUBE_TOKEN_KIDS_JSON = os.environ.get("YOUTUBE_TOKEN_KIDS_JSON", "").strip()
+YOUTUBE_COOKIES_TXT = os.environ.get("YOUTUBE_COOKIES_TXT", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 # Tetap False (Not Made for Kids) agar komentar, lonceng, & monetisasi aktif penuh
 MADE_FOR_KIDS = False
 
-# Kata kunci konten ramah anak & keluarga (animasi petualangan, dongeng, sains seru, hewan lucu)
+# Kata kunci konten ramah anak & keluarga (animasi petualangan, dongeng, sains seru, hewan lucu, lagu anak)
 KATA_KUNCI_ANAK = [
     "animasi petualangan keluarga sub indo hd",
     "cerita dongeng fantasi animasi 3d sub indo",
     "fakta unik hewan lucu untuk semua umur hd",
     "eksperimen sains seru dan kreatif hd",
     "film pendek animasi 3d tanpa dialog inspiratif hd",
-    "kereta api mainan dan miniatur petualangan hd"
+    "kereta api mainan dan miniatur petualangan hd",
     "lagu lagu anak anak indonesia animasi hd"
 ]
 
@@ -84,6 +85,14 @@ def update_crew(state, member_id, status, bubble):
     if member_id in state["crew"]:
         state["crew"][member_id]["status"] = status
         state["crew"][member_id]["bubble"] = bubble
+
+def opsi_ytdlp_anti_bot():
+    opsi = ["--js-runtimes", "node", "--extractor-args", "youtube:player_client=web,mweb"]
+    if YOUTUBE_COOKIES_TXT:
+        with open("yt_cookies_lt2.txt", "w", encoding="utf-8") as f:
+            f.write(YOUTUBE_COOKIES_TXT)
+        opsi.extend(["--cookies", "yt_cookies_lt2.txt"])
+    return opsi
 
 def get_youtube_service():
     if not YOUTUBE_TOKEN_KIDS_JSON:
@@ -190,7 +199,7 @@ def moderasi_dan_balas_komentar(youtube, state):
         print(f"[Moderasi Lt.2 Error] {e}")
 
 def deteksi_bahasa_indonesia(judul):
-    kata_indo = ["sub indo", "bahasa indonesia", "dubbing", "cerita", "petualangan", "dongeng", "fakta", "hewan", "lucu", "seru", "anak"]
+    kata_indo = ["sub indo", "bahasa indonesia", "dubbing", "cerita", "petualangan", "dongeng", "fakta", "hewan", "lucu", "seru", "anak", "lagu"]
     j_low = judul.lower()
     return any(k in j_low for k in kata_indo)
 
@@ -219,6 +228,7 @@ def cari_kandidat_konten_anak(mode_shorts, riwayat_ids, state):
 
     cmd = [
         "yt-dlp",
+        *opsi_ytdlp_anti_bot(),
         f"ytsearch15:{kueri}",
         "--dump-json",
         "--flat-playlist",
@@ -299,6 +309,7 @@ def unduh_dan_rakit_hd(kandidat, mode_shorts, state):
 
     cmd = [
         "yt-dlp",
+        *opsi_ytdlp_anti_bot(),
         kandidat["url"],
         "-f", format_selector,
         "--merge-output-format", "mp4",
@@ -491,6 +502,13 @@ def main():
             finally:
                 if os.path.exists(file_video):
                     os.remove(file_video)
+
+    # Bersihkan file cookies sementara sebelum git commit agar tidak ikut ter-push
+    if os.path.exists("yt_cookies_lt2.txt"):
+        try:
+            os.remove("yt_cookies_lt2.txt")
+        except Exception:
+            pass
 
     state["active_work"] = 0
     state["last_updated"] = str_wib()
