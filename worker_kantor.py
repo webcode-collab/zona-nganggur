@@ -105,6 +105,22 @@ def siapkan_cookies_youtube():
     return None
 
 
+def opsi_dasar_ytdlp(cookies_path=None, gunakan_cookies=True):
+    opts = {
+        "quiet": True,
+        "no_warnings": True,
+        "nocheckcertificate": True,
+        "geo_bypass": True,
+        "socket_timeout": 25,
+        "retries": 2,
+        "js_runtimes": {"deno": {}, "node": {}},
+        "remote_components": ["ejs:github"],
+    }
+    if gunakan_cookies and cookies_path and os.path.exists(cookies_path):
+        opts["cookiefile"] = cookies_path
+    return opts
+
+
 def load_state():
     hari_ini = waktu_wib().strftime("%Y-%m-%d")
     if os.path.exists(STATE_FILE):
@@ -284,18 +300,23 @@ def unduh_video_dengan_fallback(url, video_path, cookies_path):
     if is_yt:
         percobaan_opsi = [
             {
-                "format": "best[height<=720][ext=mp4]/best[height<=720]/best",
-                "extractor_args": {"youtube": {"player_client": ["android_vr", "tv_embedded", "ios", "web_safari"]}},
-                "use_cookies": False,
-            },
-            {
-                "format": "bestvideo[height<=720]+bestaudio/best[height<=720]/best",
-                "extractor_args": {"youtube": {"player_client": ["web_safari", "mweb", "android"]}},
+                "format": "bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720][ext=mp4]/best[height<=720]/best",
+                "extractor_args": {"youtube": {"player_client": ["web", "mweb"]}},
                 "use_cookies": True,
             },
             {
+                "format": "best[height<=720]/best",
+                "extractor_args": {"youtube": {"player_client": ["tv_embedded", "android_vr"]}},
+                "use_cookies": True,
+            },
+            {
+                "format": "best[height<=720]/best",
+                "extractor_args": {"youtube": {"player_client": ["tv_embedded", "android_vr"]}},
+                "use_cookies": False,
+            },
+            {
                 "format": "best[height<=480]/best",
-                "extractor_args": {"youtube": {"player_client": ["ios", "android_vr"]}},
+                "extractor_args": {"youtube": {"player_client": ["ios", "web_safari"]}},
                 "use_cookies": True,
             },
         ]
@@ -310,25 +331,13 @@ def unduh_video_dengan_fallback(url, video_path, cookies_path):
 
     error_terakhir = "Gagal mengunduh video"
     for cfg in percobaan_opsi:
-        ydl_opts = {
-            "outtmpl": video_path,
-            "merge_output_format": "mp4",
-            "quiet": True,
-            "no_warnings": True,
-            "nocheckcertificate": True,
-            "geo_bypass": True,
-            "socket_timeout": 20,
-            "retries": 2,
-            "http_headers": {
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-            }
-        }
+        ydl_opts = opsi_dasar_ytdlp(cookies_path=cookies_path, gunakan_cookies=(cfg["use_cookies"] and is_yt))
+        ydl_opts["outtmpl"] = video_path
+        ydl_opts["merge_output_format"] = "mp4"
         if cfg["format"]:
             ydl_opts["format"] = cfg["format"]
         if cfg["extractor_args"]:
             ydl_opts["extractor_args"] = cfg["extractor_args"]
-        if cfg["use_cookies"] and cookies_path and is_yt:
-            ydl_opts["cookiefile"] = cookies_path
 
         try:
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -336,7 +345,7 @@ def unduh_video_dengan_fallback(url, video_path, cookies_path):
             if os.path.exists(video_path) and os.path.getsize(video_path) > 10000:
                 return
         except Exception as e:
-            error_terakhir = str(e).replace("\n", " ")[:95]
+            error_terakhir = str(e).replace("\n", " ")[:110]
 
     raise RuntimeError(error_terakhir)
 
@@ -637,15 +646,10 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts, daft
     for percobaan, kueri in enumerate(kueri_pencarian[:6], start=1):
         set_staf(state, "nara", "Working", f"Riset {label_mode} #{percobaan}...")
         tambah_log(state, f"Nara mencari kandidat unik ({label_mode}) #{percobaan}: '{kueri}'...")
-        ydl_opts = {
-            "quiet": True,
-            "no_warnings": True,
-            "skip_download": True,
-            "ignoreerrors": True,
-            "extract_flat": "in_playlist",
-        }
-        if cookies_path:
-            ydl_opts["cookiefile"] = cookies_path
+        ydl_opts = opsi_dasar_ytdlp(cookies_path=cookies_path, gunakan_cookies=True)
+        ydl_opts["skip_download"] = True
+        ydl_opts["ignoreerrors"] = True
+        ydl_opts["extract_flat"] = "in_playlist"
 
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(f"ytsearch30:{kueri}", download=False)
@@ -697,7 +701,6 @@ def riset_drama_ai_nara(state, target_kw_manual, cookies_path, mode_shorts, daft
     kandidat_yt.sort(key=lambda x: x["engagement_score"], reverse=True)
     kandidat_dm.sort(key=lambda x: x["engagement_score"], reverse=True)
 
-    # Prioritaskan kandidat YouTube lebih dulu (lebih tahan IP cloud), diselingi Dailymotion sebagai cadangan
     gabungan_terurut = kandidat_yt + kandidat_dm
     kandidat_beragam = []
     seri_terpakai = set()
@@ -797,8 +800,10 @@ def jalankan_shift_kantor():
         return
 
     cookies_path = siapkan_cookies_youtube()
-    daftar_judul_lama = ambil_daftar_judul_channel_live(youtube, state)
+    if cookies_path:
+        tambah_log(state, "Cookies YouTube & JS Challenge Solver aktif untuk sesi produksi.")
 
+    daftar_judul_lama = ambil_daftar_judul_channel_live(youtube, state)
     alert_takedown = audit_takedown_damar(youtube, state)
 
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
@@ -839,14 +844,12 @@ def jalankan_shift_kantor():
                     set_staf(state, "raka", "Working", f"Audit unik, bahasa & durasi kandidat #{urutan}...")
                     tambah_log(state, f"Raka mengaudit kandidat #{urutan} ({format_label_durasi(terpilih['duration'])}): '{terpilih['title'][:40]}...'")
 
-                    ydl_check_opts = {
-                        "quiet": True,
-                        "no_warnings": True,
-                        "skip_download": True,
-                        "ignore_no_formats_error": True,
-                        "socket_timeout": 15,
-                        "extractor_args": {"youtube": {"player_client": ["android_vr", "tv_embedded", "web_safari"]}}
-                    }
+                    is_yt = ("youtube.com" in terpilih["url"]) or ("youtu.be" in terpilih["url"])
+                    ydl_check_opts = opsi_dasar_ytdlp(cookies_path=cookies_path, gunakan_cookies=is_yt)
+                    ydl_check_opts["skip_download"] = True
+                    ydl_check_opts["ignore_no_formats_error"] = True
+                    if is_yt:
+                        ydl_check_opts["extractor_args"] = {"youtube": {"player_client": ["web", "mweb", "tv_embedded"]}}
 
                     with yt_dlp.YoutubeDL(ydl_check_opts) as ydl_chk:
                         meta_lengkap = ydl_chk.extract_info(terpilih["url"], download=False)
@@ -959,7 +962,7 @@ def jalankan_shift_kantor():
                     break
 
                 except Exception as e:
-                    pesan_err = str(e).replace("\n", " ")[:95]
+                    pesan_err = str(e).replace("\n", " ")[:110]
                     tambah_log(state, f"Kandidat #{urutan} dilewati ({pesan_err}), lanjut berikutnya...")
                 finally:
                     for f_tmp in [video_path, srt_path]:
@@ -974,7 +977,6 @@ def jalankan_shift_kantor():
     if cookies_path and os.path.exists(cookies_path):
         os.remove(cookies_path)
 
-    # Terapkan status tim: TETAP WORKING jika kuota hari ini belum 1/1 Panjang & 1/1 Shorts!
     terapkan_status_akhir_tim(state)
 
     if alert_takedown:
