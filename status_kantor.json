@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 08:23:45 WIB",
+  "last_updated": "2026-11-30 08:24:03 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -82,6 +82,23 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[08:24:03 WIB] Raka mengunduh kualitas HD >=720p untuk 'This is the #1 quality that makes a good...'",
+    "[08:24:02 WIB] Raka mengaudit HD >=720p kandidat #12 (1.1 mnt): 'This is the #1 quality that makes a good...'",
+    "[08:24:02 WIB] Kandidat #11 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 480p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:24:01 WIB] Raka mengaudit HD >=720p kandidat #11 (1.8 mnt): 'Marriott’s CEO spoke out about DEI. The ...'",
+    "[08:24:01 WIB] Kandidat #10 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 480p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:24:00 WIB] Raka mengaudit HD >=720p kandidat #10 (2.1 mnt): 'JG Summit CEO Lance Gokongwei Talks Abou...'",
+    "[08:24:00 WIB] Kandidat #9 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:23:59 WIB] Raka mengaudit HD >=720p kandidat #9 (0.7 mnt): 'X CEO defends Elon Musk’s expletive-ridd...'",
+    "[08:23:59 WIB] Kandidat #8 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 272p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:23:58 WIB] Raka mengaudit HD >=720p kandidat #8 (1.1 mnt): 'Les homards, les poulpes et les crabes s...'",
+    "[08:23:58 WIB] Kandidat #7 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 480p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:23:57 WIB] Raka mengaudit HD >=720p kandidat #7 (0.6 mnt): 'Build a Thicker Back: The Ultimate Rows ...'",
+    "[08:23:57 WIB] Kandidat #6 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 480p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:23:56 WIB] Raka mengaudit HD >=720p kandidat #6 (0.7 mnt): 'Tesla Faces 'Terrible' Outlook as Favora...'",
+    "[08:23:56 WIB] Kandidat #5 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 480p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:23:55 WIB] Raka mengaudit HD >=720p kandidat #5 (0.8 mnt): '10 books written by CEOs of large compan...'",
+    "[08:23:55 WIB] Kandidat #4 dilewati (Resolusi fisik file hanya 848x480 (di bawah standar wajib 720p)), lanjut berikutnya...",
     "[08:23:45 WIB] Raka mengunduh kualitas HD >=720p untuk 'Deux entreprises ont désormais un an pou...'",
     "[08:23:44 WIB] Raka mengaudit HD >=720p kandidat #4 (1.2 mnt): 'Deux entreprises ont désormais un an pou...'",
     "[08:23:44 WIB] Kandidat #3 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 272p (Wajib HD >= 720p)), lanjut berikutnya...",
@@ -99,24 +116,7 @@
     "[08:23:10 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #1: 'Sang Perintis Miliarder'...",
     "[08:23:10 WIB] ALERT DAMAR: • SANG PERINTIS MILIARDER S3 Dubbing INDO FULL ... (https://youtu.be/ZQvAA6Fy7Z4) -> Video hilang / Takedown permanen dari YouTube",
     "[08:23:08 WIB] Shift kantor 23 jam aktif (Standar HD >=720p) — Kuota hari ini: Panjang (1/1), Shorts (0/1).",
-    "[08:16:25 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
-    "[08:16:20 WIB] Kandidat #18 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:19 WIB] Raka mengaudit HD >=720p kandidat #18 (1.0 mnt): 'STY: Calvin Verdonk Dipastikan Absen Law...'",
-    "[08:16:19 WIB] Kandidat #17 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:18 WIB] Raka mengaudit HD >=720p kandidat #17 (2.7 mnt): 'Pesan Janggal Pegi Setiawan ke Sang Ibu,...'",
-    "[08:16:18 WIB] Kandidat #16 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:18 WIB] Raka mengaudit HD >=720p kandidat #16 (1.8 mnt): 'Mengenaskan! Pasutri di Banyuwangi Ditem...'",
-    "[08:16:18 WIB] Kandidat #15 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:17 WIB] Raka mengaudit HD >=720p kandidat #15 (2.4 mnt): 'Ratu Meta Beberkan Perjalanan Hijrah Zas...'",
-    "[08:16:17 WIB] Kandidat #14 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:16 WIB] Raka mengaudit HD >=720p kandidat #14 (2.0 mnt): 'Atta Halilintar Panen Nyinyiran gegara B...'",
-    "[08:16:16 WIB] Kandidat #13 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:15 WIB] Raka mengaudit HD >=720p kandidat #13 (2.3 mnt): 'Tadinya Mau Ladeni Wartawan, Anang Herma...'",
-    "[08:16:15 WIB] Kandidat #12 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:14 WIB] Raka mengaudit HD >=720p kandidat #12 (2.6 mnt): 'Syok Tak Karuan, Eva Manurung Pingsan da...'",
-    "[08:16:14 WIB] Kandidat #11 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:14 WIB] Raka mengaudit HD >=720p kandidat #11 (1.8 mnt): 'Masih Bocil, Ameena Putri Aurel Hermansy...'",
-    "[08:16:14 WIB] Kandidat #10 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya..."
+    "[08:16:25 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos."
   ],
   "crew": {
     "nara": {
@@ -131,7 +131,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh HD >=720p kandidat #4 & Sub Indo..."
+      "bubble": "Mengunduh HD >=720p kandidat #12 & Sub Indo..."
     },
     "sari": {
       "name": "Sari",
