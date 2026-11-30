@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zona Anak — Lantai 2: Divisi YouTube Kids</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #111827; color: #f8fafc; overflow: hidden; display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+    
+    /* TOPBAR LANTAI 2: Nuansa hangat & ceria YouTube Kids */
+    .topbar {
+      min-height: 44px; background: #1e1b4b; border-bottom: 1px solid #3730a3;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 14px; font-size: 11px; flex-shrink: 0; z-index: 20; gap: 8px;
+    }
+    .badges { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .badges::-webkit-scrollbar { display: none; }
+    .brand-title { font-size: 12px; white-space: nowrap; margin-right: 4px; color: #fde047; }
+    .badge { background: #312e81; border: 1px solid #4338ca; padding: 3px 8px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
+    .badge.kids-safe { border-color: #10b981; color: #34d399; background: rgba(16, 185, 129, 0.15); }
+    .badge.weather { border-color: #0284c7; color: #38bdf8; background: rgba(2, 132, 199, 0.15); }
+
+    .floor-switch-btn {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff;
+      border: 1px solid #60a5fa; padding: 4px 11px; border-radius: 6px;
+      font-weight: 700; font-size: 11px; text-decoration: none; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .floor-switch-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    
+    .live-pill { display: inline-flex; align-items: center; gap: 6px; color: #facc15; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #facc15; animation: pulseLive 1.4s infinite; }
+    @keyframes pulseLive { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
+
+    .workspace { display: flex; flex: 1; position: relative; overflow: hidden; width: 100%; min-height: 0; }
+    #canvas-container { flex: 1; position: relative; min-width: 0; background: #0c1426; overflow: hidden; }
+    
+    .agent-label {
+      position: absolute; transform: translate(-50%, -100%); pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; z-index: 5;
+    }
+    .bubble {
+      background: #fef9c3; color: #1e1b4b; padding: 3px 8px; border-radius: 6px;
+      font-size: 10px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      max-width: 185px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      display: none; border: 1px solid #facc15;
+    }
+    .bubble::after {
+      content: ''; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+      border-width: 4px 4px 0; border-style: solid; border-color: #fef9c3 transparent transparent;
+    }
+    .nametag {
+      background: rgba(30, 27, 75, 0.92); border: 1px solid #818cf8; color: #fef08a;
+      padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;
+      display: flex; align-items: center; gap: 5px; backdrop-filter: blur(4px); white-space: nowrap;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .dot.monitoring { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+
+    .cam-controls {
+      position: absolute; top: 12px; right: 12px; display: flex; gap: 5px; z-index: 12; flex-wrap: wrap; justify-content: flex-end;
+    }
+    .cam-btn {
+      background: rgba(30, 27, 75, 0.88); border: 1px solid #4f46e5; color: #e0e7ff;
+      padding: 5px 9px; font-size: 11px; border-radius: 6px; backdrop-filter: blur(6px); cursor: pointer;
+    }
+    .cam-btn:hover { background: #3730a3; border-color: #facc15; }
+
+    .command-box {
+      position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(30, 27, 75, 0.92);
+      border: 1px solid #4338ca; padding: 8px 12px; border-radius: 10px;
+      display: flex; gap: 10px; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(8px); z-index: 12; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .cloud-info { font-size: 11px; color: #c7d2fe; line-height: 1.35; min-width: 0; }
+    button { background: #d97706; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 11px; white-space: nowrap; }
+    button:hover { background: #f59e0b; }
+
+    .right-panel {
+      width: 390px; flex-shrink: 0; background: #161b2e; border-left: 1px solid #312e81;
+      display: flex; flex-direction: column; padding: 12px 14px; overflow-y: auto; z-index: 10; gap: 6px;
+    }
+    .panel-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #a5b4fc;
+      margin-top: 4px; margin-bottom: 4px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+    }
+    .crew-card { background: #1e243d; border: 1px solid #3730a3; border-radius: 8px; padding: 7px 10px; margin-bottom: 5px; }
+    .crew-header { display: flex; justify-content: space-between; font-weight: 600; font-size: 12.5px; }
+    .crew-role { font-size: 10.5px; color: #94a3b8; margin-top: 1px; }
+    .crew-status { font-size: 11px; margin-top: 3px; color: #fde047; }
+
+    .backup-box { background: #1e243d; border: 1px solid #3730a3; border-radius: 8px; padding: 9px 10px; margin-bottom: 4px; }
+    .backup-row { display: flex; gap: 6px; margin-top: 6px; }
+    .backup-input {
+      flex: 1; background: #0f172a; border: 1px solid #4338ca; color: #f8fafc;
+      padding: 6px 9px; border-radius: 6px; font-size: 11px; outline: none; min-width: 0;
+    }
+    .backup-queue-list { margin-top: 6px; font-size: 11px; color: #cbd5e1; max-height: 75px; overflow-y: auto; }
+    .backup-q-item { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px dashed #3730a3; gap: 6px; }
+    .backup-q-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fde047; }
+
+    .coppa-box {
+      background: rgba(16, 185, 129, 0.12); border: 1px solid #059669; border-radius: 8px;
+      padding: 8px 10px; font-size: 11px; color: #a7f3d0; line-height: 1.4;
+    }
+
+    .log-box { background: #0f172a; border: 1px solid #312e81; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 120px; max-height: 170px; overflow-y: auto; color: #e2e8f0; line-height: 1.45; }
+    .log-box div { margin-bottom: 5px; border-bottom: 1px solid #1e293b; padding-bottom: 4px; }
+    .log-box div:first-child { color: #facc15; font-weight: 600; }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="badges">
+      <span class="brand-title">🧸 <strong>LT. 2 — DIVISI YOUTUBE KIDS (ZONA ANAK)</strong></span>
+      <a href="./index.html" class="floor-switch-btn" title="Turun ke Gedung Lantai 1: Drama AI">🔽 Turun ke Lt. 1 (Drama AI)</a>
+      <span class="badge kids-safe">🛡️ COPPA & MADE FOR KIDS</span>
+      <span class="badge" id="quota-badge">🎯 Kids Long 0/1 • Kids Shorts 0/1</span>
+      <span class="badge" id="realtime-clock">🕒 WIB...</span>
+      <span class="badge weather" id="weather-badge">🌤️ Pontianak</span>
+    </div>
+    <div class="live-pill">
+      <span class="live-dot"></span>
+      <span id="last-sync-text">Lantai 2 Aktif</span>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div id="canvas-container">
+      <div id="label-nana" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Nana (Animasi 3D)</div></div>
+      <div id="label-bimo" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Bimo (Audio & Visual)</div></div>
+      <div id="label-dina" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Dina (COPPA & SEO)</div></div>
+      <div id="label-bos_jem" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot monitoring"></span>Bos Jem</div></div>
+
+      <div class="cam-controls">
+        <button class="cam-btn" onclick="setCameraView('overview')">🎥 Lt. 2 Utama</button>
+        <button class="cam-btn" onclick="setCameraView('studio')">🎨 Meja Animasi</button>
+        <button class="cam-btn" onclick="setCameraView('playzone')">🧱 Area Kreatif</button>
+        <button class="cam-btn" onclick="setCameraView('stairs')">🪜 Tangga ke Lt. 1</button>
+      </div>
+
+      <div class="command-box">
+        <div class="cloud-info">
+          🧸 <strong>Lantai 2 (Divisi YouTube Kids): Animasi 3D Edukasi & Lagu Anak (HD >=720p • Made for Kids)</strong><br/>
+          Terpisah dari Lantai 1 Drama AI • Tangga turun di sudut kanan mengarah ke Lantai 1
+        </div>
+        <button onclick="window.open('https://github.com/webcode-collab/zona-nganggur/actions', '_blank')">🚀 Shift Kids GitHub</button>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="panel-title">Tim Lantai 2 — Divisi YouTube Kids</div>
+      <div id="crew-list"></div>
+
+      <div class="panel-title">
+        <span>🎬 Antrean Link Animasi Anak (YT / FB)</span>
+        <span style="cursor:pointer; color:#fde047; font-size:10px;" onclick="aturTokenGitHub()">🔑 Token GH</span>
+      </div>
+      <div class="backup-box">
+        <div style="font-size:11px; color:#cbd5e1;">
+          Antrean khusus referensi/video animasi anak (tersimpan di <code>antrean_kids.json</code>).
+        </div>
+        <div class="backup-row">
+          <input type="url" id="backup-url-input" class="backup-input" placeholder="Tempel link video animasi anak..." />
+          <button style="padding:6px 10px; font-size:11px; background:#d97706;" onclick="tambahLinkKids()">+ Antre</button>
+        </div>
+        <div class="backup-queue-list" id="backup-queue-list">Memuat antrean anak...</div>
+      </div>
+
+      <div class="panel-title">Standar Kepatuhan YouTube Kids</div>
+      <div class="coppa-box">
+        ✅ <strong>selfDeclaredMadeForKids: True</strong> (wajib terpisah dari Drama AI)<br/>
+        ✅ Komentar otomatis dinonaktifkan sesuai kebijakan konten anak<br/>
+        ✅ Filter bebas kekerasan, dewasa, & bahasa kasar
+      </div>
+
+      <div class="panel-title">
+        <span>Live Production Log (Lt. 2 Kids)</span>
+        <span style="font-size:10px; color:#facc15;">● AUTO-REFRESH 4S</span>
+      </div>
+      <div class="log-box" id="activity-log"></div>
+    </div>
+  </div>
+
+  <script>
+    const GH_OWNER = 'webcode-collab';
+    const GH_REPO = 'zona-nganggur';
+    const GH_QUEUE_PATH = 'antrean_kids.json';
+
+    function aturTokenGitHub() {
+      const lama = localStorage.getItem('gh_pat_zona') || '';
+      const baru = prompt('Masukkan GitHub Personal Access Token (izin Contents: Read & Write):', lama);
+      if (baru !== null) {
+        localStorage.setItem('gh_pat_zona', baru.trim());
+        alert('Token GitHub tersimpan!');
+      }
+    }
+
+    async function ambilAntreanKids() {
+      const token = localStorage.getItem('gh_pat_zona') || '';
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_QUEUE_PATH}?t=${Date.now()}`, { headers, cache: 'no-store' });
+      if (!res.ok) return { queue: [], sha: null };
+      const data = await res.json();
+      return { queue: JSON.parse(atob(data.content.replace(/\n/g, ''))).queue || [], sha: data.sha };
+    }
+
+    async function simpanAntreanKids(queueBaru, shaLama) {
+      let token = localStorage.getItem('gh_pat_zona') || '';
+      if (!token) { aturTokenGitHub(); token = localStorage.getItem('gh_pat_zona') || ''; if (!token) return false; }
+      const body = {
+        message: 'Update antrean YouTube Kids Lt.2',
+        content: btoa(unescape(encodeURIComponent(JSON.stringify({ queue: queueBaru }, null, 2))))
+      };
+      if (shaLama) body.sha = shaLama;
+      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_QUEUE_PATH}`, {
+        method: 'PUT',
+        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      return res.ok;
+    }
+
+    async function tambahLinkKids() {
+      const input = document.getElementById('backup-url-input');
+      const url = input.value.trim();
+      if (!url) return;
+      input.disabled = true;
+      try {
+        const { queue, sha } = await ambilAntreanKids();
+        if (!queue.includes(url)) queue.push(url);
+        if (await simpanAntreanKids(queue, sha)) { input.value = ''; renderAntreanKids(queue); }
+        else { alert('Pastikan Token GitHub (Contents: Read & Write) sudah diisi.'); }
+      } finally { input.disabled = false; }
+    }
+
+    async function hapusLinkKids(idx) {
+      const { queue, sha } = await ambilAntreanKids();
+      queue.splice(idx, 1);
+      if (await simpanAntreanKids(queue, sha)) renderAntreanKids(queue);
+    }
+
+    function renderAntreanKids(queue) {
+      const box = document.getElementById('backup-queue-list');
+      if (!queue || queue.length === 0) {
+        box.innerHTML = '<div style="color:#94a3b8;">Antrean video anak kosong.</div>';
+        return;
+      }
+      box.innerHTML = queue.map((u, idx) => `
+        <div class="backup-q-item">
+          <span title="${u}">${idx + 1}. ${u}</span>
+          <button style="background:#dc2626; padding:2px 6px; font-size:10px;" onclick="hapusLinkKids(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    async function muatAntreanKidsTampilan() {
+      try {
+        const res = await fetch(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_QUEUE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) renderAntreanKids((await res.json()).queue || []);
+      } catch (e) {}
+    }
+
+    function updateJamWIB() {
+      const formatter = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Pontianak', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      document.getElementById('realtime-clock').innerText = `🕒 ${formatter.format(new Date()).replace(/\./g, ':')} WIB`;
+    }
+    setInterval(updateJamWIB, 1000);
+    updateJamWIB();
+
+    // =========================================================================
+    // THREE.JS — LANTAI 2 STUDIO YOUTUBE KIDS (CERAH, WARNA-WARNI, 3D PLAYFUL)
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1e1b4b);
+    scene.fog = new THREE.FogExp2(0x1e1b4b, 0.0085);
+
+    const camera = new THREE.PerspectiveCamera(42, Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1), 0.1, 1000);
+    camera.position.set(16.5, 13.5, 19.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.maxPolarAngle = Math.PI / 2.05;
+    controls.target.set(0, 1.1, 0);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function setCameraView(mode) {
+      if (mode === 'overview') { camera.position.set(16.5, 13.5, 19.5); controls.target.set(0, 1.1, 0); }
+      if (mode === 'studio')   { camera.position.set(-4.5, 6.8, 10.2);  controls.target.set(-5.8, 1.1, -1.5); }
+      if (mode === 'playzone') { camera.position.set(1.5, 6.5, 13.5);   controls.target.set(0.5, 0.9, 4.8); }
+      if (mode === 'stairs')   { camera.position.set(14.5, 6.5, 4.5);   controls.target.set(11.5, 0.5, -1.2); }
+    }
+
+    const hemiLight = new THREE.HemisphereLight(0xfef08a, 0x312e81, 0.85);
+    scene.add(hemiLight);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    dirLight.position.set(10, 20, 12);
+    dirLight.castShadow = true;
+    scene.add(dirLight);
+
+    // Lantai 2 (Warna cerah pastel & karpet edukasi)
+    const floor = new THREE.Mesh(
+      new THREE.BoxGeometry(25, 0.3, 15.5),
+      new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.5 })
+    );
+    floor.position.set(0, -0.15, 0);
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // Karpet bundar warna-warni tengah Lantai 2
+    const kidsRug = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.2, 3.2, 0.03, 32),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.85 })
+    );
+    kidsRug.position.set(0.5, 0.015, 4.5);
+    scene.add(kidsRug);
+
+    // Balok mainan 3D raksasa & maskot ZONA ANAK di area kreatif
+    const blockColors = [0xef4444, 0xfacc15, 0x22c55e, 0xa855f7];
+    blockColors.forEach((col, i) => {
+      const blk = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.75, 0.75), new THREE.MeshStandardMaterial({ color: col, roughness: 0.35 }));
+      blk.position.set(-0.8 + i * 0.9, 0.38, 4.5);
+      blk.rotation.y = i * 0.3;
+      scene.add(blk);
+    });
+
+    // Dinding kaca panorama Lantai 2 (terlihat awan & langit tinggi)
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xe0e7ff, roughness: 0.6 });
+    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.22, roughness: 0.05 });
+
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(25, 3.6, 0.28), wallMat);
+    backWall.position.set(0, 1.8, -7.6);
+    scene.add(backWall);
+
+    const leftWallLow = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.9, 15.5), wallMat);
+    leftWallLow.position.set(-12.35, 0.45, 0);
+    scene.add(leftWallLow);
+    const leftGlass = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.5, 15.2), glassMat);
+    leftGlass.position.set(-12.35, 2.15, 0);
+    scene.add(leftGlass);
+
+    // Papan Tulis ZONA ANAK Lantai 2
+    function buatPapanKids() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fef9c3'; ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#1e1b4b'; ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('LANTAI 2 — DIVISI YOUTUBE KIDS', 24, 42);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(24, 55, 464, 5);
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(28, 78, 215, 70);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif';
+      ctx.fillText('ANIMASI 3D & LAGU ANAK', 38, 108);
+      ctx.font = '13px sans-serif'; ctx.fillText('Resolusi HD >= 720p', 38, 130);
+      ctx.fillStyle = '#10b981'; ctx.fillRect(264, 78, 220, 70);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif';
+      ctx.fillText('100% MADE FOR KIDS', 278, 108);
+      ctx.font = '13px sans-serif'; ctx.fillText('Aman COPPA • Terpisah Lt.1', 278, 130);
+      return new THREE.CanvasTexture(c);
+    }
+    const board = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.7, 0.08), new THREE.MeshStandardMaterial({ map: buatPapanKids() }));
+    board.position.set(-2.5, 2.0, -7.42);
+    scene.add(board);
+
+    // Lubang Tangga Turun ke Lantai 1 di sudut kanan
+    const stairWell = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.35, 4.2), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+    stairWell.position.set(10.8, -0.14, -1.5);
+    scene.add(stairWell);
+    for (let s = 0; s < 8; s++) {
+      const stepDown = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.14, 0.4), new THREE.MeshStandardMaterial({ color: 0x3b82f6 }));
+      stepDown.position.set(10.8, -0.25 - s * 0.28, -3.2 + s * 0.42);
+      scene.add(stepDown);
+    }
+
+    // Staf Lantai 2
+    const agents3D = {};
+    const zones = {
+      nana:    { x: -8.2, z: -3.5, color: 0xf43f5e },
+      bimo:    { x: -4.0, z: -3.5, color: 0x3b82f6 },
+      dina:    { x: -6.1, z:  1.0, color: 0x10b981 },
+      bos_jem: { x:  6.8, z:  3.8, color: 0xdc2626 }
+    };
+
+    for (const [id, z] of Object.entries(zones)) {
+      const desk = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.08, 1.0), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+      desk.position.set(z.x, 0.78, z.z + 0.55);
+      scene.add(desk);
+
+      const mon = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.55, 0.05), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+      mon.position.set(z.x, 1.24, z.z + 0.72);
+      scene.add(mon);
+
+      const scr = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.48, 0.06), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+      scr.position.set(z.x, 1.24, z.z + 0.71);
+      scene.add(scr);
+
+      const root = new THREE.Group();
+      root.position.set(z.x, 0, z.z - 0.15);
+
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.18, 0.58, 16), new THREE.MeshStandardMaterial({ color: z.color }));
+      torso.position.y = 0.95;
+      root.add(torso);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 20), new THREE.MeshStandardMaterial({ color: 0xf1c27d }));
+      head.position.y = 1.42;
+      root.add(head);
+
+      scene.add(root);
+      agents3D[id] = { root, bubble: '' };
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      const t = performance.now() * 0.002;
+
+      for (const [id, ag] of Object.entries(agents3D)) {
+        ag.root.position.y = Math.sin(t * 2 + id.length) * 0.02;
+        const pos = new THREE.Vector3();
+        ag.root.getWorldPosition(pos);
+        pos.y += 1.75;
+        pos.project(camera);
+
+        const x = (pos.x * 0.5 + 0.5) * container.clientWidth;
+        const y = (-(pos.y * 0.5) + 0.5) * container.clientHeight;
+        const el = document.getElementById(`label-${id}`);
+        if (el) {
+          el.style.left = `${x}px`;
+          el.style.top = `${y}px`;
+          const bEl = el.querySelector('.bubble');
+          if (ag.bubble) { bEl.style.display = 'block'; bEl.innerText = ag.bubble; }
+        }
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    async function syncKidsState() {
+      try {
+        const res = await fetch(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/status_kids.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const state = await res.json();
+
+        if (state.daily_quota) {
+          document.getElementById('quota-badge').innerText = `🎯 Kids Long ${state.daily_quota.long_count}/1 • Kids Shorts ${state.daily_quota.shorts_count}/1`;
+        }
+        document.getElementById('last-sync-text').innerText = state.last_updated || 'Lantai 2 Aktif';
+
+        const crewList = document.getElementById('crew-list');
+        crewList.innerHTML = '';
+        for (const [key, info] of Object.entries(state.crew || {})) {
+          if (agents3D[key]) agents3D[key].bubble = info.bubble;
+          crewList.innerHTML += `
+            <div class="crew-card">
+              <div class="crew-header"><span>${info.name}</span><span style="color:#34d399">${info.status}</span></div>
+              <div class="crew-role">${info.role} • ${info.division}</div>
+              <div class="crew-status">${info.bubble}</div>
+            </div>
+          `;
+        }
+
+        const logBox = document.getElementById('activity-log');
+        logBox.innerHTML = (state.logs || []).map(l => `<div>${l}</div>`).join('');
+      } catch (e) {}
+    }
+
+    async function syncWeather() {
+      try {
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-0.0263&longitude=109.3425&current=temperature_2m');
+        const d = await res.json();
+        document.getElementById('weather-badge').innerText = `🌤️ Pontianak: ${Math.round(d.current.temperature_2m)}°C`;
+      } catch (e) {}
+    }
+
+    syncKidsState();
+    muatAntreanKidsTampilan();
+    syncWeather();
+    setInterval(syncKidsState, 4000);
+    setInterval(muatAntreanKidsTampilan, 6000);
+  </script>
+</body>
+</html>
