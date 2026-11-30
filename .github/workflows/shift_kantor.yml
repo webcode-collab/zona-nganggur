@@ -18,7 +18,6 @@ on:
 permissions:
   contents: write
 
-# Mencegah jadwal cron baru bertabrakan jika shift sebelumnya sedang mengunduh/mengunggah video 3 jam
 concurrency:
   group: shift-kantor-ai
   cancel-in-progress: false
@@ -62,9 +61,9 @@ jobs:
         run: |
           git config user.name "Bos Jem AI"
           git config user.email "bosjem@zonanganggur.local"
-          git add status_kantor.json
+          git add status_kantor.json antrean_link.json
           if ! git diff --staged --quiet; then
-            git commit -m "Update laporan shift kantor AI"
+            git commit -m "Update laporan shift & antrean kantor AI"
             git fetch origin main
             git rebase -X ours origin/main || (git rebase --abort && git pull -X ours origin main)
             git push origin main
