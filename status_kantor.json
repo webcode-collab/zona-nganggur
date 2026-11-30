@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 12:36:37 WIB",
+  "last_updated": "2026-11-30 12:36:51 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -10,7 +10,8 @@
     "dm_xc02wgm",
     "dm_xbymr7y",
     "dm_x8lwg8g",
-    "5jV3TRwXBZ4"
+    "5jV3TRwXBZ4",
+    "ext_bc1e85c394"
   ],
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
@@ -73,10 +74,11 @@
     }
   ],
   "latest_seo": {
-    "youtube_title": "SANG PERINTIS MILIARDER S3 Dubbing INDO FULL EPISODE. | Drama Pendek Full Sub Indo",
-    "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
+    "youtube_title": "90K views · 1.4K reactions | Sang perintis miliarder season | Drama AI Full Episode Sub Indo",
+    "youtube_url": "https://www.youtube.com/watch?v=SqtMc9xzCpE"
   },
   "logs": [
+    "[12:36:51 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/watch?v=SqtMc9xzCpE [Aman & Publik]",
     "[12:36:37 WIB] Putri mengunggah dengan SEO optimal: '90K views · 1.4K reactions | Sang perintis miliard...'",
     "[12:36:36 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
     "[12:30:42 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
@@ -110,8 +112,7 @@
     "[12:28:33 WIB] Kandidat #8 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[12:28:29 WIB] Riko menganalisis hak cipta kandidat #8 (2 jam 24 mnt): 'Reborn, She Turns Away from the Man She ...'",
     "[12:28:29 WIB] Kandidat #7 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[12:28:25 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'",
-    "[12:28:25 WIB] Kandidat #6 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya..."
+    "[12:28:25 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'"
   ],
   "crew": {
     "rara": {
@@ -197,6 +198,16 @@
       "expected_public": true,
       "status_takedown": "takedown",
       "quota_refunded": true
+    },
+    {
+      "yt_id": "SqtMc9xzCpE",
+      "source_id": "ext_bc1e85c394",
+      "title": "90K views · 1.4K reactions | Sang perintis miliarder season | Drama AI Full Episode Sub Indo",
+      "resolution": "720x1280",
+      "format": "Video Panjang",
+      "published_at": "2026-11-30 12:30 WIB",
+      "expected_public": true,
+      "quota_refunded": false
     }
   ],
   "blocked_videos": [
@@ -222,11 +233,13 @@
     "motivasi",
     "indonesian happy song for kids #song #shorts",
     "SANG PERINTIS MILIARDER S3 Dubbing INDO FULL EPISODE.",
-    "SANG PERINTIS MILIARDER S3 Dubbing INDO FULL EPISODE. | Drama Pendek Full Sub Indo"
+    "SANG PERINTIS MILIARDER S3 Dubbing INDO FULL EPISODE. | Drama Pendek Full Sub Indo",
+    "90K views · 1.4K reactions | Sang perintis miliarder season 4 #dracinseru #FBPRO @semuaorang | Sulistya Wati",
+    "90K views · 1.4K reactions | Sang perintis miliarder season | Drama AI Full Episode Sub Indo"
   ],
   "daily_quota": {
     "date": "2026-11-30",
-    "long_count": 0,
+    "long_count": 1,
     "shorts_count": 0
   },
   "deleted_judol_count": 1,
@@ -236,5 +249,5 @@
     "ZRTXPP4XS4M",
     "ZQvAA6Fy7Z4"
   ],
-  "need_backup_link": true
+  "need_backup_link": false
 }
