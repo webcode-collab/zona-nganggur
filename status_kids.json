@@ -1,21 +1,54 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 16:21:48 WIB",
+  "last_updated": "2026-11-30 18:29:06 WIB",
   "active_work": 0,
   "need_backup_link": false,
   "made_for_kids": false,
   "deleted_judol_count": 0,
   "daily_quota": {
     "date": "2026-11-30",
-    "long_count": 0,
+    "long_count": 1,
     "shorts_count": 1
   },
-  "watchlist": [],
+  "watchlist": [
+    {
+      "title": "Playing with model trains and the train station/There are many LOCOMOTIVES",
+      "url": "https://www.youtube.com/watch?v=3Gp97fMX3KI",
+      "engagement_score": 84777,
+      "dub_type": "Visual Universal HD"
+    },
+    {
+      "title": "Hunting for Indonesian toy trains, assembling a diorama, and so many 'The Explorer' train cars 😝😜😛",
+      "url": "https://www.youtube.com/watch?v=LDEgD9cRIHs",
+      "engagement_score": 1895,
+      "dub_type": "Visual Universal HD"
+    },
+    {
+      "title": "Petualangan Miniatur Kereta Api Indonesia di Kota Mainan",
+      "url": "https://www.youtube.com/watch?v=9jkbNJYdkPg",
+      "engagement_score": 95,
+      "dub_type": "Sub/Dub Indo HD"
+    },
+    {
+      "title": "🚂 MAINAN KERETA API UAP & LISTRIK! UNBOXING, MERAKIT & MEMAINKAN | Steam and Electric Trains",
+      "url": "https://www.youtube.com/watch?v=HIpGfwXqY9o",
+      "engagement_score": 8102,
+      "dub_type": "Visual Universal HD"
+    },
+    {
+      "title": "Model kereta api atau miniatur kereta api di Jerman dalam skala HO (1/87)",
+      "url": "https://www.youtube.com/watch?v=HsToAcS_5gU",
+      "engagement_score": 182190,
+      "dub_type": "Visual Universal HD"
+    }
+  ],
   "latest_seo": {
-    "youtube_title": "Momen Seru & Lucu! #Shorts Konten Pilihan Antrean Lantai 2",
-    "youtube_url": "https://www.youtube.com/watch?v=ZPl33QGM4mU"
+    "youtube_title": "Kisah Seru & Menarik! Search and Assemble Classic Train Toys, Trains Transport Garbag",
+    "youtube_url": "https://www.youtube.com/watch?v=8WyMASdJOAk"
   },
   "logs": [
+    "[18:29:05 WIB] SUKSES TAYANG LT.2: Kisah Seru & Menarik! Search and Assemble Classic Train Toys, Trains Transport Garbag (https://www.youtube.com/watch?v=8WyMASdJOAk)",
+    "[18:25:47 WIB] Memulai shift produksi Lantai 2 (Panjang)...",
     "[16:21:48 WIB] SUKSES TAYANG LT.2: Momen Seru & Lucu! #Shorts Konten Pilihan Antrean Lantai 2 (https://www.youtube.com/watch?v=ZPl33QGM4mU)",
     "[16:21:29 WIB] Nana mengambil link cadangan Lantai 2: https://www.youtube.com/watch?v=wzQqJ0S5mv4&list=RDwzQqJ0S5mv4&start_radio=1",
     "[16:21:29 WIB] Memulai shift produksi Lantai 2 (Shorts)...",
@@ -26,8 +59,8 @@
       "name": "Nana",
       "role": "Kids & Family Trend Researcher",
       "division": "Riset Konten Anak & Keluarga Viral",
-      "status": "Working",
-      "bubble": "Riset konten ramah anak Shorts HD..."
+      "status": "Standby",
+      "bubble": "Kandidat terpilih: Search and Assemble Classic Train Toys..."
     },
     "bimo": {
       "name": "Bimo",
