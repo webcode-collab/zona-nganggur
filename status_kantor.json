@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 22:26:42 WIB",
+  "last_updated": "2026-11-30 22:26:52 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -20,7 +20,9 @@
     "Ugw9te3nMOQIxzaYNZB4AaABAg",
     "UgwVQRTmfst9ek2lN_l4AaABAg",
     "UgyUHTpD2wzqoXFzLkB4AaABAg",
-    "UgxQjY8F3M51l30v2EZ4AaABAg"
+    "UgxQjY8F3M51l30v2EZ4AaABAg",
+    "UgxPkyPLEPXSANewWaJ4AaABAg",
+    "UgyT1a12IlNHQ3po-p54AaABAg"
   ],
   "watchlist": [
     {
@@ -79,6 +81,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=aejx26PqoAM"
   },
   "logs": [
+    "[22:26:47 WIB] Indah membalas @zone-j7t (jeda alami): 'Terima kasih banyak sudah mampir menonton Zonej7t!...'",
+    "[22:26:44 WIB] Indah membalas @YAKBAYAK2 (jeda alami): 'Makasih sudah menemani nonton Yakbayak2 ✨ Jangan l...'",
     "[22:26:40 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[22:26:40 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[22:26:35 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 19 mnt): '[FULL] The CEO Faked Being Broke on a Bl...'",
@@ -111,9 +115,7 @@
     "[22:25:28 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[22:25:23 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 17 mnt): '【FUll】😱 she pretended to be homeless, bu...'",
     "[22:25:23 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[22:25:18 WIB] Riko menganalisis hak cipta kandidat #3 (53.3 mnt): 'FULL🔥Betrayed by Her Fiancé & His Twin B...'",
-    "[22:25:18 WIB] Kandidat #2 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
-    "[22:25:13 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 46 mnt): '【Full】He kicked me out like trash. Until...'"
+    "[22:25:18 WIB] Riko menganalisis hak cipta kandidat #3 (53.3 mnt): 'FULL🔥Betrayed by Her Fiancé & His Twin B...'"
   ],
   "crew": {
     "rara": {
@@ -142,7 +144,7 @@
       "role": "23H Community & Anti-Judol Moderator",
       "division": "Moderasi Judol & Balas Komen (1-5 mnt)",
       "status": "Working",
-      "bubble": "Siaga 23 jam: Menyaring judol & cek jeda komen 1-5 mnt..."
+      "bubble": "Siaga 23 Jam • Hapus 0 judol, balas 2 komen"
     },
     "bos_jem": {
       "name": "Bos Jem",
