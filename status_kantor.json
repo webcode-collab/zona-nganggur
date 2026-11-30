@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 11:39:17 WIB",
+  "last_updated": "2026-11-30 12:16:29 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -77,6 +77,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[12:16:29 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[11:39:17 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[11:39:13 WIB] Kandidat #17 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
     "[11:39:08 WIB] Riko menganalisis hak cipta kandidat #17 (57.6 mnt): '💔He Faked a Car Crash to Make My Best Fr...'",
@@ -110,8 +111,7 @@
     "[11:38:16 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'",
     "[11:38:16 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[11:38:12 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 35 mnt): 'After 12 Years, She Caught Her Billionai...'",
-    "[11:38:12 WIB] Kandidat #1 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
-    "[11:38:07 WIB] Riko menganalisis hak cipta kandidat #1 (57.3 mnt): '【ENG DUB | FULL】He Never Knew He Had a D...'"
+    "[11:38:12 WIB] Kandidat #1 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -146,8 +146,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Panjang 0/1 & Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -235,5 +235,6 @@
     "zG7XJwIYeg4",
     "ZRTXPP4XS4M",
     "ZQvAA6Fy7Z4"
-  ]
+  ],
+  "need_backup_link": false
 }
