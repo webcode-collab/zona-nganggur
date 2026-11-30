@@ -35,10 +35,11 @@ jobs:
         with:
           deno-version: v2.x
 
-      - name: Instal FFmpeg & Pustaka Produksi
+      - name: Instal FFmpeg, Playwright & Pustaka Produksi
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install --upgrade "yt-dlp[default]" yt-dlp-ejs faster-whisper deep-translator moviepy google-api-python-client google-auth-oauthlib
+          pip install --upgrade "yt-dlp[default]" yt-dlp-ejs playwright faster-whisper deep-translator moviepy google-api-python-client google-auth-oauthlib
+          playwright install chromium --with-deps
 
       - name: Jalankan Shift Karyawan AI
         env:
@@ -46,8 +47,6 @@ jobs:
           YOUTUBE_COOKIES_TXT: ${{ secrets.YOUTUBE_COOKIES_TXT }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          WA_API_TOKEN: ${{ secrets.WA_API_TOKEN }}
-          WA_TARGET_NUMBER: ${{ secrets.WA_TARGET_NUMBER }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TARGET_KEYWORD: ${{ github.event.inputs.keyword || 'Sang Perintis Miliarder drama china ai' }}
           REGION_DUB: ${{ github.event.inputs.region_dub || 'china' }}
@@ -55,8 +54,8 @@ jobs:
 
       - name: Simpan Status Kantor ke GitHub Pages
         run: |
-          git config user.name "Damar AI Manager"
-          git config user.email "damar@zonanganggur.local"
+          git config user.name "Bos Jem AI"
+          git config user.email "bosjem@zonanganggur.local"
           git add status_kantor.json
           if ! git diff --staged --quiet; then
             git commit -m "Update laporan shift kantor AI"
