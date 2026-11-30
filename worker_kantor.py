@@ -3,6 +3,7 @@ import json
 import time
 import random
 import re
+import hashlib
 import subprocess
 import urllib.request
 import urllib.parse
@@ -16,6 +17,7 @@ from googleapiclient.http import MediaFileUpload
 
 WIB = timezone(timedelta(hours=7))
 STATE_FILE = "status_kantor.json"
+QUEUE_FILE = "antrean_link.json"
 TEMP_DIR = "temp_produksi"
 COOKIES_FILE = "yt_cookies.txt"
 
@@ -47,8 +49,8 @@ KATA_KUNCI_JUDOL = [
 
 DURASI_SHORTS_MIN = 30
 DURASI_SHORTS_MAX = 170
-DURASI_PANJANG_MIN = 300   # Minimal 5 menit
-DURASI_PANJANG_MAX = 10800  # Maksimal 3 jam
+DURASI_PANJANG_MIN = 300    # Minimal 5 menit
+DURASI_PANJANG_MAX = 10800  # Maksimal 3 jam (180 menit)
 
 MIN_VIEWS_PANJANG = 1500
 MIN_VIEWS_SHORTS = 3000
@@ -57,6 +59,35 @@ MIN_RESOLUSI_HD = 720
 
 def waktu_wib():
     return datetime.now(WIB)
+
+
+def ekstrak_id_sumber(url):
+    u = str(url or "").strip()
+    m_yt = re.search(r'(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})', u)
+    if m_yt:
+        return m_yt.group(1)
+    m_fb = re.search(r'(?:videos/|reel/|v=)(\d{8,20})', u)
+    if m_fb:
+        return f"fb_{m_fb.group(1)}"
+    return "ext_" + hashlib.md5(u.encode("utf-8")).hexdigest()[:10]
+
+
+def muat_antrean_link():
+    if not os.path.exists(QUEUE_FILE):
+        with open(QUEUE_FILE, "w", encoding="utf-8") as f:
+            json.dump({"queue": []}, f, indent=2)
+        return []
+    try:
+        with open(QUEUE_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return [str(x).strip() for x in data.get("queue", []) if str(x).strip()]
+    except Exception:
+        return []
+
+
+def simpan_antrean_link(daftar_url):
+    with open(QUEUE_FILE, "w", encoding="utf-8") as f:
+        json.dump({"queue": daftar_url}, f, ensure_ascii=False, indent=2)
 
 
 def normalisasi_judul(teks):
@@ -87,7 +118,6 @@ def apakah_judul_duplikat(judul_baru, daftar_judul_lama):
 
 
 def deteksi_komentar_judol(teks):
-    """Mendeteksi komentar spam/iklan judi online termasuk variasi huruf unicode/simbol."""
     if not teks:
         return False
     t_lower = teks.lower()
@@ -114,7 +144,7 @@ def push_live_status():
     try:
         subprocess.run(["git", "config", "user.name", "Bos Jem AI"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         subprocess.run(["git", "config", "user.email", "bosjem@zonanganggur.local"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.run(["git", "add", STATE_FILE], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(["git", "add", STATE_FILE, QUEUE_FILE], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         diff = subprocess.run(["git", "diff", "--staged", "--quiet"], check=False)
         if diff.returncode != 0:
             subprocess.run(["git", "commit", "-m", "Live update status kantor"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -186,6 +216,7 @@ def load_state():
             data.setdefault("alerted_videos", [])
             data.setdefault("replied_comment_ids", [])
             data.setdefault("deleted_judol_count", 0)
+            data.setdefault("need_backup_link", False)
             quota = data.get("daily_quota", {})
             if quota.get("date") != hari_ini:
                 data["daily_quota"] = {"date": hari_ini, "long_count": 0, "shorts_count": 0}
@@ -197,6 +228,7 @@ def load_state():
         "office_open": True,
         "last_updated": "",
         "active_work": 1,
+        "need_backup_link": False,
         "tokens_used": 0,
         "daily_quota": {"date": hari_ini, "long_count": 0, "shorts_count": 0},
         "deleted_judol_count": 0,
@@ -224,10 +256,10 @@ def default_crew():
         },
         "riko": {
             "name": "Riko",
-            "role": "Copyright Analyst & ytdown.to Acquisition",
+            "role": "Copyright Analyst & Downloader (YT/FB)",
             "division": "Audit Hak Cipta & Unduhan",
             "status": "Working",
-            "bubble": "Siap audit hak cipta & unduh via ytdown.to"
+            "bubble": "Siap audit hak cipta & unduh video HD"
         },
         "putri": {
             "name": "Putri",
@@ -361,7 +393,6 @@ def format_srt_time(detik):
 
 
 def terjemahkan_srt_ke_indo(srt_sumber, srt_tujuan):
-    """Menerjemahkan file SRT yang diunduh Riko dari ytdown.to ke Bahasa Indonesia."""
     with open(srt_sumber, "r", encoding="utf-8", errors="ignore") as f:
         konten = f.read()
 
@@ -391,7 +422,6 @@ def terjemahkan_srt_ke_indo(srt_sumber, srt_tujuan):
 
 
 def buat_subtitel_indo_cadangan(video_path, srt_path):
-    """Cadangan transkripsi audio apabila video sumber tidak memiliki subtitle bawaan di ytdown.to."""
     from faster_whisper import WhisperModel
     model = WhisperModel("tiny", device="cpu", compute_type="int8")
     segments, info = model.transcribe(video_path, beam_size=1, vad_filter=True)
@@ -415,75 +445,84 @@ def buat_subtitel_indo_cadangan(video_path, srt_path):
             f.write(f"{idx}\n{format_srt_time(mulai)} --> {format_srt_time(selesai)}\n{teks_id or ''}\n\n")
 
 
-def unduh_video_dan_sub_via_ytdown_riko(url, video_path, srt_path, cookies_path, state):
+def unduh_video_dan_sub_riko(url, video_path, srt_path, cookies_path, state):
     """
-    Riko mengunduh video HD (>=720p) dan subtitle melalui https://app.ytdown.to/en38/
-    dengan Playwright headless browser, serta cadangan otomatis bila sesi cloud dibatasi.
+    Riko mengunduh video HD (>=720p) & subtitle:
+    - Jika URL berasal dari YouTube: mencoba https://app.ytdown.to/en38/ lalu yt-dlp.
+    - Jika URL berasal dari Facebook (watch/reel/videos): langsung mengunduh via yt-dlp.
     """
     raw_srt_path = srt_path.replace("_id.srt", "_raw.srt")
+    is_yt = ("youtube.com" in url.lower()) or ("youtu.be" in url.lower())
+    is_fb = ("facebook.com" in url.lower()) or ("fb.watch" in url.lower())
     berhasil_ytdown = False
 
-    try:
-        from playwright.sync_api import sync_playwright
-        tambah_log(state, "Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...")
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
-            context = browser.new_context(
-                accept_downloads=True,
-                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-            )
-            page = context.new_page()
-            page.goto("https://app.ytdown.to/en38/", wait_until="domcontentloaded", timeout=35000)
+    if is_yt:
+        try:
+            from playwright.sync_api import sync_playwright
+            tambah_log(state, "Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...")
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+                context = browser.new_context(
+                    accept_downloads=True,
+                    user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                )
+                page = context.new_page()
+                page.goto("https://app.ytdown.to/en38/", wait_until="domcontentloaded", timeout=35000)
 
-            input_box = page.locator("input[type='text'], input[type='url'], input[name*='url']").first
-            input_box.fill(url)
+                input_box = page.locator("input[type='text'], input[type='url'], input[name*='url']").first
+                input_box.fill(url)
 
-            btn_submit = page.locator("button[type='submit'], button:has-text('Download'), button:has-text('Start'), button:has-text('Get')").first
-            btn_submit.click()
+                btn_submit = page.locator("button[type='submit'], button:has-text('Download'), button:has-text('Start'), button:has-text('Get')").first
+                btn_submit.click()
 
-            page.wait_for_timeout(7000)
+                page.wait_for_timeout(7000)
 
-            tombol_hd = page.locator("a:has-text('1080'), button:has-text('1080'), a:has-text('720'), button:has-text('720')").first
-            if tombol_hd.count() > 0:
-                with page.expect_download(timeout=300000) as dl_info:
-                    tombol_hd.click()
-                download = dl_info.value
-                download.save_as(video_path)
-                if os.path.exists(video_path) and os.path.getsize(video_path) > 50000:
-                    berhasil_ytdown = True
-                    tambah_log(state, "Riko berhasil mengunduh video HD dari app.ytdown.to/en38/!")
+                tombol_hd = page.locator("a:has-text('1080'), button:has-text('1080'), a:has-text('720'), button:has-text('720')").first
+                if tombol_hd.count() > 0:
+                    with page.expect_download(timeout=300000) as dl_info:
+                        tombol_hd.click()
+                    download = dl_info.value
+                    download.save_as(video_path)
+                    if os.path.exists(video_path) and os.path.getsize(video_path) > 50000:
+                        berhasil_ytdown = True
+                        tambah_log(state, "Riko berhasil mengunduh video HD dari app.ytdown.to/en38/!")
 
-            tombol_sub = page.locator("a:has-text('SRT'), a:has-text('Subtitle'), button:has-text('SRT'), button:has-text('Subtitle')").first
-            if berhasil_ytdown and tombol_sub.count() > 0:
-                try:
-                    with page.expect_download(timeout=30000) as sub_info:
-                        tombol_sub.click()
-                    sub_dl = sub_info.value
-                    sub_dl.save_as(raw_srt_path)
-                    if os.path.exists(raw_srt_path) and os.path.getsize(raw_srt_path) > 20:
-                        terjemahkan_srt_ke_indo(raw_srt_path, srt_path)
-                        tambah_log(state, "Riko berhasil mengunduh & menerjemahkan subtitle dari ytdown.to!")
-                except Exception:
-                    pass
+                tombol_sub = page.locator("a:has-text('SRT'), a:has-text('Subtitle'), button:has-text('SRT'), button:has-text('Subtitle')").first
+                if berhasil_ytdown and tombol_sub.count() > 0:
+                    try:
+                        with page.expect_download(timeout=30000) as sub_info:
+                            tombol_sub.click()
+                        sub_dl = sub_info.value
+                        sub_dl.save_as(raw_srt_path)
+                        if os.path.exists(raw_srt_path) and os.path.getsize(raw_srt_path) > 20:
+                            terjemahkan_srt_ke_indo(raw_srt_path, srt_path)
+                            tambah_log(state, "Riko berhasil mengunduh & menerjemahkan subtitle dari ytdown.to!")
+                    except Exception:
+                        pass
 
-            browser.close()
-    except Exception as err_pw:
-        tambah_log(state, f"Info browser ytdown.to ({str(err_pw)[:65]}), Riko melanjutkan jalur cadangan...")
+                browser.close()
+        except Exception as err_pw:
+            tambah_log(state, f"Info browser ytdown.to ({str(err_pw)[:65]}), Riko melanjutkan jalur cadangan...")
 
     if not berhasil_ytdown:
-        is_yt = ("youtube.com" in url) or ("youtu.be" in url)
-        format_hd_wajib = (
-            "bestvideo[height>=720][height<=1080][ext=mp4]+bestaudio[ext=m4a]/"
-            "bestvideo[width>=720][width<=1080][ext=mp4]+bestaudio[ext=m4a]/"
-            "bestvideo[height>=720]+bestaudio/"
-            "bestvideo[width>=720]+bestaudio/"
-            "best[height>=720]/best[width>=720]"
-        )
-        percobaan_opsi = [
-            {"extractor_args": {"youtube": {"player_client": ["web", "mweb"]}}, "use_cookies": True},
-            {"extractor_args": {"youtube": {"player_client": ["tv_embedded", "android_vr"]}}, "use_cookies": True},
-            {"extractor_args": {"youtube": {"player_client": ["tv_embedded", "android_vr"]}}, "use_cookies": False},
-        ]
+        if is_fb:
+            tambah_log(state, "Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...")
+            format_hd_wajib = "bestvideo[height>=720]+bestaudio/best[height>=720]/best"
+            percobaan_opsi = [{"extractor_args": None, "use_cookies": False}]
+        else:
+            format_hd_wajib = (
+                "bestvideo[height>=720][height<=1080][ext=mp4]+bestaudio[ext=m4a]/"
+                "bestvideo[width>=720][width<=1080][ext=mp4]+bestaudio[ext=m4a]/"
+                "bestvideo[height>=720]+bestaudio/"
+                "bestvideo[width>=720]+bestaudio/"
+                "best[height>=720]/best[width>=720]"
+            )
+            percobaan_opsi = [
+                {"extractor_args": {"youtube": {"player_client": ["web", "mweb"]}}, "use_cookies": True},
+                {"extractor_args": {"youtube": {"player_client": ["tv_embedded", "android_vr"]}}, "use_cookies": True},
+                {"extractor_args": {"youtube": {"player_client": ["tv_embedded", "android_vr"]}}, "use_cookies": False},
+            ]
+
         error_terakhir = "Gagal mengunduh HD >= 720p"
         for cfg in percobaan_opsi:
             ydl_opts = opsi_dasar_ytdlp(cookies_path=cookies_path, gunakan_cookies=(cfg["use_cookies"] and is_yt))
@@ -588,7 +627,6 @@ def jalankan_moderasi_judol_dan_balas_indah(youtube, state):
     set_staf(state, "indah", "Working", "Siaga 23 jam: Menyaring judol & cek jeda komen 1-5 mnt...", sync_github=True)
     balasan_baru = 0
     judol_dihapus = 0
-    menunggu_jeda = 0
     temuan_klaim_penonton = []
 
     try:
@@ -673,7 +711,6 @@ def jalankan_moderasi_judol_dan_balas_indah(youtube, state):
                             tambah_log(state, f"Indah menunggu jeda alami {sisa_tunggu} dtk sebelum membalas {penulis}...")
                             time.sleep(sisa_tunggu)
                         else:
-                            menunggu_jeda += 1
                             continue
 
                     balasan = susun_balasan_ramah_indah(penulis, teks_komen, judul_video)
@@ -706,11 +743,6 @@ def jalankan_moderasi_judol_dan_balas_indah(youtube, state):
 
 
 def audit_takedown_bos_jem(youtube, state):
-    """
-    Bos Jem mengaudit status video. Jika video yang di-upload HARI INI terdeteksi
-    dihapus / di-takedown / ditolak / dikunci private, kuota hari ini otomatis
-    dikurangi kembali (1/1 -> 0/1) agar tim segera memposting video pengganti.
-    """
     set_staf(state, "bos_jem", "Working", "Mengaudit status takedown & blokir video...")
     peringatan_baru = []
     riwayat = state.get("published_history", [])
@@ -802,7 +834,6 @@ def format_label_durasi(dur):
 
 
 def riset_drama_ai_rara(state, target_kw_manual, cookies_path, mode_shorts, daftar_judul_lama):
-    """Rara melakukan analisis profesional mencari drama AI China & Barat di YouTube."""
     if mode_shorts:
         kueri_pencarian = [
             "chinese ai short drama eng sub",
@@ -829,7 +860,7 @@ def riset_drama_ai_rara(state, target_kw_manual, cookies_path, mode_shorts, daft
         random.shuffle(kueri_pencarian)
 
     kandidat_yt = []
-    label_mode = "SHORTS (<3 mnt)" if mode_shorts else "DRAMA PANJANG (5 - 75 mnt)"
+    label_mode = "SHORTS (<3 mnt)" if mode_shorts else "DRAMA PANJANG (5 mnt - 3 jam)"
 
     for percobaan, kueri in enumerate(kueri_pencarian[:6], start=1):
         set_staf(state, "rara", "Working", f"Analisis Drama AI China/Barat #{percobaan}...")
@@ -898,7 +929,6 @@ def riset_drama_ai_rara(state, target_kw_manual, cookies_path, mode_shorts, daft
 
 
 def analisis_hak_cipta_dan_hd_riko(info_dict, mode_shorts, daftar_judul_lama):
-    """Riko menganalisis potensi pelanggaran hak cipta, lisensi, dan standar kualitas HD >= 720p."""
     judul_full = str(info_dict.get("title") or "")
     if apakah_judul_duplikat(judul_full, daftar_judul_lama):
         return False, "Duplikat judul di channel"
@@ -950,7 +980,6 @@ def analisis_hak_cipta_dan_hd_riko(info_dict, mode_shorts, daftar_judul_lama):
 
 
 def optimasi_seo_putri(judul_asli, mode_shorts):
-    """Putri menyusun judul, deskripsi, dan tag SEO YouTube yang optimal."""
     judul_bersih = re.sub(r'\[[^\]]*\]|\([^\)]*\)', '', judul_asli).strip()
     judul_bersih = re.sub(r'\s+', ' ', judul_bersih)[:60].strip() or judul_asli[:60]
 
@@ -1018,23 +1047,155 @@ def terapkan_status_akhir_tim(state):
         teks_sisa = " & ".join(sisa_str)
 
         state["active_work"] = 1
-        set_staf(state, "rara", "Working", f"Terus menganalisis drama AI HD ({teks_sisa})")
-        set_staf(state, "riko", "Working", f"Siap audit hak cipta & unduh ytdown.to ({teks_sisa})")
-        set_staf(state, "putri", "Working", f"Menyiapkan SEO & publikasi ({teks_sisa})")
-        set_staf(state, "bos_jem", "Monitoring", f"Mengawal target belum selesai: {teks_sisa}")
+        if state.get("need_backup_link"):
+            set_staf(state, "rara", "Working", f"Menunggu link cadangan YT/FB ({teks_sisa})")
+            set_staf(state, "riko", "Working", f"Siap unduh link cadangan dari antrean ({teks_sisa})")
+            set_staf(state, "putri", "Working", f"Siap publikasi link cadangan ({teks_sisa})")
+            set_staf(state, "bos_jem", "Monitoring", f"Butuh link cadangan YT/FB ({teks_sisa})")
+        else:
+            set_staf(state, "rara", "Working", f"Terus menganalisis drama AI HD ({teks_sisa})")
+            set_staf(state, "riko", "Working", f"Siap audit hak cipta & unduh video ({teks_sisa})")
+            set_staf(state, "putri", "Working", f"Menyiapkan SEO & publikasi ({teks_sisa})")
+            set_staf(state, "bos_jem", "Monitoring", f"Mengawal target belum selesai: {teks_sisa}")
     else:
         state["active_work"] = 0
+        state["need_backup_link"] = False
         set_staf(state, "rara", "Standby", "Riset harian 1/1 Panjang & 1/1 Shorts tuntas!")
-        set_staf(state, "riko", "Standby", "Unduhan ytdown.to & audit hak cipta hari ini selesai")
+        set_staf(state, "riko", "Standby", "Unduhan & audit hak cipta hari ini selesai")
         set_staf(state, "putri", "Standby", "Publikasi SEO hari ini terpenuhi (1/1 & 1/1)")
         set_staf(state, "bos_jem", "Monitoring", "Kuota Hari Ini Selesai: Panjang 1/1 • Shorts 1/1")
+
+
+def proses_satu_kandidat_dan_upload(youtube, state, terpilih, mode_shorts, daftar_judul_lama, cookies_path, alert_takedown, dari_antrean=False):
+    video_path = os.path.join(TEMP_DIR, f"{terpilih['id']}.mp4")
+    srt_path = os.path.join(TEMP_DIR, f"{terpilih['id']}_id.srt")
+    sekarang = waktu_wib()
+    hari_ini = sekarang.strftime("%Y-%m-%d")
+    jenis_tayangan = "YouTube Shorts (<3 menit)" if mode_shorts else "Drama Panjang (5 mnt - 3 jam)"
+
+    try:
+        ydl_check_opts = opsi_dasar_ytdlp(cookies_path=cookies_path, gunakan_cookies=("youtube.com" in terpilih["url"] or "youtu.be" in terpilih["url"]))
+        ydl_check_opts["skip_download"] = True
+        ydl_check_opts["ignore_no_formats_error"] = True
+        if "youtube.com" in terpilih["url"] or "youtu.be" in terpilih["url"]:
+            ydl_check_opts["extractor_args"] = {"youtube": {"player_client": ["web", "mweb", "tv_embedded"]}}
+
+        with yt_dlp.YoutubeDL(ydl_check_opts) as ydl_chk:
+            meta_lengkap = ydl_chk.extract_info(terpilih["url"], download=False) or {}
+            if dari_antrean:
+                terpilih["title"] = meta_lengkap.get("title") or terpilih["title"]
+                terpilih["duration"] = meta_lengkap.get("duration") or 600
+                sumber_label = "Facebook" if ("facebook.com" in terpilih["url"] or "fb.watch" in terpilih["url"]) else "YouTube"
+                tambah_log(state, f"Riko memproses link cadangan {sumber_label}: '{terpilih['title'][:45]}...'")
+            else:
+                lolos_audit, alasan_audit = analisis_hak_cipta_dan_hd_riko(meta_lengkap, mode_shorts, daftar_judul_lama)
+                if not lolos_audit:
+                    raise RuntimeError(f"Ditolak Riko: {alasan_audit}")
+                tambah_log(state, f"Riko loloskan hak cipta ({alasan_audit}) & mulai mengunduh...", sync_github=True)
+
+        set_staf(state, "riko", "Working", "Mengunduh video HD & Sub Indo...")
+        lebar_px, tinggi_px = unduh_video_dan_sub_riko(terpilih["url"], video_path, srt_path, cookies_path, state)
+        tambah_log(state, f"Riko menyerahkan video HD ({lebar_px}x{tinggi_px}) & Sub Indo ke Putri!", sync_github=True)
+
+        set_staf(state, "putri", "Working", "Meracik SEO & mengunggah ke YouTube...")
+        judul_seo, deskripsi_seo, tags_seo = optimasi_seo_putri(terpilih["title"], mode_shorts)
+        tambah_log(state, f"Putri mengunggah dengan SEO optimal: '{judul_seo[:50]}...'", sync_github=True)
+
+        body_upload = {
+            "snippet": {
+                "title": judul_seo[:100],
+                "description": deskripsi_seo,
+                "tags": tags_seo,
+                "categoryId": "24"
+            },
+            "status": {
+                "privacyStatus": "public",
+                "selfDeclaredMadeForKids": False,
+                "containsSyntheticMedia": True
+            }
+        }
+        media = MediaFileUpload(video_path, mimetype="video/mp4", resumable=True)
+        req_up = youtube.videos().insert(part="snippet,status", body=body_upload, media_body=media)
+        res_up = req_up.execute()
+        yt_new_id = res_up["id"]
+
+        if os.path.exists(srt_path):
+            youtube.captions().insert(
+                part="snippet",
+                body={"snippet": {"videoId": yt_new_id, "language": "id", "name": "Bahasa Indonesia"}},
+                media_body=MediaFileUpload(srt_path, mimetype="application/octet-stream")
+            ).execute()
+
+        time.sleep(6)
+        cek_post = youtube.videos().list(part="status,contentDetails", id=yt_new_id).execute()
+        status_tayang = "Aman & Publik"
+        kena_takedown_langsung = False
+
+        if cek_post.get("items"):
+            st_item = cek_post["items"][0].get("status", {})
+            cd_item = cek_post["items"][0].get("contentDetails", {})
+            blocked_now = cd_item.get("regionRestriction", {}).get("blocked", [])
+            if st_item.get("uploadStatus") in ["rejected", "deleted", "failed"]:
+                kena_takedown_langsung = True
+                status_tayang = f"DITOLAK YOUTUBE ({st_item.get('rejectionReason', 'Copyright')})"
+                alert_takedown.append(f"• {judul_seo} -> {status_tayang} (Kuota tidak dipotong, mencari pengganti)")
+            elif blocked_now:
+                status_tayang = f"TERBLOKIR {len(blocked_now)} NEGARA"
+                alert_takedown.append(f"• {judul_seo} -> {status_tayang}")
+
+        if terpilih["id"] not in state["uploaded_ids"]:
+            state["uploaded_ids"].append(terpilih["id"])
+        state["uploaded_titles"].append(terpilih["title"])
+        state["uploaded_titles"].append(judul_seo)
+        state["uploaded_titles"] = list(dict.fromkeys(state["uploaded_titles"]))[-300:]
+
+        if not kena_takedown_langsung:
+            if mode_shorts:
+                state["daily_quota"]["shorts_count"] += 1
+            else:
+                state["daily_quota"]["long_count"] += 1
+
+        state["published_history"].append({
+            "yt_id": yt_new_id,
+            "source_id": terpilih["id"],
+            "title": judul_seo,
+            "resolution": f"{lebar_px}x{tinggi_px}",
+            "format": "Shorts" if mode_shorts else "Video Panjang",
+            "published_at": sekarang.strftime("%Y-%m-%d %H:%M WIB"),
+            "expected_public": True,
+            "quota_refunded": kena_takedown_langsung
+        })
+        state["published_history"] = state["published_history"][-80:]
+
+        if kena_takedown_langsung:
+            state["blocked_videos"].append(yt_new_id)
+            state.setdefault("alerted_videos", []).append(yt_new_id)
+            raise RuntimeError(f"Video langsung ditolak/takedown setelah upload ({status_tayang})")
+
+        link_hasil = f"https://www.youtube.com/shorts/{yt_new_id}" if mode_shorts else f"https://www.youtube.com/watch?v={yt_new_id}"
+        state["latest_seo"] = {
+            "youtube_title": judul_seo,
+            "youtube_url": link_hasil
+        }
+        state["need_backup_link"] = False
+        sumber_ket = " [Dari Antrean Cadangan YT/FB]" if dari_antrean else ""
+        tambah_log(state, f"Putri sukses memposting {jenis_tayangan}{sumber_ket} ({lebar_px}x{tinggi_px}): {link_hasil} [{status_tayang}]", sync_github=True)
+        laporan_video = (
+            f"{jenis_tayangan} Tayang{sumber_ket} ({lebar_px}x{tinggi_px}): {judul_seo}\n"
+            f"Kuota Hari Ini ({hari_ini}): Panjang {state['daily_quota']['long_count']}/1 • Shorts {state['daily_quota']['shorts_count']}/1\n"
+            f"Status Hak Cipta: {status_tayang}\nLink: {link_hasil}"
+        )
+        return True, laporan_video
+    finally:
+        for f_tmp in [video_path, srt_path]:
+            if os.path.exists(f_tmp):
+                os.remove(f_tmp)
 
 
 def jalankan_shift_kantor():
     state = load_state()
     sekarang = waktu_wib()
     jam = sekarang.hour
-    hari_ini = sekarang.strftime("%Y-%m-%d")
 
     if jam == 5:
         state["office_open"] = False
@@ -1080,146 +1241,72 @@ def jalankan_shift_kantor():
     if perlu_panjang or perlu_shorts:
         mode_shorts = perlu_shorts
         target_kw = os.environ.get("TARGET_KEYWORD", "").strip()
-        jenis_tayangan = "YouTube Shorts (<3 menit)" if mode_shorts else "Drama Panjang (5 - 75 menit)"
+        jenis_tayangan = "YouTube Shorts (<3 menit)" if mode_shorts else "Drama Panjang (5 mnt - 3 jam)"
 
         set_staf(state, "bos_jem", "Monitoring", f"Mengawasi produksi wajib: {jenis_tayangan}")
         kandidat = riset_drama_ai_rara(state, target_kw, cookies_path, mode_shorts, daftar_judul_lama)
+        os.makedirs(TEMP_DIR, exist_ok=True)
+        berhasil_produksi = False
 
         if not kandidat:
-            set_staf(state, "rara", "Working", f"Memperluas riset drama AI {jenis_tayangan}...")
-            tambah_log(state, f"Rara belum menemukan kandidat baru HD >=720p untuk {jenis_tayangan}.", sync_github=True)
+            set_staf(state, "rara", "Working", f"Riset otomatis belum lolos untuk {jenis_tayangan}...")
+            tambah_log(state, f"Rara belum menemukan kandidat otomatis HD >=720p untuk {jenis_tayangan}.", sync_github=True)
         else:
             state["watchlist"] = kandidat[:5]
             set_staf(state, "rara", "Working", f"Menyerahkan {len(kandidat)} kandidat hasil analisis ke Riko")
             tambah_log(state, f"Rara selesai menganalisis {len(kandidat)} drama AI & menyerahkan ke Riko.", sync_github=True)
 
-            os.makedirs(TEMP_DIR, exist_ok=True)
-            berhasil_produksi = False
-
             for urutan, terpilih in enumerate(kandidat[:18], start=1):
-                video_path = os.path.join(TEMP_DIR, f"{terpilih['id']}.mp4")
-                srt_path = os.path.join(TEMP_DIR, f"{terpilih['id']}_id.srt")
-
                 try:
                     set_staf(state, "riko", "Working", f"Analisis hak cipta & HD kandidat #{urutan}...")
                     tambah_log(state, f"Riko menganalisis hak cipta kandidat #{urutan} ({format_label_durasi(terpilih['duration'])}): '{terpilih['title'][:40]}...'")
-
-                    ydl_check_opts = opsi_dasar_ytdlp(cookies_path=cookies_path, gunakan_cookies=True)
-                    ydl_check_opts["skip_download"] = True
-                    ydl_check_opts["ignore_no_formats_error"] = True
-                    ydl_check_opts["extractor_args"] = {"youtube": {"player_client": ["web", "mweb", "tv_embedded"]}}
-
-                    with yt_dlp.YoutubeDL(ydl_check_opts) as ydl_chk:
-                        meta_lengkap = ydl_chk.extract_info(terpilih["url"], download=False)
-                        lolos_audit, alasan_audit = analisis_hak_cipta_dan_hd_riko(meta_lengkap or {}, mode_shorts, daftar_judul_lama)
-                        if not lolos_audit:
-                            raise RuntimeError(f"Ditolak Riko: {alasan_audit}")
-
-                    set_staf(state, "riko", "Working", f"Mengunduh video & sub via ytdown.to (#{urutan})...")
-                    tambah_log(state, f"Riko loloskan hak cipta ({alasan_audit}) & mengunduh via ytdown.to...", sync_github=True)
-
-                    lebar_px, tinggi_px = unduh_video_dan_sub_via_ytdown_riko(terpilih["url"], video_path, srt_path, cookies_path, state)
-                    tambah_log(state, f"Riko menyerahkan video HD ({lebar_px}x{tinggi_px}) & Sub Indo ke Putri!", sync_github=True)
-
-                    set_staf(state, "putri", "Working", f"Meracik SEO & mengunggah ke YouTube...")
-                    judul_seo, deskripsi_seo, tags_seo = optimasi_seo_putri(terpilih["title"], mode_shorts)
-                    tambah_log(state, f"Putri mengunggah dengan SEO optimal: '{judul_seo[:50]}...'", sync_github=True)
-
-                    body_upload = {
-                        "snippet": {
-                            "title": judul_seo[:100],
-                            "description": deskripsi_seo,
-                            "tags": tags_seo,
-                            "categoryId": "24"
-                        },
-                        "status": {
-                            "privacyStatus": "public",
-                            "selfDeclaredMadeForKids": False,
-                            "containsSyntheticMedia": True
-                        }
-                    }
-                    media = MediaFileUpload(video_path, mimetype="video/mp4", resumable=True)
-                    req_up = youtube.videos().insert(part="snippet,status", body=body_upload, media_body=media)
-                    res_up = req_up.execute()
-                    yt_new_id = res_up["id"]
-
-                    if os.path.exists(srt_path):
-                        youtube.captions().insert(
-                            part="snippet",
-                            body={"snippet": {"videoId": yt_new_id, "language": "id", "name": "Bahasa Indonesia"}},
-                            media_body=MediaFileUpload(srt_path, mimetype="application/octet-stream")
-                        ).execute()
-
-                    time.sleep(6)
-                    cek_post = youtube.videos().list(part="status,contentDetails", id=yt_new_id).execute()
-                    status_tayang = "Aman & Publik"
-                    kena_takedown_langsung = False
-
-                    if cek_post.get("items"):
-                        st_item = cek_post["items"][0].get("status", {})
-                        cd_item = cek_post["items"][0].get("contentDetails", {})
-                        blocked_now = cd_item.get("regionRestriction", {}).get("blocked", [])
-                        if st_item.get("uploadStatus") in ["rejected", "deleted", "failed"]:
-                            kena_takedown_langsung = True
-                            status_tayang = f"DITOLAK YOUTUBE ({st_item.get('rejectionReason', 'Copyright')})"
-                            alert_takedown.append(f"• {judul_seo} -> {status_tayang} (Kuota tidak dipotong, mencari pengganti)")
-                        elif blocked_now:
-                            status_tayang = f"TERBLOKIR {len(blocked_now)} NEGARA"
-                            alert_takedown.append(f"• {judul_seo} -> {status_tayang}")
-
-                    if terpilih["id"] not in state["uploaded_ids"]:
-                        state["uploaded_ids"].append(terpilih["id"])
-                    state["uploaded_titles"].append(terpilih["title"])
-                    state["uploaded_titles"].append(judul_seo)
-                    state["uploaded_titles"] = list(dict.fromkeys(state["uploaded_titles"]))[-300:]
-
-                    if not kena_takedown_langsung:
-                        if mode_shorts:
-                            state["daily_quota"]["shorts_count"] += 1
-                        else:
-                            state["daily_quota"]["long_count"] += 1
-
-                    state["published_history"].append({
-                        "yt_id": yt_new_id,
-                        "source_id": terpilih["id"],
-                        "title": judul_seo,
-                        "resolution": f"{lebar_px}x{tinggi_px}",
-                        "format": "Shorts" if mode_shorts else "Video Panjang",
-                        "published_at": sekarang.strftime("%Y-%m-%d %H:%M WIB"),
-                        "expected_public": True,
-                        "quota_refunded": kena_takedown_langsung
-                    })
-                    state["published_history"] = state["published_history"][-80:]
-
-                    if kena_takedown_langsung:
-                        state["blocked_videos"].append(yt_new_id)
-                        state.setdefault("alerted_videos", []).append(yt_new_id)
-                        raise RuntimeError(f"Video langsung ditolak/takedown setelah upload ({status_tayang})")
-
-                    link_hasil = f"https://www.youtube.com/shorts/{yt_new_id}" if mode_shorts else f"https://www.youtube.com/watch?v={yt_new_id}"
-                    state["latest_seo"] = {
-                        "youtube_title": judul_seo,
-                        "youtube_url": link_hasil
-                    }
-                    tambah_log(state, f"Putri sukses memposting {jenis_tayangan} ({lebar_px}x{tinggi_px}): {link_hasil} [{status_tayang}]", sync_github=True)
-                    laporan_video = (
-                        f"{jenis_tayangan} Tayang ({lebar_px}x{tinggi_px}): {judul_seo}\n"
-                        f"Kuota Hari Ini ({hari_ini}): Panjang {state['daily_quota']['long_count']}/1 • Shorts {state['daily_quota']['shorts_count']}/1\n"
-                        f"Status Hak Cipta: {status_tayang}\nLink: {link_hasil}"
+                    sukses, lap = proses_satu_kandidat_dan_upload(
+                        youtube, state, terpilih, mode_shorts, daftar_judul_lama, cookies_path, alert_takedown, dari_antrean=False
                     )
-                    berhasil_produksi = True
-                    break
-
+                    if sukses:
+                        laporan_video = lap
+                        berhasil_produksi = True
+                        break
                 except Exception as e:
                     pesan_err = str(e).replace("\n", " ")[:110]
                     tambah_log(state, f"Kandidat #{urutan} dilewati ({pesan_err}), Riko lanjut kandidat berikutnya...")
-                finally:
-                    for f_tmp in [video_path, srt_path]:
-                        if os.path.exists(f_tmp):
-                            os.remove(f_tmp)
+
+        # =====================================================================
+        # JALUR B: FALLBACK OTOMATIS KE ANTREAN LINK CADANGAN (YOUTUBE / FACEBOOK)
+        # =====================================================================
+        if not berhasil_produksi:
+            antrean = muat_antrean_link()
+            if antrean:
+                tambah_log(state, f"Jalur otomatis terkendala — Riko memeriksa {len(antrean)} link cadangan YT/FB dari antrean...", sync_github=True)
+                sisa_antrean = list(antrean)
+                for url_cadangan in antrean:
+                    sisa_antrean.pop(0)
+                    simpan_antrean_link(sisa_antrean)
+                    kandidat_manual = {
+                        "id": ekstrak_id_sumber(url_cadangan),
+                        "title": f"Drama Pilihan ({ekstrak_id_sumber(url_cadangan)})",
+                        "url": url_cadangan,
+                        "duration": 600,
+                        "is_short": mode_shorts
+                    }
+                    try:
+                        sukses, lap = proses_satu_kandidat_dan_upload(
+                            youtube, state, kandidat_manual, mode_shorts, daftar_judul_lama, cookies_path, alert_takedown, dari_antrean=True
+                        )
+                        if sukses:
+                            laporan_video = lap
+                            berhasil_produksi = True
+                            break
+                    except Exception as err_cad:
+                        tambah_log(state, f"Link cadangan gagal diproses ({str(err_cad)[:90]}), cek antrean berikutnya...", sync_github=True)
 
             if not berhasil_produksi:
-                laporan_video = f"Kandidat HD >=720p untuk {jenis_tayangan} masih disaring; Rara, Riko & Putri tetap bekerja pada siklus berikutnya."
+                state["need_backup_link"] = True
+                laporan_video = (
+                    f"⚠️ TIM TERKENDALA VERIFIKASI / KANDIDAT ({jenis_tayangan}).\n"
+                    f"Antrean link cadangan kosong. Silakan tempel link YouTube atau Facebook di Web Kantor 3D!"
+                )
+                tambah_log(state, "PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!", sync_github=True)
 
     total_balasan, total_judol_hapus, laporan_klaim_indah = jalankan_moderasi_judol_dan_balas_indah(youtube, state)
 
@@ -1239,11 +1326,11 @@ def jalankan_shift_kantor():
 
     ringkasan = (
         f"LAPORAN BOS JEM — STUDIO ZONA NGANGGUR ({sekarang.strftime('%H:%M WIB')})\n"
-        f"• Riset (Rara), Unduh ytdown.to (Riko) & SEO (Putri):\n  {laporan_video}\n"
+        f"• Riset (Rara), Unduh (Riko) & SEO (Putri):\n  {laporan_video}\n"
         f"• Moderasi 23 Jam (Indah): Hapus {total_judol_hapus} spam judol (Total hari ini: {state.get('deleted_judol_count', 0)}), balas {total_balasan} komentar netizen (jeda 1-5 mnt)"
         f"{blok_klaim_indah}"
         f"{blok_takedown}\n"
-        f"• Pantau Ruang 3D: https://webcode-collab.github.io/zona-nganggur/"
+        f"• Kirim Link Cadangan YT/FB & Pantau 3D: https://webcode-collab.github.io/zona-nganggur/"
     )
     kirim_laporan_telegram_bos_jem(ringkasan)
     tambah_log(state, "Bos Jem mengirim laporan lengkap shift ke Telegram Anda.", sync_github=True)
