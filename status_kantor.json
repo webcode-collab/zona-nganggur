@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 07:51:48 WIB",
+  "last_updated": "2026-11-30 07:51:50 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -82,6 +82,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[07:51:50 WIB] Damar mengirim laporan operasional & kuota harian ke HP Bos.",
     "[07:51:44 WIB] Sari menerbitkan Drama Panjang (4 menit - 3 Jam): https://www.youtube.com/watch?v=ZQvAA6Fy7Z4 [Aman & Publik]",
     "[07:51:32 WIB] Sari sedang mengunggah ke YouTube (Drama Panjang (4 menit - 3 Jam))...",
     "[07:41:37 WIB] Raka mengunduh & menyusun Sub Indo untuk 'SANG PERINTIS MILIARDER S3 Dubbing INDO ...'",
@@ -115,8 +116,7 @@
     "[00:00:31 WIB] Raka mengaudit kandidat #13 (57.3 mnt): '[FULL HD] Congrats! You Just Divorced a ...'",
     "[00:00:31 WIB] Kandidat #12 dilewati (ERROR: [youtube] S2YgzZBtuvE: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya...",
     "[00:00:19 WIB] Raka mengunduh & menyusun Sub Indo untuk '【ENG DUB】He Gave Up His Art For Their 15...'",
-    "[00:00:18 WIB] Raka mengaudit kandidat #12 (1 jam 52 mnt): '【ENG DUB】He Gave Up His Art For Their 15...'",
-    "[00:00:18 WIB] Kandidat #11 dilewati (ERROR: [youtube] gkRXl9lDReY: Requested format is not available. Use --list-formats for a list ), lanjut berikutnya..."
+    "[00:00:18 WIB] Raka mengaudit kandidat #12 (1 jam 52 mnt): '【ENG DUB】He Gave Up His Art For Their 15...'"
   ],
   "crew": {
     "nara": {
@@ -124,21 +124,21 @@
       "role": "Viral Engagement Analyst",
       "division": "Riset & Kurasi",
       "status": "Working",
-      "bubble": "Mengawal 29 kandidat unik ke meja Raka"
+      "bubble": "Terus menyaring kandidat unik (Shorts 0/1)"
     },
     "raka": {
       "name": "Raka",
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Mengunduh kandidat #2 & meracik Sub Indo..."
+      "bubble": "Siap audit & sub Indo (Shorts 0/1)"
     },
     "sari": {
       "name": "Sari",
       "role": "YouTube SEO & Publisher",
       "division": "Distribusi Channel",
       "status": "Working",
-      "bubble": "Mengunggah kuota harian (Panjang 1/1)..."
+      "bubble": "Menyiapkan jadwal tayang (Shorts 0/1)"
     },
     "kira": {
       "name": "Kira",
@@ -152,7 +152,7 @@
       "role": "Head of Production & Reporter",
       "division": "Manajemen Eksekutif",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi wajib: Drama Panjang (4 menit - 3 Jam)"
+      "bubble": "Mengawal target belum selesai: Shorts 0/1"
     }
   },
   "published_history": [
