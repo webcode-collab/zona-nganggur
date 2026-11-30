@@ -32,6 +32,7 @@ KATA_KUNCI_ANAK = [
     "eksperimen sains seru dan kreatif hd",
     "film pendek animasi 3d tanpa dialog inspiratif hd",
     "kereta api mainan dan miniatur petualangan hd"
+    "lagu lagu anak anak indonesia animasi hd"
 ]
 
 POLA_JUDOL = re.compile(
