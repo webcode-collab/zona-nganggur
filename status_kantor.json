@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 08:24:11 WIB",
+  "last_updated": "2026-11-30 08:24:16 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -145,7 +145,7 @@
       "role": "Community & Comment Specialist",
       "division": "Interaksi Penonton",
       "status": "Working",
-      "bubble": "Siaga 23 jam: Memeriksa komentar baru..."
+      "bubble": "Siaga 23 Jam • Memantau komentar penonton"
     },
     "damar": {
       "name": "Damar",
