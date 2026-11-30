@@ -1,18 +1,24 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 16:16:00 WIB",
-  "active_work": 1,
+  "last_updated": "2026-11-30 16:21:48 WIB",
+  "active_work": 0,
   "need_backup_link": false,
   "made_for_kids": false,
   "deleted_judol_count": 0,
   "daily_quota": {
     "date": "2026-11-30",
     "long_count": 0,
-    "shorts_count": 0
+    "shorts_count": 1
   },
   "watchlist": [],
-  "latest_seo": {},
+  "latest_seo": {
+    "youtube_title": "Momen Seru & Lucu! #Shorts Konten Pilihan Antrean Lantai 2",
+    "youtube_url": "https://www.youtube.com/watch?v=ZPl33QGM4mU"
+  },
   "logs": [
+    "[16:21:48 WIB] SUKSES TAYANG LT.2: Momen Seru & Lucu! #Shorts Konten Pilihan Antrean Lantai 2 (https://www.youtube.com/watch?v=ZPl33QGM4mU)",
+    "[16:21:29 WIB] Nana mengambil link cadangan Lantai 2: https://www.youtube.com/watch?v=wzQqJ0S5mv4&list=RDwzQqJ0S5mv4&start_radio=1",
+    "[16:21:29 WIB] Memulai shift produksi Lantai 2 (Shorts)...",
     "[16:16:00 WIB] Lantai 2 (Zona Anak — Konten Ramah Anak & Keluarga, Not Made for Kids) siap beroperasi penuh."
   ],
   "crew": {
@@ -21,28 +27,28 @@
       "role": "Kids & Family Trend Researcher",
       "division": "Riset Konten Anak & Keluarga Viral",
       "status": "Working",
-      "bubble": "Mencari animasi & cerita ramah anak viral HD"
+      "bubble": "Riset konten ramah anak Shorts HD..."
     },
     "bimo": {
       "name": "Bimo",
       "role": "HD Video Assembler & Quality Control",
       "division": "Unduh & Audit Resolusi HD (>=720p)",
-      "status": "Working",
-      "bubble": "Memastikan kualitas video jernih >=720p"
+      "status": "Standby",
+      "bubble": "Render HD >=720p lolos audit!"
     },
     "dina": {
       "name": "Dina",
       "role": "Family SEO & Audience Specialist",
       "division": "Judul Menarik, SEO & Not Made for Kids",
-      "status": "Working",
-      "bubble": "Menyiapkan judul ramah keluarga (fitur penuh)"
+      "status": "Standby",
+      "bubble": "Publikasi Lantai 2 sukses!"
     },
     "indah": {
       "name": "Indah",
       "role": "23H Community & Anti-Judol Moderator",
       "division": "Hapus Judol & Balas Komen (1-5 mnt)",
       "status": "Working",
-      "bubble": "Siaga 23 jam sapu judol & balas komen penonton"
+      "bubble": "Siaga 23 jam • Komentar Lt.2 bersih"
     },
     "bos_jem": {
       "name": "Bos Jem",
