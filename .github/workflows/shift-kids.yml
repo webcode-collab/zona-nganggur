@@ -1,0 +1,46 @@
+name: Shift Lantai 2 — Clipper Game & Animasi
+
+on:
+  schedule:
+    - cron: '12,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  produksi-lantai-2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg & Dependensi Python
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install --upgrade yt-dlp requests google-api-python-client google-auth google-auth-oauthlib
+
+      - name: Jalankan Worker Lantai 2 (Clipper Game & Indah Anti-Judol)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_TOKEN_KIDS_JSON: ${{ secrets.YOUTUBE_TOKEN_KIDS_JSON }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python worker_kids.py
+
+      - name: Simpan Status & Log Lantai 2 ke GitHub
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Zona Nganggur Lt2 Bot"
+          git add status_kids.json antrean_kids.json riwayat_kids.json || true
+          git commit -m "Update status operasional Lantai 2 [skip ci]" || exit 0
+          git pull --rebase origin main || true
+          git push
