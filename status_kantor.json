@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 19:45:05 WIB",
+  "last_updated": "2026-11-30 19:45:07 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -78,6 +78,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=SqtMc9xzCpE"
   },
   "logs": [
+    "[19:45:07 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[19:45:00 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[19:45:00 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 206p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[19:44:56 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 3 mnt): '🔥Uncle, you look just like me！#Shorts#Dr...'",
@@ -111,8 +112,7 @@
     "[19:43:55 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 22 mnt): 'CEO ex Humiliates Me With Germany Menu——...'",
     "[19:43:55 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[19:43:50 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'",
-    "[19:43:50 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[19:43:44 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 35 mnt): 'After 12 Years, She Caught Her Billionai...'"
+    "[19:43:50 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -120,21 +120,21 @@
       "role": "AI Drama China & Barat Analyst",
       "division": "Riset & Analisis Tren YouTube",
       "status": "Working",
-      "bubble": "Menyerahkan 21 kandidat hasil analisis ke Riko"
+      "bubble": "Menunggu link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
     },
     "riko": {
       "name": "Riko",
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Siap unduh link cadangan dari antrean (Panjang 0/1 & Shorts 0/1)"
     },
     "putri": {
       "name": "Putri",
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Menyiapkan SEO & publikasi (Shorts 0/1)"
+      "bubble": "Siap publikasi link cadangan (Panjang 0/1 & Shorts 0/1)"
     },
     "indah": {
       "name": "Indah",
@@ -148,7 +148,7 @@
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi wajib: Drama Panjang (5 mnt - 3 jam)"
+      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
     }
   },
   "published_history": [
