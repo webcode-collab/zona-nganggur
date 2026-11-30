@@ -2,12 +2,11 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Zona Nganggur — Drama AI Studio (YT)</title>
+  <title>Zona Nganggur — Lantai 1: Drama AI Studio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #0f1318; color: #e2e8f0; overflow: hidden; display: flex; flex-direction: column; height: 100vh; width: 100vw; }
     
-    /* TOPBAR: Satu baris rapi tanpa turun ke kanvas 3D */
     .topbar {
       min-height: 44px; background: #161b22; border-bottom: 1px solid #2d333b;
       display: flex; align-items: center; justify-content: space-between;
@@ -21,6 +20,15 @@
     .badge.closed { border-color: #da3633; color: #f85149; background: rgba(218, 54, 51, 0.12); }
     .badge.weather { border-color: #0284c7; color: #38bdf8; background: rgba(2, 132, 199, 0.12); }
     .badge.judol { border-color: #e11d48; color: #fb7185; background: rgba(225, 29, 72, 0.12); }
+
+    .floor-switch-btn {
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff;
+      border: 1px solid #fbbf24; padding: 4px 11px; border-radius: 6px;
+      font-weight: 700; font-size: 11px; text-decoration: none; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .floor-switch-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
     
     .live-pill { display: inline-flex; align-items: center; gap: 6px; color: #3fb950; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulseLive 1.4s infinite; }
@@ -29,7 +37,6 @@
     .workspace { display: flex; flex: 1; position: relative; overflow: hidden; width: 100%; min-height: 0; }
     #canvas-container { flex: 1; position: relative; min-width: 0; background: #070b14; overflow: hidden; }
     
-    /* BALON TEKS 3D: Ringkas & tidak saling menumpuk berlebihan */
     .agent-label {
       position: absolute; transform: translate(-50%, -100%); pointer-events: none;
       display: flex; flex-direction: column; align-items: center; gap: 3px; z-index: 5;
@@ -55,7 +62,6 @@
     .dot.monitoring { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
     .dot.break { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
 
-    /* TOMBOL KAMERA: Dipindah ke pojok kanan atas kanvas 3D agar tidak bentrok dengan panel bawah */
     .cam-controls {
       position: absolute; top: 12px; right: 12px; display: flex; gap: 5px; z-index: 12; flex-wrap: wrap; justify-content: flex-end;
     }
@@ -65,7 +71,6 @@
     }
     .cam-btn:hover { background: #1e293b; border-color: #38bdf8; }
 
-    /* PANEL BAWAH KANVAS 3D: Terbentang rapi dari kiri ke kanan tanpa tabrakan */
     .command-box {
       position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(22, 27, 34, 0.92);
       border: 1px solid #30363d; padding: 8px 12px; border-radius: 10px;
@@ -77,7 +82,6 @@
     button { background: #238636; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 11px; white-space: nowrap; }
     button:hover { background: #2ea043; }
 
-    /* PANEL KANAN: Lebar nyaman & scroll halus sehingga semua kartu + log terbaca jelas */
     .right-panel {
       width: 390px; flex-shrink: 0; background: #161b22; border-left: 1px solid #2d333b;
       display: flex; flex-direction: column; padding: 12px 14px; overflow-y: auto; z-index: 10; gap: 6px;
@@ -91,15 +95,11 @@
     .crew-role { font-size: 10.5px; color: #8b949e; margin-top: 1px; }
     .crew-status { font-size: 11px; margin-top: 3px; color: #58a6ff; }
     
-    /* Box Link Cadangan YT / FB */
     .backup-box {
       background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 9px 10px; margin-bottom: 4px;
       transition: border-color 0.3s, box-shadow 0.3s;
     }
-    .backup-box.alert-mode {
-      border-color: #f59e0b;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
-    }
+    .backup-box.alert-mode { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
     .backup-row { display: flex; gap: 6px; margin-top: 6px; }
     .backup-input {
       flex: 1; background: #0d1117; border: 1px solid #30363d; color: #f8fafc;
@@ -132,16 +132,17 @@
 
   <div class="topbar">
     <div class="badges">
-      <span class="brand-title">🏢 <strong>ZONA NGANGGUR — DRAMA AI STUDIO</strong></span>
-      <span class="badge green" id="crew-active">SHIFT 23 JAM (06:00-05:00 WIB)</span>
-      <span class="badge" id="quota-badge">🎯 Kuota: Panjang 0/1 • Shorts 0/1</span>
+      <span class="brand-title">🏢 <strong>LT. 1 — DRAMA AI STUDIO</strong></span>
+      <a href="./kids.html" class="floor-switch-btn" title="Naik ke Gedung Lantai 2: Divisi YouTube Kids">🔼 Naik ke Lt. 2 (YouTube Kids)</a>
+      <span class="badge green" id="crew-active">SHIFT 23 JAM</span>
+      <span class="badge" id="quota-badge">🎯 Panjang 0/1 • Shorts 0/1</span>
       <span class="badge judol" id="judol-badge">🛡️ Judol: 0</span>
-      <span class="badge" id="realtime-clock">🕒 Memuat WIB...</span>
+      <span class="badge" id="realtime-clock">🕒 WIB...</span>
       <span class="badge weather" id="weather-badge">🌤️ Pontianak: 31°C</span>
     </div>
     <div class="live-pill">
       <span class="live-dot"></span>
-      <span id="last-sync-text">Sync Shift...</span>
+      <span id="last-sync-text">Sync...</span>
     </div>
   </div>
 
@@ -157,24 +158,24 @@
         <button class="cam-btn" onclick="setCameraView('overview')">🎥 Utama</button>
         <button class="cam-btn" onclick="setCameraView('desks')">💻 Meja Tim</button>
         <button class="cam-btn" onclick="setCameraView('manager')">👔 Bos Jem</button>
-        <button class="cam-btn" onclick="setCameraView('lounge')">🛋️ Rapat</button>
+        <button class="cam-btn" onclick="setCameraView('stairs')">🪜 Tangga Lt.2</button>
         <button class="cam-btn" onclick="setCameraView('outdoor')">🌤️ Luar</button>
       </div>
 
       <div class="command-box">
         <div class="cloud-info">
-          ☁️ <strong>Target Harian: 1 Drama Panjang (5 mnt - 3 jam, HD >=720p) + 1 Shorts (HD >=720p)</strong><br/>
-          Rara ➔ Riko (YT/FB HD) ➔ Putri (SEO) ➔ Indah (Hapus Judol & Balas 1–5 Mnt) ➔ Bos Jem
+          ☁️ <strong>Lantai 1 (Drama AI): 1 Drama Panjang (5 mnt - 3 jam, HD >=720p) + 1 Shorts (HD >=720p)</strong><br/>
+          Rara ➔ Riko (YT/FB HD) ➔ Putri (SEO) ➔ Indah (Anti-Judol) ➔ Bos Jem | Tangga di sudut kanan menghubungkan ke Lt. 2 Kids
         </div>
         <div class="command-actions">
-          <button style="background:#0284c7;" onclick="bantuRikoSignIn()">🔐 Sign-In & Bantu Riko</button>
-          <button onclick="mulaiKerja()">🚀 Jalankan Shift Manual</button>
+          <button style="background:#0284c7;" onclick="bantuRikoSignIn()">🔐 Sign-In Riko</button>
+          <button onclick="mulaiKerja()">🚀 Shift Manual</button>
         </div>
       </div>
     </div>
 
     <div class="right-panel">
-      <div class="panel-title">Tim Produksi & Aktivitas Real-Time</div>
+      <div class="panel-title">Tim Lantai 1 — Drama AI</div>
       <div id="crew-list"></div>
 
       <div class="panel-title">
@@ -196,7 +197,7 @@
       <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu laporan riset shift berikutnya.</div></div>
 
       <div class="panel-title">
-        <span>Live Production Log</span>
+        <span>Live Production Log (Lt. 1)</span>
         <span style="font-size:10px; color:#3fb950;">● AUTO-REFRESH 3S</span>
       </div>
       <div class="log-box" id="activity-log"></div>
@@ -218,7 +219,7 @@
     function aturTokenGitHub() {
       const lama = localStorage.getItem('gh_pat_zona') || '';
       const baru = prompt(
-        'Masukkan GitHub Personal Access Token (izin Contents: Read & Write) agar browser bisa menyimpan link cadangan ke antrean_link.json:',
+        'Masukkan GitHub Personal Access Token (izin Contents: Read & Write) agar browser bisa menyimpan link cadangan:',
         lama
       );
       if (baru !== null) {
@@ -249,10 +250,7 @@
       }
 
       const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify({ queue: queueBaru }, null, 2))));
-      const body = {
-        message: 'Update antrean link cadangan YT/FB dari Web Kantor',
-        content: contentB64
-      };
+      const body = { message: 'Update antrean link cadangan Lt.1', content: contentB64 };
       if (shaLama) body.sha = shaLama;
 
       const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_QUEUE_PATH}`, {
@@ -279,15 +277,9 @@
         const { queue, sha } = await ambilAntreanDariGitHub();
         if (!queue.includes(url)) queue.push(url);
         const ok = await simpanAntreanKeGitHub(queue, sha);
-        if (ok) {
-          input.value = '';
-          renderAntreanLink(queue);
-        } else {
-          alert('Gagal menyimpan ke GitHub. Pastikan Token GitHub memiliki izin Contents: Read & Write.');
-        }
-      } finally {
-        input.disabled = false;
-      }
+        if (ok) { input.value = ''; renderAntreanLink(queue); }
+        else { alert('Gagal menyimpan ke GitHub. Pastikan Token GitHub memiliki izin Contents: Read & Write.'); }
+      } finally { input.disabled = false; }
     }
 
     async function hapusLinkCadangan(idx) {
@@ -314,23 +306,14 @@
     async function muatAntreanTampilan() {
       try {
         const res = await fetch(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_QUEUE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          renderAntreanLink(data.queue || []);
-        }
+        if (res.ok) { const data = await res.json(); renderAntreanLink(data.queue || []); }
       } catch (e) {}
     }
 
     function updateJamWIB() {
       const now = new Date();
       const formatter = new Intl.DateTimeFormat('id-ID', {
-        timeZone: 'Asia/Pontianak',
-        day: '2-digit',
-        month: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
+        timeZone: 'Asia/Pontianak', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
       });
       document.getElementById('realtime-clock').innerText = `🕒 ${formatter.format(now).replace(/\./g, ':')} WIB`;
     }
@@ -367,7 +350,7 @@
       if (mode === 'overview') { camera.position.set(17.5, 14.5, 21.5); controls.target.set(0.0, 1.1, 0.0); }
       if (mode === 'desks')    { camera.position.set(-4.5, 7.2, 10.5);  controls.target.set(-6.2, 1.1, -1.8); }
       if (mode === 'manager')  { camera.position.set(13.8, 6.8, 13.5);  controls.target.set(8.8, 1.2, 4.8); }
-      if (mode === 'lounge')   { camera.position.set(-1.5, 7.2, 14.5);  controls.target.set(0.2, 0.9, 5.2); }
+      if (mode === 'stairs')   { camera.position.set(14.5, 6.2, 4.5);   controls.target.set(11.5, 2.0, -1.2); }
       if (mode === 'outdoor')  { camera.position.set(-4.5, 3.6, 5.5);   controls.target.set(-18.0, 2.2, -2.0); }
     }
 
@@ -408,17 +391,17 @@
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 512, 256);
       ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('SOP HARIAN ZONA NGANGGUR (23 JAM)', 24, 38);
+      ctx.fillText('GEDUNG 2 TINGKAT — ZONA NGANGGUR', 24, 38);
       ctx.fillStyle = '#ef4444'; ctx.fillRect(24, 52, 464, 4);
       ctx.fillStyle = '#0284c7'; ctx.fillRect(30, 75, 205, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('1 DRAMA PANJANG/HARI', 42, 102);
-      ctx.font = '13px sans-serif'; ctx.fillText('5 Mnt - 3 Jam (HD >=720p)', 42, 124);
-      ctx.fillStyle = '#16a34a'; ctx.fillRect(260, 75, 220, 65);
+      ctx.fillText('LANTAI 1: DRAMA AI', 42, 102);
+      ctx.font = '13px sans-serif'; ctx.fillText('1 Panjang + 1 Shorts/Hari', 42, 124);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(260, 75, 220, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('1 SHORTS VIRAL/HARI', 275, 102);
-      ctx.font = '13px sans-serif'; ctx.fillText('HD >=720p (15:00 WIB)', 275, 124);
-      ctx.fillStyle = '#f59e0b'; ctx.fillRect(30, 160, 130, 65);
+      ctx.fillText('LANTAI 2: YOUTUBE KIDS', 275, 102);
+      ctx.font = '13px sans-serif'; ctx.fillText('Animasi 3D Anak (kids.html)', 275, 124);
+      ctx.fillStyle = '#10b981'; ctx.fillRect(30, 160, 130, 65);
       ctx.fillStyle = '#8b5cf6'; ctx.fillRect(185, 160, 130, 65);
       ctx.fillStyle = '#ec4899'; ctx.fillRect(340, 160, 140, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
@@ -540,6 +523,34 @@
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.75 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 });
     const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.18, roughness: 0.08 });
+
+    // TANGGA 3D MENUJU LANTAI 2 (YOUTUBE KIDS) DI SISI KANAN GEDUNG
+    const stairGroup = new THREE.Group();
+    stairGroup.position.set(11.8, 0, -2.6);
+    for (let s = 0; s < 12; s++) {
+      const step = new THREE.Mesh(
+        new THREE.BoxGeometry(1.6, 0.14, 0.36),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 })
+      );
+      step.position.set(0, 0.16 + s * 0.31, s * 0.34);
+      stairGroup.add(step);
+    }
+    const railL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.08, 4.4), trimMat);
+    railL.position.set(-0.76, 2.55, 1.9);
+    railL.rotation.x = -0.73;
+    stairGroup.add(railL);
+    const railR = railL.clone();
+    railR.position.x = 0.76;
+    stairGroup.add(railR);
+
+    // Plat dak lantai 2 sebagian di atas area tangga sebagai indikator gedung bertingkat
+    const secondFloorSlab = new THREE.Mesh(
+      new THREE.BoxGeometry(8.2, 0.24, 6.2),
+      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 })
+    );
+    secondFloorSlab.position.set(9.2, 3.92, 4.5);
+    scene.add(secondFloorSlab);
+    scene.add(stairGroup);
 
     const wallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.9, 16), wallMat);
     wallLeftBottom.position.set(-12.35, 0.45, 0); scene.add(wallLeftBottom);
@@ -699,29 +710,15 @@
     };
 
     const obrolanSantaiBank = {
-      rara_riko: [
-        ["💬 Rik, judul drama China/Barat ini baru rilis!", "💬 Mantap Ra, langsung kuaudit & unduh HD!"],
-        ["💬 Kalau YouTube ketat, tinggal ambil dari antrean link FB/YT", "💬 Siap Ra, jalur cadangan selalu stanby!"]
-      ],
-      riko_rara: [
-        ["💬 Ra, audio kandidat tadi jernih banget buat Sub Indo", "💬 Mantap, berarti lolos filter kualitas!"]
-      ],
-      putri_indah: [
-        ["💬 Ndah, komen di video baru langsung rame gak?", "💬 Rame banget Put! Spam judol langsung kuhapus & komen kubales ✨"]
-      ],
-      indah_putri: [
-        ["💬 Put, penonton nanyain kapan Shorts hari ini tayang nih", "💬 Jam 3 sore meluncur Ndah, siap-siap sapu bersih judol ya!"]
-      ],
-      bos_jem_riko: [
-        ["💬 Gimana audit hak cipta & unduhan hari ini Rik?", "💬 Aman semua Bos, resolusi HD >= 720p tanpa watermark!"]
-      ]
+      rara_riko: [["💬 Rik, judul drama China/Barat ini baru rilis!", "💬 Mantap Ra, langsung kuaudit & unduh HD!"]],
+      riko_rara: [["💬 Ra, audio kandidat tadi jernih banget buat Sub Indo", "💬 Mantap, berarti lolos filter kualitas!"]],
+      putri_indah: [["💬 Ndah, komen di video baru langsung rame gak?", "💬 Rame banget Put! Spam judol langsung kuhapus ✨"]],
+      indah_putri: [["💬 Put, penonton nanyain kapan Shorts hari ini tayang nih", "💬 Jam 3 sore meluncur Ndah!"]],
+      bos_jem_riko: [["💬 Gimana audit hak cipta & divisi Kids Lt. 2?", "💬 Aman semua Bos, Lantai 1 & 2 jalan selaras!"]]
     };
 
     const obstacleBoxes = [
-      ...Object.values(deskZones).map(z => ({
-        minX: z.x - 1.25, maxX: z.x + 1.25,
-        minZ: z.z - 0.05, maxZ: z.z + 1.25
-      })),
+      ...Object.values(deskZones).map(z => ({ minX: z.x - 1.25, maxX: z.x + 1.25, minZ: z.z - 0.05, maxZ: z.z + 1.25 })),
       { minX: 5.25, maxX: 5.75, minZ: 2.1, maxZ: 7.7 },
       { minX: 7.45, maxX: 13.0, minZ: 1.95, maxZ: 2.45 },
       { minX: 8.95, maxX: 9.45, minZ: -7.8, maxZ: -3.55 },
@@ -731,10 +728,8 @@
     function cegahTembusRintangan(pos) {
       for (const box of obstacleBoxes) {
         if (pos.x > box.minX && pos.x < box.maxX && pos.z > box.minZ && pos.z < box.maxZ) {
-          const dLeft = Math.abs(pos.x - box.minX);
-          const dRight = Math.abs(box.maxX - pos.x);
-          const dBack = Math.abs(pos.z - box.minZ);
-          const dFront = Math.abs(box.maxZ - pos.z);
+          const dLeft = Math.abs(pos.x - box.minX), dRight = Math.abs(box.maxX - pos.x);
+          const dBack = Math.abs(pos.z - box.minZ), dFront = Math.abs(box.maxZ - pos.z);
           const minD = Math.min(dLeft, dRight, dBack, dFront);
           if (minD === dBack) pos.z = box.minZ - 0.10;
           else if (minD === dFront) pos.z = box.maxZ + 0.10;
@@ -764,11 +759,7 @@
       monitor.position.set(0, 1.24, 0.72); deskGroup.add(monitor);
 
       const screenMat = new THREE.MeshStandardMaterial({
-        color: 0x05080f,
-        map: activeScreenTexture,
-        emissive: 0x38bdf8,
-        emissiveMap: activeScreenTexture,
-        emissiveIntensity: 0.0
+        color: 0x05080f, map: activeScreenTexture, emissive: 0x38bdf8, emissiveMap: activeScreenTexture, emissiveIntensity: 0.0
       });
       const screen = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.50, 0.06), screenMat);
       screen.position.set(0, 1.24, 0.71); deskGroup.add(screen);
@@ -835,22 +826,11 @@
       agents3D[id] = {
         id, root: charRoot, body: bodyPivot, armL, armR, legL, legR, screenMat,
         coffeeCup, folderProp, phoneProp, bottleProp,
-        homePos: homePos.clone(),
-        aisleX: zone.aisleX,
-        corridorZ: zone.corridorZ,
-        peerId: zone.peer,
-        inManagerRoom: Boolean(zone.inManagerRoom),
-        waypoints: [],
-        prevServerStatus: 'Standby',
-        serverStatus: id === 'indah' ? 'Working' : 'Standby',
-        serverBubble: '',
-        mode: 'AT_DESK',
-        timer: 14 + Math.random() * 18,
-        localBubble: '',
-        breakType: '',
-        chatPartner: null,
-        pendingChatLine: '',
-        chatReplyText: ''
+        homePos: homePos.clone(), aisleX: zone.aisleX, corridorZ: zone.corridorZ,
+        peerId: zone.peer, inManagerRoom: Boolean(zone.inManagerRoom),
+        waypoints: [], prevServerStatus: 'Standby', serverStatus: id === 'indah' ? 'Working' : 'Standby',
+        serverBubble: '', mode: 'AT_DESK', timer: 14 + Math.random() * 18,
+        localBubble: '', breakType: '', chatPartner: null, pendingChatLine: '', chatReplyText: ''
       };
     }
 
@@ -861,114 +841,63 @@
     buatWorkstationDanStaf('bos_jem', 0xdc2626, 0x090d16);
 
     function sembunyikanSemuaProp(ag) {
-      ag.coffeeCup.visible = false;
-      ag.folderProp.visible = false;
-      ag.phoneProp.visible = false;
-      ag.bottleProp.visible = false;
+      ag.coffeeCup.visible = false; ag.folderProp.visible = false; ag.phoneProp.visible = false; ag.bottleProp.visible = false;
     }
 
     function buatRuteAman(ag, tujuanAkhir, jenisTujuan) {
       const rute = [];
       if (ag.inManagerRoom) {
-        rute.push(new THREE.Vector3(6.8, 0, 4.4));
-        rute.push(new THREE.Vector3(6.8, 0, 2.2));
-        rute.push(new THREE.Vector3(6.8, 0, 0.0));
+        rute.push(new THREE.Vector3(6.8, 0, 4.4), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 0.0));
       } else {
-        rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z));
-        rute.push(new THREE.Vector3(ag.aisleX, 0, ag.corridorZ));
+        rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z), new THREE.Vector3(ag.aisleX, 0, ag.corridorZ));
       }
 
       if (jenisTujuan === 'TOILET') {
-        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
-        rute.push(new THREE.Vector3(7.6, 0, 0.0));
-        rute.push(new THREE.Vector3(7.6, 0, -2.5));
-        rute.push(new THREE.Vector3(9.95, 0, -2.5));
-        rute.push(new THREE.Vector3(9.95, 0, -4.4));
-        rute.push(new THREE.Vector3(11.2, 0, -5.6));
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(7.6, 0, 0.0), new THREE.Vector3(7.6, 0, -2.5), new THREE.Vector3(9.95, 0, -2.5), new THREE.Vector3(9.95, 0, -4.4), new THREE.Vector3(11.2, 0, -5.6));
       } else if (jenisTujuan === 'COFFEE' || jenisTujuan === 'WATER_SNACK') {
-        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
-        rute.push(new THREE.Vector3(7.2, 0, 0.0));
-        rute.push(new THREE.Vector3(7.2, 0, -5.8));
-        rute.push(tujuanAkhir.clone());
-      } else if (jenisTujuan === 'LOUNGE_PHONE') {
-        rute.push(new THREE.Vector3(1.2, 0, 3.0));
-        rute.push(new THREE.Vector3(1.2, 0, 4.5));
-      } else if (jenisTujuan === 'MEETING_TABLE') {
-        rute.push(new THREE.Vector3(-6.2, 0, 3.0));
-        rute.push(new THREE.Vector3(-6.2, 0, 4.2));
-      } else if (jenisTujuan === 'WINDOW_GAZE') {
-        rute.push(new THREE.Vector3(-11.2, 0, ag.corridorZ));
-        rute.push(new THREE.Vector3(-11.4, 0, -1.2));
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(7.2, 0, 0.0), new THREE.Vector3(7.2, 0, -5.8), tujuanAkhir.clone());
       } else if (jenisTujuan === 'STRETCH') {
         rute.length = 0;
         if (ag.inManagerRoom) rute.push(new THREE.Vector3(6.8, 0, 4.4));
         else rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z - 0.15));
       } else if (jenisTujuan === 'WHITEBOARD') {
-        rute.push(new THREE.Vector3(-2.2, 0, ag.corridorZ));
-        rute.push(new THREE.Vector3(-2.2, 0, -6.3));
-      } else if (jenisTujuan === 'CHECK_AC') {
-        rute.push(new THREE.Vector3(-6.6, 0, ag.corridorZ));
-        rute.push(new THREE.Vector3(-6.6, 0, -6.3));
-      } else if (jenisTujuan === 'PHONE_PACE') {
-        rute.push(new THREE.Vector3(-2.2, 0, 3.0));
-        rute.push(new THREE.Vector3(3.6, 0, 3.0));
-        rute.push(new THREE.Vector3(-1.5, 0, 3.0));
+        rute.push(new THREE.Vector3(-2.2, 0, ag.corridorZ), new THREE.Vector3(-2.2, 0, -6.3));
       } else if (jenisTujuan === 'CHAT_PEER') {
         const peerZone = deskZones[ag.peerId];
-        rute.push(new THREE.Vector3(peerZone.aisleX, 0, peerZone.corridorZ));
-        rute.push(new THREE.Vector3(peerZone.aisleX, 0, peerZone.z - 0.15));
+        rute.push(new THREE.Vector3(peerZone.aisleX, 0, peerZone.corridorZ), new THREE.Vector3(peerZone.aisleX, 0, peerZone.z - 0.15));
       } else if (jenisTujuan === 'HANDOVER_RIKO') {
-        rute.push(new THREE.Vector3(-2.2, 0, -1.4));
-        rute.push(new THREE.Vector3(-2.2, 0, -4.2));
+        rute.push(new THREE.Vector3(-2.2, 0, -1.4), new THREE.Vector3(-2.2, 0, -4.2));
       } else if (jenisTujuan === 'HANDOVER_PUTRI') {
-        rute.push(new THREE.Vector3(-2.2, 0, 3.0));
-        rute.push(new THREE.Vector3(-6.6, 0, 3.0));
-        rute.push(new THREE.Vector3(-6.6, 0, 0.8));
+        rute.push(new THREE.Vector3(-2.2, 0, 3.0), new THREE.Vector3(-6.6, 0, 3.0), new THREE.Vector3(-6.6, 0, 0.8));
       } else if (jenisTujuan === 'REPORT_MANAGER') {
-        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
-        rute.push(new THREE.Vector3(6.8, 0, 0.0));
-        rute.push(new THREE.Vector3(6.8, 0, 2.2));
-        rute.push(new THREE.Vector3(6.8, 0, 4.4));
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 4.4));
       } else if (jenisTujuan === 'SUPERVISE') {
         rute.push(new THREE.Vector3(-2.2, 0, 0.0));
       }
-
       ag.waypoints = rute;
     }
 
     function buatRutePulang(ag, dariToilet = false) {
       const rute = [];
       if (dariToilet) {
-        rute.push(new THREE.Vector3(9.95, 0, -4.4));
-        rute.push(new THREE.Vector3(9.95, 0, -2.5));
-        rute.push(new THREE.Vector3(7.6, 0, -2.5));
-        rute.push(new THREE.Vector3(7.6, 0, 0.0));
-        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
-      } else if (ag.breakType === 'WHITEBOARD' || ag.breakType === 'CHECK_AC' || ag.breakType === 'COFFEE' || ag.breakType === 'WATER_SNACK') {
-        rute.push(new THREE.Vector3(ag.root.position.x, 0, 0.0));
-        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
+        rute.push(new THREE.Vector3(9.95, 0, -4.4), new THREE.Vector3(9.95, 0, -2.5), new THREE.Vector3(7.6, 0, -2.5), new THREE.Vector3(7.6, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
+      } else if (ag.breakType === 'WHITEBOARD' || ag.breakType === 'COFFEE' || ag.breakType === 'WATER_SNACK') {
+        rute.push(new THREE.Vector3(ag.root.position.x, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
       } else if (ag.breakType === 'REPORT_MANAGER') {
-        rute.push(new THREE.Vector3(6.8, 0, 2.2));
-        rute.push(new THREE.Vector3(6.8, 0, 0.0));
-        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0));
+        rute.push(new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
       } else if (ag.breakType !== 'STRETCH') {
         const safeZ = (ag.root.position.z < 0.5) ? -1.4 : 3.0;
         rute.push(new THREE.Vector3(ag.root.position.x, 0, safeZ));
       }
 
       if (ag.inManagerRoom) {
-        rute.push(new THREE.Vector3(6.8, 0, 0.0));
-        rute.push(new THREE.Vector3(6.8, 0, 2.2));
-        rute.push(new THREE.Vector3(6.8, 0, 4.4));
-        rute.push(ag.homePos.clone());
+        rute.push(new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 4.4), ag.homePos.clone());
       } else {
         if (ag.breakType !== 'STRETCH') {
-          rute.push(new THREE.Vector3(ag.aisleX, 0, ag.corridorZ));
-          rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z));
+          rute.push(new THREE.Vector3(ag.aisleX, 0, ag.corridorZ), new THREE.Vector3(ag.aisleX, 0, ag.homePos.z));
         }
         rute.push(ag.homePos.clone());
       }
-
       ag.waypoints = rute;
     }
 
@@ -978,25 +907,13 @@
     function picuEstafetKerja(id, statusBaru) {
       const ag = agents3D[id];
       if (!ag) return;
-
       if (id === 'rara' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'HANDOVER_GO';
-        sembunyikanSemuaProp(ag);
-        buatRuteAman(ag, null, 'HANDOVER_RIKO');
-        ag.folderProp.visible = true;
-        ag.localBubble = '📋 Mengantar analisis ke Riko...';
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_RIKO'); ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar analisis ke Riko...';
       } else if (id === 'riko' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'HANDOVER_GO';
-        sembunyikanSemuaProp(ag);
-        buatRuteAman(ag, null, 'HANDOVER_PUTRI');
-        ag.folderProp.visible = true;
-        ag.localBubble = '🎬 Mengoper video HD ke Putri...';
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_PUTRI'); ag.folderProp.visible = true; ag.localBubble = '🎬 Mengoper video HD ke Putri...';
       } else if (statusBaru === 'Working' && id !== 'indah' && ag.mode !== 'AT_DESK' && ag.mode !== 'BREAK_BACK') {
         const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
-        ag.mode = 'BREAK_BACK';
-        buatRutePulang(ag, dariToilet);
-        sembunyikanSemuaProp(ag);
-        ag.localBubble = 'Kembali ke meja kerja...';
+        ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Kembali ke meja kerja...';
       }
       ag.prevServerStatus = statusBaru;
     }
@@ -1049,45 +966,29 @@
         for (let i = 0; i < rainCount; i++) {
           posArr[i * 3 + 1] -= 14.0 * dt;
           posArr[i * 3] -= (weatherState.wind_speed * 0.12) * dt;
-          if (posArr[i * 3 + 1] < -0.3) {
-            posArr[i * 3 + 1] = 13.5;
-            if (posArr[i * 3] < -30) posArr[i * 3] = -13.5;
-          }
+          if (posArr[i * 3 + 1] < -0.3) { posArr[i * 3 + 1] = 13.5; if (posArr[i * 3] < -30) posArr[i * 3] = -13.5; }
         }
         rainGeo.attributes.position.needsUpdate = true;
       }
-      trees.forEach((tr, idx) => {
-        tr.rotation.z = Math.sin(t * 2.2 + idx) * (0.02 + weatherState.wind_speed * 0.004);
-      });
+      trees.forEach((tr, idx) => { tr.rotation.z = Math.sin(t * 2.2 + idx) * (0.02 + weatherState.wind_speed * 0.004); });
 
       officeCeilingLight.intensity = isOfficeOpenNow ? 0.9 : 0.08;
       managerRoomLight.intensity = isOfficeOpenNow ? 0.85 : 0.08;
       acLeds.forEach(led => led.color.setHex(isOfficeOpenNow ? 0x22c55e : 0x1e293b));
 
       const jumlahYangAktifLuarMeja = Object.values(agents3D).filter(a => a.mode.startsWith('BREAK_')).length;
-      let adaDiDalamToilet = false;
-      let pintuToiletHarusBuka = false;
-      let pintuManajerHarusBuka = false;
+      let adaDiDalamToilet = false, pintuToiletHarusBuka = false, pintuManajerHarusBuka = false;
 
       for (const [id, ag] of Object.entries(agents3D)) {
-        if (!isOfficeOpenNow) {
-          ag.screenMat.color.setHex(0x05080f);
-          ag.screenMat.emissiveIntensity = 0.0;
-          continue;
-        }
+        if (!isOfficeOpenNow) { ag.screenMat.color.setHex(0x05080f); ag.screenMat.emissiveIntensity = 0.0; continue; }
 
         if (globalProjectBusy && id !== 'indah' && (ag.mode === 'BREAK_GO' || ag.mode === 'BREAK_STAY')) {
           const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
-          ag.mode = 'BREAK_BACK';
-          buatRutePulang(ag, dariToilet);
-          sembunyikanSemuaProp(ag);
-          ag.localBubble = 'Jam produksi aktif! Kembali...';
+          ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Jam produksi aktif! Kembali...';
         }
 
         if (id === 'bos_jem' && globalProjectBusy && ag.mode === 'AT_DESK' && Math.sin(t * 0.25) > 0.94) {
-          ag.mode = 'SUPERVISE';
-          buatRuteAman(ag, null, 'SUPERVISE');
-          ag.localBubble = '👀 Mengawasi produksi...';
+          ag.mode = 'SUPERVISE'; buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Mengawasi produksi...';
         }
 
         const bolehAktivitasLuarMeja = (id === 'indah') || (!globalProjectBusy && ag.serverStatus !== 'Working');
@@ -1096,235 +997,103 @@
           if (ag.timer <= 0) {
             if (ag.mode === 'AT_DESK' && jumlahYangAktifLuarMeja < 2) {
               const pilihanAktivitas = ag.inManagerRoom
-                ? ['SUPERVISE', 'WHITEBOARD', 'STRETCH', 'COFFEE', 'PHONE_PACE', 'TOILET']
-                : (id === 'indah'
-                    ? ['STRETCH', 'WATER_SNACK', 'COFFEE', 'TOILET', 'REPORT_MANAGER']
-                    : ['CHAT_PEER', 'WHITEBOARD', 'REPORT_MANAGER', 'MEETING_TABLE', 'STRETCH', 'WINDOW_GAZE', 'LOUNGE_PHONE', 'PHONE_PACE', 'WATER_SNACK', 'COFFEE', 'CHECK_AC', 'TOILET']);
+                ? ['SUPERVISE', 'WHITEBOARD', 'STRETCH', 'COFFEE', 'TOILET']
+                : (id === 'indah' ? ['STRETCH', 'WATER_SNACK', 'COFFEE', 'TOILET', 'REPORT_MANAGER'] : ['CHAT_PEER', 'WHITEBOARD', 'REPORT_MANAGER', 'STRETCH', 'WATER_SNACK', 'COFFEE', 'TOILET']);
               const acak = pilihanAktivitas[Math.floor(Math.random() * pilihanAktivitas.length)];
               const peerAg = agents3D[ag.peerId];
-
-              if (acak === 'CHAT_PEER' && (!peerAg || peerAg.mode !== 'AT_DESK')) ag.breakType = 'STRETCH';
-              else ag.breakType = acak;
-
+              ag.breakType = (acak === 'CHAT_PEER' && (!peerAg || peerAg.mode !== 'AT_DESK')) ? 'STRETCH' : acak;
               ag.mode = 'BREAK_GO';
               sembunyikanSemuaProp(ag);
 
               if (ag.breakType === 'CHAT_PEER') {
                 buatRuteAman(ag, null, 'CHAT_PEER');
-                const keyPair = `${id}_${ag.peerId}`;
-                const daftarDialog = obrolanSantaiBank[keyPair] || [["💬 Gimana progres hari ini?", "💬 Aman lancar sesuai SOP harian!"]];
+                const daftarDialog = obrolanSantaiBank[`${id}_${ag.peerId}`] || [["💬 Gimana progres hari ini?", "💬 Aman lancar sesuai SOP!"]];
                 const dialogTerpilih = daftarDialog[Math.floor(Math.random() * daftarDialog.length)];
                 ag.localBubble = `🚶 Menghampiri ${namaKapital(peerAg.id)}...`;
-                ag.chatPartner = peerAg;
-                ag.pendingChatLine = dialogTerpilih[0];
-                ag.chatReplyText = dialogTerpilih[1];
+                ag.chatPartner = peerAg; ag.pendingChatLine = dialogTerpilih[0]; ag.chatReplyText = dialogTerpilih[1];
               } else if (ag.breakType === 'REPORT_MANAGER') {
-                buatRuteAman(ag, null, 'REPORT_MANAGER');
-                ag.folderProp.visible = true;
-                ag.localBubble = '📂 Melapor ke Bos Jem...';
-              } else if (ag.breakType === 'MEETING_TABLE') {
-                buatRuteAman(ag, null, 'MEETING_TABLE');
-                ag.folderProp.visible = true;
-                ag.localBubble = '📝 Catatan meja rapat...';
+                buatRuteAman(ag, null, 'REPORT_MANAGER'); ag.folderProp.visible = true; ag.localBubble = '📂 Melapor ke Bos Jem...';
               } else if (ag.breakType === 'STRETCH') {
-                buatRuteAman(ag, null, 'STRETCH');
-                ag.localBubble = '🙆 Peregangan badan...';
-              } else if (ag.breakType === 'WINDOW_GAZE') {
-                buatRuteAman(ag, null, 'WINDOW_GAZE');
-                ag.localBubble = weatherState.is_raining ? '🌧️ Melihat hujan luar...' : '🌤️ Melihat pemandangan...';
-              } else if (ag.breakType === 'LOUNGE_PHONE') {
-                buatRuteAman(ag, null, 'LOUNGE_PHONE');
-                ag.phoneProp.visible = true;
-                ag.localBubble = '📱 Cek tren drama viral...';
+                buatRuteAman(ag, null, 'STRETCH'); ag.localBubble = '🙆 Peregangan badan...';
               } else if (ag.breakType === 'WHITEBOARD') {
-                buatRuteAman(ag, null, 'WHITEBOARD');
-                ag.localBubble = '📊 Mengecek SOP harian...';
-              } else if (ag.breakType === 'PHONE_PACE') {
-                buatRuteAman(ag, null, 'PHONE_PACE');
-                ag.phoneProp.visible = true;
-                ag.localBubble = '📞 Koordinasi riset...';
+                buatRuteAman(ag, null, 'WHITEBOARD'); ag.localBubble = '📊 Mengecek SOP Lantai 1 & 2...';
               } else if (ag.breakType === 'WATER_SNACK') {
-                buatRuteAman(ag, new THREE.Vector3(5.8, 0, -6.0), 'WATER_SNACK');
-                ag.localBubble = '💧 Mengambil air minum...';
+                buatRuteAman(ag, new THREE.Vector3(5.8, 0, -6.0), 'WATER_SNACK'); ag.localBubble = '💧 Mengambil air minum...';
               } else if (ag.breakType === 'COFFEE') {
-                buatRuteAman(ag, new THREE.Vector3(7.2, 0, -6.0), 'COFFEE');
-                ag.localBubble = '☕ Bikin kopi di pantry...';
-              } else if (ag.breakType === 'CHECK_AC') {
-                buatRuteAman(ag, null, 'CHECK_AC');
-                ag.localBubble = '❄️ Cek suhu AC...';
+                buatRuteAman(ag, new THREE.Vector3(7.2, 0, -6.0), 'COFFEE'); ag.localBubble = '☕ Bikin kopi di pantry...';
               } else if (ag.breakType === 'SUPERVISE') {
-                buatRuteAman(ag, null, 'SUPERVISE');
-                ag.localBubble = '👀 Memantau area produksi...';
+                buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Memantau area produksi...';
               } else {
-                buatRuteAman(ag, null, 'TOILET');
-                ag.localBubble = '🚻 Ke toilet...';
+                buatRuteAman(ag, null, 'TOILET'); ag.localBubble = '🚻 Ke toilet...';
               }
             } else if (ag.mode === 'BREAK_STAY' || ag.mode === 'SUPERVISE') {
               const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
-              if (ag.chatPartner) {
-                ag.chatPartner.localBubble = '';
-                ag.chatPartner.root.rotation.y = 0;
-                ag.chatPartner = null;
-              }
-              ag.mode = 'BREAK_BACK';
-              buatRutePulang(ag, dariToilet);
-              sembunyikanSemuaProp(ag);
-              ag.localBubble = 'Kembali ke meja...';
+              if (ag.chatPartner) { ag.chatPartner.localBubble = ''; ag.chatPartner.root.rotation.y = 0; ag.chatPartner = null; }
+              ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Kembali ke meja...';
             }
           }
         }
 
-        const distToToiletDoor = Math.hypot(ag.root.position.x - 9.95, ag.root.position.z - (-3.7));
-        if (distToToiletDoor < 1.25 && ag.waypoints.length > 0) pintuToiletHarusBuka = true;
+        if (Math.hypot(ag.root.position.x - 9.95, ag.root.position.z - (-3.7)) < 1.25 && ag.waypoints.length > 0) pintuToiletHarusBuka = true;
         if (ag.mode === 'BREAK_STAY' && ag.breakType === 'TOILET') adaDiDalamToilet = true;
-
-        const distToMgrDoor = Math.hypot(ag.root.position.x - 6.8, ag.root.position.z - 2.2);
-        if (distToMgrDoor < 1.25 && ag.waypoints.length > 0) pintuManajerHarusBuka = true;
+        if (Math.hypot(ag.root.position.x - 6.8, ag.root.position.z - 2.2) < 1.25 && ag.waypoints.length > 0) pintuManajerHarusBuka = true;
 
         if (ag.waypoints.length > 0) {
           const nextPt = ag.waypoints[0];
           const dist = ag.root.position.distanceTo(nextPt);
-
           if (dist > 0.08) {
             ag.body.position.y = Math.abs(Math.sin(t * 10)) * 0.035;
             const dir = new THREE.Vector3().subVectors(nextPt, ag.root.position).normalize();
-            const speed = (ag.breakType === 'PHONE_PACE' && ag.mode === 'BREAK_GO') ? 1.5 : 2.45;
-            ag.root.position.addScaledVector(dir, speed * dt);
+            ag.root.position.addScaledVector(dir, 2.45 * dt);
             cegahTembusRintangan(ag.root.position);
             ag.root.rotation.y = Math.atan2(dir.x, dir.z);
-
-            ag.legL.rotation.x = Math.sin(t * 10) * 0.55;
-            ag.legR.rotation.x = -Math.sin(t * 10) * 0.55;
-            ag.armL.rotation.x = -Math.sin(t * 10) * 0.42;
-
-            if (ag.folderProp.visible) ag.armR.rotation.x = -Math.PI / 3;
-            else if (ag.phoneProp.visible && ag.breakType === 'PHONE_PACE') {
-              ag.armR.rotation.x = -Math.PI / 1.35;
-              ag.armR.rotation.z = 0.25;
-            } else {
-              ag.armR.rotation.x = Math.sin(t * 10) * 0.42;
-              ag.armR.rotation.z = 0;
-            }
-          } else {
-            ag.root.position.copy(nextPt);
-            ag.waypoints.shift();
-          }
+            ag.legL.rotation.x = Math.sin(t * 10) * 0.55; ag.legR.rotation.x = -Math.sin(t * 10) * 0.55;
+            ag.armL.rotation.x = -Math.sin(t * 10) * 0.42; ag.armR.rotation.x = ag.folderProp.visible ? -Math.PI / 3 : Math.sin(t * 10) * 0.42;
+          } else { ag.root.position.copy(nextPt); ag.waypoints.shift(); }
         } else {
-          if (ag.mode === 'HANDOVER_GO') {
-            ag.mode = 'HANDOVER_BACK';
-            buatRutePulang(ag, false);
-            sembunyikanSemuaProp(ag);
-            ag.localBubble = 'Berkas diserahkan!';
-          } else if (ag.mode === 'HANDOVER_BACK' || ag.mode === 'BREAK_BACK') {
-            ag.mode = 'AT_DESK';
-            ag.breakType = '';
-            ag.timer = (id === 'indah') ? (35 + Math.random() * 30) : (18 + Math.random() * 25);
-            ag.localBubble = '';
-            ag.root.rotation.y = 0;
-            ag.armR.rotation.z = 0;
-            ag.armL.rotation.z = 0;
+          if (ag.mode === 'HANDOVER_GO') { ag.mode = 'HANDOVER_BACK'; buatRutePulang(ag, false); sembunyikanSemuaProp(ag); ag.localBubble = 'Berkas diserahkan!'; }
+          else if (ag.mode === 'HANDOVER_BACK' || ag.mode === 'BREAK_BACK') {
+            ag.mode = 'AT_DESK'; ag.breakType = ''; ag.timer = (id === 'indah') ? (35 + Math.random() * 30) : (18 + Math.random() * 25);
+            ag.localBubble = ''; ag.root.rotation.y = 0; ag.armR.rotation.z = 0; ag.armL.rotation.z = 0;
           } else if (ag.mode === 'BREAK_GO') {
-            ag.mode = 'BREAK_STAY';
-            ag.timer = 7.0;
-
-            if (ag.breakType === 'COFFEE') {
-              ag.coffeeCup.visible = true;
-              ag.root.rotation.y = Math.PI;
-              ag.localBubble = '☕ Menikmati kopi...';
-            } else if (ag.breakType === 'WATER_SNACK') {
-              ag.bottleProp.visible = true;
-              ag.root.rotation.y = Math.PI;
-              ag.localBubble = '💧 Minum air segar...';
-            } else if (ag.breakType === 'TOILET') {
-              ag.localBubble = '🚻 Di dalam toilet';
-            } else if (ag.breakType === 'WINDOW_GAZE') {
-              ag.root.rotation.y = -Math.PI / 2;
-              ag.localBubble = weatherState.is_raining ? '🌧️ Hujan Pontianak...' : '🌤️ Suasana luar cerah...';
-            } else if (ag.breakType === 'WHITEBOARD') {
-              ag.root.rotation.y = Math.PI;
-              ag.localBubble = '📊 Cek target harian...';
-            } else if (ag.breakType === 'REPORT_MANAGER') {
-              ag.root.rotation.y = Math.PI / 2;
-              ag.localBubble = '📂 Laporan aman Bos!';
-            } else if (ag.breakType === 'MEETING_TABLE') {
-              ag.root.rotation.y = 0;
-              ag.localBubble = '📝 Merancang konten...';
-            } else if (ag.breakType === 'CHECK_AC') {
-              ag.root.rotation.y = Math.PI;
-              ag.localBubble = '❄️ Suhu ruangan 24°C...';
-            } else if (ag.breakType === 'LOUNGE_PHONE') {
-              ag.root.rotation.y = 0;
-              ag.phoneProp.visible = true;
-              ag.localBubble = '📱 Cek analitik YT...';
-            } else if (ag.breakType === 'PHONE_PACE') {
-              ag.phoneProp.visible = true;
-              ag.localBubble = '📞 Oke siap, lanjut!';
-            } else if (ag.breakType === 'STRETCH') {
-              ag.root.rotation.y = 0.4;
-              ag.localBubble = '🙆 Peregangan...';
-            } else if (ag.breakType === 'SUPERVISE') {
-              ag.root.rotation.y = -Math.PI / 2;
-              ag.localBubble = '👀 Semua sesuai SOP!';
-            } else if (ag.breakType === 'CHAT_PEER') {
+            ag.mode = 'BREAK_STAY'; ag.timer = 7.0;
+            if (ag.breakType === 'COFFEE') { ag.coffeeCup.visible = true; ag.root.rotation.y = Math.PI; ag.localBubble = '☕ Menikmati kopi...'; }
+            else if (ag.breakType === 'WATER_SNACK') { ag.bottleProp.visible = true; ag.root.rotation.y = Math.PI; ag.localBubble = '💧 Minum air segar...'; }
+            else if (ag.breakType === 'TOILET') { ag.localBubble = '🚻 Di dalam toilet'; }
+            else if (ag.breakType === 'WHITEBOARD') { ag.root.rotation.y = Math.PI; ag.localBubble = '📊 Cek target Lantai 1 & 2...'; }
+            else if (ag.breakType === 'REPORT_MANAGER') { ag.root.rotation.y = Math.PI / 2; ag.localBubble = '📂 Laporan aman Bos!'; }
+            else if (ag.breakType === 'STRETCH') { ag.root.rotation.y = 0.4; ag.localBubble = '🙆 Peregangan...'; }
+            else if (ag.breakType === 'SUPERVISE') { ag.root.rotation.y = -Math.PI / 2; ag.localBubble = '👀 Semua sesuai SOP!'; }
+            else if (ag.breakType === 'CHAT_PEER') {
               ag.localBubble = ag.pendingChatLine;
               if (ag.chatPartner) {
-                const dx = ag.chatPartner.root.position.x - ag.root.position.x;
-                const dz = ag.chatPartner.root.position.z - ag.root.position.z;
-                ag.root.rotation.y = Math.atan2(dx, dz);
-                ag.chatPartner.root.rotation.y = Math.atan2(-dx, -dz);
+                const dx = ag.chatPartner.root.position.x - ag.root.position.x, dz = ag.chatPartner.root.position.z - ag.root.position.z;
+                ag.root.rotation.y = Math.atan2(dx, dz); ag.chatPartner.root.rotation.y = Math.atan2(-dx, -dz);
                 ag.chatPartner.localBubble = ag.chatReplyText;
               }
             }
-          } else if (ag.mode === 'SUPERVISE') {
-            ag.timer = 5;
-            ag.root.rotation.y = -Math.PI / 2;
-          }
+          } else if (ag.mode === 'SUPERVISE') { ag.timer = 5; ag.root.rotation.y = -Math.PI / 2; }
 
           if (ag.mode === 'AT_DESK') {
             ag.body.position.y = -0.18 + Math.sin(t * 2.2 + id.length) * 0.01;
-            ag.legL.rotation.x = -Math.PI / 2.2;
-            ag.legR.rotation.x = -Math.PI / 2.2;
-            ag.armL.rotation.z = 0;
-            ag.armR.rotation.z = 0;
-
+            ag.legL.rotation.x = -Math.PI / 2.2; ag.legR.rotation.x = -Math.PI / 2.2;
+            ag.armL.rotation.z = 0; ag.armR.rotation.z = 0;
             if (ag.serverStatus === 'Working' || id === 'indah') {
               ag.armL.rotation.x = -Math.PI / 3 + Math.sin(t * 20) * 0.10;
               ag.armR.rotation.x = -Math.PI / 3 + Math.cos(t * 20) * 0.10;
-              ag.screenMat.color.setHex(0xffffff);
-              ag.screenMat.emissiveIntensity = 0.85 + Math.sin(t * 8) * 0.12;
+              ag.screenMat.color.setHex(0xffffff); ag.screenMat.emissiveIntensity = 0.85 + Math.sin(t * 8) * 0.12;
             } else {
-              ag.armL.rotation.x = -Math.PI / 3.6;
-              ag.armR.rotation.x = -Math.PI / 3.6 + Math.sin(t * 1.5) * 0.04;
-              ag.screenMat.color.setHex(0x94a3b8);
-              ag.screenMat.emissiveIntensity = 0.35;
+              ag.armL.rotation.x = -Math.PI / 3.6; ag.armR.rotation.x = -Math.PI / 3.6 + Math.sin(t * 1.5) * 0.04;
+              ag.screenMat.color.setHex(0x94a3b8); ag.screenMat.emissiveIntensity = 0.35;
             }
           } else {
-            ag.screenMat.color.setHex(0x05080f);
-            ag.screenMat.emissiveIntensity = 0.0;
-            ag.body.position.y = Math.sin(t * 2.5) * 0.015;
-            ag.legL.rotation.x = 0;
-            ag.legR.rotation.x = 0;
-            ag.armL.rotation.z = 0;
-            ag.armR.rotation.z = 0;
-
+            ag.screenMat.color.setHex(0x05080f); ag.screenMat.emissiveIntensity = 0.0;
+            ag.body.position.y = Math.sin(t * 2.5) * 0.015; ag.legL.rotation.x = 0; ag.legR.rotation.x = 0;
             if (ag.breakType === 'STRETCH' && ag.mode === 'BREAK_STAY') {
-              ag.armL.rotation.x = -Math.PI * 0.85 + Math.sin(t * 4) * 0.1;
-              ag.armR.rotation.x = -Math.PI * 0.85 + Math.sin(t * 4) * 0.1;
-              ag.armL.rotation.z = -0.2;
-              ag.armR.rotation.z = 0.2;
-            } else if (ag.breakType === 'CHAT_PEER' && ag.mode === 'BREAK_STAY') {
-              ag.armL.rotation.x = -0.35 + Math.sin(t * 6) * 0.18;
-              ag.armR.rotation.x = -0.45 + Math.cos(t * 6) * 0.22;
+              ag.armL.rotation.x = -Math.PI * 0.85; ag.armR.rotation.x = -Math.PI * 0.85; ag.armL.rotation.z = -0.2; ag.armR.rotation.z = 0.2;
             } else if (ag.coffeeCup.visible || ag.bottleProp.visible) {
-              ag.armL.rotation.x = 0;
-              ag.armR.rotation.x = -Math.PI / 2.5 + Math.sin(t * 2) * 0.15;
-            } else if (ag.phoneProp.visible) {
-              ag.armL.rotation.x = 0;
-              ag.armR.rotation.x = (ag.breakType === 'PHONE_PACE') ? -Math.PI / 1.35 : -Math.PI / 2.8;
-            } else {
-              ag.armL.rotation.x = 0;
-              ag.armR.rotation.x = 0;
-            }
+              ag.armL.rotation.x = 0; ag.armR.rotation.x = -Math.PI / 2.5 + Math.sin(t * 2) * 0.15;
+            } else { ag.armL.rotation.x = 0; ag.armR.rotation.x = 0; }
           }
         }
 
@@ -1337,19 +1106,10 @@
         const y = (-(pos.y * 0.5) + 0.5) * container.clientHeight;
         const el = document.getElementById(`label-${id}`);
         if (el) {
-          el.style.left = `${x}px`;
-          el.style.top = `${y}px`;
-          const bubbleEl = el.querySelector('.bubble');
-          const dotEl = el.querySelector('.dot');
+          el.style.left = `${x}px`; el.style.top = `${y}px`;
+          const bubbleEl = el.querySelector('.bubble'), dotEl = el.querySelector('.dot');
           const teks = ag.localBubble || ag.serverBubble || (id === 'indah' ? 'Siaga 23 Jam • Anti-Judol' : '');
-
-          if (teks) {
-            bubbleEl.style.display = 'block';
-            bubbleEl.innerText = teks;
-          } else {
-            bubbleEl.style.display = 'none';
-          }
-
+          if (teks) { bubbleEl.style.display = 'block'; bubbleEl.innerText = teks; } else { bubbleEl.style.display = 'none'; }
           if (ag.mode.startsWith('BREAK_')) dotEl.className = 'dot break';
           else if (ag.serverStatus === 'Working' || id === 'indah') dotEl.className = 'dot working';
           else if (ag.serverStatus === 'Monitoring') dotEl.className = 'dot monitoring';
@@ -1357,12 +1117,9 @@
         }
       }
 
-      const targetToiletAngle = pintuToiletHarusBuka ? (Math.PI / 2.2) : 0;
-      toiletDoorPivot.rotation.y += (targetToiletAngle - toiletDoorPivot.rotation.y) * 0.15;
+      toiletDoorPivot.rotation.y += ((pintuToiletHarusBuka ? (Math.PI / 2.2) : 0) - toiletDoorPivot.rotation.y) * 0.15;
       toiletStatusLight.material.color.setHex(adaDiDalamToilet ? 0xef4444 : 0x22c55e);
-
-      const targetMgrAngle = pintuManajerHarusBuka ? (Math.PI / 2.2) : 0;
-      mgrDoorPivot.rotation.y += (targetMgrAngle - mgrDoorPivot.rotation.y) * 0.15;
+      mgrDoorPivot.rotation.y += ((pintuManajerHarusBuka ? (Math.PI / 2.2) : 0) - mgrDoorPivot.rotation.y) * 0.15;
     }
 
     function animate() {
@@ -1379,22 +1136,14 @@
       try {
         const rawUrl = 'https://raw.githubusercontent.com/webcode-collab/zona-nganggur/main/status_kantor.json?t=' + Date.now();
         let res = await fetch(rawUrl, { cache: 'no-store' });
-        if (!res.ok) {
-          res = await fetch('./status_kantor.json?t=' + Date.now(), { cache: 'no-store' });
-        }
+        if (!res.ok) res = await fetch('./status_kantor.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) return;
         const state = await res.json();
 
-        const jamWIB = Number(new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Asia/Pontianak',
-          hour: '2-digit',
-          hour12: false
-        }).format(new Date())) % 24;
+        const jamWIB = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Pontianak', hour: '2-digit', hour12: false }).format(new Date())) % 24;
         isOfficeOpenNow = (jamWIB !== 5);
 
-        const kuotaBelumTuntas = state.daily_quota
-          ? ((state.daily_quota.long_count || 0) < 1 || (state.daily_quota.shorts_count || 0) < 1)
-          : true;
+        const kuotaBelumTuntas = state.daily_quota ? ((state.daily_quota.long_count || 0) < 1 || (state.daily_quota.shorts_count || 0) < 1) : true;
         globalProjectBusy = ((state.active_work === 1) || kuotaBelumTuntas) && isOfficeOpenNow;
 
         const backupBox = document.getElementById('backup-box');
@@ -1411,49 +1160,35 @@
 
         const badgeEl = document.getElementById('crew-active');
         badgeEl.className = isOfficeOpenNow ? 'badge green' : 'badge closed';
-        badgeEl.innerText = isOfficeOpenNow
-          ? `SHIFT 23 JAM (06:00-05:00 WIB)`
-          : `ISTIRAHAT (05:00-06:00 WIB)`;
+        badgeEl.innerText = isOfficeOpenNow ? `SHIFT 23 JAM` : `ISTIRAHAT`;
 
         if (state.daily_quota) {
-          document.getElementById('quota-badge').innerText =
-            `🎯 Kuota (${state.daily_quota.date}): Panjang ${state.daily_quota.long_count}/1 • Shorts ${state.daily_quota.shorts_count}/1`;
+          document.getElementById('quota-badge').innerText = `🎯 Panjang ${state.daily_quota.long_count}/1 • Shorts ${state.daily_quota.shorts_count}/1`;
         }
 
-        const judolTotal = state.deleted_judol_count || 0;
-        document.getElementById('judol-badge').innerText = `🛡️ Judol: ${judolTotal}`;
-
-        document.getElementById('last-sync-text').innerText = state.last_updated
-          ? `Sync: ${state.last_updated.split(' ')[1] || state.last_updated} WIB`
-          : 'Cloud Aktif';
+        document.getElementById('judol-badge').innerText = `🛡️ Judol: ${state.deleted_judol_count || 0}`;
+        document.getElementById('last-sync-text').innerText = state.last_updated ? `Sync: ${state.last_updated.split(' ')[1] || state.last_updated} WIB` : 'Cloud Aktif';
 
         const crewList = document.getElementById('crew-list');
         crewList.innerHTML = '';
 
         const crewMap = {
-          rara:    state.crew.rara    || state.crew.nara  || { name: 'Rara',    role: 'AI Drama China & Barat Analyst', division: 'Riset & Analisis Tren YouTube', status: 'Working', bubble: 'Menganalisis drama China & Barat AI HD (>=720p)' },
-          riko:    state.crew.riko    || state.crew.raka  || { name: 'Riko',    role: 'Copyright Analyst & Downloader (YT/FB)', division: 'Audit Hak Cipta & Unduhan', status: 'Working', bubble: 'Siap audit hak cipta & unduh video HD' },
-          putri:   state.crew.putri   || state.crew.sari  || { name: 'Putri',   role: 'YouTube SEO & Publishing Expert', division: 'Optimasi SEO & Publikasi', status: 'Working', bubble: 'Menyiapkan metadata SEO & jadwal tayang' },
-          indah:   state.crew.indah   || state.crew.kira  || { name: 'Indah',   role: '23H Community & Anti-Judol Moderator', division: 'Moderasi Judol & Balas Komen (1-5 mnt)', status: 'Working', bubble: 'Siaga 23 jam hapus judol & balas komen' },
-          bos_jem: state.crew.bos_jem || state.crew.damar || { name: 'Bos Jem', role: 'Head of Studio & Telegram Reporter', division: 'Pengawasan & Laporan Telegram', status: 'Monitoring', bubble: 'Mengawasi seluruh tim & laporan Telegram' }
+          rara:    state.crew.rara    || { name: 'Rara',    role: 'AI Drama China & Barat Analyst', division: 'Riset & Analisis Tren YouTube', status: 'Working', bubble: 'Menganalisis drama AI HD' },
+          riko:    state.crew.riko    || { name: 'Riko',    role: 'Copyright Analyst & Downloader (YT/FB)', division: 'Audit Hak Cipta & Unduhan', status: 'Working', bubble: 'Siap audit & unduh HD' },
+          putri:   state.crew.putri   || { name: 'Putri',   role: 'YouTube SEO & Publishing Expert', division: 'Optimasi SEO & Publikasi', status: 'Working', bubble: 'Menyiapkan metadata SEO' },
+          indah:   state.crew.indah   || { name: 'Indah',   role: '23H Community & Anti-Judol Moderator', division: 'Moderasi Judol & Balas Komen', status: 'Working', bubble: 'Siaga 23 jam hapus judol' },
+          bos_jem: state.crew.bos_jem || { name: 'Bos Jem', role: 'Head of Studio & Telegram Reporter', division: 'Pengawasan Lantai 1 & 2', status: 'Monitoring', bubble: 'Mengawasi seluruh tim' }
         };
 
         for (const [key, info] of Object.entries(crewMap)) {
           if (isOfficeOpenNow) picuEstafetKerja(key, info.status);
           const ag = agents3D[key];
           const statusEfektif = (key === 'indah' && isOfficeOpenNow) ? 'Working' : (isOfficeOpenNow ? info.status : 'Off-Duty');
-          if (ag) {
-            ag.root.visible = isOfficeOpenNow;
-            ag.serverStatus = statusEfektif;
-            ag.serverBubble = isOfficeOpenNow ? info.bubble : '';
-          }
+          if (ag) { ag.root.visible = isOfficeOpenNow; ag.serverStatus = statusEfektif; ag.serverBubble = isOfficeOpenNow ? info.bubble : ''; }
           const elLabel = document.getElementById(`label-${key}`);
           if (elLabel) elLabel.style.display = isOfficeOpenNow ? 'flex' : 'none';
 
-          const statusTampil = isOfficeOpenNow
-            ? (ag && ag.localBubble ? ag.localBubble : (info.bubble || (key === 'indah' ? 'Siaga 23 Jam sapu judol & balas komentar' : 'Standby di meja')))
-            : 'Istirahat Sistem (05:00 - 06:00 WIB)';
-
+          const statusTampil = isOfficeOpenNow ? (ag && ag.localBubble ? ag.localBubble : (info.bubble || 'Standby di meja')) : 'Istirahat Sistem (05:00 - 06:00 WIB)';
           crewList.innerHTML += `
             <div class="crew-card">
               <div class="crew-header"><span>${info.name}</span><span style="color:${isOfficeOpenNow ? '#3fb950' : '#f85149'}">${statusEfektif}</span></div>
@@ -1484,8 +1219,7 @@
 
         if (state.latest_seo && state.latest_seo.youtube_title) {
           const ytLink = state.latest_seo.youtube_url || '#';
-          document.getElementById('seo-title').innerHTML =
-            `Terakhir Tayang: <a href="${ytLink}" target="_blank" rel="noopener" style="color:#3fb950; text-decoration:underline;">${state.latest_seo.youtube_title}</a>`;
+          document.getElementById('seo-title').innerHTML = `Terakhir Tayang: <a href="${ytLink}" target="_blank" rel="noopener" style="color:#3fb950; text-decoration:underline;">${state.latest_seo.youtube_title}</a>`;
         }
       } catch (e) {}
     }
