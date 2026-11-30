@@ -1,1 +1,55 @@
-{}
+{
+  "office_open": true,
+  "last_updated": "2026-11-30 16:16:00 WIB",
+  "active_work": 1,
+  "need_backup_link": false,
+  "made_for_kids": false,
+  "deleted_judol_count": 0,
+  "daily_quota": {
+    "date": "2026-11-30",
+    "long_count": 0,
+    "shorts_count": 0
+  },
+  "watchlist": [],
+  "latest_seo": {},
+  "logs": [
+    "[16:16:00 WIB] Lantai 2 (Zona Anak — Konten Ramah Anak & Keluarga, Not Made for Kids) siap beroperasi penuh."
+  ],
+  "crew": {
+    "nana": {
+      "name": "Nana",
+      "role": "Kids & Family Trend Researcher",
+      "division": "Riset Konten Anak & Keluarga Viral",
+      "status": "Working",
+      "bubble": "Mencari animasi & cerita ramah anak viral HD"
+    },
+    "bimo": {
+      "name": "Bimo",
+      "role": "HD Video Assembler & Quality Control",
+      "division": "Unduh & Audit Resolusi HD (>=720p)",
+      "status": "Working",
+      "bubble": "Memastikan kualitas video jernih >=720p"
+    },
+    "dina": {
+      "name": "Dina",
+      "role": "Family SEO & Audience Specialist",
+      "division": "Judul Menarik, SEO & Not Made for Kids",
+      "status": "Working",
+      "bubble": "Menyiapkan judul ramah keluarga (fitur penuh)"
+    },
+    "indah": {
+      "name": "Indah",
+      "role": "23H Community & Anti-Judol Moderator",
+      "division": "Hapus Judol & Balas Komen (1-5 mnt)",
+      "status": "Working",
+      "bubble": "Siaga 23 jam sapu judol & balas komen penonton"
+    },
+    "bos_jem": {
+      "name": "Bos Jem",
+      "role": "Head of Studio (Lantai 1 & 2)",
+      "division": "Pengawasan Drama AI & Zona Anak",
+      "status": "Monitoring",
+      "bubble": "Mengawasi produksi & komentar Lantai 2"
+    }
+  }
+}
