@@ -7,20 +7,20 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #070b14; color: #e2e8f0; overflow-x: hidden; }
-    #canvas-container { width: 100vw; height: 68vh; position: relative; background: radial-gradient(circle at center, #131e36 0%, #060911 100%); border-bottom: 1px solid #1e293b; overflow: hidden; cursor: grab; }
+    #canvas-container { width: 100vw; height: 68vh; position: relative; background: radial-gradient(circle at center, #131e36 0%, #060911 100%); border-bottom: 1px solid #1e293b; overflow: hidden; cursor: grab; user-select: none; }
     #canvas-container:active { cursor: grabbing; }
 
     .hud-top { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 20; flex-wrap: wrap; gap: 10px; }
-    .badge { background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(10px); border: 1px solid rgba(56, 189, 248, 0.25); padding: 9px 15px; border-radius: 12px; font-size: 0.84rem; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); pointer-events: auto; }
+    .badge { background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(10px); border: 1px solid rgba(56, 189, 248, 0.28); padding: 9px 15px; border-radius: 12px; font-size: 0.84rem; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); pointer-events: auto; }
     .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 12px #22c55e; animation: pulseDot 2s infinite; }
     .status-dot.closed { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation: none; }
     @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.75; } }
 
-    .cam-controls { position: absolute; bottom: 14px; right: 16px; display: flex; gap: 8px; z-index: 20; }
+    .cam-controls { position: absolute; bottom: 14px; right: 16px; display: flex; gap: 8px; z-index: 20; flex-wrap: wrap; }
     .cam-btn { background: rgba(15, 23, 42, 0.88); border: 1px solid #334155; color: #e2e8f0; padding: 6px 12px; border-radius: 8px; font-size: 0.76rem; cursor: pointer; backdrop-filter: blur(6px); transition: all 0.2s; }
     .cam-btn:hover { background: #1e293b; border-color: #38bdf8; }
 
-    .agent-label { position: absolute; transform: translate(-50%, -100%); pointer-events: none; text-align: center; z-index: 15; transition: opacity 0.25s ease; will-change: left, top; }
+    .agent-label { position: absolute; transform: translate(-50%, -100%); pointer-events: none; text-align: center; z-index: 15; transition: opacity 0.2s ease; will-change: left, top; }
     .nametag { background: rgba(15, 23, 42, 0.92); border: 1px solid #475569; padding: 3px 9px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; color: #f8fafc; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
     .bubble { background: rgba(255, 255, 255, 0.96); color: #0f172a; padding: 5px 10px; border-radius: 10px; font-size: 0.71rem; font-weight: 600; max-width: 225px; margin-bottom: 5px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); position: relative; border: 1px solid #cbd5e1; line-height: 1.25; }
     .bubble::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); border-width: 5px 5px 0; border-style: solid; border-color: rgba(255, 255, 255, 0.96) transparent transparent; }
@@ -35,12 +35,12 @@
     @media (max-width: 900px) { .dashboard { grid-template-columns: 1fr; } }
 
     .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
-    .card h3 { font-size: 0.96rem; color: #38bdf8; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 8px; }
+    .card h3 { font-size: 0.96rem; color: #38bdf8; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 8px; gap: 8px; flex-wrap: wrap; }
 
     .command-box { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
-    .cloud-info { flex: 1; background: #020617; border: 1px solid #334155; color: #94a3b8; padding: 9px 13px; border-radius: 9px; font-size: 0.8rem; line-height: 1.4; }
+    .cloud-info { flex: 1; min-width: 240px; background: #020617; border: 1px solid #334155; color: #94a3b8; padding: 9px 13px; border-radius: 9px; font-size: 0.8rem; line-height: 1.4; }
     .cloud-info strong { color: #e2e8f0; }
-    button.primary { background: #238636; border: none; color: white; padding: 10px 16px; border-radius: 9px; font-weight: 600; cursor: pointer; font-size: 0.84rem; transition: background 0.2s; }
+    button.primary { background: #238636; border: none; color: white; padding: 10px 15px; border-radius: 9px; font-weight: 600; cursor: pointer; font-size: 0.83rem; transition: background 0.2s; }
     button.primary:hover { background: #2ea043; }
     button.secondary { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; cursor: pointer; }
     button.secondary:hover { background: #334155; }
@@ -67,7 +67,6 @@
     .crew-card .c-bubble { font-size: 0.76rem; color: #94a3b8; line-height: 1.35; }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </head>
 <body>
 
@@ -93,18 +92,23 @@
       <button class="cam-btn" onclick="setCameraView('bos')">👔 Ruang Bos Jem</button>
     </div>
 
-    <div id="label-rara" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Rara (AI Drama Analyst)</div></div>
-    <div id="label-riko" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Riko (Copyright & ytdown.to)</div></div>
-    <div id="label-putri" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Putri (YouTube SEO Expert)</div></div>
-    <div id="label-indah" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Indah (Community & Anti-Judol)</div></div>
-    <div id="label-bos_jem" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot monitoring"></span>Bos Jem (Head & Telegram)</div></div>
+    <div id="label-rara" class="agent-label"><div class="bubble">Menganalisis drama AI...</div><div class="nametag"><span class="dot working"></span>Rara (AI Drama Analyst)</div></div>
+    <div id="label-riko" class="agent-label"><div class="bubble">Audit hak cipta & ytdown.to</div><div class="nametag"><span class="dot working"></span>Riko (Copyright & ytdown.to)</div></div>
+    <div id="label-putri" class="agent-label"><div class="bubble">Menyiapkan SEO YouTube</div><div class="nametag"><span class="dot working"></span>Putri (YouTube SEO Expert)</div></div>
+    <div id="label-indah" class="agent-label"><div class="bubble">Siaga judol & komen 1-5 mnt</div><div class="nametag"><span class="dot working"></span>Indah (Community & Anti-Judol)</div></div>
+    <div id="label-bos_jem" class="agent-label"><div class="bubble">Mengawasi tim & Telegram</div><div class="nametag"><span class="dot monitoring"></span>Bos Jem (Head & Telegram)</div></div>
   </div>
 
   <div class="dashboard">
     <div class="card">
       <h3>
         <span>🎛️ Kendali Operasional & Live Production Log</span>
-        <button class="secondary" onclick="aturTokenGitHub()">🔑 Set Token GitHub</button>
+        <div style="display:flex; gap:6px;">
+          <button class="secondary" onclick="aturTokenGitHub()">🔑 Set Token (1x)</button>
+          <a href="https://github.com/webcode-collab/zona-nganggur/actions/workflows/shift_kantor.yml" target="_blank" rel="noopener" style="text-decoration:none;">
+            <button class="secondary" type="button">⚡ Run via GitHub</button>
+          </a>
+        </div>
       </h3>
 
       <div class="quota-bar">
@@ -159,7 +163,7 @@
     const WORKFLOW_FILE = 'shift_kantor.yml';
     const STATUS_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/status_kantor.json`;
 
-    // Jam WIB Real-Time
+    // 1. Jam WIB Real-Time (Independen agar tidak pernah terhenti)
     function updateJamWIB() {
       const now = new Date();
       const wibTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
@@ -169,22 +173,53 @@
     setInterval(updateJamWIB, 1000);
     updateJamWIB();
 
+    // 2. Pencarian Otomatis Token Lama di Browser agar tidak perlu input ulang
+    function ambilTokenTersimpan() {
+      const kandidatKeys = ['gh_pat_zona', 'gh_token', 'github_token', 'ghp_token', 'zona_gh_token', 'pat', 'token'];
+      for (const k of kandidatKeys) {
+        const val = localStorage.getItem(k);
+        if (val && val.trim().length > 10) {
+          localStorage.setItem('gh_pat_zona', val.trim());
+          return val.trim();
+        }
+      }
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const val = localStorage.getItem(k) || '';
+        if (val.startsWith('ghp_') || val.startsWith('github_pat_')) {
+          localStorage.setItem('gh_pat_zona', val.trim());
+          return val.trim();
+        }
+      }
+      return '';
+    }
+
     function aturTokenGitHub() {
-      const current = localStorage.getItem('gh_pat_zona') || '';
-      const token = prompt('Masukkan GitHub Personal Access Token (scope: repo & workflow) untuk memicu shift manual dari browser:', current);
-      if (token !== null) {
+      const current = ambilTokenTersimpan();
+      const token = prompt('Tempel GitHub Token (ghp_... / github_pat_...) 1x saja agar tersimpan permanen di browser ini:', current);
+      if (token !== null && token.trim()) {
         localStorage.setItem('gh_pat_zona', token.trim());
-        alert('Token GitHub tersimpan di browser Anda.');
+        alert('✅ Token GitHub berhasil disimpan di browser Anda!');
       }
     }
 
     async function mulaiKerja() {
-      let token = localStorage.getItem('gh_pat_zona') || '';
+      let token = ambilTokenTersimpan();
       if (!token) {
-        token = prompt('Masukkan GitHub Personal Access Token (scope: repo & workflow):') || '';
+        const tanya = confirm(
+          'Token GitHub belum tersimpan di versi halaman baru ini.\n\n' +
+          '• Klik OK untuk menempel Token GitHub (1x saja, selanjutnya otomatis).\n' +
+          '• Klik Cancel untuk langsung membuka halaman Run Workflow di GitHub tanpa perlu token.'
+        );
+        if (!tanya) {
+          window.open(`https://github.com/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${WORKFLOW_FILE}`, '_blank', 'noopener');
+          return;
+        }
+        token = prompt('Tempel GitHub Personal Access Token Anda (ghp_... atau github_pat_...):') || '';
         if (!token.trim()) return;
         localStorage.setItem('gh_pat_zona', token.trim());
       }
+
       const kw = prompt('Kata kunci opsional (kosongkan untuk riset otomatis Rara):', '') || 'Sang Perintis Miliarder';
       try {
         const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
@@ -208,698 +243,671 @@
     }
 
     // =========================================================
-    // STUDIO KANTOR 3D HIDUP & SMOOTH (THREE.JS + ORBITCONTROLS)
+    // 3. STUDIO KANTOR 3D HIDUP & SMOOTH (100% BEBAS BLOKIR CDN)
     // =========================================================
     const container = document.getElementById('canvas-container');
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x070b14, 0.014);
+    const agents3D = {};
+    let camera, scene, renderer;
 
-    const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 140);
-    camera.position.set(0, 14.5, 19.5);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    container.appendChild(renderer.domElement);
-
-    const controls = new THREE.OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.maxPolarAngle = Math.PI * 0.46;
-    controls.minDistance = 7;
-    controls.maxDistance = 32;
-    controls.target.set(0, 1.1, -0.5);
-
-    let targetCamPos = null;
-    let targetLookAt = null;
+    // Variabel Kamera Orbit Halus Bawaan (Mouse Drag + Scroll Zoom)
+    let camYaw = 0.0;
+    let camPitch = 0.56;
+    let camDist = 23.5;
+    let camTarget = new THREE.Vector3(0, 1.1, -0.5);
+    let desiredYaw = 0.0;
+    let desiredPitch = 0.56;
+    let desiredDist = 23.5;
+    let desiredTarget = new THREE.Vector3(0, 1.1, -0.5);
 
     function setCameraView(mode) {
       if (mode === 'overview') {
-        targetCamPos = new THREE.Vector3(0, 14.5, 19.5);
-        targetLookAt = new THREE.Vector3(0, 1.1, -0.5);
+        desiredYaw = 0.0;
+        desiredPitch = 0.56;
+        desiredDist = 23.5;
+        desiredTarget.set(0, 1.1, -0.5);
       } else if (mode === 'production') {
-        targetCamPos = new THREE.Vector3(-6.5, 9.2, 11.0);
-        targetLookAt = new THREE.Vector3(-6.5, 1.0, -1.5);
+        desiredYaw = -0.18;
+        desiredPitch = 0.52;
+        desiredDist = 14.5;
+        desiredTarget.set(-6.4, 1.0, -1.6);
       } else if (mode === 'bos') {
-        targetCamPos = new THREE.Vector3(11.5, 8.5, 12.5);
-        targetLookAt = new THREE.Vector3(8.5, 1.2, 3.5);
+        desiredYaw = 0.35;
+        desiredPitch = 0.50;
+        desiredDist = 14.0;
+        desiredTarget.set(8.8, 1.1, 4.2);
       }
     }
 
-    // Pencahayaan Hangat & Modern Studio
-    const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x0f172a, 0.72);
-    scene.add(hemiLight);
+    function init3DStudio() {
+      if (typeof THREE === 'undefined') {
+        document.getElementById('last-sync-text').textContent = 'Pustaka 3D gagal dimuat, mode panel aktif.';
+        return;
+      }
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
-    dirLight.position.set(12, 24, 15);
-    dirLight.castShadow = true;
-    dirLight.shadow.mapSize.width = 2048;
-    dirLight.shadow.mapSize.height = 2048;
-    dirLight.shadow.camera.near = 2;
-    dirLight.shadow.camera.far = 55;
-    const d = 18;
-    dirLight.shadow.camera.left = -d;
-    dirLight.shadow.camera.right = d;
-    dirLight.shadow.camera.top = d;
-    dirLight.shadow.camera.bottom = -d;
-    scene.add(dirLight);
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x070b14, 0.013);
 
-    const studioCyan = new THREE.PointLight(0x38bdf8, 1.1, 24);
-    studioCyan.position.set(-7.5, 5.5, -2);
-    scene.add(studioCyan);
+      camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 140);
 
-    const studioAmber = new THREE.PointLight(0xf59e0b, 1.0, 22);
-    studioAmber.position.set(8.5, 5.5, 3);
-    scene.add(studioAmber);
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
 
-    // Lantai Kayu/Karpet Kantor Modern
-    const floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(34, 24),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.65, metalness: 0.15 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.receiveShadow = true;
-    scene.add(floor);
+      // Kontrol Putar 360° & Zoom Bawaan (Tanpa OrbitControls eksternal)
+      let isDragging = false;
+      let prevX = 0;
+      let prevY = 0;
 
-    // Karpet Zona Produksi & Zona Eksekutif
-    const prodCarpet = new THREE.Mesh(
-      new THREE.PlaneGeometry(11.5, 10.5),
-      new THREE.MeshStandardMaterial({ color: 0x131f38, roughness: 0.9 })
-    );
-    prodCarpet.rotation.x = -Math.PI / 2;
-    prodCarpet.position.set(-6.5, 0.006, -1.6);
-    prodCarpet.receiveShadow = true;
-    scene.add(prodCarpet);
-
-    const execCarpet = new THREE.Mesh(
-      new THREE.PlaneGeometry(7.2, 8.2),
-      new THREE.MeshStandardMaterial({ color: 0x1e1b2e, roughness: 0.85 })
-    );
-    execCarpet.rotation.x = -Math.PI / 2;
-    execCarpet.position.set(9.0, 0.006, 4.8);
-    execCarpet.receiveShadow = true;
-    scene.add(execCarpet);
-
-    const gridHelper = new THREE.GridHelper(32, 32, 0x1e293b, 0x151e30);
-    gridHelper.position.y = 0.003;
-    scene.add(gridHelper);
-
-    // Dinding Studio & Layar TV Monitoring Dinding
-    const backWall = new THREE.Mesh(
-      new THREE.BoxGeometry(34, 5.4, 0.35),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 })
-    );
-    backWall.position.set(0, 2.7, -11.2);
-    backWall.receiveShadow = true;
-    scene.add(backWall);
-
-    // TV Dashboard Besar di Dinding Belakang
-    const wallTVFrame = new THREE.Mesh(
-      new THREE.BoxGeometry(5.6, 2.6, 0.18),
-      new THREE.MeshStandardMaterial({ color: 0x020617, metalness: 0.5, roughness: 0.3 })
-    );
-    wallTVFrame.position.set(-1.5, 3.1, -10.95);
-    scene.add(wallTVFrame);
-
-    const wallTVScreen = new THREE.Mesh(
-      new THREE.PlaneGeometry(5.3, 2.3),
-      new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.55 })
-    );
-    wallTVScreen.position.set(-1.5, 3.1, -10.85);
-    scene.add(wallTVScreen);
-
-    // Partisi Kaca Ruang Bos Jem (Kanan)
-    const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x38bdf8, transparent: true, opacity: 0.16, roughness: 0.08, metalness: 0.1
-    });
-    const frameMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.3 });
-
-    const glassFront = new THREE.Mesh(new THREE.BoxGeometry(7.2, 3.6, 0.1), glassMat);
-    glassFront.position.set(9.0, 1.8, 0.8);
-    scene.add(glassFront);
-
-    const topBeamFront = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.12, 0.16), frameMat);
-    topBeamFront.position.set(9.0, 3.6, 0.8);
-    scene.add(topBeamFront);
-
-    const glassSide = new THREE.Mesh(new THREE.BoxGeometry(0.1, 3.6, 8.6), glassMat);
-    glassSide.position.set(5.4, 1.8, 5.1);
-    scene.add(glassSide);
-
-    const topBeamSide = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.12, 8.7), frameMat);
-    topBeamSide.position.set(5.4, 3.6, 5.1);
-    scene.add(topBeamSide);
-
-    // Rak Server dengan Lampu LED Berkedip
-    const serverRack = new THREE.Mesh(
-      new THREE.BoxGeometry(1.7, 3.6, 1.2),
-      new THREE.MeshStandardMaterial({ color: 0x020617, metalness: 0.7, roughness: 0.25 })
-    );
-    serverRack.position.set(-13.8, 1.8, -9.2);
-    serverRack.castShadow = true;
-    scene.add(serverRack);
-
-    const serverLeds = [];
-    for (let i = 0; i < 8; i++) {
-      const led = new THREE.Mesh(
-        new THREE.BoxGeometry(0.9, 0.06, 0.05),
-        new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x22c55e : 0x38bdf8 })
-      );
-      led.position.set(-13.8, 0.7 + i * 0.36, -8.58);
-      scene.add(led);
-      serverLeds.push(led);
-    }
-
-    // Area Pantry / Mesin Kopi & Sofa Lounge
-    const pantryCounter = new THREE.Mesh(
-      new THREE.BoxGeometry(3.2, 1.0, 1.1),
-      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4 })
-    );
-    pantryCounter.position.set(4.5, 0.5, -9.5);
-    pantryCounter.castShadow = true;
-    scene.add(pantryCounter);
-
-    const coffeeMachine = new THREE.Mesh(
-      new THREE.BoxGeometry(0.65, 0.75, 0.55),
-      new THREE.MeshStandardMaterial({ color: 0x090d16, metalness: 0.6, roughness: 0.3 })
-    );
-    coffeeMachine.position.set(4.0, 1.38, -9.4);
-    scene.add(coffeeMachine);
-
-    // Sofa Lounge Santai
-    const sofaBase = new THREE.Mesh(
-      new THREE.BoxGeometry(2.8, 0.48, 1.1),
-      new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.8 })
-    );
-    sofaBase.position.set(10.8, 0.24, -8.5);
-    sofaBase.castShadow = true;
-    scene.add(sofaBase);
-
-    const sofaBack = new THREE.Mesh(
-      new THREE.BoxGeometry(2.8, 0.95, 0.28),
-      new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.8 })
-    );
-    sofaBack.position.set(10.8, 0.48, -8.95);
-    scene.add(sofaBack);
-
-    // Tanaman Hias Sudut Ruangan
-    function buatTanaman(x, z) {
-      const pot = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.35, 0.26, 0.5, 16),
-        new THREE.MeshStandardMaterial({ color: 0x475569 })
-      );
-      pot.position.set(x, 0.25, z);
-      scene.add(pot);
-
-      const daun = new THREE.Mesh(
-        new THREE.DodecahedronGeometry(0.55, 1),
-        new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.7 })
-      );
-      daun.position.set(x, 0.85, z);
-      daun.castShadow = true;
-      scene.add(daun);
-    }
-    buatTanaman(-13.8, 7.5);
-    buatTanaman(4.8, 8.2);
-    buatTanaman(13.5, -9.5);
-
-    // Koordinat Meja & Titik Aktivitas Kantor
-    const deskZones = {
-      rara:    { x: -8.6, z: -4.2, aisleX: -6.5, corridorZ: -1.6 },
-      riko:    { x: -4.2, z: -4.2, aisleX: -2.0, corridorZ: -1.6 },
-      putri:   { x: -8.6, z:  1.0, aisleX: -6.5, corridorZ:  3.4 },
-      indah:   { x: -4.2, z:  1.0, aisleX: -2.0, corridorZ:  3.4 },
-      bos_jem: { x:  9.2, z:  4.8, aisleX:  6.8, corridorZ:  0.0, inManagerRoom: true }
-    };
-
-    const activitySpots = {
-      COFFEE: { x: 4.2, z: -8.0, label: '☕ Mengambil kopi di pantry...' },
-      SERVER: { x: -12.4, z: -8.4, label: '🖥️ Mengecek server & jaringan...' },
-      TV_KPI: { x: -1.5, z: -9.2, label: '📈 Memantau statistik channel...' }
-    };
-
-    const agents3D = {};
-
-    function buatWorkstationDanStaf(id, shirtColor, hairColor) {
-      const zone = deskZones[id];
-      const deskGroup = new THREE.Group();
-      deskGroup.position.set(zone.x, 0, zone.z);
-
-      // Meja Kerja Modern
-      const top = new THREE.Mesh(
-        new THREE.BoxGeometry(2.4, 0.1, 1.2),
-        new THREE.MeshStandardMaterial({ color: zone.inManagerRoom ? 0x451a03 : 0x1e293b, roughness: 0.35 })
-      );
-      top.position.y = 0.82;
-      top.castShadow = true;
-      top.receiveShadow = true;
-      deskGroup.add(top);
-
-      // Kaki Meja Metal
-      const legGeo = new THREE.BoxGeometry(0.08, 0.82, 0.08);
-      const legMat = new THREE.MeshStandardMaterial({ color: 0x090d16, metalness: 0.6 });
-      [[-1.1, -0.5], [1.1, -0.5], [-1.1, 0.5], [1.1, 0.5]].forEach(([lx, lz]) => {
-        const leg = new THREE.Mesh(legGeo, legMat);
-        leg.position.set(lx, 0.41, lz);
-        deskGroup.add(leg);
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
       });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        desiredYaw -= dx * 0.0065;
+        desiredPitch = Math.max(0.22, Math.min(1.25, desiredPitch + dy * 0.0055));
+      });
+      renderer.domElement.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        desiredDist = Math.max(9, Math.min(34, desiredDist + e.deltaY * 0.012));
+      }, { passive: false });
 
-      // Monitor Dual / Ultrawide
-      const screen = new THREE.Mesh(
-        new THREE.BoxGeometry(1.15, 0.62, 0.05),
-        new THREE.MeshStandardMaterial({ color: 0x020617, emissive: shirtColor, emissiveIntensity: 0.42 })
+      // Pencahayaan Studio
+      const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x0f172a, 0.78);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+      dirLight.position.set(12, 24, 15);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      const d = 18;
+      dirLight.shadow.camera.left = -d;
+      dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d;
+      dirLight.shadow.camera.bottom = -d;
+      scene.add(dirLight);
+
+      const studioCyan = new THREE.PointLight(0x38bdf8, 1.15, 24);
+      studioCyan.position.set(-7.5, 5.5, -2);
+      scene.add(studioCyan);
+
+      const studioAmber = new THREE.PointLight(0xf59e0b, 1.05, 22);
+      studioAmber.position.set(8.5, 5.5, 3);
+      scene.add(studioAmber);
+
+      // Lantai & Karpet Zona Kerja
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(34, 24),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.65, metalness: 0.15 })
       );
-      screen.position.set(0, 1.26, -0.28);
-      deskGroup.add(screen);
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
 
-      // Keyboard & Mouse
-      const keyboard = new THREE.Mesh(
-        new THREE.BoxGeometry(0.52, 0.025, 0.18),
-        new THREE.MeshStandardMaterial({ color: 0x334155 })
+      const prodCarpet = new THREE.Mesh(
+        new THREE.PlaneGeometry(11.5, 10.5),
+        new THREE.MeshStandardMaterial({ color: 0x131f38, roughness: 0.9 })
       );
-      keyboard.position.set(-0.05, 0.88, 0.16);
-      deskGroup.add(keyboard);
+      prodCarpet.rotation.x = -Math.PI / 2;
+      prodCarpet.position.set(-6.5, 0.006, -1.6);
+      prodCarpet.receiveShadow = true;
+      scene.add(prodCarpet);
 
-      const stand = new THREE.Mesh(
-        new THREE.BoxGeometry(0.12, 0.24, 0.12),
-        new THREE.MeshStandardMaterial({ color: 0x475569 })
+      const execCarpet = new THREE.Mesh(
+        new THREE.PlaneGeometry(7.2, 8.2),
+        new THREE.MeshStandardMaterial({ color: 0x1e1b2e, roughness: 0.85 })
       );
-      stand.position.set(0, 0.96, -0.28);
-      deskGroup.add(stand);
+      execCarpet.rotation.x = -Math.PI / 2;
+      execCarpet.position.set(9.0, 0.006, 4.8);
+      execCarpet.receiveShadow = true;
+      scene.add(execCarpet);
 
-      // Kursi Putar Ergonomis
-      const chairGroup = new THREE.Group();
-      chairGroup.position.set(0, 0, 0.72);
-      const seat = new THREE.Mesh(
-        new THREE.BoxGeometry(0.62, 0.1, 0.58),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b })
+      const gridHelper = new THREE.GridHelper(32, 32, 0x1e293b, 0x151e30);
+      gridHelper.position.y = 0.003;
+      scene.add(gridHelper);
+
+      // Dinding Belakang & TV Monitoring
+      const backWall = new THREE.Mesh(
+        new THREE.BoxGeometry(34, 5.4, 0.35),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 })
       );
-      seat.position.y = 0.48;
-      chairGroup.add(seat);
+      backWall.position.set(0, 2.7, -11.2);
+      backWall.receiveShadow = true;
+      scene.add(backWall);
 
-      const backrest = new THREE.Mesh(
-        new THREE.BoxGeometry(0.58, 0.68, 0.1),
-        new THREE.MeshStandardMaterial({ color: 0x334155 })
+      const wallTVFrame = new THREE.Mesh(
+        new THREE.BoxGeometry(5.6, 2.6, 0.18),
+        new THREE.MeshStandardMaterial({ color: 0x020617, metalness: 0.5, roughness: 0.3 })
       );
-      backrest.position.set(0, 0.84, 0.25);
-      chairGroup.add(backrest);
+      wallTVFrame.position.set(-1.5, 3.1, -10.95);
+      scene.add(wallTVFrame);
 
-      const pole = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.05, 0.05, 0.48, 12),
-        new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.7 })
+      const wallTVScreen = new THREE.Mesh(
+        new THREE.PlaneGeometry(5.3, 2.3),
+        new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.55 })
       );
-      pole.position.y = 0.24;
-      chairGroup.add(pole);
-      deskGroup.add(chairGroup);
+      wallTVScreen.position.set(-1.5, 3.1, -10.85);
+      scene.add(wallTVScreen);
 
-      scene.add(deskGroup);
+      // Partisi Kaca Ruang Bos Jem
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8, transparent: true, opacity: 0.16, roughness: 0.08, metalness: 0.1
+      });
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.3 });
 
-      // Karakter 3D Berartikulasi (Kepala, Badan, Lengan Kiri/Kanan, Kaki Kiri/Kanan)
-      const charGroup = new THREE.Group();
-      const homeX = zone.x;
-      const homeZ = zone.z + 0.68;
-      charGroup.position.set(homeX, 0, homeZ);
+      const glassFront = new THREE.Mesh(new THREE.BoxGeometry(7.2, 3.6, 0.1), glassMat);
+      glassFront.position.set(9.0, 1.8, 0.8);
+      scene.add(glassFront);
 
-      const bodyPivot = new THREE.Group();
-      bodyPivot.position.y = 0.52;
-      charGroup.add(bodyPivot);
+      const topBeamFront = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.12, 0.16), frameMat);
+      topBeamFront.position.set(9.0, 3.6, 0.8);
+      scene.add(topBeamFront);
 
-      // Torso / Baju
-      const torso = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.21, 0.24, 0.64, 18),
-        new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.55 })
+      const glassSide = new THREE.Mesh(new THREE.BoxGeometry(0.1, 3.6, 8.6), glassMat);
+      glassSide.position.set(5.4, 1.8, 5.1);
+      scene.add(glassSide);
+
+      const topBeamSide = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.12, 8.7), frameMat);
+      topBeamSide.position.set(5.4, 3.6, 5.1);
+      scene.add(topBeamSide);
+
+      // Rak Server & LED Berkedip
+      const serverRack = new THREE.Mesh(
+        new THREE.BoxGeometry(1.7, 3.6, 1.2),
+        new THREE.MeshStandardMaterial({ color: 0x020617, metalness: 0.7, roughness: 0.25 })
       );
-      torso.position.y = 0.34;
-      torso.castShadow = true;
-      bodyPivot.add(torso);
+      serverRack.position.set(-13.8, 1.8, -9.2);
+      serverRack.castShadow = true;
+      scene.add(serverRack);
 
-      // Kepala & Rambut
-      const headGroup = new THREE.Group();
-      headGroup.position.y = 0.84;
-      const head = new THREE.Mesh(
-        new THREE.SphereGeometry(0.21, 22, 22),
-        new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.55 })
+      const serverLeds = [];
+      for (let i = 0; i < 8; i++) {
+        const led = new THREE.Mesh(
+          new THREE.BoxGeometry(0.9, 0.06, 0.05),
+          new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x22c55e : 0x38bdf8 })
+        );
+        led.position.set(-13.8, 0.7 + i * 0.36, -8.58);
+        scene.add(led);
+        serverLeds.push(led);
+      }
+
+      // Pantry, Mesin Kopi & Sofa Lounge
+      const pantryCounter = new THREE.Mesh(
+        new THREE.BoxGeometry(3.2, 1.0, 1.1),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4 })
       );
-      head.castShadow = true;
-      headGroup.add(head);
+      pantryCounter.position.set(4.5, 0.5, -9.5);
+      pantryCounter.castShadow = true;
+      scene.add(pantryCounter);
 
-      const hair = new THREE.Mesh(
-        new THREE.SphereGeometry(0.225, 22, 18, 0, Math.PI * 2, 0, Math.PI * 0.58),
-        new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.8 })
+      const coffeeMachine = new THREE.Mesh(
+        new THREE.BoxGeometry(0.65, 0.75, 0.55),
+        new THREE.MeshStandardMaterial({ color: 0x090d16, metalness: 0.6, roughness: 0.3 })
       );
-      hair.position.y = 0.03;
-      headGroup.add(hair);
-      bodyPivot.add(headGroup);
+      coffeeMachine.position.set(4.0, 1.38, -9.4);
+      scene.add(coffeeMachine);
 
-      // Lengan Kiri & Kanan
-      const armGeo = new THREE.CylinderGeometry(0.065, 0.055, 0.48, 12);
-      const armMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.6 });
-
-      const leftArmPivot = new THREE.Group();
-      leftArmPivot.position.set(-0.27, 0.58, 0);
-      const leftArm = new THREE.Mesh(armGeo, armMat);
-      leftArm.position.y = -0.2;
-      leftArmPivot.add(leftArm);
-      bodyPivot.add(leftArmPivot);
-
-      const rightArmPivot = new THREE.Group();
-      rightArmPivot.position.set(0.27, 0.58, 0);
-      const rightArm = new THREE.Mesh(armGeo, armMat);
-      rightArm.position.y = -0.2;
-      rightArmPivot.add(rightArm);
-      bodyPivot.add(rightArmPivot);
-
-      // Kaki Kiri & Kanan
-      const legGeo = new THREE.CylinderGeometry(0.08, 0.07, 0.52, 12);
-      const legMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 });
-
-      const leftLegPivot = new THREE.Group();
-      leftLegPivot.position.set(-0.11, 0.52, 0);
-      const leftLeg = new THREE.Mesh(legGeo, legMat);
-      leftLeg.position.y = -0.26;
-      leftLegPivot.add(leftLeg);
-      charGroup.add(leftLegPivot);
-
-      const rightLegPivot = new THREE.Group();
-      rightLegPivot.position.set(0.11, 0.52, 0);
-      const rightLeg = new THREE.Mesh(legGeo, legMat);
-      rightLeg.position.y = -0.26;
-      rightLegPivot.add(rightLeg);
-      charGroup.add(rightLegPivot);
-
-      // Prop Folder & Cangkir Kopi
-      const folderProp = new THREE.Mesh(
-        new THREE.BoxGeometry(0.32, 0.04, 0.24),
-        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.5 })
+      const sofaBase = new THREE.Mesh(
+        new THREE.BoxGeometry(2.8, 0.48, 1.1),
+        new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.8 })
       );
-      folderProp.position.set(0, -0.38, 0.16);
-      folderProp.visible = false;
-      rightArmPivot.add(folderProp);
+      sofaBase.position.set(10.8, 0.24, -8.5);
+      sofaBase.castShadow = true;
+      scene.add(sofaBase);
 
-      const cupProp = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.06, 0.05, 0.12, 12),
-        new THREE.MeshStandardMaterial({ color: 0xf8fafc })
+      const sofaBack = new THREE.Mesh(
+        new THREE.BoxGeometry(2.8, 0.95, 0.28),
+        new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.8 })
       );
-      cupProp.position.set(0, -0.4, 0.08);
-      cupProp.visible = false;
-      rightArmPivot.add(cupProp);
+      sofaBack.position.set(10.8, 0.48, -8.95);
+      scene.add(sofaBack);
 
-      scene.add(charGroup);
+      function buatTanaman(x, z) {
+        const pot = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.35, 0.26, 0.5, 16),
+          new THREE.MeshStandardMaterial({ color: 0x475569 })
+        );
+        pot.position.set(x, 0.25, z);
+        scene.add(pot);
 
-      agents3D[id] = {
-        id,
-        group: charGroup,
-        bodyPivot,
-        headGroup,
-        leftArmPivot,
-        rightArmPivot,
-        leftLegPivot,
-        rightLegPivot,
-        chairGroup,
-        screen,
-        folderProp,
-        cupProp,
-        homeX,
-        homeZ,
-        targetRotY: Math.PI,
-        mode: 'AT_DESK', // AT_DESK, WALKING, INTERACTING, RETURNING
-        waypoints: [],
-        interactTimer: 0,
-        nextIdleActionTimer: 6 + Math.random() * 14,
-        prevServerStatus: 'Working',
-        serverBubble: '',
-        localBubble: '',
-        phaseOffset: Math.random() * Math.PI * 2
+        const daun = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.55, 1),
+          new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.7 })
+        );
+        daun.position.set(x, 0.85, z);
+        daun.castShadow = true;
+        scene.add(daun);
+      }
+      buatTanaman(-13.8, 7.5);
+      buatTanaman(4.8, 8.2);
+      buatTanaman(13.5, -9.5);
+
+      const deskZones = {
+        rara:    { x: -8.6, z: -4.2, aisleX: -6.5, corridorZ: -1.6 },
+        riko:    { x: -4.2, z: -4.2, aisleX: -2.0, corridorZ: -1.6 },
+        putri:   { x: -8.6, z:  1.0, aisleX: -6.5, corridorZ:  3.4 },
+        indah:   { x: -4.2, z:  1.0, aisleX: -2.0, corridorZ:  3.4 },
+        bos_jem: { x:  9.2, z:  4.8, aisleX:  6.8, corridorZ:  0.0, inManagerRoom: true }
       };
-    }
 
-    buatWorkstationDanStaf('rara',    0x10b981, 0x1e1b18);
-    buatWorkstationDanStaf('riko',    0xf59e0b, 0x0f172a);
-    buatWorkstationDanStaf('putri',   0x6366f1, 0x111827);
-    buatWorkstationDanStaf('indah',   0xec4899, 0x451a03);
-    buatWorkstationDanStaf('bos_jem', 0xdc2626, 0x090d16);
+      const activitySpots = {
+        COFFEE: { x: 4.2, z: -8.0, label: '☕ Mengambil kopi di pantry...' },
+        TV_KPI: { x: -1.5, z: -9.2, label: '📈 Memantau statistik channel...' }
+      };
 
-    function sembunyikanProps(ag) {
-      ag.folderProp.visible = false;
-      ag.cupProp.visible = false;
-    }
+      function buatWorkstationDanStaf(id, shirtColor, hairColor) {
+        const zone = deskZones[id];
+        const deskGroup = new THREE.Group();
+        deskGroup.position.set(zone.x, 0, zone.z);
 
-    function arahkanKeTitik(ag, destX, destZ) {
-      const z = deskZones[ag.id];
-      const keluarPintuBos = z.inManagerRoom ? [{ x: 6.8, z: 4.8 }, { x: 6.8, z: -0.2 }] : [];
-      ag.waypoints = [
-        ...keluarPintuBos,
-        { x: z.aisleX, z: ag.group.position.z },
-        { x: z.aisleX, z: z.corridorZ },
-        { x: destX, z: z.corridorZ },
-        { x: destX, z: destZ }
-      ];
-    }
+        const top = new THREE.Mesh(
+          new THREE.BoxGeometry(2.4, 0.1, 1.2),
+          new THREE.MeshStandardMaterial({ color: zone.inManagerRoom ? 0x451a03 : 0x1e293b, roughness: 0.35 })
+        );
+        top.position.y = 0.82;
+        top.castShadow = true;
+        top.receiveShadow = true;
+        deskGroup.add(top);
 
-    function kembaliKeMeja(ag) {
-      const z = deskZones[ag.id];
-      const masukPintuBos = z.inManagerRoom ? [{ x: 6.8, z: -0.2 }, { x: 6.8, z: 4.8 }] : [];
-      ag.waypoints = [
-        { x: z.aisleX, z: z.corridorZ },
-        ...masukPintuBos,
-        { x: z.aisleX, z: ag.homeZ },
-        { x: ag.homeX, z: ag.homeZ }
-      ];
-    }
+        const legGeo = new THREE.BoxGeometry(0.08, 0.82, 0.08);
+        const legMat = new THREE.MeshStandardMaterial({ color: 0x090d16, metalness: 0.6 });
+        [[-1.1, -0.5], [1.1, -0.5], [-1.1, 0.5], [1.1, 0.5]].forEach(([lx, lz]) => {
+          const leg = new THREE.Mesh(legGeo, legMat);
+          leg.position.set(lx, 0.41, lz);
+          deskGroup.add(leg);
+        });
 
-    function picuEstafetKerja(id, statusBaru) {
-      const ag = agents3D[id];
-      if (!ag) return;
+        const screen = new THREE.Mesh(
+          new THREE.BoxGeometry(1.15, 0.62, 0.05),
+          new THREE.MeshStandardMaterial({ color: 0x020617, emissive: shirtColor, emissiveIntensity: 0.45 })
+        );
+        screen.position.set(0, 1.26, -0.28);
+        deskGroup.add(screen);
 
-      if (id === 'rara' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'WALKING';
-        ag.interactTimer = 3.5;
-        sembunyikanProps(ag);
-        ag.folderProp.visible = true;
-        arahkanKeTitik(ag, deskZones.riko.x, deskZones.riko.z + 1.25);
-        ag.localBubble = '📋 Mengantar hasil riset drama AI ke Riko...';
-      } else if (id === 'riko' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'WALKING';
-        ag.interactTimer = 3.5;
-        sembunyikanProps(ag);
-        ag.folderProp.visible = true;
-        arahkanKeTitik(ag, deskZones.putri.x, deskZones.putri.z + 1.25);
-        ag.localBubble = '🎬 Menyerahkan video HD & Sub Indo ke Putri...';
-      } else if (statusBaru === 'Working' && ag.mode !== 'AT_DESK' && ag.mode !== 'RETURNING') {
-        ag.mode = 'RETURNING';
-        sembunyikanProps(ag);
-        kembaliKeMeja(ag);
-        ag.localBubble = 'Kembali ke meja produksi...';
+        const keyboard = new THREE.Mesh(
+          new THREE.BoxGeometry(0.52, 0.025, 0.18),
+          new THREE.MeshStandardMaterial({ color: 0x334155 })
+        );
+        keyboard.position.set(-0.05, 0.88, 0.16);
+        deskGroup.add(keyboard);
+
+        const stand = new THREE.Mesh(
+          new THREE.BoxGeometry(0.12, 0.24, 0.12),
+          new THREE.MeshStandardMaterial({ color: 0x475569 })
+        );
+        stand.position.set(0, 0.96, -0.28);
+        deskGroup.add(stand);
+
+        const chairGroup = new THREE.Group();
+        chairGroup.position.set(0, 0, 0.72);
+        const seat = new THREE.Mesh(
+          new THREE.BoxGeometry(0.62, 0.1, 0.58),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b })
+        );
+        seat.position.y = 0.48;
+        chairGroup.add(seat);
+
+        const backrest = new THREE.Mesh(
+          new THREE.BoxGeometry(0.58, 0.68, 0.1),
+          new THREE.MeshStandardMaterial({ color: 0x334155 })
+        );
+        backrest.position.set(0, 0.84, 0.25);
+        chairGroup.add(backrest);
+
+        const pole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.05, 0.05, 0.48, 12),
+          new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.7 })
+        );
+        pole.position.y = 0.24;
+        chairGroup.add(pole);
+        deskGroup.add(chairGroup);
+
+        scene.add(deskGroup);
+
+        const charGroup = new THREE.Group();
+        const homeX = zone.x;
+        const homeZ = zone.z + 0.68;
+        charGroup.position.set(homeX, 0, homeZ);
+
+        const bodyPivot = new THREE.Group();
+        bodyPivot.position.y = 0.52;
+        charGroup.add(bodyPivot);
+
+        const torso = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.21, 0.24, 0.64, 18),
+          new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.55 })
+        );
+        torso.position.y = 0.34;
+        torso.castShadow = true;
+        bodyPivot.add(torso);
+
+        const headGroup = new THREE.Group();
+        headGroup.position.y = 0.84;
+        const head = new THREE.Mesh(
+          new THREE.SphereGeometry(0.21, 22, 22),
+          new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.55 })
+        );
+        head.castShadow = true;
+        headGroup.add(head);
+
+        const hair = new THREE.Mesh(
+          new THREE.SphereGeometry(0.225, 22, 18, 0, Math.PI * 2, 0, Math.PI * 0.58),
+          new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.8 })
+        );
+        hair.position.y = 0.03;
+        headGroup.add(hair);
+        bodyPivot.add(headGroup);
+
+        const armGeo = new THREE.CylinderGeometry(0.065, 0.055, 0.48, 12);
+        const armMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.6 });
+
+        const leftArmPivot = new THREE.Group();
+        leftArmPivot.position.set(-0.27, 0.58, 0);
+        const leftArm = new THREE.Mesh(armGeo, armMat);
+        leftArm.position.y = -0.2;
+        leftArmPivot.add(leftArm);
+        bodyPivot.add(leftArmPivot);
+
+        const rightArmPivot = new THREE.Group();
+        rightArmPivot.position.set(0.27, 0.58, 0);
+        const rightArm = new THREE.Mesh(armGeo, armMat);
+        rightArm.position.y = -0.2;
+        rightArmPivot.add(rightArm);
+        bodyPivot.add(rightArmPivot);
+
+        const legGeo = new THREE.CylinderGeometry(0.08, 0.07, 0.52, 12);
+        const legMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 });
+
+        const leftLegPivot = new THREE.Group();
+        leftLegPivot.position.set(-0.11, 0.52, 0);
+        const leftLeg = new THREE.Mesh(legGeo, legMat);
+        leftLeg.position.y = -0.26;
+        leftLegPivot.add(leftLeg);
+        charGroup.add(leftLegPivot);
+
+        const rightLegPivot = new THREE.Group();
+        rightLegPivot.position.set(0.11, 0.52, 0);
+        const rightLeg = new THREE.Mesh(legGeo, legMat);
+        rightLeg.position.y = -0.26;
+        rightLegPivot.add(rightLeg);
+        charGroup.add(rightLegPivot);
+
+        const folderProp = new THREE.Mesh(
+          new THREE.BoxGeometry(0.32, 0.04, 0.24),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.5 })
+        );
+        folderProp.position.set(0, -0.38, 0.16);
+        folderProp.visible = false;
+        rightArmPivot.add(folderProp);
+
+        const cupProp = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.06, 0.05, 0.12, 12),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc })
+        );
+        cupProp.position.set(0, -0.4, 0.08);
+        cupProp.visible = false;
+        rightArmPivot.add(cupProp);
+
+        scene.add(charGroup);
+
+        agents3D[id] = {
+          id,
+          group: charGroup,
+          bodyPivot,
+          headGroup,
+          leftArmPivot,
+          rightArmPivot,
+          leftLegPivot,
+          rightLegPivot,
+          chairGroup,
+          screen,
+          folderProp,
+          cupProp,
+          homeX,
+          homeZ,
+          mode: 'AT_DESK',
+          waypoints: [],
+          interactTimer: 0,
+          nextIdleActionTimer: 4 + Math.random() * 10,
+          prevServerStatus: 'Working',
+          serverBubble: '',
+          localBubble: '',
+          phaseOffset: Math.random() * Math.PI * 2
+        };
       }
-      ag.prevServerStatus = statusBaru;
-    }
 
-    function jalankanAktivitasKantorHidup(ag, dt) {
-      if (ag.mode !== 'AT_DESK') return;
-      ag.nextIdleActionTimer -= dt;
-      if (ag.nextIdleActionTimer > 0) return;
+      buatWorkstationDanStaf('rara',    0x10b981, 0x1e1b18);
+      buatWorkstationDanStaf('riko',    0xf59e0b, 0x0f172a);
+      buatWorkstationDanStaf('putri',   0x6366f1, 0x111827);
+      buatWorkstationDanStaf('indah',   0xec4899, 0x451a03);
+      buatWorkstationDanStaf('bos_jem', 0xdc2626, 0x090d16);
 
-      ag.nextIdleActionTimer = 18 + Math.random() * 22;
-
-      // Pilih aktivitas kantor alami (ambil kopi, cek server, diskusi rekan, atau inspeksi Bos Jem)
-      const acak = Math.random();
-      if (ag.id === 'bos_jem') {
-        const targetStaf = ['rara', 'riko', 'putri', 'indah'][Math.floor(Math.random() * 4)];
-        const tz = deskZones[targetStaf];
-        ag.mode = 'WALKING';
-        ag.interactTimer = 4.0;
-        arahkanKeTitik(ag, tz.x + 1.1, tz.z + 0.9);
-        ag.localBubble = `👔 Meninjau progres kerja ${targetStaf.toUpperCase()}...`;
-      } else if (acak < 0.45) {
-        const spot = activitySpots.COFFEE;
-        ag.mode = 'WALKING';
-        ag.interactTimer = 3.8;
-        sembunyikanProps(ag);
-        ag.cupProp.visible = true;
-        arahkanKeTitik(ag, spot.x + (Math.random() - 0.5), spot.z);
-        ag.localBubble = spot.label;
-      } else if (acak < 0.75) {
-        const spot = activitySpots.TV_KPI;
-        ag.mode = 'WALKING';
-        ag.interactTimer = 3.5;
-        arahkanKeTitik(ag, spot.x + (Math.random() - 0.5) * 1.4, spot.z);
-        ag.localBubble = spot.label;
-      } else {
-        const rekan = ag.id === 'rara' ? 'riko' : (ag.id === 'putri' ? 'indah' : 'rara');
-        const rz = deskZones[rekan];
-        ag.mode = 'WALKING';
-        ag.interactTimer = 3.5;
-        arahkanKeTitik(ag, rz.x + 1.15, rz.z + 0.75);
-        ag.localBubble = `💬 Koordinasi singkat dengan ${rekan.toUpperCase()}...`;
+      function sembunyikanProps(ag) {
+        ag.folderProp.visible = false;
+        ag.cupProp.visible = false;
       }
-    }
 
-    function lerpAngle(a, b, t) {
-      let diff = b - a;
-      while (diff < -Math.PI) diff += Math.PI * 2;
-      while (diff > Math.PI) diff -= Math.PI * 2;
-      return a + diff * t;
-    }
+      function arahkanKeTitik(ag, destX, destZ) {
+        const z = deskZones[ag.id];
+        const keluarPintuBos = z.inManagerRoom ? [{ x: 6.8, z: 4.8 }, { x: 6.8, z: -0.2 }] : [];
+        ag.waypoints = [
+          ...keluarPintuBos,
+          { x: z.aisleX, z: ag.group.position.z },
+          { x: z.aisleX, z: z.corridorZ },
+          { x: destX, z: z.corridorZ },
+          { x: destX, z: destZ }
+        ];
+      }
 
-    function updateLivingStudio(dt, nowSec) {
-      // Animasi LED Server & Layar TV
-      serverLeds.forEach((led, idx) => {
-        led.visible = Math.sin(nowSec * 6 + idx * 1.7) > -0.3;
-      });
-      wallTVScreen.material.emissiveIntensity = 0.48 + Math.sin(nowSec * 2.2) * 0.1;
+      function kembaliKeMeja(ag) {
+        const z = deskZones[ag.id];
+        const masukPintuBos = z.inManagerRoom ? [{ x: 6.8, z: -0.2 }, { x: 6.8, z: 4.8 }] : [];
+        ag.waypoints = [
+          { x: z.aisleX, z: z.corridorZ },
+          ...masukPintuBos,
+          { x: z.aisleX, z: ag.homeZ },
+          { x: ag.homeX, z: ag.homeZ }
+        ];
+      }
 
-      Object.values(agents3D).forEach((ag, idx) => {
-        jalankanAktivitasKantorHidup(ag, dt);
+      function jalankanAktivitasKantorHidup(ag, dt) {
+        if (ag.mode !== 'AT_DESK') return;
+        ag.nextIdleActionTimer -= dt;
+        if (ag.nextIdleActionTimer > 0) return;
 
-        if (ag.mode === 'WALKING' || ag.mode === 'RETURNING') {
-          if (ag.waypoints && ag.waypoints.length > 0) {
-            const wp = ag.waypoints[0];
-            const dx = wp.x - ag.group.position.x;
-            const dz = wp.z - ag.group.position.z;
-            const dist = Math.hypot(dx, dz);
+        ag.nextIdleActionTimer = 14 + Math.random() * 18;
+        const acak = Math.random();
 
-            if (dist < 0.1) {
-              ag.group.position.set(wp.x, 0, wp.z);
-              ag.waypoints.shift();
-              if (ag.waypoints.length === 0) {
-                if (ag.mode === 'WALKING') {
-                  ag.mode = 'INTERACTING';
-                } else {
-                  ag.mode = 'AT_DESK';
-                  ag.localBubble = '';
-                  sembunyikanProps(ag);
+        if (ag.id === 'bos_jem') {
+          const targetStaf = ['rara', 'riko', 'putri', 'indah'][Math.floor(Math.random() * 4)];
+          const tz = deskZones[targetStaf];
+          ag.mode = 'WALKING';
+          ag.interactTimer = 3.8;
+          arahkanKeTitik(ag, tz.x + 1.1, tz.z + 0.9);
+          ag.localBubble = `👔 Meninjau progres ${targetStaf.toUpperCase()}...`;
+        } else if (acak < 0.45) {
+          const spot = activitySpots.COFFEE;
+          ag.mode = 'WALKING';
+          ag.interactTimer = 3.5;
+          sembunyikanProps(ag);
+          ag.cupProp.visible = true;
+          arahkanKeTitik(ag, spot.x + (Math.random() - 0.5), spot.z);
+          ag.localBubble = spot.label;
+        } else if (acak < 0.75) {
+          const spot = activitySpots.TV_KPI;
+          ag.mode = 'WALKING';
+          ag.interactTimer = 3.2;
+          arahkanKeTitik(ag, spot.x + (Math.random() - 0.5) * 1.4, spot.z);
+          ag.localBubble = spot.label;
+        } else {
+          const rekan = ag.id === 'rara' ? 'riko' : (ag.id === 'putri' ? 'indah' : 'rara');
+          const rz = deskZones[rekan];
+          ag.mode = 'WALKING';
+          ag.interactTimer = 3.4;
+          arahkanKeTitik(ag, rz.x + 1.15, rz.z + 0.75);
+          ag.localBubble = `💬 Koordinasi singkat dengan ${rekan.toUpperCase()}...`;
+        }
+      }
+
+      function lerpAngle(a, b, t) {
+        let diff = b - a;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        return a + diff * t;
+      }
+
+      let lastFrameTime = performance.now();
+      function animate() {
+        requestAnimationFrame(animate);
+        const now = performance.now();
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+        const nowSec = now * 0.001;
+
+        // Interpolasi Kamera Halus
+        camYaw = lerpAngle(camYaw, desiredYaw, dt * 6);
+        camPitch += (desiredPitch - camPitch) * dt * 6;
+        camDist += (desiredDist - camDist) * dt * 6;
+        camTarget.lerp(desiredTarget, dt * 6);
+
+        camera.position.x = camTarget.x + camDist * Math.sin(camYaw) * Math.cos(camPitch);
+        camera.position.y = camTarget.y + camDist * Math.sin(camPitch);
+        camera.position.z = camTarget.z + camDist * Math.cos(camYaw) * Math.cos(camPitch);
+        camera.lookAt(camTarget);
+
+        // LED Server & TV Dinding Hidup
+        serverLeds.forEach((led, idx) => {
+          led.visible = Math.sin(nowSec * 6 + idx * 1.7) > -0.3;
+        });
+        wallTVScreen.material.emissiveIntensity = 0.48 + Math.sin(nowSec * 2.2) * 0.1;
+
+        // Update Staf 3D
+        Object.values(agents3D).forEach((ag, idx) => {
+          jalankanAktivitasKantorHidup(ag, dt);
+
+          if (ag.mode === 'WALKING' || ag.mode === 'RETURNING') {
+            if (ag.waypoints && ag.waypoints.length > 0) {
+              const wp = ag.waypoints[0];
+              const dx = wp.x - ag.group.position.x;
+              const dz = wp.z - ag.group.position.z;
+              const dist = Math.hypot(dx, dz);
+
+              if (dist < 0.1) {
+                ag.group.position.set(wp.x, 0, wp.z);
+                ag.waypoints.shift();
+                if (ag.waypoints.length === 0) {
+                  if (ag.mode === 'WALKING') {
+                    ag.mode = 'INTERACTING';
+                  } else {
+                    ag.mode = 'AT_DESK';
+                    ag.localBubble = '';
+                    sembunyikanProps(ag);
+                  }
                 }
+              } else {
+                const speed = 2.35 * dt;
+                ag.group.position.x += (dx / dist) * speed;
+                ag.group.position.z += (dz / dist) * speed;
+
+                const desiredYawBody = Math.atan2(dx, dz);
+                ag.group.rotation.y = lerpAngle(ag.group.rotation.y, desiredYawBody, Math.min(1, dt * 10));
+
+                const walkCycle = nowSec * 9.5 + ag.phaseOffset;
+                const swing = Math.sin(walkCycle) * 0.55;
+                ag.leftLegPivot.rotation.x = swing;
+                ag.rightLegPivot.rotation.x = -swing;
+                ag.leftArmPivot.rotation.x = ag.folderProp.visible ? -0.65 : -swing * 0.75;
+                ag.rightArmPivot.rotation.x = (ag.folderProp.visible || ag.cupProp.visible) ? -0.75 : swing * 0.75;
+                ag.group.position.y = Math.abs(Math.sin(walkCycle)) * 0.045;
+                ag.bodyPivot.position.y = 0.52;
+                ag.chairGroup.rotation.y = lerpAngle(ag.chairGroup.rotation.y, 0.35, dt * 4);
               }
+            }
+          } else if (ag.mode === 'INTERACTING') {
+            ag.interactTimer -= dt;
+            ag.group.position.y = 0;
+            ag.leftLegPivot.rotation.x = lerpAngle(ag.leftLegPivot.rotation.x, 0, dt * 8);
+            ag.rightLegPivot.rotation.x = lerpAngle(ag.rightLegPivot.rotation.x, 0, dt * 8);
+            ag.headGroup.rotation.y = Math.sin(nowSec * 3.2 + ag.phaseOffset) * 0.25;
+            ag.rightArmPivot.rotation.x = ag.cupProp.visible
+              ? -1.15 + Math.sin(nowSec * 2.5) * 0.25
+              : -0.45 + Math.sin(nowSec * 4.0) * 0.15;
+
+            if (ag.interactTimer <= 0) {
+              ag.mode = 'RETURNING';
+              ag.localBubble = 'Kembali ke meja kerja...';
+              kembaliKeMeja(ag);
+            }
+          } else {
+            ag.group.position.set(ag.homeX, 0, ag.homeZ);
+            ag.group.rotation.y = lerpAngle(ag.group.rotation.y, Math.PI, dt * 8);
+            ag.chairGroup.rotation.y = lerpAngle(ag.chairGroup.rotation.y, 0, dt * 6);
+
+            ag.bodyPivot.position.y = 0.44 + Math.sin(nowSec * 2.4 + ag.phaseOffset) * 0.012;
+            ag.leftLegPivot.rotation.x = lerpAngle(ag.leftLegPivot.rotation.x, -1.25, dt * 8);
+            ag.rightLegPivot.rotation.x = lerpAngle(ag.rightLegPivot.rotation.x, -1.25, dt * 8);
+
+            const isWorking = ag.prevServerStatus === 'Working' || ag.prevServerStatus === 'Monitoring';
+            if (isWorking) {
+              const typeSpeed = nowSec * 14 + ag.phaseOffset;
+              ag.leftArmPivot.rotation.x = -0.82 + Math.sin(typeSpeed) * 0.09;
+              ag.rightArmPivot.rotation.x = -0.82 + Math.cos(typeSpeed) * 0.09;
+              ag.headGroup.rotation.y = Math.sin(nowSec * 1.1 + ag.phaseOffset) * 0.16;
+              ag.screen.material.emissiveIntensity = 0.42 + Math.sin(nowSec * 5 + idx) * 0.08;
             } else {
-              const speed = 2.35 * dt;
-              ag.group.position.x += (dx / dist) * speed;
-              ag.group.position.z += (dz / dist) * speed;
-
-              // Rotasi tubuh mulus
-              const desiredYaw = Math.atan2(dx, dz);
-              ag.group.rotation.y = lerpAngle(ag.group.rotation.y, desiredYaw, Math.min(1, dt * 10));
-
-              // Siklus jalan alami (lengan & kaki berayun berlawanan, tubuh sedikit memantul)
-              const walkCycle = nowSec * 9.5 + ag.phaseOffset;
-              const swing = Math.sin(walkCycle) * 0.55;
-              ag.leftLegPivot.rotation.x = swing;
-              ag.rightLegPivot.rotation.x = -swing;
-              ag.leftArmPivot.rotation.x = ag.folderProp.visible ? -0.65 : -swing * 0.75;
-              ag.rightArmPivot.rotation.x = (ag.folderProp.visible || ag.cupProp.visible) ? -0.75 : swing * 0.75;
-              ag.group.position.y = Math.abs(Math.sin(walkCycle)) * 0.045;
-              ag.bodyPivot.position.y = 0.52;
-              ag.chairGroup.rotation.y = lerpAngle(ag.chairGroup.rotation.y, 0.35, dt * 4);
+              ag.leftArmPivot.rotation.x = lerpAngle(ag.leftArmPivot.rotation.x, -0.35, dt * 5);
+              ag.rightArmPivot.rotation.x = lerpAngle(ag.rightArmPivot.rotation.x, -0.35, dt * 5);
+              ag.headGroup.rotation.y = Math.sin(nowSec * 0.7 + ag.phaseOffset) * 0.28;
             }
           }
-        } else if (ag.mode === 'INTERACTING') {
-          // Berdiri mengobrol / menyerahkan dokumen / minum kopi
-          ag.interactTimer -= dt;
-          ag.group.position.y = 0;
-          ag.leftLegPivot.rotation.x = lerpAngle(ag.leftLegPivot.rotation.x, 0, dt * 8);
-          ag.rightLegPivot.rotation.x = lerpAngle(ag.rightLegPivot.rotation.x, 0, dt * 8);
-          ag.headGroup.rotation.y = Math.sin(nowSec * 3.2 + ag.phaseOffset) * 0.25;
-          ag.headGroup.rotation.x = Math.sin(nowSec * 4.5) * 0.08;
-          ag.rightArmPivot.rotation.x = ag.cupProp.visible
-            ? -1.15 + Math.sin(nowSec * 2.5) * 0.25
-            : -0.45 + Math.sin(nowSec * 4.0) * 0.15;
 
-          if (ag.interactTimer <= 0) {
-            ag.mode = 'RETURNING';
-            ag.localBubble = 'Kembali ke meja kerja...';
-            kembaliKeMeja(ag);
+          // Sinkronisasi Posisi Label HTML di atas Kepala Staf
+          const el = document.getElementById(`label-${ag.id}`);
+          if (el) {
+            const pos = ag.group.position.clone();
+            pos.y += ag.mode === 'AT_DESK' ? 1.85 : 1.98;
+            pos.project(camera);
+
+            if (pos.z > 1) {
+              el.style.opacity = '0';
+            } else {
+              el.style.opacity = '1';
+              el.style.left = `${(pos.x * 0.5 + 0.5) * container.clientWidth}px`;
+              el.style.top = `${(-pos.y * 0.5 + 0.5) * container.clientHeight}px`;
+              el.querySelector('.bubble').textContent = ag.localBubble || ag.serverBubble || 'Siaga bertugas...';
+            }
           }
-        } else {
-          // AT_DESK: Duduk bekerja halus (mengetik bergantian, bernapas, menoleh natural)
-          ag.group.position.set(ag.homeX, 0, ag.homeZ);
-          ag.group.rotation.y = lerpAngle(ag.group.rotation.y, Math.PI, dt * 8);
-          ag.chairGroup.rotation.y = lerpAngle(ag.chairGroup.rotation.y, 0, dt * 6);
+        });
 
-          // Posisi duduk (kaki menekuk ke depan bawah meja)
-          ag.bodyPivot.position.y = 0.44 + Math.sin(nowSec * 2.4 + ag.phaseOffset) * 0.012;
-          ag.leftLegPivot.rotation.x = lerpAngle(ag.leftLegPivot.rotation.x, -1.25, dt * 8);
-          ag.rightLegPivot.rotation.x = lerpAngle(ag.rightLegPivot.rotation.x, -1.25, dt * 8);
-
-          const isWorking = ag.prevServerStatus === 'Working' || ag.prevServerStatus === 'Monitoring';
-          if (isWorking) {
-            // Gerakan jari/lengan mengetik bergantian yang halus
-            const typeSpeed = nowSec * 14 + ag.phaseOffset;
-            ag.leftArmPivot.rotation.x = -0.82 + Math.sin(typeSpeed) * 0.09;
-            ag.rightArmPivot.rotation.x = -0.82 + Math.cos(typeSpeed) * 0.09;
-            ag.headGroup.rotation.y = Math.sin(nowSec * 1.1 + ag.phaseOffset) * 0.16;
-            ag.headGroup.rotation.x = 0.08 + Math.sin(nowSec * 2.1) * 0.03;
-            ag.screen.material.emissiveIntensity = 0.42 + Math.sin(nowSec * 5 + idx) * 0.08;
-          } else {
-            // Mode Standby santai di kursi
-            ag.leftArmPivot.rotation.x = lerpAngle(ag.leftArmPivot.rotation.x, -0.35, dt * 5);
-            ag.rightArmPivot.rotation.x = lerpAngle(ag.rightArmPivot.rotation.x, -0.35, dt * 5);
-            ag.headGroup.rotation.y = Math.sin(nowSec * 0.7 + ag.phaseOffset) * 0.28;
-            ag.headGroup.rotation.x = -0.04;
-          }
-        }
-      });
-    }
-
-    function updateLabels() {
-      const width = container.clientWidth;
-      const height = container.clientHeight;
-
-      Object.values(agents3D).forEach((ag) => {
-        const el = document.getElementById(`label-${ag.id}`);
-        if (!el) return;
-
-        const pos = ag.group.position.clone();
-        pos.y += ag.mode === 'AT_DESK' ? 1.85 : 1.98;
-        pos.project(camera);
-
-        if (pos.z > 1) {
-          el.style.opacity = '0';
-          return;
-        }
-        el.style.opacity = '1';
-        const x = (pos.x * 0.5 + 0.5) * width;
-        const y = (-pos.y * 0.5 + 0.5) * height;
-        el.style.left = `${x}px`;
-        el.style.top = `${y}px`;
-
-        const bubbleEl = el.querySelector('.bubble');
-        bubbleEl.textContent = ag.localBubble || ag.serverBubble || 'Siaga bertugas...';
-      });
-    }
-
-    let lastFrameTime = performance.now();
-    function animate() {
-      requestAnimationFrame(animate);
-      const now = performance.now();
-      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
-      lastFrameTime = now;
-      const nowSec = now * 0.001;
-
-      if (targetCamPos && targetLookAt) {
-        camera.position.lerp(targetCamPos, dt * 4.5);
-        controls.target.lerp(targetLookAt, dt * 4.5);
-        if (camera.position.distanceTo(targetCamPos) < 0.08) {
-          targetCamPos = null;
-          targetLookAt = null;
-        }
+        renderer.render(scene, camera);
       }
+      animate();
 
-      controls.update();
-      updateLivingStudio(dt, nowSec);
-      updateLabels();
-      renderer.render(scene, camera);
+      window.addEventListener('resize', () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
     }
-    animate();
 
-    window.addEventListener('resize', () => {
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    });
+    try {
+      init3DStudio();
+    } catch (err3D) {
+      console.error('Error 3D Studio:', err3D);
+    }
 
     // =========================================================
-    // SINKRONISASI DATA LIVE DARI status_kantor.json
+    // 4. SINKRONISASI DATA LIVE DARI status_kantor.json
     // =========================================================
     async function syncState() {
       try {
@@ -952,7 +960,7 @@
 
           if (agents3D[id]) {
             agents3D[id].serverBubble = info.bubble || '';
-            picuEstafetKerja(id, info.status);
+            agents3D[id].prevServerStatus = info.status;
           }
 
           const card = document.createElement('div');
