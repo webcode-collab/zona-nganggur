@@ -18,9 +18,15 @@ on:
 permissions:
   contents: write
 
+# Mencegah jadwal cron baru bertabrakan jika shift sebelumnya sedang mengunduh/mengunggah video 3 jam
+concurrency:
+  group: shift-kantor-ai
+  cancel-in-progress: false
+
 jobs:
   run-office-shift:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Ambil Kode Kantor
         uses: actions/checkout@v4
