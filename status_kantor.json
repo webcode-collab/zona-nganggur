@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-11-30 08:23:31 WIB",
+  "last_updated": "2026-11-30 08:23:45 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -82,6 +82,14 @@
     "youtube_url": "https://www.youtube.com/watch?v=ZQvAA6Fy7Z4"
   },
   "logs": [
+    "[08:23:45 WIB] Raka mengunduh kualitas HD >=720p untuk 'Deux entreprises ont désormais un an pou...'",
+    "[08:23:44 WIB] Raka mengaudit HD >=720p kandidat #4 (1.2 mnt): 'Deux entreprises ont désormais un an pou...'",
+    "[08:23:44 WIB] Kandidat #3 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 272p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:23:43 WIB] Raka mengaudit HD >=720p kandidat #3 (0.6 mnt): 'ECTLS - Pourquoi les pupilles des chats ...'",
+    "[08:23:43 WIB] Kandidat #2 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:23:38 WIB] Raka mengaudit HD >=720p kandidat #2 (2.4 mnt): 'The Best AI Short Film You'll See Today ...'",
+    "[08:23:38 WIB] Kandidat #1 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 360p (Wajib HD >= 720p)), lanjut berikutnya...",
+    "[08:23:33 WIB] Raka mengaudit HD >=720p kandidat #1 (2.1 mnt): 'That's AI (2026) - Short Film...'",
     "[08:23:31 WIB] Nara mengunci 13 kandidat baru & menyerahkan ke Raka.",
     "[08:23:24 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #6: '短剧 霸总'...",
     "[08:23:21 WIB] Nara mencari kandidat HD >=720p (SHORTS (<3 mnt)) #5: 'ai short drama realistic'...",
@@ -108,15 +116,7 @@
     "[08:16:14 WIB] Raka mengaudit HD >=720p kandidat #12 (2.6 mnt): 'Syok Tak Karuan, Eva Manurung Pingsan da...'",
     "[08:16:14 WIB] Kandidat #11 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
     "[08:16:14 WIB] Raka mengaudit HD >=720p kandidat #11 (1.8 mnt): 'Masih Bocil, Ameena Putri Aurel Hermansy...'",
-    "[08:16:14 WIB] Kandidat #10 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:13 WIB] Raka mengaudit HD >=720p kandidat #10 (2.5 mnt): 'Bayari Pernikahan dan Bulan Madu Karyawa...'",
-    "[08:16:13 WIB] Kandidat #9 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:12 WIB] Raka mengaudit HD >=720p kandidat #9 (2.4 mnt): 'Soraya Rasyid Sebut Tamara Tyasmara Butu...'",
-    "[08:16:12 WIB] Kandidat #8 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:11 WIB] Raka mengaudit HD >=720p kandidat #8 (2.1 mnt): 'Serasa Nenteng Toyota Avanza, Potret Nia...'",
-    "[08:16:11 WIB] Kandidat #7 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya...",
-    "[08:16:10 WIB] Raka mengaudit HD >=720p kandidat #7 (1.9 mnt): 'Anak Putuskan Lepas Hijab, Atalia Prarat...'",
-    "[08:16:10 WIB] Kandidat #6 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya..."
+    "[08:16:14 WIB] Kandidat #10 dilewati (Ditolak audit Raka: Resolusi maksimal hanya 288p (Wajib HD >= 720p)), lanjut berikutnya..."
   ],
   "crew": {
     "nara": {
@@ -131,7 +131,7 @@
       "role": "Cloud Acquisition & Sub ID",
       "division": "Produksi Media",
       "status": "Working",
-      "bubble": "Siap audit HD >=720p & sub Indo (Shorts 0/1)"
+      "bubble": "Mengunduh HD >=720p kandidat #4 & Sub Indo..."
     },
     "sari": {
       "name": "Sari",
