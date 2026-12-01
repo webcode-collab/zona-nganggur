@@ -468,9 +468,6 @@
     setInterval(updateJamWIB, 1000);
     updateJamWIB();
 
-    // =========================================================================
-    // THREE.JS — LANTAI 2 STUDIO (SUASANA LANTAI 1 + LUBANG TANGGA NYATA)
-    // =========================================================================
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x070b14);
@@ -894,8 +891,8 @@
     function cegahTembusRintangan(pos) {
       for (const box of obstacleBoxes) {
         if (pos.x > box.minX && pos.x < box.maxX && pos.z > box.minZ && pos.z < box.maxZ) {
-          const dLeft = Math.abs(pos.x - box.minX), dRight = Math.abs(box.maxX - pos.x);
-          const dBack = Math.abs(pos.z - box.minZ), dFront = Math.abs(box.maxZ - pos.z);
+          const dLeft = Math.abs(pos.x - box.minX), dRight = Math.abs(pos.x - box.maxX);
+          const dBack = Math.abs(pos.z - box.minZ), dFront = Math.abs(pos.z - box.maxZ);
           const minD = Math.min(dLeft, dRight, dBack, dFront);
           if (minD === dBack) pos.z = box.minZ - 0.10;
           else if (minD === dFront) pos.z = box.maxZ + 0.10;
