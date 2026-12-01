@@ -1,14 +1,14 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-01 12:14:58 WIB",
+  "last_updated": "2026-12-02 06:14:53 WIB",
   "active_work": 0,
-  "need_backup_link": false,
+  "need_backup_link": true,
   "made_for_kids": false,
   "deleted_judol_count": 0,
   "daily_quota": {
-    "date": "2026-12-01",
-    "long_count": 2,
-    "shorts_count": 1
+    "date": "2026-12-02",
+    "long_count": 0,
+    "shorts_count": 0
   },
   "watchlist": [
     {
@@ -47,6 +47,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=O5D14sajA2w"
   },
   "logs": [
+    "[06:14:53 WIB] Belum ditemukan kandidat baru. Menunggu link cadangan di antrean_kids.json.",
+    "[06:14:50 WIB] Memulai shift produksi Lantai 2 (Shorts)...",
+    "[06:14:50 WIB] Indah (Lt.2): Menghapus 0 spam judol & membalas 1 komentar penonton.",
     "[12:14:57 WIB] SUKSES TAYANG LT.2: Momen Seru & Lucu! #Shorts Konten Pilihan Antrean Lantai 2 (https://www.youtube.com/watch?v=O5D14sajA2w)",
     "[12:14:52 WIB] Nana mengambil link cadangan Lantai 2: https://www.facebook.com/share/v/1CVAMvgjJD/",
     "[12:14:52 WIB] Memulai shift produksi Lantai 2 (Shorts)...",
@@ -93,7 +96,7 @@
       "role": "23H Community & Anti-Judol Moderator",
       "division": "Hapus Judol & Balas Komen (1-5 mnt)",
       "status": "Working",
-      "bubble": "Siaga 23 jam • Komentar Lt.2 bersih"
+      "bubble": "Sapu 0 judol • Balas 1 komen"
     },
     "bos_jem": {
       "name": "Bos Jem",
