@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-01 19:42:59 WIB",
+  "last_updated": "2026-12-01 19:47:04 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -42,6 +42,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=qwKGEZLD0EE"
   },
   "logs": [
+    "[19:47:04 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
+    "[19:43:12 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
+    "[19:43:02 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[19:43:02 WIB] Riko memproses link cadangan Facebook: '261K views · 3.2K reactions | memegang kekaya...'",
     "[19:42:59 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
     "[19:42:59 WIB] Kandidat #1 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[19:42:53 WIB] Riko menganalisis hak cipta kandidat #1 (2.4 mnt): 'AI-generated 'micro-dramas' on Chinese s...'",
@@ -72,11 +76,7 @@
     "[13:00:45 WIB] Kandidat #14 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[13:00:42 WIB] Riko menganalisis hak cipta kandidat #14 (36.8 mnt): '✨🚀【短劇全集】《一碗水饺的分量》#AI短剧 #最新短劇全集 #短劇全集 #短劇...'",
     "[13:00:42 WIB] Kandidat #13 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:38 WIB] Riko menganalisis hak cipta kandidat #13 (52.8 mnt): '🎬【AI 真人短劇全集】母親被冤枉二十年，兒子終於替她討回公道！一份親子鑑定，揭...'",
-    "[13:00:38 WIB] Kandidat #12 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:35 WIB] Riko menganalisis hak cipta kandidat #12 (1 jam 27 mnt): '【AI漫剧全集】除夕被岳父赶下桌他撤走三万八宴席全家慌了！《除夕夜被岳父赶下桌，...'",
-    "[13:00:35 WIB] Kandidat #11 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:29 WIB] Riko menganalisis hak cipta kandidat #11 (1 jam 32 mnt): '【全集短劇】工地搬磚的窮小子竟是數學天才！高考落榜後，我被名校破格錄取，卻遭全班...'"
+    "[13:00:38 WIB] Riko menganalisis hak cipta kandidat #13 (52.8 mnt): '🎬【AI 真人短劇全集】母親被冤枉二十年，兒子終於替她討回公道！一份親子鑑定，揭...'"
   ],
   "crew": {
     "rara": {
@@ -91,7 +91,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #1..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
