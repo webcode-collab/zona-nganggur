@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-01 19:47:50 WIB",
-  "active_work": 1,
+  "last_updated": "2026-12-01 19:47:52 WIB",
+  "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -43,6 +43,7 @@
     "youtube_url": "https://www.youtube.com/shorts/G8KrbTzyHe8"
   },
   "logs": [
+    "[19:47:52 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[19:47:45 WIB] Putri sukses memposting YouTube Shorts (<3 menit) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/shorts/G8KrbTzyHe8 [Aman & Publik]",
     "[19:47:07 WIB] Putri mengunggah dengan SEO optimal: '261K views · 3.2K reactions | memegang kekayaan da...'",
     "[19:47:04 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
@@ -76,30 +77,29 @@
     "[13:00:49 WIB] Riko menganalisis hak cipta kandidat #16 (1 jam 17 mnt): '【AI漫剧全集】婚礼被锁后备箱新郎三次挂电话她报警让婆家付出代价！《被关进后备箱...'",
     "[13:00:49 WIB] Kandidat #15 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[13:00:45 WIB] Riko menganalisis hak cipta kandidat #15 (2 jam 5 mnt): '【AI漫剧全集】凶脸新生吓哭校花她竟是相识多年的网友！《长得太凶，吓哭校花成老婆...'",
-    "[13:00:45 WIB] Kandidat #14 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:42 WIB] Riko menganalisis hak cipta kandidat #14 (36.8 mnt): '✨🚀【短劇全集】《一碗水饺的分量》#AI短剧 #最新短劇全集 #短劇全集 #短劇...'"
+    "[13:00:45 WIB] Kandidat #14 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
       "name": "Rara",
       "role": "AI Drama China & Barat Analyst",
       "division": "Riset & Analisis Tren YouTube",
-      "status": "Working",
-      "bubble": "Menyerahkan 1 kandidat hasil analisis ke Riko"
+      "status": "Standby",
+      "bubble": "Riset harian 1/1 Panjang & 1/1 Shorts tuntas!"
     },
     "riko": {
       "name": "Riko",
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
-      "status": "Working",
-      "bubble": "Mengunduh video HD & Sub Indo..."
+      "status": "Standby",
+      "bubble": "Unduhan & audit hak cipta hari ini selesai"
     },
     "putri": {
       "name": "Putri",
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
-      "status": "Working",
-      "bubble": "Meracik SEO & mengunggah ke YouTube..."
+      "status": "Standby",
+      "bubble": "Publikasi SEO hari ini terpenuhi (1/1 & 1/1)"
     },
     "indah": {
       "name": "Indah",
@@ -113,7 +113,7 @@
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi wajib: YouTube Shorts (<3 menit)"
+      "bubble": "Kuota Hari Ini Selesai: Panjang 1/1 • Shorts 1/1"
     }
   },
   "published_history": [
