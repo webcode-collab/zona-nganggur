@@ -111,7 +111,7 @@
       padding: 6px 9px; border-radius: 6px; font-size: 11px; outline: none; resize: vertical; min-height: 46px;
     }
     .backup-textarea:focus { border-color: #38bdf8; }
-    .upload-status-msg { font-size: 10.5px; margin-top: 5px; color: #38bdf8; min-height: 14px; }
+    .upload-status-msg { font-size: 10.5px; margin-top: 5px; color: #38bdf8; min-height: 14px; line-height: 1.35; }
     .backup-queue-list { margin-top: 6px; font-size: 11px; color: #94a3b8; max-height: 75px; overflow-y: auto; }
     .backup-q-item { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px dashed #2d333b; gap: 6px; }
     .backup-q-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #38bdf8; }
@@ -197,6 +197,9 @@
         <input type="text" id="song-title-input" class="backup-input" style="width:100%; margin-top:6px;" placeholder="Judul lagu (opsional, otomatis dari nama file)..." />
         <textarea id="song-lyrics-input" class="backup-textarea" placeholder="Tempel lirik lagu per bait di sini (opsional)..."></textarea>
         <div class="upload-status-msg" id="song-upload-status">Siap menerima file lagu baru.</div>
+        <div class="upload-status-msg" id="song-storyboard-summary" style="color:#a5f3fc; margin-top:4px;">
+          Storyboard Nana: Menunggu lagu baru di Lantai 2.
+        </div>
         <div class="backup-queue-list" id="song-queue-list">Memuat antrean lagu...</div>
       </div>
 
@@ -1351,6 +1354,18 @@
         const adaLaguAktif = Boolean(state.active_song_job);
         const kuotaBelumTuntas = state.daily_quota ? ((state.daily_quota.long_count || 0) < 1 || (state.daily_quota.shorts_count || 0) < 1) : true;
         globalProjectBusy = ((state.active_work === 1) || adaLaguAktif || kuotaBelumTuntas) && isOfficeOpenNow;
+
+        const sbBox = document.getElementById('song-storyboard-summary');
+        if (sbBox) {
+          if (state.latest_storyboard && state.latest_storyboard.title) {
+            const sb = state.latest_storyboard;
+            sbBox.innerText = `🎬 Storyboard "${sb.title}": ${sb.duration_sec}s • ${sb.segment_count} segmen • ${sb.hook_count} hook medsos`;
+          } else if (state.active_song_job) {
+            sbBox.innerText = `🎵 Lagu aktif: ${state.active_song_job.title} — Nana sedang menyiapkan storyboard...`;
+          } else {
+            sbBox.innerText = 'Storyboard Nana: Menunggu lagu baru di Lantai 2.';
+          }
+        }
 
         const backupBox = document.getElementById('backup-box');
         const backupHint = document.getElementById('backup-hint');
