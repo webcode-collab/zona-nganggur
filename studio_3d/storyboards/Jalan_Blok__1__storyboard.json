@@ -1,0 +1,330 @@
+{
+  "song_title": "Jalan Blok 1 ",
+  "filename": "Jalan_Blok__1_.mp3",
+  "filepath": "/home/runner/work/zona-nganggur/zona-nganggur/studio_3d/inbox_lagu/Jalan_Blok__1_.mp3",
+  "audio_duration_sec": 233.6,
+  "world_style": "minecraft_wide_world",
+  "platforms": [
+    "youtube",
+    "shorts",
+    "tiktok",
+    "reels"
+  ],
+  "segments": [
+    {
+      "index": 0,
+      "section": "Intro",
+      "start": 0.0,
+      "end": 13.88,
+      "zone": "forest_path",
+      "camera": "crane_reveal",
+      "rimba_pos": [
+        -14.0,
+        0.0,
+        6.8
+      ],
+      "rimba_target": [
+        -9.5,
+        0.0,
+        5.2
+      ],
+      "kiko_pos": [
+        -12.8,
+        0.0,
+        7.4
+      ],
+      "kiko_target": [
+        -8.4,
+        0.0,
+        5.8
+      ],
+      "rimba_action": "walk_energetic",
+      "kiko_action": "bound_playful",
+      "emotion": "curious",
+      "lyrics": [
+        "Tap, tap, tap! Ayo melangkah! Rimba dan Kiko siap!",
+        "Satu langkah ke depan, blok hijau di bawah kaki"
+      ],
+      "subtitle": "Tap, tap, tap! Ayo melangkah! Rimba dan Kiko siap! ♪ Satu langkah ke depan, blok hijau di bawah kaki"
+    },
+    {
+      "index": 1,
+      "section": "Verse 1",
+      "start": 13.88,
+      "end": 46.26,
+      "zone": "forest_path",
+      "camera": "follow_walk",
+      "rimba_pos": [
+        -9.5,
+        0.0,
+        5.2
+      ],
+      "rimba_target": [
+        -3.0,
+        0.0,
+        3.1
+      ],
+      "kiko_pos": [
+        -8.4,
+        0.0,
+        5.8
+      ],
+      "kiko_target": [
+        -2.0,
+        0.0,
+        3.7
+      ],
+      "rimba_action": "walk_energetic",
+      "kiko_action": "bound_playful",
+      "emotion": "joyful",
+      "lyrics": [
+        "Dua langkah ke depan, matahari berseri",
+        "Tap, tap, tap di jalan blok! Kiko lompat, Rimba melangkah!"
+      ],
+      "subtitle": "Dua langkah ke depan, matahari berseri ♪ Tap, tap, tap di jalan blok! Kiko lompat, Rimba melangkah!"
+    },
+    {
+      "index": 2,
+      "section": "Pre-Chorus",
+      "start": 46.26,
+      "end": 71.7,
+      "zone": "river_bridge",
+      "camera": "over_shoulder_track",
+      "rimba_pos": [
+        -3.0,
+        0.0,
+        3.1
+      ],
+      "rimba_target": [
+        2.2,
+        0.0,
+        1.4
+      ],
+      "kiko_pos": [
+        -2.0,
+        0.0,
+        3.7
+      ],
+      "kiko_target": [
+        3.0,
+        0.0,
+        1.9
+      ],
+      "rimba_action": "stride_point",
+      "kiko_action": "trot_eager",
+      "emotion": "determined",
+      "lyrics": [
+        "Hati senang, tidak takut lagi, bersama sahabat setiap hari!",
+        "Ada batu di pinggir kali, lompat-lompat jangan jatuh"
+      ],
+      "subtitle": "Hati senang, tidak takut lagi, bersama sahabat setiap hari! ♪ Ada batu di pinggir kali, lompat-lompat jangan jatuh"
+    },
+    {
+      "index": 3,
+      "section": "Chorus 1",
+      "start": 71.7,
+      "end": 113.33,
+      "zone": "river_bridge",
+      "camera": "dynamic_arc",
+      "rimba_pos": [
+        2.2,
+        0.0,
+        1.4
+      ],
+      "rimba_target": [
+        8.2,
+        0.0,
+        -0.8
+      ],
+      "kiko_pos": [
+        3.0,
+        0.0,
+        1.9
+      ],
+      "kiko_target": [
+        9.1,
+        0.0,
+        -0.3
+      ],
+      "rimba_action": "dance_march",
+      "kiko_action": "spin_leap",
+      "emotion": "joyful",
+      "lyrics": [
+        "Jembatan kayu di depan mata, ayo kita lalui pelan",
+        "Pelan-pelan dengarkan bunyinya, gema di lembah cahaya"
+      ],
+      "subtitle": "Jembatan kayu di depan mata, ayo kita lalui pelan ♪ Pelan-pelan dengarkan bunyinya, gema di lembah cahaya"
+    },
+    {
+      "index": 4,
+      "section": "Verse 2",
+      "start": 113.33,
+      "end": 148.02,
+      "zone": "highland_bluff",
+      "camera": "low_hero_angle",
+      "rimba_pos": [
+        8.2,
+        0.0,
+        -0.8
+      ],
+      "rimba_target": [
+        14.5,
+        0.0,
+        -3.2
+      ],
+      "kiko_pos": [
+        9.1,
+        0.0,
+        -0.3
+      ],
+      "kiko_target": [
+        15.4,
+        0.0,
+        -2.7
+      ],
+      "rimba_action": "walk_energetic",
+      "kiko_action": "bound_playful",
+      "emotion": "curious",
+      "lyrics": [
+        "Susun bloknya satu per satu, bersama pasti bisa!",
+        "Tap, tap, tap di jalan blok! Rimba dan Kiko sahabat sejati!"
+      ],
+      "subtitle": "Susun bloknya satu per satu, bersama pasti bisa! ♪ Tap, tap, tap di jalan blok! Rimba dan Kiko sahabat sejati!"
+    },
+    {
+      "index": 5,
+      "section": "Bridge",
+      "start": 148.02,
+      "end": 175.77,
+      "zone": "glowing_clearing",
+      "camera": "over_shoulder_track",
+      "rimba_pos": [
+        14.5,
+        0.0,
+        -3.2
+      ],
+      "rimba_target": [
+        19.5,
+        0.0,
+        -5.2
+      ],
+      "kiko_pos": [
+        15.4,
+        0.0,
+        -2.7
+      ],
+      "kiko_target": [
+        20.4,
+        0.0,
+        -4.7
+      ],
+      "rimba_action": "look_around_alert",
+      "kiko_action": "startled_hop",
+      "emotion": "surprised",
+      "lyrics": [
+        "Tap, tap, tap! Ayo melangkah! Rimba dan Kiko siap!",
+        "Satu langkah ke depan, blok hijau di bawah kaki"
+      ],
+      "subtitle": "Tap, tap, tap! Ayo melangkah! Rimba dan Kiko siap! ♪ Satu langkah ke depan, blok hijau di bawah kaki"
+    },
+    {
+      "index": 6,
+      "section": "Chorus 2",
+      "start": 175.77,
+      "end": 215.09,
+      "zone": "glowing_clearing",
+      "camera": "dynamic_arc",
+      "rimba_pos": [
+        19.5,
+        0.0,
+        -5.2
+      ],
+      "rimba_target": [
+        26.0,
+        0.0,
+        -7.8
+      ],
+      "kiko_pos": [
+        20.4,
+        0.0,
+        -4.7
+      ],
+      "kiko_target": [
+        26.9,
+        0.0,
+        -7.2
+      ],
+      "rimba_action": "dance_march",
+      "kiko_action": "spin_leap",
+      "emotion": "joyful",
+      "lyrics": [
+        "Dua langkah ke depan, matahari berseri",
+        "Tap, tap, tap di jalan blok! Kiko lompat, Rimba melangkah!"
+      ],
+      "subtitle": "Dua langkah ke depan, matahari berseri ♪ Tap, tap, tap di jalan blok! Kiko lompat, Rimba melangkah!"
+    },
+    {
+      "index": 7,
+      "section": "Outro",
+      "start": 215.09,
+      "end": 233.6,
+      "zone": "sunny_meadow",
+      "camera": "crane_reveal",
+      "rimba_pos": [
+        26.0,
+        0.0,
+        -7.8
+      ],
+      "rimba_target": [
+        30.5,
+        0.0,
+        -9.5
+      ],
+      "kiko_pos": [
+        26.9,
+        0.0,
+        -7.2
+      ],
+      "kiko_target": [
+        31.4,
+        0.0,
+        -8.9
+      ],
+      "rimba_action": "walk_energetic",
+      "kiko_action": "bound_playful",
+      "emotion": "joyful",
+      "lyrics": [
+        "Hati senang, tidak takut lagi, bersama sahabat setiap hari!",
+        "Ada batu di pinggir kali, lompat-lompat jangan jatuh"
+      ],
+      "subtitle": "Hati senang, tidak takut lagi, bersama sahabat setiap hari! ♪ Ada batu di pinggir kali, lompat-lompat jangan jatuh"
+    }
+  ],
+  "social_hooks": [
+    {
+      "label": "Hook 1 (Chorus 1)",
+      "start": 71.7,
+      "end": 106.7,
+      "duration": 35.0,
+      "zone": "river_bridge",
+      "caption": "Jalan Blok 1  — Jembatan kayu di depan mata, ayo kita lalui pelan ♪ Pelan-pelan dengarkan bunyinya, gema di lembah cahaya #RimbaKiko #DuniaBlok #LaguAnak"
+    },
+    {
+      "label": "Hook 2 (Bridge)",
+      "start": 148.02,
+      "end": 175.77,
+      "duration": 27.75,
+      "zone": "glowing_clearing",
+      "caption": "Jalan Blok 1  — Tap, tap, tap! Ayo melangkah! Rimba dan Kiko siap! ♪ Satu langkah ke depan, blok hijau di bawah kaki #RimbaKiko #DuniaBlok #LaguAnak"
+    },
+    {
+      "label": "Hook 3 (Chorus 2)",
+      "start": 175.77,
+      "end": 210.77,
+      "duration": 35.0,
+      "zone": "glowing_clearing",
+      "caption": "Jalan Blok 1  — Dua langkah ke depan, matahari berseri ♪ Tap, tap, tap di jalan blok! Kiko lompat, Rimba melangkah! #RimbaKiko #DuniaBlok #LaguAnak"
+    }
+  ],
+  "created_at": "2026-12-01 11:46:47 WIB"
+}
