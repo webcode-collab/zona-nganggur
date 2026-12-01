@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-01 19:42:51 WIB",
+  "last_updated": "2026-12-01 19:42:59 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -42,6 +42,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=qwKGEZLD0EE"
   },
   "logs": [
+    "[19:42:59 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
+    "[19:42:59 WIB] Kandidat #1 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
+    "[19:42:53 WIB] Riko menganalisis hak cipta kandidat #1 (2.4 mnt): 'AI-generated 'micro-dramas' on Chinese s...'",
     "[19:42:51 WIB] Rara selesai menganalisis 1 drama AI & menyerahkan ke Riko.",
     "[19:42:48 WIB] Rara menganalisis tren YouTube (SHORTS (<3 mnt)) #6: 'AI短剧 霸总'...",
     "[19:42:45 WIB] Rara menganalisis tren YouTube (SHORTS (<3 mnt)) #5: 'short drama vertical ai'...",
@@ -73,10 +76,7 @@
     "[13:00:38 WIB] Kandidat #12 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[13:00:35 WIB] Riko menganalisis hak cipta kandidat #12 (1 jam 27 mnt): '【AI漫剧全集】除夕被岳父赶下桌他撤走三万八宴席全家慌了！《除夕夜被岳父赶下桌，...'",
     "[13:00:35 WIB] Kandidat #11 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:29 WIB] Riko menganalisis hak cipta kandidat #11 (1 jam 32 mnt): '【全集短劇】工地搬磚的窮小子竟是數學天才！高考落榜後，我被名校破格錄取，卻遭全班...'",
-    "[13:00:29 WIB] Kandidat #10 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:26 WIB] Riko menganalisis hak cipta kandidat #10 (54.1 mnt): '【全集】💕1985年，我嫁給傻子，才知道他為我傻了十年！...'",
-    "[13:00:26 WIB] Kandidat #9 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[13:00:29 WIB] Riko menganalisis hak cipta kandidat #11 (1 jam 32 mnt): '【全集短劇】工地搬磚的窮小子竟是數學天才！高考落榜後，我被名校破格錄取，卻遭全班...'"
   ],
   "crew": {
     "rara": {
@@ -91,7 +91,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Siap audit hak cipta & unduh video (Shorts 0/1)"
+      "bubble": "Analisis hak cipta & HD kandidat #1..."
     },
     "putri": {
       "name": "Putri",
