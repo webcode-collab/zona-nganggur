@@ -106,6 +106,12 @@
       padding: 6px 9px; border-radius: 6px; font-size: 11px; outline: none; min-width: 0;
     }
     .backup-input:focus { border-color: #38bdf8; }
+    .backup-textarea {
+      width: 100%; margin-top: 6px; background: #0d1117; border: 1px solid #30363d; color: #f8fafc;
+      padding: 6px 9px; border-radius: 6px; font-size: 11px; outline: none; resize: vertical; min-height: 46px;
+    }
+    .backup-textarea:focus { border-color: #38bdf8; }
+    .upload-status-msg { font-size: 10.5px; margin-top: 5px; color: #38bdf8; min-height: 14px; }
     .backup-queue-list { margin-top: 6px; font-size: 11px; color: #94a3b8; max-height: 75px; overflow-y: auto; }
     .backup-q-item { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px dashed #2d333b; gap: 6px; }
     .backup-q-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #38bdf8; }
@@ -132,7 +138,7 @@
 
   <div class="topbar">
     <div class="badges">
-      <span class="brand-title">🌟 <strong>LT. 2 — ZONA ANAK (RAMAH ANAK & KELUARGA)</strong></span>
+      <span class="brand-title">🌟 <strong>LT. 2 — ZONA ANAK & KLIP BLOK</strong></span>
       <a href="./index.html" class="floor-switch-btn" title="Turun ke Gedung Lantai 1: Drama AI">🔽 Turun ke Lt. 1 (Drama AI)</a>
       <span class="badge green" id="crew-active">SHIFT 23 JAM</span>
       <span class="badge" id="quota-badge">🎯 Panjang 0/1 • Shorts 0/1</span>
@@ -164,8 +170,7 @@
 
       <div class="command-box">
         <div class="cloud-info">
-          🌟 <strong>Lantai 2 (Zona Anak & Keluarga): Not Made for Kids • Komentar & Monetisasi Aktif Penuh</strong><br/>
-          Nana (Riset Konten) ➔ Bimo (HD >=720p) ➔ Dina (SEO) ➔ Indah (Anti-Judol & Balas Komen 1–5 Mnt) ➔ Bos Jem
+          🌟 <strong>Lantai 2 (Multi-Platform Klip Dunia Blok): Upload Lagu ➔ Nana (Storyboard) ➔ Bimo (3D Blok) ➔ Dina (YouTube & Medsos) ➔ Indah</strong>
         </div>
         <div class="command-actions">
           <button onclick="mulaiKerja()">🚀 Shift Lt. 2</button>
@@ -174,12 +179,29 @@
     </div>
 
     <div class="right-panel">
-      <div class="panel-title">Tim Lantai 2 — Zona Anak & Moderasi</div>
+      <div class="panel-title">Tim Lantai 2 — Klip Blok & Moderasi</div>
       <div id="crew-list"></div>
 
       <div class="panel-title">
-        <span>🆘 Antrean Link Konten Ramah Anak</span>
+        <span>🎵 Upload Lagu Klip Lantai 2</span>
         <span style="cursor:pointer; color:#38bdf8; font-size:10px;" onclick="aturTokenGitHub()">🔑 Token GH</span>
+      </div>
+      <div class="backup-box" id="song-upload-box">
+        <div style="font-size:11px; color:#94a3b8;">
+          Unggah file lagu (`.mp3`/`.wav`, 3+ menit) agar tim AI Lantai 2 langsung menyusun klip petualangan dunia blok.
+        </div>
+        <div class="backup-row">
+          <input type="file" id="song-file-input" accept=".mp3,.wav,.m4a,.ogg,audio/*" class="backup-input" />
+          <button style="padding:6px 10px; font-size:11px; background:#238636;" id="btn-upload-song" onclick="uploadLaguKeLantai2()">⬆️ Kirim Lagu</button>
+        </div>
+        <input type="text" id="song-title-input" class="backup-input" style="width:100%; margin-top:6px;" placeholder="Judul lagu (opsional, otomatis dari nama file)..." />
+        <textarea id="song-lyrics-input" class="backup-textarea" placeholder="Tempel lirik lagu per bait di sini (opsional)..."></textarea>
+        <div class="upload-status-msg" id="song-upload-status">Siap menerima file lagu baru.</div>
+        <div class="backup-queue-list" id="song-queue-list">Memuat antrean lagu...</div>
+      </div>
+
+      <div class="panel-title">
+        <span>🆘 Antrean Link Konten Ramah Anak</span>
       </div>
       <div class="backup-box" id="backup-box">
         <div id="backup-hint" style="font-size:11px; color:#94a3b8;">
@@ -210,11 +232,13 @@
     const GH_OWNER = 'webcode-collab';
     const GH_REPO = 'zona-nganggur';
     const GH_QUEUE_PATH = 'antrean_kids.json';
+    const GH_SONG_QUEUE_PATH = 'lagu_masuk_lt2.json';
+    const GH_SONG_INBOX_DIR = 'studio_3d/inbox_lagu';
 
     function aturTokenGitHub() {
       const lama = localStorage.getItem('gh_pat_zona') || '';
       const baru = prompt(
-        'Masukkan GitHub Personal Access Token (izin Contents: Read & Write) agar browser bisa menyimpan link cadangan:',
+        'Masukkan GitHub Personal Access Token (izin Contents: Read & Write) agar browser bisa mengunggah lagu & antrean:',
         lama
       );
       if (baru !== null) {
@@ -223,20 +247,34 @@
       }
     }
 
-    async function ambilAntreanDariGitHub() {
+    function arrayBufferToBase64(buffer) {
+      let binary = '';
+      const bytes = new Uint8Array(buffer);
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    async function ambilFileGitHub(path) {
       const token = localStorage.getItem('gh_pat_zona') || '';
       const headers = { 'Accept': 'application/vnd.github+json' };
       if (token) headers['Authorization'] = `Bearer ${token}`;
 
-      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_QUEUE_PATH}?t=${Date.now()}`;
+      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path}?t=${Date.now()}`;
       const res = await fetch(apiUrl, { headers, cache: 'no-store' });
-      if (!res.ok) return { queue: [], sha: null };
+      if (!res.ok) return { json: null, sha: null };
       const data = await res.json();
-      const decoded = JSON.parse(atob(data.content.replace(/\n/g, '')));
-      return { queue: decoded.queue || [], sha: data.sha };
+      const rawText = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+      return { json: JSON.parse(rawText), sha: data.sha };
     }
 
-    async function simpanAntreanKeGitHub(queueBaru, shaLama) {
+    async function tulisFileGitHub(path, contentBase64, commitMessage, shaLama = null) {
       let token = localStorage.getItem('gh_pat_zona') || '';
       if (!token) {
         aturTokenGitHub();
@@ -244,11 +282,10 @@
         if (!token) return false;
       }
 
-      const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify({ queue: queueBaru }, null, 2))));
-      const body = { message: 'Update antrean link cadangan Lt.2', content: contentB64 };
+      const body = { message: commitMessage, content: contentBase64 };
       if (shaLama) body.sha = shaLama;
 
-      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_QUEUE_PATH}`, {
+      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path}`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -258,6 +295,111 @@
         body: JSON.stringify(body)
       });
       return res.ok;
+    }
+
+    async function uploadLaguKeLantai2() {
+      const fileInput = document.getElementById('song-file-input');
+      const titleInput = document.getElementById('song-title-input');
+      const lyricsInput = document.getElementById('song-lyrics-input');
+      const statusEl = document.getElementById('song-upload-status');
+      const btnEl = document.getElementById('btn-upload-song');
+
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) {
+        alert('Pilih file lagu (.mp3 atau .wav) terlebih dahulu!');
+        return;
+      }
+
+      btnEl.disabled = true;
+      statusEl.style.color = '#fbbf24';
+      statusEl.innerText = `Mengunggah ${file.name} ke Lantai 2...`;
+
+      try {
+        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const repoSongPath = `${GH_SONG_INBOX_DIR}/${cleanName}`;
+        const existingSong = await ambilFileGitHub(repoSongPath);
+        const buf = await file.arrayBuffer();
+        const b64Audio = arrayBufferToBase64(buf);
+
+        const okAudio = await tulisFileGitHub(
+          repoSongPath,
+          b64Audio,
+          `Upload lagu Lantai 2: ${cleanName}`,
+          existingSong.sha
+        );
+        if (!okAudio) {
+          statusEl.style.color = '#f85149';
+          statusEl.innerText = 'Gagal mengunggah file lagu. Cek Token GitHub (izin Contents: Read & Write).';
+          return;
+        }
+
+        const { json: qJson, sha: qSha } = await ambilFileGitHub(GH_SONG_QUEUE_PATH);
+        const queueData = qJson || { pending: [], processed: [] };
+        const pending = Array.isArray(queueData.pending) ? queueData.pending : [];
+        const judulBersih = titleInput.value.trim() || cleanName.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+
+        pending.push({
+          filename: cleanName,
+          filepath: repoSongPath,
+          title: judulBersih,
+          lyrics: lyricsInput.value.trim(),
+          platforms: ['youtube', 'shorts', 'tiktok', 'reels'],
+          added_at: new Date().toISOString()
+        });
+        queueData.pending = pending;
+
+        const okQueue = await tulisFileGitHub(
+          GH_SONG_QUEUE_PATH,
+          utf8ToBase64(JSON.stringify(queueData, null, 2)),
+          `Antrekan lagu baru Lantai 2: ${judulBersih}`,
+          qSha
+        );
+
+        if (okQueue) {
+          fileInput.value = '';
+          titleInput.value = '';
+          lyricsInput.value = '';
+          statusEl.style.color = '#3fb950';
+          statusEl.innerText = `Lagu "${judulBersih}" masuk antrean! Tim AI Lantai 2 siap memproses.`;
+          renderAntreanLagu(pending);
+        } else {
+          statusEl.style.color = '#f85149';
+          statusEl.innerText = 'Lagu terunggah, namun antrean lagu gagal diperbarui.';
+        }
+      } catch (err) {
+        statusEl.style.color = '#f85149';
+        statusEl.innerText = `Terjadi kesalahan: ${err.message || err}`;
+      } finally {
+        btnEl.disabled = false;
+      }
+    }
+
+    function renderAntreanLagu(pending) {
+      const box = document.getElementById('song-queue-list');
+      if (!pending || pending.length === 0) {
+        box.innerHTML = '<div style="color:#64748b;">Belum ada lagu baru di antrean Lantai 2.</div>';
+        return;
+      }
+      box.innerHTML = pending.map((item, i) => `
+        <div class="backup-q-item">
+          <span title="${item.title || item.filename}">${i + 1}. 🎵 ${item.title || item.filename}</span>
+          <span style="color:#3fb950; font-size:10px;">ANTRE</span>
+        </div>
+      `).join('');
+    }
+
+    async function ambilAntreanDariGitHub() {
+      const { json, sha } = await ambilFileGitHub(GH_QUEUE_PATH);
+      return { queue: (json && json.queue) || [], sha };
+    }
+
+    async function simpanAntreanKeGitHub(queueBaru, shaLama) {
+      return await tulisFileGitHub(
+        GH_QUEUE_PATH,
+        utf8ToBase64(JSON.stringify({ queue: queueBaru }, null, 2)),
+        'Update antrean link cadangan Lt.2',
+        shaLama
+      );
     }
 
     async function tambahLinkCadangan() {
@@ -302,6 +444,11 @@
       try {
         const res = await fetch(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_QUEUE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) { const data = await res.json(); renderAntreanLink(data.queue || []); }
+      } catch (e) {}
+
+      try {
+        const resSong = await fetch(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_SONG_QUEUE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+        if (resSong.ok) { const sData = await resSong.json(); renderAntreanLagu(sData.pending || []); }
       } catch (e) {}
     }
 
@@ -389,12 +536,12 @@
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 512, 256);
       ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('LANTAI 2 — ZONA ANAK & KELUARGA', 24, 38);
+      ctx.fillText('LANTAI 2 — ZONA ANAK & KLIP BLOK', 24, 38);
       ctx.fillStyle = '#f59e0b'; ctx.fillRect(24, 52, 464, 4);
       ctx.fillStyle = '#0284c7'; ctx.fillRect(30, 75, 205, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('KONTEN RAMAH ANAK', 42, 102);
-      ctx.font = '13px sans-serif'; ctx.fillText('Not Made for Kids • HD >=720p', 42, 124);
+      ctx.fillText('KLIP DUNIA BLOK 3D', 42, 102);
+      ctx.font = '13px sans-serif'; ctx.fillText('YouTube & Medsos • HD >=720p', 42, 124);
       ctx.fillStyle = '#ec4899'; ctx.fillRect(260, 75, 220, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
       ctx.fillText('INDAH: ANTI-JUDOL 23J', 275, 102);
@@ -403,9 +550,9 @@
       ctx.fillStyle = '#3b82f6'; ctx.fillRect(185, 160, 130, 65);
       ctx.fillStyle = '#8b5cf6'; ctx.fillRect(340, 160, 140, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('Nana: Riset Anak', 38, 198);
-      ctx.fillText('Bimo: Audit HD', 193, 198);
-      ctx.fillText('Dina: Family SEO', 348, 198);
+      ctx.fillText('Nana: Storyboard', 38, 198);
+      ctx.fillText('Bimo: Render Blok', 193, 198);
+      ctx.fillText('Dina: Multi-Medsos', 348, 198);
       return new THREE.CanvasTexture(canvas);
     }
 
@@ -425,7 +572,6 @@
     managerRoomLight.position.set(9.0, 3.5, 4.8);
     scene.add(managerRoomLight);
 
-    // LINGKUNGAN LUAR KOTA PONTIANAK (DARI KETINGGIAN LANTAI 2)
     const outdoorGround = new THREE.Mesh(
       new THREE.PlaneGeometry(110, 110),
       new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.25 })
@@ -513,31 +659,23 @@
     const rainSystem = new THREE.Points(rainGeo, rainMat);
     scene.add(rainSystem);
 
-    // =========================================================================
-    // LANTAI KAYU STUDIO LANTAI 2 DENGAN LUBANG TANGGA NYATA (X: 10.6..13.2, Z: -3.2..1.6)
-    // =========================================================================
     const woodFloorMat = new THREE.MeshStandardMaterial({ map: buatTeksturKayu(), roughness: 0.45 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 });
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.75 });
     const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.18, roughness: 0.08 });
 
-    // 1. Bagian lantai utama di sebelah kiri lubang tangga (X: -12.5 s/d 10.6 -> lebar 23.1, pusat X = -0.95)
     const floorMain = new THREE.Mesh(new THREE.BoxGeometry(23.1, 0.3, 16.0), woodFloorMat);
     floorMain.position.set(-0.95, -0.15, 0); floorMain.receiveShadow = true; scene.add(floorMain);
 
-    // 2. Bagian lantai di belakang lubang tangga (area toilet, X: 10.6 s/d 13.5 -> lebar 2.9, Z: -8.0 s/d -3.2 -> panjang 4.8)
     const floorBackStair = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.3, 4.8), woodFloorMat);
     floorBackStair.position.set(12.05, -0.15, -5.6); floorBackStair.receiveShadow = true; scene.add(floorBackStair);
 
-    // 3. Bagian lantai di depan lubang tangga (area ruang Bos Jem, X: 10.6 s/d 13.5 -> lebar 2.9, Z: 1.6 s/d 8.0 -> panjang 6.4)
     const floorFrontStair = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.3, 6.4), woodFloorMat);
     floorFrontStair.position.set(12.05, -0.15, 4.8); floorFrontStair.receiveShadow = true; scene.add(floorFrontStair);
 
-    // 4. Bibir tipis di tepi paling kanan lubang tangga (X: 13.2 s/d 13.5 -> lebar 0.3, Z: -3.2 s/d 1.6 -> panjang 4.8)
     const floorRightEdge = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 4.8), woodFloorMat);
     floorRightEdge.position.set(13.35, -0.15, -0.8); floorRightEdge.receiveShadow = true; scene.add(floorRightEdge);
 
-    // DINDING TEROWONGAN LUBANG TANGGA + ANAK TANGGA TURUN KE LANTAI 1
     const shaftWallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.2, 4.8), trimMat);
     shaftWallLeft.position.set(10.6, -1.6, -0.8); scene.add(shaftWallLeft);
     const shaftWallBack = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.2, 0.14), trimMat);
@@ -545,7 +683,6 @@
     const shaftWallRight = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.2, 4.8), trimMat);
     shaftWallRight.position.set(13.2, -1.6, -0.8); scene.add(shaftWallRight);
 
-    // Pagar pengaman kaca & tiang besi di sekeliling lubang tangga (sisi kiri X=10.6 & sisi depan Z=1.6, sisi belakang Z=-3.2 adalah pintu masuk tangga)
     const railLeftGlass = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.85, 4.8), glassMat);
     railLeftGlass.position.set(10.6, 0.45, -0.8); scene.add(railLeftGlass);
     const railLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.07, 4.85), trimMat);
@@ -556,14 +693,12 @@
     const railFrontTop = new THREE.Mesh(new THREE.BoxGeometry(2.70, 0.07, 0.10), trimMat);
     railFrontTop.position.set(11.9, 0.90, 1.6); scene.add(railFrontTop);
 
-    // Tiang-tiang pagar pengaman
     [[10.6, -3.2], [10.6, -0.8], [10.6, 1.6], [13.2, 1.6]].forEach(([px, pz]) => {
       const post = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.95, 0.10), trimMat);
       post.position.set(px, 0.475, pz);
       scene.add(post);
     });
 
-    // Anak tangga menuruni lubang tangga (mulai dari bibir atas Z=-2.9 turun ke Z=1.2)
     const stairGroup = new THREE.Group();
     stairGroup.position.set(11.9, 0, -2.9);
     for (let s = 0; s < 11; s++) {
@@ -734,14 +869,13 @@
     };
 
     const obrolanSantaiBank = {
-      nana_bimo: [["💬 Bim, animasi petualangan ini ceritanya seru & aman buat keluarga!", "💬 Siap Na, langsung kuaudit resolusi HD 1080p!"]],
-      bimo_nana: [["💬 Na, audio cerita dongeng tadi jernih banget!", "💬 Mantap, siap lanjut ke meja Dina!"]],
-      dina_indah: [["💬 Ndah, komen di video cerita anak baru rame gak?", "💬 Rame & positif Din! Spam judol langsung kuhapus ✨"]],
-      indah_dina: [["💬 Din, penonton pada suka cerita baru tadi nih", "💬 Alhamdulillah, sudah kupin komentar ramah terbaiknya Ndah!"]],
-      bos_jem_bimo: [["💬 Gimana performa Lantai 2 Zona Anak?", "💬 Aman Bos, upload jalan & Indah sapu bersih judol!"]]
+      nana_bimo: [["💬 Bim, storyboard lagu dunia blok ini seru banget!", "💬 Siap Na, langsung kurender dunia blok luasnya!"]],
+      bimo_nana: [["💬 Na, perpindahan zona blok di klip tadi mulus!", "💬 Mantap, siap lanjut ke meja Dina buat medsos!"]],
+      dina_indah: [["💬 Ndah, komen di video klip anak baru rame gak?", "💬 Rame & positif Din! Spam judol langsung kuhapus ✨"]],
+      indah_dina: [["💬 Din, penonton pada suka klip Rimba & Kiko nih", "💬 Alhamdulillah, sudah kupin komentar ramah terbaiknya Ndah!"]],
+      bos_jem_bimo: [["💬 Gimana progres klip lagu Lantai 2?", "💬 Aman Bos, lagu masuk langsung digarap tim!"]]
     };
 
-    // Kotak tabrakan (termasuk lubang tangga agar staf tidak berjalan melintasi lubang tangga)
     const obstacleBoxes = [
       ...Object.values(deskZones).map(z => ({ minX: z.x - 1.25, maxX: z.x + 1.25, minZ: z.z - 0.05, maxZ: z.z + 1.25 })),
       { minX: 5.25, maxX: 5.75, minZ: 2.1, maxZ: 7.7 },
@@ -871,7 +1005,6 @@
       ag.coffeeCup.visible = false; ag.folderProp.visible = false; ag.phoneProp.visible = false; ag.bottleProp.visible = false;
     }
 
-    // Helper: cek apakah Bos Jem sedang berada di dalam ruang kacanya atau sedang keliling di luar
     function isBosJemDiDalamKantor() {
       const bos = agents3D['bos_jem'];
       if (!bos) return true;
@@ -906,14 +1039,12 @@
       } else if (jenisTujuan === 'REPORT_MANAGER') {
         const bos = agents3D['bos_jem'];
         if (bos && !isBosJemDiDalamKantor()) {
-          // Bos Jem sedang berada di luar ruangan kaca: hampiri langsung posisi Bos Jem di area luar!
           ag.reportOutside = true;
           const bx = Math.max(-10.5, Math.min(8.5, bos.root.position.x));
           const bz = Math.max(-5.5, Math.min(4.0, bos.root.position.z));
           const offsetX = (bx > -1.0) ? -0.95 : 0.95;
           rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(bx + offsetX, 0, 0.0), new THREE.Vector3(bx + offsetX, 0, bz));
         } else {
-          // Bos Jem sedang di dalam ruang kacanya: masuk lewat pintu ruang Bos Jem
           ag.reportOutside = false;
           rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(7.4, 0, 4.4));
         }
@@ -958,9 +1089,9 @@
       const ag = agents3D[id];
       if (!ag) return;
       if (id === 'nana' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_BIMO'); ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar materi anak ke Bimo...';
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_BIMO'); ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar storyboard ke Bimo...';
       } else if (id === 'bimo' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_DINA'); ag.folderProp.visible = true; ag.localBubble = '🎬 Mengoper hasil HD ke Dina...';
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_DINA'); ag.folderProp.visible = true; ag.localBubble = '🎬 Mengoper klip blok ke Dina...';
       } else if (statusBaru === 'Working' && id !== 'indah' && ag.mode !== 'AT_DESK' && ag.mode !== 'BREAK_BACK') {
         const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
         ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Kembali ke meja kerja...';
@@ -1038,7 +1169,7 @@
         }
 
         if (id === 'bos_jem' && globalProjectBusy && ag.mode === 'AT_DESK' && Math.sin(t * 0.25) > 0.94) {
-          ag.mode = 'SUPERVISE'; buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Mengawasi produksi Zona Anak...';
+          ag.mode = 'SUPERVISE'; buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Mengawasi klip blok Lantai 2...';
         }
 
         const bolehAktivitasLuarMeja = (id === 'indah') || (!globalProjectBusy && ag.serverStatus !== 'Working');
@@ -1057,7 +1188,7 @@
 
               if (ag.breakType === 'CHAT_PEER') {
                 buatRuteAman(ag, null, 'CHAT_PEER');
-                const daftarDialog = obrolanSantaiBank[`${id}_${ag.peerId}`] || [["💬 Gimana progres konten anak hari ini?", "💬 Aman lancar siap tayang!"]];
+                const daftarDialog = obrolanSantaiBank[`${id}_${ag.peerId}`] || [["💬 Gimana progres klip blok hari ini?", "💬 Aman lancar siap tayang!"]];
                 const dialogTerpilih = daftarDialog[Math.floor(Math.random() * daftarDialog.length)];
                 ag.localBubble = `🚶 Menghampiri ${namaKapital(peerAg.id)}...`;
                 ag.chatPartner = peerAg; ag.pendingChatLine = dialogTerpilih[0]; ag.chatReplyText = dialogTerpilih[1];
@@ -1085,7 +1216,6 @@
           }
         }
 
-        // Jika staf sedang berjalan melapor dan posisi Bos Jem bergeser di luar ruangan, perbarui titik tujuan akhir agar tepat menemui Bos Jem
         if (ag.mode === 'BREAK_GO' && ag.breakType === 'REPORT_MANAGER' && ag.waypoints.length === 1 && ag.reportOutside) {
           const bos = agents3D['bos_jem'];
           if (bos && !isBosJemDiDalamKantor()) {
@@ -1127,13 +1257,12 @@
             else if (ag.breakType === 'REPORT_MANAGER') {
               const bos = agents3D['bos_jem'];
               if (bos) {
-                // Hadapkan staf langsung ke wajah Bos Jem (baik di dalam ruang kaca maupun di area luar)
                 const dx = bos.root.position.x - ag.root.position.x;
                 const dz = bos.root.position.z - ag.root.position.z;
                 ag.root.rotation.y = Math.atan2(dx, dz);
                 if (bos.mode !== 'AT_DESK') {
                   bos.root.rotation.y = Math.atan2(-dx, -dz);
-                  bos.localBubble = '👍 Bagus, lanjutkan produksi Lt.2!';
+                  bos.localBubble = '👍 Bagus, lanjutkan klip blok Lt.2!';
                 }
               }
               ag.localBubble = '📂 Laporan Lantai 2 aman Bos!';
@@ -1219,8 +1348,9 @@
         const jamWIB = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Pontianak', hour: '2-digit', hour12: false }).format(new Date())) % 24;
         isOfficeOpenNow = (jamWIB !== 5);
 
+        const adaLaguAktif = Boolean(state.active_song_job);
         const kuotaBelumTuntas = state.daily_quota ? ((state.daily_quota.long_count || 0) < 1 || (state.daily_quota.shorts_count || 0) < 1) : true;
-        globalProjectBusy = ((state.active_work === 1) || kuotaBelumTuntas) && isOfficeOpenNow;
+        globalProjectBusy = ((state.active_work === 1) || adaLaguAktif || kuotaBelumTuntas) && isOfficeOpenNow;
 
         const backupBox = document.getElementById('backup-box');
         const backupHint = document.getElementById('backup-hint');
@@ -1250,11 +1380,11 @@
 
         const crewData = state.crew || {};
         const crewMap = {
-          nana:    crewData.nana    || { name: 'Nana',    role: 'Kids & Family Trend Researcher', division: 'Riset Konten Anak & Keluarga Viral', status: 'Working', bubble: 'Mencari animasi & cerita ramah anak viral HD' },
-          bimo:    crewData.bimo    || { name: 'Bimo',    role: 'HD Video Assembler & Quality Control', division: 'Unduh & Audit Resolusi HD (>=720p)', status: 'Working', bubble: 'Memastikan kualitas video jernih >=720p' },
-          dina:    crewData.dina    || { name: 'Dina',    role: 'Family SEO & Audience Specialist', division: 'Judul Menarik, SEO & Not Made for Kids', status: 'Working', bubble: 'Menyiapkan judul ramah keluarga' },
+          nana:    crewData.nana    || { name: 'Nana',    role: 'Music & Storyboard Lead', division: 'Storyboard Lagu & Dunia Blok', status: 'Working', bubble: 'Menunggu lagu masuk untuk storyboard' },
+          bimo:    crewData.bimo    || { name: 'Bimo',    role: 'Minecraft World & 3D Renderer', division: 'Render Dunia Blok 3D & Audio', status: 'Working', bubble: 'Siap merender dunia blok luas' },
+          dina:    crewData.dina    || { name: 'Dina',    role: 'Cross-Platform Publisher', division: 'YouTube, Shorts, TikTok & Reels', status: 'Working', bubble: 'Menyiapkan publikasi multi-platform' },
           indah:   crewData.indah   || { name: 'Indah',   role: '23H Community & Anti-Judol Moderator', division: 'Hapus Judol & Balas Komen (1-5 mnt)', status: 'Working', bubble: 'Siaga 23 jam sapu judol & balas komen' },
-          bos_jem: crewData.bos_jem || { name: 'Bos Jem', role: 'Head of Studio (Lantai 1 & 2)', division: 'Pengawasan Drama AI & Zona Anak', status: 'Monitoring', bubble: 'Mengawasi produksi Lantai 2' }
+          bos_jem: crewData.bos_jem || { name: 'Bos Jem', role: 'Head of Studio (Lantai 1 & 2)', division: 'Pengawasan Drama AI & Klip Blok', status: 'Monitoring', bubble: 'Mengawasi Lantai 2' }
         };
 
         for (const [key, info] of Object.entries(crewMap)) {
