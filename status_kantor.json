@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-01 13:11:17 WIB",
+  "last_updated": "2026-12-01 19:42:31 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -82,6 +82,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=qwKGEZLD0EE"
   },
   "logs": [
+    "[19:42:31 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (1/1), Shorts (0/1).",
     "[13:11:17 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[13:11:10 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/watch?v=qwKGEZLD0EE [Aman & Publik]",
     "[13:10:50 WIB] Putri mengunggah dengan SEO optimal: '3.5M views · 59K reactions | Full episode sub indo...'",
@@ -115,8 +116,7 @@
     "[13:00:18 WIB] Kandidat #7 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[13:00:15 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 27 mnt): '🔥除夕被岳父当众赶下桌，他撤掉天价宴席转身离去，谁料竟是集团掌舵人，岳家还欠他三...'",
     "[13:00:15 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:11 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 42 mnt): '[Multi SUB] （全集）穿越重生後，他本來想隱藏身分躺平當鹹魚，誰知開局...'",
-    "[13:00:11 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[13:00:11 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 42 mnt): '[Multi SUB] （全集）穿越重生後，他本來想隱藏身分躺平當鹹魚，誰知開局...'"
   ],
   "crew": {
     "rara": {
@@ -151,8 +151,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
