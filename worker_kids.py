@@ -11,12 +11,18 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
+try:
+    import imageio_ffmpeg
+except ImportError:
+    imageio_ffmpeg = None
+
 WIB = timezone(timedelta(hours=7))
 STATUS_FILE = "status_kids.json"
 QUEUE_FILE = "antrean_kids.json"
 HISTORY_FILE = "riwayat_kids.json"
 
 INBOX_LAGU_DIR = os.path.join("studio_3d", "inbox_lagu")
+STORYBOARD_DIR = os.path.join("studio_3d", "storyboards")
 LAGU_QUEUE_FILE = "lagu_masuk_lt2.json"
 LAGU_OUTPUT_DIR = os.path.join("studio_3d", "output")
 
@@ -29,7 +35,6 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 # Tetap False (Not Made for Kids) agar komentar, lonceng, & monetisasi aktif penuh
 MADE_FOR_KIDS = False
 
-# Kata kunci konten ramah anak & keluarga (animasi petualangan, dongeng, sains seru, hewan lucu, lagu anak)
 KATA_KUNCI_ANAK = [
     "animasi petualangan keluarga sub indo hd",
     "cerita dongeng fantasi animasi 3d sub indo",
@@ -73,6 +78,9 @@ def muat_json(path, default_val):
     return default_val
 
 def simpan_json(path, data):
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
@@ -89,6 +97,41 @@ def update_crew(state, member_id, status, bubble):
     if member_id in state["crew"]:
         state["crew"][member_id]["status"] = status
         state["crew"][member_id]["bubble"] = bubble
+
+def get_ffmpeg_exe():
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    if imageio_ffmpeg is not None:
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    return "ffmpeg"
+
+def get_audio_duration_sec(filepath):
+    ffprobe_bin = shutil.which("ffprobe")
+    if ffprobe_bin:
+        try:
+            out = subprocess.check_output([
+                ffprobe_bin, "-v", "error", "-show_entries", "format=duration",
+                "-of", "default=noprint_wrappers=1:nokey=1", filepath
+            ], text=True, timeout=30).strip()
+            val = float(out)
+            if val > 1.0:
+                return val
+        except Exception:
+            pass
+
+    ffmpeg_bin = get_ffmpeg_exe()
+    try:
+        proc = subprocess.run([ffmpeg_bin, "-i", filepath], capture_output=True, text=True, timeout=30)
+        for line in proc.stderr.splitlines():
+            if "Duration:" in line:
+                part = line.split("Duration:")[1].split(",")[0].strip()
+                h, m, s = part.split(":")
+                return int(h) * 3600 + int(m) * 60 + float(s)
+    except Exception:
+        pass
+
+    return 180.0  # Default 3 menit jika durasi belum terbaca
 
 def opsi_ytdlp_anti_bot():
     opsi = [
@@ -128,6 +171,7 @@ def panggil_gemini(prompt_teks):
 def cek_lagu_baru_lantai_2(state):
     """Mengecek lagu (.mp3/.wav) yang diunggah manual ke Lantai 2 via dashboard."""
     os.makedirs(INBOX_LAGU_DIR, exist_ok=True)
+    os.makedirs(STORYBOARD_DIR, exist_ok=True)
     os.makedirs(LAGU_OUTPUT_DIR, exist_ok=True)
 
     antrean = muat_json(LAGU_QUEUE_FILE, {"pending": [], "processed": []})
@@ -166,10 +210,191 @@ def cek_lagu_baru_lantai_2(state):
     simpan_json(LAGU_QUEUE_FILE, antrean)
 
     state["active_song_job"] = job_aktif
-    update_crew(state, "bos_jem", "Working", f"Lagu masuk: {job_aktif['title']} (Siap diproses)")
-    update_crew(state, "nana", "Working", f"Menyiapkan storyboard lagu: {job_aktif['title']}")
-    tambah_log(state, f"Lantai 2 menerima lagu baru: {job_aktif['filename']} -> tim AI mulai bersiap.")
+    update_crew(state, "bos_jem", "Working", f"Lagu masuk: {job_aktif['title']}")
     return job_aktif
+
+def susun_storyboard_nana(job_lagu, state):
+    """Tahap 2 — Nana menyusun time-coded storyboard dunia blok luas & titik hook medsos."""
+    update_crew(state, "nana", "Working", f"Menyusun time-coded storyboard: {job_lagu['title']}...")
+
+    audio_path = job_lagu["filepath"]
+    total_dur = get_audio_duration_sec(audio_path)
+
+    # Pecah lirik input jika ada, atau gunakan bait petualangan blok default
+    baris_lirik = []
+    if job_lagu.get("lyrics", "").strip():
+        for line in job_lagu["lyrics"].splitlines():
+            clean = re.sub(r"^\[.*?\]$", "", line).strip()
+            if clean:
+                baris_lirik.append(clean)
+
+    if not baris_lirik:
+        baris_lirik = [
+            "Tap, tap, tap! Ayo melangkah! Rimba dan Kiko siap!",
+            "Satu langkah ke depan, blok hijau di bawah kaki",
+            "Dua langkah ke depan, matahari berseri",
+            "Tap, tap, tap di jalan blok! Kiko lompat, Rimba melangkah!",
+            "Hati senang, tidak takut lagi, bersama sahabat setiap hari!",
+            "Ada batu di pinggir kali, lompat-lompat jangan jatuh",
+            "Jembatan kayu di depan mata, ayo kita lalui pelan",
+            "Pelan-pelan dengarkan bunyinya, gema di lembah cahaya",
+            "Susun bloknya satu per satu, bersama pasti bisa!",
+            "Tap, tap, tap di jalan blok! Rimba dan Kiko sahabat sejati!"
+        ]
+
+    # Struktur 8 bagian perjalanan dunia blok yang luas sepanjang durasi lagu
+    blueprints = [
+        {
+            "section": "Intro",
+            "ratio": 0.06,
+            "zone": "forest_path",
+            "camera": "crane_reveal",
+            "rimba_pos": [-14.0, 0.0, 6.8], "rimba_target": [-9.5, 0.0, 5.2],
+            "kiko_pos": [-12.8, 0.0, 7.4], "kiko_target": [-8.4, 0.0, 5.8],
+            "rimba_action": "walk_energetic", "kiko_action": "bound_playful", "emotion": "curious"
+        },
+        {
+            "section": "Verse 1",
+            "ratio": 0.14,
+            "zone": "forest_path",
+            "camera": "follow_walk",
+            "rimba_pos": [-9.5, 0.0, 5.2], "rimba_target": [-3.0, 0.0, 3.1],
+            "kiko_pos": [-8.4, 0.0, 5.8], "kiko_target": [-2.0, 0.0, 3.7],
+            "rimba_action": "walk_energetic", "kiko_action": "bound_playful", "emotion": "joyful"
+        },
+        {
+            "section": "Pre-Chorus",
+            "ratio": 0.11,
+            "zone": "river_bridge",
+            "camera": "over_shoulder_track",
+            "rimba_pos": [-3.0, 0.0, 3.1], "rimba_target": [2.2, 0.0, 1.4],
+            "kiko_pos": [-2.0, 0.0, 3.7], "kiko_target": [3.0, 0.0, 1.9],
+            "rimba_action": "stride_point", "kiko_action": "trot_eager", "emotion": "determined"
+        },
+        {
+            "section": "Chorus 1",
+            "ratio": 0.18,
+            "zone": "river_bridge",
+            "camera": "dynamic_arc",
+            "rimba_pos": [2.2, 0.0, 1.4], "rimba_target": [8.2, 0.0, -0.8],
+            "kiko_pos": [3.0, 0.0, 1.9], "kiko_target": [9.1, 0.0, -0.3],
+            "rimba_action": "dance_march", "kiko_action": "spin_leap", "emotion": "joyful"
+        },
+        {
+            "section": "Verse 2",
+            "ratio": 0.15,
+            "zone": "highland_bluff",
+            "camera": "low_hero_angle",
+            "rimba_pos": [8.2, 0.0, -0.8], "rimba_target": [14.5, 0.0, -3.2],
+            "kiko_pos": [9.1, 0.0, -0.3], "kiko_target": [15.4, 0.0, -2.7],
+            "rimba_action": "walk_energetic", "kiko_action": "bound_playful", "emotion": "curious"
+        },
+        {
+            "section": "Bridge",
+            "ratio": 0.12,
+            "zone": "glowing_clearing",
+            "camera": "over_shoulder_track",
+            "rimba_pos": [14.5, 0.0, -3.2], "rimba_target": [19.5, 0.0, -5.2],
+            "kiko_pos": [15.4, 0.0, -2.7], "kiko_target": [20.4, 0.0, -4.7],
+            "rimba_action": "look_around_alert", "kiko_action": "startled_hop", "emotion": "surprised"
+        },
+        {
+            "section": "Chorus 2",
+            "ratio": 0.17,
+            "zone": "glowing_clearing",
+            "camera": "dynamic_arc",
+            "rimba_pos": [19.5, 0.0, -5.2], "rimba_target": [26.0, 0.0, -7.8],
+            "kiko_pos": [20.4, 0.0, -4.7], "kiko_target": [26.9, 0.0, -7.2],
+            "rimba_action": "dance_march", "kiko_action": "spin_leap", "emotion": "joyful"
+        },
+        {
+            "section": "Outro",
+            "ratio": 0.08,
+            "zone": "sunny_meadow",
+            "camera": "crane_reveal",
+            "rimba_pos": [26.0, 0.0, -7.8], "rimba_target": [30.5, 0.0, -9.5],
+            "kiko_pos": [26.9, 0.0, -7.2], "kiko_target": [31.4, 0.0, -8.9],
+            "rimba_action": "walk_energetic", "kiko_action": "bound_playful", "emotion": "joyful"
+        }
+    ]
+
+    segments = []
+    cursor = 0.0
+    total_ratio = sum(b["ratio"] for b in blueprints)
+
+    for idx, bp in enumerate(blueprints):
+        seg_dur = total_dur * (bp["ratio"] / total_ratio)
+        if idx == len(blueprints) - 1:
+            seg_dur = max(2.0, total_dur - cursor)
+
+        start_t = round(cursor, 2)
+        end_t = round(min(total_dur, cursor + seg_dur), 2)
+
+        lirik_1 = baris_lirik[(idx * 2) % len(baris_lirik)]
+        lirik_2 = baris_lirik[(idx * 2 + 1) % len(baris_lirik)]
+        teks_tampil = lirik_1 if lirik_1 == lirik_2 else f"{lirik_1} ♪ {lirik_2}"
+
+        segments.append({
+            "index": idx,
+            "section": bp["section"],
+            "start": start_t,
+            "end": end_t,
+            "zone": bp["zone"],
+            "camera": bp["camera"],
+            "rimba_pos": bp["rimba_pos"],
+            "rimba_target": bp["rimba_target"],
+            "kiko_pos": bp["kiko_pos"],
+            "kiko_target": bp["kiko_target"],
+            "rimba_action": bp["rimba_action"],
+            "kiko_action": bp["kiko_action"],
+            "emotion": bp["emotion"],
+            "lyrics": [lirik_1, lirik_2],
+            "subtitle": teks_tampil
+        })
+        cursor = end_t
+
+    # Tandai 3 titik hook terbaik untuk TikTok, Instagram Reels, & YouTube Shorts
+    social_hooks = []
+    for seg in segments:
+        if seg["section"] in ("Chorus 1", "Bridge", "Chorus 2") and len(social_hooks) < 3:
+            hook_start = seg["start"]
+            hook_end = min(total_dur, round(hook_start + min(35.0, seg["end"] - seg["start"]), 2))
+            social_hooks.append({
+                "label": f"Hook {len(social_hooks) + 1} ({seg['section']})",
+                "start": hook_start,
+                "end": hook_end,
+                "duration": round(hook_end - hook_start, 2),
+                "zone": seg["zone"],
+                "caption": f"{job_lagu['title']} — {seg['subtitle']} #RimbaKiko #DuniaBlok #LaguAnak"
+            })
+
+    storyboard_data = {
+        "song_title": job_lagu["title"],
+        "filename": job_lagu["filename"],
+        "filepath": job_lagu["filepath"],
+        "audio_duration_sec": round(total_dur, 2),
+        "world_style": "minecraft_wide_world",
+        "platforms": job_lagu.get("platforms", ["youtube", "shorts", "tiktok", "reels"]),
+        "segments": segments,
+        "social_hooks": social_hooks,
+        "created_at": str_wib()
+    }
+
+    safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", os.path.splitext(job_lagu["filename"])[0])
+    sb_path = os.path.join(STORYBOARD_DIR, f"{safe_stem}_storyboard.json")
+    simpan_json(sb_path, storyboard_data)
+
+    state["latest_storyboard"] = {
+        "title": job_lagu["title"],
+        "filename": job_lagu["filename"],
+        "duration_sec": round(total_dur, 2),
+        "segment_count": len(segments),
+        "hook_count": len(social_hooks),
+        "storyboard_path": sb_path
+    }
+    update_crew(state, "nana", "Standby", f"Storyboard {len(segments)} segmen ({total_dur:.0f}s) siap!")
+    tambah_log(state, f"Nana menyusun storyboard '{job_lagu['title']}' ({total_dur:.1f}s, {len(segments)} segmen, {len(social_hooks)} hook medsos).")
+    return storyboard_data, sb_path
 
 def moderasi_dan_balas_komentar(youtube, state):
     """Indah Lantai 2: Hapus komentar spam judol & balas komentar penonton."""
@@ -461,11 +686,11 @@ def main():
         state = {}
 
     default_crew = {
-        "nana": {"name": "Nana", "role": "Kids & Family Trend Researcher", "division": "Riset Konten Anak & Keluarga Viral", "status": "Standby", "bubble": "Siap riset konten ramah anak"},
-        "bimo": {"name": "Bimo", "role": "HD Video Assembler & Quality Control", "division": "Unduh & Audit Resolusi HD (>=720p)", "status": "Standby", "bubble": "Siap rakit video HD"},
-        "dina": {"name": "Dina", "role": "Family SEO & Audience Specialist", "division": "Judul Menarik, SEO & Not Made for Kids", "status": "Standby", "bubble": "Siap optimasi SEO"},
+        "nana": {"name": "Nana", "role": "Music & Storyboard Lead", "division": "Storyboard Lagu & Dunia Blok", "status": "Standby", "bubble": "Siap menyusun storyboard lagu"},
+        "bimo": {"name": "Bimo", "role": "Minecraft World & 3D Renderer", "division": "Render Dunia Blok 3D & Audio", "status": "Standby", "bubble": "Menunggu storyboard dari Nana"},
+        "dina": {"name": "Dina", "role": "Cross-Platform Publisher", "division": "YouTube, Shorts, TikTok & Reels", "status": "Standby", "bubble": "Siap menyiapkan publikasi multi-platform"},
         "indah": {"name": "Indah", "role": "23H Community & Anti-Judol Moderator", "division": "Hapus Judol & Balas Komen (1-5 mnt)", "status": "Working", "bubble": "Siaga 23 jam sapu judol"},
-        "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Pengawasan Drama AI & Zona Anak", "status": "Monitoring", "bubble": "Mengawasi Lantai 2"}
+        "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Pengawasan Drama AI & Klip Blok", "status": "Monitoring", "bubble": "Mengawasi Lantai 2"}
     }
     if "crew" not in state or not isinstance(state["crew"], dict):
         state["crew"] = default_crew
@@ -505,11 +730,12 @@ def main():
     # 1. Indah memoderasi judol & membalas komentar penonton
     moderasi_dan_balas_komentar(youtube, state)
 
-    # 2. Prioritas Tahap 1: Cek lagu yang diunggah manual ke Lantai 2
+    # 2. Prioritas Tahap 1 & 2: Cek lagu masuk lalu Nana susun storyboard time-coded
     job_lagu = cek_lagu_baru_lantai_2(state)
     if job_lagu:
         state["active_work"] = 1
-        tambah_log(state, f"Lagu Lantai 2 siap diproses di Tahap 2: {job_lagu['title']} ({job_lagu['filename']})")
+        storyboard_data, sb_path = susun_storyboard_nana(job_lagu, state)
+        update_crew(state, "bimo", "Working", f"Menunggu giliran render: {os.path.basename(sb_path)}")
         state["last_updated"] = str_wib()
         simpan_json(STATUS_FILE, state)
         return
