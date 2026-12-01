@@ -42,6 +42,15 @@ def load_font(size):
     return ImageFont.load_default()
 
 
+def hex_to_rgb01(hex_str):
+    h = hex_str.lstrip("#")
+    return (
+        int(h[0:2], 16) / 255.0,
+        int(h[2:4], 16) / 255.0,
+        int(h[4:6], 16) / 255.0,
+    )
+
+
 def buat_blok_batched(coords_list, size=(1.0, 1.0, 1.0)):
     if not coords_list:
         return None
@@ -64,12 +73,10 @@ def tinggi_medan_blok(gx, gy):
 
     hill_h = 0.0
     if 8.0 <= gx <= 18.0:
-        # Bukit Highland Bluff di sisi kanan-tengah dan latar belakang
         bump = max(0.0, 1.0 - ((gx - 13.0) / 5.2) ** 2)
         side_factor = min(1.0, max(0.0, (dist_path - 1.5) / 4.5))
         hill_h = round(bump * 3.2 * (0.35 + 0.65 * side_factor), 2)
 
-    # Undulasi halus di padang & hutan
     undulasi = 0.22 * math.sin(gx * 0.22) * math.cos(gy * 0.25)
     if dist_path <= 1.55:
         return round(-0.45 + hill_h * 0.65, 2), False
@@ -131,11 +138,9 @@ def bangun_dunia_minecraft(plotter):
                     if top_z > 0.6:
                         stone_cliffs.append((gx, gy, top_z - 1.8))
 
-                # Dekorasi bioma di luar jalur setapak & sungai
                 if dist_path > 2.3 and dist_river > 2.4:
                     r = rng.random()
                     if gx < 14 and r < 0.055:
-                        # Pohon blok berlapis dengan batang & mahkota dua gradasi hijau
                         th_max = int(rng.integers(3, 6))
                         for th in range(1, th_max + 1):
                             tree_trunks.append((gx, gy, top_z + th))
@@ -151,7 +156,6 @@ def bangun_dunia_minecraft(plotter):
                                             tree_leaves_bright.append(coord)
                         tree_leaves_bright.append((gx, gy, base_l + 2))
                     elif 14 <= gx <= 23 and r < 0.085:
-                        # Glowing Clearing: kristal bercahaya cyan & pink
                         if rng.random() < 0.6:
                             glow_crystals_cyan.append((gx, gy, top_z + 0.75))
                             glow_crystals_cyan.append((gx, gy, top_z + 1.35))
@@ -170,7 +174,6 @@ def bangun_dunia_minecraft(plotter):
                     elif r < 0.155:
                         stone_cliffs.append((gx, gy, top_z + 0.75))
 
-    # Pagar & tiang lentera di sepanjang jembatan sungai
     for bx in range(-1, 6):
         py = 6.8 - (bx + 14.0) * (16.3 / 45.0)
         rc = 1.5 + 1.5 * math.sin(py * 0.24)
@@ -182,7 +185,6 @@ def bangun_dunia_minecraft(plotter):
                     lantern_posts.append((bx, py + side, 1.35))
                     glow_crystals_cyan.append((bx, py + side, 1.85))
 
-    # Gapura selamat datang di padang cerah (Sunny Meadow)
     arch_x = 27.0
     arch_y = 6.8 - (arch_x + 14.0) * (16.3 / 45.0)
     arch_z, _ = tinggi_medan_blok(arch_x, arch_y)
@@ -231,7 +233,6 @@ def bangun_dunia_minecraft(plotter):
                 line_width=0.45,
             )
 
-    # Matahari & awan 3D
     sun_cube = pv.Cube(center=(26.0, -24.0, 22.0), x_length=4.5, y_length=4.5, z_length=4.5)
     sun_actor = plotter.add_mesh(sun_cube, color="#fde047", ambient=0.95, diffuse=0.2)
 
@@ -245,7 +246,6 @@ def bangun_dunia_minecraft(plotter):
     if cloud_mesh is not None:
         cloud_actor = plotter.add_mesh(cloud_mesh, color="#f8fafc", ambient=0.88, diffuse=0.35)
 
-    # Partikel blok melayang / kunang-kunang (8 butir aktif tiap frame)
     spark_actors = []
     spark_colors = ["#fde047", "#22d3ee", "#f472b6", "#a3e635", "#38bdf8", "#fb923c", "#facc15", "#c084fc"]
     for sc in spark_colors:
@@ -394,24 +394,22 @@ def terapkan_suasana_bioma(plotter, zone, sun_actor, cloud_actor, spark_actors, 
     """Menyesuaikan langit, cahaya, awan, & partikel sesuai zona petualangan."""
     if zone == "glowing_clearing":
         plotter.set_background("#3b0764", top="#0f172a")
-        if sun_actor:
-            sun_actor.GetProperty().SetColor("#f472b6")
+        sun_rgb = hex_to_rgb01("#f472b6")
     elif zone == "river_bridge":
         plotter.set_background("#38bdf8", top="#0284c7")
-        if sun_actor:
-            sun_actor.GetProperty().SetColor("#fef08a")
+        sun_rgb = hex_to_rgb01("#fef08a")
     elif zone == "highland_bluff":
         plotter.set_background("#7dd3fc", top="#1d4ed8")
-        if sun_actor:
-            sun_actor.GetProperty().SetColor("#fde047")
+        sun_rgb = hex_to_rgb01("#fde047")
     elif zone == "sunny_meadow":
         plotter.set_background("#bae6fd", top="#0ea5e9")
-        if sun_actor:
-            sun_actor.GetProperty().SetColor("#fde047")
+        sun_rgb = hex_to_rgb01("#fde047")
     else:
         plotter.set_background("#60a5fa", top="#1e3a8a")
-        if sun_actor:
-            sun_actor.GetProperty().SetColor("#fde047")
+        sun_rgb = hex_to_rgb01("#fde047")
+
+    if sun_actor:
+        sun_actor.GetProperty().SetColor(*sun_rgb)
 
     if cloud_actor:
         cloud_actor.SetPosition(math.sin(t * 0.25) * 2.5, math.cos(t * 0.2) * 1.2, 0.0)
