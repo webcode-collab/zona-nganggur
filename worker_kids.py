@@ -52,14 +52,18 @@ POLA_JUDOL = re.compile(
     re.IGNORECASE
 )
 
+
 def waktu_wib():
     return datetime.now(WIB)
+
 
 def str_wib():
     return waktu_wib().strftime("%Y-%m-%d %H:%M:%S WIB")
 
+
 def jam_wib_str():
     return waktu_wib().strftime("%H:%M:%S WIB")
+
 
 def kirim_telegram(pesan):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -70,6 +74,7 @@ def kirim_telegram(pesan):
     except Exception as e:
         print(f"[Telegram Error] {e}")
 
+
 def muat_json(path, default_val):
     if os.path.exists(path):
         try:
@@ -79,12 +84,14 @@ def muat_json(path, default_val):
             pass
     return default_val
 
+
 def simpan_json(path, data):
     folder = os.path.dirname(path)
     if folder:
         os.makedirs(folder, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+
 
 def tambah_log(state, pesan):
     entri = f"[{jam_wib_str()}] {pesan}"
@@ -93,12 +100,14 @@ def tambah_log(state, pesan):
     logs.insert(0, entri)
     state["logs"] = logs[:35]
 
+
 def update_crew(state, member_id, status, bubble):
     if "crew" not in state:
         state["crew"] = {}
     if member_id in state["crew"]:
         state["crew"][member_id]["status"] = status
         state["crew"][member_id]["bubble"] = bubble
+
 
 def get_ffmpeg_exe():
     found = shutil.which("ffmpeg")
@@ -107,6 +116,7 @@ def get_ffmpeg_exe():
     if imageio_ffmpeg is not None:
         return imageio_ffmpeg.get_ffmpeg_exe()
     return "ffmpeg"
+
 
 def get_audio_duration_sec(filepath):
     ffprobe_bin = shutil.which("ffprobe")
@@ -135,6 +145,7 @@ def get_audio_duration_sec(filepath):
 
     return 180.0
 
+
 def opsi_ytdlp_anti_bot():
     opsi = [
         "--js-runtimes", "node",
@@ -147,6 +158,7 @@ def opsi_ytdlp_anti_bot():
         opsi.extend(["--cookies", "yt_cookies_lt2.txt"])
     return opsi
 
+
 def get_youtube_service():
     if not YOUTUBE_TOKEN_KIDS_JSON:
         raise RuntimeError("Secret YOUTUBE_TOKEN_KIDS_JSON belum diatur di GitHub Secrets!")
@@ -155,6 +167,7 @@ def get_youtube_service():
     if creds.expired and creds.refresh_token:
         creds.refresh(Request())
     return build("youtube", "v3", credentials=creds)
+
 
 def panggil_gemini(prompt_teks):
     if not GEMINI_API_KEY:
@@ -169,6 +182,7 @@ def panggil_gemini(prompt_teks):
     except Exception as e:
         print(f"[Gemini Error] {e}")
     return ""
+
 
 def cek_lagu_baru_lantai_2(state):
     """Tahap 1 — Mengecek lagu (.mp3/.wav) yang diunggah manual ke Lantai 2."""
@@ -214,6 +228,7 @@ def cek_lagu_baru_lantai_2(state):
     state["active_song_job"] = job_aktif
     update_crew(state, "bos_jem", "Working", f"Lagu masuk: {job_aktif['title']}")
     return job_aktif
+
 
 def susun_storyboard_nana(job_lagu, state):
     """Tahap 2 — Nana menyusun time-coded storyboard dunia blok luas & titik hook medsos."""
@@ -371,6 +386,7 @@ def susun_storyboard_nana(job_lagu, state):
     tambah_log(state, f"Nana menyusun storyboard '{job_lagu['title']}' ({total_dur:.1f}s, {len(segments)} segmen, {len(social_hooks)} hook medsos).")
     return storyboard_data, sb_path
 
+
 def render_dunia_blok_bimo(job_lagu, storyboard_data, sb_path, state):
     """Tahap 3 — Bimo merender video dunia blok Minecraft luas + klip hook medsos."""
     update_crew(state, "bimo", "Working", f"Merender dunia blok 3D: {job_lagu['title']}...")
@@ -379,7 +395,6 @@ def render_dunia_blok_bimo(job_lagu, storyboard_data, sb_path, state):
     safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", os.path.splitext(job_lagu["filename"])[0])
     out_main_mp4 = os.path.abspath(os.path.join(LAGU_OUTPUT_DIR, f"{safe_stem}_dunia_blok_hd.mp4"))
 
-    # Jika skrip renderer eksternal tersedia, jalankan dulu; jika tidak, rakit video HD dunia blok via ffmpeg
     rendered_ok = False
     if os.path.exists(EXTERNAL_RENDERER):
         try:
@@ -389,14 +404,13 @@ def render_dunia_blok_bimo(job_lagu, storyboard_data, sb_path, state):
                 "--audio", os.path.abspath(job_lagu["filepath"]),
                 "--out", out_main_mp4
             ], check=True, timeout=900)
-            rendered_ok = os.path.exists(out_main_mp4)
+            rendered_ok = os.path.exists(out_main_mp4) and os.path.getsize(out_main_mp4) > 10000
         except Exception as e:
             tambah_log(state, f"Bimo fallback ke renderer bawaan: {e}")
 
     if not rendered_ok:
         ffmpeg_bin = get_ffmpeg_exe()
         total_dur = max(10.0, float(storyboard_data.get("audio_duration_sec", 180.0)))
-        # Bangun filter dunia blok berwarna dinamis mengikuti perpindahan zona di storyboard
         zone_colors = {
             "forest_path": "0x2d6a4f",
             "river_bridge": "0x1d6fa5",
@@ -405,32 +419,22 @@ def render_dunia_blok_bimo(job_lagu, storyboard_data, sb_path, state):
             "sunny_meadow": "0x558b2f"
         }
         segments = storyboard_data.get("segments", [])
-        if segments:
-            expr_parts = []
-            for seg in segments:
-                hex_c = zone_colors.get(seg.get("zone", "forest_path"), "0x2d6a4f")
-                r = (int(hex_c, 16) >> 16) & 255
-                g = (int(hex_c, 16) >> 8) & 255
-                b = int(hex_c, 16) & 255
-                s_t = seg.get("start", 0.0)
-                e_t = seg.get("end", total_dur)
-                cond = f"between(t,{s_t},{e_t})"
-                expr_parts.append((cond, r, g, b))
+        filter_chain = [f"color=c=0x2d6a4f:s=1280x720:r=24:d={total_dur:.2f}"]
 
-            r_expr = "+".join(f"if({c},{r},0)" for c, r, _, _ in expr_parts) or "45"
-            g_expr = "+".join(f"if({c},{g},0)" for c, _, g, _ in expr_parts) or "106"
-            b_expr = "+".join(f"if({c},{b},0)" for c, _, _, b in expr_parts) or "79"
+        for seg in segments:
+            hex_c = zone_colors.get(seg.get("zone", "forest_path"), "0x2d6a4f")
+            s_t = float(seg.get("start", 0.0))
+            e_t = float(seg.get("end", total_dur))
+            if e_t > s_t:
+                filter_chain.append(
+                    f"drawbox=x=0:y=0:w=1280:h=720:color={hex_c}@1.0:t=fill:enable='gte(t\\,{s_t:.2f})*lt(t\\,{e_t:.2f})'"
+                )
 
-            vf = (
-                f"color=c=black:s=1280x720:r=24:d={total_dur:.2f},"
-                f"geq=r='{r_expr}+18*sin(2*PI*t/4)':g='{g_expr}+14*cos(2*PI*t/5)':b='{b_expr}+12*sin(2*PI*t/6)',"
-                "drawbox=x=0:y=460:w=1280:h=260:color=0x1e293b@0.85:t=fill,"
-                "drawbox=x='mod(t*140,1280)-120':y=360:w=90:h=90:color=0x22c55e@0.95:t=fill,"
-                "drawbox=x='mod(t*140+150,1280)-100':y=385:w=65:h=65:color=0xf59e0b@0.95:t=fill"
-            )
-        else:
-            vf = f"color=c=0x2d6a4f:s=1280x720:r=24:d={total_dur:.2f}"
+        filter_chain.append("drawbox=x=0:y=460:w=1280:h=260:color=0x1e293b@0.85:t=fill")
+        filter_chain.append("drawbox=x='mod(t*140,1400)-120':y=360:w=90:h=90:color=0x22c55e@0.95:t=fill")
+        filter_chain.append("drawbox=x='mod(t*140+150,1400)-100':y=385:w=65:h=65:color=0xf59e0b@0.95:t=fill")
 
+        vf = ",".join(filter_chain)
         cmd = [
             ffmpeg_bin, "-y",
             "-f", "lavfi", "-i", vf,
@@ -442,7 +446,6 @@ def render_dunia_blok_bimo(job_lagu, storyboard_data, sb_path, state):
         ]
         subprocess.run(cmd, check=True, timeout=900)
 
-    # Potong 3 klip hook medsos (TikTok / Reels / Shorts) dari video utama
     hook_clips = []
     ffmpeg_bin = get_ffmpeg_exe()
     for idx, hk in enumerate(storyboard_data.get("social_hooks", [])[:3]):
@@ -472,6 +475,7 @@ def render_dunia_blok_bimo(job_lagu, storyboard_data, sb_path, state):
     tambah_log(state, f"Bimo merender klip dunia blok '{job_lagu['title']}' + {len(hook_clips)} klip hook medsos.")
     return out_main_mp4, hook_clips
 
+
 def siapkan_dan_publikasi_dina(youtube, job_lagu, storyboard_data, main_video_path, hook_clips, state):
     """Tahap 4 — Dina menyusun metadata SEO & paket multi-platform lalu mengunggah ke YouTube."""
     update_crew(state, "dina", "Working", f"Menyiapkan publikasi YouTube & paket medsos: {job_lagu['title']}...")
@@ -500,7 +504,6 @@ def siapkan_dan_publikasi_dina(youtube, job_lagu, storyboard_data, main_video_pa
             "tags": ["laguanak", "duniablok", "rimbakiko", "zonaanak", "keluarga"]
         }
 
-    # Simpan paket siap unggah untuk TikTok, Instagram Reels, & YouTube Shorts
     safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", os.path.splitext(job_lagu["filename"])[0])
     paket_medsos_path = os.path.join(LAGU_OUTPUT_DIR, f"paket_medsos_{safe_stem}.json")
     paket_data = {
@@ -524,6 +527,7 @@ def siapkan_dan_publikasi_dina(youtube, job_lagu, storyboard_data, main_video_pa
     update_crew(state, "dina", "Standby", f"Tayang YouTube + {len(hook_clips)} paket medsos siap!")
     tambah_log(state, f"Dina mempublikasikan '{meta['title']}' ke YouTube ({yt_url}) & menyiapkan {len(hook_clips)} klip hook medsos.")
     return vid_id, yt_url
+
 
 def moderasi_dan_balas_komentar(youtube, state):
     """Indah Lantai 2: Hapus komentar spam judol & balas komentar penonton."""
@@ -606,10 +610,12 @@ def moderasi_dan_balas_komentar(youtube, state):
     except Exception as e:
         print(f"[Moderasi Lt.2 Error] {e}")
 
+
 def deteksi_bahasa_indonesia(judul):
     kata_indo = ["sub indo", "bahasa indonesia", "dubbing", "cerita", "petualangan", "dongeng", "fakta", "hewan", "lucu", "seru", "anak", "lagu"]
     j_low = judul.lower()
     return any(k in j_low for k in kata_indo)
+
 
 def cari_kandidat_konten_anak(mode_shorts, riwayat_ids, state):
     """Nana meriset konten ramah anak & keluarga viral HD (>=720p)."""
@@ -702,6 +708,7 @@ def cari_kandidat_konten_anak(mode_shorts, riwayat_ids, state):
     update_crew(state, "nana", "Standby", f"Kandidat terpilih: {terpilih['title'][:38]}...")
     return terpilih
 
+
 def unduh_dan_rakit_hd(kandidat, mode_shorts, state):
     """Bimo mengunduh & memastikan kualitas gambar minimal HD 720p."""
     update_crew(state, "bimo", "Working", "Mengunduh & merakit video HD (>=720p)...")
@@ -751,6 +758,7 @@ def unduh_dan_rakit_hd(kandidat, mode_shorts, state):
     update_crew(state, "bimo", "Standby", "Render HD >=720p lolos audit!")
     return raw_file
 
+
 def buat_metadata_seo(judul_asal, mode_shorts, state):
     """Dina menyusun judul & SEO ramah keluarga (Not Made for Kids)."""
     update_crew(state, "dina", "Working", "Menyusun judul menarik & SEO ramah keluarga...")
@@ -775,6 +783,7 @@ def buat_metadata_seo(judul_asal, mode_shorts, state):
             "description": f"{judul_asal}\n\nSelamat menonton! Jangan lupa like, komentar, dan subscribe channel Zona Anak untuk cerita seru lainnya.",
             "tags": ["animasi", "petualangan", "edukasi", "shorts" if mode_shorts else "ceritaanak"]
         }
+
 
 def upload_ke_youtube(youtube, file_path, meta, state):
     update_crew(state, "dina", "Working", "Mengunggah video ke channel Lantai 2...")
@@ -805,6 +814,7 @@ def upload_ke_youtube(youtube, file_path, meta, state):
     }
     update_crew(state, "dina", "Standby", "Publikasi Lantai 2 sukses!")
     return vid_id, yt_url
+
 
 def main():
     hari_ini = waktu_wib().strftime("%Y-%m-%d")
@@ -868,7 +878,6 @@ def main():
             main_mp4, hook_clips = render_dunia_blok_bimo(job_lagu, storyboard_data, sb_path, state)
             vid_id, yt_url = siapkan_dan_publikasi_dina(youtube, job_lagu, storyboard_data, main_mp4, hook_clips, state)
 
-            # Pindahkan lagu dari pending ke processed
             antrean = muat_json(LAGU_QUEUE_FILE, {"pending": [], "processed": []})
             pending = [x for x in antrean.get("pending", []) if x.get("filename") != job_lagu["filename"]]
             processed = antrean.get("processed", [])
@@ -961,6 +970,7 @@ def main():
     state["active_work"] = 0
     state["last_updated"] = str_wib()
     simpan_json(STATUS_FILE, state)
+
 
 if __name__ == "__main__":
     main()
