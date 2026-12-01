@@ -1,20 +1,7 @@
 {
-  "pending": [
-    {
-      "filename": "Jalan_Blok.mp3",
-      "filepath": "studio_3d/inbox_lagu/Jalan_Blok.mp3",
-      "title": "Jalan Blok",
-      "lyrics": "",
-      "platforms": [
-        "youtube",
-        "shorts",
-        "tiktok",
-        "reels"
-      ],
-      "added_at": "2026-12-01T04:35:01.313Z"
-    }
-  ],
+  "pending": [],
   "processed": [
-    "Jalan_Blok__1_.mp3"
+    "Jalan_Blok__1_.mp3",
+    "Jalan_Blok.mp3"
   ]
 }

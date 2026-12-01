@@ -1,13 +1,13 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-01 11:57:36 WIB",
+  "last_updated": "2026-12-01 12:08:21 WIB",
   "active_work": 0,
   "need_backup_link": false,
   "made_for_kids": false,
   "deleted_judol_count": 0,
   "daily_quota": {
     "date": "2026-12-01",
-    "long_count": 1,
+    "long_count": 2,
     "shorts_count": 0
   },
   "watchlist": [
@@ -43,10 +43,14 @@
     }
   ],
   "latest_seo": {
-    "youtube_title": "Jalan Blok 1  — Petualangan Dunia Blok Rimba & Kiko (3m 53d)",
-    "youtube_url": "https://www.youtube.com/watch?v=gBC6JhI8vRs"
+    "youtube_title": "Jalan Blok — Petualangan Dunia Blok Rimba & Kiko (3m 53d)",
+    "youtube_url": "https://www.youtube.com/watch?v=KOQDynMsHig"
   },
   "logs": [
+    "[12:08:21 WIB] Dina mempublikasikan 'Jalan Blok — Petualangan Dunia Blok Rimba & Kiko (3m 53d)' ke YouTube (https://www.youtube.com/watch?v=KOQDynMsHig) & menyiapkan 3 klip hook medsos.",
+    "[12:08:18 WIB] Bimo merender klip dunia blok 'Jalan Blok' + 3 klip hook medsos.",
+    "[12:07:27 WIB] Bimo fallback ke renderer bawaan: Command '['python', 'studio_3d/render_minecraft_clip.py', '--storyboard', '/home/runner/work/zona-nganggur/zona-nganggur/studio_3d/storyboards/Jalan_Blok_storyboard.json', '--audio', '/home/runner/work/zona-nganggur/zona-nganggur/studio_3d/inbox_lagu/Jalan_Blok.mp3', '--out', '/home/runner/work/zona-nganggur/zona-nganggur/studio_3d/output/Jalan_Blok_dunia_blok_hd.mp4']' returned non-zero exit status 1.",
+    "[12:07:21 WIB] Nana menyusun storyboard 'Jalan Blok' (233.2s, 8 segmen, 3 hook medsos).",
     "[11:57:35 WIB] Dina mempublikasikan 'Jalan Blok 1  — Petualangan Dunia Blok Rimba & Kiko (3m 53d)' ke YouTube (https://www.youtube.com/watch?v=gBC6JhI8vRs) & menyiapkan 3 klip hook medsos.",
     "[11:57:33 WIB] Bimo merender klip dunia blok 'Jalan Blok 1 ' + 3 klip hook medsos.",
     "[11:56:34 WIB] Nana menyusun storyboard 'Jalan Blok 1 ' (233.6s, 8 segmen, 3 hook medsos).",
@@ -65,7 +69,7 @@
       "role": "Music & Storyboard Lead",
       "division": "Storyboard Lagu & Dunia Blok",
       "status": "Standby",
-      "bubble": "Storyboard 8 segmen (234s) siap!"
+      "bubble": "Storyboard 8 segmen (233s) siap!"
     },
     "bimo": {
       "name": "Bimo",
@@ -93,33 +97,21 @@
       "role": "Head of Studio (Lantai 1 & 2)",
       "division": "Pengawasan Drama AI & Klip Blok",
       "status": "Working",
-      "bubble": "Lagu masuk: Jalan Blok 1 "
+      "bubble": "Lagu masuk: Jalan Blok"
     }
   },
-  "active_song_job": {
-    "filename": "Jalan_Blok.mp3",
-    "filepath": "studio_3d/inbox_lagu/Jalan_Blok.mp3",
-    "title": "Jalan Blok",
-    "lyrics": "",
-    "platforms": [
-      "youtube",
-      "shorts",
-      "tiktok",
-      "reels"
-    ],
-    "added_at": "2026-12-01T04:35:01.313Z"
-  },
+  "active_song_job": null,
   "latest_storyboard": {
-    "title": "Jalan Blok 1 ",
-    "filename": "Jalan_Blok__1_.mp3",
-    "duration_sec": 233.6,
+    "title": "Jalan Blok",
+    "filename": "Jalan_Blok.mp3",
+    "duration_sec": 233.16,
     "segment_count": 8,
     "hook_count": 3,
-    "storyboard_path": "studio_3d/storyboards/Jalan_Blok__1__storyboard.json"
+    "storyboard_path": "studio_3d/storyboards/Jalan_Blok_storyboard.json"
   },
   "latest_medsos_package": {
-    "title": "Jalan Blok 1 ",
+    "title": "Jalan Blok",
     "hook_count": 3,
-    "package_path": "studio_3d/output/paket_medsos_Jalan_Blok__1_.json"
+    "package_path": "studio_3d/output/paket_medsos_Jalan_Blok.json"
   }
 }
