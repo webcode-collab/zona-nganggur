@@ -16,6 +16,10 @@ STATUS_FILE = "status_kids.json"
 QUEUE_FILE = "antrean_kids.json"
 HISTORY_FILE = "riwayat_kids.json"
 
+INBOX_LAGU_DIR = os.path.join("studio_3d", "inbox_lagu")
+LAGU_QUEUE_FILE = "lagu_masuk_lt2.json"
+LAGU_OUTPUT_DIR = os.path.join("studio_3d", "output")
+
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 YOUTUBE_TOKEN_KIDS_JSON = os.environ.get("YOUTUBE_TOKEN_KIDS_JSON", "").strip()
 YOUTUBE_COOKIES_TXT = os.environ.get("YOUTUBE_COOKIES_TXT", "").strip()
@@ -121,6 +125,52 @@ def panggil_gemini(prompt_teks):
         print(f"[Gemini Error] {e}")
     return ""
 
+def cek_lagu_baru_lantai_2(state):
+    """Mengecek lagu (.mp3/.wav) yang diunggah manual ke Lantai 2 via dashboard."""
+    os.makedirs(INBOX_LAGU_DIR, exist_ok=True)
+    os.makedirs(LAGU_OUTPUT_DIR, exist_ok=True)
+
+    antrean = muat_json(LAGU_QUEUE_FILE, {"pending": [], "processed": []})
+    pending = antrean.get("pending", [])
+    processed = set(antrean.get("processed", []))
+
+    for ext in ("*.mp3", "*.wav", "*.m4a", "*.ogg"):
+        for fpath in sorted(glob.glob(os.path.join(INBOX_LAGU_DIR, ext))):
+            nama_file = os.path.basename(fpath)
+            if nama_file not in processed and not any(item.get("filename") == nama_file for item in pending):
+                pending.append({
+                    "filename": nama_file,
+                    "filepath": os.path.abspath(fpath),
+                    "title": os.path.splitext(nama_file)[0].replace("_", " ").title(),
+                    "lyrics": "",
+                    "platforms": ["youtube", "shorts", "tiktok", "reels"],
+                    "added_at": str_wib()
+                })
+
+    if not pending:
+        state["active_song_job"] = None
+        return None
+
+    job_aktif = pending[0]
+    fpath = os.path.join(INBOX_LAGU_DIR, job_aktif.get("filename", ""))
+    if os.path.exists(fpath):
+        job_aktif["filepath"] = os.path.abspath(fpath)
+    elif not os.path.exists(job_aktif.get("filepath", "")):
+        tambah_log(state, f"Lantai 2: File lagu '{job_aktif.get('filename')}' tidak ditemukan di {INBOX_LAGU_DIR}.")
+        pending.pop(0)
+        antrean["pending"] = pending
+        simpan_json(LAGU_QUEUE_FILE, antrean)
+        return None
+
+    antrean["pending"] = pending
+    simpan_json(LAGU_QUEUE_FILE, antrean)
+
+    state["active_song_job"] = job_aktif
+    update_crew(state, "bos_jem", "Working", f"Lagu masuk: {job_aktif['title']} (Siap diproses)")
+    update_crew(state, "nana", "Working", f"Menyiapkan storyboard lagu: {job_aktif['title']}")
+    tambah_log(state, f"Lantai 2 menerima lagu baru: {job_aktif['filename']} -> tim AI mulai bersiap.")
+    return job_aktif
+
 def moderasi_dan_balas_komentar(youtube, state):
     """Indah Lantai 2: Hapus komentar spam judol & balas komentar penonton."""
     update_crew(state, "indah", "Working", "Memindai komentar baru & menyapu spam judol...")
@@ -211,7 +261,6 @@ def cari_kandidat_konten_anak(mode_shorts, riwayat_ids, state):
     """Nana meriset konten ramah anak & keluarga viral HD (>=720p), mirip pola Lantai 1."""
     update_crew(state, "nana", "Working", f"Riset konten ramah anak {'Shorts' if mode_shorts else 'Panjang'} HD...")
 
-    # Cek antrean link cadangan dari dashboard Lantai 2 terlebih dahulu
     q_data = muat_json(QUEUE_FILE, {"queue": []})
     queue = q_data.get("queue", [])
     if queue:
@@ -380,7 +429,7 @@ def upload_ke_youtube(youtube, file_path, meta, state):
             "title": meta["title"],
             "description": meta["description"],
             "tags": meta.get("tags", []),
-            "categoryId": "24"  # Kategori 24 = Entertainment (Hiburan Umum / Keluarga)
+            "categoryId": "24"
         },
         "status": {
             "privacyStatus": "public",
@@ -411,7 +460,6 @@ def main():
     if not isinstance(state, dict):
         state = {}
 
-    # Pastikan struktur crew selalu memakai peran Zona Anak (bukan Clipper Game)
     default_crew = {
         "nana": {"name": "Nana", "role": "Kids & Family Trend Researcher", "division": "Riset Konten Anak & Keluarga Viral", "status": "Standby", "bubble": "Siap riset konten ramah anak"},
         "bimo": {"name": "Bimo", "role": "HD Video Assembler & Quality Control", "division": "Unduh & Audit Resolusi HD (>=720p)", "status": "Standby", "bubble": "Siap rakit video HD"},
@@ -435,7 +483,6 @@ def main():
     state.setdefault("logs", [])
     state["made_for_kids"] = MADE_FOR_KIDS
 
-    # Jam istirahat sistem 05:00 - 06:00 WIB
     if jam_sekarang == 5:
         state["office_open"] = False
         state["active_work"] = 0
@@ -458,7 +505,16 @@ def main():
     # 1. Indah memoderasi judol & membalas komentar penonton
     moderasi_dan_balas_komentar(youtube, state)
 
-    # 2. Cek kuota harian Lantai 2 (1 Shorts + 1 Video Panjang)
+    # 2. Prioritas Tahap 1: Cek lagu yang diunggah manual ke Lantai 2
+    job_lagu = cek_lagu_baru_lantai_2(state)
+    if job_lagu:
+        state["active_work"] = 1
+        tambah_log(state, f"Lagu Lantai 2 siap diproses di Tahap 2: {job_lagu['title']} ({job_lagu['filename']})")
+        state["last_updated"] = str_wib()
+        simpan_json(STATUS_FILE, state)
+        return
+
+    # 3. Cek kuota harian Lantai 2 (1 Shorts + 1 Video Panjang)
     target_mode = None
     if quota.get("shorts_count", 0) < 1:
         target_mode = "shorts"
