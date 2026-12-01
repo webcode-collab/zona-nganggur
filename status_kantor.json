@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-01 13:10:48 WIB",
+  "last_updated": "2026-12-01 13:10:50 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -81,6 +81,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=aejx26PqoAM"
   },
   "logs": [
+    "[13:10:50 WIB] Putri mengunggah dengan SEO optimal: '3.5M views · 59K reactions | Full episode sub indo...'",
     "[13:10:48 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
     "[13:02:03 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
     "[13:01:03 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
@@ -114,8 +115,7 @@
     "[13:00:11 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 42 mnt): '[Multi SUB] （全集）穿越重生後，他本來想隱藏身分躺平當鹹魚，誰知開局...'",
     "[13:00:11 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[13:00:07 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 34 mnt): '🔥【短劇全集】父母偏心把她嫁到農村，妹妹嫁豪門還來羞辱！殊不知她老公是海城首富，...'",
-    "[13:00:07 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:00 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 46 mnt): '【短劇全集】🔥新任美女總裁竟是拋棄我的前女友！😱我在會議室睡覺被她當場抓包，沒想...'"
+    "[13:00:07 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -137,7 +137,7 @@
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Siap publikasi link cadangan (Panjang 0/1 & Shorts 0/1)"
+      "bubble": "Meracik SEO & mengunggah ke YouTube..."
     },
     "indah": {
       "name": "Indah",
