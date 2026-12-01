@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-01 19:47:07 WIB",
+  "last_updated": "2026-12-01 19:47:45 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -13,7 +13,8 @@
     "5jV3TRwXBZ4",
     "ext_bc1e85c394",
     "ext_c7d00723ef",
-    "ext_68a39f0da7"
+    "ext_68a39f0da7",
+    "ext_71012281b1"
   ],
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
@@ -38,10 +39,11 @@
     }
   ],
   "latest_seo": {
-    "youtube_title": "3.5M views · 59K reactions | Full episode sub indo | Chanel | Drama AI Full Episode Sub Indo",
-    "youtube_url": "https://www.youtube.com/watch?v=qwKGEZLD0EE"
+    "youtube_title": "261K views · 3.2K reactions | memegang kekayaan dan membuat semua | Drama AI Sub Indo #Shorts",
+    "youtube_url": "https://www.youtube.com/shorts/G8KrbTzyHe8"
   },
   "logs": [
+    "[19:47:45 WIB] Putri sukses memposting YouTube Shorts (<3 menit) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/shorts/G8KrbTzyHe8 [Aman & Publik]",
     "[19:47:07 WIB] Putri mengunggah dengan SEO optimal: '261K views · 3.2K reactions | memegang kekayaan da...'",
     "[19:47:04 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
     "[19:43:12 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
@@ -75,8 +77,7 @@
     "[13:00:49 WIB] Kandidat #15 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[13:00:45 WIB] Riko menganalisis hak cipta kandidat #15 (2 jam 5 mnt): '【AI漫剧全集】凶脸新生吓哭校花她竟是相识多年的网友！《长得太凶，吓哭校花成老婆...'",
     "[13:00:45 WIB] Kandidat #14 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:42 WIB] Riko menganalisis hak cipta kandidat #14 (36.8 mnt): '✨🚀【短劇全集】《一碗水饺的分量》#AI短剧 #最新短劇全集 #短劇全集 #短劇...'",
-    "[13:00:42 WIB] Kandidat #13 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[13:00:42 WIB] Riko menganalisis hak cipta kandidat #14 (36.8 mnt): '✨🚀【短劇全集】《一碗水饺的分量》#AI短剧 #最新短劇全集 #短劇全集 #短劇...'"
   ],
   "crew": {
     "rara": {
@@ -194,6 +195,16 @@
       "published_at": "2026-12-01 13:01 WIB",
       "expected_public": true,
       "quota_refunded": false
+    },
+    {
+      "yt_id": "G8KrbTzyHe8",
+      "source_id": "ext_71012281b1",
+      "title": "261K views · 3.2K reactions | memegang kekayaan dan membuat semua | Drama AI Sub Indo #Shorts",
+      "resolution": "720x1280",
+      "format": "Shorts",
+      "published_at": "2026-12-01 19:43 WIB",
+      "expected_public": true,
+      "quota_refunded": false
     }
   ],
   "blocked_videos": [
@@ -230,12 +241,14 @@
     "Sub Indo drama chinal : The Contract of Not Being | Drama AI Full Episode",
     "3.5M views · 59K reactions | Full episode sub indo | Chanel Sudrun",
     "3.5M views · 59K reactions | Full episode sub indo | Chanel | Drama AI Full Episode Sub Indo",
-    "Full episode masuk kedalam dunia buku novel | Chanel | Drama AI Full Episode Sub Indo"
+    "Full episode masuk kedalam dunia buku novel | Chanel | Drama AI Full Episode Sub Indo",
+    "261K views · 3.2K reactions | memegang kekayaan dan membuat semua orang terpesona saat bertindak | Kheyra Drama",
+    "261K views · 3.2K reactions | memegang kekayaan dan membuat semua | Drama AI Sub Indo #Shorts"
   ],
   "daily_quota": {
     "date": "2026-12-01",
     "long_count": 1,
-    "shorts_count": 0
+    "shorts_count": 1
   },
   "deleted_judol_count": 0,
   "alerted_videos": [
