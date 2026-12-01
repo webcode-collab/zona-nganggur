@@ -188,7 +188,7 @@
       </div>
       <div class="backup-box" id="song-upload-box">
         <div style="font-size:11px; color:#94a3b8;">
-          Unggah file lagu (`.mp3`/`.wav`, 3+ menit) agar tim AI Lantai 2 langsung menyusun klip petualangan dunia blok.
+          Unggah file lagu (`.mp3`/`.wav`, 3+ menit) agar tim AI Lantai 2 menyusun klip petualangan dunia blok & paket medsos.
         </div>
         <div class="backup-row">
           <input type="file" id="song-file-input" accept=".mp3,.wav,.m4a,.ogg,audio/*" class="backup-input" />
@@ -199,6 +199,9 @@
         <div class="upload-status-msg" id="song-upload-status">Siap menerima file lagu baru.</div>
         <div class="upload-status-msg" id="song-storyboard-summary" style="color:#a5f3fc; margin-top:4px;">
           Storyboard Nana: Menunggu lagu baru di Lantai 2.
+        </div>
+        <div class="upload-status-msg" id="song-medsos-summary" style="color:#86efac; margin-top:2px;">
+          Paket Medsos Dina: Menunggu render klip hook.
         </div>
         <div class="backup-queue-list" id="song-queue-list">Memuat antrean lagu...</div>
       </div>
@@ -1364,6 +1367,16 @@
             sbBox.innerText = `🎵 Lagu aktif: ${state.active_song_job.title} — Nana sedang menyiapkan storyboard...`;
           } else {
             sbBox.innerText = 'Storyboard Nana: Menunggu lagu baru di Lantai 2.';
+          }
+        }
+
+        const medsosBox = document.getElementById('song-medsos-summary');
+        if (medsosBox) {
+          if (state.latest_medsos_package && state.latest_medsos_package.title) {
+            const mp = state.latest_medsos_package;
+            medsosBox.innerText = `📱 Paket Medsos "${mp.title}": ${mp.hook_count} klip hook siap (YouTube, Shorts, TikTok, Reels)`;
+          } else {
+            medsosBox.innerText = 'Paket Medsos Dina: Menunggu render klip hook.';
           }
         }
 
