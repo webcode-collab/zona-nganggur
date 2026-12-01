@@ -1,19 +1,6 @@
 {
   "pending": [
     {
-      "filename": "Jalan_Blok__1_.mp3",
-      "filepath": "/home/runner/work/zona-nganggur/zona-nganggur/studio_3d/inbox_lagu/Jalan_Blok__1_.mp3",
-      "title": "Jalan Blok 1 ",
-      "lyrics": "",
-      "platforms": [
-        "youtube",
-        "shorts",
-        "tiktok",
-        "reels"
-      ],
-      "added_at": "2026-12-01T04:29:04.162Z"
-    },
-    {
       "filename": "Jalan_Blok.mp3",
       "filepath": "studio_3d/inbox_lagu/Jalan_Blok.mp3",
       "title": "Jalan Blok",
@@ -27,5 +14,7 @@
       "added_at": "2026-12-01T04:35:01.313Z"
     }
   ],
-  "processed": []
+  "processed": [
+    "Jalan_Blok__1_.mp3"
+  ]
 }
