@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-02 08:54:00 WIB",
+  "last_updated": "2026-12-03 06:47:36 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -84,6 +84,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=Ru3vtAUca-I"
   },
   "logs": [
+    "[06:47:36 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[08:54:00 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[08:53:52 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (1440x2560): https://www.youtube.com/watch?v=Ru3vtAUca-I [Aman & Publik]",
     "[08:53:35 WIB] Putri mengunggah dengan SEO optimal: '1.6M views · 25K reactions | Kencan palsu jadi cin...'",
@@ -117,8 +118,7 @@
     "[08:50:56 WIB] Kandidat #7 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[08:50:52 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 51 mnt): '相親被嫌沒房沒車！只有賣燒烤的女孩願嫁我，沒想到她的真心竟讓我暴富千萬！💰🔥...'",
     "[08:50:52 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[08:50:48 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 12 mnt): 'Dumped, then gifted a tycoon system and ...'",
-    "[08:50:48 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[08:50:48 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 12 mnt): 'Dumped, then gifted a tycoon system and ...'"
   ],
   "crew": {
     "rara": {
@@ -153,8 +153,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -302,8 +302,8 @@
     "1.6M views · 25K reactions | Kencan palsu jadi cinta sejati |  | Drama AI Full Episode Sub Indo"
   ],
   "daily_quota": {
-    "date": "2026-12-02",
-    "long_count": 1,
+    "date": "2026-12-03",
+    "long_count": 0,
     "shorts_count": 0
   },
   "deleted_judol_count": 0,
