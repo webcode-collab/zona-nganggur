@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-02 08:53:35 WIB",
+  "last_updated": "2026-12-02 08:53:52 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -14,7 +14,8 @@
     "ext_bc1e85c394",
     "ext_c7d00723ef",
     "ext_68a39f0da7",
-    "ext_71012281b1"
+    "ext_71012281b1",
+    "ext_f8218cdb0a"
   ],
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
@@ -79,10 +80,11 @@
     }
   ],
   "latest_seo": {
-    "youtube_title": "261K views · 3.2K reactions | memegang kekayaan dan membuat semua | Drama AI Sub Indo #Shorts",
-    "youtube_url": "https://www.youtube.com/shorts/G8KrbTzyHe8"
+    "youtube_title": "1.6M views · 25K reactions | Kencan palsu jadi cinta sejati |  | Drama AI Full Episode Sub Indo",
+    "youtube_url": "https://www.youtube.com/watch?v=Ru3vtAUca-I"
   },
   "logs": [
+    "[08:53:52 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (1440x2560): https://www.youtube.com/watch?v=Ru3vtAUca-I [Aman & Publik]",
     "[08:53:35 WIB] Putri mengunggah dengan SEO optimal: '1.6M views · 25K reactions | Kencan palsu jadi cin...'",
     "[08:53:33 WIB] Riko menyerahkan video HD (1440x2560) & Sub Indo ke Putri!",
     "[08:52:16 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
@@ -116,8 +118,7 @@
     "[08:50:52 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[08:50:48 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 12 mnt): 'Dumped, then gifted a tycoon system and ...'",
     "[08:50:48 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[08:50:43 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 27 mnt): '🔥除夕被岳父当众赶下桌，他撤掉天价宴席转身离去，谁料竟是集团掌舵人，岳家还欠他三...'",
-    "[08:50:43 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[08:50:43 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 27 mnt): '🔥除夕被岳父当众赶下桌，他撤掉天价宴席转身离去，谁料竟是集团掌舵人，岳家还欠他三...'"
   ],
   "crew": {
     "rara": {
@@ -245,6 +246,16 @@
       "published_at": "2026-12-01 19:43 WIB",
       "expected_public": true,
       "quota_refunded": false
+    },
+    {
+      "yt_id": "Ru3vtAUca-I",
+      "source_id": "ext_f8218cdb0a",
+      "title": "1.6M views · 25K reactions | Kencan palsu jadi cinta sejati |  | Drama AI Full Episode Sub Indo",
+      "resolution": "1440x2560",
+      "format": "Video Panjang",
+      "published_at": "2026-12-02 08:51 WIB",
+      "expected_public": true,
+      "quota_refunded": false
     }
   ],
   "blocked_videos": [
@@ -286,11 +297,13 @@
     "261K views · 3.2K reactions | memegang kekayaan dan membuat semua | Drama AI Sub Indo #Shorts",
     "Awalnya pemuda ini diremehkan, ternyata dia adalah seorang #sangperintismiliarder",
     "Sang Perintis Miliarder Season 1 | Eng Dub sub Indo",
-    "Drama China | memegang kekayaan dan membuat semua tunduk | Drama AI Sub Indo #Shorts"
+    "Drama China | memegang kekayaan dan membuat semua tunduk | Drama AI Sub Indo #Shorts",
+    "1.6M views · 25K reactions | Kencan palsu jadi cinta sejati | Drama lux",
+    "1.6M views · 25K reactions | Kencan palsu jadi cinta sejati |  | Drama AI Full Episode Sub Indo"
   ],
   "daily_quota": {
     "date": "2026-12-02",
-    "long_count": 0,
+    "long_count": 1,
     "shorts_count": 0
   },
   "deleted_judol_count": 0,
