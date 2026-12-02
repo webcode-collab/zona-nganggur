@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-03 06:47:38 WIB",
+  "last_updated": "2026-12-03 06:47:45 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -25,7 +25,8 @@
     "UgyUHTpD2wzqoXFzLkB4AaABAg",
     "UgxQjY8F3M51l30v2EZ4AaABAg",
     "UgxPkyPLEPXSANewWaJ4AaABAg",
-    "UgyT1a12IlNHQ3po-p54AaABAg"
+    "UgyT1a12IlNHQ3po-p54AaABAg",
+    "UgyaKsl2ZnuEBHk8v1Z4AaABAg"
   ],
   "watchlist": [
     {
@@ -84,6 +85,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=Ru3vtAUca-I"
   },
   "logs": [
+    "[06:47:41 WIB] Indah membalas @agusfitriyanto3669 (jeda alami): 'Makasih sudah menemani nonton Agusfitriyanto3669 ✨...'",
     "[06:47:36 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[08:54:00 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[08:53:52 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (1440x2560): https://www.youtube.com/watch?v=Ru3vtAUca-I [Aman & Publik]",
@@ -117,8 +119,7 @@
     "[08:50:56 WIB] Riko menganalisis hak cipta kandidat #8 (2 jam 10 mnt): '開學前彩票中了100塊，竟激活每日一億系統...'",
     "[08:50:56 WIB] Kandidat #7 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[08:50:52 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 51 mnt): '相親被嫌沒房沒車！只有賣燒烤的女孩願嫁我，沒想到她的真心竟讓我暴富千萬！💰🔥...'",
-    "[08:50:52 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[08:50:48 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 12 mnt): 'Dumped, then gifted a tycoon system and ...'"
+    "[08:50:52 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -147,7 +148,7 @@
       "role": "23H Community & Anti-Judol Moderator",
       "division": "Moderasi Judol & Balas Komen (1-5 mnt)",
       "status": "Working",
-      "bubble": "Siaga 23 jam: Menyaring judol & cek jeda komen 1-5 mnt..."
+      "bubble": "Siaga 23 Jam • Hapus 0 judol, balas 1 komen"
     },
     "bos_jem": {
       "name": "Bos Jem",
