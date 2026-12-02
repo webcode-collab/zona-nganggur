@@ -1,7 +1,7 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-01 19:47:52 WIB",
-  "active_work": 0,
+  "last_updated": "2026-12-02 08:50:01 WIB",
+  "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
     "dm_xc04mnu",
@@ -43,6 +43,7 @@
     "youtube_url": "https://www.youtube.com/shorts/G8KrbTzyHe8"
   },
   "logs": [
+    "[08:50:01 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[19:47:52 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[19:47:45 WIB] Putri sukses memposting YouTube Shorts (<3 menit) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/shorts/G8KrbTzyHe8 [Aman & Publik]",
     "[19:47:07 WIB] Putri mengunggah dengan SEO optimal: '261K views · 3.2K reactions | memegang kekayaan da...'",
@@ -76,8 +77,7 @@
     "[13:00:53 WIB] Kandidat #16 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[13:00:49 WIB] Riko menganalisis hak cipta kandidat #16 (1 jam 17 mnt): '【AI漫剧全集】婚礼被锁后备箱新郎三次挂电话她报警让婆家付出代价！《被关进后备箱...'",
     "[13:00:49 WIB] Kandidat #15 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:45 WIB] Riko menganalisis hak cipta kandidat #15 (2 jam 5 mnt): '【AI漫剧全集】凶脸新生吓哭校花她竟是相识多年的网友！《长得太凶，吓哭校花成老婆...'",
-    "[13:00:45 WIB] Kandidat #14 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[13:00:45 WIB] Riko menganalisis hak cipta kandidat #15 (2 jam 5 mnt): '【AI漫剧全集】凶脸新生吓哭校花她竟是相识多年的网友！《长得太凶，吓哭校花成老婆...'"
   ],
   "crew": {
     "rara": {
@@ -112,8 +112,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Kuota Hari Ini Selesai: Panjang 1/1 • Shorts 1/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -246,9 +246,9 @@
     "261K views · 3.2K reactions | memegang kekayaan dan membuat semua | Drama AI Sub Indo #Shorts"
   ],
   "daily_quota": {
-    "date": "2026-12-01",
-    "long_count": 1,
-    "shorts_count": 1
+    "date": "2026-12-02",
+    "long_count": 0,
+    "shorts_count": 0
   },
   "deleted_judol_count": 0,
   "alerted_videos": [
