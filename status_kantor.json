@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-02 08:51:45 WIB",
+  "last_updated": "2026-12-02 08:53:33 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -83,6 +83,10 @@
     "youtube_url": "https://www.youtube.com/shorts/G8KrbTzyHe8"
   },
   "logs": [
+    "[08:53:33 WIB] Riko menyerahkan video HD (1440x2560) & Sub Indo ke Putri!",
+    "[08:52:16 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
+    "[08:51:48 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[08:51:48 WIB] Riko memproses link cadangan Facebook: '1.6M views · 25K reactions | Kencan palsu jad...'",
     "[08:51:45 WIB] Jalur otomatis terkendala — Riko memeriksa 2 link cadangan YT/FB dari antrean...",
     "[08:51:45 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[08:51:40 WIB] Riko menganalisis hak cipta kandidat #18 (2 jam 10 mnt): '【AI漫剧全集】倒贴两百被赶出门，外婆靠一手热菜逆风翻盘让全家高攀不起！《外婆》...'",
@@ -113,11 +117,7 @@
     "[08:50:48 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[08:50:43 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 27 mnt): '🔥除夕被岳父当众赶下桌，他撤掉天价宴席转身离去，谁料竟是集团掌舵人，岳家还欠他三...'",
     "[08:50:43 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[08:50:39 WIB] Riko menganalisis hak cipta kandidat #4 (2 jam 19 mnt): '綁定系統第一天，我惹上了全校不敢惹的校花...'",
-    "[08:50:39 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[08:50:35 WIB] Riko menganalisis hak cipta kandidat #3 (2 jam 32 mnt): '彩票中獎一億兩千三百五十萬，中獎當天撞破女友出軌，被人打傷頭部後覺醒異能，能夠看...'",
-    "[08:50:35 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[08:50:29 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 46 mnt): '【短劇全集】🔥新任美女總裁竟是拋棄我的前女友！😱我在會議室睡覺被她當場抓包，沒想...'"
+    "[08:50:39 WIB] Riko menganalisis hak cipta kandidat #4 (2 jam 19 mnt): '綁定系統第一天，我惹上了全校不敢惹的校花...'"
   ],
   "crew": {
     "rara": {
@@ -132,7 +132,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
