@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-02 08:50:01 WIB",
+  "last_updated": "2026-12-02 08:50:23 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -28,14 +28,54 @@
   ],
   "watchlist": [
     {
-      "id": "hm_s9aKBKek",
-      "title": "AI-generated 'micro-dramas' on Chinese social media transforming industry | ABC NEWS",
-      "url": "https://www.youtube.com/watch?v=hm_s9aKBKek",
-      "views": 22107,
-      "duration": 142,
-      "is_short": true,
-      "engagement_score": 22107,
-      "dub_type": "Drama China AI (2.4 mnt • 22,107 views)"
+      "id": "3UNU3E_spxo",
+      "title": "全集🌷在宴會上偷吃雞腿的髒乞丐，竟是女董事長的親生女兒！她一眼看到女孩額頭上的小花胎記，確認這正是自己失散多年的骨肉！她親自將她帶回豪門，從此捧在手心百般寵愛，彌補她多年來受盡的苦楚！",
+      "url": "https://www.youtube.com/watch?v=3UNU3E_spxo",
+      "views": 3271739,
+      "duration": 4010,
+      "is_short": false,
+      "engagement_score": 3271739,
+      "dub_type": "Drama Barat/Global AI (1 jam 6 mnt • 3,271,739 views)"
+    },
+    {
+      "id": "sVm7oOxfriE",
+      "title": "【短劇全集】🔥新任美女總裁竟是拋棄我的前女友！😱我在會議室睡覺被她當場抓包，沒想到她竟瘋狂倒追我！六年後重逢，隱藏身世曝光，連女兒都有了！💥#霸總追夫 #都市逆襲",
+      "url": "https://www.youtube.com/watch?v=sVm7oOxfriE",
+      "views": 806407,
+      "duration": 6410,
+      "is_short": false,
+      "engagement_score": 1128969,
+      "dub_type": "Drama Barat/Global AI (1 jam 46 mnt • 806,407 views)"
+    },
+    {
+      "id": "gTxtPRSQhQo",
+      "title": "彩票中獎一億兩千三百五十萬，中獎當天撞破女友出軌，被人打傷頭部後覺醒異能，能夠看見人與人之間的姻緣紅線。以普通人身分開啟相親",
+      "url": "https://www.youtube.com/watch?v=gTxtPRSQhQo",
+      "views": 959524,
+      "duration": 9176,
+      "is_short": false,
+      "engagement_score": 959524,
+      "dub_type": "Drama Barat/Global AI (2 jam 32 mnt • 959,524 views)"
+    },
+    {
+      "id": "B_BvBi0NcAs",
+      "title": "綁定系統第一天，我惹上了全校不敢惹的校花",
+      "url": "https://www.youtube.com/watch?v=B_BvBi0NcAs",
+      "views": 757127,
+      "duration": 8343,
+      "is_short": false,
+      "engagement_score": 757127,
+      "dub_type": "Drama Barat/Global AI (2 jam 19 mnt • 757,127 views)"
+    },
+    {
+      "id": "YjgmIZddWnw",
+      "title": "🔥除夕被岳父当众赶下桌，他撤掉天价宴席转身离去，谁料竟是集团掌舵人，岳家还欠他三百万！《除夕夜被岳父赶下桌，我走后他们却慌了》#盛世短剧#短剧#AI短剧#逆袭#漫剧",
+      "url": "https://www.youtube.com/watch?v=YjgmIZddWnw",
+      "views": 471846,
+      "duration": 5250,
+      "is_short": false,
+      "engagement_score": 660584,
+      "dub_type": "Drama China AI (1 jam 27 mnt • 471,846 views)"
     }
   ],
   "latest_seo": {
@@ -43,6 +83,9 @@
     "youtube_url": "https://www.youtube.com/shorts/G8KrbTzyHe8"
   },
   "logs": [
+    "[08:50:23 WIB] Rara selesai menganalisis 28 drama AI & menyerahkan ke Riko.",
+    "[08:50:20 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #2: 'AI短剧 全集 完整版'...",
+    "[08:50:04 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #1: 'ai generated drama full movie'...",
     "[08:50:01 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[19:47:52 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[19:47:45 WIB] Putri sukses memposting YouTube Shorts (<3 menit) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/shorts/G8KrbTzyHe8 [Aman & Publik]",
@@ -74,18 +117,15 @@
     "[13:00:56 WIB] Riko menganalisis hak cipta kandidat #18 (49.9 mnt): '【全集】真千金回歸，家宴上被千金百般刁難，殊不知她是頂級科技公司的女總裁，直接在...'",
     "[13:00:56 WIB] Kandidat #17 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[13:00:53 WIB] Riko menganalisis hak cipta kandidat #17 (45.9 mnt): '【AI真人短劇全集】籌備婚禮時，車載藍牙意外連上了一段聲音！未婚妻不知道，這次我...'",
-    "[13:00:53 WIB] Kandidat #16 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:49 WIB] Riko menganalisis hak cipta kandidat #16 (1 jam 17 mnt): '【AI漫剧全集】婚礼被锁后备箱新郎三次挂电话她报警让婆家付出代价！《被关进后备箱...'",
-    "[13:00:49 WIB] Kandidat #15 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[13:00:45 WIB] Riko menganalisis hak cipta kandidat #15 (2 jam 5 mnt): '【AI漫剧全集】凶脸新生吓哭校花她竟是相识多年的网友！《长得太凶，吓哭校花成老婆...'"
+    "[13:00:53 WIB] Kandidat #16 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
       "name": "Rara",
       "role": "AI Drama China & Barat Analyst",
       "division": "Riset & Analisis Tren YouTube",
-      "status": "Standby",
-      "bubble": "Riset harian 1/1 Panjang & 1/1 Shorts tuntas!"
+      "status": "Working",
+      "bubble": "Menyerahkan 28 kandidat hasil analisis ke Riko"
     },
     "riko": {
       "name": "Riko",
@@ -112,8 +152,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Working",
-      "bubble": "Mengaudit status takedown & blokir video..."
+      "status": "Monitoring",
+      "bubble": "Mengawasi produksi wajib: Drama Panjang (5 mnt - 3 jam)"
     }
   },
   "published_history": [
@@ -243,7 +283,10 @@
     "3.5M views · 59K reactions | Full episode sub indo | Chanel | Drama AI Full Episode Sub Indo",
     "Full episode masuk kedalam dunia buku novel | Chanel | Drama AI Full Episode Sub Indo",
     "261K views · 3.2K reactions | memegang kekayaan dan membuat semua orang terpesona saat bertindak | Kheyra Drama",
-    "261K views · 3.2K reactions | memegang kekayaan dan membuat semua | Drama AI Sub Indo #Shorts"
+    "261K views · 3.2K reactions | memegang kekayaan dan membuat semua | Drama AI Sub Indo #Shorts",
+    "Awalnya pemuda ini diremehkan, ternyata dia adalah seorang #sangperintismiliarder",
+    "Sang Perintis Miliarder Season 1 | Eng Dub sub Indo",
+    "Drama China | memegang kekayaan dan membuat semua tunduk | Drama AI Sub Indo #Shorts"
   ],
   "daily_quota": {
     "date": "2026-12-02",
