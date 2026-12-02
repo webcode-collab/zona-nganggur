@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-03 06:47:45 WIB",
+  "last_updated": "2026-12-03 06:47:47 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -85,6 +85,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=Ru3vtAUca-I"
   },
   "logs": [
+    "[06:47:47 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[06:47:41 WIB] Indah membalas @agusfitriyanto3669 (jeda alami): 'Makasih sudah menemani nonton Agusfitriyanto3669 ✨...'",
     "[06:47:36 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[08:54:00 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
@@ -118,8 +119,7 @@
     "[08:51:00 WIB] Kandidat #8 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[08:50:56 WIB] Riko menganalisis hak cipta kandidat #8 (2 jam 10 mnt): '開學前彩票中了100塊，竟激活每日一億系統...'",
     "[08:50:56 WIB] Kandidat #7 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[08:50:52 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 51 mnt): '相親被嫌沒房沒車！只有賣燒烤的女孩願嫁我，沒想到她的真心竟讓我暴富千萬！💰🔥...'",
-    "[08:50:52 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[08:50:52 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 51 mnt): '相親被嫌沒房沒車！只有賣燒烤的女孩願嫁我，沒想到她的真心竟讓我暴富千萬！💰🔥...'"
   ],
   "crew": {
     "rara": {
@@ -127,21 +127,21 @@
       "role": "AI Drama China & Barat Analyst",
       "division": "Riset & Analisis Tren YouTube",
       "status": "Working",
-      "bubble": "Terus menganalisis drama AI HD (Shorts 0/1)"
+      "bubble": "Terus menganalisis drama AI HD (Panjang 0/1 & Shorts 0/1)"
     },
     "riko": {
       "name": "Riko",
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Siap audit hak cipta & unduh video (Shorts 0/1)"
+      "bubble": "Siap audit hak cipta & unduh video (Panjang 0/1 & Shorts 0/1)"
     },
     "putri": {
       "name": "Putri",
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Menyiapkan SEO & publikasi (Shorts 0/1)"
+      "bubble": "Menyiapkan SEO & publikasi (Panjang 0/1 & Shorts 0/1)"
     },
     "indah": {
       "name": "Indah",
@@ -154,8 +154,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Working",
-      "bubble": "Mengaudit status takedown & blokir video..."
+      "status": "Monitoring",
+      "bubble": "Mengawal target belum selesai: Panjang 0/1 & Shorts 0/1"
     }
   },
   "published_history": [
