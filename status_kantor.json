@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-02 08:53:57 WIB",
+  "last_updated": "2026-12-02 08:54:00 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -84,6 +84,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=Ru3vtAUca-I"
   },
   "logs": [
+    "[08:54:00 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[08:53:52 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (1440x2560): https://www.youtube.com/watch?v=Ru3vtAUca-I [Aman & Publik]",
     "[08:53:35 WIB] Putri mengunggah dengan SEO optimal: '1.6M views · 25K reactions | Kencan palsu jadi cin...'",
     "[08:53:33 WIB] Riko menyerahkan video HD (1440x2560) & Sub Indo ke Putri!",
@@ -117,8 +118,7 @@
     "[08:50:52 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 51 mnt): '相親被嫌沒房沒車！只有賣燒烤的女孩願嫁我，沒想到她的真心竟讓我暴富千萬！💰🔥...'",
     "[08:50:52 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[08:50:48 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 12 mnt): 'Dumped, then gifted a tycoon system and ...'",
-    "[08:50:48 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[08:50:43 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 27 mnt): '🔥除夕被岳父当众赶下桌，他撤掉天价宴席转身离去，谁料竟是集团掌舵人，岳家还欠他三...'"
+    "[08:50:48 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -126,21 +126,21 @@
       "role": "AI Drama China & Barat Analyst",
       "division": "Riset & Analisis Tren YouTube",
       "status": "Working",
-      "bubble": "Menyerahkan 28 kandidat hasil analisis ke Riko"
+      "bubble": "Terus menganalisis drama AI HD (Shorts 0/1)"
     },
     "riko": {
       "name": "Riko",
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Mengunduh video HD & Sub Indo..."
+      "bubble": "Siap audit hak cipta & unduh video (Shorts 0/1)"
     },
     "putri": {
       "name": "Putri",
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Meracik SEO & mengunggah ke YouTube..."
+      "bubble": "Menyiapkan SEO & publikasi (Shorts 0/1)"
     },
     "indah": {
       "name": "Indah",
@@ -154,7 +154,7 @@
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi wajib: Drama Panjang (5 mnt - 3 jam)"
+      "bubble": "Mengawal target belum selesai: Shorts 0/1"
     }
   },
   "published_history": [
