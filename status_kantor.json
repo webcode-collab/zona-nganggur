@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-04 10:08:03 WIB",
+  "last_updated": "2026-12-04 10:15:30 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -85,6 +85,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=Ru3vtAUca-I"
   },
   "logs": [
+    "[10:15:30 WIB] Riko menyerahkan video HD (1080x1440) & Sub Indo ke Putri!",
+    "[10:08:42 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
+    "[10:08:07 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[10:08:07 WIB] Riko memproses link cadangan Facebook: '582K views · 12K reactions | full tanpa jeda!...'",
     "[10:08:03 WIB] Jalur otomatis terkendala — Riko memeriksa 2 link cadangan YT/FB dari antrean...",
     "[10:08:03 WIB] Kandidat #18 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
     "[10:07:58 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 12 mnt): 'She Became the CEO’s Substitute Bride—An...'",
@@ -115,11 +119,7 @@
     "[10:07:00 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[10:06:56 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'",
     "[10:06:56 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[10:06:50 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 40 mnt): 'The World’s Top Assassin Reborn as a Pri...'",
-    "[10:06:50 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[10:06:46 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'",
-    "[10:06:46 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[10:06:39 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 35 mnt): 'After 12 Years, She Caught Her Billionai...'"
+    "[10:06:50 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 40 mnt): 'The World’s Top Assassin Reborn as a Pri...'"
   ],
   "crew": {
     "rara": {
@@ -134,7 +134,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
