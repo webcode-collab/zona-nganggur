@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-05 02:57:14 WIB",
+  "last_updated": "2026-12-05 02:57:33 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -87,6 +87,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=CHbcmUfdc9k"
   },
   "logs": [
+    "[02:57:33 WIB] Link cadangan gagal diproses (Resolusi fisik file hanya 480x838 (wajib HD >= 720p)), cek antrean berikutnya...",
+    "[02:57:18 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[02:57:18 WIB] Riko memproses link cadangan Facebook: '1.1M views · 22K reactions | (full_episode) D...'",
     "[02:57:14 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
     "[02:57:14 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[02:57:08 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 59 mnt): 'She Sacrificed Everything for Him… He Be...'",
@@ -118,10 +121,7 @@
     "[02:56:00 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 35 mnt): 'CEO Fake Death, Bets Fiancée Will Flee i...'",
     "[02:56:00 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[02:55:55 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 10 mnt): 'FULL🔥They Bullied the Wrong Cleaner... S...'",
-    "[02:55:55 WIB] Kandidat #3 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
-    "[02:55:48 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 38 mnt): 'Billionaire’s Grandson pretended to be a...'",
-    "[02:55:48 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[02:55:43 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 17 mnt): '【FUll】😱 she pretended to be homeless, bu...'"
+    "[02:55:55 WIB] Kandidat #3 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -136,7 +136,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
