@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-04 10:15:32 WIB",
+  "last_updated": "2026-12-04 10:16:03 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -15,7 +15,8 @@
     "ext_c7d00723ef",
     "ext_68a39f0da7",
     "ext_71012281b1",
-    "ext_f8218cdb0a"
+    "ext_f8218cdb0a",
+    "ext_e879e1f053"
   ],
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
@@ -81,10 +82,11 @@
     }
   ],
   "latest_seo": {
-    "youtube_title": "1.6M views · 25K reactions | Kencan palsu jadi cinta sejati |  | Drama AI Full Episode Sub Indo",
-    "youtube_url": "https://www.youtube.com/watch?v=Ru3vtAUca-I"
+    "youtube_title": "582K views · 12K reactions | full tanpa jeda! | Drama Series B | Drama AI Full Episode Sub Indo",
+    "youtube_url": "https://www.youtube.com/watch?v=Eo39EAIEZ5Y"
   },
   "logs": [
+    "[10:16:03 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (1080x1440): https://www.youtube.com/watch?v=Eo39EAIEZ5Y [Aman & Publik]",
     "[10:15:32 WIB] Putri mengunggah dengan SEO optimal: '582K views · 12K reactions | full tanpa jeda! | Dr...'",
     "[10:15:30 WIB] Riko menyerahkan video HD (1080x1440) & Sub Indo ke Putri!",
     "[10:08:42 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
@@ -118,8 +120,7 @@
     "[10:07:06 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[10:07:00 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'",
     "[10:07:00 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[10:06:56 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'",
-    "[10:06:56 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[10:06:56 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'"
   ],
   "crew": {
     "rara": {
@@ -257,6 +258,16 @@
       "published_at": "2026-12-02 08:51 WIB",
       "expected_public": true,
       "quota_refunded": false
+    },
+    {
+      "yt_id": "Eo39EAIEZ5Y",
+      "source_id": "ext_e879e1f053",
+      "title": "582K views · 12K reactions | full tanpa jeda! | Drama Series B | Drama AI Full Episode Sub Indo",
+      "resolution": "1080x1440",
+      "format": "Video Panjang",
+      "published_at": "2026-12-04 10:08 WIB",
+      "expected_public": true,
+      "quota_refunded": false
     }
   ],
   "blocked_videos": [
@@ -301,11 +312,13 @@
     "Drama China | memegang kekayaan dan membuat semua tunduk | Drama AI Sub Indo #Shorts",
     "1.6M views · 25K reactions | Kencan palsu jadi cinta sejati | Drama lux",
     "1.6M views · 25K reactions | Kencan palsu jadi cinta sejati |  | Drama AI Full Episode Sub Indo",
-    "Kencan palsu jadi cinta sejati |  | Drama China Full Episode Sub Indo"
+    "Kencan palsu jadi cinta sejati |  | Drama China Full Episode Sub Indo",
+    "582K views · 12K reactions | full tanpa jeda! | Drama Series Bahasa Indonesia",
+    "582K views · 12K reactions | full tanpa jeda! | Drama Series B | Drama AI Full Episode Sub Indo"
   ],
   "daily_quota": {
     "date": "2026-12-04",
-    "long_count": 0,
+    "long_count": 1,
     "shorts_count": 0
   },
   "deleted_judol_count": 0,
