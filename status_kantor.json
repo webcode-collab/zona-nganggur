@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-04 18:40:47 WIB",
+  "last_updated": "2026-12-04 18:45:29 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -86,6 +86,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=Eo39EAIEZ5Y"
   },
   "logs": [
+    "[18:45:29 WIB] Riko menyerahkan video HD (1080x1920) & Sub Indo ke Putri!",
+    "[18:41:06 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
+    "[18:40:51 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[18:40:51 WIB] Riko memproses link cadangan Facebook: '1.4M views · 25K reactions | Miliarder Yang D...'",
     "[18:40:47 WIB] Jalur otomatis terkendala — Riko memeriksa 2 link cadangan YT/FB dari antrean...",
     "[18:40:47 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[18:40:43 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 1 mnt): '💥[FULL] She Thought Her Driver Husband W...'",
@@ -116,11 +120,7 @@
     "[18:39:42 WIB] Kandidat #5 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[18:39:35 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 19 mnt): 'A Taxi Driver Gets a Dragon-God System—E...'",
     "[18:39:35 WIB] Kandidat #4 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
-    "[18:39:30 WIB] Riko menganalisis hak cipta kandidat #4 (59.2 mnt): 'Her own people pushed her from a helicop...'",
-    "[18:39:30 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[18:39:24 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'",
-    "[18:39:24 WIB] Kandidat #2 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
-    "[18:39:18 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 20 mnt): 'Full Series💕I Married a Stranger—Who Tur...'"
+    "[18:39:30 WIB] Riko menganalisis hak cipta kandidat #4 (59.2 mnt): 'Her own people pushed her from a helicop...'"
   ],
   "crew": {
     "rara": {
@@ -135,7 +135,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
