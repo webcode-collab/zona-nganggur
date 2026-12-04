@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-04 18:46:05 WIB",
+  "last_updated": "2026-12-05 02:55:14 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -87,6 +87,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=CHbcmUfdc9k"
   },
   "logs": [
+    "[02:55:14 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[18:46:05 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[18:45:48 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (1080x1920): https://www.youtube.com/watch?v=CHbcmUfdc9k [Aman & Publik]",
     "[18:45:32 WIB] Putri mengunggah dengan SEO optimal: '1.4M views · 25K reactions | Miliarder Yang Disang...'",
@@ -120,8 +121,7 @@
     "[18:39:52 WIB] Kandidat #7 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[18:39:47 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 10 mnt): 'Bullied Over a 1-Yuan Toilet Cleaning Fe...'",
     "[18:39:47 WIB] Kandidat #6 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
-    "[18:39:42 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 7 mnt): 'Hubby Cheated, Humiliated His Wife——She ...'",
-    "[18:39:42 WIB] Kandidat #5 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya..."
+    "[18:39:42 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 7 mnt): 'Hubby Cheated, Humiliated His Wife——She ...'"
   ],
   "crew": {
     "rara": {
@@ -156,8 +156,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -333,8 +333,8 @@
     "1.4M views · 25K reactions | Miliarder Yang Disangka Miskin |  | Drama AI Full Episode Sub Indo"
   ],
   "daily_quota": {
-    "date": "2026-12-04",
-    "long_count": 1,
+    "date": "2026-12-05",
+    "long_count": 0,
     "shorts_count": 0
   },
   "deleted_judol_count": 0,
