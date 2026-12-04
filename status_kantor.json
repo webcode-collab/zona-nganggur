@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-04 18:45:32 WIB",
+  "last_updated": "2026-12-04 18:45:48 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -16,7 +16,8 @@
     "ext_68a39f0da7",
     "ext_71012281b1",
     "ext_f8218cdb0a",
-    "ext_e879e1f053"
+    "ext_e879e1f053",
+    "ext_9628d3cf1b"
   ],
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
@@ -82,10 +83,11 @@
     }
   ],
   "latest_seo": {
-    "youtube_title": "582K views · 12K reactions | full tanpa jeda! | Drama Series B | Drama AI Full Episode Sub Indo",
-    "youtube_url": "https://www.youtube.com/watch?v=Eo39EAIEZ5Y"
+    "youtube_title": "1.4M views · 25K reactions | Miliarder Yang Disangka Miskin |  | Drama AI Full Episode Sub Indo",
+    "youtube_url": "https://www.youtube.com/watch?v=CHbcmUfdc9k"
   },
   "logs": [
+    "[18:45:48 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (1080x1920): https://www.youtube.com/watch?v=CHbcmUfdc9k [Aman & Publik]",
     "[18:45:32 WIB] Putri mengunggah dengan SEO optimal: '1.4M views · 25K reactions | Miliarder Yang Disang...'",
     "[18:45:29 WIB] Riko menyerahkan video HD (1080x1920) & Sub Indo ke Putri!",
     "[18:41:06 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
@@ -119,8 +121,7 @@
     "[18:39:47 WIB] Kandidat #6 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
     "[18:39:42 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 7 mnt): 'Hubby Cheated, Humiliated His Wife——She ...'",
     "[18:39:42 WIB] Kandidat #5 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
-    "[18:39:35 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 19 mnt): 'A Taxi Driver Gets a Dragon-God System—E...'",
-    "[18:39:35 WIB] Kandidat #4 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya..."
+    "[18:39:35 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 19 mnt): 'A Taxi Driver Gets a Dragon-God System—E...'"
   ],
   "crew": {
     "rara": {
@@ -269,6 +270,16 @@
       "expected_public": true,
       "quota_refunded": true,
       "status_takedown": "takedown"
+    },
+    {
+      "yt_id": "CHbcmUfdc9k",
+      "source_id": "ext_9628d3cf1b",
+      "title": "1.4M views · 25K reactions | Miliarder Yang Disangka Miskin |  | Drama AI Full Episode Sub Indo",
+      "resolution": "1080x1920",
+      "format": "Video Panjang",
+      "published_at": "2026-12-04 18:40 WIB",
+      "expected_public": true,
+      "quota_refunded": false
     }
   ],
   "blocked_videos": [
@@ -317,11 +328,13 @@
     "Kencan palsu jadi cinta sejati |  | Drama China Full Episode Sub Indo",
     "582K views · 12K reactions | full tanpa jeda! | Drama Series Bahasa Indonesia",
     "582K views · 12K reactions | full tanpa jeda! | Drama Series B | Drama AI Full Episode Sub Indo",
-    "Sub Indo | Menang Lotre 123 juta Yuan Dan Dikhianati pacar"
+    "Sub Indo | Menang Lotre 123 juta Yuan Dan Dikhianati pacar",
+    "1.4M views · 25K reactions | Miliarder Yang Disangka Miskin #reels #ai #drama | Andtree",
+    "1.4M views · 25K reactions | Miliarder Yang Disangka Miskin |  | Drama AI Full Episode Sub Indo"
   ],
   "daily_quota": {
     "date": "2026-12-04",
-    "long_count": 0,
+    "long_count": 1,
     "shorts_count": 0
   },
   "deleted_judol_count": 0,
