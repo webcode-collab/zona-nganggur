@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-04 10:15:30 WIB",
+  "last_updated": "2026-12-04 10:15:32 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -85,6 +85,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=Ru3vtAUca-I"
   },
   "logs": [
+    "[10:15:32 WIB] Putri mengunggah dengan SEO optimal: '582K views · 12K reactions | full tanpa jeda! | Dr...'",
     "[10:15:30 WIB] Riko menyerahkan video HD (1080x1440) & Sub Indo ke Putri!",
     "[10:08:42 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
     "[10:08:07 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
@@ -118,8 +119,7 @@
     "[10:07:00 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'",
     "[10:07:00 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[10:06:56 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'",
-    "[10:06:56 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[10:06:50 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 40 mnt): 'The World’s Top Assassin Reborn as a Pri...'"
+    "[10:06:56 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -141,7 +141,7 @@
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Menyiapkan SEO & publikasi (Panjang 0/1 & Shorts 0/1)"
+      "bubble": "Meracik SEO & mengunggah ke YouTube..."
     },
     "indah": {
       "name": "Indah",
