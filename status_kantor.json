@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-05 02:57:33 WIB",
+  "last_updated": "2026-12-05 02:57:34 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -87,6 +87,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=CHbcmUfdc9k"
   },
   "logs": [
+    "[02:57:34 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[02:57:33 WIB] Link cadangan gagal diproses (Resolusi fisik file hanya 480x838 (wajib HD >= 720p)), cek antrean berikutnya...",
     "[02:57:18 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
     "[02:57:18 WIB] Riko memproses link cadangan Facebook: '1.1M views · 22K reactions | (full_episode) D...'",
@@ -120,8 +121,7 @@
     "[02:56:05 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[02:56:00 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 35 mnt): 'CEO Fake Death, Bets Fiancée Will Flee i...'",
     "[02:56:00 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[02:55:55 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 10 mnt): 'FULL🔥They Bullied the Wrong Cleaner... S...'",
-    "[02:55:55 WIB] Kandidat #3 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya..."
+    "[02:55:55 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 10 mnt): 'FULL🔥They Bullied the Wrong Cleaner... S...'"
   ],
   "crew": {
     "rara": {
@@ -347,5 +347,5 @@
     "aejx26PqoAM",
     "Eo39EAIEZ5Y"
   ],
-  "need_backup_link": false
+  "need_backup_link": true
 }
