@@ -290,13 +290,12 @@ async def _buat_audio_dan_timeline(segments, audio_path):
 
 
 def perintahkan_bimo_kerjakan_semua(data_naskah, mode_shorts, state):
-    label_mode = "Shorts 90s (9:16)" if mode_shorts else "YouTube Long 3.5m (16:9)"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(GENERATED_JOBS_DIR, exist_ok=True)
 
     width = 1080 if mode_shorts else 1920
     height = 1920 if mode_shorts else 1080
-    fps = 24
+    fps = 18 if mode_shorts else 15
 
     ts = waktu_wib().strftime("%Y%m%d_%H%M%S")
     tag = "shorts" if mode_shorts else "long"
@@ -321,12 +320,12 @@ def perintahkan_bimo_kerjakan_semua(data_naskah, mode_shorts, state):
             bagian_fix = f"""
 YOUR PREVIOUS SCRIPT FAILED WITH THIS ERROR:
 {catatan_error}
-Fix the bug completely and keep the script compact (~350-480 lines total) so it is NEVER truncated!
+Fix the bug completely and keep the script compact (~350-450 lines total)!
 """
 
         perintah_ke_bimo = f"""
 You are BIMO, an autonomous creative coder and 2D motion-graphics director for "{CHANNEL_NAME}".
-Write a COMPLETE, COMPACT (~350 to 480 lines total, NEVER exceeding 550 lines so it never truncates), standalone Python 3 script that renders a rich 2D animated video where the scene changes EVERY ~5 SECONDS ({len(timeline)} scenes).
+Write a COMPLETE, COMPACT (~350 to 450 lines total, NEVER exceeding 520 lines), standalone Python 3 script that renders a rich 2D animated video where the scene changes EVERY ~5 SECONDS ({len(timeline)} scenes).
 
 HARDCODE THESE EXACT CONSTANTS IN PYTHON:
 - TIMELINE_PATH = {json.dumps(temp_timeline)}
@@ -342,20 +341,23 @@ EPISODE BRIEF:
 - Topic: {json.dumps(data_naskah.get("topic", ""))}
 - Visual Theme: {json.dumps(data_naskah.get("visual_theme", "Cinematic Midnight & Gold Editorial Motion Graphics"))}
 - Segments ({len(timeline)} scenes, read full list at runtime from `TIMELINE_PATH`—do NOT duplicate the JSON inside your Python code!):
-{json.dumps(timeline[:6], indent=2)}
-... (remaining {max(0, len(timeline) - 6)} segments are already saved inside `TIMELINE_PATH`—load `TIMELINE_PATH` in Python and inject `json.dumps(timeline)` into the HTML!)
+{json.dumps(timeline[:5], indent=2)}
+... (remaining {max(0, len(timeline) - 5)} segments are inside `TIMELINE_PATH`—load `TIMELINE_PATH` in Python and inject `json.dumps(timeline)` into the HTML!)
 {bagian_fix}
 
-ARCHITECTURE & RULES (MUST FOLLOW):
-1. Load `TIMELINE_PATH` in Python (`timeline = json.load(open(TIMELINE_PATH))`), write a self-contained `stage.html` with HTML5 Canvas 2D + CSS, render `int(TOTAL_DUR * FPS)` frames via `playwright.async_api.async_playwright` calling `window.renderAtTime(t)`, and pipe PNG frames to `FFMPEG_BIN` mixed with `AUDIO_PATH` + ambient brown-noise rain (`anoisesrc=color=brown:amplitude=0.02`).
-2. RICH VISUALS CHANGING EVERY ~5 SECONDS:
-   - Use clean modular JS drawing helpers so every `seg.index` switches visual composition (e.g., 10+ distinct procedural visual modes cycled/mapped across segments: cosmic horizon & thinker silhouette, rain-streaked city window, glowing neural network web, rotating clockwork gears, ascending light staircase, ocean wave reflections, protective orbit shield, hourglass particles, compass & light rays, expanding focus rings), plus twinkling stars, bokeh dust, per-scene camera zoom/pan, and crisp cut flash transitions.
+FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 90 SECONDS):
+1. Load `TIMELINE_PATH` at runtime, generate `stage.html` with HTML5 Canvas 2D + CSS, launch Chromium via `playwright.async_api.async_playwright` with `args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]` and `viewport={{"width": WIDTH, "height": HEIGHT}}, device_scale_factor=1`.
+2. FAST JPEG PIPE TO FFMPEG (NEVER use PNG screenshots because PNG is 8x slower!):
+   - Start FFmpeg with:
+     `[FFMPEG_BIN, "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-", "-i", AUDIO_PATH, "-f", "lavfi", "-i", f"anoisesrc=color=brown:amplitude=0.02:d={{TOTAL_DUR+1:.2f}}", "-filter_complex", "[2:a]lowpass=f=360,volume=0.35[amb];[1:a][amb]amix=inputs=2:duration=first[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "ultrafast", "-crf", "22", "-c:a", "aac", "-b:a", "160k", "-shortest", OUTPUT_MP4]`
+   - In the frame loop (`for i in range(int(TOTAL_DUR * FPS)):`), call `await page.evaluate(f"window.renderAtTime({{i / FPS:.4f}})")` and capture `await page.screenshot(type="jpeg", quality=88, animations="disabled")` directly into `proc.stdin.write(...)`.
+3. RICH VISUALS CHANGING EVERY ~5 SECONDS:
+   - Every `seg.index` must switch visual composition across 10+ distinct procedural Canvas 2D scenes (cosmic horizon & thinker silhouette, rain-streaked city window, glowing neural web, rotating clockwork gears, ascending light staircase, ocean wave reflections, protective orbit shield, hourglass particles, compass & light rays, expanding focus rings), plus twinkling stars, bokeh dust, per-scene camera zoom/pan, and crisp cut flash transitions.
    - Top segmented story progress bar (1 bar per segment), "{CHANNEL_NAME}" pill badge, uppercase `seg.tag`, and word-by-word kinetic `seg.headline` in the safe zone (`{"bottom: 290px" if mode_shorts else "bottom: 110px"}`).
-3. ZERO SYNTAX ERROR RULES:
+4. ZERO SYNTAX ERROR RULES:
    - NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
    - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
-   - Ensure every triple-quoted string `'''` is properly closed and total Python file stays concise (~350-480 lines).
-   - Output ONLY raw executable Python code (no markdown fences).
+   - Ensure every triple-quoted string `'''` is closed and output ONLY raw executable Python code (no markdown fences).
 """
         kode_bimo = panggil_gemini_code(perintah_ke_bimo, timeout_sec=150)
         if not kode_bimo or len(kode_bimo) < 500:
@@ -365,12 +367,11 @@ ARCHITECTURE & RULES (MUST FOLLOW):
         with open(bimo_script_path, "w", encoding="utf-8") as f:
             f.write(kode_bimo)
 
-        # Validasi sintaks Python sebelum dijalankan
         try:
             ast.parse(kode_bimo)
         except SyntaxError as syn_err:
-            catatan_error = f"SyntaxError at line {syn_err.lineno}: {syn_err.msg} (code length: {len(kode_bimo.splitlines())} lines). Keep the script modular (~350-450 lines) and close all triple quotes!"
-            tambah_log(state, f"Percobaan Bimo {percobaan}/3 gagal validasi sintaks ({syn_err.msg}), meminta Bimo menulis ulang lebih ringkas...")
+            catatan_error = f"SyntaxError at line {syn_err.lineno}: {syn_err.msg}. Keep the script modular (~350-430 lines) and close all triple quotes!"
+            tambah_log(state, f"Percobaan Bimo {percobaan}/3 gagal validasi sintaks ({syn_err.msg}), meminta Bimo menulis ulang...")
             continue
 
         tambah_log(state, f"Bimo menulis kodingan sendiri '{os.path.basename(bimo_script_path)}' ({len(kode_bimo.splitlines())} baris) & mulai merender...")
