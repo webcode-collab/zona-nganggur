@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-05 17:54:03 WIB",
+  "last_updated": "2026-12-05 17:54:05 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -87,6 +87,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=CHbcmUfdc9k"
   },
   "logs": [
+    "[17:54:05 WIB] Putri mengunggah dengan SEO optimal: '418K views · 5.9K reactions | Ditinggal Kabur Memp...'",
     "[17:54:03 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
     "[17:49:54 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
     "[17:49:37 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
@@ -120,8 +121,7 @@
     "[17:48:36 WIB] Riko menganalisis hak cipta kandidat #6 (59.2 mnt): 'Her own people pushed her from a helicop...'",
     "[17:48:36 WIB] Kandidat #5 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[17:48:30 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 19 mnt): 'A Taxi Driver Gets a Dragon-God System—E...'",
-    "[17:48:30 WIB] Kandidat #4 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
-    "[17:48:26 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 20 mnt): 'Full Series💕I Married a Stranger—Who Tur...'"
+    "[17:48:30 WIB] Kandidat #4 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -143,7 +143,7 @@
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Siap publikasi link cadangan (Panjang 0/1 & Shorts 0/1)"
+      "bubble": "Meracik SEO & mengunggah ke YouTube..."
     },
     "indah": {
       "name": "Indah",
