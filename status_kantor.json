@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-05 02:57:43 WIB",
+  "last_updated": "2026-12-05 09:14:12 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -87,6 +87,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=CHbcmUfdc9k"
   },
   "logs": [
+    "[09:14:12 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[02:57:43 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[02:57:34 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[02:57:33 WIB] Link cadangan gagal diproses (Resolusi fisik file hanya 480x838 (wajib HD >= 720p)), cek antrean berikutnya...",
@@ -120,8 +121,7 @@
     "[02:56:10 WIB] Kandidat #6 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[02:56:05 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 29 mnt): '[FULL HD] She Married a Homeless CEO?! |...'",
     "[02:56:05 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[02:56:00 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 35 mnt): 'CEO Fake Death, Bets Fiancée Will Flee i...'",
-    "[02:56:00 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[02:56:00 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 35 mnt): 'CEO Fake Death, Bets Fiancée Will Flee i...'"
   ],
   "crew": {
     "rara": {
@@ -156,8 +156,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
