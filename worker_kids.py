@@ -35,7 +35,6 @@ YOUTUBE_TOKEN_KIDS_JSON = os.environ.get("YOUTUBE_TOKEN_KIDS_JSON", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
-# Daftar model Gemini aktif (prioritas utama sesuai rekomendasi API)
 GEMINI_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-2.5-flash-lite",
@@ -142,7 +141,6 @@ def get_youtube_service():
 
 
 def _request_gemini(payload, timeout_sec=90):
-    """Mencoba daftar model Gemini secara berurutan jika ada model yang 404 atau sibuk."""
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY belum diatur!")
     last_err = ""
@@ -194,7 +192,6 @@ def panggil_gemini_text(prompt_teks, timeout_sec=30):
 
 
 def perintahkan_nana_buat_konsep(mode_shorts, riwayat_topik, state):
-    """Memerintahkan Nana meriset topik baru yang benar-benar segar + pacing 5 detik per adegan."""
     label_mode = "Shorts 90s (9:16)" if mode_shorts else "YouTube Long 3.5m (16:9)"
     update_crew(state, "nana", "Working", f"Mencari topik segar & naskah 5s-cut ({label_mode})...")
 
@@ -291,11 +288,6 @@ async def _buat_audio_dan_timeline(segments, audio_path):
 
 
 def perintahkan_bimo_kerjakan_semua(data_naskah, mode_shorts, state):
-    """
-    `worker_kids.py` HANYA memberi perintah & parameter file ke Bimo.
-    Bimo sendiri yang merancang visual, menulis seluruh kode Python + HTML5 Canvas animasi,
-    menjalankannya, dan memperbaiki error-nya sendiri sampai video selesai!
-    """
     label_mode = "Shorts 90s (9:16)" if mode_shorts else "YouTube Long 3.5m (16:9)"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(GENERATED_JOBS_DIR, exist_ok=True)
@@ -409,7 +401,6 @@ CREATIVE & TECHNICAL MANDATE FOR YOUR CODE:
 
 
 def dina_upload_youtube_us(youtube, file_path, data_naskah, state):
-    """Dina mengunggah hasil karya Bimo ke channel Yak Bayak."""
     update_crew(state, "dina", "Working", f"Mengunggah video ke {CHANNEL_NAME}...")
     body = {
         "snippet": {
@@ -443,7 +434,6 @@ def dina_upload_youtube_us(youtube, file_path, data_naskah, state):
 
 
 def moderasi_dan_balas_komentar(youtube, state):
-    """Indah Lantai 2: Hapus spam & balas komentar penonton Yak Bayak."""
     update_crew(state, "indah", "Working", f"Memindai komentar {CHANNEL_NAME} & menyapu spam...")
     try:
         ch_res = youtube.channels().list(part="id", mine=True).execute()
@@ -520,14 +510,13 @@ def moderasi_dan_balas_komentar(youtube, state):
             tambah_log(state, f"Indah ({CHANNEL_NAME}): Menghapus {spam_terhapus} spam & membalas {komentar_dibalas} komentar.")
             update_crew(state, "indah", "Working", f"Sapu {spam_terhapus} spam • Balas {komentar_dibalas} komen")
         else:
-            update_crew(state, "indah", "Working", f"Siaga 23 jam • Komentar {CHANNEL_NAME} bersih")
+            update_crew(state, "indah", "Working", f"Siaga 24 jam • Komentar {CHANNEL_NAME} bersih")
     except Exception as e:
         print(f"[Moderasi Lt.2 Error] {e}")
 
 
 def main():
     hari_ini = waktu_wib().strftime("%Y-%m-%d")
-    jam_sekarang = waktu_wib().hour
 
     state = muat_json(STATUS_FILE, {})
     if not isinstance(state, dict):
@@ -537,7 +526,7 @@ def main():
         "nana": {"name": "Nana", "role": f"{CHANNEL_NAME} Creative Lead", "division": "Riset Topik Unik & Konsep 5s-Cut", "status": "Standby", "bubble": "Siap meriset ide segar"},
         "bimo": {"name": "Bimo", "role": "Autonomous Creative Coder", "division": "Menulis Kodingan Animasi & Render", "status": "Standby", "bubble": "Menunggu perintah untuk mulai coding"},
         "dina": {"name": "Dina", "role": f"{CHANNEL_NAME} Publisher", "division": "SEO Bahasa Inggris & Publikasi", "status": "Standby", "bubble": f"Siap upload ke {CHANNEL_NAME}"},
-        "indah": {"name": "Indah", "role": "23H Community & Anti-Spam", "division": "Hapus Spam & Balas Komen Inggris", "status": "Working", "bubble": f"Siaga 23 jam jaga {CHANNEL_NAME}"},
+        "indah": {"name": "Indah", "role": "23H Community & Anti-Spam", "division": "Hapus Spam & Balas Komen Inggris", "status": "Working", "bubble": f"Siaga 24 jam jaga {CHANNEL_NAME}"},
         "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Mandor Perintah Produksi Otonom", "status": "Monitoring", "bubble": f"Mengawasi Robot {CHANNEL_NAME}"}
     }
     if "crew" not in state or not isinstance(state["crew"], dict):
@@ -554,15 +543,6 @@ def main():
     state.setdefault("logs", [])
     state["channel_name"] = CHANNEL_NAME
     state["made_for_kids"] = MADE_FOR_KIDS
-
-    # Istirahat sistem pukul 05:00 - 06:00 WIB
-    if jam_sekarang == 5:
-        state["office_open"] = False
-        state["active_work"] = 0
-        state["last_updated"] = str_wib()
-        simpan_json(STATUS_FILE, state)
-        return
-
     state["office_open"] = True
 
     quota = state.get("daily_quota", {})
