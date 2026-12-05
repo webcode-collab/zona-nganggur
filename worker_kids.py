@@ -1,7 +1,6 @@
 import os
 import re
 import json
-import glob
 import time
 import random
 import shutil
@@ -36,7 +35,6 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 MADE_FOR_KIDS = False
 
-# Bank Topik Psikologi & Motivasi Pasar Amerika (Cadangan jika Gemini API limit)
 TOPIK_MOTIVASI_US = [
     "Why You Wake Up Exhausted Even After 8 Hours of Sleep (The Mental Battery)",
     "The Psychology of Overthinking at Night and How to Quiet Your Mind",
@@ -50,7 +48,6 @@ TOPIK_MOTIVASI_US = [
     "Why Being Alone for 30 Minutes a Day Changes How You Think"
 ]
 
-# Variasi Palet Warna Sinematik agar setiap video punya atmosfer unik
 PALET_ATMOSFER = [
     {"name": "Midnight Slate", "bg1": "0x0b1120", "bg2": "0x09090b", "bg3": "0x1e293b", "accent": "0x38bdf8", "warm": "0xfde68a"},
     {"name": "Emerald Forest Mist", "bg1": "0x061a15", "bg2": "0x05110e", "bg3": "0x13382c", "accent": "0x34d399", "warm": "0xfef08a"},
@@ -155,13 +152,13 @@ def get_youtube_service():
     return build("youtube", "v3", credentials=creds)
 
 
-def panggil_gemini(prompt_teks):
+def panggil_gemini(prompt_teks, timeout_sec=50):
     if not GEMINI_API_KEY:
         return ""
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
     payload = {"contents": [{"parts": [{"text": prompt_teks}]}]}
     try:
-        res = requests.post(url, json=payload, timeout=45)
+        res = requests.post(url, json=payload, timeout=timeout_sec)
         if res.ok:
             data = res.json()
             return data["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -175,7 +172,6 @@ def nana_riset_dan_naskah_us(mode_shorts, riwayat_topik, state):
     label_mode = "Shorts 90s (9:16)" if mode_shorts else "YouTube Long 3.5m (16:9)"
     update_crew(state, "nana", "Working", f"Riset & tulis naskah US ({label_mode})...")
 
-    # Cek apakah ada topik prioritas dari dashboard (antrean_kids.json)
     q_data = muat_json(QUEUE_FILE, {"queue": []})
     queue = q_data.get("queue", [])
     topik_terpilih = ""
@@ -221,6 +217,7 @@ Structure rules:
 Reply ONLY with valid JSON (no markdown fences):
 {{
   "topic": "{topik_terpilih}",
+  "visual_metaphor": "Short description of a 3D visual metaphor matching this topic",
   "youtube_title": "High-CTR US English title (max 80 chars, add #Shorts ONLY if Shorts)",
   "youtube_description": "2 engaging paragraphs in US English + relevant hashtags",
   "tags": ["psychology", "selfimprovement", "mentalhealth", "mindset", "motivation"],
@@ -238,7 +235,6 @@ Reply ONLY with valid JSON (no markdown fences):
         except Exception as e:
             print(f"[Parse Naskah Gemini Error] {e}")
 
-    # Fallback naskah berkualitas tinggi jika API sedang limit
     if not data_naskah or not data_naskah.get("segments"):
         base_segments = [
             {"text": "Why do you wake up exhausted, even after eight full hours of sleep?", "caption": "EXHAUSTED AFTER 8 HOURS?", "act": 1},
@@ -254,7 +250,6 @@ Reply ONLY with valid JSON (no markdown fences):
             {"text": "Protect your energy—because no one else can recharge it for you.", "caption": "PROTECT YOUR ENERGY.", "act": 3}
         ]
         if not mode_shorts:
-            # Perpanjang untuk mode YouTube Long (~3 menit)
             extra_long = [
                 {"text": "Think about the first ten minutes after you wake up. Before your feet even touch the floor, your brain has processed dozens of messages and quiet expectations.", "caption": "THE FIRST 10 MINUTES MATTER.", "act": 1},
                 {"text": "We live in a culture that treats constant availability as a badge of honor. Yet the human brain was never designed to carry everyone else's urgency.", "caption": "NOT BUILT FOR CONSTANT NOISE.", "act": 2},
@@ -268,6 +263,7 @@ Reply ONLY with valid JSON (no markdown fences):
         title_def = f"{topik_terpilih[:72]} #Shorts" if mode_shorts else topik_terpilih[:80]
         data_naskah = {
             "topic": topik_terpilih,
+            "visual_metaphor": "Walking through midnight room, rainy city, and dawn horizon",
             "youtube_title": title_def,
             "youtube_description": (
                 f"{topik_terpilih}\n\n"
@@ -282,7 +278,6 @@ Reply ONLY with valid JSON (no markdown fences):
     if mode_shorts and "#shorts" not in data_naskah["youtube_title"].lower():
         data_naskah["youtube_title"] = (data_naskah["youtube_title"][:76] + " #Shorts").strip()
 
-    # Update watchlist dashboard dengan topik yang diriset Nana
     state["watchlist"] = [{
         "title": data_naskah["youtube_title"],
         "url": "https://www.youtube.com/results?search_query=" + requests.utils.quote(topik_terpilih),
@@ -298,6 +293,42 @@ Reply ONLY with valid JSON (no markdown fences):
     update_crew(state, "nana", "Standby", f"Naskah {len(data_naskah['segments'])} segmen siap!")
     tambah_log(state, f"Nana menyusun naskah US ({label_mode}): '{data_naskah['youtube_title']}'")
     return data_naskah, sb_path
+
+
+def bimo_tulis_kode_threejs(data_naskah, palet, is_shorts):
+    """Bimo menulis kode JavaScript Three.js prosedural unik sesuai metafora topik."""
+    topik = data_naskah.get("topic", "")
+    metafora = data_naskah.get("visual_metaphor", "Cinematic 3D symbolic journey")
+    segmen_ringkas = json.dumps(data_naskah.get("segments", [])[:6])
+    aspect_hint = "vertical 9:16 portrait framing" if is_shorts else "wide 16:9 cinematic landscape framing"
+
+    prompt_coder = f"""
+You are an expert Three.js creative developer. Write custom procedural Three.js JavaScript code (compatible with Three.js r128) to visualize a symbolic 3D world for an American psychology/self-improvement video.
+Topic: "{topik}"
+Visual Metaphor: "{metafora}"
+Camera Framing: {aspect_hint}
+Sample segments: {segmen_ringkas}
+Color palette hex: bg1={palet['bg1']}, bg2={palet['bg2']}, bg3={palet['bg3']}, accent={palet['accent']}, warm={palet['warm']}
+
+Write ONLY valid raw JavaScript code (NO markdown fences, NO HTML tags, NO explanation) that defines TWO global functions:
+1. `window.initCustomWorld(scene, camera)`:
+   - Sets `scene.background = new THREE.Color({palet['bg1']})` and `scene.fog = new THREE.FogExp2({palet['bg1']}, 0.032)`.
+   - Adds HemisphereLight, DirectionalLight, PointLights, and custom 3D meshes representing the visual metaphor (for example: glowing floating staircases, glass labyrinth pillars, lighthouse on a cliff, floating monoliths, glowing orbs, bridges, geometric trees, or reflective water planes).
+   - Must NOT load external textures, fonts, or .glb files (strictly procedural THREE.BoxGeometry, SphereGeometry, CylinderGeometry, TorusGeometry, ConeGeometry, DodecahedronGeometry, PlaneGeometry, MeshStandardMaterial, MeshBasicMaterial).
+   - Store created objects on `window._customState = {{ ... }}` so they can be animated smoothly.
+2. `window.updateCustomWorld(t, progress, act, scene, camera)`:
+   - Animates objects smoothly using `t` (elapsed seconds), `progress` (0.0 to 1.0), and `act` (1, 2, or 3).
+   - Shifts atmosphere/lighting subtly across Act 1 (struggle/dark), Act 2 (insight/tension), and Act 3 (clarity/warmth using {palet['warm']}).
+   - Smoothly moves `camera.position` and calls `camera.lookAt(...)` for cinematic motion.
+   - Must never throw runtime errors.
+"""
+    kode_js = panggil_gemini(prompt_coder, timeout_sec=55)
+    if not kode_js:
+        return ""
+    kode_js = re.sub(r"^```javascript|^```js|^```|```$", "", kode_js.strip(), flags=re.MULTILINE).strip()
+    if "initCustomWorld" in kode_js and "updateCustomWorld" in kode_js:
+        return kode_js
+    return ""
 
 
 async def _buat_tts_dan_timeline(segments, audio_path):
@@ -322,12 +353,13 @@ async def _buat_tts_dan_timeline(segments, audio_path):
     return total_dur, timeline
 
 
-def _bangun_html_threejs(html_path, width, height, total_dur, timeline, palet, is_shorts):
+def _bangun_html_threejs(html_path, width, height, total_dur, timeline, palet, is_shorts, custom_ai_js=""):
     timeline_json = json.dumps(timeline)
-    font_size = 52 if is_shorts else 44
-    bottom_pos = 250 if is_shorts else 95
-    top_label_pos = 165 if is_shorts else 65
-    cam_z = 6.8 if is_shorts else 5.6
+    font_size = 52 if is_shorts else 40
+    bottom_pos = 250 if is_shorts else 72
+    top_label_pos = 165 if is_shorts else 48
+    cam_z = 6.8 if is_shorts else 6.4
+    is_long_js = "false" if is_shorts else "true"
 
     html_code = f"""<!DOCTYPE html>
 <html lang="en">
@@ -337,42 +369,49 @@ def _bangun_html_threejs(html_path, width, height, total_dur, timeline, palet, i
   * {{ margin: 0; padding: 0; box-sizing: border-box; }}
   body {{ overflow: hidden; background: #070b14; font-family: 'DejaVu Sans', 'Segoe UI', Arial, sans-serif; }}
   #wrap {{ width: {width}px; height: {height}px; position: relative; }}
+  #hud-top {{
+    position: absolute; top: {top_label_pos}px; left: 70px; right: 70px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #94a3b8; font-size: 22px; font-weight: 700; letter-spacing: 3px;
+  }}
+  #scene-tag {{
+    background: rgba(15, 23, 42, 0.55); padding: 8px 18px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.12); color: #e2e8f0;
+  }}
   #battery-hud {{
-    position: absolute; top: {top_label_pos}px; width: 100%; text-align: center;
-    color: #94a3b8; font-size: 26px; font-weight: 700; letter-spacing: 4px;
+    background: rgba(15, 23, 42, 0.55); padding: 8px 18px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
   }}
   #caption-wrap {{
-    position: absolute; bottom: {bottom_pos}px; left: 70px; right: 70px; text-align: center;
+    position: absolute; bottom: {bottom_pos}px; left: 90px; right: 90px; text-align: center;
   }}
   #caption {{
     display: inline-block; color: #f8fafc; font-size: {font_size}px; font-weight: 800;
     letter-spacing: 2px; line-height: 1.25; text-transform: uppercase;
-    padding: 16px 32px; border-radius: 14px;
-    background: rgba(15, 23, 42, 0.55);
+    padding: 15px 30px; border-radius: 14px;
+    background: rgba(15, 23, 42, 0.58);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.88);
   }}
 </style>
 </head>
 <body>
 <div id="wrap">
-  <div id="battery-hud">MENTAL ENERGY: <span id="pct">15%</span></div>
+  <div id="hud-top">
+    <div id="scene-tag">CHAPTER I • REFLECTION</div>
+    <div id="battery-hud">MENTAL ENERGY: <span id="pct">15%</span></div>
+  </div>
   <div id="caption-wrap"><div id="caption">LOADING...</div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const TOTAL_DUR = {total_dur};
 const TIMELINE = {timeline_json};
+const IS_LONG_JOURNEY = {is_long_js};
 
 const scene = new THREE.Scene();
-const cAct1 = new THREE.Color({palet['bg1']});
-const cAct2 = new THREE.Color({palet['bg2']});
-const cAct3 = new THREE.Color({palet['bg3']});
-scene.background = cAct1.clone();
-scene.fog = new THREE.FogExp2({palet['bg1']}, 0.042);
-
-const camera = new THREE.PerspectiveCamera(42, {width} / {height}, 0.1, 100);
-camera.position.set(0, 2.2, {cam_z});
+const camera = new THREE.PerspectiveCamera(42, {width} / {height}, 0.1, 140);
+camera.position.set(0, 2.3, {cam_z});
 
 const renderer = new THREE.WebGLRenderer({{ antialias: true, preserveDrawingBuffer: true }});
 renderer.setSize({width}, {height});
@@ -380,92 +419,220 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 document.getElementById('wrap').appendChild(renderer.domElement);
 
-const hemi = new THREE.HemisphereLight({palet['accent']}, 0x0f172a, 0.65);
-scene.add(hemi);
+// =========================================================
+// MODE A: DUNIA 3D GENERATIF BUATAN AI (JIKA VALID)
+// =========================================================
+let useCustomAIWorld = false;
+window.__aiWorldFailed = false;
+
+try {{
+{custom_ai_js}
+  if (typeof window.initCustomWorld === 'function' && typeof window.updateCustomWorld === 'function') {{
+    window.initCustomWorld(scene, camera);
+    useCustomAIWorld = true;
+  }}
+}} catch (err) {{
+  console.warn("AI custom world init failed, using built-in 3-environment world:", err);
+  window.__aiWorldFailed = true;
+  useCustomAIWorld = false;
+}}
+
+// =========================================================
+// MODE B: FALLBACK 3 LINGKUNGAN (KAMAR -> KOTA HUJAN -> BUKIT FAJAR)
+// =========================================================
+const fallbackGroup = new THREE.Group();
+fallbackGroup.visible = !useCustomAIWorld;
+scene.add(fallbackGroup);
+
+const cRoom = new THREE.Color({palet['bg1']});
+const cCity = new THREE.Color(0x070b14);
+const cDawn = new THREE.Color(0x2a1f3d);
+
+const hemi = new THREE.HemisphereLight({palet['accent']}, 0x0f172a, 0.7);
+fallbackGroup.add(hemi);
 
 const keyLight = new THREE.DirectionalLight(0xffedd5, 1.5);
-keyLight.position.set(4, 9, 5);
-scene.add(keyLight);
+keyLight.position.set(5, 10, 6);
+fallbackGroup.add(keyLight);
 
-const rimLight = new THREE.DirectionalLight({palet['accent']}, 1.3);
-rimLight.position.set(-4, 5, -5);
-scene.add(rimLight);
+const rimLight = new THREE.DirectionalLight({palet['accent']}, 1.25);
+rimLight.position.set(-5, 6, -6);
+fallbackGroup.add(rimLight);
 
-// Platform & Environment Pillars (memberi kedalaman ruang saat kamera bergerak)
-const floor = new THREE.Mesh(
-  new THREE.CylinderGeometry(5.5, 5.5, 0.25, 64),
-  new THREE.MeshStandardMaterial({{ color: 0x1e293b, roughness: 0.7, metalness: 0.2 }})
-);
-floor.position.y = -0.125;
-scene.add(floor);
-
-const ring = new THREE.Mesh(
-  new THREE.TorusGeometry(3.4, 0.03, 16, 80),
-  new THREE.MeshBasicMaterial({{ color: {palet['accent']}, transparent: true, opacity: 0.35 }})
-);
-ring.rotation.x = Math.PI / 2;
-ring.position.y = 0.02;
-scene.add(ring);
-
-// Karakter 3D Stylized
 const character = new THREE.Group();
-scene.add(character);
-const headMat = new THREE.MeshStandardMaterial({{ color: 0xf1f5f9, roughness: 0.35 }});
-const torsoMat = new THREE.MeshStandardMaterial({{ color: 0x334155, roughness: 0.6 }});
+fallbackGroup.add(character);
 
-const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 32), headMat);
-head.position.y = 2.05;
-character.add(head);
+const skinMat = new THREE.MeshStandardMaterial({{ color: 0xf1c27d, roughness: 0.5 }});
+const coatMat = new THREE.MeshStandardMaterial({{ color: 0x334155, roughness: 0.6 }});
+const pantsMat = new THREE.MeshStandardMaterial({{ color: 0x1e293b, roughness: 0.7 }});
 
-const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 1.05, 24), torsoMat);
-torso.position.y = 1.25;
-character.add(torso);
+const bodyPivot = new THREE.Group();
+character.add(bodyPivot);
 
-// Ponsel bercahaya untuk Act 2
+const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.30, 0.88, 20), coatMat);
+torso.position.y = 1.28;
+bodyPivot.add(torso);
+
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 28, 28), skinMat);
+head.position.y = 1.98;
+bodyPivot.add(head);
+
+const legLPivot = new THREE.Group();
+legLPivot.position.set(-0.14, 0.85, 0);
+const legLMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.85, 14), pantsMat);
+legLMesh.position.y = -0.425;
+legLPivot.add(legLMesh);
+bodyPivot.add(legLPivot);
+
+const legRPivot = new THREE.Group();
+legRPivot.position.set(0.14, 0.85, 0);
+const legRMesh = legLMesh.clone();
+legRPivot.add(legRMesh);
+bodyPivot.add(legRPivot);
+
+const armLPivot = new THREE.Group();
+armLPivot.position.set(-0.34, 1.64, 0);
+const armLMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.72, 12), coatMat);
+armLMesh.position.y = -0.34;
+armLPivot.add(armLMesh);
+bodyPivot.add(armLPivot);
+
+const armRPivot = new THREE.Group();
+armRPivot.position.set(0.34, 1.64, 0);
+const armRMesh = armLMesh.clone();
+armRPivot.add(armRMesh);
+bodyPivot.add(armRPivot);
+
 const phoneGroup = new THREE.Group();
 const phoneMesh = new THREE.Mesh(
-  new THREE.BoxGeometry(0.24, 0.42, 0.03),
-  new THREE.MeshBasicMaterial({{ color: {palet['accent']} }})
+  new THREE.BoxGeometry(0.20, 0.36, 0.025),
+  new THREE.MeshBasicMaterial({{ color: 0x38bdf8 }})
 );
-const phoneLight = new THREE.PointLight({palet['accent']}, 0, 3.8);
+const phoneLight = new THREE.PointLight(0x38bdf8, 0, 4.0);
 phoneLight.position.set(0, 0, 0.25);
 phoneGroup.add(phoneMesh);
 phoneGroup.add(phoneLight);
-phoneGroup.position.set(0, 1.55, 0.52);
-phoneGroup.rotation.x = -0.45;
-character.add(phoneGroup);
+phoneGroup.position.set(-0.15, -0.58, 0.22);
+phoneGroup.rotation.x = -0.7;
+armRPivot.add(phoneGroup);
 
-// Baterai 3D di atas kepala
 const batteryGroup = new THREE.Group();
-batteryGroup.position.set(0, 3.05, 0);
-scene.add(batteryGroup);
+batteryGroup.position.set(0, 2.75, 0);
+fallbackGroup.add(batteryGroup);
 
-const frameMat = new THREE.MeshStandardMaterial({{ color: 0x94a3b8, transparent: true, opacity: 0.35 }});
-batteryGroup.add(new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.5, 0.25), frameMat));
-const cap = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.24, 0.2), frameMat);
-cap.position.x = 0.61;
+const frameMat = new THREE.MeshStandardMaterial({{ color: 0x94a3b8, transparent: true, opacity: 0.38 }});
+batteryGroup.add(new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.46, 0.22), frameMat));
+const cap = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.22, 0.18), frameMat);
+cap.position.x = 0.58;
 batteryGroup.add(cap);
 
 const fillMat = new THREE.MeshStandardMaterial({{ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.85 }});
-const batFill = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.38, 0.18), fillMat);
+const batFill = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.35, 0.16), fillMat);
 batteryGroup.add(batFill);
 
-// Partikel Energi
-const particles = [];
-const pGeo = new THREE.SphereGeometry(0.045, 10, 10);
-for (let i = 0; i < 42; i++) {{
-  const pMat = new THREE.MeshBasicMaterial({{ color: {palet['accent']}, transparent: true, opacity: 0.7 }});
-  const p = new THREE.Mesh(pGeo, pMat);
-  p.userData = {{
-    angle: (i / 42) * Math.PI * 2,
-    radius: 0.85 + (i % 5) * 0.48,
-    speed: 0.45 + (i % 4) * 0.22,
-    yOff: (i % 7) * 0.45
-  }};
-  scene.add(p);
-  particles.push(p);
+// Lingkungan 1: Kamar Malam
+const envRoom = new THREE.Group();
+fallbackGroup.add(envRoom);
+const roomFloor = new THREE.Mesh(new THREE.BoxGeometry(40, 0.25, 8), new THREE.MeshStandardMaterial({{ color: 0x3b2618, roughness: 0.6 }}));
+roomFloor.position.y = -0.125;
+envRoom.add(roomFloor);
+const roomBackWall = new THREE.Mesh(new THREE.BoxGeometry(40, 6.5, 0.25), new THREE.MeshStandardMaterial({{ color: 0x1e293b, roughness: 0.85 }}));
+roomBackWall.position.set(0, 3.1, -3.5);
+envRoom.add(roomBackWall);
+
+const roomProps = [];
+for (let x = -16; x <= 20; x += 9) {{
+  const unit = new THREE.Group();
+  unit.position.x = x;
+  const winGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.6), new THREE.MeshBasicMaterial({{ color: 0x1d4ed8 }}));
+  winGlow.position.set(0, 2.6, -3.35);
+  unit.add(winGlow);
+  const bedBase = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.55, 1.6), new THREE.MeshStandardMaterial({{ color: 0x0f172a }}));
+  bedBase.position.set(3.2, 0.28, -2.3);
+  unit.add(bedBase);
+  const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.22, 1.1), new THREE.MeshStandardMaterial({{ color: 0xe2e8f0 }}));
+  pillow.position.set(2.3, 0.62, -2.3);
+  unit.add(pillow);
+  envRoom.add(unit);
+  roomProps.push(unit);
 }}
 
+// Lingkungan 2: Kota Hujan
+const envCity = new THREE.Group();
+envCity.visible = false;
+fallbackGroup.add(envCity);
+const road = new THREE.Mesh(new THREE.BoxGeometry(46, 0.25, 10), new THREE.MeshStandardMaterial({{ color: 0x111827, roughness: 0.35, metalness: 0.3 }}));
+road.position.y = -0.125;
+envCity.add(road);
+
+const cityProps = [];
+for (let x = -18; x <= 22; x += 5) {{
+  const seg = new THREE.Group();
+  seg.position.x = x;
+  const dash = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.03, 0.22), new THREE.MeshBasicMaterial({{ color: 0xfacc15 }}));
+  dash.position.set(0, 0.015, 1.4);
+  seg.add(dash);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4.4), new THREE.MeshStandardMaterial({{ color: 0x334155 }}));
+  pole.position.set(0, 2.2, -2.6);
+  seg.add(pole);
+  const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.18), new THREE.MeshBasicMaterial({{ color: 0xfef08a }}));
+  lampBulb.position.set(0, 4.35, -2.1);
+  seg.add(lampBulb);
+  const bldgH = 6.5 + (Math.abs(x) % 4) * 2.2;
+  const bldg = new THREE.Mesh(new THREE.BoxGeometry(3.8, bldgH, 2.5), new THREE.MeshStandardMaterial({{ color: 0x090d16 }}));
+  bldg.position.set(0.8, bldgH / 2, -6.2);
+  seg.add(bldg);
+  envCity.add(seg);
+  cityProps.push(seg);
+}}
+
+const rainCount = 420;
+const rainGeo = new THREE.BufferGeometry();
+const rainPos = new Float32Array(rainCount * 3);
+for (let i = 0; i < rainCount; i++) {{
+  rainPos[i * 3] = (Math.random() - 0.5) * 24;
+  rainPos[i * 3 + 1] = Math.random() * 9;
+  rainPos[i * 3 + 2] = (Math.random() - 0.5) * 10;
+}}
+rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+const rainPoints = new THREE.Points(rainGeo, new THREE.PointsMaterial({{ color: 0x7dd3fc, size: 0.09, transparent: true, opacity: 0.75 }}));
+envCity.add(rainPoints);
+
+// Lingkungan 3: Bukit Fajar
+const envHill = new THREE.Group();
+envHill.visible = false;
+fallbackGroup.add(envHill);
+const meadow = new THREE.Mesh(new THREE.BoxGeometry(46, 0.3, 14), new THREE.MeshStandardMaterial({{ color: 0x166534, roughness: 0.85 }}));
+meadow.position.y = -0.15;
+envHill.add(meadow);
+const pathTrail = new THREE.Mesh(new THREE.BoxGeometry(46, 0.04, 2.4), new THREE.MeshStandardMaterial({{ color: 0x78350f, roughness: 0.9 }}));
+pathTrail.position.y = 0.01;
+envHill.add(pathTrail);
+const dawnSun = new THREE.Mesh(new THREE.SphereGeometry(2.6, 32, 32), new THREE.MeshBasicMaterial({{ color: 0xfde047 }}));
+dawnSun.position.set(8.5, 2.2, -16);
+envHill.add(dawnSun);
+
+const hillProps = [];
+for (let x = -18; x <= 22; x += 5.5) {{
+  const item = new THREE.Group();
+  item.position.x = x;
+  const mound = new THREE.Mesh(new THREE.SphereGeometry(2.4, 20, 16), new THREE.MeshStandardMaterial({{ color: 0x15803d, roughness: 0.9 }}));
+  mound.scale.set(1.5, 0.55, 1.2);
+  mound.position.set(0, 0.2, -4.5);
+  item.add(mound);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 1.4), new THREE.MeshStandardMaterial({{ color: 0x451a03 }}));
+  trunk.position.set(1.5, 0.7, -2.5);
+  item.add(trunk);
+  const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95, 1), new THREE.MeshStandardMaterial({{ color: 0x22c55e, roughness: 0.7 }}));
+  crown.position.set(1.5, 1.85, -2.5);
+  item.add(crown);
+  envHill.add(item);
+  hillProps.push(item);
+}}
+
+// =========================================================
+// RENDER LOOP DETERMINISTIK (DIPANGGIL PLAYWRIGHT PER FRAME)
+// =========================================================
 window.renderAtTime = function(t) {{
   const progress = Math.min(Math.max(t / TOTAL_DUR, 0), 1);
   let active = TIMELINE[TIMELINE.length - 1];
@@ -485,10 +652,29 @@ window.renderAtTime = function(t) {{
   }}
   document.getElementById('pct').innerText = pct + "%";
 
+  // Jika kode AI aktif, jalankan updateCustomWorld(t, progress, act, scene, camera)
+  if (useCustomAIWorld) {{
+    try {{
+      const actTitles = ["CHAPTER I • THE STRUGGLE", "CHAPTER II • THE INSIGHT", "CHAPTER III • THE RESET"];
+      document.getElementById('scene-tag').innerText = actTitles[Math.min(2, Math.max(0, active.act - 1))];
+      window.updateCustomWorld(t, progress, active.act, scene, camera);
+      renderer.render(scene, camera);
+      return;
+    }} catch (err) {{
+      console.warn("Runtime error in AI custom world, switching to fallback:", err);
+      useCustomAIWorld = false;
+      fallbackGroup.visible = true;
+    }}
+  }}
+
+  // Fallback 3-Environment Journey
+  fallbackGroup.visible = true;
+  if (!scene.background) scene.background = cRoom.clone();
+  if (!scene.fog) scene.fog = new THREE.FogExp2({palet['bg1']}, 0.036);
+
   const sx = Math.max(0.03, pct / 100);
   batFill.scale.x = sx;
-  batFill.position.x = -0.49 * (1 - sx);
-
+  batFill.position.x = -0.47 * (1 - sx);
   if (pct <= 20) {{
     fillMat.color.setHex(0xef4444); fillMat.emissive.setHex(0xef4444);
   }} else if (pct < 70) {{
@@ -497,55 +683,64 @@ window.renderAtTime = function(t) {{
     fillMat.color.setHex(0x22c55e); fillMat.emissive.setHex(0x22c55e);
   }}
 
-  const breathe = Math.sin(t * 2.1) * 0.04;
-  batteryGroup.position.y = 3.05 + Math.sin(t * 2.4) * 0.08;
-  batteryGroup.rotation.y = Math.sin(t * 0.7) * 0.25;
+  const walkSpeed = (active.act === 3) ? 4.8 : 3.6;
+  const stride = Math.sin(t * walkSpeed);
+  character.rotation.y = Math.PI / 2;
+  bodyPivot.position.y = Math.abs(stride) * 0.055;
+  legLPivot.rotation.x = stride * 0.55;
+  legRPivot.rotation.x = -stride * 0.55;
+  armLPivot.rotation.x = -stride * 0.45;
+
+  batteryGroup.position.y = 2.75 + Math.sin(t * 2.5) * 0.06;
+  batteryGroup.rotation.y = Math.sin(t * 0.8) * 0.25;
+
+  const scrollSpeed = (active.act === 3) ? 1.8 : 1.4;
+  const offset = (t * scrollSpeed);
 
   if (active.act === 1) {{
-    scene.background.lerp(cAct1, 0.12);
+    document.getElementById('scene-tag').innerText = "CHAPTER I • MIDNIGHT ROOM";
+    envRoom.visible = true; envCity.visible = false; envHill.visible = false;
+    scene.background.lerp(cRoom, 0.15);
     scene.fog.color.copy(scene.background);
-    head.rotation.x = 0.22 + breathe;
-    phoneGroup.visible = false;
-    phoneLight.intensity = 0;
-    keyLight.color.setHex(0x93c5fd);
-    keyLight.intensity = 1.15;
+    keyLight.color.setHex(0x93c5fd); keyLight.intensity = 1.25;
+    head.rotation.x = 0.22; phoneGroup.visible = false; phoneLight.intensity = 0;
+    armRPivot.rotation.x = stride * 0.45;
+    roomProps.forEach((u, idx) => {{ u.position.x = -16 + (((idx * 9 - offset) % 36 + 36) % 36); }});
   }} else if (active.act === 2) {{
-    scene.background.lerp(cAct2, 0.15);
+    document.getElementById('scene-tag').innerText = "CHAPTER II • RAINY CITY";
+    envRoom.visible = false; envCity.visible = true; envHill.visible = false;
+    scene.background.lerp(cCity, 0.18);
     scene.fog.color.copy(scene.background);
-    head.rotation.x = 0.34 + Math.sin(t * 6) * 0.02;
-    phoneGroup.visible = true;
-    phoneLight.intensity = 2.3 + Math.sin(t * 10) * 0.4;
-    keyLight.intensity = 0.55;
+    keyLight.color.setHex(0x60a5fa); keyLight.intensity = 0.75;
+    head.rotation.x = 0.34; phoneGroup.visible = true;
+    phoneLight.intensity = 2.4 + Math.sin(t * 10) * 0.35;
+    armRPivot.rotation.x = -0.85 + Math.sin(t * 3) * 0.04;
+    cityProps.forEach((seg, idx) => {{ seg.position.x = -18 + (((idx * 5 - offset) % 40 + 40) % 40); }});
+    const rArr = rainGeo.attributes.position.array;
+    for (let i = 0; i < rainCount; i++) {{
+      rArr[i * 3 + 1] = ((9 - ((t * 9.5 + i * 0.37) % 9)));
+      rArr[i * 3] = -12 + (((i * 0.73 - t * 2.5) % 24 + 24) % 24);
+    }}
+    rainGeo.attributes.position.needsUpdate = true;
   }} else {{
-    scene.background.lerp(cAct3, 0.1);
+    document.getElementById('scene-tag').innerText = "CHAPTER III • DAWN HORIZON";
+    envRoom.visible = false; envCity.visible = false; envHill.visible = true;
+    scene.background.lerp(cDawn, 0.12);
     scene.fog.color.copy(scene.background);
-    head.rotation.x = -0.08 + breathe * 0.5;
-    phoneGroup.visible = false;
-    phoneLight.intensity = 0;
-    keyLight.color.setHex({palet['warm']});
-    keyLight.intensity = 2.1;
+    keyLight.color.setHex({palet['warm']}); keyLight.intensity = 2.15;
+    const dawnProgress = Math.min(1, Math.max(0, (progress - 0.65) / 0.35));
+    dawnSun.position.y = 1.6 + dawnProgress * 2.4;
+    head.rotation.x = -0.06; phoneGroup.visible = false; phoneLight.intensity = 0;
+    armRPivot.rotation.x = stride * 0.45;
+    hillProps.forEach((item, idx) => {{ item.position.x = -18 + (((idx * 5.5 - offset) % 44 + 44) % 44); }});
   }}
 
-  particles.forEach((p, idx) => {{
-    const d = p.userData;
-    const a = d.angle + t * d.speed;
-    let r = d.radius;
-    if (active.act === 2) {{
-      r = d.radius + ((t * 0.8 + idx * 0.1) % 2.2);
-      p.material.color.setHex({palet['accent']});
-    }} else if (active.act === 3) {{
-      r = Math.max(0.5, 2.5 - ((t * 0.7 + idx * 0.1) % 2.0));
-      p.material.color.setHex(0x4ade80);
-    }}
-    p.position.set(Math.cos(a) * r, 0.6 + d.yOff + Math.sin(t * 2 + idx) * 0.15, Math.sin(a) * r);
-  }});
-
-  const camAngle = Math.sin(t * 0.16) * 0.6;
-  const camDist = {cam_z} - Math.sin(progress * Math.PI) * 1.15;
-  camera.position.x = Math.sin(camAngle) * camDist;
-  camera.position.z = Math.cos(camAngle) * camDist;
-  camera.position.y = 2.2 + Math.sin(t * 0.25) * 0.15;
-  camera.lookAt(0, 1.85, 0);
+  const camSway = Math.sin(t * 0.18) * 1.4;
+  const camZoom = IS_LONG_JOURNEY ? ({cam_z} + Math.sin(t * 0.14) * 0.9) : {cam_z};
+  camera.position.x = 0.6 + camSway;
+  camera.position.y = 2.25 + Math.sin(t * 0.25) * 0.22;
+  camera.position.z = camZoom;
+  camera.lookAt(0.8, 1.55, 0);
 
   renderer.render(scene, camera);
 }};
@@ -591,14 +786,13 @@ async def _render_playwright_ffmpeg(html_path, audio_path, out_mp4, width, heigh
 
 
 def bimo_render_video_us(data_naskah, mode_shorts, state):
-    """Tahap 3 — Bimo merender video motivasi Three.js + suara en-US."""
-    label_mode = "Shorts 90s (9:16)" if mode_shorts else "Long 3.5m (16:9)"
-    update_crew(state, "bimo", "Working", f"Render Three.js US ({label_mode})...")
+    """Tahap 3 — Bimo menulis kode 3D Three.js custom & merender video dengan suara en-US."""
+    label_mode = "Shorts 90s (9:16)" if mode_shorts else "YouTube Long 3.5m (16:9)"
+    update_crew(state, "bimo", "Working", f"AI coding dunia 3D Three.js ({label_mode})...")
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
     width = 1080 if mode_shorts else 1920
     height = 1920 if mode_shorts else 1080
-    # 24 FPS di GitHub Actions CPU menjaga kualitas tetap halus sekaligus hemat waktu render
     fps = 24
 
     ts = waktu_wib().strftime("%Y%m%d_%H%M%S")
@@ -608,10 +802,13 @@ def bimo_render_video_us(data_naskah, mode_shorts, state):
     out_mp4 = os.path.abspath(os.path.join(OUTPUT_DIR, f"us_motivation_{tag}_{ts}.mp4"))
 
     palet = random.choice(PALET_ATMOSFER)
+    custom_js = bimo_tulis_kode_threejs(data_naskah, palet, mode_shorts)
+    mode_visual_info = "AI Custom 3D World" if custom_js else f"3-Env Journey [{palet['name']}]"
+    update_crew(state, "bimo", "Working", f"Rendering {mode_visual_info}...")
 
     try:
         total_dur, timeline = asyncio.run(_buat_tts_dan_timeline(data_naskah["segments"], temp_audio))
-        _bangun_html_threejs(temp_html, width, height, total_dur, timeline, palet, mode_shorts)
+        _bangun_html_threejs(temp_html, width, height, total_dur, timeline, palet, mode_shorts, custom_js)
         asyncio.run(_render_playwright_ffmpeg(temp_html, temp_audio, out_mp4, width, height, fps, total_dur))
     except Exception as e:
         tambah_log(state, f"Bimo beralih ke fallback FFmpeg sinematik: {e}")
@@ -636,8 +833,8 @@ def bimo_render_video_us(data_naskah, mode_shorts, state):
     if not os.path.exists(out_mp4) or os.path.getsize(out_mp4) < 15000:
         return None
 
-    update_crew(state, "bimo", "Standby", f"Selesai render Three.js ({palet['name']})!")
-    tambah_log(state, f"Bimo selesai merender video {label_mode} [{palet['name']}] ({total_dur:.1f}s).")
+    update_crew(state, "bimo", "Standby", f"Selesai render ({mode_visual_info})!")
+    tambah_log(state, f"Bimo selesai merender video {label_mode} [{mode_visual_info}] ({total_dur:.1f}s).")
     return out_mp4
 
 
@@ -649,7 +846,7 @@ def dina_upload_youtube_us(youtube, file_path, data_naskah, mode_shorts, state):
             "title": data_naskah["youtube_title"][:95],
             "description": data_naskah["youtube_description"],
             "tags": data_naskah.get("tags", ["psychology", "selfimprovement", "motivation"]),
-            "categoryId": "27",  # Education (RPM tinggi di US)
+            "categoryId": "27",
             "defaultLanguage": "en-US",
             "defaultAudioLanguage": "en-US"
         },
@@ -765,7 +962,7 @@ def main():
 
     default_crew = {
         "nana": {"name": "Nana", "role": "US Psychology & Script Lead", "division": "Riset & Naskah US (90s & Long)", "status": "Standby", "bubble": "Siap meriset topik psikologi US"},
-        "bimo": {"name": "Bimo", "role": "Three.js Cinematic Renderer", "division": "Render 3D Sinematik & TTS en-US", "status": "Standby", "bubble": "Siap merender animasi Three.js"},
+        "bimo": {"name": "Bimo", "role": "AI Three.js Self-Coding Renderer", "division": "AI 3D World Generator & TTS en-US", "status": "Standby", "bubble": "Siap merakit dunia 3D Three.js"},
         "dina": {"name": "Dina", "role": "US YouTube & Shorts Publisher", "division": "SEO Bahasa Inggris & Publikasi", "status": "Standby", "bubble": "Siap upload ke pasar Amerika"},
         "indah": {"name": "Indah", "role": "23H US Community & Anti-Spam", "division": "Hapus Spam & Balas Komen Inggris", "status": "Working", "bubble": "Siaga 23 jam jaga komentar US"},
         "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Pengawasan Produksi Global", "status": "Monitoring", "bubble": "Mengawasi Studio US Lantai 2"}
@@ -857,7 +1054,6 @@ def main():
                 f"• Kuota Hari Ini: Long {quota['long_count']}/1 • Shorts {quota['shorts_count']}/1"
             )
 
-            # Hapus file mp4 lokal agar repo GitHub tidak bengkak ratusan MB
             if os.path.exists(file_video):
                 os.remove(file_video)
     except Exception as e:
