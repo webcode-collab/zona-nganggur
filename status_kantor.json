@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-05 17:49:34 WIB",
+  "last_updated": "2026-12-05 17:54:03 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -87,6 +87,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=CHbcmUfdc9k"
   },
   "logs": [
+    "[17:54:03 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
+    "[17:49:54 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
+    "[17:49:37 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[17:49:37 WIB] Riko memproses link cadangan Facebook: '418K views · 5.9K reactions | Ditinggal Kabur...'",
     "[17:49:34 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
     "[17:49:34 WIB] Kandidat #18 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[17:49:29 WIB] Riko menganalisis hak cipta kandidat #18 (2 jam 1 mnt): 'Husband Divorces Me for His First Love, ...'",
@@ -117,11 +121,7 @@
     "[17:48:36 WIB] Kandidat #5 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[17:48:30 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 19 mnt): 'A Taxi Driver Gets a Dragon-God System—E...'",
     "[17:48:30 WIB] Kandidat #4 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
-    "[17:48:26 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 20 mnt): 'Full Series💕I Married a Stranger—Who Tur...'",
-    "[17:48:26 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[17:48:20 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'",
-    "[17:48:20 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[17:48:15 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 46 mnt): 'The Jade Pendant (Full Movie) | The Secr...'"
+    "[17:48:26 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 20 mnt): 'Full Series💕I Married a Stranger—Who Tur...'"
   ],
   "crew": {
     "rara": {
@@ -136,7 +136,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
