@@ -1,4 +1,4 @@
-name: Lantai 2 - Zona Anak & Klip Blok Worker
+name: Lantai 2 - US Motivation 3D Studio Worker
 
 on:
   schedule:
@@ -11,6 +11,7 @@ permissions:
 jobs:
   run-kids-worker:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -20,11 +21,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install system OpenGL/FFmpeg & Python 3D dependencies
+      - name: Install system OpenGL/FFmpeg, Playwright & Python 3D dependencies
         run: |
           sudo apt-get update -y && sudo apt-get install -y ffmpeg xvfb libgl1 libosmesa6-dev libxrender1 fonts-dejavu-core
           pip install --upgrade pip
-          pip install requests google-api-python-client google-auth yt-dlp imageio-ffmpeg pyvista vtk pillow numpy
+          pip install requests google-api-python-client google-auth yt-dlp imageio-ffmpeg edge-tts playwright pillow numpy
+          playwright install chromium
+          playwright install-deps chromium
 
       - name: Run worker_kids.py
         env:
@@ -34,7 +37,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          xvfb-run -a --server-args="-screen 0 1280x720x24" python worker_kids.py
+          xvfb-run -a --server-args="-screen 0 1920x1080x24" python worker_kids.py
 
       - name: Commit and push Lantai 2 state & outputs
         run: |
@@ -42,7 +45,7 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add status_kids.json antrean_kids.json riwayat_kids.json lagu_masuk_lt2.json studio_3d/storyboards/ studio_3d/output/ || true
           if ! git diff --staged --quiet; then
-            git commit -m "Update Lantai 2 status, queue & 3D block clip [skip ci]"
+            git commit -m "Update Lantai 2 US Motivation 3D status & outputs [skip ci]"
             git push
           else
             echo "Tidak ada perubahan file state/output untuk di-commit."
