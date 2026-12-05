@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-05 17:54:29 WIB",
+  "last_updated": "2026-12-06 02:03:23 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[02:03:23 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[17:54:29 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[17:54:22 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/watch?v=1jzLI0qzMyc [Aman & Publik]",
     "[17:54:05 WIB] Putri mengunggah dengan SEO optimal: '418K views · 5.9K reactions | Ditinggal Kabur Memp...'",
@@ -121,8 +122,7 @@
     "[17:48:45 WIB] Kandidat #7 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[17:48:40 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 10 mnt): 'Bullied Over a 1-Yuan Toilet Cleaning Fe...'",
     "[17:48:40 WIB] Kandidat #6 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
-    "[17:48:36 WIB] Riko menganalisis hak cipta kandidat #6 (59.2 mnt): 'Her own people pushed her from a helicop...'",
-    "[17:48:36 WIB] Kandidat #5 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya..."
+    "[17:48:36 WIB] Riko menganalisis hak cipta kandidat #6 (59.2 mnt): 'Her own people pushed her from a helicop...'"
   ],
   "crew": {
     "rara": {
@@ -157,8 +157,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -346,8 +346,8 @@
     "418K views · 5.9K reactions | Ditinggal Kabur Mempelai Pria di | Drama AI Full Episode Sub Indo"
   ],
   "daily_quota": {
-    "date": "2026-12-05",
-    "long_count": 1,
+    "date": "2026-12-06",
+    "long_count": 0,
     "shorts_count": 0
   },
   "deleted_judol_count": 0,
