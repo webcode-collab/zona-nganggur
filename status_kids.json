@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-05 01:50:42 WIB",
+  "last_updated": "2026-12-05 08:28:46 WIB",
   "active_work": 0,
   "need_backup_link": true,
   "made_for_kids": false,
@@ -47,6 +47,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=O5D14sajA2w"
   },
   "logs": [
+    "[08:28:45 WIB] Belum ditemukan kandidat baru. Menunggu link cadangan di antrean_kids.json.",
+    "[08:28:42 WIB] Memulai shift produksi Lantai 2 (Shorts)...",
     "[01:50:42 WIB] Belum ditemukan kandidat baru. Menunggu link cadangan di antrean_kids.json.",
     "[01:50:39 WIB] Memulai shift produksi Lantai 2 (Shorts)...",
     "[17:00:15 WIB] Belum ditemukan kandidat baru. Menunggu link cadangan di antrean_kids.json.",
