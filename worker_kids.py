@@ -35,6 +35,13 @@ YOUTUBE_TOKEN_KIDS_JSON = os.environ.get("YOUTUBE_TOKEN_KIDS_JSON", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
+# Daftar model Gemini aktif (prioritas utama sesuai rekomendasi API)
+GEMINI_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-pro"
+]
+
 MADE_FOR_KIDS = False
 
 POLA_SPAM = re.compile(
@@ -134,10 +141,25 @@ def get_youtube_service():
     return build("youtube", "v3", credentials=creds)
 
 
-def panggil_gemini_json(prompt_teks, timeout_sec=90):
+def _request_gemini(payload, timeout_sec=90):
+    """Mencoba daftar model Gemini secara berurutan jika ada model yang 404 atau sibuk."""
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY belum diatur!")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    last_err = ""
+    for model_name in GEMINI_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
+        try:
+            res = requests.post(url, json=payload, timeout=timeout_sec)
+            if res.ok:
+                data = res.json()
+                return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            last_err = f"[{model_name}] HTTP {res.status_code}: {res.text[:220]}"
+        except Exception as e:
+            last_err = f"[{model_name}] {e}"
+    raise RuntimeError(last_err)
+
+
+def panggil_gemini_json(prompt_teks, timeout_sec=90):
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {
@@ -145,17 +167,12 @@ def panggil_gemini_json(prompt_teks, timeout_sec=90):
             "responseMimeType": "application/json"
         }
     }
-    res = requests.post(url, json=payload, timeout=timeout_sec)
-    if not res.ok:
-        raise RuntimeError(f"Gemini HTTP {res.status_code}: {res.text[:250]}")
-    data = res.json()
-    return json.loads(data["candidates"][0]["content"]["parts"][0]["text"].strip())
+    raw = _request_gemini(payload, timeout_sec=timeout_sec)
+    raw = re.sub(r"^```json|```$", "", raw, flags=re.MULTILINE).strip()
+    return json.loads(raw)
 
 
 def panggil_gemini_code(prompt_teks, timeout_sec=120):
-    if not GEMINI_API_KEY:
-        raise RuntimeError("GEMINI_API_KEY belum diatur!")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {
@@ -163,13 +180,17 @@ def panggil_gemini_code(prompt_teks, timeout_sec=120):
             "maxOutputTokens": 8192
         }
     }
-    res = requests.post(url, json=payload, timeout=timeout_sec)
-    if not res.ok:
-        raise RuntimeError(f"Gemini Code HTTP {res.status_code}: {res.text[:250]}")
-    data = res.json()
-    raw = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    raw = _request_gemini(payload, timeout_sec=timeout_sec)
     raw = re.sub(r"^```python|^```py|^```|```$", "", raw, flags=re.MULTILINE).strip()
     return raw
+
+
+def panggil_gemini_text(prompt_teks, timeout_sec=30):
+    payload = {
+        "contents": [{"parts": [{"text": prompt_teks}]}],
+        "generationConfig": {"temperature": 0.7}
+    }
+    return _request_gemini(payload, timeout_sec=timeout_sec)
 
 
 def perintahkan_nana_buat_konsep(mode_shorts, riwayat_topik, state):
@@ -247,7 +268,6 @@ Return ONLY a valid JSON object with these keys:
 
 async def _buat_audio_dan_timeline(segments, audio_path):
     full_text = " ".join([s["text"] for s in segments])
-    # Variasi suara narator US agar tidak monoton
     voice = random.choice(["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"])
     communicate = edge_tts.Communicate(full_text, voice=voice, rate="-5%", pitch="-2Hz")
     await communicate.save(audio_path)
@@ -292,7 +312,7 @@ def perintahkan_bimo_kerjakan_semua(data_naskah, mode_shorts, state):
     out_mp4 = os.path.abspath(os.path.join(OUTPUT_DIR, f"yak_bayak_{tag}_{ts}.mp4"))
     ffmpeg_bin = get_ffmpeg_exe()
 
-    update_crew(state, "bimo", "Working", f"Membuat narasi suara & timeline 5 detik/scene...")
+    update_crew(state, "bimo", "Working", "Membuat narasi suara & timeline 5 detik/scene...")
     total_dur, timeline = asyncio.run(_buat_audio_dan_timeline(data_naskah["segments"], temp_audio))
     simpan_json(temp_timeline, timeline)
 
@@ -475,9 +495,7 @@ def moderasi_dan_balas_komentar(youtube, state):
                     f"Viewer comment: \"{teks_asli}\""
                 )
                 try:
-                    url = f"[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=){GEMINI_API_KEY}"
-                    r = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=25)
-                    balasan = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip() if r.ok else ""
+                    balasan = panggil_gemini_text(prompt, timeout_sec=25)
                 except Exception:
                     balasan = ""
                 if not balasan:
