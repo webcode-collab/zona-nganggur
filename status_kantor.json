@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-05 09:16:12 WIB",
+  "last_updated": "2026-12-05 17:47:54 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -87,6 +87,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=CHbcmUfdc9k"
   },
   "logs": [
+    "[17:47:54 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[09:16:12 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[09:16:05 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[09:16:05 WIB] Kandidat #18 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
@@ -120,8 +121,7 @@
     "[09:14:56 WIB] Kandidat #4 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[09:14:51 WIB] Riko menganalisis hak cipta kandidat #4 (45.2 mnt): 'Bridge Collapsed, He Let Me Go for His M...'",
     "[09:14:51 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[09:14:46 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'",
-    "[09:14:46 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[09:14:46 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'"
   ],
   "crew": {
     "rara": {
@@ -156,8 +156,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
