@@ -40,17 +40,14 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python worker_kids.py
 
-      - name: Commit & Push Hasil Produksi Lantai 2
+      - name: Commit & Push Status Lantai 2
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          for target in status_kids.json riwayat_kids.json studio_3d/storyboards studio_3d/generated_jobs; do
-            if [ -e "$target" ]; then
-              git add "$target"
-            fi
-          done
+          git add status_kids.json riwayat_kids.json studio_3d/
           if ! git diff --staged --quiet; then
             git commit -m "Update Lantai 2 Robot Self-Coding status & scripts [skip ci]"
-            git pull --rebase --autostash origin main || (git rebase --abort && git pull -X ours --no-edit origin main)
+            git fetch origin main
+            git rebase -X theirs origin/main || (git rebase --abort && git merge -s recursive -X ours origin/main -m "Auto-merge Lantai 2 status [skip ci]")
             git push origin main
           fi
