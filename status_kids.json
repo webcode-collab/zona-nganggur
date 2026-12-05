@@ -1,0 +1,67 @@
+{
+  "crew": {
+    "nana": {
+      "name": "Nana",
+      "role": "US Psychology & Storyboard Lead",
+      "division": "Riset & Art Direction (90s & Long)",
+      "status": "Standby",
+      "bubble": "Storyboard 5 adegan siap!"
+    },
+    "bimo": {
+      "name": "Bimo",
+      "role": "Autonomous Self-Coding Robot",
+      "division": "Menulis Skrip .py & Render Animasi",
+      "status": "Standby",
+      "bubble": "Video hasil kode robot siap upload!"
+    },
+    "dina": {
+      "name": "Dina",
+      "role": "US YouTube & Shorts Publisher",
+      "division": "SEO Bahasa Inggris & Publikasi",
+      "status": "Standby",
+      "bubble": "Publikasi US sukses!"
+    },
+    "indah": {
+      "name": "Indah",
+      "role": "23H US Community & Anti-Spam",
+      "division": "Hapus Spam & Balas Komen Inggris",
+      "status": "Working",
+      "bubble": "Siaga 23 jam • Komentar US bersih"
+    },
+    "bos_jem": {
+      "name": "Bos Jem",
+      "role": "Head of Studio (Lantai 1 & 2)",
+      "division": "Pengawasan Produksi Otonom",
+      "status": "Monitoring",
+      "bubble": "Mengawasi Robot Self-Coding Lt. 2"
+    }
+  },
+  "deleted_judol_count": 0,
+  "watchlist": [
+    {
+      "title": "Why High Achievers Feel Empty After Reaching Their Goals #Shorts",
+      "url": "https://www.youtube.com/results?search_query=Why%20High%20Achievers%20Feel%20Empty%20After%20Reaching%20Their%20Goals",
+      "engagement_score": 511212,
+      "dub_type": "Self-Coding Robot • Shorts 90s (9:16)"
+    }
+  ],
+  "latest_seo": {
+    "youtube_title": "Why High Achievers Feel Empty After Reaching Their Goals #Shorts",
+    "youtube_url": "[https://www.youtube.com/watch?v=](https://www.youtube.com/watch?v=)ncOs9yvhAdU"
+  },
+  "logs": [
+    "[20:32:28 WIB] SUKSES TAYANG US: Why High Achievers Feel Empty After Reaching Their Goals #Shorts ([https://www.youtube.com/watch?v=](https://www.youtube.com/watch?v=)ncOs9yvhAdU)",
+    "[20:28:39 WIB] Robot Bimo beralih ke skrip cadangan terverifikasi...",
+    "[20:28:38 WIB] Nana menyelesaikan storyboard (Shorts 90s (9:16)): 'Why High Achievers Feel Empty After Reaching Their Goals #Shorts'",
+    "[20:28:38 WIB] Memulai shift Robot Self-Coding Lantai 2 (Shorts 90s (9:16))..."
+  ],
+  "made_for_kids": false,
+  "office_open": true,
+  "daily_quota": {
+    "date": "2026-12-05",
+    "long_count": 0,
+    "shorts_count": 1
+  },
+  "active_work": 0,
+  "last_updated": "2026-12-05 20:32:28 WIB"
+}
