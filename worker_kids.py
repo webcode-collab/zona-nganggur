@@ -1,5 +1,6 @@
 import os
 import re
+import ast
 import sys
 import json
 import time
@@ -140,7 +141,7 @@ def get_youtube_service():
     return build("youtube", "v3", credentials=creds)
 
 
-def _request_gemini(payload, timeout_sec=90):
+def _request_gemini(payload, timeout_sec=120):
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY belum diatur!")
     last_err = ""
@@ -162,7 +163,8 @@ def panggil_gemini_json(prompt_teks, timeout_sec=90):
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {
             "temperature": 0.95,
-            "responseMimeType": "application/json"
+            "responseMimeType": "application/json",
+            "maxOutputTokens": 16384
         }
     }
     raw = _request_gemini(payload, timeout_sec=timeout_sec)
@@ -170,12 +172,12 @@ def panggil_gemini_json(prompt_teks, timeout_sec=90):
     return json.loads(raw)
 
 
-def panggil_gemini_code(prompt_teks, timeout_sec=120):
+def panggil_gemini_code(prompt_teks, timeout_sec=150):
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {
-            "temperature": 0.7,
-            "maxOutputTokens": 8192
+            "temperature": 0.65,
+            "maxOutputTokens": 32768
         }
     }
     raw = _request_gemini(payload, timeout_sec=timeout_sec)
@@ -226,7 +228,7 @@ Return ONLY a valid JSON object with these keys:
       "text": "11-14 words spoken narration...",
       "headline": "3-6 word bold kinetic caption",
       "tag": "2-WORD BADGE",
-      "scene_direction": "Detailed description of background, animated characters/objects, particles, and camera motion for this 5-second cut"
+      "scene_direction": "Concise 15-word visual direction: background, animated human silhouette/object metaphor, and camera motion"
     }}
   ]
 }}
@@ -319,14 +321,14 @@ def perintahkan_bimo_kerjakan_semua(data_naskah, mode_shorts, state):
             bagian_fix = f"""
 YOUR PREVIOUS SCRIPT FAILED WITH THIS ERROR:
 {catatan_error}
-Fix the bug completely and make sure the script runs cleanly to completion.
+Fix the bug completely and keep the script compact (~350-480 lines total) so it is NEVER truncated!
 """
 
         perintah_ke_bimo = f"""
-You are BIMO, an autonomous creative coder and 2D motion-graphics director for the YouTube channel "{CHANNEL_NAME}".
-Your boss gave you full creative and engineering control to write a COMPLETE, standalone Python 3 script from scratch that generates and renders a visually rich, gripping 2D animated video where the scene changes EVERY ~5 SECONDS ({len(timeline)} distinct scenes).
+You are BIMO, an autonomous creative coder and 2D motion-graphics director for "{CHANNEL_NAME}".
+Write a COMPLETE, COMPACT (~350 to 480 lines total, NEVER exceeding 550 lines so it never truncates), standalone Python 3 script that renders a rich 2D animated video where the scene changes EVERY ~5 SECONDS ({len(timeline)} scenes).
 
-MANDATORY FILE PATHS & SPECS (Hardcode these exact values in your Python script):
+HARDCODE THESE EXACT CONSTANTS IN PYTHON:
 - TIMELINE_PATH = {json.dumps(temp_timeline)}
 - AUDIO_PATH = {json.dumps(temp_audio)}
 - OUTPUT_MP4 = {json.dumps(out_mp4)}
@@ -336,32 +338,40 @@ MANDATORY FILE PATHS & SPECS (Hardcode these exact values in your Python script)
 - FPS = {fps}
 - TOTAL_DUR = {total_dur:.3f}
 
-EPISODE BRIEF FROM NANA:
+EPISODE BRIEF:
 - Topic: {json.dumps(data_naskah.get("topic", ""))}
-- Visual Theme & Palette: {json.dumps(data_naskah.get("visual_theme", "Cinematic Midnight & Gold Editorial Motion Graphics"))}
-- Segments & Scene Directions (each ~5 seconds):
-{json.dumps(timeline, indent=2)}
+- Visual Theme: {json.dumps(data_naskah.get("visual_theme", "Cinematic Midnight & Gold Editorial Motion Graphics"))}
+- Segments ({len(timeline)} scenes, read full list at runtime from `TIMELINE_PATH`—do NOT duplicate the JSON inside your Python code!):
+{json.dumps(timeline[:6], indent=2)}
+... (remaining {max(0, len(timeline) - 6)} segments are already saved inside `TIMELINE_PATH`—load `TIMELINE_PATH` in Python and inject `json.dumps(timeline)` into the HTML!)
 {bagian_fix}
 
-CREATIVE & TECHNICAL MANDATE FOR YOUR CODE:
-1. You design and write the ENTIRE visual & animation engine yourself (generating a self-contained HTML5 Canvas 2D + CSS file, stepping frame-by-frame via `playwright.async_api.async_playwright` headless Chromium calling `window.renderAtTime(t)`, and piping raw PNG screenshots into `FFMPEG_BIN` mixed with `AUDIO_PATH` + subtle ambient brown-noise rain `anoisesrc=color=brown:amplitude=0.02`).
-2. MAKE THE VISUALS TRULY CINEMATIC & NEVER BORING (Scene changes every ~5 seconds):
-   - Every 5-second segment (`seg.index`) MUST render a distinct visual composition matching `seg.scene_direction`—draw rich layered backgrounds (stars, cityscapes, horizons, grids, atmospheric glows), articulated animated human silhouettes or expressive geometric metaphors (clockwork gears, neural webs, hourglasses, staircases, rain streaks, waves, compasses, orbiting rings, light beams), and floating depth particles.
-   - Apply smooth per-scene camera motion (zoom in, zoom out, pan left/right) and crisp scene transition flashes/fades every time `seg.index` changes (~every 5 seconds).
-   - Render modern editorial HUD typography: top segmented story-style progress bars (one bar per 5-second scene), "{CHANNEL_NAME}" badge, uppercase analytical tag (`seg.tag`), and word-by-word animated kinetic headline (`seg.headline`) in the safe zone (`{"bottom: 290px" if mode_shorts else "bottom: 110px"}`).
-3. CRITICAL PYTHON ENGINEERING RULES (Zero Syntax Errors):
-   - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JavaScript templates because curly braces `{{}}` will cause SyntaxError. Always use normal triple-quoted strings `'''...'''` with `.replace("__TOKEN__", ...)` instead!
-   - Do NOT load any external URLs, external fonts, or external images (100% procedural Canvas 2D + CSS).
-   - Properly close `proc.stdin.close()` and `proc.wait()` after the Playwright screenshot loop, and ensure `FFMPEG_BIN` outputs H.264 `yuv420p` + AAC audio to `OUTPUT_MP4`.
-   - Output ONLY raw executable Python code. NO markdown code fences (```python), NO commentary.
+ARCHITECTURE & RULES (MUST FOLLOW):
+1. Load `TIMELINE_PATH` in Python (`timeline = json.load(open(TIMELINE_PATH))`), write a self-contained `stage.html` with HTML5 Canvas 2D + CSS, render `int(TOTAL_DUR * FPS)` frames via `playwright.async_api.async_playwright` calling `window.renderAtTime(t)`, and pipe PNG frames to `FFMPEG_BIN` mixed with `AUDIO_PATH` + ambient brown-noise rain (`anoisesrc=color=brown:amplitude=0.02`).
+2. RICH VISUALS CHANGING EVERY ~5 SECONDS:
+   - Use clean modular JS drawing helpers so every `seg.index` switches visual composition (e.g., 10+ distinct procedural visual modes cycled/mapped across segments: cosmic horizon & thinker silhouette, rain-streaked city window, glowing neural network web, rotating clockwork gears, ascending light staircase, ocean wave reflections, protective orbit shield, hourglass particles, compass & light rays, expanding focus rings), plus twinkling stars, bokeh dust, per-scene camera zoom/pan, and crisp cut flash transitions.
+   - Top segmented story progress bar (1 bar per segment), "{CHANNEL_NAME}" pill badge, uppercase `seg.tag`, and word-by-word kinetic `seg.headline` in the safe zone (`{"bottom: 290px" if mode_shorts else "bottom: 110px"}`).
+3. ZERO SYNTAX ERROR RULES:
+   - NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
+   - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
+   - Ensure every triple-quoted string `'''` is properly closed and total Python file stays concise (~350-480 lines).
+   - Output ONLY raw executable Python code (no markdown fences).
 """
-        kode_bimo = panggil_gemini_code(perintah_ke_bimo, timeout_sec=120)
+        kode_bimo = panggil_gemini_code(perintah_ke_bimo, timeout_sec=150)
         if not kode_bimo or len(kode_bimo) < 500:
             catatan_error = "Generated code was empty or too short."
             continue
 
         with open(bimo_script_path, "w", encoding="utf-8") as f:
             f.write(kode_bimo)
+
+        # Validasi sintaks Python sebelum dijalankan
+        try:
+            ast.parse(kode_bimo)
+        except SyntaxError as syn_err:
+            catatan_error = f"SyntaxError at line {syn_err.lineno}: {syn_err.msg} (code length: {len(kode_bimo.splitlines())} lines). Keep the script modular (~350-450 lines) and close all triple quotes!"
+            tambah_log(state, f"Percobaan Bimo {percobaan}/3 gagal validasi sintaks ({syn_err.msg}), meminta Bimo menulis ulang lebih ringkas...")
+            continue
 
         tambah_log(state, f"Bimo menulis kodingan sendiri '{os.path.basename(bimo_script_path)}' ({len(kode_bimo.splitlines())} baris) & mulai merender...")
         update_crew(state, "bimo", "Working", f"Bimo mengeksekusi kodingannya ({len(timeline)} adegan)...")
@@ -424,7 +434,7 @@ def dina_upload_youtube_us(youtube, file_path, data_naskah, state):
         _, response = req.next_chunk()
 
     vid_id = response["id"]
-    yt_url = f"[https://www.youtube.com/watch?v=](https://www.youtube.com/watch?v=){vid_id}"
+    yt_url = f"https://www.youtube.com/watch?v={vid_id}"
     state["latest_seo"] = {
         "youtube_title": data_naskah["youtube_title"],
         "youtube_url": yt_url
