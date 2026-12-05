@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-05 17:54:05 WIB",
+  "last_updated": "2026-12-05 17:54:22 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -17,7 +17,8 @@
     "ext_71012281b1",
     "ext_f8218cdb0a",
     "ext_e879e1f053",
-    "ext_9628d3cf1b"
+    "ext_9628d3cf1b",
+    "ext_2e120047e5"
   ],
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
@@ -83,10 +84,11 @@
     }
   ],
   "latest_seo": {
-    "youtube_title": "1.4M views · 25K reactions | Miliarder Yang Disangka Miskin |  | Drama AI Full Episode Sub Indo",
-    "youtube_url": "https://www.youtube.com/watch?v=CHbcmUfdc9k"
+    "youtube_title": "418K views · 5.9K reactions | Ditinggal Kabur Mempelai Pria di | Drama AI Full Episode Sub Indo",
+    "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[17:54:22 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/watch?v=1jzLI0qzMyc [Aman & Publik]",
     "[17:54:05 WIB] Putri mengunggah dengan SEO optimal: '418K views · 5.9K reactions | Ditinggal Kabur Memp...'",
     "[17:54:03 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
     "[17:49:54 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
@@ -120,8 +122,7 @@
     "[17:48:40 WIB] Kandidat #6 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
     "[17:48:36 WIB] Riko menganalisis hak cipta kandidat #6 (59.2 mnt): 'Her own people pushed her from a helicop...'",
     "[17:48:36 WIB] Kandidat #5 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
-    "[17:48:30 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 19 mnt): 'A Taxi Driver Gets a Dragon-God System—E...'",
-    "[17:48:30 WIB] Kandidat #4 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya..."
+    "[17:48:30 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 19 mnt): 'A Taxi Driver Gets a Dragon-God System—E...'"
   ],
   "crew": {
     "rara": {
@@ -280,6 +281,16 @@
       "published_at": "2026-12-04 18:40 WIB",
       "expected_public": true,
       "quota_refunded": false
+    },
+    {
+      "yt_id": "1jzLI0qzMyc",
+      "source_id": "ext_2e120047e5",
+      "title": "418K views · 5.9K reactions | Ditinggal Kabur Mempelai Pria di | Drama AI Full Episode Sub Indo",
+      "resolution": "720x1280",
+      "format": "Video Panjang",
+      "published_at": "2026-12-05 17:49 WIB",
+      "expected_public": true,
+      "quota_refunded": false
     }
   ],
   "blocked_videos": [
@@ -330,11 +341,13 @@
     "582K views · 12K reactions | full tanpa jeda! | Drama Series B | Drama AI Full Episode Sub Indo",
     "Sub Indo | Menang Lotre 123 juta Yuan Dan Dikhianati pacar",
     "1.4M views · 25K reactions | Miliarder Yang Disangka Miskin #reels #ai #drama | Andtree",
-    "1.4M views · 25K reactions | Miliarder Yang Disangka Miskin |  | Drama AI Full Episode Sub Indo"
+    "1.4M views · 25K reactions | Miliarder Yang Disangka Miskin |  | Drama AI Full Episode Sub Indo",
+    "418K views · 5.9K reactions | Ditinggal Kabur Mempelai Pria di Hari Pernikahan_ Wanita Ini Langsung Menikahi Miliarder Terkaya | Dracinmedia A",
+    "418K views · 5.9K reactions | Ditinggal Kabur Mempelai Pria di | Drama AI Full Episode Sub Indo"
   ],
   "daily_quota": {
     "date": "2026-12-05",
-    "long_count": 0,
+    "long_count": 1,
     "shorts_count": 0
   },
   "deleted_judol_count": 0,
@@ -347,5 +360,5 @@
     "aejx26PqoAM",
     "Eo39EAIEZ5Y"
   ],
-  "need_backup_link": true
+  "need_backup_link": false
 }
