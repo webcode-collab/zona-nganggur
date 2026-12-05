@@ -1,52 +1,52 @@
-name: Lantai 2 - US Motivation 3D Studio Worker
+name: Lantai 2 - Quiet Mind US Studio (Self-Coding Robot)
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  run-kids-worker:
+  run-studio-lt2:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+    timeout-minutes: 25
 
-      - name: Setup Python
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
-      - name: Install system OpenGL/FFmpeg, Playwright & Python 3D dependencies
+      - name: Install Dependencies & FFmpeg
         run: |
-          sudo apt-get update -y && sudo apt-get install -y ffmpeg xvfb libgl1 libosmesa6-dev libxrender1 fonts-dejavu-core
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
           pip install --upgrade pip
-          pip install requests google-api-python-client google-auth yt-dlp imageio-ffmpeg edge-tts playwright pillow numpy
-          playwright install chromium
-          playwright install-deps chromium
+          pip install requests edge-tts playwright imageio-ffmpeg google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2
+          playwright install chromium --with-deps
 
-      - name: Run worker_kids.py
+      - name: Jalankan Tim Lantai 2 (Nana, Robot Bimo, Dina, Indah)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_TOKEN_KIDS_JSON: ${{ secrets.YOUTUBE_TOKEN_KIDS_JSON }}
-          YOUTUBE_COOKIES_TXT: ${{ secrets.YOUTUBE_COOKIES_TXT }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          xvfb-run -a --server-args="-screen 0 1920x1080x24" python worker_kids.py
+        run: python worker_kids.py
 
-      - name: Commit and push Lantai 2 state & outputs
+      - name: Commit & Push Hasil Produksi Lantai 2
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add status_kids.json antrean_kids.json riwayat_kids.json lagu_masuk_lt2.json studio_3d/storyboards/ studio_3d/output/ || true
+          git add status_kids.json riwayat_kids.json studio_3d/storyboards/ studio_3d/generated_jobs/
           if ! git diff --staged --quiet; then
-            git commit -m "Update Lantai 2 US Motivation 3D status & outputs [skip ci]"
-            git push
-          else
-            echo "Tidak ada perubahan file state/output untuk di-commit."
+            git commit -m "Update Lantai 2 Robot Self-Coding status & scripts [skip ci]"
+            git pull --rebase --autostash origin main || (git rebase --abort && git pull -X ours --no-edit origin main)
+            git push origin main
           fi
