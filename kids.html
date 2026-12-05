@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Zona Nganggur — Lantai 2: US Motivation 3D Studio</title>
+  <title>Zona Nganggur — Lantai 2: Quiet Mind 3D Studio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #0f1318; color: #e2e8f0; overflow: hidden; display: flex; flex-direction: column; height: 100vh; width: 100vw; }
@@ -90,33 +90,24 @@
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #8b949e;
       margin-top: 4px; margin-bottom: 4px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
     }
-    .crew-card { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 7px 10px; margin-bottom: 5px; }
+    .crew-card { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 7px 10px; margin-bottom: 4px; }
     .crew-header { display: flex; justify-content: space-between; font-weight: 600; font-size: 12.5px; }
     .crew-role { font-size: 10.5px; color: #8b949e; margin-top: 1px; }
     .crew-status { font-size: 11px; margin-top: 3px; color: #58a6ff; }
-    
-    .backup-box {
-      background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 9px 10px; margin-bottom: 4px;
-      transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    .backup-box.alert-mode { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
-    .backup-row { display: flex; gap: 6px; margin-top: 6px; }
-    .backup-input {
-      flex: 1; background: #0d1117; border: 1px solid #30363d; color: #f8fafc;
-      padding: 6px 9px; border-radius: 6px; font-size: 11px; outline: none; min-width: 0;
-    }
-    .backup-input:focus { border-color: #38bdf8; }
-    .backup-queue-list { margin-top: 6px; font-size: 11px; color: #94a3b8; max-height: 95px; overflow-y: auto; }
-    .backup-q-item { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #2d333b; gap: 6px; }
-    .backup-q-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #38bdf8; }
 
-    .watchlist-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 68px; max-height: 120px; overflow-y: auto; }
+    .auto-engine-card {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(34, 197, 94, 0.08));
+      border: 1px solid #1e3a5f; border-radius: 8px; padding: 9px 11px; font-size: 11px; color: #cbd5e1; line-height: 1.45;
+    }
+    .auto-engine-card strong { color: #38bdf8; }
+
+    .watchlist-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 62px; max-height: 115px; overflow-y: auto; }
     .watch-item { padding: 5px 0; border-bottom: 1px solid #21262d; }
     .watch-item:last-child { border-bottom: none; }
     .watch-item a { color: #58a6ff; text-decoration: none; font-weight: 600; }
     .watch-meta { color: #8b949e; font-size: 10px; margin-top: 2px; }
 
-    .log-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 130px; max-height: 185px; overflow-y: auto; color: #c9d1d9; line-height: 1.45; }
+    .log-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; flex: 1; min-height: 175px; max-height: 260px; overflow-y: auto; color: #c9d1d9; line-height: 1.45; }
     .log-box div { margin-bottom: 5px; border-bottom: 1px solid #161b22; padding-bottom: 4px; }
     .log-box div:first-child { color: #3fb950; font-weight: 600; }
 
@@ -132,7 +123,7 @@
 
   <div class="topbar">
     <div class="badges">
-      <span class="brand-title">🇺🇸 <strong>LT. 2 — US MOTIVATION 3D STUDIO</strong></span>
+      <span class="brand-title">🇺🇸 <strong>LT. 2 — QUIET MIND 3D STUDIO</strong></span>
       <a href="./index.html" class="floor-switch-btn" title="Turun ke Gedung Lantai 1: Drama AI">🔽 Turun ke Lt. 1 (Drama AI)</a>
       <span class="badge green" id="crew-active">SHIFT 23 JAM</span>
       <span class="badge" id="quota-badge">🎯 Long 0/1 • Shorts 0/1</span>
@@ -164,7 +155,7 @@
 
       <div class="command-box">
         <div class="cloud-info">
-          🇺🇸 <strong>Lantai 2 (Pasar Amerika): Nana (Riset & Naskah US) ➔ Bimo (Three.js + TTS en-US) ➔ Dina (Upload Long & Shorts) ➔ Indah (Komen Inggris)</strong>
+          🇺🇸 <strong>100% Full-Auto Studio: Nana (Riset & Naskah US) ➔ Bimo (AI Self-Coding Three.js + TTS en-US) ➔ Dina (Upload Long & Shorts) ➔ Indah (Komen US)</strong>
         </div>
         <div class="command-actions">
           <button onclick="mulaiKerja()">🚀 Shift Lt. 2</button>
@@ -173,26 +164,19 @@
     </div>
 
     <div class="right-panel">
-      <div class="panel-title">Tim Lantai 2 — US Psychology & Three.js</div>
+      <div class="panel-title">Tim Lantai 2 — Quiet Mind 3D (US Market)</div>
       <div id="crew-list"></div>
 
       <div class="panel-title">
-        <span>🇺🇸 Antrean Topik Motivasi US (Opsional)</span>
-        <span style="cursor:pointer; color:#38bdf8; font-size:10px;" onclick="aturTokenGitHub()">🔑 Token GH</span>
+        <span>🤖 Mode Produksi Otonom AI</span>
+        <span style="color:#3fb950; font-size:10px;">● ZERO-QUEUE AUTO</span>
       </div>
-      <div class="backup-box" id="backup-box">
-        <div id="backup-hint" style="font-size:11px; color:#94a3b8;">
-          Nana otomatis meriset topik psikologi US setiap hari. Isi kolom ini jika ingin memberi topik khusus ke tim:
-        </div>
-        <div class="backup-row">
-          <input type="text" id="backup-url-input" class="backup-input" placeholder="Contoh: Why You Feel Lonely Even Around Friends..." />
-          <button style="padding:6px 10px; font-size:11px; background:#238636;" onclick="tambahTopikUS()">+ Antre</button>
-        </div>
-        <div class="backup-queue-list" id="backup-queue-list">Memuat antrean topik...</div>
+      <div class="auto-engine-card">
+        <strong>100% Karya Original AI:</strong> Nana meriset topik psikologi Amerika anti-duplikat setiap hari, dan Bimo menulis kode dunia 3D Three.js baru secara mandiri untuk setiap video.
       </div>
 
-      <div class="panel-title">Topik Psikologi US Aktif (Hasil Nana)</div>
-      <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu laporan riset topik US Lantai 2.</div></div>
+      <div class="panel-title">Topik Psikologi US Aktif (Hasil Riset Nana)</div>
+      <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu riset topik psikologi US otomatis dari Nana...</div></div>
 
       <div class="panel-title">
         <span>Live Production & US Comment Log (Lt. 2)</span>
@@ -200,136 +184,12 @@
       </div>
       <div class="log-box" id="activity-log"></div>
 
-      <div class="panel-title">Publikasi Channel Lantai 2 Terakhir</div>
+      <div class="panel-title">Publikasi Channel Quiet Mind 3D Terakhir</div>
       <div class="seo-footer-card" id="seo-title">Belum ada publikasi pada sesi Lantai 2 ini.</div>
     </div>
   </div>
 
   <script>
-    const GH_OWNER = 'webcode-collab';
-    const GH_REPO = 'zona-nganggur';
-    const GH_QUEUE_PATH = 'antrean_kids.json';
-
-    function aturTokenGitHub() {
-      const lama = localStorage.getItem('gh_pat_zona') || '';
-      const baru = prompt(
-        'Masukkan GitHub Personal Access Token (izin Contents: Read & Write) agar browser bisa menambahkan topik ke antrean:',
-        lama
-      );
-      if (baru !== null) {
-        localStorage.setItem('gh_pat_zona', baru.trim());
-        alert('Token GitHub tersimpan di browser ini!');
-      }
-    }
-
-    function utf8ToBase64(str) {
-      return btoa(unescape(encodeURIComponent(str)));
-    }
-
-    async function ambilFileGitHub(path) {
-      const token = localStorage.getItem('gh_pat_zona') || '';
-      const headers = { 'Accept': 'application/vnd.github+json' };
-      if (token) headers['Authorization'] = `Bearer ${token}`;
-
-      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path}?t=${Date.now()}`;
-      const res = await fetch(apiUrl, { headers, cache: 'no-store' });
-      if (!res.ok) return { json: null, sha: null };
-      const data = await res.json();
-      const rawText = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
-      return { json: JSON.parse(rawText), sha: data.sha };
-    }
-
-    async function tulisFileGitHub(path, contentBase64, commitMessage, shaLama = null) {
-      let token = localStorage.getItem('gh_pat_zona') || '';
-      if (!token) {
-        aturTokenGitHub();
-        token = localStorage.getItem('gh_pat_zona') || '';
-        if (!token) return false;
-      }
-
-      const body = { message: commitMessage, content: contentBase64 };
-      if (shaLama) body.sha = shaLama;
-
-      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path}`, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Accept': 'application/vnd.github+json',
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(body)
-      });
-      return res.ok;
-    }
-
-    async function ambilAntreanDariGitHub() {
-      const { json, sha } = await ambilFileGitHub(GH_QUEUE_PATH);
-      return { queue: (json && json.queue) || [], sha };
-    }
-
-    async function simpanAntreanKeGitHub(queueBaru, shaLama) {
-      return await tulisFileGitHub(
-        GH_QUEUE_PATH,
-        utf8ToBase64(JSON.stringify({ queue: queueBaru }, null, 2)),
-        'Update antrean topik motivasi US Lt.2',
-        shaLama
-      );
-    }
-
-    async function tambahTopikUS() {
-      const input = document.getElementById('backup-url-input');
-      const topik = input.value.trim();
-      if (!topik || topik.length < 5) {
-        alert('Masukkan ide topik motivasi/psikologi minimal 5 karakter!');
-        return;
-      }
-      input.disabled = true;
-      try {
-        const { queue, sha } = await ambilAntreanDariGitHub();
-        if (!queue.includes(topik)) queue.push(topik);
-        const ok = await simpanAntreanKeGitHub(queue, sha);
-        if (ok) {
-          input.value = '';
-          renderAntreanTopik(queue);
-        } else {
-          alert('Gagal menyimpan ke GitHub. Pastikan Token GitHub memiliki izin Contents: Read & Write.');
-        }
-      } finally {
-        input.disabled = false;
-      }
-    }
-
-    async function hapusTopikUS(idx) {
-      const { queue, sha } = await ambilAntreanDariGitHub();
-      queue.splice(idx, 1);
-      const ok = await simpanAntreanKeGitHub(queue, sha);
-      if (ok) renderAntreanTopik(queue);
-    }
-
-    function renderAntreanTopik(queue) {
-      const box = document.getElementById('backup-queue-list');
-      if (!queue || queue.length === 0) {
-        box.innerHTML = '<div style="color:#64748b;">Antrean khusus kosong (Nana meriset topik US otomatis).</div>';
-        return;
-      }
-      box.innerHTML = queue.map((t, idx) => `
-        <div class="backup-q-item">
-          <span title="${t}">${idx + 1}. 🧠 ${t}</span>
-          <button style="background:#da3633; padding:2px 6px; font-size:10px;" onclick="hapusTopikUS(${idx})">✕</button>
-        </div>
-      `).join('');
-    }
-
-    async function muatAntreanTampilan() {
-      try {
-        const res = await fetch(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_QUEUE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          renderAntreanTopik(data.queue || []);
-        }
-      } catch (e) {}
-    }
-
     function updateJamWIB() {
       const now = new Date();
       const formatter = new Intl.DateTimeFormat('id-ID', {
@@ -411,11 +271,11 @@
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 512, 256);
       ctx.fillStyle = '#0f172a'; ctx.font = 'bold 19px sans-serif';
-      ctx.fillText('LANTAI 2 — US MOTIVATION 3D STUDIO', 24, 38);
+      ctx.fillText('LANTAI 2 — QUIET MIND 3D STUDIO', 24, 38);
       ctx.fillStyle = '#0284c7'; ctx.fillRect(24, 52, 464, 4);
       ctx.fillStyle = '#1d4ed8'; ctx.fillRect(30, 75, 205, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px sans-serif';
-      ctx.fillText('THREE.JS + TTS EN-US', 42, 102);
+      ctx.fillText('AI SELF-CODING 3D', 42, 102);
       ctx.font = '12px sans-serif'; ctx.fillText('1 Shorts (90s) + 1 Long (3.5m)', 42, 124);
       ctx.fillStyle = '#be123c'; ctx.fillRect(260, 75, 220, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px sans-serif';
@@ -426,7 +286,7 @@
       ctx.fillStyle = '#8b5cf6'; ctx.fillRect(340, 160, 140, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
       ctx.fillText('Nana: US Script', 38, 198);
-      ctx.fillText('Bimo: 3D Render', 193, 198);
+      ctx.fillText('Bimo: AI 3D Code', 193, 198);
       ctx.fillText('Dina: US Upload', 352, 198);
       return new THREE.CanvasTexture(canvas);
     }
@@ -744,11 +604,11 @@
     };
 
     const obrolanSantaiBank = {
-      nana_bimo: [["💬 Bim, naskah psikologi US 90 detik ini hook-nya kuat banget!", "💬 Siap Na, langsung kurender Three.js + suara Andrew US!"]],
-      bimo_nana: [["💬 Na, pencahayaan sinematik Three.js-nya udah mulus!", "💬 Mantap, siap lanjut ke meja Dina buat upload pasar US!"]],
-      dina_indah: [["💬 Ndah, penonton Amerika udah mulai komen di video terbaru?", "💬 Udah Din! Komen positif langsung kubalas bahasa Inggris ✨"]],
-      indah_dina: [["💬 Din, video Mental Battery tadi banyak yang relate di US", "💬 Mantap, terus jaga engagement penontonnya ya Ndah!"]],
-      bos_jem_bimo: [["💬 Gimana progres video US Long & Shorts hari ini?", "💬 Aman Bos, Three.js + TTS en-US jalan lancar!"]]
+      nana_bimo: [["💬 Bim, naskah psikologi US 90 detik ini hook-nya kuat banget!", "💬 Siap Na, langsung kususun dunia 3D Three.js + suara Andrew US!"]],
+      bimo_nana: [["💬 Na, dunia 3D Three.js buatan AI-nya udah mulus!", "💬 Mantap, siap lanjut ke meja Dina buat upload pasar US!"]],
+      dina_indah: [["💬 Ndah, penonton Amerika udah mulai komen di video Quiet Mind 3D?", "💬 Udah Din! Komen positif langsung kubalas bahasa Inggris ✨"]],
+      indah_dina: [["💬 Din, video psikologi US tadi banyak yang relate di kolom komentar", "💬 Mantap, terus jaga engagement penontonnya ya Ndah!"]],
+      bos_jem_bimo: [["💬 Gimana progres video US Long & Shorts hari ini?", "💬 Aman Bos, AI Three.js + TTS en-US jalan lancar!"]]
     };
 
     const obstacleBoxes = [
@@ -1243,7 +1103,7 @@
         const crewData = state.crew || {};
         const crewMap = {
           nana:    crewData.nana    || { name: 'Nana',    role: 'US Psychology & Script Lead', division: 'Riset & Naskah US (90s & Long)', status: 'Standby', bubble: 'Siap meriset topik psikologi US' },
-          bimo:    crewData.bimo    || { name: 'Bimo',    role: 'Three.js Cinematic Renderer', division: 'Render 3D Sinematik & TTS en-US', status: 'Standby', bubble: 'Siap merender animasi Three.js' },
+          bimo:    crewData.bimo    || { name: 'Bimo',    role: 'AI Three.js Self-Coding Renderer', division: 'AI 3D World Generator & TTS en-US', status: 'Standby', bubble: 'Siap merakit dunia 3D Three.js' },
           dina:    crewData.dina    || { name: 'Dina',    role: 'US YouTube & Shorts Publisher', division: 'SEO Bahasa Inggris & Publikasi', status: 'Standby', bubble: 'Siap upload ke pasar Amerika' },
           indah:   crewData.indah   || { name: 'Indah',   role: '23H US Community & Anti-Spam', division: 'Hapus Spam & Balas Komen Inggris', status: 'Working', bubble: 'Siaga 23 jam jaga komentar US' },
           bos_jem: crewData.bos_jem || { name: 'Bos Jem', role: 'Head of Studio (Lantai 1 & 2)', division: 'Pengawasan Produksi Global', status: 'Monitoring', bubble: 'Mengawasi Studio US Lantai 2' }
@@ -1294,9 +1154,7 @@
     }
 
     setInterval(syncState, 3000);
-    setInterval(muatAntreanTampilan, 6000);
     syncState();
-    muatAntreanTampilan();
 
     function mulaiKerja() {
       window.open('https://github.com/webcode-collab/zona-nganggur/actions', '_blank');
