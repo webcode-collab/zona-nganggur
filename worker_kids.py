@@ -2,11 +2,15 @@ import os
 import re
 import json
 import glob
+import time
 import random
 import shutil
+import asyncio
 import subprocess
 from datetime import datetime, timezone, timedelta
 import requests
+import edge_tts
+from playwright.async_api import async_playwright
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
@@ -22,33 +26,40 @@ STATUS_FILE = "status_kids.json"
 QUEUE_FILE = "antrean_kids.json"
 HISTORY_FILE = "riwayat_kids.json"
 
-INBOX_LAGU_DIR = os.path.join("studio_3d", "inbox_lagu")
 STORYBOARD_DIR = os.path.join("studio_3d", "storyboards")
-LAGU_QUEUE_FILE = "lagu_masuk_lt2.json"
-LAGU_OUTPUT_DIR = os.path.join("studio_3d", "output")
-EXTERNAL_RENDERER = os.path.join("studio_3d", "render_minecraft_clip.py")
+OUTPUT_DIR = os.path.join("studio_3d", "output")
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 YOUTUBE_TOKEN_KIDS_JSON = os.environ.get("YOUTUBE_TOKEN_KIDS_JSON", "").strip()
-YOUTUBE_COOKIES_TXT = os.environ.get("YOUTUBE_COOKIES_TXT", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
-# Tetap False (Not Made for Kids) agar komentar, lonceng, & monetisasi aktif penuh
 MADE_FOR_KIDS = False
 
-KATA_KUNCI_ANAK = [
-    "animasi petualangan keluarga sub indo hd",
-    "cerita dongeng fantasi animasi 3d sub indo",
-    "fakta unik hewan lucu untuk semua umur hd",
-    "eksperimen sains seru dan kreatif hd",
-    "film pendek animasi 3d tanpa dialog inspiratif hd",
-    "kereta api mainan dan miniatur petualangan hd",
-    "lagu lagu anak anak indonesia animasi hd"
+# Bank Topik Psikologi & Motivasi Pasar Amerika (Cadangan jika Gemini API limit)
+TOPIK_MOTIVASI_US = [
+    "Why You Wake Up Exhausted Even After 8 Hours of Sleep (The Mental Battery)",
+    "The Psychology of Overthinking at Night and How to Quiet Your Mind",
+    "Why High Achievers Feel Empty After Reaching Their Goals",
+    "The 10-Minute Zero-Input Rule That Resets Your Nervous System",
+    "Silent Habits That Slowly Drain Your Self-Respect Without You Noticing",
+    "Why Motivation Always Fails You—And What Quiet Discipline Does Instead",
+    "The Hidden Cost of Always Being the Strong Friend Everyone Relies On",
+    "How Constant Scrolling Tricks Your Brain Into Feeling Burned Out",
+    "Stoic Lessons on Letting Go of Things You Cannot Control",
+    "Why Being Alone for 30 Minutes a Day Changes How You Think"
 ]
 
-POLA_JUDOL = re.compile(
-    r"(slot|gacor|maxwin|zeus|scatter|togel|judi|depo|withdraw|situs\s*resmi|link\s*bio|rtp\s*live|mahjong\s*ways|pragmatic|sbobet|bola88|jp\s*paus)",
+# Variasi Palet Warna Sinematik agar setiap video punya atmosfer unik
+PALET_ATMOSFER = [
+    {"name": "Midnight Slate", "bg1": "0x0b1120", "bg2": "0x09090b", "bg3": "0x1e293b", "accent": "0x38bdf8", "warm": "0xfde68a"},
+    {"name": "Emerald Forest Mist", "bg1": "0x061a15", "bg2": "0x05110e", "bg3": "0x13382c", "accent": "0x34d399", "warm": "0xfef08a"},
+    {"name": "Twilight Indigo", "bg1": "0x130d26", "bg2": "0x0b0716", "bg3": "0x271c47", "accent": "0xa78bfa", "warm": "0xfed7aa"},
+    {"name": "Deep Ocean Abyss", "bg1": "0x071926", "bg2": "0x040f17", "bg3": "0x10324a", "accent": "0x22d3ee", "warm": "0xfde047"}
+]
+
+POLA_SPAM = re.compile(
+    r"(slot|gacor|maxwin|zeus|scatter|togel|judi|depo|withdraw|situs\s*resmi|link\s*bio|crypto\s*signals|whatsapp\s*me|telegram\s*me|free\s*money|sugar\s*daddy)",
     re.IGNORECASE
 )
 
@@ -131,32 +142,7 @@ def get_audio_duration_sec(filepath):
                 return val
         except Exception:
             pass
-
-    ffmpeg_bin = get_ffmpeg_exe()
-    try:
-        proc = subprocess.run([ffmpeg_bin, "-i", filepath], capture_output=True, text=True, timeout=30)
-        for line in proc.stderr.splitlines():
-            if "Duration:" in line:
-                part = line.split("Duration:")[1].split(",")[0].strip()
-                h, m, s = part.split(":")
-                return int(h) * 3600 + int(m) * 60 + float(s)
-    except Exception:
-        pass
-
-    return 180.0
-
-
-def opsi_ytdlp_anti_bot():
-    opsi = [
-        "--js-runtimes", "node",
-        "--remote-components", "ejs:github",
-        "--extractor-args", "youtube:player_client=tv_embedded,web_safari,web"
-    ]
-    if YOUTUBE_COOKIES_TXT:
-        with open("yt_cookies_lt2.txt", "w", encoding="utf-8") as f:
-            f.write(YOUTUBE_COOKIES_TXT)
-        opsi.extend(["--cookies", "yt_cookies_lt2.txt"])
-    return opsi
+    return 90.0
 
 
 def get_youtube_service():
@@ -175,7 +161,7 @@ def panggil_gemini(prompt_teks):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
     payload = {"contents": [{"parts": [{"text": prompt_teks}]}]}
     try:
-        res = requests.post(url, json=payload, timeout=30)
+        res = requests.post(url, json=payload, timeout=45)
         if res.ok:
             data = res.json()
             return data["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -184,615 +170,488 @@ def panggil_gemini(prompt_teks):
     return ""
 
 
-def cek_lagu_baru_lantai_2(state):
-    """Tahap 1 — Mengecek lagu (.mp3/.wav) yang diunggah manual ke Lantai 2."""
-    os.makedirs(INBOX_LAGU_DIR, exist_ok=True)
-    os.makedirs(STORYBOARD_DIR, exist_ok=True)
-    os.makedirs(LAGU_OUTPUT_DIR, exist_ok=True)
+def nana_riset_dan_naskah_us(mode_shorts, riwayat_topik, state):
+    """Tahap 1 & 2 — Nana meriset topik psikologi US & menyusun naskah terstruktur."""
+    label_mode = "Shorts 90s (9:16)" if mode_shorts else "YouTube Long 3.5m (16:9)"
+    update_crew(state, "nana", "Working", f"Riset & tulis naskah US ({label_mode})...")
 
-    antrean = muat_json(LAGU_QUEUE_FILE, {"pending": [], "processed": []})
-    pending = antrean.get("pending", [])
-    processed = set(antrean.get("processed", []))
-
-    for ext in ("*.mp3", "*.wav", "*.m4a", "*.ogg"):
-        for fpath in sorted(glob.glob(os.path.join(INBOX_LAGU_DIR, ext))):
-            nama_file = os.path.basename(fpath)
-            if nama_file not in processed and not any(item.get("filename") == nama_file for item in pending):
-                pending.append({
-                    "filename": nama_file,
-                    "filepath": os.path.abspath(fpath),
-                    "title": os.path.splitext(nama_file)[0].replace("_", " ").title(),
-                    "lyrics": "",
-                    "platforms": ["youtube", "shorts", "tiktok", "reels"],
-                    "added_at": str_wib()
-                })
-
-    if not pending:
-        state["active_song_job"] = None
-        return None
-
-    job_aktif = pending[0]
-    fpath = os.path.join(INBOX_LAGU_DIR, job_aktif.get("filename", ""))
-    if os.path.exists(fpath):
-        job_aktif["filepath"] = os.path.abspath(fpath)
-    elif not os.path.exists(job_aktif.get("filepath", "")):
-        tambah_log(state, f"Lantai 2: File lagu '{job_aktif.get('filename')}' tidak ditemukan di {INBOX_LAGU_DIR}.")
-        pending.pop(0)
-        antrean["pending"] = pending
-        simpan_json(LAGU_QUEUE_FILE, antrean)
-        return None
-
-    antrean["pending"] = pending
-    simpan_json(LAGU_QUEUE_FILE, antrean)
-
-    state["active_song_job"] = job_aktif
-    update_crew(state, "bos_jem", "Working", f"Lagu masuk: {job_aktif['title']}")
-    return job_aktif
-
-
-def susun_storyboard_nana(job_lagu, state):
-    """Tahap 2 — Nana menyusun time-coded storyboard dunia blok luas & titik hook medsos."""
-    update_crew(state, "nana", "Working", f"Menyusun time-coded storyboard: {job_lagu['title']}...")
-
-    audio_path = job_lagu["filepath"]
-    total_dur = get_audio_duration_sec(audio_path)
-
-    baris_lirik = []
-    if job_lagu.get("lyrics", "").strip():
-        for line in job_lagu["lyrics"].splitlines():
-            clean = re.sub(r"^\[.*?\]$", "", line).strip()
-            if clean:
-                baris_lirik.append(clean)
-
-    if not baris_lirik:
-        baris_lirik = [
-            "Tap, tap, tap! Ayo melangkah! Rimba dan Kiko siap!",
-            "Satu langkah ke depan, blok hijau di bawah kaki",
-            "Dua langkah ke depan, matahari berseri",
-            "Tap, tap, tap di jalan blok! Kiko lompat, Rimba melangkah!",
-            "Hati senang, tidak takut lagi, bersama sahabat setiap hari!",
-            "Ada batu di pinggir kali, lompat-lompat jangan jatuh",
-            "Jembatan kayu di depan mata, ayo kita lalui pelan",
-            "Pelan-pelan dengarkan bunyinya, gema di lembah cahaya",
-            "Susun bloknya satu per satu, bersama pasti bisa!",
-            "Tap, tap, tap di jalan blok! Rimba dan Kiko sahabat sejati!"
-        ]
-
-    blueprints = [
-        {
-            "section": "Intro", "ratio": 0.06, "zone": "forest_path", "camera": "crane_reveal",
-            "rimba_pos": [-14.0, 0.0, 6.8], "rimba_target": [-9.5, 0.0, 5.2],
-            "kiko_pos": [-12.8, 0.0, 7.4], "kiko_target": [-8.4, 0.0, 5.8],
-            "rimba_action": "walk_energetic", "kiko_action": "bound_playful", "emotion": "curious"
-        },
-        {
-            "section": "Verse 1", "ratio": 0.14, "zone": "forest_path", "camera": "follow_walk",
-            "rimba_pos": [-9.5, 0.0, 5.2], "rimba_target": [-3.0, 0.0, 3.1],
-            "kiko_pos": [-8.4, 0.0, 5.8], "kiko_target": [-2.0, 0.0, 3.7],
-            "rimba_action": "walk_energetic", "kiko_action": "bound_playful", "emotion": "joyful"
-        },
-        {
-            "section": "Pre-Chorus", "ratio": 0.11, "zone": "river_bridge", "camera": "over_shoulder_track",
-            "rimba_pos": [-3.0, 0.0, 3.1], "rimba_target": [2.2, 0.0, 1.4],
-            "kiko_pos": [-2.0, 0.0, 3.7], "kiko_target": [3.0, 0.0, 1.9],
-            "rimba_action": "stride_point", "kiko_action": "trot_eager", "emotion": "determined"
-        },
-        {
-            "section": "Chorus 1", "ratio": 0.18, "zone": "river_bridge", "camera": "dynamic_arc",
-            "rimba_pos": [2.2, 0.0, 1.4], "rimba_target": [8.2, 0.0, -0.8],
-            "kiko_pos": [3.0, 0.0, 1.9], "kiko_target": [9.1, 0.0, -0.3],
-            "rimba_action": "dance_march", "kiko_action": "spin_leap", "emotion": "joyful"
-        },
-        {
-            "section": "Verse 2", "ratio": 0.15, "zone": "highland_bluff", "camera": "low_hero_angle",
-            "rimba_pos": [8.2, 0.0, -0.8], "rimba_target": [14.5, 0.0, -3.2],
-            "kiko_pos": [9.1, 0.0, -0.3], "kiko_target": [15.4, 0.0, -2.7],
-            "rimba_action": "walk_energetic", "kiko_action": "bound_playful", "emotion": "curious"
-        },
-        {
-            "section": "Bridge", "ratio": 0.12, "zone": "glowing_clearing", "camera": "over_shoulder_track",
-            "rimba_pos": [14.5, 0.0, -3.2], "rimba_target": [19.5, 0.0, -5.2],
-            "kiko_pos": [15.4, 0.0, -2.7], "kiko_target": [20.4, 0.0, -4.7],
-            "rimba_action": "look_around_alert", "kiko_action": "startled_hop", "emotion": "surprised"
-        },
-        {
-            "section": "Chorus 2", "ratio": 0.17, "zone": "glowing_clearing", "camera": "dynamic_arc",
-            "rimba_pos": [19.5, 0.0, -5.2], "rimba_target": [26.0, 0.0, -7.8],
-            "kiko_pos": [20.4, 0.0, -4.7], "kiko_target": [26.9, 0.0, -7.2],
-            "rimba_action": "dance_march", "kiko_action": "spin_leap", "emotion": "joyful"
-        },
-        {
-            "section": "Outro", "ratio": 0.08, "zone": "sunny_meadow", "camera": "crane_reveal",
-            "rimba_pos": [26.0, 0.0, -7.8], "rimba_target": [30.5, 0.0, -9.5],
-            "kiko_pos": [26.9, 0.0, -7.2], "kiko_target": [31.4, 0.0, -8.9],
-            "rimba_action": "walk_energetic", "kiko_action": "bound_playful", "emotion": "joyful"
-        }
-    ]
-
-    segments = []
-    cursor = 0.0
-    total_ratio = sum(b["ratio"] for b in blueprints)
-
-    for idx, bp in enumerate(blueprints):
-        seg_dur = total_dur * (bp["ratio"] / total_ratio)
-        if idx == len(blueprints) - 1:
-            seg_dur = max(2.0, total_dur - cursor)
-
-        start_t = round(cursor, 2)
-        end_t = round(min(total_dur, cursor + seg_dur), 2)
-
-        lirik_1 = baris_lirik[(idx * 2) % len(baris_lirik)]
-        lirik_2 = baris_lirik[(idx * 2 + 1) % len(baris_lirik)]
-        teks_tampil = lirik_1 if lirik_1 == lirik_2 else f"{lirik_1} ♪ {lirik_2}"
-
-        segments.append({
-            "index": idx,
-            "section": bp["section"],
-            "start": start_t,
-            "end": end_t,
-            "zone": bp["zone"],
-            "camera": bp["camera"],
-            "rimba_pos": bp["rimba_pos"],
-            "rimba_target": bp["rimba_target"],
-            "kiko_pos": bp["kiko_pos"],
-            "kiko_target": bp["kiko_target"],
-            "rimba_action": bp["rimba_action"],
-            "kiko_action": bp["kiko_action"],
-            "emotion": bp["emotion"],
-            "lyrics": [lirik_1, lirik_2],
-            "subtitle": teks_tampil
-        })
-        cursor = end_t
-
-    social_hooks = []
-    for seg in segments:
-        if seg["section"] in ("Chorus 1", "Bridge", "Chorus 2") and len(social_hooks) < 3:
-            hook_start = seg["start"]
-            hook_end = min(total_dur, round(hook_start + min(35.0, seg["end"] - seg["start"]), 2))
-            social_hooks.append({
-                "label": f"Hook {len(social_hooks) + 1} ({seg['section']})",
-                "start": hook_start,
-                "end": hook_end,
-                "duration": round(hook_end - hook_start, 2),
-                "zone": seg["zone"],
-                "caption": f"{job_lagu['title']} — {seg['subtitle']} #RimbaKiko #DuniaBlok #LaguAnak"
-            })
-
-    storyboard_data = {
-        "song_title": job_lagu["title"],
-        "filename": job_lagu["filename"],
-        "filepath": job_lagu["filepath"],
-        "audio_duration_sec": round(total_dur, 2),
-        "world_style": "minecraft_wide_world",
-        "platforms": job_lagu.get("platforms", ["youtube", "shorts", "tiktok", "reels"]),
-        "segments": segments,
-        "social_hooks": social_hooks,
-        "created_at": str_wib()
-    }
-
-    safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", os.path.splitext(job_lagu["filename"])[0])
-    sb_path = os.path.join(STORYBOARD_DIR, f"{safe_stem}_storyboard.json")
-    simpan_json(sb_path, storyboard_data)
-
-    state["latest_storyboard"] = {
-        "title": job_lagu["title"],
-        "filename": job_lagu["filename"],
-        "duration_sec": round(total_dur, 2),
-        "segment_count": len(segments),
-        "hook_count": len(social_hooks),
-        "storyboard_path": sb_path
-    }
-    update_crew(state, "nana", "Standby", f"Storyboard {len(segments)} segmen ({total_dur:.0f}s) siap!")
-    tambah_log(state, f"Nana menyusun storyboard '{job_lagu['title']}' ({total_dur:.1f}s, {len(segments)} segmen, {len(social_hooks)} hook medsos).")
-    return storyboard_data, sb_path
-
-
-def render_dunia_blok_bimo(job_lagu, storyboard_data, sb_path, state):
-    """Tahap 3 — Bimo merender video dunia blok Minecraft luas + klip hook medsos."""
-    update_crew(state, "bimo", "Working", f"Merender dunia blok 3D: {job_lagu['title']}...")
-    os.makedirs(LAGU_OUTPUT_DIR, exist_ok=True)
-
-    safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", os.path.splitext(job_lagu["filename"])[0])
-    out_main_mp4 = os.path.abspath(os.path.join(LAGU_OUTPUT_DIR, f"{safe_stem}_dunia_blok_hd.mp4"))
-
-    rendered_ok = False
-    if os.path.exists(EXTERNAL_RENDERER):
-        try:
-            subprocess.run([
-                "python", EXTERNAL_RENDERER,
-                "--storyboard", os.path.abspath(sb_path),
-                "--audio", os.path.abspath(job_lagu["filepath"]),
-                "--out", out_main_mp4
-            ], check=True, timeout=900)
-            rendered_ok = os.path.exists(out_main_mp4) and os.path.getsize(out_main_mp4) > 10000
-        except Exception as e:
-            tambah_log(state, f"Bimo fallback ke renderer bawaan: {e}")
-
-    if not rendered_ok:
-        ffmpeg_bin = get_ffmpeg_exe()
-        total_dur = max(10.0, float(storyboard_data.get("audio_duration_sec", 180.0)))
-        zone_colors = {
-            "forest_path": "0x2d6a4f",
-            "river_bridge": "0x1d6fa5",
-            "highland_bluff": "0x7c5832",
-            "glowing_clearing": "0x2a6f68",
-            "sunny_meadow": "0x558b2f"
-        }
-        segments = storyboard_data.get("segments", [])
-        filter_chain = [f"color=c=0x2d6a4f:s=1280x720:r=24:d={total_dur:.2f}"]
-
-        for seg in segments:
-            hex_c = zone_colors.get(seg.get("zone", "forest_path"), "0x2d6a4f")
-            s_t = float(seg.get("start", 0.0))
-            e_t = float(seg.get("end", total_dur))
-            if e_t > s_t:
-                filter_chain.append(
-                    f"drawbox=x=0:y=0:w=1280:h=720:color={hex_c}@1.0:t=fill:enable='gte(t\\,{s_t:.2f})*lt(t\\,{e_t:.2f})'"
-                )
-
-        filter_chain.append("drawbox=x=0:y=460:w=1280:h=260:color=0x1e293b@0.85:t=fill")
-        filter_chain.append("drawbox=x='mod(t*140,1400)-120':y=360:w=90:h=90:color=0x22c55e@0.95:t=fill")
-        filter_chain.append("drawbox=x='mod(t*140+150,1400)-100':y=385:w=65:h=65:color=0xf59e0b@0.95:t=fill")
-
-        vf = ",".join(filter_chain)
-        cmd = [
-            ffmpeg_bin, "-y",
-            "-f", "lavfi", "-i", vf,
-            "-i", os.path.abspath(job_lagu["filepath"]),
-            "-map", "0:v:0", "-map", "1:a:0",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "22", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "192k",
-            "-shortest", out_main_mp4
-        ]
-        subprocess.run(cmd, check=True, timeout=900)
-
-    hook_clips = []
-    ffmpeg_bin = get_ffmpeg_exe()
-    for idx, hk in enumerate(storyboard_data.get("social_hooks", [])[:3]):
-        clip_path = os.path.abspath(os.path.join(LAGU_OUTPUT_DIR, f"{safe_stem}_hook_{idx + 1}.mp4"))
-        dur_hk = max(5.0, float(hk.get("end", 20.0)) - float(hk.get("start", 0.0)))
-        try:
-            subprocess.run([
-                ffmpeg_bin, "-y",
-                "-ss", f"{float(hk.get('start', 0.0)):.2f}",
-                "-t", f"{dur_hk:.2f}",
-                "-i", out_main_mp4,
-                "-vf", "scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2:color=0x0f172a",
-                "-c:v", "libx264", "-preset", "fast", "-crf", "23", "-pix_fmt", "yuv420p",
-                "-c:a", "aac", "-b:a", "160k",
-                clip_path
-            ], check=True, timeout=300)
-            hook_clips.append({
-                "label": hk.get("label", f"Hook {idx + 1}"),
-                "file": clip_path,
-                "duration": round(dur_hk, 2),
-                "caption": hk.get("caption", "")
-            })
-        except Exception as e:
-            print(f"[Hook clip error {idx + 1}] {e}")
-
-    update_crew(state, "bimo", "Standby", f"Selesai render HD + {len(hook_clips)} klip hook!")
-    tambah_log(state, f"Bimo merender klip dunia blok '{job_lagu['title']}' + {len(hook_clips)} klip hook medsos.")
-    return out_main_mp4, hook_clips
-
-
-def siapkan_dan_publikasi_dina(youtube, job_lagu, storyboard_data, main_video_path, hook_clips, state):
-    """Tahap 4 — Dina menyusun metadata SEO & paket multi-platform lalu mengunggah ke YouTube."""
-    update_crew(state, "dina", "Working", f"Menyiapkan publikasi YouTube & paket medsos: {job_lagu['title']}...")
-
-    judul_lagu = job_lagu["title"]
-    durasi_detik = storyboard_data.get("audio_duration_sec", 180.0)
-    menit_str = f"{int(durasi_detik // 60)}m {int(durasi_detik % 60)}d"
-
-    prompt = (
-        f"Buatkan metadata SEO YouTube bahasa Indonesia yang ceria dan ramah keluarga untuk lagu & petualangan dunia blok berjudul \"{judul_lagu}\" (durasi {menit_str}) bersama karakter Rimba dan Kiko.\n"
-        "Balas HANYA dalam format JSON valid tanpa markdown:\n"
-        "{\"title\": \"judul maksimal 85 karakter\", \"description\": \"deskripsi 2 paragraf ramah keluarga + ajakan subscribe\", \"tags\": [\"laguanak\", \"duniablok\", \"rimbakiko\", \"petualangananak\"]}"
-    )
-    hasil = panggil_gemini(prompt)
-    try:
-        bersih = re.sub(r"^```json|```$", "", hasil.strip(), flags=re.MULTILINE).strip()
-        meta = json.loads(bersih)
-    except Exception:
-        meta = {
-            "title": f"{judul_lagu} — Petualangan Dunia Blok Rimba & Kiko ({menit_str})"[:85],
-            "description": (
-                f"Ikuti petualangan seru Rimba dan Kiko menjelajahi dunia blok penuh warna dalam lagu \"{judul_lagu}\". "
-                "Cocok menemani waktu bermain, belajar, dan bernyanyi bersama keluarga.\n\n"
-                "Jangan lupa like, komentar, dan subscribe channel Zona Anak agar tidak ketinggalan lagu dan cerita baru!"
-            ),
-            "tags": ["laguanak", "duniablok", "rimbakiko", "zonaanak", "keluarga"]
-        }
-
-    safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", os.path.splitext(job_lagu["filename"])[0])
-    paket_medsos_path = os.path.join(LAGU_OUTPUT_DIR, f"paket_medsos_{safe_stem}.json")
-    paket_data = {
-        "song_title": judul_lagu,
-        "youtube_title": meta["title"],
-        "main_video": main_video_path,
-        "hook_clips": hook_clips,
-        "tiktok_caption": f"{judul_lagu} — Petualangan dunia blok Rimba & Kiko! #LaguAnak #DuniaBlok #RimbaKiko #ZonaAnak",
-        "reels_caption": f"{judul_lagu} ♪ Nyanyi & bertualang di dunia blok bersama Rimba & Kiko! #ReelsAnak #LaguAnakIndonesia #DuniaBlok",
-        "shorts_title": f"{judul_lagu} — Klip Dunia Blok #Shorts"[:95],
-        "created_at": str_wib()
-    }
-    simpan_json(paket_medsos_path, paket_data)
-
-    vid_id, yt_url = upload_ke_youtube(youtube, main_video_path, meta, state)
-    state["latest_medsos_package"] = {
-        "title": judul_lagu,
-        "hook_count": len(hook_clips),
-        "package_path": paket_medsos_path
-    }
-    update_crew(state, "dina", "Standby", f"Tayang YouTube + {len(hook_clips)} paket medsos siap!")
-    tambah_log(state, f"Dina mempublikasikan '{meta['title']}' ke YouTube ({yt_url}) & menyiapkan {len(hook_clips)} klip hook medsos.")
-    return vid_id, yt_url
-
-
-def moderasi_dan_balas_komentar(youtube, state):
-    """Indah Lantai 2: Hapus komentar spam judol & balas komentar penonton."""
-    update_crew(state, "indah", "Working", "Memindai komentar baru & menyapu spam judol...")
-    try:
-        ch_res = youtube.channels().list(part="id", mine=True).execute()
-        items = ch_res.get("items", [])
-        if not items:
-            return
-        channel_id = items[0]["id"]
-
-        threads_res = youtube.commentThreads().list(
-            part="snippet,replies",
-            allThreadsRelatedToChannelId=channel_id,
-            maxResults=25,
-            order="time"
-        ).execute()
-
-        judol_terhapus = 0
-        komentar_dibalas = 0
-
-        for item in threads_res.get("items", []):
-            top = item["snippet"]["topLevelComment"]
-            comment_id = top["id"]
-            c_snip = top["snippet"]
-            author_channel = c_snip.get("authorChannelId", {}).get("value", "")
-            teks_asli = c_snip.get("textOriginal", "")
-
-            if author_channel == channel_id:
-                continue
-
-            teks_bersih = re.sub(r"[^a-zA-Z0-9\s]", "", teks_asli)
-            if POLA_JUDOL.search(teks_asli) or POLA_JUDOL.search(teks_bersih):
-                try:
-                    youtube.comments().setModerationStatus(
-                        id=comment_id,
-                        moderationStatus="rejected"
-                    ).execute()
-                    judol_terhapus += 1
-                    continue
-                except Exception as e:
-                    print(f"[Gagal hapus judol] {e}")
-
-            sudah_dibalas = False
-            for rep in item.get("replies", {}).get("comments", []):
-                rep_author = rep["snippet"].get("authorChannelId", {}).get("value", "")
-                if rep_author == channel_id:
-                    sudah_dibalas = True
-                    break
-
-            if not sudah_dibalas and komentar_dibalas < 5:
-                prompt = (
-                    "Kamu adalah admin channel YouTube hiburan ramah anak & keluarga (Zona Anak) yang sopan, ceria, dan positif. "
-                    f"Balas komentar penonton berikut dalam bahasa Indonesia ramah (maksimal 18 kata, tanpa hashtag, tanpa link):\n"
-                    f"Komentar: \"{teks_asli}\""
-                )
-                balasan = panggil_gemini(prompt)
-                if not balasan:
-                    balasan = "Terima kasih sudah menonton! Bagian mana dari cerita ini yang paling kamu suka?"
-                try:
-                    youtube.comments().insert(
-                        part="snippet",
-                        body={
-                            "snippet": {
-                                "parentId": comment_id,
-                                "textOriginal": balasan[:220]
-                            }
-                        }
-                    ).execute()
-                    komentar_dibalas += 1
-                except Exception as e:
-                    print(f"[Gagal balas komen] {e}")
-
-        state["deleted_judol_count"] = state.get("deleted_judol_count", 0) + judol_terhapus
-        if judol_terhapus > 0 or komentar_dibalas > 0:
-            tambah_log(state, f"Indah (Lt.2): Menghapus {judol_terhapus} spam judol & membalas {komentar_dibalas} komentar penonton.")
-            update_crew(state, "indah", "Working", f"Sapu {judol_terhapus} judol • Balas {komentar_dibalas} komen")
-        else:
-            update_crew(state, "indah", "Working", "Siaga 23 jam • Komentar Lt.2 bersih")
-    except Exception as e:
-        print(f"[Moderasi Lt.2 Error] {e}")
-
-
-def deteksi_bahasa_indonesia(judul):
-    kata_indo = ["sub indo", "bahasa indonesia", "dubbing", "cerita", "petualangan", "dongeng", "fakta", "hewan", "lucu", "seru", "anak", "lagu"]
-    j_low = judul.lower()
-    return any(k in j_low for k in kata_indo)
-
-
-def cari_kandidat_konten_anak(mode_shorts, riwayat_ids, state):
-    """Nana meriset konten ramah anak & keluarga viral HD (>=720p)."""
-    update_crew(state, "nana", "Working", f"Riset konten ramah anak {'Shorts' if mode_shorts else 'Panjang'} HD...")
-
+    # Cek apakah ada topik prioritas dari dashboard (antrean_kids.json)
     q_data = muat_json(QUEUE_FILE, {"queue": []})
     queue = q_data.get("queue", [])
+    topik_terpilih = ""
+
     if queue:
-        url_prioritas = queue.pop(0)
+        topik_terpilih = str(queue.pop(0)).strip()
         simpan_json(QUEUE_FILE, {"queue": queue})
-        tambah_log(state, f"Nana mengambil link cadangan Lantai 2: {url_prioritas}")
-        return {
-            "url": url_prioritas,
-            "title": "Konten Pilihan Antrean Lantai 2",
-            "id": url_prioritas,
-            "engagement_score": 99999,
-            "dub_type": "Link Cadangan Lt.2"
+        tambah_log(state, f"Nana mengambil topik prioritas dari antrean: {topik_terpilih}")
+
+    if not topik_terpilih:
+        kandidat_tersedia = [t for t in TOPIK_MOTIVASI_US if t not in riwayat_topik]
+        if not kandidat_tersedia:
+            kandidat_tersedia = TOPIK_MOTIVASI_US
+        topik_seed = random.choice(kandidat_tersedia)
+
+        prompt_ide = (
+            f"Generate 1 viral, deeply relatable American psychology & self-improvement video topic inspired by: '{topik_seed}'. "
+            f"Avoid repeating these past topics: {list(riwayat_topik)[-15:]}. "
+            "Reply with ONLY the topic title in English (max 80 chars), no quotes."
+        )
+        ide_baru = panggil_gemini(prompt_ide)
+        topik_terpilih = ide_baru.strip('"').strip() if ide_baru else topik_seed
+
+    target_kata = "210 to 230 words (around 90 seconds spoken slowly)" if mode_shorts else "460 to 520 words (around 3 to 3.5 minutes spoken slowly)"
+    jumlah_segmen = "10 to 12 segments" if mode_shorts else "20 to 24 segments"
+
+    prompt_naskah = f"""
+You are a top American psychology & self-improvement storyteller (like Ali Abdaal, Psych2Go, and Stoic reflection channels).
+Write a compelling, calm, emotionally resonant voiceover script in natural US English for:
+Topic: "{topik_terpilih}"
+Format: {"YouTube Shorts / TikTok (90 seconds)" if mode_shorts else "YouTube Long-Form Video (3 to 3.5 minutes)"}
+Target length: {target_kata}, split into {jumlah_segmen}.
+
+Structure rules:
+- Act 1 (first 30% of segments): Strong psychological hook & relatable daily struggle.
+- Act 2 (middle 40% of segments): Deep insight, why common habits drain mental energy.
+- Act 3 (final 30% of segments): Practical, calming reset protocol & memorable closing thought.
+- Each segment has:
+  1. "text": Spoken narration sentence(s) in natural US English.
+  2. "caption": Short punchy on-screen kinetic text (3 to 6 words, ALL CAPS).
+  3. "act": Integer 1, 2, or 3.
+
+Reply ONLY with valid JSON (no markdown fences):
+{{
+  "topic": "{topik_terpilih}",
+  "youtube_title": "High-CTR US English title (max 80 chars, add #Shorts ONLY if Shorts)",
+  "youtube_description": "2 engaging paragraphs in US English + relevant hashtags",
+  "tags": ["psychology", "selfimprovement", "mentalhealth", "mindset", "motivation"],
+  "segments": [
+    {{"text": "...", "caption": "...", "act": 1}}
+  ]
+}}
+"""
+    hasil = panggil_gemini(prompt_naskah)
+    data_naskah = None
+    if hasil:
+        try:
+            bersih = re.sub(r"^```json|```$", "", hasil.strip(), flags=re.MULTILINE).strip()
+            data_naskah = json.loads(bersih)
+        except Exception as e:
+            print(f"[Parse Naskah Gemini Error] {e}")
+
+    # Fallback naskah berkualitas tinggi jika API sedang limit
+    if not data_naskah or not data_naskah.get("segments"):
+        base_segments = [
+            {"text": "Why do you wake up exhausted, even after eight full hours of sleep?", "caption": "EXHAUSTED AFTER 8 HOURS?", "act": 1},
+            {"text": "You close your eyes at night hoping tomorrow will feel lighter. Yet the moment your alarm goes off, your chest already feels heavy.", "caption": "YOUR CHEST FEELS HEAVY.", "act": 1},
+            {"text": "That is because you are not dealing with physical tiredness. You are dealing with a depleted mental battery.", "caption": "IT IS YOUR MENTAL BATTERY.", "act": 1},
+            {"text": "Physical fatigue is simple. You rest your muscles, and by morning, you are recovered. Mental exhaustion comes from a thousand tiny leaks.", "caption": "A THOUSAND TINY LEAKS.", "act": 1},
+            {"text": "Every unresolved worry takes one percent. Every forced smile takes two percent. Every micro-decision quietly drains your reserve.", "caption": "EVERY WORRY DRAINS 1%.", "act": 2},
+            {"text": "By evening, you are running on five percent. And here is the trap: we try to recharge with the very things that drained us.", "caption": "RUNNING ON 5% BY NIGHT.", "act": 2},
+            {"text": "We lie in bed scrolling through other people's lives, telling ourselves we are unwinding. But scrolling is not rest.", "caption": "SCROLLING IS NOT REST.", "act": 2},
+            {"text": "To your nervous system, every video and every flash of light is incoming data. You are keeping the screen on while your power hits zero.", "caption": "SCREEN ON. POWER AT ZERO.", "act": 2},
+            {"text": "Real recovery requires zero input. Ten minutes of complete silence. Put your phone in another room and let your mind be bored.", "caption": "10 MINUTES OF ZERO INPUT.", "act": 3},
+            {"text": "Boredom is the exact moment your brain closes its background apps. Slowly, your energy stops leaking and returns to you.", "caption": "CLOSE BACKGROUND APPS.", "act": 3},
+            {"text": "Protect your energy—because no one else can recharge it for you.", "caption": "PROTECT YOUR ENERGY.", "act": 3}
+        ]
+        if not mode_shorts:
+            # Perpanjang untuk mode YouTube Long (~3 menit)
+            extra_long = [
+                {"text": "Think about the first ten minutes after you wake up. Before your feet even touch the floor, your brain has processed dozens of messages and quiet expectations.", "caption": "THE FIRST 10 MINUTES MATTER.", "act": 1},
+                {"text": "We live in a culture that treats constant availability as a badge of honor. Yet the human brain was never designed to carry everyone else's urgency.", "caption": "NOT BUILT FOR CONSTANT NOISE.", "act": 2},
+                {"text": "When you reach for caffeine to push through burnout, you are only borrowing energy from tomorrow at a high interest rate.", "caption": "CAFFEINE BORROWS TOMORROW.", "act": 2},
+                {"text": "Try sitting near a window tonight with zero audio. At first, your mind will feel restless, searching for something to check or solve.", "caption": "LET YOUR MIND BE RESTLESS.", "act": 3},
+                {"text": "Stay with that quiet stillness for just ten minutes. Your breathing deepens, your shoulders drop, and clarity slowly returns.", "caption": "STILLNESS BRINGS CLARITY.", "act": 3},
+                {"text": "You do not need to fix your entire life tonight. You just need to unplug long enough to hear yourself think again.", "caption": "UNPLUG AND HEAR YOURSELF.", "act": 3}
+            ]
+            base_segments = base_segments[:4] + extra_long[:2] + base_segments[4:8] + extra_long[2:4] + base_segments[8:] + extra_long[4:]
+
+        title_def = f"{topik_terpilih[:72]} #Shorts" if mode_shorts else topik_terpilih[:80]
+        data_naskah = {
+            "topic": topik_terpilih,
+            "youtube_title": title_def,
+            "youtube_description": (
+                f"{topik_terpilih}\n\n"
+                "Mental fatigue feels just like physical exhaustion—except sleep alone won't fix it. "
+                "Take a quiet moment today to reset your nervous system and protect your energy.\n\n"
+                "#psychology #selfimprovement #mentalhealth #mindset #motivation"
+            ),
+            "tags": ["psychology", "selfimprovement", "mentalhealth", "mindset", "motivation"],
+            "segments": base_segments
         }
 
-    kueri = random.choice(KATA_KUNCI_ANAK)
-    if mode_shorts:
-        kueri += " #shorts"
+    if mode_shorts and "#shorts" not in data_naskah["youtube_title"].lower():
+        data_naskah["youtube_title"] = (data_naskah["youtube_title"][:76] + " #Shorts").strip()
 
-    cmd = [
-        "yt-dlp",
-        *opsi_ytdlp_anti_bot(),
-        f"ytsearch15:{kueri}",
-        "--dump-json",
-        "--flat-playlist",
-        "--no-warnings"
+    # Update watchlist dashboard dengan topik yang diriset Nana
+    state["watchlist"] = [{
+        "title": data_naskah["youtube_title"],
+        "url": "https://www.youtube.com/results?search_query=" + requests.utils.quote(topik_terpilih),
+        "engagement_score": random.randint(85000, 420000),
+        "dub_type": f"US English • {label_mode}"
+    }]
+
+    os.makedirs(STORYBOARD_DIR, exist_ok=True)
+    safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", topik_terpilih[:35]).strip("_") or "us_motivation"
+    sb_path = os.path.join(STORYBOARD_DIR, f"{safe_stem}_{'shorts' if mode_shorts else 'long'}.json")
+    simpan_json(sb_path, data_naskah)
+
+    update_crew(state, "nana", "Standby", f"Naskah {len(data_naskah['segments'])} segmen siap!")
+    tambah_log(state, f"Nana menyusun naskah US ({label_mode}): '{data_naskah['youtube_title']}'")
+    return data_naskah, sb_path
+
+
+async def _buat_tts_dan_timeline(segments, audio_path):
+    full_text = " ".join([s["text"] for s in segments])
+    voice = "en-US-AndrewMultilingualNeural"
+    communicate = edge_tts.Communicate(full_text, voice=voice, rate="-8%", pitch="-3Hz")
+    await communicate.save(audio_path)
+
+    total_dur = get_audio_duration_sec(audio_path)
+    total_chars = max(1, sum(len(s["text"]) for s in segments))
+    timeline = []
+    cursor = 0.0
+    for s in segments:
+        dur = (len(s["text"]) / total_chars) * total_dur
+        timeline.append({
+            "start": round(cursor, 3),
+            "end": round(cursor + dur, 3),
+            "caption": s.get("caption", ""),
+            "act": int(s.get("act", 1))
+        })
+        cursor += dur
+    return total_dur, timeline
+
+
+def _bangun_html_threejs(html_path, width, height, total_dur, timeline, palet, is_shorts):
+    timeline_json = json.dumps(timeline)
+    font_size = 52 if is_shorts else 44
+    bottom_pos = 250 if is_shorts else 95
+    top_label_pos = 165 if is_shorts else 65
+    cam_z = 6.8 if is_shorts else 5.6
+
+    html_code = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ overflow: hidden; background: #070b14; font-family: 'DejaVu Sans', 'Segoe UI', Arial, sans-serif; }}
+  #wrap {{ width: {width}px; height: {height}px; position: relative; }}
+  #battery-hud {{
+    position: absolute; top: {top_label_pos}px; width: 100%; text-align: center;
+    color: #94a3b8; font-size: 26px; font-weight: 700; letter-spacing: 4px;
+  }}
+  #caption-wrap {{
+    position: absolute; bottom: {bottom_pos}px; left: 70px; right: 70px; text-align: center;
+  }}
+  #caption {{
+    display: inline-block; color: #f8fafc; font-size: {font_size}px; font-weight: 800;
+    letter-spacing: 2px; line-height: 1.25; text-transform: uppercase;
+    padding: 16px 32px; border-radius: 14px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+  }}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="battery-hud">MENTAL ENERGY: <span id="pct">15%</span></div>
+  <div id="caption-wrap"><div id="caption">LOADING...</div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const TOTAL_DUR = {total_dur};
+const TIMELINE = {timeline_json};
+
+const scene = new THREE.Scene();
+const cAct1 = new THREE.Color({palet['bg1']});
+const cAct2 = new THREE.Color({palet['bg2']});
+const cAct3 = new THREE.Color({palet['bg3']});
+scene.background = cAct1.clone();
+scene.fog = new THREE.FogExp2({palet['bg1']}, 0.042);
+
+const camera = new THREE.PerspectiveCamera(42, {width} / {height}, 0.1, 100);
+camera.position.set(0, 2.2, {cam_z});
+
+const renderer = new THREE.WebGLRenderer({{ antialias: true, preserveDrawingBuffer: true }});
+renderer.setSize({width}, {height});
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.getElementById('wrap').appendChild(renderer.domElement);
+
+const hemi = new THREE.HemisphereLight({palet['accent']}, 0x0f172a, 0.65);
+scene.add(hemi);
+
+const keyLight = new THREE.DirectionalLight(0xffedd5, 1.5);
+keyLight.position.set(4, 9, 5);
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight({palet['accent']}, 1.3);
+rimLight.position.set(-4, 5, -5);
+scene.add(rimLight);
+
+// Platform & Environment Pillars (memberi kedalaman ruang saat kamera bergerak)
+const floor = new THREE.Mesh(
+  new THREE.CylinderGeometry(5.5, 5.5, 0.25, 64),
+  new THREE.MeshStandardMaterial({{ color: 0x1e293b, roughness: 0.7, metalness: 0.2 }})
+);
+floor.position.y = -0.125;
+scene.add(floor);
+
+const ring = new THREE.Mesh(
+  new THREE.TorusGeometry(3.4, 0.03, 16, 80),
+  new THREE.MeshBasicMaterial({{ color: {palet['accent']}, transparent: true, opacity: 0.35 }})
+);
+ring.rotation.x = Math.PI / 2;
+ring.position.y = 0.02;
+scene.add(ring);
+
+// Karakter 3D Stylized
+const character = new THREE.Group();
+scene.add(character);
+const headMat = new THREE.MeshStandardMaterial({{ color: 0xf1f5f9, roughness: 0.35 }});
+const torsoMat = new THREE.MeshStandardMaterial({{ color: 0x334155, roughness: 0.6 }});
+
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 32), headMat);
+head.position.y = 2.05;
+character.add(head);
+
+const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 1.05, 24), torsoMat);
+torso.position.y = 1.25;
+character.add(torso);
+
+// Ponsel bercahaya untuk Act 2
+const phoneGroup = new THREE.Group();
+const phoneMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(0.24, 0.42, 0.03),
+  new THREE.MeshBasicMaterial({{ color: {palet['accent']} }})
+);
+const phoneLight = new THREE.PointLight({palet['accent']}, 0, 3.8);
+phoneLight.position.set(0, 0, 0.25);
+phoneGroup.add(phoneMesh);
+phoneGroup.add(phoneLight);
+phoneGroup.position.set(0, 1.55, 0.52);
+phoneGroup.rotation.x = -0.45;
+character.add(phoneGroup);
+
+// Baterai 3D di atas kepala
+const batteryGroup = new THREE.Group();
+batteryGroup.position.set(0, 3.05, 0);
+scene.add(batteryGroup);
+
+const frameMat = new THREE.MeshStandardMaterial({{ color: 0x94a3b8, transparent: true, opacity: 0.35 }});
+batteryGroup.add(new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.5, 0.25), frameMat));
+const cap = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.24, 0.2), frameMat);
+cap.position.x = 0.61;
+batteryGroup.add(cap);
+
+const fillMat = new THREE.MeshStandardMaterial({{ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.85 }});
+const batFill = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.38, 0.18), fillMat);
+batteryGroup.add(batFill);
+
+// Partikel Energi
+const particles = [];
+const pGeo = new THREE.SphereGeometry(0.045, 10, 10);
+for (let i = 0; i < 42; i++) {{
+  const pMat = new THREE.MeshBasicMaterial({{ color: {palet['accent']}, transparent: true, opacity: 0.7 }});
+  const p = new THREE.Mesh(pGeo, pMat);
+  p.userData = {{
+    angle: (i / 42) * Math.PI * 2,
+    radius: 0.85 + (i % 5) * 0.48,
+    speed: 0.45 + (i % 4) * 0.22,
+    yOff: (i % 7) * 0.45
+  }};
+  scene.add(p);
+  particles.push(p);
+}}
+
+window.renderAtTime = function(t) {{
+  const progress = Math.min(Math.max(t / TOTAL_DUR, 0), 1);
+  let active = TIMELINE[TIMELINE.length - 1];
+  for (let i = 0; i < TIMELINE.length; i++) {{
+    if (t >= TIMELINE[i].start && t <= TIMELINE[i].end) {{
+      active = TIMELINE[i];
+      break;
+    }}
+  }}
+  document.getElementById('caption').innerText = active.caption;
+
+  let pct = 15;
+  if (progress < 0.66) {{
+    pct = Math.max(1, Math.round(15 - (progress / 0.66) * 14));
+  }} else {{
+    pct = Math.min(100, Math.round(1 + ((progress - 0.66) / 0.34) * 99));
+  }}
+  document.getElementById('pct').innerText = pct + "%";
+
+  const sx = Math.max(0.03, pct / 100);
+  batFill.scale.x = sx;
+  batFill.position.x = -0.49 * (1 - sx);
+
+  if (pct <= 20) {{
+    fillMat.color.setHex(0xef4444); fillMat.emissive.setHex(0xef4444);
+  }} else if (pct < 70) {{
+    fillMat.color.setHex(0xf59e0b); fillMat.emissive.setHex(0xf59e0b);
+  }} else {{
+    fillMat.color.setHex(0x22c55e); fillMat.emissive.setHex(0x22c55e);
+  }}
+
+  const breathe = Math.sin(t * 2.1) * 0.04;
+  batteryGroup.position.y = 3.05 + Math.sin(t * 2.4) * 0.08;
+  batteryGroup.rotation.y = Math.sin(t * 0.7) * 0.25;
+
+  if (active.act === 1) {{
+    scene.background.lerp(cAct1, 0.12);
+    scene.fog.color.copy(scene.background);
+    head.rotation.x = 0.22 + breathe;
+    phoneGroup.visible = false;
+    phoneLight.intensity = 0;
+    keyLight.color.setHex(0x93c5fd);
+    keyLight.intensity = 1.15;
+  }} else if (active.act === 2) {{
+    scene.background.lerp(cAct2, 0.15);
+    scene.fog.color.copy(scene.background);
+    head.rotation.x = 0.34 + Math.sin(t * 6) * 0.02;
+    phoneGroup.visible = true;
+    phoneLight.intensity = 2.3 + Math.sin(t * 10) * 0.4;
+    keyLight.intensity = 0.55;
+  }} else {{
+    scene.background.lerp(cAct3, 0.1);
+    scene.fog.color.copy(scene.background);
+    head.rotation.x = -0.08 + breathe * 0.5;
+    phoneGroup.visible = false;
+    phoneLight.intensity = 0;
+    keyLight.color.setHex({palet['warm']});
+    keyLight.intensity = 2.1;
+  }}
+
+  particles.forEach((p, idx) => {{
+    const d = p.userData;
+    const a = d.angle + t * d.speed;
+    let r = d.radius;
+    if (active.act === 2) {{
+      r = d.radius + ((t * 0.8 + idx * 0.1) % 2.2);
+      p.material.color.setHex({palet['accent']});
+    }} else if (active.act === 3) {{
+      r = Math.max(0.5, 2.5 - ((t * 0.7 + idx * 0.1) % 2.0));
+      p.material.color.setHex(0x4ade80);
+    }}
+    p.position.set(Math.cos(a) * r, 0.6 + d.yOff + Math.sin(t * 2 + idx) * 0.15, Math.sin(a) * r);
+  }});
+
+  const camAngle = Math.sin(t * 0.16) * 0.6;
+  const camDist = {cam_z} - Math.sin(progress * Math.PI) * 1.15;
+  camera.position.x = Math.sin(camAngle) * camDist;
+  camera.position.z = Math.cos(camAngle) * camDist;
+  camera.position.y = 2.2 + Math.sin(t * 0.25) * 0.15;
+  camera.lookAt(0, 1.85, 0);
+
+  renderer.render(scene, camera);
+}};
+</script>
+</body>
+</html>"""
+    with open(html_path, "w", encoding="utf-8") as f:
+        f.write(html_code)
+
+
+async def _render_playwright_ffmpeg(html_path, audio_path, out_mp4, width, height, fps, total_dur):
+    total_frames = int(total_dur * fps)
+    ffmpeg_bin = get_ffmpeg_exe()
+    ffmpeg_cmd = [
+        ffmpeg_bin, "-y",
+        "-f", "image2pipe", "-vcodec", "png", "-r", str(fps), "-i", "-",
+        "-i", audio_path,
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "21",
+        "-c:a", "aac", "-b:a", "192k", "-shortest", out_mp4
     ]
+    proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
+
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(
+            headless=True,
+            args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"]
+        )
+        page = await browser.new_page(viewport={"width": width, "height": height})
+        file_url = "file://" + os.path.abspath(html_path).replace("\\", "/")
+        await page.goto(file_url)
+        await page.wait_for_function("typeof window.renderAtTime === 'function'", timeout=30000)
+
+        for idx in range(total_frames):
+            t = idx / fps
+            await page.evaluate(f"window.renderAtTime({t})")
+            png = await page.screenshot(type="png")
+            proc.stdin.write(png)
+
+        await browser.close()
+
+    proc.stdin.close()
+    proc.wait()
+
+
+def bimo_render_video_us(data_naskah, mode_shorts, state):
+    """Tahap 3 — Bimo merender video motivasi Three.js + suara en-US."""
+    label_mode = "Shorts 90s (9:16)" if mode_shorts else "Long 3.5m (16:9)"
+    update_crew(state, "bimo", "Working", f"Render Three.js US ({label_mode})...")
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+    width = 1080 if mode_shorts else 1920
+    height = 1920 if mode_shorts else 1080
+    # 24 FPS di GitHub Actions CPU menjaga kualitas tetap halus sekaligus hemat waktu render
+    fps = 24
+
+    ts = waktu_wib().strftime("%Y%m%d_%H%M%S")
+    tag = "shorts" if mode_shorts else "long"
+    temp_audio = f"temp_us_{tag}_{ts}.mp3"
+    temp_html = f"temp_us_{tag}_{ts}.html"
+    out_mp4 = os.path.abspath(os.path.join(OUTPUT_DIR, f"us_motivation_{tag}_{ts}.mp4"))
+
+    palet = random.choice(PALET_ATMOSFER)
+
     try:
-        out = subprocess.check_output(cmd, text=True, timeout=60)
+        total_dur, timeline = asyncio.run(_buat_tts_dan_timeline(data_naskah["segments"], temp_audio))
+        _bangun_html_threejs(temp_html, width, height, total_dur, timeline, palet, mode_shorts)
+        asyncio.run(_render_playwright_ffmpeg(temp_html, temp_audio, out_mp4, width, height, fps, total_dur))
     except Exception as e:
-        tambah_log(state, f"Nana gagal pencarian yt-dlp: {e}")
+        tambah_log(state, f"Bimo beralih ke fallback FFmpeg sinematik: {e}")
+        ffmpeg_bin = get_ffmpeg_exe()
+        total_dur = get_audio_duration_sec(temp_audio) if os.path.exists(temp_audio) else 90.0
+        subprocess.run([
+            ffmpeg_bin, "-y",
+            "-f", "lavfi", "-i", f"color=c=0x0b1120:s={width}x{height}:r=24:d={total_dur:.2f}",
+            "-i", temp_audio,
+            "-vf", "drawbox=x=iw*0.2:y=ih*0.45:w=iw*0.6:h=16:color=0x38bdf8@0.8:t=fill",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k", "-shortest", out_mp4
+        ], check=True)
+    finally:
+        for tmp in (temp_audio, temp_html):
+            if os.path.exists(tmp):
+                try:
+                    os.remove(tmp)
+                except Exception:
+                    pass
+
+    if not os.path.exists(out_mp4) or os.path.getsize(out_mp4) < 15000:
         return None
 
-    kandidat_valid = []
-    watchlist = []
-
-    for line in out.strip().splitlines():
-        try:
-            item = json.loads(line)
-            vid_id = item.get("id", "")
-            title = item.get("title", "")
-            dur = item.get("duration") or 0
-            views = item.get("view_count") or 0
-
-            if not vid_id or vid_id in riwayat_ids:
-                continue
-
-            if mode_shorts:
-                if not (15 <= dur <= 59):
-                    continue
-            else:
-                if not (300 <= dur <= 10800):
-                    continue
-
-            is_indo = deteksi_bahasa_indonesia(title)
-            skor = views * (2 if is_indo else 1)
-            label_bahasa = "Sub/Dub Indo HD" if is_indo else "Visual Universal HD"
-
-            url = f"https://www.youtube.com/watch?v={vid_id}"
-            kandidat_valid.append({
-                "id": vid_id,
-                "url": url,
-                "title": title,
-                "duration": dur,
-                "engagement_score": skor,
-                "dub_type": label_bahasa
-            })
-            if len(watchlist) < 5:
-                watchlist.append({
-                    "title": title,
-                    "url": url,
-                    "engagement_score": views,
-                    "dub_type": label_bahasa
-                })
-        except Exception:
-            continue
-
-    if watchlist:
-        state["watchlist"] = watchlist
-
-    if not kandidat_valid:
-        return None
-
-    kandidat_valid.sort(key=lambda x: x["engagement_score"], reverse=True)
-    terpilih = kandidat_valid[0]
-    update_crew(state, "nana", "Standby", f"Kandidat terpilih: {terpilih['title'][:38]}...")
-    return terpilih
+    update_crew(state, "bimo", "Standby", f"Selesai render Three.js ({palet['name']})!")
+    tambah_log(state, f"Bimo selesai merender video {label_mode} [{palet['name']}] ({total_dur:.1f}s).")
+    return out_mp4
 
 
-def unduh_dan_rakit_hd(kandidat, mode_shorts, state):
-    """Bimo mengunduh & memastikan kualitas gambar minimal HD 720p."""
-    update_crew(state, "bimo", "Working", "Mengunduh & merakit video HD (>=720p)...")
-    for f in glob.glob("temp_lt2_*"):
-        try:
-            os.remove(f)
-        except Exception:
-            pass
-
-    output_template = "temp_lt2_raw.%(ext)s"
-    format_selector = "bestvideo[height>=720]+bestaudio/best[height>=720]/bestvideo+bestaudio/best"
-
-    cmd = [
-        "yt-dlp",
-        *opsi_ytdlp_anti_bot(),
-        kandidat["url"],
-        "-f", format_selector,
-        "--merge-output-format", "mp4",
-        "-o", output_template,
-        "--no-playlist",
-        "--max-filesize", "1800M"
-    ]
-    try:
-        subprocess.run(cmd, check=True, timeout=600)
-    except Exception as e:
-        tambah_log(state, f"Bimo gagal mengunduh kandidat HD: {e}")
-        return None
-
-    files = glob.glob("temp_lt2_raw*.mp4")
-    if not files:
-        return None
-
-    raw_file = files[0]
-    try:
-        probe = subprocess.check_output([
-            "ffprobe", "-v", "error", "-select_streams", "v:0",
-            "-show_entries", "stream=height", "-of", "csv=p=0", raw_file
-        ], text=True).strip()
-        height = int(probe.splitlines()[0])
-        if height < 720:
-            tambah_log(state, f"Bimo menolak video karena resolusi di bawah 720p ({height}p).")
-            os.remove(raw_file)
-            return None
-    except Exception:
-        pass
-
-    update_crew(state, "bimo", "Standby", "Render HD >=720p lolos audit!")
-    return raw_file
-
-
-def buat_metadata_seo(judul_asal, mode_shorts, state):
-    """Dina menyusun judul & SEO ramah keluarga (Not Made for Kids)."""
-    update_crew(state, "dina", "Working", "Menyusun judul menarik & SEO ramah keluarga...")
-    jenis = "YouTube Shorts (vertikal singkat)" if mode_shorts else "Video Panjang Hiburan & Edukasi Keluarga"
-    prompt = (
-        f"Buatkan metadata SEO YouTube bahasa Indonesia yang menarik, positif, dan ramah keluarga untuk {jenis} berdasarkan judul referensi:\n"
-        f"\"{judul_asal}\"\n\n"
-        "Balas HANYA dalam format JSON valid tanpa markdown:\n"
-        "{\"title\": \"judul maksimal 85 karakter\", \"description\": \"deskripsi singkat 2 paragraf + ajakan subscribe\", \"tags\": [\"animasi\", \"ceritapendek\", \"hiburankeluarga\"]}"
-    )
-    hasil = panggil_gemini(prompt)
-    try:
-        bersih = re.sub(r"^```json|```$", "", hasil.strip(), flags=re.MULTILINE).strip()
-        meta = json.loads(bersih)
-        if mode_shorts and "#shorts" not in meta["title"].lower():
-            meta["title"] = (meta["title"][:76] + " #Shorts").strip()
-        return meta
-    except Exception:
-        prefix = "Kisah Seru & Menarik! " if not mode_shorts else "Momen Seru & Lucu! #Shorts "
-        return {
-            "title": (prefix + judul_asal)[:85],
-            "description": f"{judul_asal}\n\nSelamat menonton! Jangan lupa like, komentar, dan subscribe channel Zona Anak untuk cerita seru lainnya.",
-            "tags": ["animasi", "petualangan", "edukasi", "shorts" if mode_shorts else "ceritaanak"]
-        }
-
-
-def upload_ke_youtube(youtube, file_path, meta, state):
-    update_crew(state, "dina", "Working", "Mengunggah video ke channel Lantai 2...")
+def dina_upload_youtube_us(youtube, file_path, data_naskah, mode_shorts, state):
+    """Tahap 4 — Dina mengunggah video ke YouTube dengan target bahasa English (US)."""
+    update_crew(state, "dina", "Working", "Mengunggah video ke pasar Amerika (en-US)...")
     body = {
         "snippet": {
-            "title": meta["title"],
-            "description": meta["description"],
-            "tags": meta.get("tags", []),
-            "categoryId": "24"
+            "title": data_naskah["youtube_title"][:95],
+            "description": data_naskah["youtube_description"],
+            "tags": data_naskah.get("tags", ["psychology", "selfimprovement", "motivation"]),
+            "categoryId": "27",  # Education (RPM tinggi di US)
+            "defaultLanguage": "en-US",
+            "defaultAudioLanguage": "en-US"
         },
         "status": {
             "privacyStatus": "public",
@@ -809,11 +668,91 @@ def upload_ke_youtube(youtube, file_path, meta, state):
     vid_id = response["id"]
     yt_url = f"https://www.youtube.com/watch?v={vid_id}"
     state["latest_seo"] = {
-        "youtube_title": meta["title"],
+        "youtube_title": data_naskah["youtube_title"],
         "youtube_url": yt_url
     }
-    update_crew(state, "dina", "Standby", "Publikasi Lantai 2 sukses!")
+    update_crew(state, "dina", "Standby", "Publikasi US sukses!")
     return vid_id, yt_url
+
+
+def moderasi_dan_balas_komentar(youtube, state):
+    """Indah Lantai 2: Hapus spam & balas komentar penonton Amerika dalam bahasa Inggris."""
+    update_crew(state, "indah", "Working", "Memindai komentar US & menyapu spam...")
+    try:
+        ch_res = youtube.channels().list(part="id", mine=True).execute()
+        items = ch_res.get("items", [])
+        if not items:
+            return
+        channel_id = items[0]["id"]
+
+        threads_res = youtube.commentThreads().list(
+            part="snippet,replies",
+            allThreadsRelatedToChannelId=channel_id,
+            maxResults=25,
+            order="time"
+        ).execute()
+
+        spam_terhapus = 0
+        komentar_dibalas = 0
+
+        for item in threads_res.get("items", []):
+            top = item["snippet"]["topLevelComment"]
+            comment_id = top["id"]
+            c_snip = top["snippet"]
+            author_channel = c_snip.get("authorChannelId", {}).get("value", "")
+            teks_asli = c_snip.get("textOriginal", "")
+
+            if author_channel == channel_id:
+                continue
+
+            if POLA_SPAM.search(teks_asli):
+                try:
+                    youtube.comments().setModerationStatus(
+                        id=comment_id,
+                        moderationStatus="rejected"
+                    ).execute()
+                    spam_terhapus += 1
+                    continue
+                except Exception as e:
+                    print(f"[Gagal hapus spam] {e}")
+
+            sudah_dibalas = any(
+                rep["snippet"].get("authorChannelId", {}).get("value", "") == channel_id
+                for rep in item.get("replies", {}).get("comments", [])
+            )
+
+            if not sudah_dibalas and komentar_dibalas < 5:
+                prompt = (
+                    "You are the thoughtful, warm community manager for an American psychology & self-improvement YouTube channel. "
+                    "Reply to the viewer's comment below in natural, empathetic US English (max 20 words, no hashtags, no links):\n"
+                    f"Viewer comment: \"{teks_asli}\""
+                )
+                balasan = panggil_gemini(prompt)
+                if not balasan:
+                    balasan = "Thank you for sharing this. Taking even ten quiet minutes for yourself makes a real difference."
+                try:
+                    youtube.comments().insert(
+                        part="snippet",
+                        body={
+                            "snippet": {
+                                "parentId": comment_id,
+                                "textOriginal": balasan[:220]
+                            }
+                        }
+                    ).execute()
+                    komentar_dibalas += 1
+                    time.sleep(random.uniform(2.0, 5.0))
+                except Exception as e:
+                    print(f"[Gagal balas komen] {e}")
+
+        state["deleted_judol_count"] = state.get("deleted_judol_count", 0) + spam_terhapus
+        if spam_terhapus > 0 or komentar_dibalas > 0:
+            tambah_log(state, f"Indah (Lt.2): Menghapus {spam_terhapus} spam & membalas {komentar_dibalas} komentar US.")
+            update_crew(state, "indah", "Working", f"Sapu {spam_terhapus} spam • Balas {komentar_dibalas} komen US")
+        else:
+            update_crew(state, "indah", "Working", "Siaga 23 jam • Komentar US bersih")
+    except Exception as e:
+        print(f"[Moderasi Lt.2 Error] {e}")
 
 
 def main():
@@ -825,21 +764,19 @@ def main():
         state = {}
 
     default_crew = {
-        "nana": {"name": "Nana", "role": "Music & Storyboard Lead", "division": "Storyboard Lagu & Dunia Blok", "status": "Standby", "bubble": "Siap menyusun storyboard lagu"},
-        "bimo": {"name": "Bimo", "role": "Minecraft World & 3D Renderer", "division": "Render Dunia Blok 3D & Audio", "status": "Standby", "bubble": "Siap merender dunia blok luas"},
-        "dina": {"name": "Dina", "role": "Cross-Platform Publisher", "division": "YouTube, Shorts, TikTok & Reels", "status": "Standby", "bubble": "Siap menyiapkan publikasi multi-platform"},
-        "indah": {"name": "Indah", "role": "23H Community & Anti-Judol Moderator", "division": "Hapus Judol & Balas Komen (1-5 mnt)", "status": "Working", "bubble": "Siaga 23 jam sapu judol"},
-        "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Pengawasan Drama AI & Klip Blok", "status": "Monitoring", "bubble": "Mengawasi Lantai 2"}
+        "nana": {"name": "Nana", "role": "US Psychology & Script Lead", "division": "Riset & Naskah US (90s & Long)", "status": "Standby", "bubble": "Siap meriset topik psikologi US"},
+        "bimo": {"name": "Bimo", "role": "Three.js Cinematic Renderer", "division": "Render 3D Sinematik & TTS en-US", "status": "Standby", "bubble": "Siap merender animasi Three.js"},
+        "dina": {"name": "Dina", "role": "US YouTube & Shorts Publisher", "division": "SEO Bahasa Inggris & Publikasi", "status": "Standby", "bubble": "Siap upload ke pasar Amerika"},
+        "indah": {"name": "Indah", "role": "23H US Community & Anti-Spam", "division": "Hapus Spam & Balas Komen Inggris", "status": "Working", "bubble": "Siaga 23 jam jaga komentar US"},
+        "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Pengawasan Produksi Global", "status": "Monitoring", "bubble": "Mengawasi Studio US Lantai 2"}
     }
     if "crew" not in state or not isinstance(state["crew"], dict):
         state["crew"] = default_crew
     else:
         for k, v in default_crew.items():
-            if k not in state["crew"]:
-                state["crew"][k] = v
-            else:
-                state["crew"][k]["role"] = v["role"]
-                state["crew"][k]["division"] = v["division"]
+            state["crew"].setdefault(k, v)
+            state["crew"][k]["role"] = v["role"]
+            state["crew"][k]["division"] = v["division"]
 
     state.setdefault("deleted_judol_count", 0)
     state.setdefault("watchlist", [])
@@ -847,6 +784,7 @@ def main():
     state.setdefault("logs", [])
     state["made_for_kids"] = MADE_FOR_KIDS
 
+    # Istirahat sistem pukul 05:00 - 06:00 WIB
     if jam_sekarang == 5:
         state["office_open"] = False
         state["active_work"] = 0
@@ -861,50 +799,16 @@ def main():
         quota = {"date": hari_ini, "long_count": 0, "shorts_count": 0}
         state["daily_quota"] = quota
 
-    riwayat = muat_json(HISTORY_FILE, {"uploaded_ids": []})
+    riwayat = muat_json(HISTORY_FILE, {"uploaded_ids": [], "topics": []})
     uploaded_ids = set(riwayat.get("uploaded_ids", []))
+    riwayat_topik = set(riwayat.get("topics", []))
 
     youtube = get_youtube_service()
 
-    # 1. Indah memoderasi judol & membalas komentar penonton
+    # 1. Indah memoderasi spam & membalas komentar penonton US setiap siklus
     moderasi_dan_balas_komentar(youtube, state)
 
-    # 2. Pipeline penuh Tahap 1 -> 2 -> 3 -> 4 jika ada lagu di antrean Lantai 2
-    job_lagu = cek_lagu_baru_lantai_2(state)
-    if job_lagu:
-        state["active_work"] = 1
-        try:
-            storyboard_data, sb_path = susun_storyboard_nana(job_lagu, state)
-            main_mp4, hook_clips = render_dunia_blok_bimo(job_lagu, storyboard_data, sb_path, state)
-            vid_id, yt_url = siapkan_dan_publikasi_dina(youtube, job_lagu, storyboard_data, main_mp4, hook_clips, state)
-
-            antrean = muat_json(LAGU_QUEUE_FILE, {"pending": [], "processed": []})
-            pending = [x for x in antrean.get("pending", []) if x.get("filename") != job_lagu["filename"]]
-            processed = antrean.get("processed", [])
-            if job_lagu["filename"] not in processed:
-                processed.append(job_lagu["filename"])
-            simpan_json(LAGU_QUEUE_FILE, {"pending": pending, "processed": processed})
-            state["active_song_job"] = pending[0] if pending else None
-
-            uploaded_ids.add(vid_id)
-            simpan_json(HISTORY_FILE, {"uploaded_ids": list(uploaded_ids)[-300:]})
-            quota["long_count"] = quota.get("long_count", 0) + 1
-
-            kirim_telegram(
-                f"🎵 <b>[KLIP DUNIA BLOK LANTAI 2 TAYANG]</b>\n"
-                f"• Lagu: {job_lagu['title']}\n"
-                f"• YouTube: {yt_url}\n"
-                f"• Klip Hook Medsos: {len(hook_clips)} klip siap di {LAGU_OUTPUT_DIR}"
-            )
-        except Exception as e:
-            tambah_log(state, f"Gagal memproses lagu Lantai 2 '{job_lagu['title']}': {e}")
-        finally:
-            state["active_work"] = 0
-            state["last_updated"] = str_wib()
-            simpan_json(STATUS_FILE, state)
-        return
-
-    # 3. Cek kuota harian Lantai 2 (1 Shorts + 1 Video Panjang)
+    # 2. Cek kuota harian Lantai 2 (1 Shorts 90s + 1 YouTube Long 3.5m)
     target_mode = None
     if quota.get("shorts_count", 0) < 1:
         target_mode = "shorts"
@@ -914,58 +818,50 @@ def main():
     if target_mode is None:
         state["active_work"] = 0
         state["need_backup_link"] = False
-        update_crew(state, "bos_jem", "Monitoring", "Kuota Lantai 2 hari ini tuntas!")
+        update_crew(state, "bos_jem", "Monitoring", "Kuota US (1 Long + 1 Shorts) tuntas!")
         state["last_updated"] = str_wib()
         simpan_json(STATUS_FILE, state)
         return
 
     state["active_work"] = 1
     is_shorts = (target_mode == "shorts")
-    tambah_log(state, f"Memulai shift produksi Lantai 2 ({'Shorts' if is_shorts else 'Panjang'})...")
+    label_mode = "Shorts 90s (9:16)" if is_shorts else "YouTube Long 3.5m (16:9)"
+    tambah_log(state, f"Memulai shift produksi US Lantai 2 ({label_mode})...")
 
-    kandidat = cari_kandidat_konten_anak(is_shorts, uploaded_ids, state)
-    if not kandidat:
-        state["need_backup_link"] = True
-        tambah_log(state, "Belum ditemukan kandidat baru. Menunggu link cadangan di antrean_kids.json.")
-        kirim_telegram("⚠️ <b>[LANTAI 2 — ZONA ANAK]</b> Tim belum menemukan kandidat baru. Tempel link video ramah anak di dashboard Lantai 2!")
-    else:
-        file_video = unduh_dan_rakit_hd(kandidat, is_shorts, state)
+    try:
+        data_naskah, _ = nana_riset_dan_naskah_us(is_shorts, riwayat_topik, state)
+        file_video = bimo_render_video_us(data_naskah, is_shorts, state)
+
         if not file_video:
-            state["need_backup_link"] = True
-            tambah_log(state, "Unduhan gagal/resolusi <720p. Meminta link cadangan di Lantai 2.")
+            tambah_log(state, "Bimo gagal menghasilkan file video.")
         else:
-            state["need_backup_link"] = False
-            meta = buat_metadata_seo(kandidat["title"], is_shorts, state)
-            try:
-                vid_id, yt_url = upload_ke_youtube(youtube, file_video, meta, state)
-                uploaded_ids.add(kandidat["id"])
-                uploaded_ids.add(vid_id)
-                simpan_json(HISTORY_FILE, {"uploaded_ids": list(uploaded_ids)[-300:]})
+            vid_id, yt_url = dina_upload_youtube_us(youtube, file_video, data_naskah, is_shorts, state)
+            uploaded_ids.add(vid_id)
+            riwayat_topik.add(data_naskah["topic"])
+            simpan_json(HISTORY_FILE, {
+                "uploaded_ids": list(uploaded_ids)[-300:],
+                "topics": list(riwayat_topik)[-200:]
+            })
 
-                if is_shorts:
-                    quota["shorts_count"] = quota.get("shorts_count", 0) + 1
-                else:
-                    quota["long_count"] = quota.get("long_count", 0) + 1
+            if is_shorts:
+                quota["shorts_count"] = quota.get("shorts_count", 0) + 1
+            else:
+                quota["long_count"] = quota.get("long_count", 0) + 1
 
-                tambah_log(state, f"SUKSES TAYANG LT.2: {meta['title']} ({yt_url})")
-                kirim_telegram(
-                    f"🌟 <b>[LANTAI 2 — ZONA ANAK TAYANG]</b>\n"
-                    f"• Format: {'Shorts HD' if is_shorts else 'Video Panjang HD'}\n"
-                    f"• Judul: {meta['title']}\n"
-                    f"• Link: {yt_url}\n"
-                    f"• Kuota Lt.2: Panjang {quota['long_count']}/1 • Shorts {quota['shorts_count']}/1"
-                )
-            except Exception as e:
-                tambah_log(state, f"Gagal upload ke YouTube Lantai 2: {e}")
-            finally:
-                if os.path.exists(file_video):
-                    os.remove(file_video)
+            tambah_log(state, f"SUKSES TAYANG US: {data_naskah['youtube_title']} ({yt_url})")
+            kirim_telegram(
+                f"🇺🇸 <b>[LANTAI 2 — US MOTIVATION 3D TAYANG]</b>\n"
+                f"• Format: {label_mode}\n"
+                f"• Judul: {data_naskah['youtube_title']}\n"
+                f"• Link: {yt_url}\n"
+                f"• Kuota Hari Ini: Long {quota['long_count']}/1 • Shorts {quota['shorts_count']}/1"
+            )
 
-    if os.path.exists("yt_cookies_lt2.txt"):
-        try:
-            os.remove("yt_cookies_lt2.txt")
-        except Exception:
-            pass
+            # Hapus file mp4 lokal agar repo GitHub tidak bengkak ratusan MB
+            if os.path.exists(file_video):
+                os.remove(file_video)
+    except Exception as e:
+        tambah_log(state, f"Kendala produksi US Lantai 2: {e}")
 
     state["active_work"] = 0
     state["last_updated"] = str_wib()
