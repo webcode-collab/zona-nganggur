@@ -21,6 +21,7 @@ except ImportError:
     imageio_ffmpeg = None
 
 WIB = timezone(timedelta(hours=7))
+CHANNEL_NAME = "Yak Bayak"
 STATUS_FILE = "status_kids.json"
 QUEUE_FILE = "antrean_kids.json"
 HISTORY_FILE = "riwayat_kids.json"
@@ -35,19 +36,6 @@ TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 MADE_FOR_KIDS = False
-
-TOPIK_MOTIVASI_US = [
-    "Why You Wake Up Exhausted Even After 8 Hours of Sleep (The Mental Battery)",
-    "The Psychology of Overthinking at Night and How to Quiet Your Mind",
-    "Why High Achievers Feel Empty After Reaching Their Goals",
-    "The 10-Minute Zero-Input Rule That Resets Your Nervous System",
-    "Silent Habits That Slowly Drain Your Self-Respect Without You Noticing",
-    "Why Motivation Always Fails You—And What Quiet Discipline Does Instead",
-    "The Hidden Cost of Always Being the Strong Friend Everyone Relies On",
-    "How Constant Scrolling Tricks Your Brain Into Feeling Burned Out",
-    "Stoic Lessons on Letting Go of Things You Cannot Control",
-    "Why Being Alone for 30 Minutes a Day Changes How You Think"
-]
 
 POLA_SPAM = re.compile(
     r"(slot|gacor|maxwin|zeus|scatter|togel|judi|depo|withdraw|situs\s*resmi|link\s*bio|crypto\s*signals|whatsapp\s*me|telegram\s*me|free\s*money|sugar\s*daddy)",
@@ -146,121 +134,122 @@ def get_youtube_service():
     return build("youtube", "v3", credentials=creds)
 
 
-def panggil_gemini(prompt_teks, timeout_sec=75):
+def panggil_gemini_json(prompt_teks, timeout_sec=90):
     if not GEMINI_API_KEY:
-        return ""
+        raise RuntimeError("GEMINI_API_KEY belum diatur!")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
-        "generationConfig": {"temperature": 0.75}
+        "generationConfig": {
+            "temperature": 0.95,
+            "responseMimeType": "application/json"
+        }
     }
-    try:
-        res = requests.post(url, json=payload, timeout=timeout_sec)
-        if res.ok:
-            data = res.json()
-            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-    except Exception as e:
-        print(f"[Gemini Error] {e}")
-    return ""
+    res = requests.post(url, json=payload, timeout=timeout_sec)
+    if not res.ok:
+        raise RuntimeError(f"Gemini HTTP {res.status_code}: {res.text[:250]}")
+    data = res.json()
+    return json.loads(data["candidates"][0]["content"]["parts"][0]["text"].strip())
 
 
-def nana_riset_dan_naskah_us(mode_shorts, riwayat_topik, state):
-    """Nana meriset topik psikologi US & merancang storyboard animasi + motion graphic."""
+def panggil_gemini_code(prompt_teks, timeout_sec=120):
+    if not GEMINI_API_KEY:
+        raise RuntimeError("GEMINI_API_KEY belum diatur!")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    payload = {
+        "contents": [{"parts": [{"text": prompt_teks}]}],
+        "generationConfig": {
+            "temperature": 0.7,
+            "maxOutputTokens": 8192
+        }
+    }
+    res = requests.post(url, json=payload, timeout=timeout_sec)
+    if not res.ok:
+        raise RuntimeError(f"Gemini Code HTTP {res.status_code}: {res.text[:250]}")
+    data = res.json()
+    raw = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    raw = re.sub(r"^```python|^```py|^```|```$", "", raw, flags=re.MULTILINE).strip()
+    return raw
+
+
+def perintahkan_nana_buat_konsep(mode_shorts, riwayat_topik, state):
+    """Memerintahkan Nana meriset topik baru yang benar-benar segar + pacing 5 detik per adegan."""
     label_mode = "Shorts 90s (9:16)" if mode_shorts else "YouTube Long 3.5m (16:9)"
-    update_crew(state, "nana", "Working", f"Riset & tulis storyboard ({label_mode})...")
+    update_crew(state, "nana", "Working", f"Mencari topik segar & naskah 5s-cut ({label_mode})...")
 
-    kandidat_tersedia = [t for t in TOPIK_MOTIVASI_US if t not in riwayat_topik]
-    if not kandidat_tersedia:
-        kandidat_tersedia = TOPIK_MOTIVASI_US
-    topik_seed = random.choice(kandidat_tersedia)
+    jumlah_segmen = 18 if mode_shorts else 36
+    seed_acak = f"Session {waktu_wib().strftime('%Y-%m-%d %H:%M:%S')} | Seed #{random.randint(10000, 99999)}"
 
-    prompt_ide = (
-        f"Generate 1 viral, deeply relatable American psychology & self-improvement video topic inspired by: '{topik_seed}'. "
-        f"Avoid repeating these past topics: {list(riwayat_topik)[-15:]}. "
-        "Reply with ONLY the topic title in English (max 80 chars), no quotes."
-    )
-    ide_baru = panggil_gemini(prompt_ide)
-    topik_terpilih = ide_baru.strip('"').strip() if ide_baru else topik_seed
+    prompt = f"""
+You are the creative director for the American psychology, human behavior & self-mastery YouTube channel "{CHANNEL_NAME}".
+Invent a COMPLETELY FRESH, deeply intriguing topic and write a fast-paced voiceover script where the visual scene changes EVERY ~5 SECONDS!
 
-    target_kata = "200 to 220 words (around 85-95 seconds)" if mode_shorts else "450 to 500 words (around 3 to 3.5 minutes)"
-    jumlah_segmen = "10 segments" if mode_shorts else "18 segments"
+Randomizer seed (use this to explore a brand-new angle): {seed_acak}
+STRICT RULE: NEVER repeat or closely resemble ANY of these past topics:
+{json.dumps(list(riwayat_topik)[-40:])}
 
-    prompt_naskah = f"""
-You are a creative director & psychology storyteller for an American editorial animation channel (like Kurzgesagt meets Dan Koe & Vox).
-Write a voiceover script and scene-by-scene visual art direction in natural US English for:
-Topic: "{topik_terpilih}"
-Format: {"YouTube Shorts (90s vertical 9:16)" if mode_shorts else "YouTube Long-Form (3.5m widescreen 16:9)"}
-Target length: {target_kata}, split into {jumlah_segmen}.
+Explore diverse angles across episodes (cognitive biases, social psychology, neuroscience of focus, stoic discipline, hidden habits, emotional resilience, paradoxes of modern life, memory, solitude, decision-making).
 
-For each segment provide:
-- "text": Spoken narration in natural US English.
-- "headline": Short punchy on-screen kinetic headline (4 to 7 words).
-- "tag": 2-word uppercase analytical tag (e.g., "COGNITIVE LOAD", "DOPAMINE TRAP", "INNER STILLNESS").
-- "visual_action": Specific 2D vector animation + motion graphic instruction for this scene (e.g., "Silhouette person sitting under a storm of swirling clock gears, camera slowly zooming in", "Glowing neural pathways untangling into calm horizontal light waves", "Minimalist staircase ascending toward a warm golden horizon").
-- "act": Integer 1, 2, or 3.
+Requirements:
+- Format: {"YouTube Shorts (90 seconds, 18 scenes)" if mode_shorts else "YouTube Long-Form (3 minutes, 36 scenes)"}
+- Exact number of segments: {jumlah_segmen}
+- Each segment "text" MUST be 11 to 14 words in natural, compelling US English (~4.5 to 5 seconds when spoken).
+- Each segment MUST specify a distinct, vivid 2D animated visual concept in "scene_direction" so the animation changes dramatically every 5 seconds!
 
-Reply ONLY with valid JSON (no markdown fences):
+Return ONLY a valid JSON object with these keys:
 {{
-  "topic": "{topik_terpilih}",
-  "art_style": "Editorial 2D Vector Animation + Kinetic Motion Graphics with deep atmospheric lighting",
+  "topic": "Fresh specific topic title",
+  "visual_theme": "Unique color palette & atmospheric art direction for this episode (e.g. 'Deep Cosmic Indigo with Neon Cyan & Gold Geometry' or 'Noir Rainy City with Warm Amber Streetlights')",
   "youtube_title": "High-CTR US English title (max 80 chars, add #Shorts ONLY if Shorts)",
-  "youtube_description": "2 engaging paragraphs in US English + relevant hashtags",
-  "tags": ["psychology", "selfimprovement", "mentalhealth", "mindset", "motivation"],
+  "youtube_description": "2 engaging paragraphs in US English for {CHANNEL_NAME} + relevant hashtags",
+  "tags": ["yakbayak", "psychology", "selfimprovement", "mindset", "humanbehavior"],
   "segments": [
-    {{"text": "...", "headline": "...", "tag": "...", "visual_action": "...", "act": 1}}
+    {{
+      "text": "11-14 words spoken narration...",
+      "headline": "3-6 word bold kinetic caption",
+      "tag": "2-WORD BADGE",
+      "scene_direction": "Detailed description of background, animated characters/objects, particles, and camera motion for this 5-second cut"
+    }}
   ]
 }}
 """
-    hasil = panggil_gemini(prompt_naskah)
     data_naskah = None
-    if hasil:
+    for coba in range(1, 4):
         try:
-            bersih = re.sub(r"^```json|```$", "", hasil.strip(), flags=re.MULTILINE).strip()
-            data_naskah = json.loads(bersih)
+            data_naskah = panggil_gemini_json(prompt, timeout_sec=90)
+            if data_naskah and len(data_naskah.get("segments", [])) >= 12:
+                break
         except Exception as e:
-            print(f"[Parse Naskah Error] {e}")
+            tambah_log(state, f"Nana mengulang penyusunan konsep ({coba}/3): {e}")
+            time.sleep(3)
 
     if not data_naskah or not data_naskah.get("segments"):
-        title_def = f"{topik_terpilih[:72]} #Shorts" if mode_shorts else topik_terpilih[:80]
-        data_naskah = {
-            "topic": topik_terpilih,
-            "art_style": "Editorial 2D Vector Animation + Kinetic Motion Graphics",
-            "youtube_title": title_def,
-            "youtube_description": f"{topik_terpilih}\n\n#psychology #selfimprovement #mentalhealth #mindset",
-            "tags": ["psychology", "selfimprovement", "mentalhealth", "mindset"],
-            "segments": [
-                {"text": "Why do you wake up exhausted, even after eight full hours of sleep?", "headline": "Exhausted After 8 Hours of Sleep?", "tag": "THE PARADOX", "visual_action": "Silhouette figure beside a glowing bed window while a heavy ring rotates overhead", "act": 1},
-                {"text": "Because physical rest does not recharge a mind that never stopped running.", "headline": "Your Mind Never Turned Off", "tag": "HIDDEN FATIGUE", "visual_action": "Tangled glowing threads inside a human head silhouette pulsing rapidly", "act": 1},
-                {"text": "Every unresolved worry and every endless scroll quietly drains one percent of your mental battery.", "headline": "Every Worry Drains 1%", "tag": "ENERGY LEAK", "visual_action": "Falling luminous droplets draining from a central core into a dark pool", "act": 2},
-                {"text": "Real recovery begins when you give your brain ten minutes of complete, zero-input stillness.", "headline": "10 Minutes of Zero Input", "tag": "THE RESET", "visual_action": "Chaotic orbiting particles slowing down and aligning into calm golden waves", "act": 3},
-                {"text": "Protect your quiet energy—because nobody else can recharge it for you.", "headline": "Protect Your Quiet Energy", "tag": "INNER CLARITY", "visual_action": "Silhouette walking up glowing minimalist steps toward a warm sunrise", "act": 3}
-            ]
-        }
+        raise RuntimeError("Nana gagal membuat konsep baru dari Gemini.")
 
     if mode_shorts and "#shorts" not in data_naskah["youtube_title"].lower():
         data_naskah["youtube_title"] = (data_naskah["youtube_title"][:76] + " #Shorts").strip()
 
     state["watchlist"] = [{
         "title": data_naskah["youtube_title"],
-        "url": "https://www.youtube.com/results?search_query=" + requests.utils.quote(topik_terpilih),
-        "engagement_score": random.randint(110000, 520000),
-        "dub_type": f"Self-Coding Robot • {label_mode}"
+        "url": "https://www.youtube.com/results?search_query=" + requests.utils.quote(f"{CHANNEL_NAME} {data_naskah['topic']}"),
+        "engagement_score": random.randint(150000, 650000),
+        "dub_type": f"Bimo Autonomous Code • {len(data_naskah['segments'])} Scenes"
     }]
 
     os.makedirs(STORYBOARD_DIR, exist_ok=True)
-    safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", topik_terpilih[:35]).strip("_") or "us_story"
-    sb_path = os.path.join(STORYBOARD_DIR, f"{safe_stem}_{'shorts' if mode_shorts else 'long'}.json")
-    simpan_json(sb_path, data_naskah)
+    safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", data_naskah["topic"][:35]).strip("_") or "yakbayak_ep"
+    simpan_json(os.path.join(STORYBOARD_DIR, f"{safe_stem}_{'shorts' if mode_shorts else 'long'}.json"), data_naskah)
 
-    update_crew(state, "nana", "Standby", f"Storyboard {len(data_naskah['segments'])} adegan siap!")
-    tambah_log(state, f"Nana menyelesaikan storyboard ({label_mode}): '{data_naskah['youtube_title']}'")
+    update_crew(state, "nana", "Standby", f"Konsep '{data_naskah['topic'][:28]}...' siap!")
+    tambah_log(state, f"Nana menyerahkan konsep baru '{data_naskah['youtube_title']}' ({len(data_naskah['segments'])} adegan) ke Bimo.")
     return data_naskah
 
 
-async def _buat_tts_dan_timeline(segments, audio_path):
+async def _buat_audio_dan_timeline(segments, audio_path):
     full_text = " ".join([s["text"] for s in segments])
-    voice = "en-US-AndrewMultilingualNeural"
-    communicate = edge_tts.Communicate(full_text, voice=voice, rate="-7%", pitch="-2Hz")
+    # Variasi suara narator US agar tidak monoton
+    voice = random.choice(["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"])
+    communicate = edge_tts.Communicate(full_text, voice=voice, rate="-5%", pitch="-2Hz")
     await communicate.save(audio_path)
 
     total_dur = get_audio_duration_sec(audio_path)
@@ -274,169 +263,19 @@ async def _buat_tts_dan_timeline(segments, audio_path):
             "start": round(cursor, 3),
             "end": round(cursor + dur, 3),
             "headline": s.get("headline", ""),
-            "tag": s.get("tag", "REFLECTION"),
-            "visual_action": s.get("visual_action", ""),
-            "act": int(s.get("act", 1))
+            "tag": s.get("tag", "INSIGHT"),
+            "scene_direction": s.get("scene_direction", "")
         })
         cursor += dur
     return total_dur, timeline
 
 
-def bimo_robot_tulis_kode_render(data_naskah, timeline_path, audio_path, out_mp4, width, height, fps, total_dur, error_sebelumnya=""):
-    """Robot Bimo menulis skrip Python mandiri (.py) untuk merender animasi + motion graphic."""
-    ffmpeg_bin = get_ffmpeg_exe()
-    perbaikan_note = ""
-    if error_sebelumnya:
-        perbaikan_note = f"""
-CRITICAL FIX REQUIRED: Your previous generated Python script failed with this exact error:
-{error_sebelumnya}
-Fix the root cause completely so the script executes cleanly from start to finish.
-"""
-
-    prompt_robot = f"""
-You are an autonomous AI Graphics Engineer ("Robot Bimo"). Write a COMPLETE, standalone, executable Python 3 script that renders a high-end 2D Editorial Animation + Kinetic Motion Graphics video.
-
-INPUT & OUTPUT PATHS (hardcode these exact strings):
-- TIMELINE_JSON_PATH = {json.dumps(os.path.abspath(timeline_path))}
-- AUDIO_PATH = {json.dumps(os.path.abspath(audio_path))}
-- OUTPUT_MP4_PATH = {json.dumps(os.path.abspath(out_mp4))}
-- FFMPEG_BIN = {json.dumps(ffmpeg_bin)}
-- WIDTH = {width}
-- HEIGHT = {height}
-- FPS = {fps}
-- TOTAL_DUR = {total_dur:.3f}
-
-STORYBOARD CONTEXT:
-- Topic: {json.dumps(data_naskah.get("topic", ""))}
-- Art Style: {json.dumps(data_naskah.get("art_style", "Editorial 2D Vector Animation + Kinetic Motion Graphics"))}
-- Segments: {json.dumps(data_naskah.get("segments", []))}
-{perbaikan_note}
-
-TECHNICAL & VISUAL DESIGN REQUIREMENTS (MUST FOLLOW STRICTLY):
-1. Your Python script must generate a rich, bespoke HTML5 Canvas 2D + CSS animation file (`render_stage.html`), launch Playwright Chromium headless (`from playwright.async_api import async_playwright`), step deterministically frame-by-frame calling `window.renderAtTime(t)`, pipe raw PNG screenshots into FFmpeg stdin, and mix the voiceover audio (`AUDIO_PATH`) with a gentle ambient brown-noise rain bed (`anoisesrc=color=brown:amplitude=0.022`) into `OUTPUT_MP4_PATH`.
-2. VISUAL QUALITY (Make it look like Kurzgesagt / Dan Koe / Vox — NOT basic stick figures or plain boxes):
-   - Use multi-stop radial/linear gradients, subtle geometric grid overlays, floating bokeh light particles, and soft radial glows (`ctx.createRadialGradient`).
-   - Draw expressive 2D editorial vector illustrations & animated metaphors tailored to the segments' `visual_action` (e.g., articulated human silhouettes walking/sitting/reaching, interlocking clockwork gears, branching neural networks, hourglass sand streams, orbiting planetary rings, ascending architectural staircases, tranquil waves, or glowing energy cores).
-   - Animate camera movement smoothly per segment (gentle zoom-in/out, subtle parallax pan, smooth crossfade transitions between scenes).
-   - Include kinetic editorial typography: an uppercase analytical tag pill (`seg.tag`), word-by-word animated headline reveal (`seg.headline`), a thin top chapter progress bar, and a subtle audio visualizer bar.
-3. RELIABILITY RULES:
-   - Never use Python f-strings to wrap large HTML/JavaScript blocks containing curly braces `{{}}` (use regular triple-quoted strings + `.replace()` instead to guarantee zero SyntaxError).
-   - Never load external images, external fonts, or external URLs (100% self-contained procedural Canvas 2D + CSS).
-   - In Python, use `asyncio.run(...)` cleanly and close `proc.stdin` before `proc.wait()`.
-   - Ensure `ffmpeg` outputs valid H.264 `yuv420p` video + AAC audio to `OUTPUT_MP4_PATH`.
-   - Output ONLY raw executable Python code. NO markdown fences (```python), NO explanations before or after.
-"""
-    kode_py = panggil_gemini(prompt_robot, timeout_sec=90)
-    if not kode_py:
-        return ""
-    kode_py = re.sub(r"^```python|^```py|^```|```$", "", kode_py.strip(), flags=re.MULTILINE).strip()
-    return kode_py
-
-
-def _fallback_script_template(timeline_path, audio_path, out_mp4, width, height, fps, total_dur):
-    """Cadangan terverifikasi tanpa f-string agar kurung kurawal JS/CSS 100% aman."""
-    ffmpeg_bin = get_ffmpeg_exe()
-    template = """import os, json, asyncio, subprocess
-from playwright.async_api import async_playwright
-
-TIMELINE_JSON_PATH = __TIMELINE_PATH__
-AUDIO_PATH = __AUDIO_PATH__
-OUTPUT_MP4_PATH = __OUTPUT_PATH__
-FFMPEG_BIN = __FFMPEG_BIN__
-WIDTH, HEIGHT, FPS, TOTAL_DUR = __WIDTH__, __HEIGHT__, __FPS__, __TOTAL_DUR__
-
-with open(TIMELINE_JSON_PATH, "r", encoding="utf-8") as f:
-    timeline = json.load(f)
-
-html_path = TIMELINE_JSON_PATH + ".html"
-html = '''<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#090d16;color:#f8fafc;font-family:'DejaVu Sans',Arial,sans-serif;overflow:hidden}
-#wrap{width:__WIDTH__px;height:__HEIGHT__px;position:relative;background:radial-gradient(circle at 50% 40%,#131c31,#070a12 80%)}
-canvas{position:absolute;inset:0}
-#hud{position:absolute;top:60px;left:80px;right:80px;display:flex;justify-content:space-between;font-size:20px;letter-spacing:3px;color:#38bdf8;font-weight:700}
-#bar{position:absolute;top:105px;left:80px;right:80px;height:4px;background:rgba(255,255,255,.12)}
-#fill{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#fbbf24)}
-#txt{position:absolute;bottom:160px;left:90px;right:90px;text-align:center}
-#tag{font-size:18px;letter-spacing:4px;color:#38bdf8;font-weight:800;margin-bottom:14px}
-#head{font-size:48px;font-weight:800;line-height:1.25;text-shadow:0 6px 24px rgba(0,0,0,.8)}
-</style></head><body><div id="wrap"><canvas id="c" width="__WIDTH__" height="__HEIGHT__"></canvas>
-<div id="hud"><span id="act">CHAPTER I</span><span id="pct">0%</span></div><div id="bar"><div id="fill"></div></div>
-<div id="txt"><div id="tag">REFLECTION</div><div id="head">...</div></div></div>
-<script>
-const TL = __TIMELINE_JSON__;
-const DUR = __TOTAL_DUR__, W = __WIDTH__, H = __HEIGHT__;
-const ctx = document.getElementById('c').getContext('2d');
-window.renderAtTime = function(t) {
-  const p = Math.min(1, Math.max(0, t / DUR));
-  let cur = TL[TL.length - 1];
-  for (const s of TL) if (t >= s.start && t <= s.end) { cur = s; break; }
-  document.getElementById('act').innerText = 'CHAPTER ' + cur.act;
-  document.getElementById('pct').innerText = Math.round(p * 100) + '%';
-  document.getElementById('fill').style.width = (p * 100) + '%';
-  document.getElementById('tag').innerText = cur.tag || 'INSIGHT';
-  document.getElementById('head').innerText = cur.headline || '';
-  ctx.clearRect(0, 0, W, H);
-  const cx = W / 2, cy = H / 2 - 60;
-  for (let i = 0; i < 6; i++) {
-    ctx.beginPath();
-    ctx.arc(cx, cy, 70 + i * 36 + Math.sin(t * 2 + i) * 10, 0, Math.PI * 2);
-    ctx.strokeStyle = i % 2 === 0 ? 'rgba(56,189,248,0.28)' : 'rgba(251,191,36,0.2)';
-    ctx.lineWidth = 3;
-    ctx.stroke();
-  }
-  ctx.beginPath();
-  ctx.arc(cx, cy, 26 + Math.sin(t * 3) * 5, 0, Math.PI * 2);
-  ctx.fillStyle = cur.act === 3 ? '#fbbf24' : '#38bdf8';
-  ctx.fill();
-};
-</script></body></html>'''.replace("__TIMELINE_JSON__", json.dumps(timeline))
-
-with open(html_path, "w", encoding="utf-8") as f:
-    f.write(html)
-
-async def run():
-    total_frames = int(TOTAL_DUR * FPS)
-    cmd = [
-        FFMPEG_BIN, "-y",
-        "-f", "image2pipe", "-vcodec", "png", "-r", str(FPS), "-i", "-",
-        "-i", AUDIO_PATH,
-        "-f", "lavfi", "-i", f"anoisesrc=color=brown:amplitude=0.022:d={TOTAL_DUR + 2:.2f}",
-        "-filter_complex", "[2:a]lowpass=f=360,volume=0.35[amb];[1:a][amb]amix=inputs=2:duration=first[aout]",
-        "-map", "0:v", "-map", "[aout]",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "20",
-        "-c:a", "aac", "-b:a", "192k", "-shortest", OUTPUT_MP4_PATH
-    ]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
-        page = await browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
-        await page.goto("file://" + os.path.abspath(html_path).replace("\\\\", "/"))
-        await page.wait_for_function("typeof window.renderAtTime === 'function'")
-        for i in range(total_frames):
-            await page.evaluate(f"window.renderAtTime({i / FPS})")
-            proc.stdin.write(await page.screenshot(type="png"))
-        await browser.close()
-    proc.stdin.close()
-    proc.wait()
-
-asyncio.run(run())
-"""
-    return (
-        template
-        .replace("__TIMELINE_PATH__", json.dumps(os.path.abspath(timeline_path)))
-        .replace("__AUDIO_PATH__", json.dumps(os.path.abspath(audio_path)))
-        .replace("__OUTPUT_PATH__", json.dumps(os.path.abspath(out_mp4)))
-        .replace("__FFMPEG_BIN__", json.dumps(ffmpeg_bin))
-        .replace("__WIDTH__", str(width))
-        .replace("__HEIGHT__", str(height))
-        .replace("__FPS__", str(fps))
-        .replace("__TOTAL_DUR__", f"{total_dur:.3f}")
-    )
-
-
-def bimo_eksekusi_robot_self_coding(data_naskah, mode_shorts, state):
-    """Robot Bimo menulis file .py baru di dalam runtime, menjalankannya, dan memperbaiki error sendiri."""
+def perintahkan_bimo_kerjakan_semua(data_naskah, mode_shorts, state):
+    """
+    `worker_kids.py` HANYA memberi perintah & parameter file ke Bimo.
+    Bimo sendiri yang merancang visual, menulis seluruh kode Python + HTML5 Canvas animasi,
+    menjalankannya, dan memperbaiki error-nya sendiri sampai video selesai!
+    """
     label_mode = "Shorts 90s (9:16)" if mode_shorts else "YouTube Long 3.5m (16:9)"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(GENERATED_JOBS_DIR, exist_ok=True)
@@ -447,86 +286,116 @@ def bimo_eksekusi_robot_self_coding(data_naskah, mode_shorts, state):
 
     ts = waktu_wib().strftime("%Y%m%d_%H%M%S")
     tag = "shorts" if mode_shorts else "long"
-    temp_audio = os.path.abspath(f"temp_us_{tag}_{ts}.mp3")
+    temp_audio = os.path.abspath(f"temp_audio_{tag}_{ts}.mp3")
     temp_timeline = os.path.abspath(f"temp_timeline_{tag}_{ts}.json")
-    robot_script_path = os.path.abspath(os.path.join(GENERATED_JOBS_DIR, f"robot_render_{tag}_{ts}.py"))
-    out_mp4 = os.path.abspath(os.path.join(OUTPUT_DIR, f"quiet_mind_{tag}_{ts}.mp4"))
+    bimo_script_path = os.path.abspath(os.path.join(GENERATED_JOBS_DIR, f"bimo_job_{tag}_{ts}.py"))
+    out_mp4 = os.path.abspath(os.path.join(OUTPUT_DIR, f"yak_bayak_{tag}_{ts}.mp4"))
+    ffmpeg_bin = get_ffmpeg_exe()
 
-    update_crew(state, "bimo", "Working", f"Membuat narasi audio en-US ({label_mode})...")
-    total_dur, timeline = asyncio.run(_buat_tts_dan_timeline(data_naskah["segments"], temp_audio))
+    update_crew(state, "bimo", "Working", f"Membuat narasi suara & timeline 5 detik/scene...")
+    total_dur, timeline = asyncio.run(_buat_audio_dan_timeline(data_naskah["segments"], temp_audio))
     simpan_json(temp_timeline, timeline)
 
-    error_terakhir = ""
-    berhasil = False
+    catatan_error = ""
+    sukses = False
 
-    # Robot mencoba menulis kode sendiri & mengeksekusinya (hingga 2x percobaan self-healing)
-    for percobaan in range(1, 3):
-        update_crew(state, "bimo", "Working", f"Robot menulis skrip render .py (Percobaan {percobaan}/2)...")
-        kode_robot = bimo_robot_tulis_kode_render(
-            data_naskah, temp_timeline, temp_audio, out_mp4, width, height, fps, total_dur, error_terakhir
-        )
+    for percobaan in range(1, 4):
+        update_crew(state, "bimo", "Working", f"Bimo menulis seluruh kode animasi dari nol ({percobaan}/3)...")
 
-        if not kode_robot:
-            error_terakhir = "Gemini mengembalikan kode kosong."
+        bagian_fix = ""
+        if catatan_error:
+            bagian_fix = f"""
+YOUR PREVIOUS SCRIPT FAILED WITH THIS ERROR:
+{catatan_error}
+Fix the bug completely and make sure the script runs cleanly to completion.
+"""
+
+        perintah_ke_bimo = f"""
+You are BIMO, an autonomous creative coder and 2D motion-graphics director for the YouTube channel "{CHANNEL_NAME}".
+Your boss gave you full creative and engineering control to write a COMPLETE, standalone Python 3 script from scratch that generates and renders a visually rich, gripping 2D animated video where the scene changes EVERY ~5 SECONDS ({len(timeline)} distinct scenes).
+
+MANDATORY FILE PATHS & SPECS (Hardcode these exact values in your Python script):
+- TIMELINE_PATH = {json.dumps(temp_timeline)}
+- AUDIO_PATH = {json.dumps(temp_audio)}
+- OUTPUT_MP4 = {json.dumps(out_mp4)}
+- FFMPEG_BIN = {json.dumps(ffmpeg_bin)}
+- WIDTH = {width}
+- HEIGHT = {height}
+- FPS = {fps}
+- TOTAL_DUR = {total_dur:.3f}
+
+EPISODE BRIEF FROM NANA:
+- Topic: {json.dumps(data_naskah.get("topic", ""))}
+- Visual Theme & Palette: {json.dumps(data_naskah.get("visual_theme", "Cinematic Midnight & Gold Editorial Motion Graphics"))}
+- Segments & Scene Directions (each ~5 seconds):
+{json.dumps(timeline, indent=2)}
+{bagian_fix}
+
+CREATIVE & TECHNICAL MANDATE FOR YOUR CODE:
+1. You design and write the ENTIRE visual & animation engine yourself (generating a self-contained HTML5 Canvas 2D + CSS file, stepping frame-by-frame via `playwright.async_api.async_playwright` headless Chromium calling `window.renderAtTime(t)`, and piping raw PNG screenshots into `FFMPEG_BIN` mixed with `AUDIO_PATH` + subtle ambient brown-noise rain `anoisesrc=color=brown:amplitude=0.02`).
+2. MAKE THE VISUALS TRULY CINEMATIC & NEVER BORING (Scene changes every ~5 seconds):
+   - Every 5-second segment (`seg.index`) MUST render a distinct visual composition matching `seg.scene_direction`—draw rich layered backgrounds (stars, cityscapes, horizons, grids, atmospheric glows), articulated animated human silhouettes or expressive geometric metaphors (clockwork gears, neural webs, hourglasses, staircases, rain streaks, waves, compasses, orbiting rings, light beams), and floating depth particles.
+   - Apply smooth per-scene camera motion (zoom in, zoom out, pan left/right) and crisp scene transition flashes/fades every time `seg.index` changes (~every 5 seconds).
+   - Render modern editorial HUD typography: top segmented story-style progress bars (one bar per 5-second scene), "{CHANNEL_NAME}" badge, uppercase analytical tag (`seg.tag`), and word-by-word animated kinetic headline (`seg.headline`) in the safe zone (`{"bottom: 290px" if mode_shorts else "bottom: 110px"}`).
+3. CRITICAL PYTHON ENGINEERING RULES (Zero Syntax Errors):
+   - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JavaScript templates because curly braces `{{}}` will cause SyntaxError. Always use normal triple-quoted strings `'''...'''` with `.replace("__TOKEN__", ...)` instead!
+   - Do NOT load any external URLs, external fonts, or external images (100% procedural Canvas 2D + CSS).
+   - Properly close `proc.stdin.close()` and `proc.wait()` after the Playwright screenshot loop, and ensure `FFMPEG_BIN` outputs H.264 `yuv420p` + AAC audio to `OUTPUT_MP4`.
+   - Output ONLY raw executable Python code. NO markdown code fences (```python), NO commentary.
+"""
+        kode_bimo = panggil_gemini_code(perintah_ke_bimo, timeout_sec=120)
+        if not kode_bimo or len(kode_bimo) < 500:
+            catatan_error = "Generated code was empty or too short."
             continue
 
-        with open(robot_script_path, "w", encoding="utf-8") as f:
-            f.write(kode_robot)
+        with open(bimo_script_path, "w", encoding="utf-8") as f:
+            f.write(kode_bimo)
 
-        tambah_log(state, f"Robot Bimo menulis skrip '{os.path.basename(robot_script_path)}' ({len(kode_robot.splitlines())} baris) & mulai mengeksekusi...")
-        update_crew(state, "bimo", "Working", f"Robot menjalankan kode buatannya ({label_mode})...")
+        tambah_log(state, f"Bimo menulis kodingan sendiri '{os.path.basename(bimo_script_path)}' ({len(kode_bimo.splitlines())} baris) & mulai merender...")
+        update_crew(state, "bimo", "Working", f"Bimo mengeksekusi kodingannya ({len(timeline)} adegan)...")
 
-        hasil_run = subprocess.run(
-            [sys.executable, robot_script_path],
+        hasil = subprocess.run(
+            [sys.executable, bimo_script_path],
             capture_output=True,
             text=True,
             timeout=900
         )
 
-        if hasil_run.returncode == 0 and os.path.exists(out_mp4) and os.path.getsize(out_mp4) > 25000:
-            berhasil = True
-            tambah_log(state, f"SUKSES SELF-CODING: Skrip buatan Robot Bimo merender video {total_dur:.1f}s tanpa error!")
+        if hasil.returncode == 0 and os.path.exists(out_mp4) and os.path.getsize(out_mp4) > 35000:
+            sukses = True
+            tambah_log(state, f"BERHASIL! Bimo selesai merender video {total_dur:.1f}s ({len(timeline)} adegan berganti tiap ~5 detik) dari kodenya sendiri.")
             break
         else:
-            error_terakhir = (hasil_run.stderr or hasil_run.stdout or "Unknown execution error")[-1200:]
-            tambah_log(state, f"Percobaan {percobaan} mendeteksi error, Robot melakukan self-healing...")
+            catatan_error = (hasil.stderr or hasil.stdout or "Unknown execution error")[-1500:]
+            tambah_log(state, f"Percobaan Bimo {percobaan}/3 menemui error, memerintahkan Bimo memperbaiki kodenya...")
             if os.path.exists(out_mp4):
                 try:
                     os.remove(out_mp4)
                 except Exception:
                     pass
 
-    # Jika setelah 2x percobaan kode AI masih gagal, robot menulis & menjalankan skrip cadangan
-    if not berhasil:
-        tambah_log(state, "Robot Bimo beralih ke skrip cadangan terverifikasi...")
-        kode_cadangan = _fallback_script_template(temp_timeline, temp_audio, out_mp4, width, height, fps, total_dur)
-        with open(robot_script_path, "w", encoding="utf-8") as f:
-            f.write(kode_cadangan)
-        subprocess.run([sys.executable, robot_script_path], check=True, timeout=900)
-
-    # Bersihkan file temp audio & timeline
-    for tmp in (temp_audio, temp_timeline, temp_timeline + ".html"):
+    for tmp in (temp_audio, temp_timeline):
         if os.path.exists(tmp):
             try:
                 os.remove(tmp)
             except Exception:
                 pass
 
-    if not os.path.exists(out_mp4) or os.path.getsize(out_mp4) < 25000:
-        return None
+    if not sukses:
+        raise RuntimeError(f"Bimo gagal menyelesaikan render setelah 3 kali perbaikan kode. Error terakhir: {catatan_error[:300]}")
 
-    update_crew(state, "bimo", "Standby", "Video hasil kode robot siap upload!")
+    update_crew(state, "bimo", "Standby", "Video hasil coding Bimo siap upload!")
     return out_mp4
 
 
-def dina_upload_youtube_us(youtube, file_path, data_naskah, mode_shorts, state):
-    """Dina mengunggah video ke YouTube pasar Amerika (en-US)."""
-    update_crew(state, "dina", "Working", "Mengunggah video ke pasar Amerika (en-US)...")
+def dina_upload_youtube_us(youtube, file_path, data_naskah, state):
+    """Dina mengunggah hasil karya Bimo ke channel Yak Bayak."""
+    update_crew(state, "dina", "Working", f"Mengunggah video ke {CHANNEL_NAME}...")
     body = {
         "snippet": {
             "title": data_naskah["youtube_title"][:95],
             "description": data_naskah["youtube_description"],
-            "tags": data_naskah.get("tags", ["psychology", "selfimprovement", "motivation"]),
+            "tags": data_naskah.get("tags", ["yakbayak", "psychology", "selfimprovement", "mindset"]),
             "categoryId": "27",
             "defaultLanguage": "en-US",
             "defaultAudioLanguage": "en-US"
@@ -549,13 +418,13 @@ def dina_upload_youtube_us(youtube, file_path, data_naskah, mode_shorts, state):
         "youtube_title": data_naskah["youtube_title"],
         "youtube_url": yt_url
     }
-    update_crew(state, "dina", "Standby", "Publikasi US sukses!")
+    update_crew(state, "dina", "Standby", f"Publikasi {CHANNEL_NAME} sukses!")
     return vid_id, yt_url
 
 
 def moderasi_dan_balas_komentar(youtube, state):
-    """Indah Lantai 2: Hapus spam & balas komentar penonton Amerika dalam bahasa Inggris."""
-    update_crew(state, "indah", "Working", "Memindai komentar US & menyapu spam...")
+    """Indah Lantai 2: Hapus spam & balas komentar penonton Yak Bayak."""
+    update_crew(state, "indah", "Working", f"Memindai komentar {CHANNEL_NAME} & menyapu spam...")
     try:
         ch_res = youtube.channels().list(part="id", mine=True).execute()
         items = ch_res.get("items", [])
@@ -601,13 +470,18 @@ def moderasi_dan_balas_komentar(youtube, state):
 
             if not sudah_dibalas and komentar_dibalas < 5:
                 prompt = (
-                    "You are the thoughtful, warm community manager for an American psychology & self-improvement YouTube channel. "
-                    "Reply to the viewer's comment below in natural, empathetic US English (max 20 words, no hashtags, no links):\n"
+                    f"You are the thoughtful community manager for the American psychology YouTube channel '{CHANNEL_NAME}'. "
+                    "Reply to this viewer's comment in warm, natural US English (max 20 words, no hashtags, no links):\n"
                     f"Viewer comment: \"{teks_asli}\""
                 )
-                balasan = panggil_gemini(prompt)
+                try:
+                    url = f"[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=){GEMINI_API_KEY}"
+                    r = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=25)
+                    balasan = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip() if r.ok else ""
+                except Exception:
+                    balasan = ""
                 if not balasan:
-                    balasan = "Thank you for sharing this. Taking even ten quiet minutes for yourself makes a real difference."
+                    balasan = "Thank you for sharing this perspective. Small moments of awareness change everything."
                 try:
                     youtube.comments().insert(
                         part="snippet",
@@ -625,10 +499,10 @@ def moderasi_dan_balas_komentar(youtube, state):
 
         state["deleted_judol_count"] = state.get("deleted_judol_count", 0) + spam_terhapus
         if spam_terhapus > 0 or komentar_dibalas > 0:
-            tambah_log(state, f"Indah (Lt.2): Menghapus {spam_terhapus} spam & membalas {komentar_dibalas} komentar US.")
-            update_crew(state, "indah", "Working", f"Sapu {spam_terhapus} spam • Balas {komentar_dibalas} komen US")
+            tambah_log(state, f"Indah ({CHANNEL_NAME}): Menghapus {spam_terhapus} spam & membalas {komentar_dibalas} komentar.")
+            update_crew(state, "indah", "Working", f"Sapu {spam_terhapus} spam • Balas {komentar_dibalas} komen")
         else:
-            update_crew(state, "indah", "Working", "Siaga 23 jam • Komentar US bersih")
+            update_crew(state, "indah", "Working", f"Siaga 23 jam • Komentar {CHANNEL_NAME} bersih")
     except Exception as e:
         print(f"[Moderasi Lt.2 Error] {e}")
 
@@ -642,11 +516,11 @@ def main():
         state = {}
 
     default_crew = {
-        "nana": {"name": "Nana", "role": "US Psychology & Storyboard Lead", "division": "Riset & Art Direction (90s & Long)", "status": "Standby", "bubble": "Siap meriset topik psikologi US"},
-        "bimo": {"name": "Bimo", "role": "Autonomous Self-Coding Robot", "division": "Menulis Skrip .py & Render Animasi", "status": "Standby", "bubble": "Siap menulis kode render sendiri"},
-        "dina": {"name": "Dina", "role": "US YouTube & Shorts Publisher", "division": "SEO Bahasa Inggris & Publikasi", "status": "Standby", "bubble": "Siap upload ke pasar Amerika"},
-        "indah": {"name": "Indah", "role": "23H US Community & Anti-Spam", "division": "Hapus Spam & Balas Komen Inggris", "status": "Working", "bubble": "Siaga 23 jam jaga komentar US"},
-        "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Pengawasan Produksi Otonom", "status": "Monitoring", "bubble": "Mengawasi Robot Self-Coding Lt. 2"}
+        "nana": {"name": "Nana", "role": f"{CHANNEL_NAME} Creative Lead", "division": "Riset Topik Unik & Konsep 5s-Cut", "status": "Standby", "bubble": "Siap meriset ide segar"},
+        "bimo": {"name": "Bimo", "role": "Autonomous Creative Coder", "division": "Menulis Kodingan Animasi & Render", "status": "Standby", "bubble": "Menunggu perintah untuk mulai coding"},
+        "dina": {"name": "Dina", "role": f"{CHANNEL_NAME} Publisher", "division": "SEO Bahasa Inggris & Publikasi", "status": "Standby", "bubble": f"Siap upload ke {CHANNEL_NAME}"},
+        "indah": {"name": "Indah", "role": "23H Community & Anti-Spam", "division": "Hapus Spam & Balas Komen Inggris", "status": "Working", "bubble": f"Siaga 23 jam jaga {CHANNEL_NAME}"},
+        "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Mandor Perintah Produksi Otonom", "status": "Monitoring", "bubble": f"Mengawasi Robot {CHANNEL_NAME}"}
     }
     if "crew" not in state or not isinstance(state["crew"], dict):
         state["crew"] = default_crew
@@ -660,6 +534,7 @@ def main():
     state.setdefault("watchlist", [])
     state.setdefault("latest_seo", {})
     state.setdefault("logs", [])
+    state["channel_name"] = CHANNEL_NAME
     state["made_for_kids"] = MADE_FOR_KIDS
 
     # Istirahat sistem pukul 05:00 - 06:00 WIB
@@ -683,10 +558,8 @@ def main():
 
     youtube = get_youtube_service()
 
-    # 1. Indah memoderasi spam & membalas komentar penonton US
     moderasi_dan_balas_komentar(youtube, state)
 
-    # 2. Cek kuota harian Lantai 2 (1 Shorts 90s + 1 YouTube Long 3.5m)
     target_mode = None
     if quota.get("shorts_count", 0) < 1:
         target_mode = "shorts"
@@ -696,7 +569,7 @@ def main():
     if target_mode is None:
         state["active_work"] = 0
         state["need_backup_link"] = False
-        update_crew(state, "bos_jem", "Monitoring", "Kuota US (1 Long + 1 Shorts) tuntas!")
+        update_crew(state, "bos_jem", "Monitoring", f"Kuota {CHANNEL_NAME} (1 Long + 1 Shorts) tuntas!")
         state["last_updated"] = str_wib()
         simpan_json(STATUS_FILE, state)
         return
@@ -704,41 +577,40 @@ def main():
     state["active_work"] = 1
     is_shorts = (target_mode == "shorts")
     label_mode = "Shorts 90s (9:16)" if is_shorts else "YouTube Long 3.5m (16:9)"
-    tambah_log(state, f"Memulai shift Robot Self-Coding Lantai 2 ({label_mode})...")
+    tambah_log(state, f"Bos Jem memerintahkan Nana & Bimo memproduksi {label_mode} baru...")
 
     try:
-        data_naskah = nana_riset_dan_naskah_us(is_shorts, riwayat_topik, state)
-        file_video = bimo_eksekusi_robot_self_coding(data_naskah, is_shorts, state)
+        data_naskah = perintahkan_nana_buat_konsep(is_shorts, riwayat_topik, state)
+        file_video = perintahkan_bimo_kerjakan_semua(data_naskah, is_shorts, state)
 
-        if not file_video:
-            tambah_log(state, "Robot Bimo gagal menghasilkan file video.")
+        vid_id, yt_url = dina_upload_youtube_us(youtube, file_video, data_naskah, state)
+        uploaded_ids.add(vid_id)
+        riwayat_topik.add(data_naskah["topic"])
+        simpan_json(HISTORY_FILE, {
+            "uploaded_ids": list(uploaded_ids)[-300:],
+            "topics": list(riwayat_topik)[-200:]
+        })
+
+        if is_shorts:
+            quota["shorts_count"] = quota.get("shorts_count", 0) + 1
         else:
-            vid_id, yt_url = dina_upload_youtube_us(youtube, file_video, data_naskah, is_shorts, state)
-            uploaded_ids.add(vid_id)
-            riwayat_topik.add(data_naskah["topic"])
-            simpan_json(HISTORY_FILE, {
-                "uploaded_ids": list(uploaded_ids)[-300:],
-                "topics": list(riwayat_topik)[-200:]
-            })
+            quota["long_count"] = quota.get("long_count", 0) + 1
 
-            if is_shorts:
-                quota["shorts_count"] = quota.get("shorts_count", 0) + 1
-            else:
-                quota["long_count"] = quota.get("long_count", 0) + 1
+        tambah_log(state, f"SUKSES TAYANG [{CHANNEL_NAME}]: {data_naskah['youtube_title']} ({yt_url})")
+        kirim_telegram(
+            f"🤖🇺🇸 <b>[{CHANNEL_NAME.upper()} — KARYA CODING BIMO TAYANG]</b>\n"
+            f"• Format: {label_mode}\n"
+            f"• Judul: {data_naskah['youtube_title']}\n"
+            f"• Tema Visual: {data_naskah.get('visual_theme', '-')}\n"
+            f"• Ritme: {len(data_naskah['segments'])} adegan (~5 detik/scene)\n"
+            f"• Link: {yt_url}\n"
+            f"• Kuota Hari Ini: Long {quota['long_count']}/1 • Shorts {quota['shorts_count']}/1"
+        )
 
-            tambah_log(state, f"SUKSES TAYANG US: {data_naskah['youtube_title']} ({yt_url})")
-            kirim_telegram(
-                f"🤖🇺🇸 <b>[LANTAI 2 — ROBOT SELF-CODING VIDEO TAYANG]</b>\n"
-                f"• Format: {label_mode}\n"
-                f"• Judul: {data_naskah['youtube_title']}\n"
-                f"• Link: {yt_url}\n"
-                f"• Kuota Hari Ini: Long {quota['long_count']}/1 • Shorts {quota['shorts_count']}/1"
-            )
-
-            if os.path.exists(file_video):
-                os.remove(file_video)
+        if os.path.exists(file_video):
+            os.remove(file_video)
     except Exception as e:
-        tambah_log(state, f"Kendala produksi Robot Lantai 2: {e}")
+        tambah_log(state, f"Kendala produksi Bimo [{CHANNEL_NAME}]: {e}")
 
     state["active_work"] = 0
     state["last_updated"] = str_wib()
