@@ -44,7 +44,11 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add status_kids.json riwayat_kids.json studio_3d/storyboards/ studio_3d/generated_jobs/
+          for target in status_kids.json riwayat_kids.json studio_3d/storyboards studio_3d/generated_jobs; do
+            if [ -e "$target" ]; then
+              git add "$target"
+            fi
+          done
           if ! git diff --staged --quiet; then
             git commit -m "Update Lantai 2 Robot Self-Coding status & scripts [skip ci]"
             git pull --rebase --autostash origin main || (git rebase --abort && git pull -X ours --no-edit origin main)
