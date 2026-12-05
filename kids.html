@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Zona Nganggur — Lantai 2: Zona Anak & Keluarga Studio</title>
+  <title>Zona Nganggur — Lantai 2: US Motivation 3D Studio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #0f1318; color: #e2e8f0; overflow: hidden; display: flex; flex-direction: column; height: 100vh; width: 100vw; }
@@ -14,7 +14,7 @@
     }
     .badges { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
     .badges::-webkit-scrollbar { display: none; }
-    .brand-title { font-size: 12px; white-space: nowrap; margin-right: 4px; color: #fbbf24; }
+    .brand-title { font-size: 12px; white-space: nowrap; margin-right: 4px; color: #38bdf8; }
     .badge { background: #21262d; border: 1px solid #30363d; padding: 3px 8px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
     .badge.green { border-color: #2ea043; color: #3fb950; background: rgba(46, 160, 67, 0.12); }
     .badge.closed { border-color: #da3633; color: #f85149; background: rgba(218, 54, 51, 0.12); }
@@ -45,7 +45,7 @@
     .bubble {
       background: rgba(255, 255, 255, 0.95); color: #0f172a; padding: 3px 8px; border-radius: 6px;
       font-size: 10px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.45);
-      max-width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      max-width: 185px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       display: none; border: 1px solid #cbd5e1;
     }
     .bubble::after {
@@ -106,23 +106,17 @@
       padding: 6px 9px; border-radius: 6px; font-size: 11px; outline: none; min-width: 0;
     }
     .backup-input:focus { border-color: #38bdf8; }
-    .backup-textarea {
-      width: 100%; margin-top: 6px; background: #0d1117; border: 1px solid #30363d; color: #f8fafc;
-      padding: 6px 9px; border-radius: 6px; font-size: 11px; outline: none; resize: vertical; min-height: 46px;
-    }
-    .backup-textarea:focus { border-color: #38bdf8; }
-    .upload-status-msg { font-size: 10.5px; margin-top: 5px; color: #38bdf8; min-height: 14px; line-height: 1.35; }
-    .backup-queue-list { margin-top: 6px; font-size: 11px; color: #94a3b8; max-height: 75px; overflow-y: auto; }
-    .backup-q-item { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px dashed #2d333b; gap: 6px; }
+    .backup-queue-list { margin-top: 6px; font-size: 11px; color: #94a3b8; max-height: 95px; overflow-y: auto; }
+    .backup-q-item { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #2d333b; gap: 6px; }
     .backup-q-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #38bdf8; }
 
-    .watchlist-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 75px; max-height: 135px; overflow-y: auto; }
+    .watchlist-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 68px; max-height: 120px; overflow-y: auto; }
     .watch-item { padding: 5px 0; border-bottom: 1px solid #21262d; }
     .watch-item:last-child { border-bottom: none; }
     .watch-item a { color: #58a6ff; text-decoration: none; font-weight: 600; }
     .watch-meta { color: #8b949e; font-size: 10px; margin-top: 2px; }
 
-    .log-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 120px; max-height: 165px; overflow-y: auto; color: #c9d1d9; line-height: 1.45; }
+    .log-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 130px; max-height: 185px; overflow-y: auto; color: #c9d1d9; line-height: 1.45; }
     .log-box div { margin-bottom: 5px; border-bottom: 1px solid #161b22; padding-bottom: 4px; }
     .log-box div:first-child { color: #3fb950; font-weight: 600; }
 
@@ -138,11 +132,11 @@
 
   <div class="topbar">
     <div class="badges">
-      <span class="brand-title">🌟 <strong>LT. 2 — ZONA ANAK & KLIP BLOK</strong></span>
+      <span class="brand-title">🇺🇸 <strong>LT. 2 — US MOTIVATION 3D STUDIO</strong></span>
       <a href="./index.html" class="floor-switch-btn" title="Turun ke Gedung Lantai 1: Drama AI">🔽 Turun ke Lt. 1 (Drama AI)</a>
       <span class="badge green" id="crew-active">SHIFT 23 JAM</span>
-      <span class="badge" id="quota-badge">🎯 Panjang 0/1 • Shorts 0/1</span>
-      <span class="badge judol" id="judol-badge">🛡️ Judol Lt.2: 0</span>
+      <span class="badge" id="quota-badge">🎯 Long 0/1 • Shorts 0/1</span>
+      <span class="badge judol" id="judol-badge">🛡️ Spam US: 0</span>
       <span class="badge" id="realtime-clock">🕒 WIB...</span>
       <span class="badge weather" id="weather-badge">🌤️ Pontianak: 31°C</span>
     </div>
@@ -170,7 +164,7 @@
 
       <div class="command-box">
         <div class="cloud-info">
-          🌟 <strong>Lantai 2 (Multi-Platform Klip Dunia Blok): Upload Lagu ➔ Nana (Storyboard) ➔ Bimo (3D Blok) ➔ Dina (YouTube & Medsos) ➔ Indah</strong>
+          🇺🇸 <strong>Lantai 2 (Pasar Amerika): Nana (Riset & Naskah US) ➔ Bimo (Three.js + TTS en-US) ➔ Dina (Upload Long & Shorts) ➔ Indah (Komen Inggris)</strong>
         </div>
         <div class="command-actions">
           <button onclick="mulaiKerja()">🚀 Shift Lt. 2</button>
@@ -179,52 +173,29 @@
     </div>
 
     <div class="right-panel">
-      <div class="panel-title">Tim Lantai 2 — Klip Blok & Moderasi</div>
+      <div class="panel-title">Tim Lantai 2 — US Psychology & Three.js</div>
       <div id="crew-list"></div>
 
       <div class="panel-title">
-        <span>🎵 Upload Lagu Klip Lantai 2</span>
+        <span>🇺🇸 Antrean Topik Motivasi US (Opsional)</span>
         <span style="cursor:pointer; color:#38bdf8; font-size:10px;" onclick="aturTokenGitHub()">🔑 Token GH</span>
-      </div>
-      <div class="backup-box" id="song-upload-box">
-        <div style="font-size:11px; color:#94a3b8;">
-          Unggah file lagu (`.mp3`/`.wav`, 3+ menit) agar tim AI Lantai 2 menyusun klip petualangan dunia blok & paket medsos.
-        </div>
-        <div class="backup-row">
-          <input type="file" id="song-file-input" accept=".mp3,.wav,.m4a,.ogg,audio/*" class="backup-input" />
-          <button style="padding:6px 10px; font-size:11px; background:#238636;" id="btn-upload-song" onclick="uploadLaguKeLantai2()">⬆️ Kirim Lagu</button>
-        </div>
-        <input type="text" id="song-title-input" class="backup-input" style="width:100%; margin-top:6px;" placeholder="Judul lagu (opsional, otomatis dari nama file)..." />
-        <textarea id="song-lyrics-input" class="backup-textarea" placeholder="Tempel lirik lagu per bait di sini (opsional)..."></textarea>
-        <div class="upload-status-msg" id="song-upload-status">Siap menerima file lagu baru.</div>
-        <div class="upload-status-msg" id="song-storyboard-summary" style="color:#a5f3fc; margin-top:4px;">
-          Storyboard Nana: Menunggu lagu baru di Lantai 2.
-        </div>
-        <div class="upload-status-msg" id="song-medsos-summary" style="color:#86efac; margin-top:2px;">
-          Paket Medsos Dina: Menunggu render klip hook.
-        </div>
-        <div class="backup-queue-list" id="song-queue-list">Memuat antrean lagu...</div>
-      </div>
-
-      <div class="panel-title">
-        <span>🆘 Antrean Link Konten Ramah Anak</span>
       </div>
       <div class="backup-box" id="backup-box">
         <div id="backup-hint" style="font-size:11px; color:#94a3b8;">
-          Dipakai otomatis oleh Bimo jika pencarian konten ramah anak utama terkendala.
+          Nana otomatis meriset topik psikologi US setiap hari. Isi kolom ini jika ingin memberi topik khusus ke tim:
         </div>
         <div class="backup-row">
-          <input type="url" id="backup-url-input" class="backup-input" placeholder="Tempel link video YouTube ramah anak..." />
-          <button style="padding:6px 10px; font-size:11px; background:#0284c7;" onclick="tambahLinkCadangan()">+ Antre</button>
+          <input type="text" id="backup-url-input" class="backup-input" placeholder="Contoh: Why You Feel Lonely Even Around Friends..." />
+          <button style="padding:6px 10px; font-size:11px; background:#238636;" onclick="tambahTopikUS()">+ Antre</button>
         </div>
-        <div class="backup-queue-list" id="backup-queue-list">Memuat antrean...</div>
+        <div class="backup-queue-list" id="backup-queue-list">Memuat antrean topik...</div>
       </div>
 
-      <div class="panel-title">Top Konten Ramah Anak Viral (Hasil Nana)</div>
-      <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu laporan riset konten Lantai 2.</div></div>
+      <div class="panel-title">Topik Psikologi US Aktif (Hasil Nana)</div>
+      <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu laporan riset topik US Lantai 2.</div></div>
 
       <div class="panel-title">
-        <span>Live Production & Comment Log (Lt. 2)</span>
+        <span>Live Production & US Comment Log (Lt. 2)</span>
         <span style="font-size:10px; color:#3fb950;">● AUTO-REFRESH 3S</span>
       </div>
       <div class="log-box" id="activity-log"></div>
@@ -238,29 +209,17 @@
     const GH_OWNER = 'webcode-collab';
     const GH_REPO = 'zona-nganggur';
     const GH_QUEUE_PATH = 'antrean_kids.json';
-    const GH_SONG_QUEUE_PATH = 'lagu_masuk_lt2.json';
-    const GH_SONG_INBOX_DIR = 'studio_3d/inbox_lagu';
 
     function aturTokenGitHub() {
       const lama = localStorage.getItem('gh_pat_zona') || '';
       const baru = prompt(
-        'Masukkan GitHub Personal Access Token (izin Contents: Read & Write) agar browser bisa mengunggah lagu & antrean:',
+        'Masukkan GitHub Personal Access Token (izin Contents: Read & Write) agar browser bisa menambahkan topik ke antrean:',
         lama
       );
       if (baru !== null) {
         localStorage.setItem('gh_pat_zona', baru.trim());
         alert('Token GitHub tersimpan di browser ini!');
       }
-    }
-
-    function arrayBufferToBase64(buffer) {
-      let binary = '';
-      const bytes = new Uint8Array(buffer);
-      const chunkSize = 0x8000;
-      for (let i = 0; i < bytes.length; i += chunkSize) {
-        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
-      }
-      return btoa(binary);
     }
 
     function utf8ToBase64(str) {
@@ -303,97 +262,6 @@
       return res.ok;
     }
 
-    async function uploadLaguKeLantai2() {
-      const fileInput = document.getElementById('song-file-input');
-      const titleInput = document.getElementById('song-title-input');
-      const lyricsInput = document.getElementById('song-lyrics-input');
-      const statusEl = document.getElementById('song-upload-status');
-      const btnEl = document.getElementById('btn-upload-song');
-
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) {
-        alert('Pilih file lagu (.mp3 atau .wav) terlebih dahulu!');
-        return;
-      }
-
-      btnEl.disabled = true;
-      statusEl.style.color = '#fbbf24';
-      statusEl.innerText = `Mengunggah ${file.name} ke Lantai 2...`;
-
-      try {
-        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const repoSongPath = `${GH_SONG_INBOX_DIR}/${cleanName}`;
-        const existingSong = await ambilFileGitHub(repoSongPath);
-        const buf = await file.arrayBuffer();
-        const b64Audio = arrayBufferToBase64(buf);
-
-        const okAudio = await tulisFileGitHub(
-          repoSongPath,
-          b64Audio,
-          `Upload lagu Lantai 2: ${cleanName}`,
-          existingSong.sha
-        );
-        if (!okAudio) {
-          statusEl.style.color = '#f85149';
-          statusEl.innerText = 'Gagal mengunggah file lagu. Cek Token GitHub (izin Contents: Read & Write).';
-          return;
-        }
-
-        const { json: qJson, sha: qSha } = await ambilFileGitHub(GH_SONG_QUEUE_PATH);
-        const queueData = qJson || { pending: [], processed: [] };
-        const pending = Array.isArray(queueData.pending) ? queueData.pending : [];
-        const judulBersih = titleInput.value.trim() || cleanName.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
-
-        pending.push({
-          filename: cleanName,
-          filepath: repoSongPath,
-          title: judulBersih,
-          lyrics: lyricsInput.value.trim(),
-          platforms: ['youtube', 'shorts', 'tiktok', 'reels'],
-          added_at: new Date().toISOString()
-        });
-        queueData.pending = pending;
-
-        const okQueue = await tulisFileGitHub(
-          GH_SONG_QUEUE_PATH,
-          utf8ToBase64(JSON.stringify(queueData, null, 2)),
-          `Antrekan lagu baru Lantai 2: ${judulBersih}`,
-          qSha
-        );
-
-        if (okQueue) {
-          fileInput.value = '';
-          titleInput.value = '';
-          lyricsInput.value = '';
-          statusEl.style.color = '#3fb950';
-          statusEl.innerText = `Lagu "${judulBersih}" masuk antrean! Tim AI Lantai 2 siap memproses.`;
-          renderAntreanLagu(pending);
-        } else {
-          statusEl.style.color = '#f85149';
-          statusEl.innerText = 'Lagu terunggah, namun antrean lagu gagal diperbarui.';
-        }
-      } catch (err) {
-        statusEl.style.color = '#f85149';
-        statusEl.innerText = `Terjadi kesalahan: ${err.message || err}`;
-      } finally {
-        btnEl.disabled = false;
-      }
-    }
-
-    function renderAntreanLagu(pending) {
-      const box = document.getElementById('song-queue-list');
-      if (!pending || pending.length === 0) {
-        box.innerHTML = '<div style="color:#64748b;">Belum ada lagu baru di antrean Lantai 2.</div>';
-        return;
-      }
-      box.innerHTML = pending.map((item, i) => `
-        <div class="backup-q-item">
-          <span title="${item.title || item.filename}">${i + 1}. 🎵 ${item.title || item.filename}</span>
-          <span style="color:#3fb950; font-size:10px;">ANTRE</span>
-        </div>
-      `).join('');
-    }
-
     async function ambilAntreanDariGitHub() {
       const { json, sha } = await ambilFileGitHub(GH_QUEUE_PATH);
       return { queue: (json && json.queue) || [], sha };
@@ -403,45 +271,51 @@
       return await tulisFileGitHub(
         GH_QUEUE_PATH,
         utf8ToBase64(JSON.stringify({ queue: queueBaru }, null, 2)),
-        'Update antrean link cadangan Lt.2',
+        'Update antrean topik motivasi US Lt.2',
         shaLama
       );
     }
 
-    async function tambahLinkCadangan() {
+    async function tambahTopikUS() {
       const input = document.getElementById('backup-url-input');
-      const url = input.value.trim();
-      if (!url || (!url.includes('youtube.com') && !url.includes('youtu.be') && !url.includes('facebook.com') && !url.includes('fb.watch'))) {
-        alert('Masukkan link YouTube atau Facebook yang valid!');
+      const topik = input.value.trim();
+      if (!topik || topik.length < 5) {
+        alert('Masukkan ide topik motivasi/psikologi minimal 5 karakter!');
         return;
       }
       input.disabled = true;
       try {
         const { queue, sha } = await ambilAntreanDariGitHub();
-        if (!queue.includes(url)) queue.push(url);
+        if (!queue.includes(topik)) queue.push(topik);
         const ok = await simpanAntreanKeGitHub(queue, sha);
-        if (ok) { input.value = ''; renderAntreanLink(queue); }
-        else { alert('Gagal menyimpan ke GitHub. Pastikan Token GitHub memiliki izin Contents: Read & Write.'); }
-      } finally { input.disabled = false; }
+        if (ok) {
+          input.value = '';
+          renderAntreanTopik(queue);
+        } else {
+          alert('Gagal menyimpan ke GitHub. Pastikan Token GitHub memiliki izin Contents: Read & Write.');
+        }
+      } finally {
+        input.disabled = false;
+      }
     }
 
-    async function hapusLinkCadangan(idx) {
+    async function hapusTopikUS(idx) {
       const { queue, sha } = await ambilAntreanDariGitHub();
       queue.splice(idx, 1);
       const ok = await simpanAntreanKeGitHub(queue, sha);
-      if (ok) renderAntreanLink(queue);
+      if (ok) renderAntreanTopik(queue);
     }
 
-    function renderAntreanLink(queue) {
+    function renderAntreanTopik(queue) {
       const box = document.getElementById('backup-queue-list');
       if (!queue || queue.length === 0) {
-        box.innerHTML = '<div style="color:#64748b;">Antrean link cadangan Lantai 2 kosong.</div>';
+        box.innerHTML = '<div style="color:#64748b;">Antrean khusus kosong (Nana meriset topik US otomatis).</div>';
         return;
       }
-      box.innerHTML = queue.map((u, idx) => `
+      box.innerHTML = queue.map((t, idx) => `
         <div class="backup-q-item">
-          <span title="${u}">${idx + 1}. ${u}</span>
-          <button style="background:#da3633; padding:2px 6px; font-size:10px;" onclick="hapusLinkCadangan(${idx})">✕</button>
+          <span title="${t}">${idx + 1}. 🧠 ${t}</span>
+          <button style="background:#da3633; padding:2px 6px; font-size:10px;" onclick="hapusTopikUS(${idx})">✕</button>
         </div>
       `).join('');
     }
@@ -449,12 +323,10 @@
     async function muatAntreanTampilan() {
       try {
         const res = await fetch(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_QUEUE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) { const data = await res.json(); renderAntreanLink(data.queue || []); }
-      } catch (e) {}
-
-      try {
-        const resSong = await fetch(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_SONG_QUEUE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
-        if (resSong.ok) { const sData = await resSong.json(); renderAntreanLagu(sData.pending || []); }
+        if (res.ok) {
+          const data = await res.json();
+          renderAntreanTopik(data.queue || []);
+        }
       } catch (e) {}
     }
 
@@ -528,7 +400,7 @@
       ctx.fillStyle = '#38bdf8'; ctx.fillRect(70, 14, 140, 10);
       ctx.fillStyle = '#22c55e'; ctx.fillRect(70, 34, 170, 12);
       ctx.fillStyle = '#f59e0b'; ctx.fillRect(70, 54, 110, 12);
-      ctx.fillStyle = '#ec4899'; ctx.fillRect(70, 74, 160, 24);
+      ctx.fillStyle = '#a855f7'; ctx.fillRect(70, 74, 160, 24);
       ctx.fillStyle = '#334155'; ctx.fillRect(70, 106, 175, 12);
       return new THREE.CanvasTexture(canvas);
     }
@@ -538,24 +410,24 @@
       canvas.width = 512; canvas.height = 256;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 512, 256);
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('LANTAI 2 — ZONA ANAK & KLIP BLOK', 24, 38);
-      ctx.fillStyle = '#f59e0b'; ctx.fillRect(24, 52, 464, 4);
-      ctx.fillStyle = '#0284c7'; ctx.fillRect(30, 75, 205, 65);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('KLIP DUNIA BLOK 3D', 42, 102);
-      ctx.font = '13px sans-serif'; ctx.fillText('YouTube & Medsos • HD >=720p', 42, 124);
-      ctx.fillStyle = '#ec4899'; ctx.fillRect(260, 75, 220, 65);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('INDAH: ANTI-JUDOL 23J', 275, 102);
-      ctx.font = '13px sans-serif'; ctx.fillText('Hapus Judol & Balas 1-5 Mnt', 275, 124);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 19px sans-serif';
+      ctx.fillText('LANTAI 2 — US MOTIVATION 3D STUDIO', 24, 38);
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(24, 52, 464, 4);
+      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(30, 75, 205, 65);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('THREE.JS + TTS EN-US', 42, 102);
+      ctx.font = '12px sans-serif'; ctx.fillText('1 Shorts (90s) + 1 Long (3.5m)', 42, 124);
+      ctx.fillStyle = '#be123c'; ctx.fillRect(260, 75, 220, 65);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('INDAH: US COMMUNITY 23J', 272, 102);
+      ctx.font = '12px sans-serif'; ctx.fillText('Anti-Spam & Balas Komen US', 272, 124);
       ctx.fillStyle = '#10b981'; ctx.fillRect(30, 160, 130, 65);
       ctx.fillStyle = '#3b82f6'; ctx.fillRect(185, 160, 130, 65);
       ctx.fillStyle = '#8b5cf6'; ctx.fillRect(340, 160, 140, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('Nana: Storyboard', 38, 198);
-      ctx.fillText('Bimo: Render Blok', 193, 198);
-      ctx.fillText('Dina: Multi-Medsos', 348, 198);
+      ctx.fillText('Nana: US Script', 38, 198);
+      ctx.fillText('Bimo: 3D Render', 193, 198);
+      ctx.fillText('Dina: US Upload', 352, 198);
       return new THREE.CanvasTexture(canvas);
     }
 
@@ -872,11 +744,11 @@
     };
 
     const obrolanSantaiBank = {
-      nana_bimo: [["💬 Bim, storyboard lagu dunia blok ini seru banget!", "💬 Siap Na, langsung kurender dunia blok luasnya!"]],
-      bimo_nana: [["💬 Na, perpindahan zona blok di klip tadi mulus!", "💬 Mantap, siap lanjut ke meja Dina buat medsos!"]],
-      dina_indah: [["💬 Ndah, komen di video klip anak baru rame gak?", "💬 Rame & positif Din! Spam judol langsung kuhapus ✨"]],
-      indah_dina: [["💬 Din, penonton pada suka klip Rimba & Kiko nih", "💬 Alhamdulillah, sudah kupin komentar ramah terbaiknya Ndah!"]],
-      bos_jem_bimo: [["💬 Gimana progres klip lagu Lantai 2?", "💬 Aman Bos, lagu masuk langsung digarap tim!"]]
+      nana_bimo: [["💬 Bim, naskah psikologi US 90 detik ini hook-nya kuat banget!", "💬 Siap Na, langsung kurender Three.js + suara Andrew US!"]],
+      bimo_nana: [["💬 Na, pencahayaan sinematik Three.js-nya udah mulus!", "💬 Mantap, siap lanjut ke meja Dina buat upload pasar US!"]],
+      dina_indah: [["💬 Ndah, penonton Amerika udah mulai komen di video terbaru?", "💬 Udah Din! Komen positif langsung kubalas bahasa Inggris ✨"]],
+      indah_dina: [["💬 Din, video Mental Battery tadi banyak yang relate di US", "💬 Mantap, terus jaga engagement penontonnya ya Ndah!"]],
+      bos_jem_bimo: [["💬 Gimana progres video US Long & Shorts hari ini?", "💬 Aman Bos, Three.js + TTS en-US jalan lancar!"]]
     };
 
     const obstacleBoxes = [
@@ -1092,9 +964,9 @@
       const ag = agents3D[id];
       if (!ag) return;
       if (id === 'nana' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_BIMO'); ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar storyboard ke Bimo...';
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_BIMO'); ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar naskah US ke Bimo...';
       } else if (id === 'bimo' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_DINA'); ag.folderProp.visible = true; ag.localBubble = '🎬 Mengoper klip blok ke Dina...';
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_DINA'); ag.folderProp.visible = true; ag.localBubble = '🎬 Mengoper video Three.js ke Dina...';
       } else if (statusBaru === 'Working' && id !== 'indah' && ag.mode !== 'AT_DESK' && ag.mode !== 'BREAK_BACK') {
         const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
         ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Kembali ke meja kerja...';
@@ -1168,11 +1040,11 @@
 
         if (globalProjectBusy && id !== 'indah' && (ag.mode === 'BREAK_GO' || ag.mode === 'BREAK_STAY')) {
           const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
-          ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Shift Lantai 2 aktif! Kembali...';
+          ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Shift US Lantai 2 aktif! Kembali...';
         }
 
         if (id === 'bos_jem' && globalProjectBusy && ag.mode === 'AT_DESK' && Math.sin(t * 0.25) > 0.94) {
-          ag.mode = 'SUPERVISE'; buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Mengawasi klip blok Lantai 2...';
+          ag.mode = 'SUPERVISE'; buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Mengawasi produksi US Lantai 2...';
         }
 
         const bolehAktivitasLuarMeja = (id === 'indah') || (!globalProjectBusy && ag.serverStatus !== 'Working');
@@ -1191,7 +1063,7 @@
 
               if (ag.breakType === 'CHAT_PEER') {
                 buatRuteAman(ag, null, 'CHAT_PEER');
-                const daftarDialog = obrolanSantaiBank[`${id}_${ag.peerId}`] || [["💬 Gimana progres klip blok hari ini?", "💬 Aman lancar siap tayang!"]];
+                const daftarDialog = obrolanSantaiBank[`${id}_${ag.peerId}`] || [["💬 Gimana progres video US hari ini?", "💬 Aman lancar siap tayang!"]];
                 const dialogTerpilih = daftarDialog[Math.floor(Math.random() * daftarDialog.length)];
                 ag.localBubble = `🚶 Menghampiri ${namaKapital(peerAg.id)}...`;
                 ag.chatPartner = peerAg; ag.pendingChatLine = dialogTerpilih[0]; ag.chatReplyText = dialogTerpilih[1];
@@ -1201,7 +1073,7 @@
               } else if (ag.breakType === 'STRETCH') {
                 buatRuteAman(ag, null, 'STRETCH'); ag.localBubble = '🙆 Peregangan badan...';
               } else if (ag.breakType === 'WHITEBOARD') {
-                buatRuteAman(ag, null, 'WHITEBOARD'); ag.localBubble = '📊 Mengecek SOP Lantai 2...';
+                buatRuteAman(ag, null, 'WHITEBOARD'); ag.localBubble = '📊 Mengecek SOP US Studio...';
               } else if (ag.breakType === 'WATER_SNACK') {
                 buatRuteAman(ag, new THREE.Vector3(5.8, 0, -6.0), 'WATER_SNACK'); ag.localBubble = '💧 Mengambil air minum...';
               } else if (ag.breakType === 'COFFEE') {
@@ -1256,7 +1128,7 @@
             if (ag.breakType === 'COFFEE') { ag.coffeeCup.visible = true; ag.root.rotation.y = Math.PI; ag.localBubble = '☕ Menikmati kopi...'; }
             else if (ag.breakType === 'WATER_SNACK') { ag.bottleProp.visible = true; ag.root.rotation.y = Math.PI; ag.localBubble = '💧 Minum air segar...'; }
             else if (ag.breakType === 'TOILET') { ag.localBubble = '🚻 Di dalam toilet'; }
-            else if (ag.breakType === 'WHITEBOARD') { ag.root.rotation.y = Math.PI; ag.localBubble = '📊 Cek target Lantai 2...'; }
+            else if (ag.breakType === 'WHITEBOARD') { ag.root.rotation.y = Math.PI; ag.localBubble = '📊 Cek target US Studio...'; }
             else if (ag.breakType === 'REPORT_MANAGER') {
               const bos = agents3D['bos_jem'];
               if (bos) {
@@ -1265,7 +1137,7 @@
                 ag.root.rotation.y = Math.atan2(dx, dz);
                 if (bos.mode !== 'AT_DESK') {
                   bos.root.rotation.y = Math.atan2(-dx, -dz);
-                  bos.localBubble = '👍 Bagus, lanjutkan klip blok Lt.2!';
+                  bos.localBubble = '👍 Bagus, lanjutkan produksi US Lt.2!';
                 }
               }
               ag.localBubble = '📂 Laporan Lantai 2 aman Bos!';
@@ -1316,7 +1188,7 @@
         if (el) {
           el.style.left = `${x}px`; el.style.top = `${y}px`;
           const bubbleEl = el.querySelector('.bubble'), dotEl = el.querySelector('.dot');
-          const teks = ag.localBubble || ag.serverBubble || (id === 'indah' ? 'Siaga 23 Jam • Anti-Judol & Balas' : '');
+          const teks = ag.localBubble || ag.serverBubble || (id === 'indah' ? 'Siaga 23 Jam • Anti-Spam & Balas US' : '');
           if (teks) { bubbleEl.style.display = 'block'; bubbleEl.innerText = teks; } else { bubbleEl.style.display = 'none'; }
           if (ag.mode.startsWith('BREAK_')) dotEl.className = 'dot break';
           else if (ag.serverStatus === 'Working' || id === 'indah') dotEl.className = 'dot working';
@@ -1351,53 +1223,18 @@
         const jamWIB = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Pontianak', hour: '2-digit', hour12: false }).format(new Date())) % 24;
         isOfficeOpenNow = (jamWIB !== 5);
 
-        const adaLaguAktif = Boolean(state.active_song_job);
         const kuotaBelumTuntas = state.daily_quota ? ((state.daily_quota.long_count || 0) < 1 || (state.daily_quota.shorts_count || 0) < 1) : true;
-        globalProjectBusy = ((state.active_work === 1) || adaLaguAktif || kuotaBelumTuntas) && isOfficeOpenNow;
-
-        const sbBox = document.getElementById('song-storyboard-summary');
-        if (sbBox) {
-          if (state.latest_storyboard && state.latest_storyboard.title) {
-            const sb = state.latest_storyboard;
-            sbBox.innerText = `🎬 Storyboard "${sb.title}": ${sb.duration_sec}s • ${sb.segment_count} segmen • ${sb.hook_count} hook medsos`;
-          } else if (state.active_song_job) {
-            sbBox.innerText = `🎵 Lagu aktif: ${state.active_song_job.title} — Nana sedang menyiapkan storyboard...`;
-          } else {
-            sbBox.innerText = 'Storyboard Nana: Menunggu lagu baru di Lantai 2.';
-          }
-        }
-
-        const medsosBox = document.getElementById('song-medsos-summary');
-        if (medsosBox) {
-          if (state.latest_medsos_package && state.latest_medsos_package.title) {
-            const mp = state.latest_medsos_package;
-            medsosBox.innerText = `📱 Paket Medsos "${mp.title}": ${mp.hook_count} klip hook siap (YouTube, Shorts, TikTok, Reels)`;
-          } else {
-            medsosBox.innerText = 'Paket Medsos Dina: Menunggu render klip hook.';
-          }
-        }
-
-        const backupBox = document.getElementById('backup-box');
-        const backupHint = document.getElementById('backup-hint');
-        if (state.need_backup_link) {
-          backupBox.classList.add('alert-mode');
-          backupHint.style.color = '#fbbf24';
-          backupHint.innerText = '⚠️ Tim mentok verifikasi! Tempel link video ramah anak YouTube/Facebook di bawah agar Bimo segera unduh:';
-        } else {
-          backupBox.classList.remove('alert-mode');
-          backupHint.style.color = '#94a3b8';
-          backupHint.innerText = 'Dipakai otomatis oleh Bimo jika pencarian konten ramah anak utama terkendala.';
-        }
+        globalProjectBusy = ((state.active_work === 1) || kuotaBelumTuntas) && isOfficeOpenNow;
 
         const badgeEl = document.getElementById('crew-active');
         badgeEl.className = isOfficeOpenNow ? 'badge green' : 'badge closed';
-        badgeEl.innerText = isOfficeOpenNow ? `SHIFT 23 JAM` : `ISTIRAHAT`;
+        badgeEl.innerText = isOfficeOpenNow ? 'SHIFT 23 JAM' : 'ISTIRAHAT';
 
         if (state.daily_quota) {
-          document.getElementById('quota-badge').innerText = `🎯 Panjang ${state.daily_quota.long_count}/1 • Shorts ${state.daily_quota.shorts_count}/1`;
+          document.getElementById('quota-badge').innerText = `🎯 Long ${state.daily_quota.long_count}/1 • Shorts ${state.daily_quota.shorts_count}/1`;
         }
 
-        document.getElementById('judol-badge').innerText = `🛡️ Judol Lt.2: ${state.deleted_judol_count || 0}`;
+        document.getElementById('judol-badge').innerText = `🛡️ Spam US: ${state.deleted_judol_count || 0}`;
         document.getElementById('last-sync-text').innerText = state.last_updated ? `Sync: ${state.last_updated.split(' ')[1] || state.last_updated} WIB` : 'Cloud Aktif';
 
         const crewList = document.getElementById('crew-list');
@@ -1405,11 +1242,11 @@
 
         const crewData = state.crew || {};
         const crewMap = {
-          nana:    crewData.nana    || { name: 'Nana',    role: 'Music & Storyboard Lead', division: 'Storyboard Lagu & Dunia Blok', status: 'Working', bubble: 'Menunggu lagu masuk untuk storyboard' },
-          bimo:    crewData.bimo    || { name: 'Bimo',    role: 'Minecraft World & 3D Renderer', division: 'Render Dunia Blok 3D & Audio', status: 'Working', bubble: 'Siap merender dunia blok luas' },
-          dina:    crewData.dina    || { name: 'Dina',    role: 'Cross-Platform Publisher', division: 'YouTube, Shorts, TikTok & Reels', status: 'Working', bubble: 'Menyiapkan publikasi multi-platform' },
-          indah:   crewData.indah   || { name: 'Indah',   role: '23H Community & Anti-Judol Moderator', division: 'Hapus Judol & Balas Komen (1-5 mnt)', status: 'Working', bubble: 'Siaga 23 jam sapu judol & balas komen' },
-          bos_jem: crewData.bos_jem || { name: 'Bos Jem', role: 'Head of Studio (Lantai 1 & 2)', division: 'Pengawasan Drama AI & Klip Blok', status: 'Monitoring', bubble: 'Mengawasi Lantai 2' }
+          nana:    crewData.nana    || { name: 'Nana',    role: 'US Psychology & Script Lead', division: 'Riset & Naskah US (90s & Long)', status: 'Standby', bubble: 'Siap meriset topik psikologi US' },
+          bimo:    crewData.bimo    || { name: 'Bimo',    role: 'Three.js Cinematic Renderer', division: 'Render 3D Sinematik & TTS en-US', status: 'Standby', bubble: 'Siap merender animasi Three.js' },
+          dina:    crewData.dina    || { name: 'Dina',    role: 'US YouTube & Shorts Publisher', division: 'SEO Bahasa Inggris & Publikasi', status: 'Standby', bubble: 'Siap upload ke pasar Amerika' },
+          indah:   crewData.indah   || { name: 'Indah',   role: '23H US Community & Anti-Spam', division: 'Hapus Spam & Balas Komen Inggris', status: 'Working', bubble: 'Siaga 23 jam jaga komentar US' },
+          bos_jem: crewData.bos_jem || { name: 'Bos Jem', role: 'Head of Studio (Lantai 1 & 2)', division: 'Pengawasan Produksi Global', status: 'Monitoring', bubble: 'Mengawasi Studio US Lantai 2' }
         };
 
         for (const [key, info] of Object.entries(crewMap)) {
@@ -1435,7 +1272,7 @@
           watchBox.innerHTML = state.watchlist.map((v, i) => `
             <div class="watch-item">
               <div>${i + 1}. <a href="${v.url}" target="_blank" rel="noopener">${v.title}</a></div>
-              <div class="watch-meta">🔥 Engagement: ${Number(v.engagement_score).toLocaleString()} • ${v.dub_type || 'Ramah Anak HD'}</div>
+              <div class="watch-meta">🔥 Potensi Pasar US: ${Number(v.engagement_score).toLocaleString()} • ${v.dub_type || 'US English'}</div>
             </div>
           `).join('');
         }
