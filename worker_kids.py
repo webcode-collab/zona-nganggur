@@ -47,6 +47,19 @@ MADE_FOR_KIDS = False
 TARGET_SHORTS_HARIAN = 2
 TARGET_LONG_HARIAN = 1
 
+VISUAL_STYLE_SPECS = {
+    "Minimalist": "Off-white/cream paper (#F8F6F0) background, ultra-clean thin #111111 vector strokes, subtle monochrome pendulums/orbits, and warm amber/yellow (#FACC15) accent highlights on key moments.",
+    "Kinetic Typography": "High-contrast dark (#0B0F19) and electric yellow (#FACC15) editorial canvas where giant bold stacked typography animates with bouncy scale/slide physics alongside scrolling bottom ticker bands.",
+    "Swiss / Editorial": "International Typographic Style poster layout on #F4F4F2 with crisp black & crimson (#E11D48) structural grid lines, top index header 'FIG. 0X | YAK BAYAK', and asymmetrical modernist geometry.",
+    "Infographic / Dataviz": "Dark slate (#0F172A) analytical dashboard with glowing cyan (#38BDF8) & emerald (#22C55E) animated line curves, bar gauges, radar rings, percentage counters, and dashed measurement axes.",
+    "Flat Design": "Clean vibrant vector illustration without outlines, using a cohesive coral, sky-blue, mint, and navy palette with smooth multi-layer parallax geometric landscapes and crisp vector icons.",
+    "Corporate": "Modern executive presentation deck (#FFFFFF + #1E3A8A + #2563EB) featuring clean rounded KPI cards, rising growth arrows, structured milestone badges, and polished business motion graphics.",
+    "2D Character": "Expressive 2D vector character animation with bold #111111 outlines, animated head tilt, blinking eyes, gesturing arms, and dynamic floating thought/metaphor icons around the character.",
+    "Typography Kinetic Collage": "Dynamic mixed-media collage where tilted colored paper/sticker blocks (#FDE047, #FB7185, #38BDF8, #111111) slap onto the canvas around central vector symbols with bold cut-out words.",
+    "UI/UX": "Sleek modern mobile/web app interface mockup with top status bar, animated toggles, progress sliders, floating notification toast cards, and smooth cursor click ripples.",
+    "Memphis / Geometric": "Bold 80s/90s Memphis design with floating squiggles, zig-zags, polka dots, striped circles, and primary color geometric triangles/blocks (#FF3B30, #FFCC00, #007AFF, #111111)."
+}
+
 POLA_SPAM = re.compile(
     r"(slot|gacor|maxwin|zeus|scatter|togel|judi|depo|withdraw|situs\s*resmi|link\s*bio|crypto\s*signals|whatsapp\s*me|telegram\s*me|free\s*money|sugar\s*daddy)",
     re.IGNORECASE
@@ -196,16 +209,31 @@ def panggil_gemini_text(prompt_teks, timeout_sec=30):
     return _request_gemini(payload, timeout_sec=timeout_sec)
 
 
-def perintahkan_nana_buat_konsep(mode_shorts, riwayat_topik, state):
+def pilih_gaya_episode_berikutnya(riwayat_gaya):
+    semua_gaya = list(VISUAL_STYLE_SPECS.keys())
+    gaya_terakhir = set(riwayat_gaya[-6:]) if riwayat_gaya else set()
+    kandidat = [g for g in semua_gaya if g not in gaya_terakhir]
+    if not kandidat:
+        kandidat = [g for g in semua_gaya if not riwayat_gaya or g != riwayat_gaya[-1]]
+    return random.choice(kandidat)
+
+
+def perintahkan_nana_buat_konsep(mode_shorts, riwayat_topik, riwayat_gaya, state):
+    gaya_terpilih = pilih_gaya_episode_berikutnya(riwayat_gaya)
+    deskripsi_gaya = VISUAL_STYLE_SPECS[gaya_terpilih]
+
     label_mode = "Shorts 90s (9:16)" if mode_shorts else "YouTube Long 3.5m (16:9)"
-    update_crew(state, "nana", "Working", f"Mencari topik segar & naskah 5s-cut ({label_mode})...")
+    update_crew(state, "nana", "Working", f"Meriset konsep [{gaya_terpilih}] ({label_mode})...")
 
     jumlah_segmen = 18 if mode_shorts else 36
     seed_acak = f"Session {waktu_wib().strftime('%Y-%m-%d %H:%M:%S')} | Seed #{random.randint(10000, 99999)}"
 
     prompt = f"""
 You are the creative director for the American psychology, human behavior & self-mastery YouTube channel "{CHANNEL_NAME}".
-Invent a COMPLETELY FRESH, deeply intriguing topic and write a fast-paced voiceover script where the visual scene changes EVERY ~5 SECONDS!
+Invent a COMPLETELY FRESH, deeply intriguing topic and write a fast-paced voiceover script where the scene changes EVERY ~5 SECONDS, using ONE UNIFIED VISUAL STYLE across the entire video!
+
+ASSIGNED EPISODE VISUAL STYLE: "{gaya_terpilih}"
+Style Art Direction: {deskripsi_gaya}
 
 Randomizer seed (use this to explore a brand-new angle): {seed_acak}
 STRICT RULE: NEVER repeat or closely resemble ANY of these past topics:
@@ -217,12 +245,13 @@ Requirements:
 - Format: {"YouTube Shorts (90 seconds, 18 scenes)" if mode_shorts else "YouTube Long-Form (3 minutes, 36 scenes)"}
 - Exact number of segments: {jumlah_segmen}
 - Each segment "text" MUST be 11 to 14 words in natural, compelling US English (~4.5 to 5 seconds when spoken).
-- Each segment MUST specify a distinct, vivid 2D animated visual concept in "scene_direction" so the animation changes dramatically every 5 seconds!
+- Every segment's "scene_direction" MUST design a unique visual metaphor/composition specifically tailored to the "{gaya_terpilih}" style so the whole episode feels like a cohesive studio production!
 
 Return ONLY a valid JSON object with these keys:
 {{
   "topic": "Fresh specific topic title",
-  "visual_theme": "Unique color palette & atmospheric art direction for this episode (e.g. 'Deep Cosmic Indigo with Neon Cyan & Gold Geometry' or 'Noir Rainy City with Warm Amber Streetlights')",
+  "episode_style": "{gaya_terpilih}",
+  "visual_theme": "{gaya_terpilih} — {deskripsi_gaya}",
   "youtube_title": "High-CTR US English title (max 80 chars, add #Shorts ONLY if Shorts)",
   "youtube_description": "2 engaging paragraphs in US English for {CHANNEL_NAME} + relevant hashtags",
   "tags": ["yakbayak", "psychology", "selfimprovement", "mindset", "humanbehavior"],
@@ -231,7 +260,7 @@ Return ONLY a valid JSON object with these keys:
       "text": "11-14 words spoken narration...",
       "headline": "3-6 word bold kinetic caption",
       "tag": "2-WORD BADGE",
-      "scene_direction": "Concise 15-word visual direction: background, animated human silhouette/object metaphor, and camera motion"
+      "scene_direction": "Concise 15-word visual composition tailored to {gaya_terpilih} style"
     }}
   ]
 }}
@@ -249,6 +278,9 @@ Return ONLY a valid JSON object with these keys:
     if not data_naskah or not data_naskah.get("segments"):
         raise RuntimeError("Nana gagal membuat konsep baru dari Gemini.")
 
+    data_naskah["episode_style"] = gaya_terpilih
+    data_naskah["visual_theme"] = f"{gaya_terpilih} — {deskripsi_gaya}"
+
     if mode_shorts and "#shorts" not in data_naskah["youtube_title"].lower():
         data_naskah["youtube_title"] = (data_naskah["youtube_title"][:76] + " #Shorts").strip()
 
@@ -256,15 +288,15 @@ Return ONLY a valid JSON object with these keys:
         "title": data_naskah["youtube_title"],
         "url": "https://www.youtube.com/results?search_query=" + requests.utils.quote(f"{CHANNEL_NAME} {data_naskah['topic']}"),
         "engagement_score": random.randint(150000, 650000),
-        "dub_type": f"Bimo Autonomous Code • {len(data_naskah['segments'])} Scenes"
+        "dub_type": f"Style: {gaya_terpilih} • {len(data_naskah['segments'])} Scenes"
     }]
 
     os.makedirs(STORYBOARD_DIR, exist_ok=True)
     safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", data_naskah["topic"][:35]).strip("_") or "yakbayak_ep"
     simpan_json(os.path.join(STORYBOARD_DIR, f"{safe_stem}_{'shorts' if mode_shorts else 'long'}.json"), data_naskah)
 
-    update_crew(state, "nana", "Standby", f"Konsep '{data_naskah['topic'][:28]}...' siap!")
-    tambah_log(state, f"Nana menyerahkan konsep baru '{data_naskah['youtube_title']}' ({len(data_naskah['segments'])} adegan) ke Bimo.")
+    update_crew(state, "nana", "Standby", f"Konsep '{data_naskah['topic'][:24]}...' [{gaya_terpilih}] siap!")
+    tambah_log(state, f"Nana menyerahkan konsep '{data_naskah['youtube_title']}' (Gaya: {gaya_terpilih}, {len(data_naskah['segments'])} adegan) ke Bimo.")
     return data_naskah
 
 
@@ -296,6 +328,9 @@ def perintahkan_bimo_kerjakan_semua(data_naskah, mode_shorts, state):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(GENERATED_JOBS_DIR, exist_ok=True)
 
+    gaya_episode = data_naskah.get("episode_style", "Infographic / Dataviz")
+    spesifikasi_gaya = VISUAL_STYLE_SPECS.get(gaya_episode, VISUAL_STYLE_SPECS["Infographic / Dataviz"])
+
     width = 1080 if mode_shorts else 1920
     height = 1920 if mode_shorts else 1080
     fps = 18 if mode_shorts else 15
@@ -308,7 +343,7 @@ def perintahkan_bimo_kerjakan_semua(data_naskah, mode_shorts, state):
     out_mp4 = os.path.abspath(os.path.join(OUTPUT_DIR, f"yak_bayak_{tag}_{ts}.mp4"))
     ffmpeg_bin = get_ffmpeg_exe()
 
-    update_crew(state, "bimo", "Working", "Membuat narasi suara & timeline 5 detik/scene...")
+    update_crew(state, "bimo", "Working", f"Membuat narasi & timeline [{gaya_episode}]...")
     total_dur, timeline = asyncio.run(_buat_audio_dan_timeline(data_naskah["segments"], temp_audio))
     simpan_json(temp_timeline, timeline)
 
@@ -316,19 +351,19 @@ def perintahkan_bimo_kerjakan_semua(data_naskah, mode_shorts, state):
     sukses = False
 
     for percobaan in range(1, 4):
-        update_crew(state, "bimo", "Working", f"Bimo menulis seluruh kode animasi dari nol ({percobaan}/3)...")
+        update_crew(state, "bimo", "Working", f"Bimo coding style '{gaya_episode}' ({percobaan}/3)...")
 
         bagian_fix = ""
         if catatan_error:
             bagian_fix = f"""
 YOUR PREVIOUS SCRIPT FAILED WITH THIS ERROR:
 {catatan_error}
-Fix the bug completely and keep the script compact (~350-450 lines total)!
+Fix the bug completely and keep the script compact (~360-440 lines total)!
 """
 
         perintah_ke_bimo = f"""
 You are BIMO, an autonomous creative coder and 2D motion-graphics director for "{CHANNEL_NAME}".
-Write a COMPLETE, COMPACT (~350 to 450 lines total, NEVER exceeding 520 lines), standalone Python 3 script that renders a rich 2D animated video where the scene changes EVERY ~5 SECONDS ({len(timeline)} scenes).
+Write a COMPLETE, COMPACT (~360 to 440 lines total, NEVER exceeding 500 lines), standalone Python 3 script that renders a cohesive 2D animated video ({len(timeline)} scenes, cutting every ~5 seconds) strictly in ONE UNIFIED MOTION-GRAPHICS STYLE: "{gaya_episode}".
 
 HARDCODE THESE EXACT CONSTANTS IN PYTHON:
 - TIMELINE_PATH = {json.dumps(temp_timeline)}
@@ -342,25 +377,27 @@ HARDCODE THESE EXACT CONSTANTS IN PYTHON:
 
 EPISODE BRIEF:
 - Topic: {json.dumps(data_naskah.get("topic", ""))}
-- Visual Theme: {json.dumps(data_naskah.get("visual_theme", "Cinematic Midnight & Gold Editorial Motion Graphics"))}
+- MANDATORY UNIFIED STYLE FOR ALL SCENES: "{gaya_episode}"
+- Style Visual Blueprint: {json.dumps(spesifikasi_gaya)}
 - Segments ({len(timeline)} scenes, read full list at runtime from `TIMELINE_PATH`—do NOT duplicate the JSON inside your Python code!):
-{json.dumps(timeline[:5], indent=2)}
-... (remaining {max(0, len(timeline) - 5)} segments are inside `TIMELINE_PATH`—load `TIMELINE_PATH` in Python and inject `json.dumps(timeline)` into the HTML!)
+{json.dumps(timeline[:4], indent=2)}
+... (remaining {max(0, len(timeline) - 4)} segments are inside `TIMELINE_PATH`—load `TIMELINE_PATH` in Python and inject `json.dumps(timeline)` into the HTML!)
 {bagian_fix}
 
-FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 90 SECONDS):
+VISUAL & FAST-RENDER ARCHITECTURE (CRITICAL FOR SPEED < 90 SECONDS):
 1. Load `TIMELINE_PATH` at runtime, generate `stage.html` with HTML5 Canvas 2D + CSS, launch Chromium via `playwright.async_api.async_playwright` with `args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]` and `viewport={{"width": WIDTH, "height": HEIGHT}}, device_scale_factor=1`.
 2. FAST JPEG PIPE TO FFMPEG (NEVER use PNG screenshots because PNG is 8x slower!):
-  - Start FFmpeg with:
+   - Start FFmpeg with:
      `[FFMPEG_BIN, "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-", "-i", AUDIO_PATH, "-f", "lavfi", "-i", f"anoisesrc=color=brown:amplitude=0.02:d={{TOTAL_DUR+1:.2f}}", "-filter_complex", "[2:a]lowpass=f=360,volume=0.35[amb];[1:a][amb]amix=inputs=2:duration=first[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "ultrafast", "-crf", "22", "-c:a", "aac", "-b:a", "160k", "-shortest", OUTPUT_MP4]`
-- In the frame loop (`for i in range(int(TOTAL_DUR * FPS)):`), call `await page.evaluate(f"window.renderAtTime({{i / FPS:.4f}})")` and capture `await page.screenshot(type="jpeg", quality=88, animations="disabled")` directly into `proc.stdin.write(...)`.
-3. RICH VISUALS CHANGING EVERY ~5 SECONDS:
-- Every `seg.index` must switch visual composition across 10+ distinct procedural Canvas 2D scenes (cosmic horizon & thinker silhouette, rain-streaked city window, glowing neural web, rotating clockwork gears, ascending light staircase, ocean wave reflections, protective orbit shield, hourglass particles, compass & light rays, expanding focus rings), plus twinkling stars, bokeh dust, per-scene camera zoom/pan, and crisp cut flash transitions.
-  - Top segmented story progress bar (1 bar per segment), "{CHANNEL_NAME}" pill badge, uppercase `seg.tag`, and word-by-word kinetic `seg.headline` in the safe zone (`{"bottom: 290px" if mode_shorts else "bottom: 110px"}`).
+   - In the frame loop (`for i in range(int(TOTAL_DUR * FPS)):`), call `await page.evaluate(f"window.renderAtTime({{i / FPS:.4f}})")` and capture `await page.screenshot(type="jpeg", quality=88, animations="disabled")` directly into `proc.stdin.write(...)`.
+3. UNIFIED "{gaya_episode}" ART DIRECTION ACROSS EVERY 5-SECOND SCENE:
+   - Keep the exact color palette, typography, grid/UI framing, and visual grammar of "{gaya_episode}" consistent throughout the ENTIRE video from start to finish!
+   - Vary the animated visual metaphor, charts/cards/figures, and camera motion on every `seg.index` (~5 seconds per cut) so each scene illustrates its specific `seg.scene_direction` while staying unmistakably "{gaya_episode}".
+   - Top segmented story progress bar (1 bar per segment), subtle "{CHANNEL_NAME} • {gaya_episode.upper()}" badge, and high-contrast readable kinetic caption (`seg.headline`) inside the safe zone (`{"bottom: 290px" if mode_shorts else "bottom: 110px"}`).
 4. ZERO SYNTAX ERROR RULES:
-- NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
-  - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
-  - Ensure every triple-quoted string `'''` is closed and output ONLY raw executable Python code (no markdown fences).
+   - NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
+   - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
+   - Ensure every triple-quoted string `'''` is closed and output ONLY raw executable Python code (no markdown fences).
 """
         kode_bimo = panggil_gemini_code(perintah_ke_bimo, timeout_sec=150)
         if not kode_bimo or len(kode_bimo) < 500:
@@ -373,12 +410,12 @@ FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 90 SECONDS):
         try:
             ast.parse(kode_bimo)
         except SyntaxError as syn_err:
-            catatan_error = f"SyntaxError at line {syn_err.lineno}: {syn_err.msg}. Keep the script modular (~350-430 lines) and close all triple quotes!"
+            catatan_error = f"SyntaxError at line {syn_err.lineno}: {syn_err.msg}. Keep the script modular (~360-440 lines) and close all triple quotes!"
             tambah_log(state, f"Percobaan Bimo {percobaan}/3 gagal validasi sintaks ({syn_err.msg}), meminta Bimo menulis ulang...")
             continue
 
-        tambah_log(state, f"Bimo menulis kodingan sendiri '{os.path.basename(bimo_script_path)}' ({len(kode_bimo.splitlines())} baris) & mulai merender...")
-        update_crew(state, "bimo", "Working", f"Bimo mengeksekusi kodingannya ({len(timeline)} adegan)...")
+        tambah_log(state, f"Bimo menulis kodingan '{os.path.basename(bimo_script_path)}' [Gaya: {gaya_episode}] ({len(kode_bimo.splitlines())} baris) & mulai merender...")
+        update_crew(state, "bimo", "Working", f"Bimo merender gaya '{gaya_episode}' ({len(timeline)} adegan)...")
 
         hasil = subprocess.run(
             [sys.executable, bimo_script_path],
@@ -389,7 +426,7 @@ FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 90 SECONDS):
 
         if hasil.returncode == 0 and os.path.exists(out_mp4) and os.path.getsize(out_mp4) > 35000:
             sukses = True
-            tambah_log(state, f"BERHASIL! Bimo selesai merender video {total_dur:.1f}s ({len(timeline)} adegan berganti tiap ~5 detik) dari kodenya sendiri.")
+            tambah_log(state, f"BERHASIL! Bimo selesai merender video [{gaya_episode}] {total_dur:.1f}s ({len(timeline)} adegan).")
             break
         else:
             catatan_error = (hasil.stderr or hasil.stdout or "Unknown execution error")[-1500:]
@@ -410,7 +447,7 @@ FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 90 SECONDS):
     if not sukses:
         raise RuntimeError(f"Bimo gagal menyelesaikan render setelah 3 kali perbaikan kode. Error terakhir: {catatan_error[:300]}")
 
-    update_crew(state, "bimo", "Standby", "Video hasil coding Bimo siap upload!")
+    update_crew(state, "bimo", "Standby", f"Video [{gaya_episode}] siap upload!")
     return out_mp4
 
 
@@ -537,8 +574,8 @@ def main():
         state = {}
 
     default_crew = {
-        "nana": {"name": "Nana", "role": f"{CHANNEL_NAME} Creative Lead", "division": "Riset Topik Unik & Konsep 5s-Cut", "status": "Standby", "bubble": "Siap meriset ide segar"},
-        "bimo": {"name": "Bimo", "role": "Autonomous Creative Coder", "division": "Menulis Kodingan Animasi & Render", "status": "Standby", "bubble": "Menunggu perintah untuk mulai coding"},
+        "nana": {"name": "Nana", "role": f"{CHANNEL_NAME} Creative Lead", "division": "Riset Topik Unik & Tema Gaya Visual", "status": "Standby", "bubble": "Siap meriset ide segar"},
+        "bimo": {"name": "Bimo", "role": "Autonomous Creative Coder", "division": "Coding Gaya Animasi Episode & Render", "status": "Standby", "bubble": "Menunggu perintah untuk mulai coding"},
         "dina": {"name": "Dina", "role": f"{CHANNEL_NAME} Publisher", "division": "SEO Bahasa Inggris & Publikasi", "status": "Standby", "bubble": f"Siap upload ke {CHANNEL_NAME}"},
         "indah": {"name": "Indah", "role": "23H Community & Anti-Spam", "division": "Hapus Spam & Balas Komen Inggris", "status": "Working", "bubble": f"Siaga 24 jam jaga {CHANNEL_NAME}"},
         "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Mandor Perintah Produksi Otonom", "status": "Monitoring", "bubble": f"Mengawasi Robot {CHANNEL_NAME}"}
@@ -564,9 +601,10 @@ def main():
         quota = {"date": hari_ini, "long_count": 0, "shorts_count": 0}
         state["daily_quota"] = quota
 
-    riwayat = muat_json(HISTORY_FILE, {"uploaded_ids": [], "topics": []})
+    riwayat = muat_json(HISTORY_FILE, {"uploaded_ids": [], "topics": [], "styles": []})
     uploaded_ids = set(riwayat.get("uploaded_ids", []))
     riwayat_topik = set(riwayat.get("topics", []))
+    riwayat_gaya = list(riwayat.get("styles", []))
 
     youtube = get_youtube_service()
 
@@ -593,15 +631,18 @@ def main():
     tambah_log(state, f"Bos Jem memerintahkan Nana & Bimo memproduksi {label_mode} baru...")
 
     try:
-        data_naskah = perintahkan_nana_buat_konsep(is_shorts, riwayat_topik, state)
+        data_naskah = perintahkan_nana_buat_konsep(is_shorts, riwayat_topik, riwayat_gaya, state)
+        gaya_dipakai = data_naskah.get("episode_style", "Infographic / Dataviz")
         file_video = perintahkan_bimo_kerjakan_semua(data_naskah, is_shorts, state)
 
         vid_id, yt_url = dina_upload_youtube_us(youtube, file_video, data_naskah, state)
         uploaded_ids.add(vid_id)
         riwayat_topik.add(data_naskah["topic"])
+        riwayat_gaya.append(gaya_dipakai)
         simpan_json(HISTORY_FILE, {
             "uploaded_ids": list(uploaded_ids)[-300:],
-            "topics": list(riwayat_topik)[-200:]
+            "topics": list(riwayat_topik)[-200:],
+            "styles": riwayat_gaya[-50:]
         })
 
         if is_shorts:
@@ -609,13 +650,12 @@ def main():
         else:
             quota["long_count"] = quota.get("long_count", 0) + 1
 
-        tambah_log(state, f"SUKSES TAYANG [{CHANNEL_NAME}]: {data_naskah['youtube_title']} ({yt_url})")
+        tambah_log(state, f"SUKSES TAYANG [{CHANNEL_NAME}]: {data_naskah['youtube_title']} | Gaya: {gaya_dipakai} ({yt_url})")
         kirim_telegram(
             f"🤖🇺🇸 <b>[{CHANNEL_NAME.upper()} — KARYA CODING BIMO TAYANG]</b>\n"
             f"• Format: {label_mode}\n"
             f"• Judul: {data_naskah['youtube_title']}\n"
-            f"• Tema Visual: {data_naskah.get('visual_theme', '-')}\n"
-            f"• Ritme: {len(data_naskah['segments'])} adegan (~5 detik/scene)\n"
+            f"• Gaya Episode: <b>{gaya_dipakai}</b> ({len(data_naskah['segments'])} adegan ~5s/scene)\n"
             f"• Link: {yt_url}\n"
             f"• Kuota Hari Ini: Long {quota['long_count']}/{TARGET_LONG_HARIAN} • Shorts {quota['shorts_count']}/{TARGET_SHORTS_HARIAN}"
         )
