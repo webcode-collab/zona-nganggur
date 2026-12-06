@@ -1,0 +1,45 @@
+name: Lantai 3 - Motion Pulse FB Worker
+
+on:
+  schedule:
+    - cron: '0 12 * * *' # Otomatis jalan setiap hari jam 19:00 WIB
+  workflow_dispatch:    # Bisa dipicu manual dari tombol "Shift Lt. 3"
+
+permissions:
+  contents: write
+
+jobs:
+  run-fb-studio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies & Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install requests edge-tts playwright imageio-ffmpeg
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Jalankan Karyawan AI Lantai 3 (Motion Pulse)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_COOKIES_JSON: ${{ secrets.FB_COOKIES_JSON }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python worker_fb.py
+
+      - name: Commit & Push Status Lantai 3
+        run: |
+          git config user.name "MotionPulse-Bot"
+          git config user.email "bot@zona-nganggur.local"
+          git add status_fb.json riwayat_fb.json studio_3d/storyboards_fb studio_3d/generated_jobs_fb || true
+          git commit -m "chore(lt3): update status_fb & riwayat Motion Pulse" || exit 0
+          git push
