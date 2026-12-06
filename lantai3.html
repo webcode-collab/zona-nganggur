@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zona Nganggur — Lantai 3: Motion Pulse Facebook Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #0f1318; color: #e2e8f0; overflow: hidden; display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+    
+    .topbar {
+      min-height: 44px; background: #161b22; border-bottom: 1px solid #2d333b;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 14px; font-size: 11px; flex-shrink: 0; z-index: 20; gap: 8px;
+    }
+    .badges { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .badges::-webkit-scrollbar { display: none; }
+    .brand-title { font-size: 12px; white-space: nowrap; margin-right: 4px; color: #60a5fa; }
+    .badge { background: #21262d; border: 1px solid #30363d; padding: 3px 8px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
+    .badge.green { border-color: #2ea043; color: #3fb950; background: rgba(46, 160, 67, 0.12); }
+    .badge.closed { border-color: #da3633; color: #f85149; background: rgba(218, 54, 51, 0.12); }
+    .badge.weather { border-color: #0284c7; color: #38bdf8; background: rgba(2, 132, 199, 0.12); }
+    .badge.fb { border-color: #2563eb; color: #93c5fd; background: rgba(37, 99, 235, 0.15); }
+
+    .floor-switch-btn {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff;
+      border: 1px solid #60a5fa; padding: 4px 11px; border-radius: 6px;
+      font-weight: 700; font-size: 11px; text-decoration: none; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .floor-switch-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    
+    .live-pill { display: inline-flex; align-items: center; gap: 6px; color: #3fb950; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulseLive 1.4s infinite; }
+    @keyframes pulseLive { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
+
+    .workspace { display: flex; flex: 1; position: relative; overflow: hidden; width: 100%; min-height: 0; }
+    #canvas-container { flex: 1; position: relative; min-width: 0; background: #070b14; overflow: hidden; }
+    
+    .agent-label {
+      position: absolute; transform: translate(-50%, -100%); pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; z-index: 5;
+      transition: opacity 0.2s;
+    }
+    .bubble {
+      background: rgba(255, 255, 255, 0.95); color: #0f172a; padding: 3px 8px; border-radius: 6px;
+      font-size: 10px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      max-width: 195px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      display: none; border: 1px solid #cbd5e1;
+    }
+    .bubble::after {
+      content: ''; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+      border-width: 4px 4px 0; border-style: solid; border-color: rgba(255, 255, 255, 0.95) transparent transparent;
+    }
+    .nametag {
+      background: rgba(15, 23, 42, 0.88); border: 1px solid #475569; color: #f8fafc;
+      padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;
+      display: flex; align-items: center; gap: 5px; backdrop-filter: blur(4px); white-space: nowrap;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748b; flex-shrink: 0; }
+    .dot.working { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .dot.monitoring { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+    .dot.break { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+
+    .cam-controls {
+      position: absolute; top: 12px; right: 12px; display: flex; gap: 5px; z-index: 12; flex-wrap: wrap; justify-content: flex-end;
+    }
+    .cam-btn {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; color: #e2e8f0;
+      padding: 5px 9px; font-size: 11px; border-radius: 6px; backdrop-filter: blur(6px); cursor: pointer;
+    }
+    .cam-btn:hover { background: #1e293b; border-color: #60a5fa; }
+
+    .command-box {
+      position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(22, 27, 34, 0.92);
+      border: 1px solid #30363d; padding: 8px 12px; border-radius: 10px;
+      display: flex; gap: 10px; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(8px); z-index: 12; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .cloud-info { font-size: 11px; color: #94a3b8; line-height: 1.35; min-width: 0; }
+    .command-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    button { background: #2563eb; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 11px; white-space: nowrap; }
+    button:hover { background: #1d4ed8; }
+
+    .right-panel {
+      width: 390px; flex-shrink: 0; background: #161b22; border-left: 1px solid #2d333b;
+      display: flex; flex-direction: column; padding: 12px 14px; overflow-y: auto; z-index: 10; gap: 6px;
+    }
+    .panel-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #8b949e;
+      margin-top: 4px; margin-bottom: 4px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+    }
+    .crew-card { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 7px 10px; margin-bottom: 4px; }
+    .crew-header { display: flex; justify-content: space-between; font-weight: 600; font-size: 12.5px; }
+    .crew-role { font-size: 10.5px; color: #8b949e; margin-top: 1px; }
+    .crew-status { font-size: 11px; margin-top: 3px; color: #60a5fa; }
+
+    .auto-engine-card {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(56, 189, 248, 0.08));
+      border: 1px solid #1e3a8a; border-radius: 8px; padding: 9px 11px; font-size: 11px; color: #cbd5e1; line-height: 1.45;
+    }
+    .auto-engine-card strong { color: #60a5fa; }
+
+    .watchlist-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 62px; max-height: 115px; overflow-y: auto; }
+    .watch-item { padding: 5px 0; border-bottom: 1px solid #21262d; }
+    .watch-item:last-child { border-bottom: none; }
+    .watch-item a { color: #60a5fa; text-decoration: none; font-weight: 600; }
+    .watch-meta { color: #8b949e; font-size: 10px; margin-top: 2px; }
+
+    .log-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; flex: 1; min-height: 175px; max-height: 260px; overflow-y: auto; color: #c9d1d9; line-height: 1.45; }
+    .log-box div { margin-bottom: 5px; border-bottom: 1px solid #161b22; padding-bottom: 4px; }
+    .log-box div:first-child { color: #3fb950; font-weight: 600; }
+
+    .seo-footer-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px;
+      font-size: 11.5px; font-weight: 600; color: #60a5fa; line-height: 1.4;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="badges">
+      <span class="brand-title">📘 <strong>LT. 3 — MOTION PULSE FACEBOOK STUDIO</strong></span>
+      <a href="./lantai2.html" class="floor-switch-btn" title="Turun ke Lantai 2: Yak Bayak">🔽 Turun ke Lt. 2 (Yak Bayak)</a>
+      <span class="badge green" id="crew-active">SHIFT 24 JAM</span>
+      <span class="badge fb" id="quota-badge">🎬 FB Reels 0/1</span>
+      <span class="badge" id="realtime-clock">🕒 WIB...</span>
+      <span class="badge weather" id="weather-badge">🌤️ Pontianak: 31°C</span>
+    </div>
+    <div class="live-pill">
+      <span class="live-dot"></span>
+      <span id="last-sync-text">Sync...</span>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div id="canvas-container">
+      <div id="label-raka" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Raka</div></div>
+      <div id="label-tari" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Tari</div></div>
+      <div id="label-maya" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Maya</div></div>
+      <div id="label-lia" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Lia</div></div>
+      <div id="label-bos_jem" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot monitoring"></span>Bos Jem</div></div>
+
+      <div class="cam-controls">
+        <button class="cam-btn" onclick="setCameraView('overview')">🎥 Utama</button>
+        <button class="cam-btn" onclick="setCameraView('desks')">💻 Meja Tim</button>
+        <button class="cam-btn" onclick="setCameraView('manager')">👔 Bos Jem</button>
+        <button class="cam-btn" onclick="setCameraView('stairs')">🪜 Tangga Lt.2</button>
+        <button class="cam-btn" onclick="setCameraView('outdoor')">🌤️ Luar Lt.3</button>
+      </div>
+
+      <div class="command-box">
+        <div class="cloud-info">
+          📘 <strong>100% Autonomous Motion Pulse: Raka (Analogi Problem Solving) ➔ Tari (Animasi + Vocal AI) ➔ Maya (Publish FB Reels) ➔ Lia (Komen FB)</strong>
+        </div>
+        <div class="command-actions">
+          <button onclick="mulaiKerja()">🚀 Shift Lt. 3</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="panel-title">Tim Lantai 3 — Motion Pulse (Facebook Reels)</div>
+      <div id="crew-list"></div>
+
+      <div class="panel-title">
+        <span>🤖 Mode Produksi Otonom Tari</span>
+        <span style="color:#60a5fa; font-size:10px;">● SCENE + VOCAL AI</span>
+      </div>
+      <div class="auto-engine-card">
+        <strong>Visual Problem-Solving Reels:</strong> Raka menyusun analogi motivasi berbahasa Inggris, Tari merender animasi 2D berkarakter + suara AI, lalu Maya mengunggah otomatis ke Page Motion Pulse.
+      </div>
+
+      <div class="panel-title">Analogi Problem Solving Aktif (Riset Raka)</div>
+      <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu riset analogi problem solving dari Raka...</div></div>
+
+      <div class="panel-title">
+        <span>Live Production & FB Reels Log (Lt. 3)</span>
+        <span style="font-size:10px; color:#3fb950;">● AUTO-REFRESH 3S</span>
+      </div>
+      <div class="log-box" id="activity-log"></div>
+
+      <div class="panel-title">Publikasi Page Motion Pulse Terakhir</div>
+      <div class="seo-footer-card" id="seo-title">Belum ada publikasi pada sesi Lantai 3 ini.</div>
+    </div>
+  </div>
+
+  <script>
+    function updateJamWIB() {
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Pontianak', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      });
+      document.getElementById('realtime-clock').innerText = `🕒 ${formatter.format(now).replace(/\./g, ':')} WIB`;
+    }
+    setInterval(updateJamWIB, 1000);
+    updateJamWIB();
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x070b14);
+    scene.fog = new THREE.FogExp2(0x070b14, 0.0085);
+
+    const camera = new THREE.PerspectiveCamera(42, Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1), 0.1, 1000);
+    camera.position.set(17.5, 14.5, 21.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.maxPolarAngle = Math.PI / 2.05;
+    controls.target.set(0.0, 1.1, 0.0);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function setCameraView(mode) {
+      if (mode === 'overview') { camera.position.set(17.5, 14.5, 21.5); controls.target.set(0.0, 1.1, 0.0); }
+      if (mode === 'desks')    { camera.position.set(-4.5, 7.2, 10.5);  controls.target.set(-6.2, 1.1, -1.8); }
+      if (mode === 'manager')  { camera.position.set(13.8, 6.8, 13.5);  controls.target.set(8.8, 1.2, 4.8); }
+      if (mode === 'stairs')   { camera.position.set(15.2, 7.5, 4.8);   controls.target.set(11.8, -0.5, -1.0); }
+      if (mode === 'outdoor')  { camera.position.set(-4.5, 3.6, 5.5);   controls.target.set(-18.0, 1.0, -2.0); }
+    }
+
+    // Lantai 3: Tekstur Karpet Modern & Kayu Abu Gelap Eksekutif
+    function buatTeksturLantaiLt3() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512; canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, 512, 512);
+      const planks = 8, plankW = 512 / planks;
+      for (let i = 0; i < planks; i++) {
+        ctx.fillStyle = (i % 2 === 0) ? '#253347' : '#1b2638';
+        ctx.fillRect(i * plankW + 1, 0, plankW - 2, 512);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+        ctx.fillRect(i * plankW, 0, 2, 512);
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(7, 5);
+      return tex;
+    }
+
+    function buatTeksturLayarKerja() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256; canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, 256, 128);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(6, 6, 55, 116);
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(70, 14, 140, 10);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(70, 34, 170, 12);
+      ctx.fillStyle = '#22c55e'; ctx.fillRect(70, 54, 110, 12);
+      ctx.fillStyle = '#6366f1'; ctx.fillRect(70, 74, 160, 24);
+      ctx.fillStyle = '#334155'; ctx.fillRect(70, 106, 175, 12);
+      return new THREE.CanvasTexture(canvas);
+    }
+
+    function buatTeksturPapanIdeLt3() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512; canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 19px sans-serif';
+      ctx.fillText('LANTAI 3 — MOTION PULSE FACEBOOK STUDIO', 24, 38);
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(24, 52, 464, 4);
+      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(30, 75, 205, 65);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('TARI: SCENE + VOCAL AI', 42, 102);
+      ctx.font = '12px sans-serif'; ctx.fillText('2D Metaphor Reels (9:16)', 42, 124);
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(260, 75, 220, 65);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('MAYA & LIA: FB PAGE 24J', 272, 102);
+      ctx.font = '12px sans-serif'; ctx.fillText('Auto-Publish & Engagement', 272, 124);
+      ctx.fillStyle = '#3b82f6'; ctx.fillRect(30, 160, 130, 65);
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(185, 160, 130, 65);
+      ctx.fillStyle = '#6366f1'; ctx.fillRect(340, 160, 140, 65);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('Raka: Analogy', 42, 198);
+      ctx.fillText('Tari: Render AI', 193, 198);
+      ctx.fillText('Maya: FB Reels', 352, 198);
+      return new THREE.CanvasTexture(canvas);
+    }
+
+    const activeScreenTexture = buatTeksturLayarKerja();
+    const boardTexture = buatTeksturPapanIdeLt3();
+
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.72);
+    scene.add(hemiLight);
+    const dirLight = new THREE.DirectionalLight(0xe0f2fe, 0.88);
+    dirLight.position.set(10, 20, 12);
+    dirLight.castShadow = true;
+    scene.add(dirLight);
+    const officeCeilingLight = new THREE.PointLight(0xf8fafc, 0.95, 28);
+    officeCeilingLight.position.set(-3.0, 3.6, -1.0);
+    scene.add(officeCeilingLight);
+    const managerRoomLight = new THREE.PointLight(0xdbeafe, 0.9, 14);
+    managerRoomLight.position.set(9.0, 3.5, 4.8);
+    scene.add(managerRoomLight);
+
+    // Lantai 3 berada lebih tinggi di atas kota (y jalanan di -7.2)
+    const outdoorGround = new THREE.Mesh(
+      new THREE.PlaneGeometry(110, 110),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.25 })
+    );
+    outdoorGround.rotation.x = -Math.PI / 2;
+    outdoorGround.position.set(-18, -7.2, -10);
+    scene.add(outdoorGround);
+
+    for (let z = -35; z <= 30; z += 4.5) {
+      const dash = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.02, 2.2), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+      dash.position.set(-18.5, -7.18, z);
+      scene.add(dash);
+    }
+
+    const trees = [];
+    function buatPohonLuar(x, z) {
+      const treeGrp = new THREE.Group();
+      treeGrp.position.set(x, -7.1, z);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 1.8), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
+      trunk.position.y = 0.9; treeGrp.add(trunk);
+      const leaves = new THREE.Mesh(new THREE.DodecahedronGeometry(1.2, 1), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.8 }));
+      leaves.position.y = 2.45; treeGrp.add(leaves);
+      scene.add(treeGrp);
+      trees.push(treeGrp);
+    }
+    buatPohonLuar(-14.8, -9.5);
+    buatPohonLuar(-14.8, 3.5);
+    buatPohonLuar(-4.5, -10.5);
+    buatPohonLuar(5.5, -10.5);
+
+    for (let i = 0; i < 9; i++) {
+      const h = 13.5 + (i % 3) * 4.5;
+      const bldg = new THREE.Mesh(
+        new THREE.BoxGeometry(3.6, h, 3.6),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 })
+      );
+      const bx = (i < 5) ? -25 : (-13 + (i - 5) * 8.2);
+      const bz = (i < 5) ? (-18 + i * 8.5) : -17.5;
+      bldg.position.set(bx, h / 2 - 7.2, bz);
+      scene.add(bldg);
+
+      for (let wy = -4.5; wy < h - 7.8; wy += 1.4) {
+        const winStrip = new THREE.Mesh(
+          new THREE.BoxGeometry(i < 5 ? 3.65 : 2.5, 0.45, i < 5 ? 2.5 : 3.65),
+          new THREE.MeshBasicMaterial({ color: (Math.abs(Math.round(wy * 10)) % 28 === 0) ? 0xfef08a : 0x3b82f6 })
+        );
+        winStrip.position.set(bx, wy, bz);
+        scene.add(winStrip);
+      }
+    }
+
+    const rainCount = 1600;
+    const rainGeo = new THREE.BufferGeometry();
+    const rainPositions = new Float32Array(rainCount * 3);
+    for (let i = 0; i < rainCount; i++) {
+      if (i % 2 === 0) {
+        rainPositions[i * 3] = -13.2 - Math.random() * 18;
+        rainPositions[i * 3 + 2] = -20 + Math.random() * 36;
+      } else {
+        rainPositions[i * 3] = -14 + Math.random() * 28;
+        rainPositions[i * 3 + 2] = -8.2 - Math.random() * 14;
+      }
+      rainPositions[i * 3 + 1] = -6.0 + Math.random() * 20;
+    }
+    rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPositions, 3));
+    const rainMat = new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.11, transparent: true, opacity: 0.75 });
+    const rainSystem = new THREE.Points(rainGeo, rainMat);
+    scene.add(rainSystem);
+
+    const floorMatLt3 = new THREE.MeshStandardMaterial({ map: buatTeksturLantaiLt3(), roughness: 0.45 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.65, roughness: 0.3 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.75 });
+    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.18, roughness: 0.08 });
+
+    const floorMain = new THREE.Mesh(new THREE.BoxGeometry(23.1, 0.3, 16.0), floorMatLt3);
+    floorMain.position.set(-0.95, -0.15, 0); floorMain.receiveShadow = true; scene.add(floorMain);
+
+    const floorBackStair = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.3, 4.8), floorMatLt3);
+    floorBackStair.position.set(12.05, -0.15, -5.6); floorBackStair.receiveShadow = true; scene.add(floorBackStair);
+
+    const floorFrontStair = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.3, 6.4), floorMatLt3);
+    floorFrontStair.position.set(12.05, -0.15, 4.8); floorFrontStair.receiveShadow = true; scene.add(floorFrontStair);
+
+    const floorRightEdge = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 4.8), floorMatLt3);
+    floorRightEdge.position.set(13.35, -0.15, -0.8); floorRightEdge.receiveShadow = true; scene.add(floorRightEdge);
+
+    // Lubang Tangga Turun ke Lt. 2
+    const shaftWallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.2, 4.8), trimMat);
+    shaftWallLeft.position.set(10.6, -1.6, -0.8); scene.add(shaftWallLeft);
+    const shaftWallBack = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.2, 0.14), trimMat);
+    shaftWallBack.position.set(11.9, -1.6, -3.2); scene.add(shaftWallBack);
+    const shaftWallRight = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.2, 4.8), trimMat);
+    shaftWallRight.position.set(13.2, -1.6, -0.8); scene.add(shaftWallRight);
+
+    const railLeftGlass = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.85, 4.8), glassMat);
+    railLeftGlass.position.set(10.6, 0.45, -0.8); scene.add(railLeftGlass);
+    const railLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.07, 4.85), trimMat);
+    railLeftTop.position.set(10.6, 0.90, -0.8); scene.add(railLeftTop);
+
+    const railFrontGlass = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.85, 0.05), glassMat);
+    railFrontGlass.position.set(11.9, 0.45, 1.6); scene.add(railFrontGlass);
+    const railFrontTop = new THREE.Mesh(new THREE.BoxGeometry(2.70, 0.07, 0.10), trimMat);
+    railFrontTop.position.set(11.9, 0.90, 1.6); scene.add(railFrontTop);
+
+    [[10.6, -3.2], [10.6, -0.8], [10.6, 1.6], [13.2, 1.6]].forEach(([px, pz]) => {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.95, 0.10), trimMat);
+      post.position.set(px, 0.475, pz);
+      scene.add(post);
+    });
+
+    const stairGroup = new THREE.Group();
+    stairGroup.position.set(11.9, 0, -2.9);
+    for (let s = 0; s < 11; s++) {
+      const step = new THREE.Mesh(
+        new THREE.BoxGeometry(2.35, 0.14, 0.38),
+        new THREE.MeshStandardMaterial({ color: (s % 2 === 0) ? 0x2563eb : 0x1d4ed8, roughness: 0.4 })
+      );
+      step.position.set(0, -0.12 - s * 0.31, s * 0.38);
+      stairGroup.add(step);
+    }
+    scene.add(stairGroup);
+
+    const wallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.9, 16), wallMat);
+    wallLeftBottom.position.set(-12.35, 0.45, 0); scene.add(wallLeftBottom);
+    const wallLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.45, 16), wallMat);
+    wallLeftTop.position.set(-12.35, 3.58, 0); scene.add(wallLeftTop);
+    const winLeftGlass = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.45, 15.4), glassMat);
+    winLeftGlass.position.set(-12.35, 2.12, 0); scene.add(winLeftGlass);
+    for (let z = -7.5; z <= 7.5; z += 3.0) {
+      const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.48, 0.12), trimMat);
+      mullion.position.set(-12.35, 2.12, z); scene.add(mullion);
+    }
+
+    const wallBackLeft = new THREE.Mesh(new THREE.BoxGeometry(12.5, 3.8, 0.3), wallMat);
+    wallBackLeft.position.set(-6.25, 1.9, -7.85); scene.add(wallBackLeft);
+    const wallBackRight = new THREE.Mesh(new THREE.BoxGeometry(8.5, 3.8, 0.3), wallMat);
+    wallBackRight.position.set(9.25, 1.9, -7.85); scene.add(wallBackRight);
+    const winBackBottom = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.9, 0.3), wallMat);
+    winBackBottom.position.set(2.5, 0.45, -7.85); scene.add(winBackBottom);
+    const winBackTop = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.45, 0.3), wallMat);
+    winBackTop.position.set(2.5, 3.58, -7.85); scene.add(winBackTop);
+    const winBackGlass = new THREE.Mesh(new THREE.BoxGeometry(4.9, 2.45, 0.06), glassMat);
+    winBackGlass.position.set(2.5, 2.12, -7.85); scene.add(winBackGlass);
+
+    const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.65, 0.08), trimMat);
+    boardFrame.position.set(-2.2, 2.05, -7.66); scene.add(boardFrame);
+    const boardSurface = new THREE.Mesh(new THREE.BoxGeometry(3.25, 1.50, 0.09), new THREE.MeshStandardMaterial({ map: boardTexture, roughness: 0.25 }));
+    boardSurface.position.set(-2.2, 2.05, -7.65); scene.add(boardSurface);
+
+    const acLeds = [];
+    function buatUnitAC(x, y, z) {
+      const acGroup = new THREE.Group();
+      acGroup.position.set(x, y, z);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.42, 0.34), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
+      acGroup.add(body);
+      const vent = new THREE.Mesh(new THREE.BoxGeometry(1.40, 0.07, 0.36), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+      vent.position.set(0, -0.12, 0.01); acGroup.add(vent);
+      const ledMat = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+      const led = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.03, 0.02), ledMat);
+      led.position.set(0.60, -0.04, 0.175); acGroup.add(led);
+      acLeds.push(ledMat);
+      scene.add(acGroup);
+    }
+    buatUnitAC(-8.2, 3.25, -7.55);
+    buatUnitAC(6.8, 3.25, -7.55);
+
+    const toiletFloor = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.03, 4.0), new THREE.MeshStandardMaterial({ color: 0xcbd5e1 }));
+    toiletFloor.position.set(11.2, 0.015, -5.7); scene.add(toiletFloor);
+    const toiletWallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.20, 3.8, 4.0), wallMat);
+    toiletWallLeft.position.set(9.2, 1.9, -5.7); scene.add(toiletWallLeft);
+    const toiletWallRight = new THREE.Mesh(new THREE.BoxGeometry(0.20, 3.8, 4.0), wallMat);
+    toiletWallRight.position.set(13.2, 1.9, -5.7); scene.add(toiletWallRight);
+    const toiletWallFrontRight = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.8, 0.20), wallMat);
+    toiletWallFrontRight.position.set(11.9, 1.9, -3.7); scene.add(toiletWallFrontRight);
+    const toiletHeader = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.4, 0.20), wallMat);
+    toiletHeader.position.set(9.95, 3.1, -3.7); scene.add(toiletHeader);
+    const toiletCeiling = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.22, 4.2), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 }));
+    toiletCeiling.position.set(11.2, 3.85, -5.7); scene.add(toiletCeiling);
+    const toiletStatusLight = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.16, 0.24), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
+    toiletStatusLight.position.set(9.95, 2.55, -3.7); scene.add(toiletStatusLight);
+
+    const toiletDoorPivot = new THREE.Group();
+    toiletDoorPivot.position.set(10.55, 0, -3.7);
+    const toiletDoorMesh = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.38, 0.08), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.4 }));
+    toiletDoorMesh.position.set(-0.59, 1.19, 0);
+    toiletDoorPivot.add(toiletDoorMesh);
+    scene.add(toiletDoorPivot);
+
+    const pantryFloor = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.03, 3.2), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    pantryFloor.position.set(7.05, 0.015, -6.0); scene.add(pantryFloor);
+    const counter = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.95, 0.75), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+    counter.position.set(7.6, 0.475, -7.1); scene.add(counter);
+    const coffeeMachine = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.45), new THREE.MeshStandardMaterial({ color: 0x111827 }));
+    coffeeMachine.position.set(7.1, 1.22, -7.1); scene.add(coffeeMachine);
+    const waterDispenser = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.05, 0.45), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
+    waterDispenser.position.set(5.8, 0.525, -7.1); scene.add(waterDispenser);
+    const waterGallon = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.45, 16), new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 }));
+    waterGallon.position.set(5.8, 1.25, -7.1); scene.add(waterGallon);
+
+    const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.025, 5.4), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 }));
+    mgrFloor.position.set(9.15, 0.012, 4.9); scene.add(mgrFloor);
+    const mgrWallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.78, 5.4), trimMat);
+    mgrWallLeftBottom.position.set(5.5, 0.39, 4.9); scene.add(mgrWallLeftBottom);
+    const mgrWallLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.30, 5.4), trimMat);
+    mgrWallLeftTop.position.set(5.5, 3.45, 4.9); scene.add(mgrWallLeftTop);
+    const mgrGlassLeft = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.52, 5.3), glassMat);
+    mgrGlassLeft.position.set(5.5, 2.04, 4.9); scene.add(mgrGlassLeft);
+    for (let z = 2.3; z <= 7.5; z += 1.7) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.6, 0.10), trimMat);
+      post.position.set(5.5, 1.8, z); scene.add(post);
+    }
+
+    const mgrWallBackBottom = new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.78, 0.14), trimMat);
+    mgrWallBackBottom.position.set(10.15, 0.39, 2.2); scene.add(mgrWallBackBottom);
+    const mgrWallBackTop = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.30, 0.14), trimMat);
+    mgrWallBackTop.position.set(9.15, 3.45, 2.2); scene.add(mgrWallBackTop);
+    const mgrGlassBack = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.52, 0.05), glassMat);
+    mgrGlassBack.position.set(10.15, 2.04, 2.2); scene.add(mgrGlassBack);
+    const mgrDoorHeader = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.75, 0.14), trimMat);
+    mgrDoorHeader.position.set(6.8, 2.95, 2.2); scene.add(mgrDoorHeader);
+
+    const mgrDoorPivot = new THREE.Group();
+    mgrDoorPivot.position.set(7.42, 0, 2.2);
+    const mgrDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.22, 2.55, 0.06), glassMat);
+    mgrDoorFrame.position.set(-0.61, 1.275, 0);
+    const mgrDoorRim = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.08, 0.08), trimMat);
+    mgrDoorRim.position.set(-0.61, 2.52, 0);
+    mgrDoorPivot.add(mgrDoorFrame);
+    mgrDoorPivot.add(mgrDoorRim);
+    scene.add(mgrDoorPivot);
+
+    const mgrBookshelf = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.1, 0.45), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    mgrBookshelf.position.set(11.6, 1.05, 6.7); scene.add(mgrBookshelf);
+    const fbAwardBadge = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.28, 0.05), new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.8, roughness: 0.2 }));
+    fbAwardBadge.position.set(11.6, 2.35, 6.7); scene.add(fbAwardBadge);
+
+    const meetRug = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.02, 2.8), new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.9 }));
+    meetRug.position.set(-6.2, 0.01, 5.6); scene.add(meetRug);
+    const meetTable = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.08, 1.2), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
+    meetTable.position.set(-6.2, 0.76, 5.6); scene.add(meetTable);
+    const meetLeg = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.74, 0.48), trimMat);
+    meetLeg.position.set(-6.2, 0.37, 5.6); scene.add(meetLeg);
+
+    const loungeRug = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.02, 2.8), new THREE.MeshStandardMaterial({ color: 0x172554, roughness: 0.9 }));
+    loungeRug.position.set(1.2, 0.01, 5.6); scene.add(loungeRug);
+    const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.42, 0.85), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 }));
+    sofaBase.position.set(1.2, 0.21, 6.4); scene.add(sofaBase);
+    const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.55, 0.22), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 }));
+    sofaBack.position.set(1.2, 0.62, 6.72); scene.add(sofaBack);
+    const coffeeTable = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.36, 0.55), new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.5 }));
+    coffeeTable.position.set(1.2, 0.18, 5.35); scene.add(coffeeTable);
+
+    const serverRack = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.2, 0.85), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7, roughness: 0.3 }));
+    serverRack.position.set(-11.2, 1.1, -6.5); scene.add(serverRack);
+    const serverLed = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.6, 0.05), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+    serverLed.position.set(-10.7, 1.1, -6.5); scene.add(serverLed);
+
+    function buatTanamanPot(x, z) {
+      const potGrp = new THREE.Group();
+      potGrp.position.set(x, 0, z);
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.20, 0.45, 16), new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.7 }));
+      pot.position.y = 0.225; potGrp.add(pot);
+      const daun = new THREE.Mesh(new THREE.DodecahedronGeometry(0.45, 1), new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.6 }));
+      daun.position.y = 0.72; potGrp.add(daun);
+      scene.add(potGrp);
+    }
+    buatTanamanPot(-11.4, 6.8);
+    buatTanamanPot(4.6, 6.6);
+    buatTanamanPot(4.5, -7.0);
+
+    const agents3D = {};
+    const deskZones = {
+      raka:    { x: -8.6, z: -4.2, aisleX: -6.6, corridorZ: -1.4, peer: 'tari' },
+      tari:    { x: -4.4, z: -4.2, aisleX: -2.2, corridorZ: -1.4, peer: 'raka' },
+      maya:    { x: -8.6, z:  0.8, aisleX: -6.6, corridorZ:  3.0, peer: 'lia' },
+      lia:     { x: -4.4, z:  0.8, aisleX: -2.2, corridorZ:  3.0, peer: 'maya' },
+      bos_jem: { x:  9.2, z:  4.6, aisleX:  6.8, corridorZ:  0.0, peer: 'tari', inManagerRoom: true }
+    };
+
+    const obrolanSantaiBank = {
+      raka_tari: [["💬 Tar, analogi problem solving hari ini tentang glass wall!", "💬 Siap Rak, langsung kubikin animasi karakter + vocal AI-nya!"]],
+      tari_raka: [["💬 Rak, video Reels + vocal English udah selesai dirender!", "💬 Mantap, oper ke meja Maya buat publish ke Motion Pulse!"]],
+      maya_lia: [["💬 Li, Reels Motion Pulse tadi udah mulai ramai yang share?", "💬 Udah May! Komentar positif langsung kupantau 24 jam ✨"]],
+      lia_maya: [["💬 May, audiens global suka banget sama metafora visual tadi", "💬 Siap, kita jaga konsistensi upload harian Motion Pulse!"]],
+      bos_jem_tari: [["💬 Gimana render scene motivasi Motion Pulse Lantai 3?", "💬 Lancar Bos, animasi 9:16 & vocal English siap tayang!"]]
+    };
+
+    const obstacleBoxes = [
+      ...Object.values(deskZones).map(z => ({ minX: z.x - 1.25, maxX: z.x + 1.25, minZ: z.z - 0.05, maxZ: z.z + 1.25 })),
+      { minX: 5.25, maxX: 5.75, minZ: 2.1, maxZ: 7.7 },
+      { minX: 7.45, maxX: 13.0, minZ: 1.95, maxZ: 2.45 },
+      { minX: 8.95, maxX: 9.45, minZ: -7.8, maxZ: -3.55 },
+      { minX: -7.65, maxX: -4.75, minZ: 4.85, maxZ: 6.35 },
+      { minX: 10.45, maxX: 13.35, minZ: -3.35, maxZ: 1.75 }
+    ];
+
+    function cegahTembusRintangan(pos) {
+      for (const box of obstacleBoxes) {
+        if (pos.x > box.minX && pos.x < box.maxX && pos.z > box.minZ && pos.z < box.maxZ) {
+          const dLeft = Math.abs(pos.x - box.minX), dRight = Math.abs(pos.x - box.maxX);
+          const dBack = Math.abs(pos.z - box.minZ), dFront = Math.abs(pos.z - box.maxZ);
+          const minD = Math.min(dLeft, dRight, dBack, dFront);
+          if (minD === dBack) pos.z = box.minZ - 0.10;
+          else if (minD === dFront) pos.z = box.maxZ + 0.10;
+          else if (minD === dLeft) pos.x = box.minX - 0.10;
+          else pos.x = box.maxX + 0.10;
+        }
+      }
+    }
+
+    function buatWorkstationDanStaf(id, shirtColor, hairColor) {
+      const zone = deskZones[id];
+      const deskGroup = new THREE.Group();
+      deskGroup.position.set(zone.x, 0, zone.z);
+
+      const deskWidth = id === 'bos_jem' ? 2.4 : 2.1;
+      const deskColor = id === 'bos_jem' ? 0x1e293b : 0xf8fafc;
+
+      const deskTop = new THREE.Mesh(new THREE.BoxGeometry(deskWidth, 0.08, 1.05), new THREE.MeshStandardMaterial({ color: deskColor }));
+      deskTop.position.set(0, 0.78, 0.55); deskTop.castShadow = true; deskTop.receiveShadow = true;
+      deskGroup.add(deskTop);
+
+      const deskLegL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.76, 0.9), trimMat);
+      deskLegL.position.set(-deskWidth / 2 + 0.15, 0.38, 0.55); deskGroup.add(deskLegL);
+      const deskLegR = deskLegL.clone(); deskLegR.position.set(deskWidth / 2 - 0.15, 0.38, 0.55); deskGroup.add(deskLegR);
+
+      const monitor = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.56, 0.05), trimMat);
+      monitor.position.set(0, 1.24, 0.72); deskGroup.add(monitor);
+
+      const screenMat = new THREE.MeshStandardMaterial({
+        color: 0x05080f, map: activeScreenTexture, emissive: 0x3b82f6, emissiveMap: activeScreenTexture, emissiveIntensity: 0.0
+      });
+      const screen = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.50, 0.06), screenMat);
+      screen.position.set(0, 1.24, 0.71); deskGroup.add(screen);
+
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, 0.52), trimMat);
+      seat.position.set(0, 0.46, -0.15); deskGroup.add(seat);
+      const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.68, 0.08), trimMat);
+      backrest.position.set(0, 0.84, -0.40); deskGroup.add(backrest);
+
+      scene.add(deskGroup);
+
+      const charRoot = new THREE.Group();
+      const homePos = new THREE.Vector3(zone.x, 0, zone.z - 0.14);
+      charRoot.position.copy(homePos);
+
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.6 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.7 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
+
+      const bodyPivot = new THREE.Group();
+      charRoot.add(bodyPivot);
+
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.18, 0.58, 16), shirtMat);
+      torso.position.set(0, 0.95, 0); torso.castShadow = true;
+      bodyPivot.add(torso);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 20), skinMat);
+      head.position.set(0, 1.42, 0); head.castShadow = true;
+      bodyPivot.add(head);
+
+      const hair = new THREE.Mesh(
+        new THREE.SphereGeometry(0.19, 20, 20, 0, Math.PI * 2, 0, Math.PI * 0.55),
+        new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.85 })
+      );
+      hair.position.set(0, 1.44, -0.01);
+      bodyPivot.add(hair);
+
+      const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.05, 0.48, 12), shirtMat);
+      armL.position.set(-0.24, 1.02, 0); bodyPivot.add(armL);
+      const armR = armL.clone(); armR.position.set(0.24, 1.02, 0); bodyPivot.add(armR);
+
+      const coffeeCup = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.11, 12), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+      coffeeCup.position.set(0, -0.24, 0.08); coffeeCup.visible = false;
+      armR.add(coffeeCup);
+
+      const folderProp = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.03, 0.34), new THREE.MeshStandardMaterial({ color: 0x60a5fa }));
+      folderProp.position.set(0, -0.22, 0.14); folderProp.visible = false;
+      armR.add(folderProp);
+
+      const phoneProp = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.15, 0.015), new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x3b82f6, emissiveIntensity: 0.4 }));
+      phoneProp.position.set(0, -0.24, 0.07); phoneProp.visible = false;
+      armR.add(phoneProp);
+
+      const bottleProp = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.18, 12), new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 }));
+      bottleProp.position.set(0, -0.24, 0.07); bottleProp.visible = false;
+      armR.add(bottleProp);
+
+      const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.62, 12), pantsMat);
+      legL.position.set(-0.10, 0.35, 0); bodyPivot.add(legL);
+      const legR = legL.clone(); legR.position.set(0.10, 0.35, 0); bodyPivot.add(legR);
+
+      scene.add(charRoot);
+
+      agents3D[id] = {
+        id, root: charRoot, body: bodyPivot, armL, armR, legL, legR, screenMat,
+        coffeeCup, folderProp, phoneProp, bottleProp,
+        homePos: homePos.clone(), aisleX: zone.aisleX, corridorZ: zone.corridorZ,
+        peerId: zone.peer, inManagerRoom: Boolean(zone.inManagerRoom),
+        waypoints: [], prevServerStatus: 'Standby', serverStatus: id === 'lia' ? 'Working' : 'Standby',
+        serverBubble: '', mode: 'AT_DESK', timer: 14 + Math.random() * 18,
+        localBubble: '', breakType: '', chatPartner: null, pendingChatLine: '', chatReplyText: '',
+        reportOutside: false
+      };
+    }
+
+    buatWorkstationDanStaf('raka',    0x0ea5e9, 0x0f172a);
+    buatWorkstationDanStaf('tari',    0x8b5cf6, 0x1e1b18);
+    buatWorkstationDanStaf('maya',    0x2563eb, 0x111827);
+    buatWorkstationDanStaf('lia',     0x06b6d4, 0x451a03);
+    buatWorkstationDanStaf('bos_jem', 0xdc2626, 0x090d16);
+
+    function sembunyikanSemuaProp(ag) {
+      ag.coffeeCup.visible = false; ag.folderProp.visible = false; ag.phoneProp.visible = false; ag.bottleProp.visible = false;
+    }
+
+    function isBosJemDiDalamKantor() {
+      const bos = agents3D['bos_jem'];
+      if (!bos) return true;
+      return (bos.root.position.x > 5.55 && bos.root.position.z > 2.25);
+    }
+
+    function buatRuteAman(ag, tujuanAkhir, jenisTujuan) {
+      const rute = [];
+      if (ag.inManagerRoom) {
+        rute.push(new THREE.Vector3(6.8, 0, 4.4), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 0.0));
+      } else {
+        rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z), new THREE.Vector3(ag.aisleX, 0, ag.corridorZ));
+      }
+
+      if (jenisTujuan === 'TOILET') {
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(7.6, 0, 0.0), new THREE.Vector3(7.6, 0, -2.5), new THREE.Vector3(9.95, 0, -2.5), new THREE.Vector3(9.95, 0, -4.4), new THREE.Vector3(11.2, 0, -5.6));
+      } else if (jenisTujuan === 'COFFEE' || jenisTujuan === 'WATER_SNACK') {
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(7.2, 0, 0.0), new THREE.Vector3(7.2, 0, -5.8), tujuanAkhir.clone());
+      } else if (jenisTujuan === 'STRETCH') {
+        rute.length = 0;
+        if (ag.inManagerRoom) rute.push(new THREE.Vector3(6.8, 0, 4.4));
+        else rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z - 0.15));
+      } else if (jenisTujuan === 'WHITEBOARD') {
+        rute.push(new THREE.Vector3(-2.2, 0, ag.corridorZ), new THREE.Vector3(-2.2, 0, -6.3));
+      } else if (jenisTujuan === 'CHAT_PEER') {
+        const peerZone = deskZones[ag.peerId];
+        rute.push(new THREE.Vector3(peerZone.aisleX, 0, peerZone.corridorZ), new THREE.Vector3(peerZone.aisleX, 0, peerZone.z - 0.15));
+      } else if (jenisTujuan === 'HANDOVER_TARI') {
+        rute.push(new THREE.Vector3(-2.2, 0, -1.4), new THREE.Vector3(-2.2, 0, -4.2));
+      } else if (jenisTujuan === 'HANDOVER_MAYA') {
+        rute.push(new THREE.Vector3(-2.2, 0, 3.0), new THREE.Vector3(-6.6, 0, 3.0), new THREE.Vector3(-6.6, 0, 0.8));
+      } else if (jenisTujuan === 'REPORT_MANAGER') {
+        const bos = agents3D['bos_jem'];
+        if (bos && !isBosJemDiDalamKantor()) {
+          ag.reportOutside = true;
+          const bx = Math.max(-10.5, Math.min(8.5, bos.root.position.x));
+          const bz = Math.max(-5.5, Math.min(4.0, bos.root.position.z));
+          const offsetX = (bx > -1.0) ? -0.95 : 0.95;
+          rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(bx + offsetX, 0, 0.0), new THREE.Vector3(bx + offsetX, 0, bz));
+        } else {
+          ag.reportOutside = false;
+          rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(7.4, 0, 4.4));
+        }
+      } else if (jenisTujuan === 'SUPERVISE') {
+        rute.push(new THREE.Vector3(-2.2, 0, 0.0));
+      }
+      ag.waypoints = rute;
+    }
+
+    function buatRutePulang(ag, dariToilet = false) {
+      const rute = [];
+      if (dariToilet) {
+        rute.push(new THREE.Vector3(9.95, 0, -4.4), new THREE.Vector3(9.95, 0, -2.5), new THREE.Vector3(7.6, 0, -2.5), new THREE.Vector3(7.6, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
+      } else if (ag.breakType === 'WHITEBOARD' || ag.breakType === 'COFFEE' || ag.breakType === 'WATER_SNACK') {
+        rute.push(new THREE.Vector3(ag.root.position.x, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
+      } else if (ag.breakType === 'REPORT_MANAGER') {
+        if (ag.reportOutside) {
+          rute.push(new THREE.Vector3(ag.root.position.x, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
+        } else {
+          rute.push(new THREE.Vector3(6.8, 0, 4.4), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
+        }
+      } else if (ag.breakType !== 'STRETCH') {
+        const safeZ = (ag.root.position.z < 0.5) ? -1.4 : 3.0;
+        rute.push(new THREE.Vector3(ag.root.position.x, 0, safeZ));
+      }
+
+      if (ag.inManagerRoom) {
+        rute.push(new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 4.4), ag.homePos.clone());
+      } else {
+        if (ag.breakType !== 'STRETCH') {
+          rute.push(new THREE.Vector3(ag.aisleX, 0, ag.corridorZ), new THREE.Vector3(ag.aisleX, 0, ag.homePos.z));
+        }
+        rute.push(ag.homePos.clone());
+      }
+      ag.waypoints = rute;
+    }
+
+    let globalProjectBusy = false;
+    let isOfficeOpenNow = true;
+
+    function picuEstafetKerja(id, statusBaru) {
+      const ag = agents3D[id];
+      if (!ag) return;
+      if (id === 'raka' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_TARI'); ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar naskah analogi ke Tari...';
+      } else if (id === 'tari' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_MAYA'); ag.folderProp.visible = true; ag.localBubble = '🎬 Mengoper Reel + Vocal ke Maya...';
+      } else if (statusBaru === 'Working' && id !== 'lia' && ag.mode !== 'AT_DESK' && ag.mode !== 'BREAK_BACK') {
+        const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
+        ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Kembali ke meja kerja...';
+      }
+      ag.prevServerStatus = statusBaru;
+    }
+
+    let weatherState = { is_day: false, is_raining: true, wind_speed: 5 };
+    async function syncWeather() {
+      try {
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-0.0263&longitude=109.3425&current=temperature_2m,precipitation,weather_code,wind_speed_10m,is_day');
+        const data = await res.json();
+        const cur = data.current || {};
+        const wcode = cur.weather_code ?? 61;
+        const isRaining = (cur.precipitation > 0) || [51,53,55,61,63,65,80,81,82,95,96,99].includes(wcode);
+        const isDay = Boolean(cur.is_day);
+        const temp = Math.round(cur.temperature_2m ?? 27);
+        weatherState = { is_day: isDay, is_raining: isRaining, wind_speed: cur.wind_speed_10m || 5 };
+
+        const icon = isRaining ? '🌧️' : (isDay ? '☀️' : '🌙');
+        const cond = isRaining ? 'Hujan' : (isDay ? 'Cerah' : 'Malam');
+        document.getElementById('weather-badge').innerText = `${icon} Pontianak: ${temp}°C • ${cond}`;
+
+        if (isDay) {
+          scene.background.setHex(isRaining ? 0x475569 : 0x38bdf8);
+          scene.fog.color.setHex(isRaining ? 0x475569 : 0x38bdf8);
+          hemiLight.intensity = isRaining ? 0.75 : 1.1;
+        } else {
+          scene.background.setHex(0x070b14);
+          scene.fog.color.setHex(0x070b14);
+          hemiLight.intensity = 0.72;
+        }
+        rainSystem.visible = isRaining;
+      } catch (e) {}
+    }
+    setInterval(syncWeather, 60000);
+    syncWeather();
+
+    function namaKapital(id) {
+      if (id === 'bos_jem') return 'Bos Jem';
+      return id.charAt(0).toUpperCase() + id.slice(1);
+    }
+
+    const clock = new THREE.Clock();
+    function updateLivingStudio() {
+      const dt = Math.min(clock.getDelta(), 0.1);
+      const t = clock.getElapsedTime();
+
+      if (rainSystem.visible) {
+        const posArr = rainGeo.attributes.position.array;
+        for (let i = 0; i < rainCount; i++) {
+          posArr[i * 3 + 1] -= 14.0 * dt;
+          posArr[i * 3] -= (weatherState.wind_speed * 0.12) * dt;
+          if (posArr[i * 3 + 1] < -6.5) { posArr[i * 3 + 1] = 13.5; if (posArr[i * 3] < -30) posArr[i * 3] = -13.5; }
+        }
+        rainGeo.attributes.position.needsUpdate = true;
+      }
+      trees.forEach((tr, idx) => { tr.rotation.z = Math.sin(t * 2.2 + idx) * (0.02 + weatherState.wind_speed * 0.004); });
+
+      officeCeilingLight.intensity = isOfficeOpenNow ? 0.95 : 0.08;
+      managerRoomLight.intensity = isOfficeOpenNow ? 0.9 : 0.08;
+      acLeds.forEach(led => led.color.setHex(isOfficeOpenNow ? 0x22c55e : 0x1e293b));
+
+      const jumlahYangAktifLuarMeja = Object.values(agents3D).filter(a => a.mode.startsWith('BREAK_')).length;
+      let adaDiDalamToilet = false, pintuToiletHarusBuka = false, pintuManajerHarusBuka = false;
+
+      for (const [id, ag] of Object.entries(agents3D)) {
+        if (!isOfficeOpenNow) { ag.screenMat.color.setHex(0x05080f); ag.screenMat.emissiveIntensity = 0.0; continue; }
+
+        if (globalProjectBusy && id !== 'lia' && (ag.mode === 'BREAK_GO' || ag.mode === 'BREAK_STAY')) {
+          const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
+          ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Shift Motion Pulse aktif! Kembali...';
+        }
+
+        if (id === 'bos_jem' && globalProjectBusy && ag.mode === 'AT_DESK' && Math.sin(t * 0.25) > 0.94) {
+          ag.mode = 'SUPERVISE'; buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Mengawasi produksi FB Reels Lt. 3...';
+        }
+
+        const bolehAktivitasLuarMeja = (id === 'lia') || (!globalProjectBusy && ag.serverStatus !== 'Working');
+        if (bolehAktivitasLuarMeja) {
+          ag.timer -= dt;
+          if (ag.timer <= 0) {
+            if (ag.mode === 'AT_DESK' && jumlahYangAktifLuarMeja < 2) {
+              const pilihanAktivitas = ag.inManagerRoom
+                ? ['SUPERVISE', 'WHITEBOARD', 'STRETCH', 'COFFEE', 'TOILET']
+                : (id === 'lia' ? ['STRETCH', 'WATER_SNACK', 'COFFEE', 'TOILET', 'REPORT_MANAGER'] : ['CHAT_PEER', 'WHITEBOARD', 'REPORT_MANAGER', 'STRETCH', 'WATER_SNACK', 'COFFEE', 'TOILET']);
+              const acak = pilihanAktivitas[Math.floor(Math.random() * pilihanAktivitas.length)];
+              const peerAg = agents3D[ag.peerId];
+              ag.breakType = (acak === 'CHAT_PEER' && (!peerAg || peerAg.mode !== 'AT_DESK')) ? 'STRETCH' : acak;
+              ag.mode = 'BREAK_GO';
+              sembunyikanSemuaProp(ag);
+
+              if (ag.breakType === 'CHAT_PEER') {
+                buatRuteAman(ag, null, 'CHAT_PEER');
+                const daftarDialog = obrolanSantaiBank[`${id}_${ag.peerId}`] || [["💬 Gimana progres Reel Motion Pulse hari ini?", "💬 Lancar siap publish ke Facebook!"]];
+                const dialogTerpilih = daftarDialog[Math.floor(Math.random() * daftarDialog.length)];
+                ag.localBubble = `🚶 Menghampiri ${namaKapital(peerAg.id)}...`;
+                ag.chatPartner = peerAg; ag.pendingChatLine = dialogTerpilih[0]; ag.chatReplyText = dialogTerpilih[1];
+              } else if (ag.breakType === 'REPORT_MANAGER') {
+                buatRuteAman(ag, null, 'REPORT_MANAGER'); ag.folderProp.visible = true;
+                ag.localBubble = isBosJemDiDalamKantor() ? '📂 Melapor ke ruang Bos Jem...' : '📂 Menemui Bos Jem...';
+              } else if (ag.breakType === 'STRETCH') {
+                buatRuteAman(ag, null, 'STRETCH'); ag.localBubble = '🙆 Peregangan badan...';
+              } else if (ag.breakType === 'WHITEBOARD') {
+                buatRuteAman(ag, null, 'WHITEBOARD'); ag.localBubble = '📊 Mengecek SOP Motion Pulse...';
+              } else if (ag.breakType === 'WATER_SNACK') {
+                buatRuteAman(ag, new THREE.Vector3(5.8, 0, -6.0), 'WATER_SNACK'); ag.localBubble = '💧 Mengambil air minum...';
+              } else if (ag.breakType === 'COFFEE') {
+                buatRuteAman(ag, new THREE.Vector3(7.2, 0, -6.0), 'COFFEE'); ag.localBubble = '☕ Bikin kopi di pantry...';
+              } else if (ag.breakType === 'SUPERVISE') {
+                buatRuteAman(ag, null, 'SUPERVISE'); ag.localBubble = '👀 Memantau studio Lantai 3...';
+              } else {
+                buatRuteAman(ag, null, 'TOILET'); ag.localBubble = '🚻 Ke toilet...';
+              }
+            } else if (ag.mode === 'BREAK_STAY' || ag.mode === 'SUPERVISE') {
+              const dariToilet = (ag.breakType === 'TOILET' && ag.mode === 'BREAK_STAY');
+              if (ag.chatPartner) { ag.chatPartner.localBubble = ''; ag.chatPartner.root.rotation.y = 0; ag.chatPartner = null; }
+              ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Kembali ke meja...';
+            }
+          }
+        }
+
+        if (Math.hypot(ag.root.position.x - 9.95, ag.root.position.z - (-3.7)) < 1.25 && ag.waypoints.length > 0) pintuToiletHarusBuka = true;
+        if (ag.mode === 'BREAK_STAY' && ag.breakType === 'TOILET') adaDiDalamToilet = true;
+        if (Math.hypot(ag.root.position.x - 6.8, ag.root.position.z - 2.2) < 1.25 && ag.waypoints.length > 0) pintuManajerHarusBuka = true;
+
+        if (ag.waypoints.length > 0) {
+          const nextPt = ag.waypoints[0];
+          const dist = ag.root.position.distanceTo(nextPt);
+          if (dist > 0.08) {
+            ag.body.position.y = Math.abs(Math.sin(t * 10)) * 0.035;
+            const dir = new THREE.Vector3().subVectors(nextPt, ag.root.position).normalize();
+            ag.root.position.addScaledVector(dir, 2.45 * dt);
+            cegahTembusRintangan(ag.root.position);
+            ag.root.rotation.y = Math.atan2(dir.x, dir.z);
+            ag.legL.rotation.x = Math.sin(t * 10) * 0.55; ag.legR.rotation.x = -Math.sin(t * 10) * 0.55;
+            ag.armL.rotation.x = -Math.sin(t * 10) * 0.42; ag.armR.rotation.x = ag.folderProp.visible ? -Math.PI / 3 : Math.sin(t * 10) * 0.42;
+          } else { ag.root.position.copy(nextPt); ag.waypoints.shift(); }
+        } else {
+          if (ag.mode === 'HANDOVER_GO') { ag.mode = 'HANDOVER_BACK'; buatRutePulang(ag, false); sembunyikanSemuaProp(ag); ag.localBubble = 'Berkas diserahkan!'; }
+          else if (ag.mode === 'HANDOVER_BACK' || ag.mode === 'BREAK_BACK') {
+            ag.mode = 'AT_DESK'; ag.breakType = ''; ag.reportOutside = false;
+            ag.timer = (id === 'lia') ? (35 + Math.random() * 30) : (18 + Math.random() * 25);
+            ag.localBubble = ''; ag.root.rotation.y = 0; ag.armR.rotation.z = 0; ag.armL.rotation.z = 0;
+          } else if (ag.mode === 'BREAK_GO') {
+            ag.mode = 'BREAK_STAY'; ag.timer = 7.0;
+            if (ag.breakType === 'COFFEE') { ag.coffeeCup.visible = true; ag.root.rotation.y = Math.PI; ag.localBubble = '☕ Menikmati kopi...'; }
+            else if (ag.breakType === 'WATER_SNACK') { ag.bottleProp.visible = true; ag.root.rotation.y = Math.PI; ag.localBubble = '💧 Minum air segar...'; }
+            else if (ag.breakType === 'TOILET') { ag.localBubble = '🚻 Di dalam toilet'; }
+            else if (ag.breakType === 'WHITEBOARD') { ag.root.rotation.y = Math.PI; ag.localBubble = '📊 Cek target Motion Pulse...'; }
+            else if (ag.breakType === 'REPORT_MANAGER') {
+              const bos = agents3D['bos_jem'];
+              if (bos) {
+                const dx = bos.root.position.x - ag.root.position.x;
+                const dz = bos.root.position.z - ag.root.position.z;
+                ag.root.rotation.y = Math.atan2(dx, dz);
+                if (bos.mode !== 'AT_DESK') {
+                  bos.root.rotation.y = Math.atan2(-dx, -dz);
+                  bos.localBubble = '👍 Bagus, lanjutkan Reels Motion Pulse!';
+                }
+              }
+              ag.localBubble = '📂 Laporan FB Reels aman Bos!';
+            }
+            else if (ag.breakType === 'STRETCH') { ag.root.rotation.y = 0.4; ag.localBubble = '🙆 Peregangan...'; }
+            else if (ag.breakType === 'SUPERVISE') { ag.root.rotation.y = -Math.PI / 2; ag.localBubble = '👀 Semua sesuai SOP!'; }
+            else if (ag.breakType === 'CHAT_PEER') {
+              ag.localBubble = ag.pendingChatLine;
+              if (ag.chatPartner) {
+                const dx = ag.chatPartner.root.position.x - ag.root.position.x, dz = ag.chatPartner.root.position.z - ag.root.position.z;
+                ag.root.rotation.y = Math.atan2(dx, dz); ag.chatPartner.root.rotation.y = Math.atan2(-dx, -dz);
+                ag.chatPartner.localBubble = ag.chatReplyText;
+              }
+            }
+          } else if (ag.mode === 'SUPERVISE') { ag.timer = 5; ag.root.rotation.y = -Math.PI / 2; }
+
+          if (ag.mode === 'AT_DESK') {
+            ag.body.position.y = -0.18 + Math.sin(t * 2.2 + id.length) * 0.01;
+            ag.legL.rotation.x = -Math.PI / 2.2; ag.legR.rotation.x = -Math.PI / 2.2;
+            ag.armL.rotation.z = 0; ag.armR.rotation.z = 0;
+            if (ag.serverStatus === 'Working' || id === 'lia') {
+              ag.armL.rotation.x = -Math.PI / 3 + Math.sin(t * 20) * 0.10;
+              ag.armR.rotation.x = -Math.PI / 3 + Math.cos(t * 20) * 0.10;
+              ag.screenMat.color.setHex(0xffffff); ag.screenMat.emissiveIntensity = 0.85 + Math.sin(t * 8) * 0.12;
+            } else {
+              ag.armL.rotation.x = -Math.PI / 3.6; ag.armR.rotation.x = -Math.PI / 3.6 + Math.sin(t * 1.5) * 0.04;
+              ag.screenMat.color.setHex(0x94a3b8); ag.screenMat.emissiveIntensity = 0.35;
+            }
+          } else {
+            ag.screenMat.color.setHex(0x05080f); ag.screenMat.emissiveIntensity = 0.0;
+            ag.body.position.y = Math.sin(t * 2.5) * 0.015; ag.legL.rotation.x = 0; ag.legR.rotation.x = 0;
+            if (ag.breakType === 'STRETCH' && ag.mode === 'BREAK_STAY') {
+              ag.armL.rotation.x = -Math.PI * 0.85; ag.armR.rotation.x = -Math.PI * 0.85; ag.armL.rotation.z = -0.2; ag.armR.rotation.z = 0.2;
+            } else if (ag.coffeeCup.visible || ag.bottleProp.visible) {
+              ag.armL.rotation.x = 0; ag.armR.rotation.x = -Math.PI / 2.5 + Math.sin(t * 2) * 0.15;
+            } else { ag.armL.rotation.x = 0; ag.armR.rotation.x = 0; }
+          }
+        }
+
+        const pos = new THREE.Vector3();
+        ag.root.getWorldPosition(pos);
+        pos.y += (ag.mode === 'AT_DESK') ? 1.65 : 1.85;
+        pos.project(camera);
+
+        const x = (pos.x * 0.5 + 0.5) * container.clientWidth;
+        const y = (-(pos.y * 0.5) + 0.5) * container.clientHeight;
+        const el = document.getElementById(`label-${id}`);
+        if (el) {
+          el.style.left = `${x}px`; el.style.top = `${y}px`;
+          const bubbleEl = el.querySelector('.bubble'), dotEl = el.querySelector('.dot');
+          const teks = ag.localBubble || ag.serverBubble || (id === 'lia' ? 'Siaga 24 Jam • Pantau FB Motion Pulse' : '');
+          if (teks) { bubbleEl.style.display = 'block'; bubbleEl.innerText = teks; } else { bubbleEl.style.display = 'none'; }
+          if (ag.mode.startsWith('BREAK_')) dotEl.className = 'dot break';
+          else if (ag.serverStatus === 'Working' || id === 'lia') dotEl.className = 'dot working';
+          else if (ag.serverStatus === 'Monitoring') dotEl.className = 'dot monitoring';
+          else dotEl.className = 'dot';
+        }
+      }
+
+      toiletDoorPivot.rotation.y += ((pintuToiletHarusBuka ? (Math.PI / 2.2) : 0) - toiletDoorPivot.rotation.y) * 0.15;
+      toiletStatusLight.material.color.setHex(adaDiDalamToilet ? 0xef4444 : 0x22c55e);
+      mgrDoorPivot.rotation.y += ((pintuManajerHarusBuka ? (Math.PI / 2.2) : 0) - mgrDoorPivot.rotation.y) * 0.15;
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      updateLivingStudio();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    let lastLogSignature = '';
+
+    async function syncState() {
+      try {
+        const rawUrl = 'https://raw.githubusercontent.com/webcode-collab/zona-nganggur/main/status_fb.json?t=' + Date.now();
+        let res = await fetch(rawUrl, { cache: 'no-store' });
+        if (!res.ok) res = await fetch('./status_fb.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const state = await res.json();
+
+        isOfficeOpenNow = (state.office_open !== undefined) ? Boolean(state.office_open) : true;
+
+        const kuotaBelumTuntas = state.daily_quota ? ((state.daily_quota.reels_count || 0) < 1) : true;
+        globalProjectBusy = ((state.active_work === 1) || kuotaBelumTuntas) && isOfficeOpenNow;
+
+        const badgeEl = document.getElementById('crew-active');
+        badgeEl.className = isOfficeOpenNow ? 'badge green' : 'badge closed';
+        badgeEl.innerText = isOfficeOpenNow ? 'SHIFT 24 JAM' : 'ISTIRAHAT';
+
+        if (state.daily_quota) {
+          document.getElementById('quota-badge').innerText = `🎬 FB Reels ${state.daily_quota.reels_count || 0}/1`;
+        }
+
+        document.getElementById('last-sync-text').innerText = state.last_updated ? `Sync: ${state.last_updated.split(' ')[1] || state.last_updated} WIB` : 'Cloud Aktif';
+
+        const crewList = document.getElementById('crew-list');
+        crewList.innerHTML = '';
+
+        const crewData = state.crew || {};
+        const crewMap = {
+          raka:    crewData.raka    || { name: 'Raka',    role: 'Motion Pulse Analogy Lead', division: 'Riset Problem Solving & Naskah Scene', status: 'Standby', bubble: 'Siap meriset analogi baru' },
+          tari:    crewData.tari    || { name: 'Tari',    role: 'Autonomous Motion & Voice Coder', division: 'Coding Animasi 2D & Vocal AI', status: 'Standby', bubble: 'Menunggu konsep dari Raka' },
+          maya:    crewData.maya    || { name: 'Maya',    role: 'Motion Pulse Reels Publisher', division: 'Caption English & Upload FB Reels', status: 'Standby', bubble: 'Siap upload ke Motion Pulse' },
+          lia:     crewData.lia     || { name: 'Lia',     role: '23H FB Community & Anti-Spam', division: 'Pantau Komentar & Interaksi FB', status: 'Working', bubble: 'Siaga 24 jam jaga Motion Pulse' },
+          bos_jem: crewData.bos_jem || { name: 'Bos Jem', role: 'Head of Studio (Lantai 1, 2 & 3)', division: 'Mandor Produksi Otonom Lantai 3', status: 'Monitoring', bubble: 'Mengawasi Tim FB Motion Pulse' }
+        };
+
+        for (const [key, info] of Object.entries(crewMap)) {
+          if (isOfficeOpenNow) picuEstafetKerja(key, info.status);
+          const ag = agents3D[key];
+          const statusEfektif = (key === 'lia' && isOfficeOpenNow) ? 'Working' : (isOfficeOpenNow ? info.status : 'Off-Duty');
+          if (ag) { ag.root.visible = isOfficeOpenNow; ag.serverStatus = statusEfektif; ag.serverBubble = isOfficeOpenNow ? info.bubble : ''; }
+          const elLabel = document.getElementById(`label-${key}`);
+          if (elLabel) elLabel.style.display = isOfficeOpenNow ? 'flex' : 'none';
+
+          const statusTampil = isOfficeOpenNow ? (ag && ag.localBubble ? ag.localBubble : (info.bubble || 'Standby di meja')) : 'Istirahat Sistem';
+          crewList.innerHTML += `
+            <div class="crew-card">
+              <div class="crew-header"><span>${info.name}</span><span style="color:${isOfficeOpenNow ? '#3fb950' : '#f85149'}">${statusEfektif}</span></div>
+              <div class="crew-role">${info.role} • ${info.division}</div>
+              <div class="crew-status">${statusTampil}</div>
+            </div>
+          `;
+        }
+
+        const watchBox = document.getElementById('watchlist-box');
+        if (state.watchlist && state.watchlist.length > 0) {
+          watchBox.innerHTML = state.watchlist.map((v, i) => `
+            <div class="watch-item">
+              <div>${i + 1}. <a href="${v.url}" target="_blank" rel="noopener">${v.title}</a></div>
+              <div class="watch-meta">🔥 Potensi Audiens Global: ${Number(v.engagement_score).toLocaleString()} • ${v.dub_type || 'Tari Autonomous Code'}</div>
+            </div>
+          `).join('');
+        }
+
+        const logList = state.logs || [];
+        const sig = logList.join('|');
+        if (sig !== lastLogSignature) {
+          lastLogSignature = sig;
+          const logBox = document.getElementById('activity-log');
+          logBox.innerHTML = logList.map(l => `<div>${l}</div>`).join('');
+          logBox.scrollTop = 0;
+        }
+
+        if (state.latest_seo && state.latest_seo.fb_title) {
+          const fbLink = state.latest_seo.fb_url || 'https://www.facebook.com/';
+          document.getElementById('seo-title').innerHTML = `Terakhir Tayang Motion Pulse: <a href="${fbLink}" target="_blank" rel="noopener" style="color:#60a5fa; text-decoration:underline;">${state.latest_seo.fb_title}</a>`;
+        }
+      } catch (e) {}
+    }
+
+    setInterval(syncState, 3000);
+    syncState();
+
+    function mulaiKerja() {
+      window.open('https://github.com/webcode-collab/zona-nganggur/actions', '_blank');
+    }
+  </script>
+</body>
+</html>
