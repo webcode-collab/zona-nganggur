@@ -3,14 +3,14 @@
     "nana": {
       "name": "Nana",
       "role": "Yak Bayak Creative Lead",
-      "division": "Riset Topik Unik & Konsep 5s-Cut",
+      "division": "Riset Topik Unik & Tema Gaya Visual",
       "status": "Standby",
       "bubble": "Konsep 'The Decoy Identity: Why Your...' siap!"
     },
     "bimo": {
       "name": "Bimo",
       "role": "Autonomous Creative Coder",
-      "division": "Menulis Kodingan Animasi & Render",
+      "division": "Coding Gaya Animasi Episode & Render",
       "status": "Standby",
       "bubble": "Video hasil coding Bimo siap upload!"
     },
@@ -26,14 +26,14 @@
       "role": "23H Community & Anti-Spam",
       "division": "Hapus Spam & Balas Komen Inggris",
       "status": "Working",
-      "bubble": "Sapu 0 spam • Balas 1 komen"
+      "bubble": "Siaga 24 jam • Komentar Yak Bayak bersih"
     },
     "bos_jem": {
       "name": "Bos Jem",
       "role": "Head of Studio (Lantai 1 & 2)",
       "division": "Mandor Perintah Produksi Otonom",
       "status": "Monitoring",
-      "bubble": "Mengawasi Robot Self-Coding Lt. 2"
+      "bubble": "Kuota Yak Bayak (1 Long + 2 Shorts) tuntas!"
     }
   },
   "deleted_judol_count": 0,
@@ -94,6 +94,7 @@
     "shorts_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-06 15:00:32 WIB",
-  "channel_name": "Yak Bayak"
+  "last_updated": "2026-12-06 19:29:06 WIB",
+  "channel_name": "Yak Bayak",
+  "need_backup_link": false
 }
