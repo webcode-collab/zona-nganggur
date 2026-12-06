@@ -24,6 +24,8 @@ FB_PAGE_NAME = "Motion Pulse"
 STATUS_FILE = "status_fb.json"
 HISTORY_FILE = "riwayat_fb.json"
 
+TARGET_REELS_HARIAN = 2
+
 STORYBOARD_DIR = os.path.join("studio_3d", "storyboards_fb")
 GENERATED_JOBS_DIR = os.path.join("studio_3d", "generated_jobs_fb")
 OUTPUT_DIR = os.path.join("studio_3d", "output_fb")
@@ -181,7 +183,7 @@ def panggil_gemini_text(prompt_teks, timeout_sec=30):
 def perintahkan_raka_buat_konsep(riwayat_topik, state):
     update_crew(state, "raka", "Working", "Meriset analogi problem solving & naskah 8-scene...")
 
-    jumlah_segmen = 8  # ~36-40 detik (sweet spot Facebook Reels)
+    jumlah_segmen = 8
     seed_acak = f"FB Session {waktu_wib().strftime('%Y-%m-%d %H:%M:%S')} | Seed #{random.randint(10000, 99999)}"
 
     prompt = f"""
@@ -322,16 +324,16 @@ EPISODE BRIEF:
 FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 60 SECONDS):
 1. Load `TIMELINE_PATH` at runtime, generate `stage_fb.html` with HTML5 Canvas 2D + CSS, launch Chromium via `playwright.async_api.async_playwright` with `args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]` and `viewport={{"width": WIDTH, "height": HEIGHT}}, device_scale_factor=1`.
 2. FAST JPEG PIPE TO FFMPEG (NEVER use PNG screenshots):
-   - Start FFmpeg with:
+  - Start FFmpeg with:
      `[FFMPEG_BIN, "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-", "-i", AUDIO_PATH, "-f", "lavfi", "-i", f"anoisesrc=color=brown:amplitude=0.018:d={{TOTAL_DUR+1:.2f}}", "-filter_complex", "[2:a]lowpass=f=340,volume=0.32[amb];[1:a][amb]amix=inputs=2:duration=first[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "ultrafast", "-crf", "22", "-c:a", "aac", "-b:a", "160k", "-shortest", OUTPUT_MP4]`
-   - In the frame loop (`for i in range(int(TOTAL_DUR * FPS)):`), call `await page.evaluate(f"window.renderAtTime({{i / FPS:.4f}})")` and capture `await page.screenshot(type="jpeg", quality=88, animations="disabled")` directly into `proc.stdin.write(...)`.
+- In the frame loop (`for i in range(int(TOTAL_DUR * FPS)):`), call `await page.evaluate(f"window.renderAtTime({{i / FPS:.4f}})")` and capture `await page.screenshot(type="jpeg", quality=88, animations="disabled")` directly into `proc.stdin.write(...)`.
 3. CHARACTER & PROBLEM-SOLVING METAPHOR VISUALS:
-   - Render a sleek articulated minimalist character (casual t-shirt, smooth limb joints, rim lighting, energy bar/aura) interacting with physical problem-solving metaphors across `seg.index` (e.g., pushing against a glowing glass barrier, stepping back to zoom out and reveal an open gap, climbing fractured steps, aligning rotating rings, crossing a bridge of light).
-   - Include floating atmospheric particles, smooth camera zoom/pan per scene, top segmented progress bar, `@MotionPulse` watermark at bottom (`bottom: 130px`), uppercase `seg.tag` pill, and bold kinetic `seg.headline` in the upper-middle safe zone (`top: 290px`).
+- Render a sleek articulated minimalist character (casual t-shirt, smooth limb joints, rim lighting, energy bar/aura) interacting with physical problem-solving metaphors across `seg.index` (e.g., pushing against a glowing glass barrier, stepping back to zoom out and reveal an open gap, climbing fractured steps, aligning rotating rings, crossing a bridge of light).
+  - Include floating atmospheric particles, smooth camera zoom/pan per scene, top segmented progress bar, `@MotionPulse` watermark at bottom (`bottom: 130px`), uppercase `seg.tag` pill, and bold kinetic `seg.headline` in the upper-middle safe zone (`top: 290px`).
 4. ZERO SYNTAX ERROR RULES:
-   - NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
-   - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
-   - Ensure every triple-quoted string `'''` is closed and output ONLY raw executable Python code (no markdown fences).
+- NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
+  - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
+  - Ensure every triple-quoted string `'''` is closed and output ONLY raw executable Python code (no markdown fences).
 """
         kode_tari = panggil_gemini_code(perintah_ke_tari, timeout_sec=150)
         if not kode_tari or len(kode_tari) < 500:
@@ -390,7 +392,6 @@ async def _proses_upload_dan_komen_fb(file_path, caption_text, state):
         raise RuntimeError("Secret FB_COOKIES_JSON belum diatur di GitHub Secrets!")
 
     cookies = json.loads(FB_COOKIES_JSON)
-    # Normalisasi atribut sameSite agar diterima Playwright
     for c in cookies:
         if c.get("sameSite") not in ("Strict", "Lax", "None"):
             c["sameSite"] = "Lax"
@@ -407,7 +408,6 @@ async def _proses_upload_dan_komen_fb(file_path, caption_text, state):
         await context.add_cookies(cookies)
         page = await context.new_page()
 
-        # 1. Lia mengecek notifikasi / interaksi halaman Motion Pulse
         update_crew(state, "lia", "Working", f"Memeriksa komentar & interaksi {FB_PAGE_NAME}...")
         await page.goto("https://www.facebook.com/", wait_until="domcontentloaded", timeout=60000)
         await asyncio.sleep(4)
@@ -418,7 +418,6 @@ async def _proses_upload_dan_komen_fb(file_path, caption_text, state):
 
         update_crew(state, "lia", "Working", f"Siaga 24 jam • Halaman {FB_PAGE_NAME} aman")
 
-        # 2. Maya mengunggah Facebook Reel
         update_crew(state, "maya", "Working", f"Mengunggah Reel ke {FB_PAGE_NAME}...")
         await page.goto("https://www.facebook.com/reels/create", wait_until="domcontentloaded", timeout=60000)
         await asyncio.sleep(5)
@@ -428,21 +427,18 @@ async def _proses_upload_dan_komen_fb(file_path, caption_text, state):
         tambah_log(state, "Maya mengunggah file MP4 ke server Facebook Reels...")
         await asyncio.sleep(12)
 
-        # Klik Next (Step 1 -> Step 2)
         for _ in range(2):
             next_btn = page.get_by_role("button", name="Next").first
             if await next_btn.is_visible():
                 await next_btn.click()
                 await asyncio.sleep(4)
 
-        # Isi Caption Reels
         caption_box = page.locator('div[role="textbox"]').first
         if await caption_box.is_visible():
             await caption_box.click()
             await page.keyboard.type(caption_text, delay=10)
             await asyncio.sleep(2)
 
-        # Klik Publish / Post
         publish_btn = page.get_by_role("button", name="Publish").first
         if not await publish_btn.is_visible():
             publish_btn = page.get_by_role("button", name="Post").first
@@ -499,16 +495,16 @@ def main():
     riwayat = muat_json(HISTORY_FILE, {"topics": [], "published_files": []})
     riwayat_topik = set(riwayat.get("topics", []))
 
-    # Target harian: 1 Facebook Reel per hari (bisa dinaikkan ke 2 jika diinginkan)
-    if quota.get("reels_count", 0) >= 1:
+    if quota.get("reels_count", 0) >= TARGET_REELS_HARIAN:
         state["active_work"] = 0
-        update_crew(state, "bos_jem", "Monitoring", f"Kuota FB {CHANNEL_NAME} (1/1 Reels) tuntas!")
+        update_crew(state, "bos_jem", "Monitoring", f"Kuota FB {CHANNEL_NAME} ({TARGET_REELS_HARIAN}/{TARGET_REELS_HARIAN} Reels) tuntas!")
         state["last_updated"] = str_wib()
         simpan_json(STATUS_FILE, state)
         return
 
     state["active_work"] = 1
-    tambah_log(state, f"Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel baru untuk {CHANNEL_NAME}...")
+    reel_ke = quota.get("reels_count", 0) + 1
+    tambah_log(state, f"Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel #{reel_ke}/{TARGET_REELS_HARIAN} untuk {CHANNEL_NAME}...")
 
     try:
         data_naskah = perintahkan_raka_buat_konsep(riwayat_topik, state)
@@ -530,13 +526,13 @@ def main():
             "fb_url": fb_url
         }
 
-        tambah_log(state, f"SUKSES TAYANG [{CHANNEL_NAME} FB]: {data_naskah['topic']}")
+        tambah_log(state, f"SUKSES TAYANG [{CHANNEL_NAME} FB #{quota['reels_count']}/{TARGET_REELS_HARIAN}]: {data_naskah['topic']}")
         kirim_telegram(
-            f"📘🇺🇸 <b>[{CHANNEL_NAME.upper()} — LANTAI 3 FB REELS TAYANG]</b>\n"
+            f"📘🇺🇸 <b>[{CHANNEL_NAME.upper()} — LANTAI 3 FB REELS #{quota['reels_count']}/{TARGET_REELS_HARIAN} TAYANG]</b>\n"
             f"• Topik: {data_naskah['topic']}\n"
             f"• Tema Visual: {data_naskah.get('visual_theme', '-')}\n"
             f"• Jumlah Adegan: {len(data_naskah['segments'])} scene + Vocal AI\n"
-            f"• Kuota Hari Ini: Reels {quota['reels_count']}/1"
+            f"• Kuota Hari Ini: Reels {quota['reels_count']}/{TARGET_REELS_HARIAN}"
         )
 
         if os.path.exists(file_video):
