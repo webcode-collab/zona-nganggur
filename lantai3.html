@@ -126,7 +126,7 @@
       <span class="brand-title">📘 <strong>LT. 3 — MOTION PULSE FACEBOOK STUDIO</strong></span>
       <a href="./kids.html" class="floor-switch-btn" title="Turun ke Lantai 2: Yak Bayak">🔽 Turun ke Lt. 2 (Yak Bayak)</a>
       <span class="badge green" id="crew-active">SHIFT 24 JAM</span>
-      <span class="badge fb" id="quota-badge">🎬 FB Reels 0/1</span>
+      <span class="badge fb" id="quota-badge">🎬 FB Reels 0/2</span>
       <span class="badge" id="realtime-clock">🕒 WIB...</span>
       <span class="badge weather" id="weather-badge">🌤️ Pontianak: 31°C</span>
     </div>
@@ -171,7 +171,7 @@
         <span style="color:#60a5fa; font-size:10px;">● SCENE + VOCAL AI</span>
       </div>
       <div class="auto-engine-card">
-        <strong>Visual Problem-Solving Reels:</strong> Raka menyusun analogi motivasi berbahasa Inggris, Tari merender animasi 2D berkarakter + suara AI, lalu Maya mengunggah otomatis ke Page Motion Pulse.
+        <strong>Visual Problem-Solving Reels:</strong> Raka menyusun analogi motivasi berbahasa Inggris, Tari merender animasi 2D berkarakter + suara AI, lalu Maya mengunggah otomatis ke Page Motion Pulse (2 Reels/hari).
       </div>
 
       <div class="panel-title">Analogi Problem Solving Aktif (Riset Raka)</div>
@@ -233,7 +233,6 @@
       if (mode === 'outdoor')  { camera.position.set(-4.5, 3.6, 5.5);   controls.target.set(-18.0, 1.0, -2.0); }
     }
 
-    // Lantai 3: Tekstur Karpet Modern & Kayu Abu Gelap Eksekutif
     function buatTeksturLantaiLt3() {
       const canvas = document.createElement('canvas');
       canvas.width = 512; canvas.height = 512;
@@ -280,7 +279,7 @@
       ctx.fillStyle = '#0284c7'; ctx.fillRect(260, 75, 220, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px sans-serif';
       ctx.fillText('MAYA & LIA: FB PAGE 24J', 272, 102);
-      ctx.font = '12px sans-serif'; ctx.fillText('Auto-Publish & Engagement', 272, 124);
+      ctx.font = '12px sans-serif'; ctx.fillText('Target 2 Reels / Hari', 272, 124);
       ctx.fillStyle = '#3b82f6'; ctx.fillRect(30, 160, 130, 65);
       ctx.fillStyle = '#0ea5e9'; ctx.fillRect(185, 160, 130, 65);
       ctx.fillStyle = '#6366f1'; ctx.fillRect(340, 160, 140, 65);
@@ -307,7 +306,6 @@
     managerRoomLight.position.set(9.0, 3.5, 4.8);
     scene.add(managerRoomLight);
 
-    // Lantai 3 berada lebih tinggi di atas kota (y jalanan di -7.2)
     const outdoorGround = new THREE.Mesh(
       new THREE.PlaneGeometry(110, 110),
       new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.25 })
@@ -394,7 +392,6 @@
     const floorRightEdge = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 4.8), floorMatLt3);
     floorRightEdge.position.set(13.35, -0.15, -0.8); floorRightEdge.receiveShadow = true; scene.add(floorRightEdge);
 
-    // Lubang Tangga Turun ke Lt. 2
     const shaftWallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.2, 4.8), trimMat);
     shaftWallLeft.position.set(10.6, -1.6, -0.8); scene.add(shaftWallLeft);
     const shaftWallBack = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.2, 0.14), trimMat);
@@ -591,7 +588,7 @@
       raka_tari: [["💬 Tar, analogi problem solving hari ini tentang glass wall!", "💬 Siap Rak, langsung kubikin animasi karakter + vocal AI-nya!"]],
       tari_raka: [["💬 Rak, video Reels + vocal English udah selesai dirender!", "💬 Mantap, oper ke meja Maya buat publish ke Motion Pulse!"]],
       maya_lia: [["💬 Li, Reels Motion Pulse tadi udah mulai ramai yang share?", "💬 Udah May! Komentar positif langsung kupantau 24 jam ✨"]],
-      lia_maya: [["💬 May, audiens global suka banget sama metafora visual tadi", "💬 Siap, kita jaga konsistensi upload harian Motion Pulse!"]],
+      lia_maya: [["💬 May, audiens global suka banget sama metafora visual tadi", "💬 Siap, kita jaga target 2 Reels harian Motion Pulse!"]],
       bos_jem_tari: [["💬 Gimana render scene motivasi Motion Pulse Lantai 3?", "💬 Lancar Bos, animasi 9:16 & vocal English siap tayang!"]]
     };
 
@@ -960,7 +957,7 @@
             if (ag.breakType === 'COFFEE') { ag.coffeeCup.visible = true; ag.root.rotation.y = Math.PI; ag.localBubble = '☕ Menikmati kopi...'; }
             else if (ag.breakType === 'WATER_SNACK') { ag.bottleProp.visible = true; ag.root.rotation.y = Math.PI; ag.localBubble = '💧 Minum air segar...'; }
             else if (ag.breakType === 'TOILET') { ag.localBubble = '🚻 Di dalam toilet'; }
-            else if (ag.breakType === 'WHITEBOARD') { ag.root.rotation.y = Math.PI; ag.localBubble = '📊 Cek target Motion Pulse...'; }
+            else if (ag.breakType === 'WHITEBOARD') { ag.root.rotation.y = Math.PI; ag.localBubble = '📊 Cek target 2 Reels/hari...'; }
             else if (ag.breakType === 'REPORT_MANAGER') {
               const bos = agents3D['bos_jem'];
               if (bos) {
@@ -969,7 +966,7 @@
                 ag.root.rotation.y = Math.atan2(dx, dz);
                 if (bos.mode !== 'AT_DESK') {
                   bos.root.rotation.y = Math.atan2(-dx, -dz);
-                  bos.localBubble = '👍 Bagus, lanjutkan Reels Motion Pulse!';
+                  bos.localBubble = '👍 Bagus, lanjutkan 2 Reels Motion Pulse!';
                 }
               }
               ag.localBubble = '📂 Laporan FB Reels aman Bos!';
@@ -1054,7 +1051,7 @@
 
         isOfficeOpenNow = (state.office_open !== undefined) ? Boolean(state.office_open) : true;
 
-        const kuotaBelumTuntas = state.daily_quota ? ((state.daily_quota.reels_count || 0) < 1) : true;
+        const kuotaBelumTuntas = state.daily_quota ? ((state.daily_quota.reels_count || 0) < 2) : true;
         globalProjectBusy = ((state.active_work === 1) || kuotaBelumTuntas) && isOfficeOpenNow;
 
         const badgeEl = document.getElementById('crew-active');
@@ -1062,7 +1059,7 @@
         badgeEl.innerText = isOfficeOpenNow ? 'SHIFT 24 JAM' : 'ISTIRAHAT';
 
         if (state.daily_quota) {
-          document.getElementById('quota-badge').innerText = `🎬 FB Reels ${state.daily_quota.reels_count || 0}/1`;
+          document.getElementById('quota-badge').innerText = `🎬 FB Reels ${state.daily_quota.reels_count || 0}/2`;
         }
 
         document.getElementById('last-sync-text').innerText = state.last_updated ? `Sync: ${state.last_updated.split(' ')[1] || state.last_updated} WIB` : 'Cloud Aktif';
