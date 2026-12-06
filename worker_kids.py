@@ -44,6 +44,9 @@ GEMINI_MODELS = [
 
 MADE_FOR_KIDS = False
 
+TARGET_SHORTS_HARIAN = 2
+TARGET_LONG_HARIAN = 1
+
 POLA_SPAM = re.compile(
     r"(slot|gacor|maxwin|zeus|scatter|togel|judi|depo|withdraw|situs\s*resmi|link\s*bio|crypto\s*signals|whatsapp\s*me|telegram\s*me|free\s*money|sugar\s*daddy)",
     re.IGNORECASE
@@ -348,16 +351,16 @@ EPISODE BRIEF:
 FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 90 SECONDS):
 1. Load `TIMELINE_PATH` at runtime, generate `stage.html` with HTML5 Canvas 2D + CSS, launch Chromium via `playwright.async_api.async_playwright` with `args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]` and `viewport={{"width": WIDTH, "height": HEIGHT}}, device_scale_factor=1`.
 2. FAST JPEG PIPE TO FFMPEG (NEVER use PNG screenshots because PNG is 8x slower!):
-   - Start FFmpeg with:
+  - Start FFmpeg with:
      `[FFMPEG_BIN, "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-", "-i", AUDIO_PATH, "-f", "lavfi", "-i", f"anoisesrc=color=brown:amplitude=0.02:d={{TOTAL_DUR+1:.2f}}", "-filter_complex", "[2:a]lowpass=f=360,volume=0.35[amb];[1:a][amb]amix=inputs=2:duration=first[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "ultrafast", "-crf", "22", "-c:a", "aac", "-b:a", "160k", "-shortest", OUTPUT_MP4]`
-   - In the frame loop (`for i in range(int(TOTAL_DUR * FPS)):`), call `await page.evaluate(f"window.renderAtTime({{i / FPS:.4f}})")` and capture `await page.screenshot(type="jpeg", quality=88, animations="disabled")` directly into `proc.stdin.write(...)`.
+- In the frame loop (`for i in range(int(TOTAL_DUR * FPS)):`), call `await page.evaluate(f"window.renderAtTime({{i / FPS:.4f}})")` and capture `await page.screenshot(type="jpeg", quality=88, animations="disabled")` directly into `proc.stdin.write(...)`.
 3. RICH VISUALS CHANGING EVERY ~5 SECONDS:
-   - Every `seg.index` must switch visual composition across 10+ distinct procedural Canvas 2D scenes (cosmic horizon & thinker silhouette, rain-streaked city window, glowing neural web, rotating clockwork gears, ascending light staircase, ocean wave reflections, protective orbit shield, hourglass particles, compass & light rays, expanding focus rings), plus twinkling stars, bokeh dust, per-scene camera zoom/pan, and crisp cut flash transitions.
-   - Top segmented story progress bar (1 bar per segment), "{CHANNEL_NAME}" pill badge, uppercase `seg.tag`, and word-by-word kinetic `seg.headline` in the safe zone (`{"bottom: 290px" if mode_shorts else "bottom: 110px"}`).
+- Every `seg.index` must switch visual composition across 10+ distinct procedural Canvas 2D scenes (cosmic horizon & thinker silhouette, rain-streaked city window, glowing neural web, rotating clockwork gears, ascending light staircase, ocean wave reflections, protective orbit shield, hourglass particles, compass & light rays, expanding focus rings), plus twinkling stars, bokeh dust, per-scene camera zoom/pan, and crisp cut flash transitions.
+  - Top segmented story progress bar (1 bar per segment), "{CHANNEL_NAME}" pill badge, uppercase `seg.tag`, and word-by-word kinetic `seg.headline` in the safe zone (`{"bottom: 290px" if mode_shorts else "bottom: 110px"}`).
 4. ZERO SYNTAX ERROR RULES:
-   - NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
-   - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
-   - Ensure every triple-quoted string `'''` is closed and output ONLY raw executable Python code (no markdown fences).
+- NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
+  - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
+  - Ensure every triple-quoted string `'''` is closed and output ONLY raw executable Python code (no markdown fences).
 """
         kode_bimo = panggil_gemini_code(perintah_ke_bimo, timeout_sec=150)
         if not kode_bimo or len(kode_bimo) < 500:
@@ -570,22 +573,23 @@ def main():
     moderasi_dan_balas_komentar(youtube, state)
 
     target_mode = None
-    if quota.get("shorts_count", 0) < 1:
+    if quota.get("shorts_count", 0) < TARGET_SHORTS_HARIAN:
         target_mode = "shorts"
-    elif quota.get("long_count", 0) < 1:
+    elif quota.get("long_count", 0) < TARGET_LONG_HARIAN:
         target_mode = "long"
 
     if target_mode is None:
         state["active_work"] = 0
         state["need_backup_link"] = False
-        update_crew(state, "bos_jem", "Monitoring", f"Kuota {CHANNEL_NAME} (1 Long + 1 Shorts) tuntas!")
+        update_crew(state, "bos_jem", "Monitoring", f"Kuota {CHANNEL_NAME} ({TARGET_LONG_HARIAN} Long + {TARGET_SHORTS_HARIAN} Shorts) tuntas!")
         state["last_updated"] = str_wib()
         simpan_json(STATUS_FILE, state)
         return
 
     state["active_work"] = 1
     is_shorts = (target_mode == "shorts")
-    label_mode = "Shorts 90s (9:16)" if is_shorts else "YouTube Long 3.5m (16:9)"
+    shorts_ke = quota.get("shorts_count", 0) + 1
+    label_mode = f"Shorts #{shorts_ke}/{TARGET_SHORTS_HARIAN} 90s (9:16)" if is_shorts else "YouTube Long 3.5m (16:9)"
     tambah_log(state, f"Bos Jem memerintahkan Nana & Bimo memproduksi {label_mode} baru...")
 
     try:
@@ -613,7 +617,7 @@ def main():
             f"• Tema Visual: {data_naskah.get('visual_theme', '-')}\n"
             f"• Ritme: {len(data_naskah['segments'])} adegan (~5 detik/scene)\n"
             f"• Link: {yt_url}\n"
-            f"• Kuota Hari Ini: Long {quota['long_count']}/1 • Shorts {quota['shorts_count']}/1"
+            f"• Kuota Hari Ini: Long {quota['long_count']}/{TARGET_LONG_HARIAN} • Shorts {quota['shorts_count']}/{TARGET_SHORTS_HARIAN}"
         )
 
         if os.path.exists(file_video):
