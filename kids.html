@@ -127,7 +127,7 @@
       <a href="./index.html" class="floor-switch-btn" title="Turun ke Gedung Lantai 1: Drama AI">🔽 Turun ke Lt. 1 (Drama AI)</a>
       <a href="./lantai3.html" class="floor-switch-btn" style="background: linear-gradient(135deg, #0284c7, #2563eb);" title="Naik ke Gedung Lantai 3: Facebook Motion Pulse">🔼 Naik ke Lt. 3 (FB Motion Pulse)</a>
       <span class="badge green" id="crew-active">SHIFT 24 JAM</span>
-      <span class="badge" id="quota-badge">🎯 Long 0/1 • Shorts 0/1</span>
+      <span class="badge" id="quota-badge">🎯 Long 0/1 • Shorts 0/2</span>
       <span class="badge judol" id="judol-badge">🛡️ Spam US: 0</span>
       <span class="badge" id="realtime-clock">🕒 WIB...</span>
       <span class="badge weather" id="weather-badge">🌤️ Pontianak: 31°C</span>
@@ -156,7 +156,7 @@
 
       <div class="command-box">
         <div class="cloud-info">
-          🇺🇸 <strong>100% Autonomous Yak Bayak: Nana (Konsep 5s-Cut) ➔ Bimo (Tulis Kode Animasi & Render) ➔ Dina (Upload US) ➔ Indah (Komen US)</strong>
+          🇺🇸 <strong>100% Autonomous Yak Bayak: Nana (Konsep & Tema Gaya) ➔ Bimo (Coding Animasi Episode & Render) ➔ Dina (Upload US) ➔ Indah (Komen US)</strong>
         </div>
         <div class="command-actions">
           <button onclick="mulaiKerja()">🚀 Shift Lt. 2</button>
@@ -170,10 +170,10 @@
 
       <div class="panel-title">
         <span>🤖 Mode Produksi Otonom Bimo</span>
-        <span style="color:#3fb950; font-size:10px;">● 5S-CUT SELF-CODING</span>
+        <span style="color:#3fb950; font-size:10px;">● 10-STYLE ROTATION</span>
       </div>
       <div class="auto-engine-card">
-        <strong>100% Kode Mandiri Bimo:</strong> Nana meriset topik psikologi US anti-duplikat, lalu Bimo menulis skrip animasinya sendiri dari nol dengan pergantian visual tiap ~5 detik.
+        <strong>1 Gaya Penuh Per Episode:</strong> Setiap video otomatis memakai 1 gaya visual berbeda (Infographic, Corporate, Minimalist, Swiss, Flat, 2D Character, UI/UX, Memphis, dll) dengan ritme adegan ~5 detik.
       </div>
 
       <div class="panel-title">Topik Psikologi US Aktif (Hasil Riset Nana)</div>
@@ -276,8 +276,8 @@
       ctx.fillStyle = '#0284c7'; ctx.fillRect(24, 52, 464, 4);
       ctx.fillStyle = '#1d4ed8'; ctx.fillRect(30, 75, 205, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px sans-serif';
-      ctx.fillText('BIMO: 5S-CUT CODER', 42, 102);
-      ctx.font = '12px sans-serif'; ctx.fillText('1 Shorts (90s) + 1 Long (3.5m)', 42, 124);
+      ctx.fillText('BIMO: 10-STYLE CODER', 42, 102);
+      ctx.font = '12px sans-serif'; ctx.fillText('2 Shorts (90s) + 1 Long (3.5m)', 42, 124);
       ctx.fillStyle = '#be123c'; ctx.fillRect(260, 75, 220, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px sans-serif';
       ctx.fillText('INDAH: US COMMUNITY 24J', 272, 102);
@@ -286,7 +286,7 @@
       ctx.fillStyle = '#3b82f6'; ctx.fillRect(185, 160, 130, 65);
       ctx.fillStyle = '#8b5cf6'; ctx.fillRect(340, 160, 140, 65);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('Nana: 5s Concept', 36, 198);
+      ctx.fillText('Nana: Style Plan', 36, 198);
       ctx.fillText('Bimo: Self-Code', 193, 198);
       ctx.fillText('Dina: Yak Bayak', 352, 198);
       return new THREE.CanvasTexture(canvas);
@@ -605,11 +605,11 @@
     };
 
     const obrolanSantaiBank = {
-      nana_bimo: [["💬 Bim, konsep 18 adegan 5-detik Yak Bayak udah siap!", "💬 Siap Na, langsung kutulis kode animasi Canvas-nya dari nol!"]],
-      bimo_nana: [["💬 Na, kodingan animasi 5s-cut udah selesai dirender!", "💬 Mantap, oper ke meja Dina buat upload ke Yak Bayak!"]],
+      nana_bimo: [["💬 Bim, konsep & tema gaya episode Yak Bayak udah siap!", "💬 Siap Na, langsung kutulis kode animasi satu tema penuh dari nol!"]],
+      bimo_nana: [["💬 Na, kodingan animasi episode baru udah selesai dirender!", "💬 Mantap, oper ke meja Dina buat upload ke Yak Bayak!"]],
       dina_indah: [["💬 Ndah, penonton Amerika udah mulai komen di Yak Bayak?", "💬 Udah Din! Komen positif langsung kubalas bahasa Inggris ✨"]],
       indah_dina: [["💬 Din, video Yak Bayak tadi banyak yang relate di kolom komentar", "💬 Mantap, terus jaga engagement penontonnya ya Ndah!"]],
-      bos_jem_bimo: [["💬 Gimana progres coding animasi 5-detik Yak Bayak hari ini?", "💬 Aman Bos, skrip mandiri & TTS en-US jalan mulus!"]]
+      bos_jem_bimo: [["💬 Gimana progres coding gaya visual Yak Bayak hari ini?", "💬 Aman Bos, rotasi 10 gaya & TTS en-US jalan mulus!"]]
     };
 
     const obstacleBoxes = [
@@ -825,7 +825,7 @@
       const ag = agents3D[id];
       if (!ag) return;
       if (id === 'nana' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_BIMO'); ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar konsep 5s-cut ke Bimo...';
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_BIMO'); ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar konsep & tema gaya ke Bimo...';
       } else if (id === 'bimo' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
         ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, null, 'HANDOVER_DINA'); ag.folderProp.visible = true; ag.localBubble = '🎬 Mengoper hasil coding video ke Dina...';
       } else if (statusBaru === 'Working' && id !== 'indah' && ag.mode !== 'AT_DESK' && ag.mode !== 'BREAK_BACK') {
@@ -1083,7 +1083,7 @@
 
         isOfficeOpenNow = (state.office_open !== undefined) ? Boolean(state.office_open) : true;
 
-        const kuotaBelumTuntas = state.daily_quota ? ((state.daily_quota.long_count || 0) < 1 || (state.daily_quota.shorts_count || 0) < 1) : true;
+        const kuotaBelumTuntas = state.daily_quota ? ((state.daily_quota.long_count || 0) < 1 || (state.daily_quota.shorts_count || 0) < 2) : true;
         globalProjectBusy = ((state.active_work === 1) || kuotaBelumTuntas) && isOfficeOpenNow;
 
         const badgeEl = document.getElementById('crew-active');
@@ -1091,7 +1091,7 @@
         badgeEl.innerText = isOfficeOpenNow ? 'SHIFT 24 JAM' : 'ISTIRAHAT';
 
         if (state.daily_quota) {
-          document.getElementById('quota-badge').innerText = `🎯 Long ${state.daily_quota.long_count}/1 • Shorts ${state.daily_quota.shorts_count}/1`;
+          document.getElementById('quota-badge').innerText = `🎯 Long ${state.daily_quota.long_count}/1 • Shorts ${state.daily_quota.shorts_count}/2`;
         }
 
         document.getElementById('judol-badge').innerText = `🛡️ Spam US: ${state.deleted_judol_count || 0}`;
@@ -1102,8 +1102,8 @@
 
         const crewData = state.crew || {};
         const crewMap = {
-          nana:    crewData.nana    || { name: 'Nana',    role: 'Yak Bayak Creative Lead', division: 'Riset Topik Unik & Konsep 5s-Cut', status: 'Standby', bubble: 'Siap meriset ide segar' },
-          bimo:    crewData.bimo    || { name: 'Bimo',    role: 'Autonomous Creative Coder', division: 'Menulis Kodingan Animasi & Render', status: 'Standby', bubble: 'Menunggu perintah untuk mulai coding' },
+          nana:    crewData.nana    || { name: 'Nana',    role: 'Yak Bayak Creative Lead', division: 'Riset Topik Unik & Tema Gaya Visual', status: 'Standby', bubble: 'Siap meriset ide segar' },
+          bimo:    crewData.bimo    || { name: 'Bimo',    role: 'Autonomous Creative Coder', division: 'Coding Gaya Animasi Episode & Render', status: 'Standby', bubble: 'Menunggu perintah untuk mulai coding' },
           dina:    crewData.dina    || { name: 'Dina',    role: 'Yak Bayak Publisher', division: 'SEO Bahasa Inggris & Publikasi', status: 'Standby', bubble: 'Siap upload ke Yak Bayak' },
           indah:   crewData.indah   || { name: 'Indah',   role: '23H Community & Anti-Spam', division: 'Hapus Spam & Balas Komen Inggris', status: 'Working', bubble: 'Siaga 24 jam jaga Yak Bayak' },
           bos_jem: crewData.bos_jem || { name: 'Bos Jem', role: 'Head of Studio (Lantai 1 & 2)', division: 'Mandor Perintah Produksi Otonom', status: 'Monitoring', bubble: 'Mengawasi Robot Yak Bayak' }
