@@ -6,7 +6,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #0f1318; color: #e2e8f0; overflow: hidden; display: flex; flex-direction: column; height: 100vh; width: 100vw; }
-    
+
     .topbar {
       min-height: 44px; background: #161b22; border-bottom: 1px solid #2d333b;
       display: flex; align-items: center; justify-content: space-between;
@@ -29,14 +29,14 @@
       transition: transform 0.15s, filter 0.15s;
     }
     .floor-switch-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
-    
+
     .live-pill { display: inline-flex; align-items: center; gap: 6px; color: #3fb950; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulseLive 1.4s infinite; }
     @keyframes pulseLive { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
 
     .workspace { display: flex; flex: 1; position: relative; overflow: hidden; width: 100%; min-height: 0; }
     #canvas-container { flex: 1; position: relative; min-width: 0; background: #070b14; overflow: hidden; }
-    
+
     .agent-label {
       position: absolute; transform: translate(-50%, -100%); pointer-events: none;
       display: flex; flex-direction: column; align-items: center; gap: 3px; z-index: 5;
@@ -204,10 +204,10 @@
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x070b14);
-    scene.fog = new THREE.FogExp2(0x070b14, 0.0095);
+    scene.fog = new THREE.FogExp2(0x070b14, 0.0085);
 
     const camera = new THREE.PerspectiveCamera(42, Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1), 0.1, 1000);
-    camera.position.set(17.5, 14.5, 21.5);
+    camera.position.set(18.5, 13.5, 22.5);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
@@ -219,7 +219,7 @@
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.maxPolarAngle = Math.PI / 2.05;
-    controls.target.set(0.0, 1.1, 0.0);
+    controls.target.set(0.0, 0.2, 0.0);
 
     window.addEventListener('resize', () => {
       camera.aspect = container.clientWidth / container.clientHeight;
@@ -228,11 +228,11 @@
     });
 
     function setCameraView(mode) {
-      if (mode === 'overview') { camera.position.set(17.5, 14.5, 21.5); controls.target.set(0.0, 1.1, 0.0); }
+      if (mode === 'overview') { camera.position.set(18.5, 13.5, 22.5); controls.target.set(0.0, 0.2, 0.0); }
       if (mode === 'desks')    { camera.position.set(-4.5, 7.2, 10.5);  controls.target.set(-6.2, 1.1, -1.8); }
       if (mode === 'manager')  { camera.position.set(13.8, 6.8, 13.5);  controls.target.set(8.8, 1.2, 4.8); }
       if (mode === 'stairs')   { camera.position.set(15.2, 7.5, 4.8);   controls.target.set(11.8, -0.5, -1.0); }
-      if (mode === 'outdoor')  { camera.position.set(-4.5, 3.6, 5.5);   controls.target.set(-18.0, 1.0, -2.0); }
+      if (mode === 'outdoor')  { camera.position.set(-4.5, 3.6, 5.5);   controls.target.set(-18.0, 0.4, -2.0); }
     }
 
     function buatTeksturKayu() {
@@ -292,12 +292,57 @@
       return new THREE.CanvasTexture(canvas);
     }
 
+    function buatTeksturPlangGedung(titleText, subText, accentColor, isYouTube) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512; canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 512, 128);
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(3, 3, 506, 122);
+
+      if (isYouTube) {
+        ctx.fillStyle = '#ff0000';
+        ctx.beginPath();
+        ctx.roundRect(22, 32, 92, 64, 16);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(56, 48);
+        ctx.lineTo(84, 64);
+        ctx.lineTo(56, 80);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#2563eb';
+        ctx.beginPath();
+        ctx.roundRect(26, 30, 68, 68, 14);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 34px sans-serif';
+        ctx.fillText('Y', 49, 76);
+      }
+
+      const textX = isYouTube ? 128 : 112;
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText(titleText, textX, 58);
+
+      ctx.fillStyle = accentColor;
+      ctx.font = 'bold 17px sans-serif';
+      ctx.fillText(subText, textX, 90);
+
+      return new THREE.CanvasTexture(canvas);
+    }
+
     const activeScreenTexture = buatTeksturLayarKerja();
     const boardTexture = buatTeksturPapanIde();
 
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x3f2e21, 0.68);
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x3f2e21, 0.72);
     scene.add(hemiLight);
-    const dirLight = new THREE.DirectionalLight(0xe0f2fe, 0.85);
+    const dirLight = new THREE.DirectionalLight(0xe0f2fe, 0.9);
     dirLight.position.set(10, 20, 12);
     dirLight.castShadow = true;
     scene.add(dirLight);
@@ -308,42 +353,43 @@
     managerRoomLight.position.set(9.0, 3.5, 4.8);
     scene.add(managerRoomLight);
 
+    const streetY = -6.8;
     const outdoorGround = new THREE.Mesh(
-      new THREE.PlaneGeometry(110, 110),
+      new THREE.PlaneGeometry(120, 120),
       new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.25 })
     );
     outdoorGround.rotation.x = -Math.PI / 2;
-    outdoorGround.position.set(-18, -3.6, -10);
+    outdoorGround.position.set(-18, streetY, -10);
     scene.add(outdoorGround);
 
     for (let z = -35; z <= 30; z += 4.5) {
       const dash = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.02, 2.2), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
-      dash.position.set(-18.5, -3.58, z);
+      dash.position.set(-18.5, streetY + 0.02, z);
       scene.add(dash);
     }
 
     const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.14, 70), new THREE.MeshStandardMaterial({ color: 0x475569 }));
-    sidewalk.position.set(-14.6, -3.53, -5);
+    sidewalk.position.set(-14.6, streetY + 0.07, -5);
     scene.add(sidewalk);
 
     const streetLights = [];
     for (let z = -15; z <= 12; z += 13) {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 4.6), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-      pole.position.set(-15.5, -1.25, z); scene.add(pole);
+      pole.position.set(-15.5, streetY + 2.3, z); scene.add(pole);
       const arm = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.08, 0.08), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-      arm.position.set(-16.0, 1.0, z); scene.add(arm);
+      arm.position.set(-16.0, streetY + 4.55, z); scene.add(arm);
       const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
       const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.18), bulbMat);
-      bulb.position.set(-16.4, 0.93, z); scene.add(bulb);
+      bulb.position.set(-16.4, streetY + 4.48, z); scene.add(bulb);
       const ptLight = new THREE.PointLight(0xfde047, 1.4, 14);
-      ptLight.position.set(-16.4, 0.65, z); scene.add(ptLight);
+      ptLight.position.set(-16.4, streetY + 4.2, z); scene.add(ptLight);
       streetLights.push({ bulbMat, ptLight });
     }
 
     const trees = [];
     function buatPohonLuar(x, z) {
       const treeGrp = new THREE.Group();
-      treeGrp.position.set(x, -3.5, z);
+      treeGrp.position.set(x, streetY + 0.1, z);
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 1.8), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
       trunk.position.y = 0.9; treeGrp.add(trunk);
       const leaves = new THREE.Mesh(new THREE.DodecahedronGeometry(1.2, 1), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.8 }));
@@ -364,17 +410,8 @@
       );
       const bx = (i < 5) ? -25 : (-13 + (i - 5) * 8.2);
       const bz = (i < 5) ? (-18 + i * 8.5) : -17.5;
-      bldg.position.set(bx, h / 2 - 3.6, bz);
+      bldg.position.set(bx, h / 2 + streetY, bz);
       scene.add(bldg);
-
-      for (let wy = -1.5; wy < h - 4.2; wy += 1.4) {
-        const winStrip = new THREE.Mesh(
-          new THREE.BoxGeometry(i < 5 ? 3.65 : 2.5, 0.45, i < 5 ? 2.5 : 3.65),
-          new THREE.MeshBasicMaterial({ color: (Math.abs(Math.round(wy * 10)) % 28 === 0) ? 0xfef08a : 0x38bdf8 })
-        );
-        winStrip.position.set(bx, wy, bz);
-        scene.add(winStrip);
-      }
     }
 
     const rainCount = 1600;
@@ -388,7 +425,7 @@
         rainPositions[i * 3] = -14 + Math.random() * 28;
         rainPositions[i * 3 + 2] = -8.2 - Math.random() * 14;
       }
-      rainPositions[i * 3 + 1] = -3.0 + Math.random() * 17;
+      rainPositions[i * 3 + 1] = streetY + Math.random() * 21;
     }
     rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPositions, 3));
     const rainMat = new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.11, transparent: true, opacity: 0.75 });
@@ -399,6 +436,38 @@
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 });
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.75 });
     const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.18, roughness: 0.08 });
+
+    // Penopang struktur gedung di bawah Lantai 2 sampai permukaan jalan
+    const lt1SupportBody = new THREE.Mesh(
+      new THREE.BoxGeometry(26.0, Math.abs(streetY) - 0.3, 16.0),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.25 })
+    );
+    lt1SupportBody.position.set(0.5, streetY + (Math.abs(streetY) - 0.3) / 2, 0);
+    lt1SupportBody.receiveShadow = true;
+    scene.add(lt1SupportBody);
+
+    const lt2SignTex = buatTeksturPlangGedung('LANTAI 2 • YAK BAYAK', 'Autonomous YouTube Studio', '#38bdf8', true);
+    const lt2SignFront = new THREE.Mesh(
+      new THREE.BoxGeometry(4.8, 1.05, 0.12),
+      new THREE.MeshStandardMaterial({ map: lt2SignTex, roughness: 0.3 })
+    );
+    lt2SignFront.position.set(-2.5, -1.35, 8.08);
+    scene.add(lt2SignFront);
+
+    const lt2SignLeft = new THREE.Mesh(
+      new THREE.BoxGeometry(0.12, 1.05, 4.8),
+      new THREE.MeshStandardMaterial({ map: lt2SignTex, roughness: 0.3 })
+    );
+    lt2SignLeft.position.set(-12.58, -1.35, 1.2);
+    scene.add(lt2SignLeft);
+
+    const lt1BaseSignTex = buatTeksturPlangGedung('LANTAI 1 • DRAMA AI', 'Akses Tangga Utama', '#fbbf24', true);
+    const lt1BaseSignFront = new THREE.Mesh(
+      new THREE.BoxGeometry(4.6, 1.05, 0.12),
+      new THREE.MeshStandardMaterial({ map: lt1BaseSignTex, roughness: 0.3 })
+    );
+    lt1BaseSignFront.position.set(-2.5, -4.4, 8.08);
+    scene.add(lt1BaseSignFront);
 
     const floorMain = new THREE.Mesh(new THREE.BoxGeometry(23.1, 0.3, 16.0), woodFloorMat);
     floorMain.position.set(-0.95, -0.15, 0); floorMain.receiveShadow = true; scene.add(floorMain);
@@ -524,42 +593,34 @@
     const waterGallon = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.45, 16), new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 }));
     waterGallon.position.set(5.8, 1.25, -7.1); scene.add(waterGallon);
 
-    const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.025, 5.4), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
-    mgrFloor.position.set(9.15, 0.012, 4.9); scene.add(mgrFloor);
-    const mgrWallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.78, 5.4), trimMat);
-    mgrWallLeftBottom.position.set(5.5, 0.39, 4.9); scene.add(mgrWallLeftBottom);
-    const mgrWallLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.30, 5.4), trimMat);
-    mgrWallLeftTop.position.set(5.5, 3.45, 4.9); scene.add(mgrWallLeftTop);
-    const mgrGlassLeft = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.52, 5.3), glassMat);
-    mgrGlassLeft.position.set(5.5, 2.04, 4.9); scene.add(mgrGlassLeft);
-    for (let z = 2.3; z <= 7.5; z += 1.7) {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.6, 0.10), trimMat);
-      post.position.set(5.5, 1.8, z); scene.add(post);
-    }
+    const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.025, 4.6), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
+    mgrFloor.position.set(8.2, 0.012, 4.8); scene.add(mgrFloor);
+    const mgrWallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.78, 4.6), trimMat);
+    mgrWallLeftBottom.position.set(5.4, 0.39, 4.8); scene.add(mgrWallLeftBottom);
+    const mgrWallLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.30, 4.6), trimMat);
+    mgrWallLeftTop.position.set(5.4, 3.45, 4.8); scene.add(mgrWallLeftTop);
+    const mgrGlassLeft = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.52, 4.5), glassMat);
+    mgrGlassLeft.position.set(5.4, 2.04, 4.8); scene.add(mgrGlassLeft);
 
-    const mgrWallBackBottom = new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.78, 0.14), trimMat);
-    mgrWallBackBottom.position.set(10.15, 0.39, 2.2); scene.add(mgrWallBackBottom);
-    const mgrWallBackTop = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.30, 0.14), trimMat);
-    mgrWallBackTop.position.set(9.15, 3.45, 2.2); scene.add(mgrWallBackTop);
-    const mgrGlassBack = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.52, 0.05), glassMat);
-    mgrGlassBack.position.set(10.15, 2.04, 2.2); scene.add(mgrGlassBack);
-    const mgrDoorHeader = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.75, 0.14), trimMat);
-    mgrDoorHeader.position.set(6.8, 2.95, 2.2); scene.add(mgrDoorHeader);
+    const mgrWallBackBottom = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.78, 0.14), trimMat);
+    mgrWallBackBottom.position.set(9.1, 0.39, 2.5); scene.add(mgrWallBackBottom);
+    const mgrWallBackTop = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.30, 0.14), trimMat);
+    mgrWallBackTop.position.set(8.2, 3.45, 2.5); scene.add(mgrWallBackTop);
+    const mgrGlassBack = new THREE.Mesh(new THREE.BoxGeometry(3.7, 2.52, 0.05), glassMat);
+    mgrGlassBack.position.set(9.1, 2.04, 2.5); scene.add(mgrGlassBack);
 
     const mgrDoorPivot = new THREE.Group();
-    mgrDoorPivot.position.set(7.42, 0, 2.2);
-    const mgrDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.22, 2.55, 0.06), glassMat);
-    mgrDoorFrame.position.set(-0.61, 1.275, 0);
-    const mgrDoorRim = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.08, 0.08), trimMat);
-    mgrDoorRim.position.set(-0.61, 2.52, 0);
+    mgrDoorPivot.position.set(7.2, 0, 2.5);
+    const mgrDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.55, 0.06), glassMat);
+    mgrDoorFrame.position.set(-0.59, 1.275, 0);
+    const mgrDoorRim = new THREE.Mesh(new THREE.BoxGeometry(1.20, 0.08, 0.08), trimMat);
+    mgrDoorRim.position.set(-0.59, 2.52, 0);
     mgrDoorPivot.add(mgrDoorFrame);
     mgrDoorPivot.add(mgrDoorRim);
     scene.add(mgrDoorPivot);
 
-    const mgrBookshelf = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.1, 0.45), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-    mgrBookshelf.position.set(11.6, 1.05, 6.7); scene.add(mgrBookshelf);
-    const ytPlayButton = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.28, 0.05), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8, roughness: 0.2 }));
-    ytPlayButton.position.set(11.6, 2.35, 6.7); scene.add(ytPlayButton);
+    const mgrBookshelf = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.0, 0.45), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    mgrBookshelf.position.set(10.2, 1.0, 6.5); scene.add(mgrBookshelf);
 
     const meetRug = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.02, 2.8), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 }));
     meetRug.position.set(-6.2, 0.01, 5.6); scene.add(meetRug);
@@ -601,7 +662,7 @@
       bimo:    { x: -4.4, z: -4.2, aisleX: -2.2, corridorZ: -1.4, peer: 'nana' },
       dina:    { x: -8.6, z:  0.8, aisleX: -6.6, corridorZ:  3.0, peer: 'indah' },
       indah:   { x: -4.4, z:  0.8, aisleX: -2.2, corridorZ:  3.0, peer: 'dina' },
-      bos_jem: { x:  9.2, z:  4.6, aisleX:  6.8, corridorZ:  0.0, peer: 'bimo', inManagerRoom: true }
+      bos_jem: { x:  8.2, z:  4.5, aisleX:  4.5, corridorZ:  0.0, peer: 'bimo', inManagerRoom: true }
     };
 
     const obrolanSantaiBank = {
@@ -613,9 +674,9 @@
     };
 
     const obstacleBoxes = [
-      ...Object.values(deskZones).map(z => ({ minX: z.x - 1.25, maxX: z.x + 1.25, minZ: z.z - 0.05, maxZ: z.z + 1.25 })),
-      { minX: 5.25, maxX: 5.75, minZ: 2.1, maxZ: 7.7 },
-      { minX: 7.45, maxX: 13.0, minZ: 1.95, maxZ: 2.45 },
+      ...Object.values(deskZones).map(z => ({ minX: z.x - 1.15, maxX: z.x + 1.15, minZ: z.z - 0.05, maxZ: z.z + 1.15 })),
+      { minX: 5.25, maxX: 5.55, minZ: 2.4, maxZ: 7.1 },
+      { minX: 7.2,  maxX: 11.0, minZ: 2.35, maxZ: 2.65 },
       { minX: 8.95, maxX: 9.45, minZ: -7.8, maxZ: -3.55 },
       { minX: -7.65, maxX: -4.75, minZ: 4.85, maxZ: 6.35 },
       { minX: 10.45, maxX: 13.35, minZ: -3.35, maxZ: 1.75 }
@@ -640,7 +701,7 @@
       const deskGroup = new THREE.Group();
       deskGroup.position.set(zone.x, 0, zone.z);
 
-      const deskWidth = id === 'bos_jem' ? 2.4 : 2.1;
+      const deskWidth = id === 'bos_jem' ? 2.2 : 2.1;
       const deskColor = id === 'bos_jem' ? 0x1e293b : 0xf8fafc;
 
       const deskTop = new THREE.Mesh(new THREE.BoxGeometry(deskWidth, 0.08, 1.05), new THREE.MeshStandardMaterial({ color: deskColor }));
@@ -744,13 +805,13 @@
     function isBosJemDiDalamKantor() {
       const bos = agents3D['bos_jem'];
       if (!bos) return true;
-      return (bos.root.position.x > 5.55 && bos.root.position.z > 2.25);
+      return (bos.root.position.x > 5.45 && bos.root.position.z > 2.55);
     }
 
     function buatRuteAman(ag, tujuanAkhir, jenisTujuan) {
       const rute = [];
       if (ag.inManagerRoom) {
-        rute.push(new THREE.Vector3(6.8, 0, 4.4), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 0.0));
+        rute.push(new THREE.Vector3(6.6, 0, 4.3), new THREE.Vector3(6.6, 0, 2.5), new THREE.Vector3(4.5, 0, 0.0));
       } else {
         rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z), new THREE.Vector3(ag.aisleX, 0, ag.corridorZ));
       }
@@ -761,7 +822,7 @@
         rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(7.2, 0, 0.0), new THREE.Vector3(7.2, 0, -5.8), tujuanAkhir.clone());
       } else if (jenisTujuan === 'STRETCH') {
         rute.length = 0;
-        if (ag.inManagerRoom) rute.push(new THREE.Vector3(6.8, 0, 4.4));
+        if (ag.inManagerRoom) rute.push(new THREE.Vector3(6.6, 0, 4.3));
         else rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z - 0.15));
       } else if (jenisTujuan === 'WHITEBOARD') {
         rute.push(new THREE.Vector3(-2.2, 0, ag.corridorZ), new THREE.Vector3(-2.2, 0, -6.3));
@@ -782,7 +843,7 @@
           rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(bx + offsetX, 0, 0.0), new THREE.Vector3(bx + offsetX, 0, bz));
         } else {
           ag.reportOutside = false;
-          rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(7.4, 0, 4.4));
+          rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(4.5, 0, 0.0), new THREE.Vector3(6.6, 0, 2.5), new THREE.Vector3(6.8, 0, 4.3));
         }
       } else if (jenisTujuan === 'SUPERVISE') {
         rute.push(new THREE.Vector3(-2.2, 0, 0.0));
@@ -800,7 +861,7 @@
         if (ag.reportOutside) {
           rute.push(new THREE.Vector3(ag.root.position.x, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
         } else {
-          rute.push(new THREE.Vector3(6.8, 0, 4.4), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
+          rute.push(new THREE.Vector3(6.6, 0, 4.3), new THREE.Vector3(6.6, 0, 2.5), new THREE.Vector3(4.5, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
         }
       } else if (ag.breakType !== 'STRETCH') {
         const safeZ = (ag.root.position.z < 0.5) ? -1.4 : 3.0;
@@ -808,7 +869,7 @@
       }
 
       if (ag.inManagerRoom) {
-        rute.push(new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(6.8, 0, 4.4), ag.homePos.clone());
+        rute.push(new THREE.Vector3(4.5, 0, 0.0), new THREE.Vector3(6.6, 0, 2.5), new THREE.Vector3(6.6, 0, 4.3), ag.homePos.clone());
       } else {
         if (ag.breakType !== 'STRETCH') {
           rute.push(new THREE.Vector3(ag.aisleX, 0, ag.corridorZ), new THREE.Vector3(ag.aisleX, 0, ag.homePos.z));
@@ -859,7 +920,7 @@
         } else {
           scene.background.setHex(0x070b14);
           scene.fog.color.setHex(0x070b14);
-          hemiLight.intensity = 0.68;
+          hemiLight.intensity = 0.72;
           streetLights.forEach(sl => { sl.bulbMat.color.setHex(0xfef08a); sl.ptLight.intensity = 1.4; });
         }
         rainSystem.visible = isRaining;
@@ -883,7 +944,7 @@
         for (let i = 0; i < rainCount; i++) {
           posArr[i * 3 + 1] -= 14.0 * dt;
           posArr[i * 3] -= (weatherState.wind_speed * 0.12) * dt;
-          if (posArr[i * 3 + 1] < -3.5) { posArr[i * 3 + 1] = 13.5; if (posArr[i * 3] < -30) posArr[i * 3] = -13.5; }
+          if (posArr[i * 3 + 1] < streetY) { posArr[i * 3 + 1] = streetY + 21; if (posArr[i * 3] < -30) posArr[i * 3] = -13.5; }
         }
         rainGeo.attributes.position.needsUpdate = true;
       }
@@ -964,7 +1025,7 @@
 
         if (Math.hypot(ag.root.position.x - 9.95, ag.root.position.z - (-3.7)) < 1.25 && ag.waypoints.length > 0) pintuToiletHarusBuka = true;
         if (ag.mode === 'BREAK_STAY' && ag.breakType === 'TOILET') adaDiDalamToilet = true;
-        if (Math.hypot(ag.root.position.x - 6.8, ag.root.position.z - 2.2) < 1.25 && ag.waypoints.length > 0) pintuManajerHarusBuka = true;
+        if (Math.hypot(ag.root.position.x - 6.6, ag.root.position.z - 2.5) < 1.25 && ag.waypoints.length > 0) pintuManajerHarusBuka = true;
 
         if (ag.waypoints.length > 0) {
           const nextPt = ag.waypoints[0];
