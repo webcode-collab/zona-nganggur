@@ -44,18 +44,19 @@ GUMROAD_PRODUCT_ID = os.environ.get("GUMROAD_PRODUCT_ID", "").strip()
 GUMROAD_COOKIES_JSON = os.environ.get("GUMROAD_COOKIES_JSON", "").strip()
 
 GEMINI_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.5-pro",
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-preview",
+    "gemini-3.1-pro-preview",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash"
 ]
 
 ACCENT_PALETTE = [
-    (14, 165, 233),   # Sky Blue
-    (16, 185, 129),   # Emerald
-    (245, 158, 11),   # Amber Gold
-    (236, 72, 153),   # Rose Pink
-    (139, 92, 246),   # Violet
-    (6, 182, 212)     # Cyan
+    (14, 165, 233),
+    (16, 185, 129),
+    (245, 158, 11),
+    (236, 72, 153),
+    (139, 92, 246),
+    (6, 182, 212)
 ]
 
 
@@ -222,20 +223,67 @@ def update_crew(state, member_id, status, bubble):
         state["crew"][member_id]["bubble"] = bubble
 
 
+def _ambil_daftar_model_gemini_aktif():
+    if not GEMINI_API_KEY:
+        return GEMINI_MODELS
+    try:
+        res = requests.get(
+            f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}",
+            timeout=15
+        )
+        if res.ok:
+            kandidat = []
+            for m in res.json().get("models", []):
+                methods = m.get("supportedGenerationMethods", [])
+                nama = m.get("name", "").replace("models/", "")
+                if "generateContent" in methods and "gemini" in nama:
+                    if not any(x in nama for x in ["embedding", "imagen", "veo", "tts", "audio", "robotics", "computer-use"]):
+                        kandidat.append(nama)
+            if kandidat:
+                def skor_model(n):
+                    s = 0
+                    if "3.1" in n:
+                        s += 300
+                    elif "3" in n:
+                        s += 200
+                    elif "2.5" in n:
+                        s += 100
+                    if "flash" in n and "lite" not in n:
+                        s += 30
+                    elif "pro" in n:
+                        s += 20
+                    elif "lite" in n:
+                        s += 10
+                    return -s
+
+                kandidat.sort(key=skor_model)
+                return kandidat[:6]
+    except Exception:
+        pass
+    return GEMINI_MODELS
+
+
 def _request_gemini(payload, timeout_sec=180):
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY belum diatur di GitHub Secrets!")
+    daftar_model = _ambil_daftar_model_gemini_aktif()
     last_err = ""
-    for model_name in GEMINI_MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
-        try:
-            res = requests.post(url, json=payload, timeout=timeout_sec)
-            if res.ok:
-                data = res.json()
-                return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-            last_err = f"[{model_name}] HTTP {res.status_code}: {res.text[:220]}"
-        except Exception as e:
-            last_err = f"[{model_name}] {e}"
+    jeda_retry = [5, 12, 25]
+    for putaran in range(len(jeda_retry)):
+        for model_name in daftar_model:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
+            try:
+                res = requests.post(url, json=payload, timeout=timeout_sec)
+                if res.ok:
+                    data = res.json()
+                    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                last_err = f"[{model_name}] HTTP {res.status_code}: {res.text[:220]}"
+                if res.status_code in (429, 500, 502, 503, 504):
+                    time.sleep(2)
+            except Exception as e:
+                last_err = f"[{model_name}] {e}"
+        if putaran < len(jeda_retry) - 1:
+            time.sleep(jeda_retry[putaran])
     raise RuntimeError(last_err)
 
 
@@ -253,12 +301,8 @@ def panggil_gemini_json(prompt_teks, timeout_sec=210):
     return json.loads(raw)
 
 
-# ==============================================================================
-# 1. RAKA: LIVE INTERNET MARKET RESEARCH (HACKER NEWS + GITHUB TRENDING)
-# ==============================================================================
 def kumpulkan_sinyal_pasar_internet(state):
     sinyal = []
-    # A. Hacker News Algolia API (kebutuhan software / Ask HN / Show HN)
     hn_queries = [
         "Ask HN tool OR software workflow",
         "Show HN offline OR local-first tool",
@@ -284,7 +328,6 @@ def kumpulkan_sinyal_pasar_internet(state):
     except Exception as e:
         tambah_log(state, f"Catatan riset HackerNews: {e}")
 
-    # B. GitHub Trending Repositories (30 hari terakhir)
     tgl_30 = (waktu_wib() - timedelta(days=30)).strftime("%Y-%m-%d")
     gh_topics = ["productivity", "automation", "offline-first", "creator-tools", "markdown", "pdf", "video"]
     topik_pilih = random.choice(gh_topics)
@@ -408,9 +451,6 @@ Return ONLY valid JSON:
     return spec
 
 
-# ==============================================================================
-# 2. TAMA: VISUALS, PROMO VIDEO, WEB SUITE, WINDOWS EXE, ANDROID APK & iOS
-# ==============================================================================
 def _muat_font(ukuran, bold=True):
     kandidat = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -457,7 +497,6 @@ def tama_buat_aset_visual(spec):
     icon_512_path = os.path.join(THUMBS_DIR, f"{slug}_{version_tag}_icon512.png")
     icon_ico_path = os.path.join(THUMBS_DIR, f"{slug}_{version_tag}_app.ico")
 
-    # 1. Cover 1280x720
     W, H = 1280, 720
     img = Image.new("RGB", (W, H), (10, 15, 28))
     draw = ImageDraw.Draw(img)
@@ -496,7 +535,6 @@ def tama_buat_aset_visual(spec):
     draw.text((110, H - 105), "AI FACTORY PRO  •  COMMERCIAL DESKTOP & MOBILE SOFTWARE", font=_muat_font(22, True), fill=(100, 116, 139))
     img.save(cover_path, "PNG", optimize=True)
 
-    # 2. Square 600x600
     S = 600
     sq = Image.new("RGB", (S, S), (12, 18, 34))
     sdraw = ImageDraw.Draw(sq)
@@ -514,7 +552,6 @@ def tama_buat_aset_visual(spec):
     sdraw.text((70, S - 103), "WIN EXE • ANDROID APK • iOS", font=_muat_font(22, True), fill=(148, 163, 184))
     sq.save(square_path, "PNG", optimize=True)
 
-    # 3. Launcher Icon 512x512 & Windows .ICO
     ic = Image.new("RGBA", (512, 512), (15, 23, 42, 255))
     idraw = ImageDraw.Draw(ic)
     idraw.rounded_rectangle([20, 20, 492, 492], radius=96, fill=(20, 32, 56, 255), outline=(r_acc, g_acc, b_acc, 255), width=12)
@@ -1194,9 +1231,6 @@ Return ONLY valid JSON:
     return web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, cover_path, square_path
 
 
-# ==============================================================================
-# 3. SARI & LARAS: CATALOG KIT + GUMROAD AUTO-PUBLISH + ITCH.IO + TELEGRAM
-# ==============================================================================
 def sari_siapkan_katalog_pro(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, cover_path, square_path, state):
     os.makedirs(KITS_DIR, exist_ok=True)
     update_crew(state, "sari", "Working", f"Preparing English commercial kit for '{spec['product_name']}'...")
@@ -1296,7 +1330,6 @@ def _normalisasi_cookies_playwright(raw_str):
             cleaned.append(item)
         return cleaned
 
-    # Dukungan otomatis jika formatnya Netscape HTTP Cookie File
     cleaned = []
     for line in raw_str.splitlines():
         line = line.strip()
@@ -1394,7 +1427,6 @@ def laras_buat_produk_baru_gumroad_playwright(spec, cover_path, square_path, web
             except Exception:
                 pass
 
-        # Pindah ke tab Content untuk unggah ZIP & klik Publish
         content_tab = page.locator('a:has-text("Content"), button:has-text("Content"), [role="tab"]:has-text("Content")').first
         if content_tab.count() > 0:
             content_tab.click()
