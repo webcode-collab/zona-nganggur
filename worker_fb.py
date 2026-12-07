@@ -11,7 +11,6 @@ import subprocess
 from datetime import datetime, timezone, timedelta
 import requests
 import edge_tts
-from playwright.async_api import async_playwright
 
 try:
     import imageio_ffmpeg
@@ -31,9 +30,13 @@ GENERATED_JOBS_DIR = os.path.join("studio_3d", "generated_jobs_fb")
 OUTPUT_DIR = os.path.join("studio_3d", "output_fb")
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-FB_COOKIES_JSON = os.environ.get("FB_COOKIES_JSON", "").strip()
+FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
+FB_PAGE_ACCESS_TOKEN = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+
+GRAPH_API_VERSION = "v21.0"
+GRAPH_BASE_URL = f"https://graph.facebook.com/{GRAPH_API_VERSION}"
 
 GEMINI_MODELS = [
     "gemini-3.5-flash-lite",
@@ -229,9 +232,10 @@ Return ONLY a valid JSON object with these keys:
     if not data_naskah or not data_naskah.get("segments"):
         raise RuntimeError("Raka gagal membuat konsep analogi baru dari Gemini.")
 
+    page_link = f"https://www.facebook.com/{FB_PAGE_ID}" if FB_PAGE_ID else "https://www.facebook.com/"
     state["watchlist"] = [{
         "title": data_naskah["topic"],
-        "url": "https://www.facebook.com/",
+        "url": page_link,
         "engagement_score": random.randint(180000, 720000),
         "dub_type": f"Tari Autonomous Code • {len(data_naskah['segments'])} Scenes"
     }]
@@ -324,16 +328,16 @@ EPISODE BRIEF:
 FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 60 SECONDS):
 1. Load `TIMELINE_PATH` at runtime, generate `stage_fb.html` with HTML5 Canvas 2D + CSS, launch Chromium via `playwright.async_api.async_playwright` with `args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]` and `viewport={{"width": WIDTH, "height": HEIGHT}}, device_scale_factor=1`.
 2. FAST JPEG PIPE TO FFMPEG (NEVER use PNG screenshots):
-  - Start FFmpeg with:
+   - Start FFmpeg with:
      `[FFMPEG_BIN, "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-", "-i", AUDIO_PATH, "-f", "lavfi", "-i", f"anoisesrc=color=brown:amplitude=0.018:d={{TOTAL_DUR+1:.2f}}", "-filter_complex", "[2:a]lowpass=f=340,volume=0.32[amb];[1:a][amb]amix=inputs=2:duration=first[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "ultrafast", "-crf", "22", "-c:a", "aac", "-b:a", "160k", "-shortest", OUTPUT_MP4]`
-- In the frame loop (`for i in range(int(TOTAL_DUR * FPS)):`), call `await page.evaluate(f"window.renderAtTime({{i / FPS:.4f}})")` and capture `await page.screenshot(type="jpeg", quality=88, animations="disabled")` directly into `proc.stdin.write(...)`.
+   - In the frame loop (`for i in range(int(TOTAL_DUR * FPS)):`), call `await page.evaluate(f"window.renderAtTime({{i / FPS:.4f}})")` and capture `await page.screenshot(type="jpeg", quality=88, animations="disabled")` directly into `proc.stdin.write(...)`.
 3. CHARACTER & PROBLEM-SOLVING METAPHOR VISUALS:
-- Render a sleek articulated minimalist character (casual t-shirt, smooth limb joints, rim lighting, energy bar/aura) interacting with physical problem-solving metaphors across `seg.index` (e.g., pushing against a glowing glass barrier, stepping back to zoom out and reveal an open gap, climbing fractured steps, aligning rotating rings, crossing a bridge of light).
-  - Include floating atmospheric particles, smooth camera zoom/pan per scene, top segmented progress bar, `@MotionPulse` watermark at bottom (`bottom: 130px`), uppercase `seg.tag` pill, and bold kinetic `seg.headline` in the upper-middle safe zone (`top: 290px`).
+   - Render a sleek articulated minimalist character (casual t-shirt, smooth limb joints, rim lighting, energy bar/aura) interacting with physical problem-solving metaphors across `seg.index` (e.g., pushing against a glowing glass barrier, stepping back to zoom out and reveal an open gap, climbing fractured steps, aligning rotating rings, crossing a bridge of light).
+   - Include floating atmospheric particles, smooth camera zoom/pan per scene, top segmented progress bar, `@MotionPulse` watermark at bottom (`bottom: 130px`), uppercase `seg.tag` pill, and bold kinetic `seg.headline` in the upper-middle safe zone (`top: 290px`).
 4. ZERO SYNTAX ERROR RULES:
-- NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
-  - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
-  - Ensure every triple-quoted string `'''` is closed and output ONLY raw executable Python code (no markdown fences).
+   - NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
+   - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
+   - Ensure every triple-quoted string `'''` is closed and output ONLY raw executable Python code (no markdown fences).
 """
         kode_tari = panggil_gemini_code(perintah_ke_tari, timeout_sec=150)
         if not kode_tari or len(kode_tari) < 500:
@@ -387,75 +391,148 @@ FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 60 SECONDS):
     return out_mp4
 
 
-async def _proses_upload_dan_komen_fb(file_path, caption_text, state):
-    if not FB_COOKIES_JSON:
-        raise RuntimeError("Secret FB_COOKIES_JSON belum diatur di GitHub Secrets!")
+def lia_moderasi_komentar_graph_api(riwayat, state):
+    """Lia memantau komentar pada Reels Motion Pulse via Graph API resmi (anti-spam + balas ramah)."""
+    if not FB_PAGE_ID or not FB_PAGE_ACCESS_TOKEN:
+        return
 
-    cookies = json.loads(FB_COOKIES_JSON)
-    for c in cookies:
-        if c.get("sameSite") not in ("Strict", "Lax", "None"):
-            c["sameSite"] = "Lax"
+    update_crew(state, "lia", "Working", f"Memeriksa komentar Graph API {FB_PAGE_NAME}...")
+    replied_ids = set(riwayat.get("replied_comment_ids", []))
+    moderated_count = 0
 
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(
-            headless=True,
-            args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
+    try:
+        reels_url = f"{GRAPH_BASE_URL}/{FB_PAGE_ID}/video_reels"
+        res = requests.get(
+            reels_url,
+            params={
+                "fields": "id,description,comments.limit(15){id,message,from}",
+                "limit": 5,
+                "access_token": FB_PAGE_ACCESS_TOKEN
+            },
+            timeout=25
         )
-        context = await browser.new_context(
-            viewport={"width": 1280, "height": 900},
-            locale="en-US"
-        )
-        await context.add_cookies(cookies)
-        page = await context.new_page()
+        if not res.ok:
+            update_crew(state, "lia", "Working", f"Siaga 24 jam • Graph API aktif")
+            return
 
-        update_crew(state, "lia", "Working", f"Memeriksa komentar & interaksi {FB_PAGE_NAME}...")
-        await page.goto("https://www.facebook.com/", wait_until="domcontentloaded", timeout=60000)
-        await asyncio.sleep(4)
+        reels_data = res.json().get("data", [])
+        for reel in reels_data:
+            comments = reel.get("comments", {}).get("data", [])
+            for c in comments:
+                cid = c.get("id", "")
+                msg = (c.get("message") or "").strip()
+                author_id = (c.get("from") or {}).get("id", "")
 
-        if "login" in page.url.lower():
-            await browser.close()
-            raise RuntimeError("Sesi FB_COOKIES_JSON kedaluwarsa (terarah ke halaman login). Ekspor ulang cookies!")
+                if not cid or not msg or author_id == FB_PAGE_ID or cid in replied_ids:
+                    continue
 
-        update_crew(state, "lia", "Working", f"Siaga 24 jam • Halaman {FB_PAGE_NAME} aman")
+                # 1. Hapus komentar judol / spam
+                if POLA_SPAM.search(msg):
+                    del_res = requests.delete(
+                        f"{GRAPH_BASE_URL}/{cid}",
+                        params={"access_token": FB_PAGE_ACCESS_TOKEN},
+                        timeout=15
+                    )
+                    if del_res.ok:
+                        state["deleted_judol_count"] = state.get("deleted_judol_count", 0) + 1
+                        tambah_log(state, f"Lia menghapus komentar spam/judol di {FB_PAGE_NAME} via Graph API.")
+                    replied_ids.add(cid)
+                    continue
 
-        update_crew(state, "maya", "Working", f"Mengunggah Reel ke {FB_PAGE_NAME}...")
-        await page.goto("https://www.facebook.com/reels/create", wait_until="domcontentloaded", timeout=60000)
-        await asyncio.sleep(5)
+                # 2. Balas komentar audiens secara ramah (maksimal 2 per siklus agar hemat rate limit)
+                if moderated_count < 2:
+                    reply_prompt = (
+                        f"You are Lia, community manager for the motivational Facebook Reels page '{FB_PAGE_NAME}'. "
+                        f"Write a warm, encouraging 1-sentence reply in US English to this viewer comment: {json.dumps(msg)}"
+                    )
+                    try:
+                        reply_text = panggil_gemini_text(reply_prompt, timeout_sec=20)
+                        rep_res = requests.post(
+                            f"{GRAPH_BASE_URL}/{cid}/comments",
+                            data={"message": reply_text[:300], "access_token": FB_PAGE_ACCESS_TOKEN},
+                            timeout=15
+                        )
+                        if rep_res.ok:
+                            moderated_count += 1
+                            tambah_log(state, f"Lia membalas komentar audiens di {FB_PAGE_NAME}: \"{reply_text[:60]}...\"")
+                    except Exception:
+                        pass
+                replied_ids.add(cid)
 
-        file_input = page.locator('input[type="file"]').first
-        await file_input.set_input_files(file_path)
-        tambah_log(state, "Maya mengunggah file MP4 ke server Facebook Reels...")
-        await asyncio.sleep(12)
+        riwayat["replied_comment_ids"] = list(replied_ids)[-300:]
+    except Exception as e:
+        tambah_log(state, f"Lia melewati pengecekan komentar: {e}")
 
-        for _ in range(2):
-            next_btn = page.get_by_role("button", name="Next").first
-            if await next_btn.is_visible():
-                await next_btn.click()
-                await asyncio.sleep(4)
+    update_crew(state, "lia", "Working", f"Siaga 24 jam • Graph API {FB_PAGE_NAME} aman")
 
-        caption_box = page.locator('div[role="textbox"]').first
-        if await caption_box.is_visible():
-            await caption_box.click()
-            await page.keyboard.type(caption_text, delay=10)
-            await asyncio.sleep(2)
 
-        publish_btn = page.get_by_role("button", name="Publish").first
-        if not await publish_btn.is_visible():
-            publish_btn = page.get_by_role("button", name="Post").first
+def maya_upload_reel_graph_api(file_path, caption_text, state):
+    """Maya mengunggah & memublikasikan Facebook Reel resmi via Graph API 3-Step Upload."""
+    if not FB_PAGE_ID or not FB_PAGE_ACCESS_TOKEN:
+        raise RuntimeError("Secret FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum diatur di GitHub Secrets!")
 
-        if not await publish_btn.is_visible():
-            await browser.close()
-            raise RuntimeError("Tombol Publish Reels tidak ditemukan di halaman Facebook.")
+    if not os.path.exists(file_path):
+        raise RuntimeError(f"File video tidak ditemukan: {file_path}")
 
-        await publish_btn.click()
-        tambah_log(state, "Maya menekan tombol Publish! Menunggu konfirmasi tayang...")
-        await asyncio.sleep(18)
+    file_size = os.path.getsize(file_path)
+    update_crew(state, "maya", "Working", f"Menginisiasi sesi Graph API Reels ({FB_PAGE_NAME})...")
 
-        fb_url = page.url if "facebook.com" in page.url else "https://www.facebook.com/"
-        await browser.close()
+    # TAHAP 1: Start Upload Session
+    start_url = f"{GRAPH_BASE_URL}/{FB_PAGE_ID}/video_reels"
+    start_res = requests.post(
+        start_url,
+        data={
+            "upload_phase": "start",
+            "access_token": FB_PAGE_ACCESS_TOKEN
+        },
+        timeout=30
+    )
+    start_data = start_res.json()
+    if not start_res.ok or "video_id" not in start_data:
+        raise RuntimeError(f"Gagal memulai sesi upload Reels Graph API: {json.dumps(start_data)[:300]}")
 
-    update_crew(state, "maya", "Standby", f"Publikasi Reel {FB_PAGE_NAME} sukses!")
-    return fb_url
+    video_id = start_data["video_id"]
+    upload_url = start_data.get("upload_url", f"https://rupload.facebook.com/video-upload/{GRAPH_API_VERSION}/{video_id}")
+    tambah_log(state, f"Maya membuka sesi unggah Graph API (Video ID: {video_id})...")
+
+    # TAHAP 2: Binary File Upload ke rupload.facebook.com
+    update_crew(state, "maya", "Working", "Mengirim video MP4 ke server Facebook...")
+    with open(file_path, "rb") as vf:
+        video_bytes = vf.read()
+
+    upload_headers = {
+        "Authorization": f"OAuth {FB_PAGE_ACCESS_TOKEN}",
+        "offset": "0",
+        "file_size": str(file_size),
+        "Content-Type": "application/octet-stream"
+    }
+    up_res = requests.post(upload_url, headers=upload_headers, data=video_bytes, timeout=180)
+    up_data = up_res.json()
+    if not up_res.ok or not up_data.get("success", False):
+        raise RuntimeError(f"Gagal mengunggah biner video ke Facebook: {json.dumps(up_data)[:300]}")
+
+    tambah_log(state, "Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...")
+
+    # TAHAP 3: Finish & Publish Reel
+    update_crew(state, "maya", "Working", f"Memublikasikan Reel ke Page {FB_PAGE_NAME}...")
+    finish_res = requests.post(
+        start_url,
+        data={
+            "upload_phase": "finish",
+            "video_id": video_id,
+            "video_state": "PUBLISHED",
+            "description": caption_text,
+            "access_token": FB_PAGE_ACCESS_TOKEN
+        },
+        timeout=60
+    )
+    finish_data = finish_res.json()
+    if not finish_res.ok or not finish_data.get("success", False):
+        raise RuntimeError(f"Gagal memublikasikan Reel di tahap finish: {json.dumps(finish_data)[:300]}")
+
+    fb_reel_url = f"https://www.facebook.com/reel/{video_id}"
+    update_crew(state, "maya", "Standby", f"Reel {FB_PAGE_NAME} tayang via Graph API!")
+    return fb_reel_url, video_id
 
 
 def main():
@@ -468,8 +545,8 @@ def main():
     default_crew = {
         "raka": {"name": "Raka", "role": f"{CHANNEL_NAME} Analogy Lead", "division": "Riset Problem Solving & Naskah Scene", "status": "Standby", "bubble": "Siap meriset analogi baru"},
         "tari": {"name": "Tari", "role": "Autonomous Motion & Voice Coder", "division": "Coding Animasi 2D & Vocal AI", "status": "Standby", "bubble": "Menunggu konsep dari Raka"},
-        "maya": {"name": "Maya", "role": f"{CHANNEL_NAME} Reels Publisher", "division": "Caption English & Upload FB Reels", "status": "Standby", "bubble": f"Siap upload ke {CHANNEL_NAME}"},
-        "lia": {"name": "Lia", "role": "23H FB Community & Anti-Spam", "division": "Pantau Komentar & Interaksi FB", "status": "Working", "bubble": f"Siaga 24 jam jaga {CHANNEL_NAME}"},
+        "maya": {"name": "Maya", "role": f"{CHANNEL_NAME} Graph API Publisher", "division": "Caption English & Publish FB Graph API", "status": "Standby", "bubble": f"Siap publish ke {CHANNEL_NAME}"},
+        "lia": {"name": "Lia", "role": "24H Graph API Community Guard", "division": "Moderasi & Balas Komentar FB API", "status": "Working", "bubble": f"Siaga 24 jam jaga {CHANNEL_NAME}"},
         "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1, 2 & 3)", "division": "Mandor Produksi Otonom Lantai 3", "status": "Monitoring", "bubble": f"Mengawasi Tim FB {CHANNEL_NAME}"}
     }
     if "crew" not in state or not isinstance(state["crew"], dict):
@@ -492,13 +569,17 @@ def main():
         quota = {"date": hari_ini, "reels_count": 0}
         state["daily_quota"] = quota
 
-    riwayat = muat_json(HISTORY_FILE, {"topics": [], "published_files": []})
+    riwayat = muat_json(HISTORY_FILE, {"topics": [], "published_files": [], "replied_comment_ids": []})
     riwayat_topik = set(riwayat.get("topics", []))
+
+    # Lia selalu memeriksa komentar terbaru via Graph API setiap kali worker berjalan
+    lia_moderasi_komentar_graph_api(riwayat, state)
 
     if quota.get("reels_count", 0) >= TARGET_REELS_HARIAN:
         state["active_work"] = 0
         update_crew(state, "bos_jem", "Monitoring", f"Kuota FB {CHANNEL_NAME} ({TARGET_REELS_HARIAN}/{TARGET_REELS_HARIAN} Reels) tuntas!")
         state["last_updated"] = str_wib()
+        simpan_json(HISTORY_FILE, riwayat)
         simpan_json(STATUS_FILE, state)
         return
 
@@ -510,14 +591,15 @@ def main():
         data_naskah = perintahkan_raka_buat_konsep(riwayat_topik, state)
         file_video = perintahkan_tari_render_reel(data_naskah, state)
 
-        fb_url = asyncio.run(_proses_upload_dan_komen_fb(file_video, data_naskah["fb_caption"], state))
+        fb_url, video_id = maya_upload_reel_graph_api(file_video, data_naskah["fb_caption"], state)
 
         riwayat_topik.add(data_naskah["topic"])
         pub_files = riwayat.get("published_files", [])
-        pub_files.append(os.path.basename(file_video))
+        pub_files.append(f"{os.path.basename(file_video)} (ID:{video_id})")
         simpan_json(HISTORY_FILE, {
             "topics": list(riwayat_topik)[-200:],
-            "published_files": pub_files[-200:]
+            "published_files": pub_files[-200:],
+            "replied_comment_ids": riwayat.get("replied_comment_ids", [])[-300:]
         })
 
         quota["reels_count"] = quota.get("reels_count", 0) + 1
@@ -526,12 +608,13 @@ def main():
             "fb_url": fb_url
         }
 
-        tambah_log(state, f"SUKSES TAYANG [{CHANNEL_NAME} FB #{quota['reels_count']}/{TARGET_REELS_HARIAN}]: {data_naskah['topic']}")
+        tambah_log(state, f"SUKSES TAYANG [{CHANNEL_NAME} FB #{quota['reels_count']}/{TARGET_REELS_HARIAN}]: {data_naskah['topic']} ({fb_url})")
         kirim_telegram(
             f"📘🇺🇸 <b>[{CHANNEL_NAME.upper()} — LANTAI 3 FB REELS #{quota['reels_count']}/{TARGET_REELS_HARIAN} TAYANG]</b>\n"
             f"• Topik: {data_naskah['topic']}\n"
             f"• Tema Visual: {data_naskah.get('visual_theme', '-')}\n"
             f"• Jumlah Adegan: {len(data_naskah['segments'])} scene + Vocal AI\n"
+            f"• Link Resmi: {fb_url}\n"
             f"• Kuota Hari Ini: Reels {quota['reels_count']}/{TARGET_REELS_HARIAN}"
         )
 
