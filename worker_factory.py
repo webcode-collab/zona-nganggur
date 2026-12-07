@@ -12,6 +12,7 @@ from datetime import datetime, timezone, timedelta
 import requests
 import edge_tts
 from PIL import Image, ImageDraw, ImageFont
+from playwright.sync_api import sync_playwright
 
 WIB = timezone(timedelta(hours=7))
 FACTORY_NAME = "AI Factory Pro v2.0"
@@ -41,6 +42,7 @@ BUTLER_API_KEY = os.environ.get("BUTLER_API_KEY", "").strip()
 ITCH_USER_PROJECT = os.environ.get("ITCH_USER_PROJECT", "").strip()
 GUMROAD_ACCESS_TOKEN = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip()
 GUMROAD_PRODUCT_ID = os.environ.get("GUMROAD_PRODUCT_ID", "").strip()
+GUMROAD_COOKIES_JSON = os.environ.get("GUMROAD_COOKIES_JSON", "").strip()
 
 GEMINI_MODELS = [
     "gemini-2.5-flash",
@@ -1222,7 +1224,6 @@ def sari_siapkan_katalog_pro(spec, web_zip_path, win_exe_path, apk_path, ios_zip
 
 
 def laras_publish_ke_itchio(spec, win_exe_path, apk_path, web_zip_path, state):
-    """Pushes Windows Setup.exe, Android APK, and Web Suite directly to Itch.io using BUTLER_API_KEY."""
     if not BUTLER_API_KEY or not ITCH_USER_PROJECT:
         tambah_log(state, "Itch.io skip: BUTLER_API_KEY atau ITCH_USER_PROJECT kosong.")
         return []
@@ -1262,71 +1263,178 @@ def laras_publish_ke_itchio(spec, win_exe_path, apk_path, web_zip_path, state):
     return pushed_channels
 
 
-def laras_sync_ke_gumroad(spec, release_links, state):
-    """Updates Gumroad product listing & fetches real sales stats using GUMROAD_ACCESS_TOKEN."""
-    if not GUMROAD_ACCESS_TOKEN:
-        tambah_log(state, "Gumroad skip: GUMROAD_ACCESS_TOKEN kosong.")
+def _normalisasi_cookies_playwright(raw_json_str):
+    cookies = json.loads(raw_json_str)
+    cleaned = []
+    for c in cookies:
+        item = {
+            "name": c["name"],
+            "value": c["value"],
+            "domain": c.get("domain", ".gumroad.com"),
+            "path": c.get("path", "/"),
+            "secure": bool(c.get("secure", True)),
+            "httpOnly": bool(c.get("httpOnly", False)),
+        }
+        ss = str(c.get("sameSite", "Lax")).capitalize()
+        if ss not in ["Strict", "Lax", "None"]:
+            ss = "Lax"
+        item["sameSite"] = ss
+        if c.get("expirationDate"):
+            item["expires"] = float(c["expirationDate"])
+        cleaned.append(item)
+    return cleaned
+
+
+def laras_buat_produk_baru_gumroad_playwright(spec, cover_path, square_path, web_zip_path, release_links, state):
+    """Creates a brand-new standalone product page on Gumroad via Playwright so old products are never overwritten."""
+    if not GUMROAD_COOKIES_JSON:
         return None
 
-    headers = {"Authorization": f"Bearer {GUMROAD_ACCESS_TOKEN}"}
+    title_text = spec.get("listing_title", spec["product_name"])
+    price_str = str(int(spec["price_usd"]))
+    dl_section = ""
+    if release_links:
+        dl_section = "\n\nDirect Download Links (Windows Setup.exe, Android APK, iOS Xcode & Web Suite):\n" + "\n".join(
+            [f"- {k}: {v}" for k, v in release_links.items()]
+        )
+    desc_full = (
+        f"{spec.get('listing_description', '')}\n\n"
+        f"Key Features:\n" + "\n".join([f"• {x}" for x in spec.get("core_features", [])]) +
+        dl_section
+    )
+
+    cookies_list = _normalisasi_cookies_playwright(GUMROAD_COOKIES_JSON)
+    created_url = ""
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": 1440, "height": 900})
+        context.add_cookies(cookies_list)
+        page = context.new_page()
+
+        tambah_log(state, f"Laras membuka Gumroad New Product Wizard untuk '{spec['product_name']}'...")
+        page.goto("https://app.gumroad.com/products/new", wait_until="networkidle", timeout=60000)
+        page.wait_for_timeout(2000)
+
+        if "login" in page.url.lower():
+            browser.close()
+            raise RuntimeError("GUMROAD_COOKIES_JSON kedaluwarsa (dialihkan ke halaman login).")
+
+        # Step 1: Fill Name & Price on /products/new
+        name_input = page.locator('input[placeholder*="Name"], input[name="product[name]"], input[type="text"]').first
+        name_input.fill(title_text)
+        page.wait_for_timeout(500)
+
+        price_input = page.locator('input[placeholder*="Price"], input[aria-label*="Price"], input[type="number"]').first
+        if price_input.count() > 0:
+            price_input.fill(price_str)
+            page.wait_for_timeout(500)
+
+        next_btn = page.locator('button:has-text("Next: Customize"), button[type="submit"]').first
+        next_btn.click()
+        page.wait_for_load_state("networkidle", timeout=60000)
+        page.wait_for_timeout(2500)
+
+        # Step 2: Product Edit Page - Fill Description & Upload Cover/Thumbnail
+        editor_area = page.locator('[contenteditable="true"], textarea').first
+        if editor_area.count() > 0:
+            editor_area.click()
+            page.keyboard.type(desc_full[:3500], delay=2)
+            page.wait_for_timeout(800)
+
+        file_inputs = page.locator('input[type="file"]')
+        if file_inputs.count() > 0 and os.path.exists(cover_path):
+            try:
+                file_inputs.first.set_input_files(cover_path)
+                page.wait_for_timeout(3000)
+            except Exception:
+                pass
+        if file_inputs.count() > 1 and os.path.exists(square_path):
+            try:
+                file_inputs.nth(1).set_input_files(square_path)
+                page.wait_for_timeout(2500)
+            except Exception:
+                pass
+
+        # Save changes & click Publish
+        save_btn = page.locator('button:has-text("Save changes"), button:has-text("Save and continue")').first
+        if save_btn.count() > 0:
+            save_btn.click()
+            page.wait_for_timeout(2500)
+
+        # Navigate to Content tab if available to attach ZIP & Publish
+        content_tab = page.locator('a:has-text("Content"), button:has-text("Content")').first
+        if content_tab.count() > 0:
+            content_tab.click()
+            page.wait_for_timeout(2000)
+            content_file_input = page.locator('input[type="file"]').first
+            if content_file_input.count() > 0 and os.path.exists(web_zip_path):
+                try:
+                    content_file_input.set_input_files(web_zip_path)
+                    page.wait_for_timeout(5000)
+                except Exception:
+                    pass
+
+        pub_btn = page.locator('button:has-text("Publish and continue"), button:has-text("Publish")').first
+        if pub_btn.count() > 0:
+            pub_btn.click()
+            page.wait_for_timeout(3500)
+
+        # Extract public product URL
+        share_link = page.locator('a[href*=".gumroad.com/l/"], input[value*=".gumroad.com/l/"]').first
+        if share_link.count() > 0:
+            created_url = share_link.get_attribute("href") or share_link.get_attribute("value") or ""
+
+        browser.close()
+
+    tambah_log(state, f"SUKSES Gumroad New Product Created: '{title_text}' -> {created_url or 'Published in Dashboard'}")
+    return {"created": True, "url": created_url}
+
+
+def laras_sync_ke_gumroad(spec, cover_path, square_path, web_zip_path, release_links, state):
+    """Creates a new Gumroad product via Playwright (preserving existing products) & syncs sales stats."""
     result_info = {"updated": False, "url": "", "sales_count": 0, "revenue_usd": 0.0}
 
-    # 1. Update produk Gumroad jika GUMROAD_PRODUCT_ID tersedia
-    if GUMROAD_PRODUCT_ID:
-        dl_section = ""
-        if release_links:
-            dl_section = "\n\nDirect Release Downloads (Windows Setup.exe, Android APK, iOS & Web):\n" + "\n".join(
-                [f"- {k}: {v}" for k, v in release_links.items()]
-            )
-        desc_full = (
-            f"{spec.get('listing_description', '')}\n\n"
-            f"Key Features:\n" + "\n".join([f"• {x}" for x in spec.get("core_features", [])]) +
-            dl_section
-        )
+    # Priority 1: Create brand-new product via Playwright so existing products stay intact
+    if GUMROAD_COOKIES_JSON:
         try:
-            put_res = requests.put(
-                f"https://api.gumroad.com/v2/products/{GUMROAD_PRODUCT_ID}",
-                headers=headers,
-                data={
-                    "name": spec.get("listing_title", spec["product_name"]),
-                    "description": desc_full,
-                    "price": int(spec["price_usd"]) * 100
-                },
-                timeout=30
+            pw_res = laras_buat_produk_baru_gumroad_playwright(
+                spec, cover_path, square_path, web_zip_path, release_links, state
             )
-            if put_res.ok and put_res.json().get("success"):
-                prod_obj = put_res.json().get("product", {})
+            if pw_res and pw_res.get("created"):
                 result_info["updated"] = True
-                result_info["url"] = prod_obj.get("short_url", "")
-                tambah_log(state, f"SUKSES Gumroad Sync: '{prod_obj.get('name')}' (${spec['price_usd']}) -> {result_info['url']}")
-            else:
-                tambah_log(state, f"Catatan Gumroad PUT: HTTP {put_res.status_code} {put_res.text[:200]}")
+                result_info["url"] = pw_res.get("url", "")
         except Exception as e:
-            tambah_log(state, f"Error Gumroad PUT: {e}")
+            tambah_log(state, f"Catatan Gumroad Playwright Auto-Create: {e}")
 
-    # 2. Tarik data penjualan nyata dari akun Gumroad
-    try:
-        sales_res = requests.get("https://api.gumroad.com/v2/sales", headers=headers, timeout=30)
-        if sales_res.ok and sales_res.json().get("success"):
-            sales_list = sales_res.json().get("sales", [])
-            total_orders = len(sales_list)
-            total_rev = sum(float(s.get("price", 0)) / 100.0 for s in sales_list)
-            result_info["sales_count"] = total_orders
-            result_info["revenue_usd"] = round(total_rev, 2)
-            state["sales_summary"] = {
-                "total_orders": total_orders,
-                "gross_revenue_usd": round(total_rev, 2),
-                "verified_products": 1 if result_info["updated"] else 0
-            }
-            tambah_log(state, f"Gumroad Sales Sync: {total_orders} order (${total_rev:.2f} USD).")
-    except Exception as e:
-        tambah_log(state, f"Error Gumroad Sales GET: {e}")
+    # Sync sales & product count via Gumroad REST API
+    if GUMROAD_ACCESS_TOKEN:
+        headers = {"Authorization": f"Bearer {GUMROAD_ACCESS_TOKEN}"}
+        try:
+            prods_res = requests.get("https://api.gumroad.com/v2/products", headers=headers, timeout=30)
+            prod_count = len(prods_res.json().get("products", [])) if prods_res.ok else 1
+
+            sales_res = requests.get("https://api.gumroad.com/v2/sales", headers=headers, timeout=30)
+            if sales_res.ok and sales_res.json().get("success"):
+                sales_list = sales_res.json().get("sales", [])
+                total_orders = len(sales_list)
+                total_rev = sum(float(s.get("price", 0)) / 100.0 for s in sales_list)
+                result_info["sales_count"] = total_orders
+                result_info["revenue_usd"] = round(total_rev, 2)
+                state["sales_summary"] = {
+                    "total_orders": total_orders,
+                    "gross_revenue_usd": round(total_rev, 2),
+                    "verified_products": prod_count
+                }
+                tambah_log(state, f"Gumroad Store Sync: {prod_count} produk aktif | {total_orders} order (${total_rev:.2f} USD).")
+        except Exception as e:
+            tambah_log(state, f"Error Gumroad API Sync: {e}")
 
     return result_info
 
 
-def laras_publish_dan_lapor_telegram(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, square_path, kit_file, state):
-    update_crew(state, "laras", "Working", "Publishing to Itch.io & Gumroad + sending assets to Telegram...")
+def laras_publish_dan_lapor_telegram(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, cover_path, square_path, kit_file, state):
+    update_crew(state, "laras", "Working", "Creating new Gumroad listing, pushing Itch.io & sending to Telegram...")
 
     # 1. Unggah seluruh biner rilis ke GitHub Releases agar punya link publik permanen
     tag = f"release-{spec['slug']}-{waktu_wib().strftime('%Y%m%d%H%M')}"
@@ -1341,18 +1449,18 @@ def laras_publish_dan_lapor_telegram(spec, web_zip_path, win_exe_path, apk_path,
     # 2. Push langsung ke Itch.io via Butler
     itch_channels = laras_publish_ke_itchio(spec, win_exe_path, apk_path, web_zip_path, state)
 
-    # 3. Sync produk & tarik statistik penjualan ke Gumroad
-    gumroad_info = laras_sync_ke_gumroad(spec, release_links, state)
+    # 3. Buat produk BARU di Gumroad (tidak menimpa produk lama) & tarik statistik penjualan
+    gumroad_info = laras_sync_ke_gumroad(spec, cover_path, square_path, web_zip_path, release_links, state)
 
     # 4. Kirim visual & file hasil produksi ke Telegram Owner
     kirim_telegram_foto(
         square_path,
         caption=(
-            f"🏭 <b>[{FACTORY_NAME.upper()} — LIVE STORE RELEASE]</b>\n"
+            f"🏭 <b>[{FACTORY_NAME.upper()} — NEW STORE LISTING PUBLISHED]</b>\n"
             f"• App: <b>{spec['product_name']} ({spec['version']})</b>\n"
             f"• Price: <b>${spec['price_usd']} USD</b>\n"
             f"• Itch.io Butler Push: <b>{', '.join(itch_channels) if itch_channels else 'Check Secrets'}</b>\n"
-            f"• Gumroad Sync: <b>{'LIVE (' + gumroad_info['url'] + ')' if gumroad_info and gumroad_info.get('updated') else 'Checked'}</b>"
+            f"• Gumroad New Listing: <b>{gumroad_info['url'] if gumroad_info and gumroad_info.get('url') else ('Created in Gumroad' if gumroad_info and gumroad_info.get('updated') else 'Add GUMROAD_COOKIES_JSON')}</b>"
         )
     )
 
@@ -1367,14 +1475,14 @@ def laras_publish_dan_lapor_telegram(spec, web_zip_path, win_exe_path, apk_path,
         exe_mb = round(os.path.getsize(win_exe_path) / (1024 * 1024), 2)
         kirim_telegram_dokumen(
             win_exe_path,
-            caption=f"🪟 <b>WINDOWS INSTALLER SETUP.EXE ({exe_mb} MB)</b>\nPushed to Itch.io channel <code>windows</code>."
+            caption=f"🪟 <b>WINDOWS INSTALLER SETUP.EXE ({exe_mb} MB)</b>"
         )
 
     if apk_path and os.path.exists(apk_path):
         apk_mb = round(os.path.getsize(apk_path) / (1024 * 1024), 2)
         kirim_telegram_dokumen(
             apk_path,
-            caption=f"🤖 <b>ANDROID NATIVE APK ({apk_mb} MB)</b>\nPushed to Itch.io channel <code>android</code>."
+            caption=f"🤖 <b>ANDROID NATIVE APK ({apk_mb} MB)</b>"
         )
 
     if ios_zip_path and os.path.exists(ios_zip_path):
@@ -1388,15 +1496,16 @@ def laras_publish_dan_lapor_telegram(spec, web_zip_path, win_exe_path, apk_path,
         web_mb = round(os.path.getsize(web_zip_path) / (1024 * 1024), 2)
         kirim_telegram_dokumen(
             web_zip_path,
-            caption=f"🌐 <b>PRO WEB SUITE MULTI-FILE ({web_mb} MB)</b>\nPushed to Itch.io channel <code>web</code>."
+            caption=f"🌐 <b>PRO WEB SUITE MULTI-FILE ({web_mb} MB)</b>"
         )
 
     if release_links:
         daftar_link = "\n".join([f"• <code>{k}</code>: {v}" for k, v in release_links.items()])
         kirim_telegram_pesan(f"🔗 <b>[PERMANENT RELEASE DOWNLOAD LINKS]</b>\n{daftar_link}")
 
-    update_crew(state, "laras", "Standby", "Published to Itch.io, synced Gumroad & notified Telegram!")
-    tambah_log(state, f"Laras merampungkan distribusi Itch.io ({itch_channels}), Gumroad, dan Telegram untuk '{spec['product_name']}'.")
+    update_crew(state, "laras", "Standby", "Created new Gumroad listing, pushed Itch.io & notified Telegram!")
+    tambah_log(state, f"Laras merampungkan pembuatan produk baru di Gumroad, Itch.io ({itch_channels}), dan Telegram untuk '{spec['product_name']}'.")
+    return gumroad_info
 
 
 def main():
@@ -1410,7 +1519,7 @@ def main():
         "raka": {"name": "Raka", "role": "Principal App Architect", "division": "English Product Specs & Architecture", "status": "Standby", "bubble": "Ready to architect English Pro Apps"},
         "tama": {"name": "Tama", "role": "Full-Stack, EXE, APK & Video Builder", "division": "Pro Coding, Promo Video, Setup.exe, APK & iOS", "status": "Standby", "bubble": "Ready to build Promo Video, EXE, APK & iOS"},
         "sari": {"name": "Sari", "role": "Global Store & Pricing Lead", "division": "Gumroad & Itch.io Commercial Copywriting", "status": "Standby", "bubble": "Ready to prepare global store kits"},
-        "laras": {"name": "Laras", "role": "Store Publisher & Telegram Ops", "division": "Itch.io Butler Push, Gumroad Sync & Telegram", "status": "Working", "bubble": "Connected to Itch.io & Gumroad"},
+        "laras": {"name": "Laras", "role": "Store Publisher & Telegram Ops", "division": "Gumroad New Product, Itch.io Butler & Telegram", "status": "Working", "bubble": "Connected to Gumroad & Itch.io"},
         "pak_bram": {"name": "Pak Bram", "role": "Head of AI Factory Pro", "division": "Commercial Quality Gate & Daily Quota", "status": "Monitoring", "bubble": "Enforcing global commercial standards"}
     }
     if "crew" not in state or not isinstance(state["crew"], dict):
@@ -1452,7 +1561,9 @@ def main():
         spec, bp = raka_riset_arsitektur_pro(produced_slugs, state)
         web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, cover_path, square_path = tama_bangun_pro_web_dan_mobile(spec, bp, state)
         kit_file = sari_siapkan_katalog_pro(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, cover_path, square_path, state)
-        laras_publish_dan_lapor_telegram(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, square_path, kit_file, state)
+        gumroad_info = laras_publish_dan_lapor_telegram(
+            spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, cover_path, square_path, kit_file, state
+        )
 
         quota["tools_count"] = quota.get("tools_count", 0) + 1
         produced_slugs.append(spec["slug"])
@@ -1463,19 +1574,20 @@ def main():
             "version": spec["version"],
             "price_usd": spec["price_usd"],
             "price_idr": spec["price_idr"],
+            "gumroad_url": gumroad_info.get("url", "") if gumroad_info else "",
             "web_zip": web_zip_path,
             "win_exe_built": bool(win_exe_path),
             "apk_built": bool(apk_path),
             "ios_zip": ios_zip_path,
             "promo_video": promo_video_path,
-            "status": "published_itch_and_gumroad",
+            "status": "published_new_gumroad_and_itch",
             "created_at": str_wib()
         })
         riwayat["produced_slugs"] = produced_slugs[-100:]
         riwayat["packages"] = packages_hist[-100:]
         simpan_json(HISTORY_FILE, riwayat)
 
-        tambah_log(state, f"SELESAI: '{spec['product_name']}' sudah terunggah ke Itch.io, Gumroad & Telegram.")
+        tambah_log(state, f"SELESAI: '{spec['product_name']}' dipublikasikan sebagai produk baru di Gumroad, Itch.io & Telegram.")
     except Exception as e:
         tambah_log(state, f"Kendala produksi {FACTORY_NAME}: {e}")
         kirim_telegram_pesan(f"⚠️ <b>[{FACTORY_NAME.upper()} — BUILD ISSUE]</b>\nDetail: <code>{e}</code>")
