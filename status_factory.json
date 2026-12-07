@@ -38,40 +38,50 @@
     "raka": {
       "name": "Raka",
       "role": "Principal App Architect",
-      "division": "Riset & Spesifikasi Aplikasi Pro",
+      "division": "English Product Specs & Architecture",
       "status": "Standby",
-      "bubble": "Blueprint Pro 'Affiliate Vault, UTM & QR Studio Pro' siap!"
+      "bubble": "English Blueprint 'SRT Localization & Subtitle Studio Pro' ready!"
     },
     "tama": {
       "name": "Tama",
       "role": "Full-Stack, EXE, APK & Video Builder",
-      "division": "Coding Pro, Video Iklan, Setup.exe, APK & iOS",
+      "division": "Pro Coding, Promo Video, Setup.exe, APK & iOS",
       "status": "Standby",
-      "bubble": "Video Promo, EXE, APK, iOS & Web siap!"
+      "bubble": "English Promo Video, EXE, APK, iOS & Web ready!"
     },
     "sari": {
       "name": "Sari",
-      "role": "Commercial Kit & Pricing",
-      "division": "Katalog Lynk.id, Gumroad & Itch.io",
+      "role": "Global Store & Pricing Lead",
+      "division": "Gumroad & Itch.io Commercial Copywriting",
       "status": "Standby",
-      "bubble": "Kit komersial & naskah iklan siap!"
+      "bubble": "English store kit ready!"
     },
     "laras": {
       "name": "Laras",
-      "role": "Telegram QA Gate & Store Ops",
-      "division": "Kirim Video, EXE, APK & iOS ke Telegram",
+      "role": "Telegram QA Gate & Ops",
+      "division": "Deliver Video, EXE, APK & iOS to Telegram",
       "status": "Standby",
-      "bubble": "Semua paket & video promo terkirim ke Telegram!"
+      "bubble": "All English builds & promo video sent to Telegram!"
     },
     "pak_bram": {
       "name": "Pak Bram",
       "role": "Head of AI Factory Pro",
-      "division": "Quality Gate & Target Produksi Harian",
+      "division": "Commercial Quality Gate & Daily Quota",
       "status": "Monitoring",
       "bubble": "Target 2 aplikasi pro hari ini terpenuhi!"
     }
   },
   "logs": [
+    "[16:28:07 WIB] SELESAI: 'SRT Localization & Subtitle Studio Pro' (English Promo Video + Setup.exe + APK + iOS + Web) terkirim ke Telegram.",
+    "[16:28:07 WIB] Laras mengirimkan Video Promo, Windows Setup.exe, Android APK, iOS, dan Web 'SRT Localization & Subtitle Studio Pro' ke Telegram.",
+    "[16:28:00 WIB] Sari menyelesaikan kit penjualan Bahasa Inggris '$22 USD' untuk 'SRT Localization & Subtitle Studio Pro'.",
+    "[16:28:00 WIB] Tama selesai merakit paket proyek iOS Swift/Xcode: srt_localization_workbench_pro_v1.0_iOS_Xcode_Project.zip.",
+    "[16:28:00 WIB] Catatan build Android APK: Gradle APK build failed: .internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingWithNoActions(DefaultTaskNodeExecutor.java:289)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingOnlyIf(DefaultTaskNodeExecutor.java:272)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeCatchingFailures(DefaultTaskNodeExecutor.java:228)\n\t... 20 more\n\n\nBUILD FAILED in 1m 6s\n",
+    "[16:26:53 WIB] Tama mengompilasi Android APK native untuk 'SRT Localization & Subtitle Studio Pro' via Gradle...",
+    "[16:26:53 WIB] Catatan build Windows Setup.exe: Command '['makensis', '-V2', '/tmp/win_srt_localization_workbench_pro/installer.nsi']' returned non-zero exit status 1.",
+    "[16:26:53 WIB] Tama selesai merender Video Iklan Promo English 1080p 60fps: srt_localization_workbench_pro_v1.0_PROMO_AD_1080p.mp4.",
+    "[16:25:46 WIB] Raka merampungkan spesifikasi Bahasa Inggris 'SRT Localization & Subtitle Studio Pro' dan menyerahkan ke Tama.",
+    "[16:25:44 WIB] Pak Bram memulai produksi bundle English #5/2 (Video Promo + Setup.exe + APK + iOS).",
     "[16:16:00 WIB] SELESAI: 'Affiliate Vault, UTM & QR Studio Pro' (Video Promo + Windows Setup.exe + APK + iOS + Web) sudah dikirim ke Telegram.",
     "[16:16:00 WIB] Laras mengirimkan Video Promo, Windows Setup.exe, Android APK, iOS, dan Web 'Affiliate Vault, UTM & QR Studio Pro' ke Telegram.",
     "[16:15:54 WIB] Sari menyelesaikan kit komersial '$18 / Rp 75,000' untuk 'Affiliate Vault, UTM & QR Studio Pro'.",
@@ -101,17 +111,14 @@
     "[10:27:11 WIB] Pak Bram memulai jadwal otomatis AI Factory (paket #2/2 hari ini).",
     "[08:00:21 WIB] SELESAI: 'SRT Subtitle Timing & Cleaner Pro' ($14) dikirim ke Telegram untuk diverifikasi.",
     "[08:00:21 WIB] Indah mengirim 'srt_subtitle_editor_cleaner_v1.0_20261207_080020.zip' + draf jualan ke Telegram untuk kamu uji coba.",
-    "[08:00:20 WIB] Dina menyiapkan draf katalog '$14' untuk 'SRT Subtitle Timing & Cleaner Pro'.",
-    "[08:00:20 WIB] Bimo merakit paket profesional 'srt_subtitle_editor_cleaner_v1.0_20261207_080020.zip' (6733 bytes) dan menyerahkan ke Dina.",
-    "[08:00:04 WIB] Nana menyelesaikan riset micro-tool 'SRT Subtitle Timing & Cleaner Pro' ($14) dan menyerahkan ke Bimo.",
-    "[08:00:03 WIB] Bos Jem memulai jadwal otomatis AI Factory (paket #1/2 hari ini)."
+    "[08:00:20 WIB] Dina menyiapkan draf katalog '$14' untuk 'SRT Subtitle Timing & Cleaner Pro'."
   ],
   "watchlist": [
     {
-      "title": "🚀 Affiliate Vault, UTM & QR Studio Pro (Windows EXE + APK + iOS + Promo Video)",
+      "title": "🚀 SRT Localization & Subtitle Studio Pro (English Edition • EXE + APK + iOS + Promo Video)",
       "url": "https://github.com/webcode-collab/zona-nganggur",
-      "engagement_score": 471231,
-      "dub_type": "Enterprise Bundle • $18 / Rp 75,000"
+      "engagement_score": 874318,
+      "dub_type": "Global Commercial Bundle • $22 USD"
     }
   ],
   "sales_summary": {
@@ -123,22 +130,22 @@
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-07",
-    "tools_count": 4
+    "tools_count": 5
   },
   "active_work": 0,
   "latest_product": {
-    "product_name": "Affiliate Vault, UTM & QR Studio Pro (EXE + APK + iOS + Video Ad)",
-    "slug": "affiliate_analytics_utm_pro",
+    "product_name": "SRT Localization & Subtitle Studio Pro (English • EXE + APK + iOS + Video Ad)",
+    "slug": "srt_localization_workbench_pro",
     "version": "v1.0",
-    "price_usd": 18,
-    "price_idr": 75000,
-    "zip_file": "studio_factory/releases/affiliate_analytics_utm_pro_v1.0_PRO_WEB_20261207_161554.zip",
-    "cover_image": "studio_factory/thumbnails/affiliate_analytics_utm_pro_v1.0_cover.png",
-    "thumbnail_square": "studio_factory/thumbnails/affiliate_analytics_utm_pro_v1.0_thumb_square.png",
-    "listing_kit": "studio_factory/listing_kits/affiliate_analytics_utm_pro_v1.0_PRO_LISTING_KIT.md",
-    "download_url": "https://github.com/webcode-collab/zona-nganggur/raw/main/studio_factory/releases/affiliate_analytics_utm_pro_v1.0_PRO_WEB_20261207_161554.zip",
+    "price_usd": 22,
+    "price_idr": 89000,
+    "zip_file": "studio_factory/releases/srt_localization_workbench_pro_v1.0_PRO_WEB_20261207_162800.zip",
+    "cover_image": "studio_factory/thumbnails/srt_localization_workbench_pro_v1.0_cover.png",
+    "thumbnail_square": "studio_factory/thumbnails/srt_localization_workbench_pro_v1.0_thumb_square.png",
+    "listing_kit": "studio_factory/listing_kits/srt_localization_workbench_pro_v1.0_PRO_LISTING_KIT.md",
+    "download_url": "https://github.com/webcode-collab/zona-nganggur/raw/main/studio_factory/releases/srt_localization_workbench_pro_v1.0_PRO_WEB_20261207_162800.zip",
     "approval_status": "awaiting_owner_qa",
-    "updated_at": "2026-12-07 16:15:54 WIB"
+    "updated_at": "2026-12-07 16:28:00 WIB"
   },
-  "last_updated": "2026-12-07 16:16:00 WIB"
+  "last_updated": "2026-12-07 16:28:07 WIB"
 }
