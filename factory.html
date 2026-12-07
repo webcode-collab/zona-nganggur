@@ -141,23 +141,23 @@
 
   <div class="workspace">
     <div id="canvas-container">
-      <div id="label-nana" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Nana</div></div>
-      <div id="label-bimo" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Bimo</div></div>
-      <div id="label-dina" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Dina</div></div>
-      <div id="label-indah" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Indah</div></div>
-      <div id="label-bos_jem" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot monitoring"></span>Bos Jem</div></div>
+      <div id="label-raka" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Raka</div></div>
+      <div id="label-tama" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Tama</div></div>
+      <div id="label-sari" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot"></span>Sari</div></div>
+      <div id="label-laras" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Laras</div></div>
+      <div id="label-pak_bram" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot monitoring"></span>Pak Bram</div></div>
 
       <div class="cam-controls">
         <button class="cam-btn" onclick="setCameraView('overview')">🎥 Utama</button>
         <button class="cam-btn" onclick="setCameraView('desks')">💻 Meja Tim</button>
-        <button class="cam-btn" onclick="setCameraView('manager')">👔 Ruang Bos</button>
+        <button class="cam-btn" onclick="setCameraView('manager')">👔 Ruang Pak Bram</button>
         <button class="cam-btn" onclick="setCameraView('qc')">📦 QC &amp; Pantry</button>
         <button class="cam-btn" onclick="setCameraView('outdoor')">🚗 Lalu Lintas Lt.4</button>
       </div>
 
       <div class="command-box">
         <div class="cloud-info">
-          🏭 <strong>AI Factory Auto-Pipeline: Nana (Riset Micro-Tool) ➔ Bimo (Build Paket ZIP) ➔ Dina (Katalog &amp; Rekap) ➔ Indah (Kirim Telegram Verifikasi)</strong>
+          🏭 <strong>AI Factory Auto-Pipeline: Raka (Riset Micro-Tool) ➔ Tama (Build Paket ZIP) ➔ Sari (Katalog &amp; Rekap) ➔ Laras (Kirim Telegram Verifikasi)</strong>
         </div>
         <div class="command-actions">
           <button onclick="bukaActions()">🚀 Jalankan Factory</button>
@@ -177,8 +177,8 @@
         <strong>Alur Gerbang Persetujuan:</strong> Setiap jadwal otomatis membangun paket micro-tool profesional + draf jualan, mengirim ke <strong>Telegram</strong> untuk kamu uji coba, lalu merekap penjualan &amp; peluang riset berikutnya.
       </div>
 
-      <div class="panel-title">Riset Micro-Tool Aktif (Hasil Nana)</div>
-      <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu riset micro-tool dari Nana...</div></div>
+      <div class="panel-title">Riset Micro-Tool Aktif (Hasil Raka)</div>
+      <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu riset micro-tool dari Raka...</div></div>
 
       <div class="panel-title">
         <span>Live Factory Log (Lt. 4)</span>
@@ -278,13 +278,13 @@
 
       ctx.fillStyle = '#0f766e'; ctx.fillRect(28, 72, 212, 68);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('NANA & BIMO: BUILD ZIP', 40, 98);
+      ctx.fillText('RAKA & TAMA: BUILD ZIP', 40, 98);
       ctx.font = '11.5px sans-serif';
       ctx.fillText('Offline HTML/JS + README', 40, 120);
 
       ctx.fillStyle = '#1d4ed8'; ctx.fillRect(262, 72, 222, 68);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('INDAH & DINA: TELEGRAM', 274, 98);
+      ctx.fillText('LARAS & SARI: TELEGRAM', 274, 98);
       ctx.font = '11.5px sans-serif';
       ctx.fillText('Uji Coba -> Jual -> Rekap', 274, 120);
 
@@ -292,9 +292,9 @@
       ctx.fillStyle = '#0d9488'; ctx.fillRect(185, 158, 142, 66);
       ctx.fillStyle = '#334155'; ctx.fillRect(342, 158, 142, 66);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px sans-serif';
-      ctx.fillText('Nana: Niche Scout', 38, 195);
-      ctx.fillText('Bimo: ZIP Builder', 196, 195);
-      ctx.fillText('Dina: Sales Loop', 354, 195);
+      ctx.fillText('Raka: Niche Scout', 38, 195);
+      ctx.fillText('Tama: ZIP Builder', 196, 195);
+      ctx.fillText('Sari: Sales Loop', 354, 195);
       return new THREE.CanvasTexture(canvas);
     }
 
@@ -314,7 +314,6 @@
     managerRoomLight.position.set(9.0, 3.5, 4.8);
     scene.add(managerRoomLight);
 
-    // Suasana luar Lantai 4: jalan kota di bawah + kendaraan melintas
     const streetY = -7.2;
     const outdoorGround = new THREE.Mesh(
       new THREE.PlaneGeometry(140, 140),
@@ -324,7 +323,6 @@
     outdoorGround.position.set(-22, streetY, -10);
     scene.add(outdoorGround);
 
-    // 2 lajur jalan di luar kiri gedung (sumbu Z)
     for (let z = -45; z <= 40; z += 4.5) {
       const dash = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.02, 2.2), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
       dash.position.set(-20.5, streetY + 0.02, z);
@@ -335,7 +333,6 @@
     sidewalk.position.set(-15.2, streetY + 0.08, -6);
     scene.add(sidewalk);
 
-    // Kendaraan lalu lalang di luar Lantai 4
     const trafficCars = [];
     const carColors = [0xef4444, 0x38bdf8, 0xf59e0b, 0x22c55e, 0xa855f7, 0xf8fafc];
     for (let i = 0; i < 8; i++) {
@@ -423,7 +420,6 @@
     rainSystem.visible = false;
     scene.add(rainSystem);
 
-    // Interior Lantai 4 — warna cat sage-slate & lis teal
     const woodFloorMat = new THREE.MeshStandardMaterial({ map: buatTeksturKayu(), roughness: 0.45 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.55, roughness: 0.35 });
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.72 });
@@ -453,7 +449,6 @@
     );
     boardSurface.position.set(-2.2, 2.05, -7.65); scene.add(boardSurface);
 
-    // Pantry & Meja QC / Packing boks paket ZIP
     const pantryFloor = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.03, 3.2), new THREE.MeshStandardMaterial({ color: 0x334155 }));
     pantryFloor.position.set(7.2, 0.015, -6.0); scene.add(pantryFloor);
     const counter = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.95, 0.75), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
@@ -475,7 +470,6 @@
       boxMesh.position.set(7.9 + i * 0.62, 1.01, -3.4); boxMesh.castShadow = true; scene.add(boxMesh);
     });
 
-    // Ruang Kepala Pabrik (Bos Jem)
     const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.025, 5.4), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
     mgrFloor.position.set(9.15, 0.012, 4.9); scene.add(mgrFloor);
     const mgrWallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.78, 5.4), wainscotMat);
@@ -521,19 +515,19 @@
 
     const agents3D = {};
     const deskZones = {
-      nana:    { x: -8.6, z: -4.2, aisleX: -6.6, corridorZ: -1.4, peer: 'bimo' },
-      bimo:    { x: -4.4, z: -4.2, aisleX: -2.2, corridorZ: -1.4, peer: 'nana' },
-      dina:    { x: -8.6, z:  0.8, aisleX: -6.6, corridorZ:  3.0, peer: 'indah' },
-      indah:   { x: -4.4, z:  0.8, aisleX: -2.2, corridorZ:  3.0, peer: 'dina' },
-      bos_jem: { x:  9.2, z:  4.6, aisleX:  6.8, corridorZ:  0.0, peer: 'bimo', inManagerRoom: true }
+      raka:     { x: -8.6, z: -4.2, aisleX: -6.6, corridorZ: -1.4, peer: 'tama' },
+      tama:     { x: -4.4, z: -4.2, aisleX: -2.2, corridorZ: -1.4, peer: 'raka' },
+      sari:     { x: -8.6, z:  0.8, aisleX: -6.6, corridorZ:  3.0, peer: 'laras' },
+      laras:    { x: -4.4, z:  0.8, aisleX: -2.2, corridorZ:  3.0, peer: 'sari' },
+      pak_bram: { x:  9.2, z:  4.6, aisleX:  6.8, corridorZ:  0.0, peer: 'tama', inManagerRoom: true }
     };
 
     const obrolanSantaiBank = {
-      nana_bimo: [["💬 Bim, riset micro-tool baru udah matang!", "💬 Siap Na, langsung kubungkus jadi paket ZIP + README!"]],
-      bimo_nana: [["💬 Na, paket ZIP micro-tool udah siap di meja QC!", "💬 Mantap, oper ke Dina & Indah buat cek katalog & Telegram!"]],
-      dina_indah: [["💬 Ndah, draf produk udah dikirim ke Telegram buat dicek?", "💬 Udah Din! Tinggal nunggu verifikasi sebelum rilis jualan."]],
-      indah_dina: [["💬 Din, rekap penjualan & peluang riset udah rapi.", "💬 Mantap, kita teruskan ke siklus riset berikutnya ya Ndah!"]],
-      bos_jem_bimo: [["💬 Gimana progres build micro-tool hari ini?", "💬 Aman Bos, paket rapi & siap diverifikasi di Telegram!"]]
+      raka_tama: [["💬 Tam, riset micro-tool baru udah matang!", "💬 Siap Rak, langsung kubungkus jadi paket ZIP + README!"]],
+      tama_raka: [["💬 Rak, paket ZIP micro-tool udah siap di meja QC!", "💬 Mantap, oper ke Sari & Laras buat cek katalog & Telegram!"]],
+      sari_laras: [["💬 Lar, draf produk udah dikirim ke Telegram buat dicek?", "💬 Udah Sar! Tinggal nunggu verifikasi sebelum rilis jualan."]],
+      laras_sari: [["💬 Sar, rekap penjualan & peluang riset udah rapi.", "💬 Mantap, kita teruskan ke siklus riset berikutnya ya Lar!"]],
+      pak_bram_tama: [["💬 Gimana progres build micro-tool hari ini?", "💬 Aman Pak Bram, paket rapi & siap diverifikasi di Telegram!"]]
     };
 
     const obstacleBoxes = [
@@ -562,8 +556,8 @@
       const deskGroup = new THREE.Group();
       deskGroup.position.set(zone.x, 0, zone.z);
 
-      const deskWidth = id === 'bos_jem' ? 2.4 : 2.1;
-      const deskColor = id === 'bos_jem' ? 0x0f766e : 0xf8fafc;
+      const deskWidth = id === 'pak_bram' ? 2.4 : 2.1;
+      const deskColor = id === 'pak_bram' ? 0x0f766e : 0xf8fafc;
 
       const deskTop = new THREE.Mesh(new THREE.BoxGeometry(deskWidth, 0.08, 1.05), new THREE.MeshStandardMaterial({ color: deskColor }));
       deskTop.position.set(0, 0.78, 0.55); deskTop.castShadow = true; deskTop.receiveShadow = true;
@@ -644,11 +638,11 @@
       };
     }
 
-    buatWorkstationDanStaf('nana',    0x0d9488, 0x1e1b18);
-    buatWorkstationDanStaf('bimo',    0x2563eb, 0x0f172a);
-    buatWorkstationDanStaf('dina',    0xd97706, 0x111827);
-    buatWorkstationDanStaf('indah',   0xec4899, 0x451a03);
-    buatWorkstationDanStaf('bos_jem', 0xdc2626, 0x090d16);
+    buatWorkstationDanStaf('raka',     0x0d9488, 0x1e1b18);
+    buatWorkstationDanStaf('tama',     0x2563eb, 0x0f172a);
+    buatWorkstationDanStaf('sari',     0xd97706, 0x111827);
+    buatWorkstationDanStaf('laras',    0xec4899, 0x451a03);
+    buatWorkstationDanStaf('pak_bram', 0xdc2626, 0x090d16);
 
     function sembunyikanSemuaProp(ag) {
       ag.coffeeCup.visible = false; ag.folderProp.visible = false;
@@ -673,9 +667,9 @@
         rute.push(new THREE.Vector3(peerZone.aisleX, 0, peerZone.corridorZ), new THREE.Vector3(peerZone.aisleX, 0, peerZone.z - 0.15));
       } else if (jenisTujuan === 'REPORT_MANAGER') {
         rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(6.8, 0, 0.0), new THREE.Vector3(6.8, 0, 2.2), new THREE.Vector3(7.4, 0, 4.4));
-      } else if (jenisTujuan === 'HANDOVER_BIMO') {
+      } else if (jenisTujuan === 'HANDOVER_TAMA') {
         rute.push(new THREE.Vector3(-2.2, 0, -1.4), new THREE.Vector3(-2.2, 0, -4.2));
-      } else if (jenisTujuan === 'HANDOVER_DINA') {
+      } else if (jenisTujuan === 'HANDOVER_SARI') {
         rute.push(new THREE.Vector3(-2.2, 0, 3.0), new THREE.Vector3(-6.6, 0, 3.0), new THREE.Vector3(-6.6, 0, 0.8));
       } else {
         rute.length = 0;
@@ -710,12 +704,12 @@
     function picuEstafetKerja(id, statusBaru) {
       const ag = agents3D[id];
       if (!ag) return;
-      if (id === 'nana' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, 'HANDOVER_BIMO');
-        ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar brief micro-tool ke Bimo...';
-      } else if (id === 'bimo' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
-        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, 'HANDOVER_DINA');
-        ag.folderProp.visible = true; ag.localBubble = '📦 Mengoper paket ZIP ke Dina...';
+      if (id === 'raka' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, 'HANDOVER_TAMA');
+        ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar brief micro-tool ke Tama...';
+      } else if (id === 'tama' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
+        ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, 'HANDOVER_SARI');
+        ag.folderProp.visible = true; ag.localBubble = '📦 Mengoper paket ZIP ke Sari...';
       } else if (statusBaru === 'Working' && ag.mode !== 'AT_DESK' && ag.mode !== 'BREAK_BACK') {
         ag.mode = 'BREAK_BACK'; buatRutePulang(ag); sembunyikanSemuaProp(ag); ag.localBubble = 'Kembali ke meja kerja...';
       }
@@ -723,7 +717,7 @@
     }
 
     function namaKapital(id) {
-      if (id === 'bos_jem') return 'Bos Jem';
+      if (id === 'pak_bram') return 'Pak Bram';
       return id.charAt(0).toUpperCase() + id.slice(1);
     }
 
@@ -765,7 +759,6 @@
       const dt = Math.min(clock.getDelta(), 0.1);
       const t = clock.getElapsedTime();
 
-      // Gerakan kendaraan lalu lalang di luar Lantai 4
       trafficCars.forEach(car => {
         car.mesh.position.z += car.speed * dt;
         if (car.laneNorth && car.mesh.position.z > 40) car.mesh.position.z = -40;
@@ -812,7 +805,7 @@
                 ag.localBubble = '📋 Cek SOP & gerbang Telegram...';
               } else if (ag.breakType === 'REPORT_MANAGER') {
                 ag.folderProp.visible = true;
-                ag.localBubble = '📂 Melapor ke ruang Bos Jem...';
+                ag.localBubble = '📂 Melapor ke ruang Pak Bram...';
               } else if (ag.breakType === 'COFFEE') {
                 ag.localBubble = '☕ Bikin kopi di pantry...';
               } else {
@@ -867,7 +860,7 @@
             } else if (ag.breakType === 'WHITEBOARD') {
               ag.root.rotation.y = Math.PI; ag.localBubble = '📋 Alur micro-tool terkendali';
             } else if (ag.breakType === 'REPORT_MANAGER') {
-              ag.localBubble = '📂 Laporan AI Factory aman Bos!';
+              ag.localBubble = '📂 Laporan AI Factory aman Pak Bram!';
             } else if (ag.breakType === 'STRETCH') {
               ag.root.rotation.y = 0.4; ag.localBubble = '🙆 Peregangan...';
             } else if (ag.breakType === 'CHAT_PEER' && ag.chatPartner) {
@@ -960,10 +953,19 @@
         const ord = Number(sales.total_orders || 0);
         document.getElementById('sales-badge').innerText = `💵 Sales: $${rev} (${ord})`;
 
+        const defaultCrew = {
+          raka:     { name: 'Raka',     role: 'Micro-Tool Niche Scout', division: 'Riset Peluang & Ide Tool', status: 'Standby', bubble: 'Siap riset micro-tool' },
+          tama:     { name: 'Tama',     role: 'ZIP & Tool Builder',     division: 'Build Paket ZIP + README',  status: 'Standby', bubble: 'Siap build paket tool' },
+          sari:     { name: 'Sari',     role: 'Catalog & Sales Ops',    division: 'Katalog & Rekap Jualan',    status: 'Standby', bubble: 'Menunggu produk siap rilis' },
+          laras:    { name: 'Laras',    role: 'Telegram QA & Dispatch', division: 'Kirim Uji Coba Telegram',   status: 'Working', bubble: 'Siaga kirim & cek Telegram' },
+          pak_bram: { name: 'Pak Bram', role: 'Factory Lead',           division: 'Pengawas AI Factory',       status: 'Monitoring', bubble: 'Mengawasi alur Lantai 4' }
+        };
+
         const crewList = document.getElementById('crew-list');
         crewList.innerHTML = '';
         const crewData = state.crew || {};
-        for (const [key, info] of Object.entries(crewData)) {
+        for (const [key, fallbackInfo] of Object.entries(defaultCrew)) {
+          const info = { ...fallbackInfo, ...(crewData[key] || {}), name: fallbackInfo.name };
           if (agents3D[key]) {
             picuEstafetKerja(key, info.status || 'Standby');
             agents3D[key].serverStatus = info.status || 'Standby';
