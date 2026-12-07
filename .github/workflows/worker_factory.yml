@@ -1,4 +1,4 @@
-name: AI Factory Pro v2 - Web, Android APK, iOS, Windows Setup.exe & Multi-Store Auto-Create
+name: AI Factory Pro v3 - Autonomous Internet Research & Multi-Platform Build
 
 on:
   schedule:
@@ -39,7 +39,7 @@ jobs:
           pip install requests pillow edge-tts playwright
           playwright install chromium --with-deps
 
-      - name: Run AI Factory Pro v2 Worker
+      - name: Run AI Factory Pro v3 Worker
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -59,4 +59,4 @@ jobs:
           git add status_factory.json riwayat_factory.json studio_factory/
           git reset -- studio_factory/apk_builds/*.apk || true
           git reset -- studio_factory/win_builds/*.exe || true
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(ai-factory-v2): rilis produk baru, promo video, gumroad & itch.io" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(ai-factory-v3): rilis produk baru, promo video, gumroad & itch.io" && git push)
