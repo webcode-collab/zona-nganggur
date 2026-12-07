@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Zona Nganggur — Lantai 4: AI Factory (Micro-Tool Studio)</title>
+  <title>Zona Nganggur — Lantai 4: AI Factory (Micro-Tool &amp; APK Store)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #0f1318; color: #e2e8f0; overflow: hidden; display: flex; flex-direction: column; height: 100vh; width: 100vw; }
@@ -113,8 +113,9 @@
 
     .product-footer-card {
       background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px;
-      font-size: 11.5px; font-weight: 600; color: #3fb950; line-height: 1.4;
+      font-size: 11.5px; font-weight: 600; color: #3fb950; line-height: 1.45;
     }
+    .product-footer-card a { color: #2dd4bf; text-decoration: underline; }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -123,7 +124,7 @@
 
   <div class="topbar">
     <div class="badges">
-      <span class="brand-title">🏭 <strong>LT. 4 — AI FACTORY (MICRO-TOOL STUDIO)</strong></span>
+      <span class="brand-title">🏭 <strong>LT. 4 — AI FACTORY (MICRO-TOOL &amp; APK STORE)</strong></span>
       <a href="./index.html" class="floor-switch-btn">🔽 Lt. 1 (Drama AI)</a>
       <a href="./kids.html" class="floor-switch-btn" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">🔼 Lt. 2 (Yak Bayak)</a>
       <a href="./lantai3.html" class="floor-switch-btn" style="background: linear-gradient(135deg, #0284c7, #0369a1);">🔼 Lt. 3 (FB Motion Pulse)</a>
@@ -157,7 +158,7 @@
 
       <div class="command-box">
         <div class="cloud-info">
-          🏭 <strong>AI Factory Auto-Pipeline: Raka (Riset Micro-Tool) ➔ Tama (Build Paket ZIP) ➔ Sari (Katalog &amp; Rekap) ➔ Laras (Kirim Telegram Verifikasi)</strong>
+          🏭 <strong>AI Factory Auto-Pipeline: Raka (Riset) ➔ Tama (Build ZIP &amp; QC APK) ➔ Sari (Kit Lynk.id/Gumroad/Itch) ➔ Laras (Store Sync &amp; Telegram)</strong>
         </div>
         <div class="command-actions">
           <button onclick="bukaActions()">🚀 Jalankan Factory</button>
@@ -170,15 +171,15 @@
       <div id="crew-list"></div>
 
       <div class="panel-title">
-        <span>⚙️ Siklus Otomatis &amp; Verifikasi</span>
-        <span style="color:#3fb950; font-size:10px;">● CRON + TELEGRAM</span>
+        <span>⚙️ Jalur Rilis Multi-Store</span>
+        <span style="color:#3fb950; font-size:10px;">● LYNK • GUMROAD • ITCH</span>
       </div>
       <div class="auto-engine-card">
-        <strong>Alur Gerbang Persetujuan:</strong> Setiap jadwal otomatis membangun paket micro-tool profesional + draf jualan, mengirim ke <strong>Telegram</strong> untuk kamu uji coba, lalu merekap penjualan &amp; peluang riset berikutnya.
+        <strong>Distribusi Otomatis:</strong> Raka riset ide, Tama rakit ZIP &amp; validasi APK di <code>apk_releases/</code>, Sari cetak kit <strong>Lynk.id + Gumroad + Itch.io</strong>, dan Laras push otomatis ke toko &amp; Telegram.
       </div>
 
-      <div class="panel-title">Riset Micro-Tool Aktif (Hasil Raka)</div>
-      <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu riset micro-tool dari Raka...</div></div>
+      <div class="panel-title">Rilis &amp; Riset Aktif (Raka &amp; Sari)</div>
+      <div class="watchlist-box" id="watchlist-box"><div style="color:#8b949e;">Menunggu riset atau file APK baru...</div></div>
 
       <div class="panel-title">
         <span>Live Factory Log (Lt. 4)</span>
@@ -186,8 +187,8 @@
       </div>
       <div class="log-box" id="activity-log"></div>
 
-      <div class="panel-title">Paket Micro-Tool Terakhir</div>
-      <div class="product-footer-card" id="latest-product-box">Belum ada paket micro-tool pada sesi ini.</div>
+      <div class="panel-title">Produk &amp; Kit Jualan Terakhir</div>
+      <div class="product-footer-card" id="latest-product-box">Belum ada paket produk pada sesi ini.</div>
     </div>
   </div>
 
@@ -273,28 +274,28 @@
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, 512, 256);
       ctx.fillStyle = '#0f172a'; ctx.font = 'bold 18px sans-serif';
-      ctx.fillText('LANTAI 4 — AI FACTORY & MICRO-TOOL SOP', 22, 36);
+      ctx.fillText('LANTAI 4 — AI FACTORY & APK STORE SOP', 22, 36);
       ctx.fillStyle = '#0d9488'; ctx.fillRect(22, 48, 468, 4);
 
       ctx.fillStyle = '#0f766e'; ctx.fillRect(28, 72, 212, 68);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('RAKA & TAMA: BUILD ZIP', 40, 98);
+      ctx.fillText('RAKA & TAMA: BUILD & QC', 40, 98);
       ctx.font = '11.5px sans-serif';
-      ctx.fillText('Offline HTML/JS + README', 40, 120);
+      ctx.fillText('Micro-Tool ZIP + APK Check', 40, 120);
 
       ctx.fillStyle = '#1d4ed8'; ctx.fillRect(262, 72, 222, 68);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('LARAS & SARI: TELEGRAM', 274, 98);
+      ctx.fillText('SARI & LARAS: 3 TOKO', 274, 98);
       ctx.font = '11.5px sans-serif';
-      ctx.fillText('Uji Coba -> Jual -> Rekap', 274, 120);
+      ctx.fillText('Lynk.id • Gumroad • Itch.io', 274, 120);
 
       ctx.fillStyle = '#0284c7'; ctx.fillRect(28, 158, 142, 66);
       ctx.fillStyle = '#0d9488'; ctx.fillRect(185, 158, 142, 66);
       ctx.fillStyle = '#334155'; ctx.fillRect(342, 158, 142, 66);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px sans-serif';
       ctx.fillText('Raka: Niche Scout', 38, 195);
-      ctx.fillText('Tama: ZIP Builder', 196, 195);
-      ctx.fillText('Sari: Sales Loop', 354, 195);
+      ctx.fillText('Tama: ZIP & APK', 198, 195);
+      ctx.fillText('Laras: Store Sync', 352, 195);
       return new THREE.CanvasTexture(canvas);
     }
 
@@ -547,7 +548,7 @@
       scene.add(signLeft);
     });
 
-    const lt4SignTex = buatTeksturPlangGedung('LANTAI 4 • AI FACTORY', 'Divisi Micro-Tool Studio', '#2dd4bf', 'factory');
+    const lt4SignTex = buatTeksturPlangGedung('LANTAI 4 • AI FACTORY', 'Lynk.id • Gumroad • Itch.io', '#2dd4bf', 'factory');
     const lt4SignFront = new THREE.Mesh(
       new THREE.BoxGeometry(4.8, 1.1, 0.12),
       new THREE.MeshStandardMaterial({ map: lt4SignTex, roughness: 0.3 })
@@ -605,7 +606,6 @@
       boxMesh.position.set(7.9 + i * 0.62, 1.01, -3.4); boxMesh.castShadow = true; scene.add(boxMesh);
     });
 
-    // Ruang Kantor Pak Bram (dirapikan di dalam batas lantai kayu Lt. 4)
     const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.025, 4.4), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
     mgrFloor.position.set(7.6, 0.012, 4.6); scene.add(mgrFloor);
 
@@ -661,10 +661,10 @@
 
     const obrolanSantaiBank = {
       raka_tama: [["💬 Tam, riset micro-tool baru udah matang!", "💬 Siap Rak, langsung kubungkus jadi paket ZIP + README!"]],
-      tama_raka: [["💬 Rak, paket ZIP micro-tool udah siap di meja QC!", "💬 Mantap, oper ke Sari & Laras buat cek katalog & Telegram!"]],
-      sari_laras: [["💬 Lar, draf produk udah dikirim ke Telegram buat dicek?", "💬 Udah Sar! Tinggal nunggu verifikasi sebelum rilis jualan."]],
-      laras_sari: [["💬 Sar, rekap penjualan & peluang riset udah rapi.", "💬 Mantap, kita teruskan ke siklus riset berikutnya ya Lar!"]],
-      pak_bram_tama: [["💬 Gimana progres build micro-tool hari ini?", "💬 Aman Pak Bram, paket rapi & siap diverifikasi di Telegram!"]]
+      tama_raka: [["💬 Rak, build ZIP & validasi APK udah lolos QC!", "💬 Mantap, oper ke Sari & Laras buat kit Lynk.id & Itch.io!"]],
+      sari_laras: [["💬 Lar, kit jualan Lynk.id, Gumroad & Itch.io udah siap!", "💬 Sip Sar, langsung kupush otomatis ke etalase & Telegram!"]],
+      laras_sari: [["💬 Sar, Butler Itch.io & Gumroad API udah tersinkron!", "💬 Mantap, kita teruskan ke siklus riset berikutnya ya Lar!"]],
+      pak_bram_tama: [["💬 Gimana progres rilis APK & micro-tool hari ini?", "💬 Aman Pak Bram, semua jalur etalase siap terima pembeli!"]]
     };
 
     const obstacleBoxes = [
@@ -843,10 +843,10 @@
       if (!ag) return;
       if (id === 'raka' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
         ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, 'HANDOVER_TAMA');
-        ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar brief micro-tool ke Tama...';
+        ag.folderProp.visible = true; ag.localBubble = '📋 Mengantar brief produk ke Tama...';
       } else if (id === 'tama' && ag.prevServerStatus === 'Working' && statusBaru === 'Standby') {
         ag.mode = 'HANDOVER_GO'; sembunyikanSemuaProp(ag); buatRuteAman(ag, 'HANDOVER_SARI');
-        ag.folderProp.visible = true; ag.localBubble = '📦 Mengoper paket ZIP ke Sari...';
+        ag.folderProp.visible = true; ag.localBubble = '📦 Mengoper hasil build ke Sari...';
       } else if (statusBaru === 'Working' && ag.mode !== 'AT_DESK' && ag.mode !== 'BREAK_BACK') {
         ag.mode = 'BREAK_BACK'; buatRutePulang(ag); sembunyikanSemuaProp(ag); ag.localBubble = 'Kembali ke meja kerja...';
       }
@@ -931,15 +931,15 @@
               buatRuteAman(ag, ag.breakType);
 
               if (ag.breakType === 'CHAT_PEER' && peerAg) {
-                const bank = obrolanSantaiBank[`${id}_${ag.peerId}`] || [["💬 Progres micro-tool gimana?", "💬 Aman, paket ZIP siap dicek!"]];
+                const bank = obrolanSantaiBank[`${id}_${ag.peerId}`] || [["💬 Progres micro-tool & APK gimana?", "💬 Aman, paket siap rilis di 3 etalase!"]];
                 const d = bank[Math.floor(Math.random() * bank.length)];
                 ag.chatPartner = peerAg; ag.pendingChatLine = d[0]; ag.chatReplyText = d[1];
                 ag.localBubble = `🚶 Menghampiri ${namaKapital(peerAg.id)}...`;
               } else if (ag.breakType === 'QC_TABLE') {
                 ag.folderProp.visible = true;
-                ag.localBubble = '📦 Cek boks paket ZIP & README...';
+                ag.localBubble = '📦 Cek boks paket ZIP & APK...';
               } else if (ag.breakType === 'WHITEBOARD') {
-                ag.localBubble = '📋 Cek SOP & gerbang Telegram...';
+                ag.localBubble = '📋 Cek SOP Lynk.id, Gumroad & Itch.io...';
               } else if (ag.breakType === 'REPORT_MANAGER') {
                 ag.folderProp.visible = true;
                 ag.localBubble = '📂 Melapor ke ruang Pak Bram...';
@@ -993,9 +993,9 @@
             if (ag.breakType === 'COFFEE') {
               ag.coffeeCup.visible = true; ag.root.rotation.y = Math.PI; ag.localBubble = '☕ Menikmati kopi...';
             } else if (ag.breakType === 'QC_TABLE') {
-              ag.root.rotation.y = Math.PI; ag.localBubble = '📦 Paket ZIP & lisensi aman!';
+              ag.root.rotation.y = Math.PI; ag.localBubble = '📦 Paket ZIP & APK aman!';
             } else if (ag.breakType === 'WHITEBOARD') {
-              ag.root.rotation.y = Math.PI; ag.localBubble = '📋 Alur micro-tool terkendali';
+              ag.root.rotation.y = Math.PI; ag.localBubble = '📋 Alur 3 etalase terkendali';
             } else if (ag.breakType === 'REPORT_MANAGER') {
               ag.localBubble = '📂 Laporan AI Factory aman Pak Bram!';
             } else if (ag.breakType === 'STRETCH') {
@@ -1091,11 +1091,11 @@
         document.getElementById('sales-badge').innerText = `💵 Sales: $${rev} (${ord})`;
 
         const defaultCrew = {
-          raka:     { name: 'Raka',     role: 'Micro-Tool Niche Scout', division: 'Riset Peluang & Ide Tool', status: 'Standby', bubble: 'Siap riset micro-tool' },
-          tama:     { name: 'Tama',     role: 'ZIP & Tool Builder',     division: 'Build Paket ZIP + README',  status: 'Standby', bubble: 'Siap build paket tool' },
-          sari:     { name: 'Sari',     role: 'Catalog & Sales Ops',    division: 'Katalog & Rekap Jualan',    status: 'Standby', bubble: 'Menunggu produk siap rilis' },
-          laras:    { name: 'Laras',    role: 'Telegram QA & Dispatch', division: 'Kirim Uji Coba Telegram',   status: 'Working', bubble: 'Siaga kirim & cek Telegram' },
-          pak_bram: { name: 'Pak Bram', role: 'Factory Lead',           division: 'Pengawas AI Factory',       status: 'Monitoring', bubble: 'Mengawasi alur Lantai 4' }
+          raka:     { name: 'Raka',     role: 'Micro-Tool Niche Scout',    division: 'Riset Peluang & Ide Tool',              status: 'Standby',    bubble: 'Siap riset micro-tool' },
+          tama:     { name: 'Tama',     role: 'ZIP & APK Build Engineer',  division: 'Build Paket ZIP & Validasi APK',        status: 'Standby',    bubble: 'Siap build & QC produk' },
+          sari:     { name: 'Sari',     role: 'Catalog & Multi-Store Ops', division: 'Kit Lynk.id, Gumroad & Itch.io',        status: 'Standby',    bubble: 'Siap menyusun katalog multi-store' },
+          laras:    { name: 'Laras',    role: '24H Store Sync & QA',       division: 'Push Itch.io/Gumroad & Telegram',       status: 'Working',    bubble: 'Siaga kirim & sinkron toko' },
+          pak_bram: { name: 'Pak Bram', role: 'Head of AI Factory',        division: 'Pengawas Jadwal & Target Harian',       status: 'Monitoring', bubble: 'Mengawasi alur Lantai 4' }
         };
 
         const crewList = document.getElementById('crew-list');
@@ -1124,7 +1124,7 @@
           watchBox.innerHTML = state.watchlist.map((v, i) => `
             <div class="watch-item">
               <div>${i + 1}. <a href="${v.url}" target="_blank" rel="noopener">${v.title}</a></div>
-              <div class="watch-meta">🔥 Skor Peluang: ${Number(v.engagement_score || 0).toLocaleString()} • ${v.dub_type || 'Micro-Tool'}</div>
+              <div class="watch-meta">🔥 Skor / Info: ${Number(v.engagement_score || 0).toLocaleString()} • ${v.dub_type || 'Produk AI Factory'}</div>
             </div>
           `).join('');
         }
@@ -1140,8 +1140,13 @@
 
         if (state.latest_product && state.latest_product.product_name) {
           const lp = state.latest_product;
+          const idrText = lp.price_idr ? ` / Rp ${Number(lp.price_idr).toLocaleString('id-ID')}` : '';
+          const kitUrl = lp.listing_kit
+            ? `https://github.com/webcode-collab/zona-nganggur/blob/main/${lp.listing_kit}`
+            : (lp.download_url || '#');
           document.getElementById('latest-product-box').innerHTML =
-            `${lp.product_name} (${lp.version}) — $${lp.price_usd} • <code>${lp.approval_status}</code>`;
+            `${lp.product_name} (${lp.version}) — $${lp.price_usd}${idrText} • <code>${lp.approval_status}</code><br>` +
+            `<a href="${kitUrl}" target="_blank" rel="noopener">📄 Buka Paket Copywriting Lynk.id / Gumroad / Itch.io</a>`;
         }
       } catch (e) {}
     }
