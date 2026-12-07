@@ -6,7 +6,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #0f1318; color: #e2e8f0; overflow: hidden; display: flex; flex-direction: column; height: 100vh; width: 100vw; }
-    
+
     .topbar {
       min-height: 44px; background: #161b22; border-bottom: 1px solid #2d333b;
       display: flex; align-items: center; justify-content: space-between;
@@ -29,14 +29,14 @@
       transition: transform 0.15s, filter 0.15s;
     }
     .floor-switch-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
-    
+
     .live-pill { display: inline-flex; align-items: center; gap: 6px; color: #3fb950; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulseLive 1.4s infinite; }
     @keyframes pulseLive { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
 
     .workspace { display: flex; flex: 1; position: relative; overflow: hidden; width: 100%; min-height: 0; }
     #canvas-container { flex: 1; position: relative; min-width: 0; background: #070b14; overflow: hidden; }
-    
+
     .agent-label {
       position: absolute; transform: translate(-50%, -100%); pointer-events: none;
       display: flex; flex-direction: column; align-items: center; gap: 3px; z-index: 5;
@@ -205,7 +205,7 @@
     scene.fog = new THREE.FogExp2(0x070b14, 0.0085);
 
     const camera = new THREE.PerspectiveCamera(42, Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1), 0.1, 1000);
-    camera.position.set(17.5, 14.5, 21.5);
+    camera.position.set(18.5, 13.5, 22.5);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
@@ -217,7 +217,7 @@
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.maxPolarAngle = Math.PI / 2.05;
-    controls.target.set(0.0, 1.1, 0.0);
+    controls.target.set(0.0, 0.1, 0.0);
 
     window.addEventListener('resize', () => {
       camera.aspect = container.clientWidth / container.clientHeight;
@@ -226,11 +226,11 @@
     });
 
     function setCameraView(mode) {
-      if (mode === 'overview') { camera.position.set(17.5, 14.5, 21.5); controls.target.set(0.0, 1.1, 0.0); }
+      if (mode === 'overview') { camera.position.set(18.5, 13.5, 22.5); controls.target.set(0.0, 0.1, 0.0); }
       if (mode === 'desks')    { camera.position.set(-4.5, 7.2, 10.5);  controls.target.set(-6.2, 1.1, -1.8); }
       if (mode === 'manager')  { camera.position.set(13.8, 6.8, 13.5);  controls.target.set(8.8, 1.2, 4.8); }
       if (mode === 'stairs')   { camera.position.set(15.2, 7.5, 4.8);   controls.target.set(11.8, -0.5, -1.0); }
-      if (mode === 'outdoor')  { camera.position.set(-4.5, 3.6, 5.5);   controls.target.set(-18.0, 1.0, -2.0); }
+      if (mode === 'outdoor')  { camera.position.set(-4.5, 3.6, 5.5);   controls.target.set(-18.0, 0.2, -2.0); }
     }
 
     function buatTeksturLantaiLt3() {
@@ -290,12 +290,42 @@
       return new THREE.CanvasTexture(canvas);
     }
 
+    function buatTeksturPlangGedung(titleText, subText, accentColor) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512; canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 512, 128);
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(3, 3, 506, 122);
+
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath();
+      ctx.roundRect(24, 30, 68, 68, 14);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText('f', 50, 76);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText(titleText, 110, 58);
+
+      ctx.fillStyle = accentColor;
+      ctx.font = 'bold 17px sans-serif';
+      ctx.fillText(subText, 110, 90);
+
+      return new THREE.CanvasTexture(canvas);
+    }
+
     const activeScreenTexture = buatTeksturLayarKerja();
     const boardTexture = buatTeksturPapanIdeLt3();
 
     const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.72);
     scene.add(hemiLight);
-    const dirLight = new THREE.DirectionalLight(0xe0f2fe, 0.88);
+    const dirLight = new THREE.DirectionalLight(0xe0f2fe, 0.9);
     dirLight.position.set(10, 20, 12);
     dirLight.castShadow = true;
     scene.add(dirLight);
@@ -306,24 +336,43 @@
     managerRoomLight.position.set(9.0, 3.5, 4.8);
     scene.add(managerRoomLight);
 
+    const streetY = -7.2;
     const outdoorGround = new THREE.Mesh(
-      new THREE.PlaneGeometry(110, 110),
+      new THREE.PlaneGeometry(120, 120),
       new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.25 })
     );
     outdoorGround.rotation.x = -Math.PI / 2;
-    outdoorGround.position.set(-18, -7.2, -10);
+    outdoorGround.position.set(-18, streetY, -10);
     scene.add(outdoorGround);
 
     for (let z = -35; z <= 30; z += 4.5) {
       const dash = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.02, 2.2), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
-      dash.position.set(-18.5, -7.18, z);
+      dash.position.set(-18.5, streetY + 0.02, z);
       scene.add(dash);
+    }
+
+    const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.14, 70), new THREE.MeshStandardMaterial({ color: 0x475569 }));
+    sidewalk.position.set(-14.6, streetY + 0.07, -5);
+    scene.add(sidewalk);
+
+    const streetLights = [];
+    for (let z = -15; z <= 12; z += 13) {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 4.6), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+      pole.position.set(-15.5, streetY + 2.3, z); scene.add(pole);
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.08, 0.08), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+      arm.position.set(-16.0, streetY + 4.55, z); scene.add(arm);
+      const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.18), bulbMat);
+      bulb.position.set(-16.4, streetY + 4.48, z); scene.add(bulb);
+      const ptLight = new THREE.PointLight(0xfde047, 1.4, 14);
+      ptLight.position.set(-16.4, streetY + 4.2, z); scene.add(ptLight);
+      streetLights.push({ bulbMat, ptLight });
     }
 
     const trees = [];
     function buatPohonLuar(x, z) {
       const treeGrp = new THREE.Group();
-      treeGrp.position.set(x, -7.1, z);
+      treeGrp.position.set(x, streetY + 0.1, z);
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 1.8), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
       trunk.position.y = 0.9; treeGrp.add(trunk);
       const leaves = new THREE.Mesh(new THREE.DodecahedronGeometry(1.2, 1), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.8 }));
@@ -344,17 +393,8 @@
       );
       const bx = (i < 5) ? -25 : (-13 + (i - 5) * 8.2);
       const bz = (i < 5) ? (-18 + i * 8.5) : -17.5;
-      bldg.position.set(bx, h / 2 - 7.2, bz);
+      bldg.position.set(bx, h / 2 + streetY, bz);
       scene.add(bldg);
-
-      for (let wy = -4.5; wy < h - 7.8; wy += 1.4) {
-        const winStrip = new THREE.Mesh(
-          new THREE.BoxGeometry(i < 5 ? 3.65 : 2.5, 0.45, i < 5 ? 2.5 : 3.65),
-          new THREE.MeshBasicMaterial({ color: (Math.abs(Math.round(wy * 10)) % 28 === 0) ? 0xfef08a : 0x3b82f6 })
-        );
-        winStrip.position.set(bx, wy, bz);
-        scene.add(winStrip);
-      }
     }
 
     const rainCount = 1600;
@@ -368,7 +408,7 @@
         rainPositions[i * 3] = -14 + Math.random() * 28;
         rainPositions[i * 3 + 2] = -8.2 - Math.random() * 14;
       }
-      rainPositions[i * 3 + 1] = -6.0 + Math.random() * 20;
+      rainPositions[i * 3 + 1] = streetY + Math.random() * 21;
     }
     rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPositions, 3));
     const rainMat = new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.11, transparent: true, opacity: 0.75 });
@@ -379,6 +419,38 @@
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.65, roughness: 0.3 });
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.75 });
     const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.18, roughness: 0.08 });
+
+    // Penopang struktur lantai bawah di bawah Lantai 3 sampai permukaan jalan
+    const lowerFloorsBody = new THREE.Mesh(
+      new THREE.BoxGeometry(26.0, Math.abs(streetY) - 0.3, 16.0),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.25 })
+    );
+    lowerFloorsBody.position.set(0.5, streetY + (Math.abs(streetY) - 0.3) / 2, 0);
+    lowerFloorsBody.receiveShadow = true;
+    scene.add(lowerFloorsBody);
+
+    const lt3SignTex = buatTeksturPlangGedung('LANTAI 3 • MOTION PULSE', 'Facebook Reels Autonomous Studio', '#60a5fa');
+    const lt3SignFront = new THREE.Mesh(
+      new THREE.BoxGeometry(5.0, 1.05, 0.12),
+      new THREE.MeshStandardMaterial({ map: lt3SignTex, roughness: 0.3 })
+    );
+    lt3SignFront.position.set(-2.5, -1.35, 8.08);
+    scene.add(lt3SignFront);
+
+    const lt3SignLeft = new THREE.Mesh(
+      new THREE.BoxGeometry(0.12, 1.05, 5.0),
+      new THREE.MeshStandardMaterial({ map: lt3SignTex, roughness: 0.3 })
+    );
+    lt3SignLeft.position.set(-12.58, -1.35, 1.2);
+    scene.add(lt3SignLeft);
+
+    const lt2LowerSignTex = buatTeksturPlangGedung('LANTAI 2 • YAK BAYAK', 'Akses Tangga Turun', '#38bdf8');
+    const lt2LowerSignFront = new THREE.Mesh(
+      new THREE.BoxGeometry(4.6, 1.05, 0.12),
+      new THREE.MeshStandardMaterial({ map: lt2LowerSignTex, roughness: 0.3 })
+    );
+    lt2LowerSignFront.position.set(-2.5, -4.4, 8.08);
+    scene.add(lt2LowerSignFront);
 
     const floorMain = new THREE.Mesh(new THREE.BoxGeometry(23.1, 0.3, 16.0), floorMatLt3);
     floorMain.position.set(-0.95, -0.15, 0); floorMain.receiveShadow = true; scene.add(floorMain);
@@ -835,10 +907,12 @@
           scene.background.setHex(isRaining ? 0x475569 : 0x38bdf8);
           scene.fog.color.setHex(isRaining ? 0x475569 : 0x38bdf8);
           hemiLight.intensity = isRaining ? 0.75 : 1.1;
+          streetLights.forEach(sl => { sl.bulbMat.color.setHex(0x64748b); sl.ptLight.intensity = 0; });
         } else {
           scene.background.setHex(0x070b14);
           scene.fog.color.setHex(0x070b14);
           hemiLight.intensity = 0.72;
+          streetLights.forEach(sl => { sl.bulbMat.color.setHex(0xfef08a); sl.ptLight.intensity = 1.4; });
         }
         rainSystem.visible = isRaining;
       } catch (e) {}
@@ -861,7 +935,7 @@
         for (let i = 0; i < rainCount; i++) {
           posArr[i * 3 + 1] -= 14.0 * dt;
           posArr[i * 3] -= (weatherState.wind_speed * 0.12) * dt;
-          if (posArr[i * 3 + 1] < -6.5) { posArr[i * 3 + 1] = 13.5; if (posArr[i * 3] < -30) posArr[i * 3] = -13.5; }
+          if (posArr[i * 3 + 1] < streetY) { posArr[i * 3 + 1] = streetY + 21; if (posArr[i * 3] < -30) posArr[i * 3] = -13.5; }
         }
         rainGeo.attributes.position.needsUpdate = true;
       }
@@ -927,6 +1001,16 @@
               if (ag.chatPartner) { ag.chatPartner.localBubble = ''; ag.chatPartner.root.rotation.y = 0; ag.chatPartner = null; }
               ag.mode = 'BREAK_BACK'; buatRutePulang(ag, dariToilet); sembunyikanSemuaProp(ag); ag.localBubble = 'Kembali ke meja...';
             }
+          }
+        }
+
+        if (ag.mode === 'BREAK_GO' && ag.breakType === 'REPORT_MANAGER' && ag.waypoints.length === 1 && ag.reportOutside) {
+          const bos = agents3D['bos_jem'];
+          if (bos && !isBosJemDiDalamKantor()) {
+            const bx = Math.max(-10.5, Math.min(8.5, bos.root.position.x));
+            const bz = Math.max(-5.5, Math.min(4.0, bos.root.position.z));
+            const offsetX = (bx > -1.0) ? -0.95 : 0.95;
+            ag.waypoints[0].set(bx + offsetX, 0, bz);
           }
         }
 
