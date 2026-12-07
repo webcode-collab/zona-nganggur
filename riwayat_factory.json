@@ -1,7 +1,8 @@
 {
   "produced_slugs": [
     "srt_subtitle_editor_cleaner",
-    "batch_watermark_resize_studio"
+    "batch_watermark_resize_studio",
+    "studio_watermark_pro_suite"
   ],
   "packages": [
     {
@@ -24,6 +25,18 @@
       "telegram_sent": true,
       "status": "awaiting_verification",
       "created_at": "2026-12-07 10:27:31 WIB"
+    },
+    {
+      "product_name": "Batch Watermark & E-Commerce Image Studio Pro",
+      "slug": "studio_watermark_pro_suite",
+      "version": "v1.0",
+      "price_usd": 19,
+      "price_idr": 79000,
+      "web_zip": "studio_factory/releases/studio_watermark_pro_suite_v1.0_PRO_WEB_20261207_130016.zip",
+      "apk_built": false,
+      "ios_zip": "studio_factory/ios_builds/studio_watermark_pro_suite_v1.0_iOS_Xcode_Project.zip",
+      "status": "sent_to_telegram_for_qa",
+      "created_at": "2026-12-07 13:00:21 WIB"
     }
   ]
 }

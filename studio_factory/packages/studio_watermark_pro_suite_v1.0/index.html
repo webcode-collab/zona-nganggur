@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Batch Watermark & E-Commerce Image Studio Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Top Navigation Bar -->
+        <header id="topbar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div class="brand-title">
+                    <h1>ImageStudio Pro</h1>
+                    <span class="badge">Enterprise v2.4</span>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button id="btn-load-demo" class="btn btn-secondary" title="Load sample images for testing">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Load Demo Assets
+                </button>
+                <button id="btn-save-preset" class="btn btn-secondary" title="Save current settings">
+                    <i class="fa-solid fa-bookmark"></i> Save Preset
+                </button>
+                <button id="btn-process-all" class="btn btn-primary" disabled>
+                    <i class="fa-solid fa-play"></i> Process Queue (<span id="queue-count">0</span>)
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <div id="workspace">
+            <!-- Left Sidebar: Controls & Watermark Config -->
+            <aside id="sidebar">
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="tab-watermark">
+                        <i class="fa-solid fa-stamp"></i> Watermark
+                    </button>
+                    <button class="tab-btn" data-target="tab-resize">
+                        <i class="fa-solid fa-crop"></i> Resize / Crop
+                    </button>
+                    <button class="tab-btn" data-target="tab-presets">
+                        <i class="fa-solid fa-sliders"></i> Presets
+                    </button>
+                </div>
+
+                <div class="tab-content-container">
+                    <!-- Watermark Tab -->
+                    <div id="tab-watermark" class="tab-pane active">
+                        <div class="control-group">
+                            <label>Watermark Type</label>
+                            <div class="segmented-control">
+                                <button class="seg-btn active" data-wm-type="text">Text</button>
+                                <button class="seg-btn" data-wm-type="image">Image / Logo</button>
+                            </div>
+                        </div>
+
+                        <div id="wm-text-controls">
+                            <div class="control-group">
+                                <label for="wm-text">Watermark Text</label>
+                                <input type="text" id="wm-text" value="© AI Factory Pro" placeholder="Enter watermark text...">
+                            </div>
+                            <div class="control-row">
+                                <div class="control-group">
+                                    <label for="wm-font">Font Family</label>
+                                    <select id="wm-font">
+                                        <option value="Arial">Arial</option>
+                                        <option value="Inter" selected>Inter</option>
+                                        <option value="Georgia">Georgia</option>
+                                        <option value="Courier New">Courier New</option>
+                                        <option value="Impact">Impact</option>
+                                    </select>
+                                </div>
+                                <div class="control-group">
+                                    <label for="wm-color">Color</label>
+                                    <input type="color" id="wm-color" value="#ffffff">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="wm-image-controls" style="display: none;">
+                            <div class="control-group">
+                                <label>Logo Image</label>
+                                <input type="file" id="wm-logo-file" accept="image/*">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Layout Pattern</label>
+                            <div class="segmented-control">
+                                <button class="seg-btn active" data-wm-layout="anchor">Anchored</button>
+                                <button class="seg-btn" data-wm-layout="tile">Diagonal Tile</button>
+                            </div>
+                        </div>
+
+                        <div id="anchor-controls" class="control-group">
+                            <label>Anchor Position</label>
+                            <div class="anchor-grid">
+                                <button class="anchor-btn" data-pos="top-left"></button>
+                                <button class="anchor-btn" data-pos="top-center"></button>
+                                <button class="anchor-btn" data-pos="top-right"></button>
+                                <button class="anchor-btn" data-pos="center-left"></button>
+                                <button class="anchor-btn active" data-pos="center"></button>
+                                <button class="anchor-btn" data-pos="center-right"></button>
+                                <button class="anchor-btn" data-pos="bottom-left"></button>
+                                <button class="anchor-btn" data-pos="bottom-center"></button>
+                                <button class="anchor-btn" data-pos="bottom-right"></button>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <div class="range-label">
+                                <label for="wm-opacity">Opacity</label>
+                                <span id="val-opacity">40%</span>
+                            </div>
+                            <input type="range" id="wm-opacity" min="5" max="100" value="40">
+                        </div>
+
+                        <div class="control-group">
+                            <div class="range-label">
+                                <label for="wm-rotation">Rotation Angle</label>
+                                <span id="val-rotation">0°</span>
+                            </div>
+                            <input type="range" id="wm-rotation" min="-180" max="180" value="0">
+                        </div>
+
+                        <div class="control-group">
+                            <div class="range-label">
+                                <label for="wm-scale">Scale / Size</label>
+                                <span id="val-scale">25%</span>
+                            </div>
+                            <input type="range" id="wm-scale" min="5" max="100" value="25">
+                        </div>
+                    </div>
+
+                    <!-- Resize Tab -->
+                    <div id="tab-resize" class="tab-pane">
+                        <div class="control-group">
+                            <label>Marketplace Presets</label>
+                            <div class="preset-buttons">
+                                <button class="btn-preset" data-w="1080" data-h="1080">Instagram / E-Com (1080x1080)</button>
+                                <button class="btn-preset" data-w="1280" data-h="720">YouTube Banner (1280x720)</button>
+                                <button class="btn-preset" data-w="1080" data-h="1920">Stories / Reels (1080x1920)</button>
+                                <button class="btn-preset" data-w="1200" data-h="630">OpenGraph (1200x630)</button>
+                            </div>
+                        </div>
+
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label for="resize-w">Max Width (px)</label>
+                                <input type="number" id="resize-w" value="1080" min="100" max="8000">
+                            </div>
+                            <div class="control-group">
+                                <label for="resize-h">Max Height (px)</label>
+                                <input type="number" id="resize-h" value="1080" min="100" max="8000">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="resize-fit">Fit Mode</label>
+                            <select id="resize-fit">
+                                <option value="contain">Contain (Pad with background)</option>
+                                <option value="cover">Cover (Crop excess)</option>
+                                <option value="stretch">Stretch</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="output-format">Export Format</label>
+                            <select id="output-format">
+                                <option value="image/jpeg">JPEG (Best for photos)</option>
+                                <option value="image/png">PNG (Lossless / Transparency)</option>
+                                <option value="image/webp">WebP (Modern compressed)</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <div class="range-label">
+                                <label for="output-quality">Quality</label>
+                                <span id="val-quality">90%</span>
+                            </div>
+                            <input type="range" id="output-quality" min="10" max="100" value="90">
+                        </div>
+                    </div>
+
+                    <!-- Presets Tab -->
+                    <div id="tab-presets" class="tab-pane">
+                        <div class="control-group">
+                            <label>Saved Configurations</label>
+                            <div id="saved-presets-list" class="saved-list">
+                                <div class="empty-state-small">No saved presets yet. Configure your watermark &amp; click 'Save Preset'.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center: Live Canvas Preview -->
+            <main id="preview-area">
+                <div class="preview-toolbar">
+                    <div class="preview-info">
+                        <span id="current-filename">No image selected</span>
+                        <span id="current-dimensions" class="dim-tag">0 x 0px</span>
+                    </div>
+                    <div class="preview-zoom-controls">
+                        <button id="btn-zoom-in" class="btn-icon" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                        <button id="btn-zoom-reset" class="btn-icon" title="Reset Zoom">1:1</button>
+                        <button id="btn-zoom-out" class="btn-icon" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                    </div>
+                </div>
+
+                <div id="canvas-viewport">
+                    <div id="dropzone-overlay" class="dropzone">
+                        <div class="dropzone-content">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <h3>Drag &amp; Drop Images Here</h3>
+                            <p>Support for JPG, PNG, WEBP, HEIC across batch processing</p>
+                            <button id="btn-browse" class="btn btn-primary">
+                                <i class="fa-solid fa-folder-open"></i> Browse Files
+                            </button>
+                            <input type="file" id="file-input" multiple accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    <canvas id="preview-canvas"></canvas>
+                </div>
+            </main>
+
+            <!-- Right Sidebar: Batch Queue Manager -->
+            <aside id="queue-sidebar">
+                <div class="queue-header">
+                    <h3>Processing Queue</h3>
+                    <button id="btn-clear-queue" class="btn-text" title="Clear all"><i class="fa-solid fa-trash-can"></i> Clear</button>
+                </div>
+                <div id="queue-list" class="queue-list">
+                    <div class="empty-queue">
+                        <i class="fa-solid fa-images"></i>
+                        <p>Queue is empty. Drop files to begin batching.</p>
+                    </div>
+                </div>
+                <div class="queue-footer">
+                    <button id="btn-download-all" class="btn btn-success" disabled>
+                        <i class="fa-solid fa-download"></i> Download All (ZIP)
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Load JSZip for batch zip downloading -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="app.js" defer></script>
+</body>
+</html>
