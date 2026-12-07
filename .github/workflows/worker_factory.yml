@@ -1,4 +1,4 @@
-name: AI Factory - Micro-Tool & APK Store Studio
+name: AI Factory - Pro Web, Android APK & iOS Studio
 
 on:
   schedule:
@@ -21,16 +21,26 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies (Requests, Pillow & Butler CLI)
+      - name: Set up Java 17 & Android SDK (untuk Build APK Otomatis)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Python Dependencies & Butler CLI
         run: |
           python -m pip install --upgrade pip
           pip install requests pillow
           curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
-          unzip -q butler.zip -d /usr/local/bin/
-          chmod +x /usr/local/bin/butler
+          sudo unzip -q butler.zip -d /usr/local/bin/
+          sudo chmod +x /usr/local/bin/butler
+          rm -f butler.zip
           butler -V
 
-      - name: Run AI Factory Worker
+      - name: Run AI Factory Pro Worker
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -39,11 +49,13 @@ jobs:
           ITCH_USER_PROJECT: ${{ secrets.ITCH_USER_PROJECT }}
           GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
           GUMROAD_PRODUCT_ID: ${{ secrets.GUMROAD_PRODUCT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python worker_factory.py
 
-      - name: Commit & Push Releases, Thumbnails & Status
+      - name: Commit & Push Releases, Thumbnails & Status (Exclude Heavy Binaries)
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "AI Factory Bot"
           git add status_factory.json riwayat_factory.json studio_factory/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(ai-factory): rilis produk & thumbnail otomatis" && git push)
+          git reset -- studio_factory/apk_builds/*.apk || true
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(ai-factory): rilis pro app, kit & thumbnail" && git push)
