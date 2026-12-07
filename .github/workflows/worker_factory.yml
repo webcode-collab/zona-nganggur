@@ -1,0 +1,49 @@
+name: AI Factory - Micro-Tool Studio
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-ai-factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install requests
+
+      - name: Jalankan Tim AI Factory (Micro-Tool Studio)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python worker_factory.py
+
+      - name: Commit & Push Status AI Factory
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add status_factory.json riwayat_factory.json studio_factory/
+          if ! git diff --staged --quiet; then
+            git commit -m "Update AI Factory micro-tool status & history [skip ci]"
+            git fetch origin main
+            git rebase -X theirs origin/main || (git rebase --abort && git merge -s recursive -X ours origin/main -m "Auto-merge AI Factory status [skip ci]")
+            git push origin main
+          fi
