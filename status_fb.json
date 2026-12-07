@@ -1,0 +1,69 @@
+{
+  "crew": {
+    "raka": {
+      "name": "Raka",
+      "role": "Motion Pulse Analogy Lead",
+      "division": "Riset Problem Solving & Naskah Scene",
+      "status": "Standby",
+      "bubble": "Analogi 'The Scuba Ascent Blueprint...' siap!"
+    },
+    "tari": {
+      "name": "Tari",
+      "role": "Autonomous Motion & Voice Coder",
+      "division": "Coding Animasi 2D & Vocal AI",
+      "status": "Standby",
+      "bubble": "Video Reel hasil coding Tari siap upload!"
+    },
+    "maya": {
+      "name": "Maya",
+      "role": "Motion Pulse Graph API Publisher",
+      "division": "Caption English & Publish FB Graph API",
+      "status": "Standby",
+      "bubble": "Reel Motion Pulse tayang via Graph API!"
+    },
+    "lia": {
+      "name": "Lia",
+      "role": "24H Graph API Community Guard",
+      "division": "Moderasi & Balas Komentar FB API",
+      "status": "Working",
+      "bubble": "Siaga 24 jam • Graph API Motion Pulse aman"
+    },
+    "bos_jem": {
+      "name": "Bos Jem",
+      "role": "Head of Studio (Lantai 1, 2 & 3)",
+      "division": "Mandor Produksi Otonom Lantai 3",
+      "status": "Monitoring",
+      "bubble": "Mengawasi Tim FB Motion Pulse"
+    }
+  },
+  "deleted_judol_count": 0,
+  "watchlist": [
+    {
+      "title": "The Scuba Ascent Blueprint",
+      "url": "https://www.facebook.com/1450883418115826",
+      "engagement_score": 622461,
+      "dub_type": "Tari Autonomous Code • 8 Scenes"
+    }
+  ],
+  "latest_seo": {
+    "fb_title": "The Scuba Ascent Blueprint",
+    "fb_url": "https://www.facebook.com/reel/1816828839428965"
+  },
+  "logs": [
+    "[12:26:03 WIB] SUKSES TAYANG [Motion Pulse FB #1/2]: The Scuba Ascent Blueprint (https://www.facebook.com/reel/1816828839428965)",
+    "[12:26:01 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[12:25:56 WIB] Maya membuka sesi unggah Graph API (Video ID: 1816828839428965)...",
+    "[12:25:55 WIB] BERHASIL! Tari merender Reel 39.5s (8 scene) dengan vocal AI.",
+    "[12:25:14 WIB] Tari menulis kode 'tari_fb_job_20261207_122450.py' (461 baris) & merender...",
+    "[12:24:50 WIB] Raka menyerahkan konsep 'The Scuba Ascent Blueprint' (8 scene) ke Tari.",
+    "[12:24:47 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel #1/2 untuk Motion Pulse..."
+  ],
+  "channel_name": "Motion Pulse",
+  "office_open": true,
+  "daily_quota": {
+    "date": "2026-12-07",
+    "reels_count": 1
+  },
+  "active_work": 0,
+  "last_updated": "2026-12-07 12:26:04 WIB"
+}
