@@ -616,7 +616,6 @@ public class MainActivity extends AppCompatActivity {{
     # Unduh Gradle Wrapper atau gunakan gradle sistem untuk build APK
     gradle_cmd = shutil.which("gradle")
     if not gradle_cmd:
-        # Install Gradle 8.5 ringan ke /tmp jika belum ada
         g_zip = "/tmp/gradle-8.5-bin.zip"
         if not os.path.exists("/tmp/gradle-8.5/bin/gradle"):
             subprocess.run(["curl", "-sL", "-o", g_zip, "https://services.gradle.org/distributions/gradle-8.5-bin.zip"], check=True)
@@ -802,9 +801,9 @@ Required Features: {json.dumps(spec.get("core_features", []))}
 
 Strict Engineering Rules:
 1. Split cleanly into 3 files:
-   - `index.html`: Semantic layout linking `<link rel="stylesheet" href="styles.css">` and `<script src="app.js" defer></script>`, plus `<link rel="manifest" href="manifest.json">`. Include a professional sidebar/topbar, workspace panels, live metrics, modal/toast feedback, and mobile-responsive layout.
-   - `styles.css`: Complete custom dark/slate design system using CSS variables, grid/flexbox layouts, custom scrollbars, responsive breakpoints for mobile Android/iOS screens, and print styles.
-   - `app.js`: Deep, real-world working business logic (minimum 150+ lines of clean JavaScript) with state management, localStorage persistence, sample demo data loader button, real calculations/canvas/parsers, keyboard shortcuts, and real file export/download.
+  - `index.html`: Semantic layout linking `<link rel="stylesheet" href="styles.css">` and `<script src="app.js" defer></script>`, plus `<link rel="manifest" href="manifest.json">`. Include a professional sidebar/topbar, workspace panels, live metrics, modal/toast feedback, and mobile-responsive layout.
+  - `styles.css`: Complete custom dark/slate design system using CSS variables, grid/flexbox layouts, custom scrollbars, responsive breakpoints for mobile Android/iOS screens, and print styles.
+  - `app.js`: Deep, real-world working business logic (minimum 150+ lines of clean JavaScript) with state management, localStorage persistence, sample demo data loader button, real calculations/canvas/parsers, keyboard shortcuts, and real file export/download.
 2. Zero external paid APIs, zero broken CDN links, zero TODO placeholders.
 
 Return ONLY valid JSON:
@@ -1022,6 +1021,7 @@ def laras_kirim_mobile_ke_telegram_dulu(spec, web_zip_path, apk_path, ios_zip_pa
 
 def main():
     hari_ini = waktu_wib().strftime("%Y-%m-%d")
+    is_manual_run = os.environ.get("GITHUB_EVENT_NAME", "").strip() == "workflow_dispatch"
     state = muat_json(STATUS_FILE, {})
     if not isinstance(state, dict):
         state = {}
@@ -1057,7 +1057,7 @@ def main():
     produced_slugs = list(riwayat.get("produced_slugs", []))
     packages_hist = list(riwayat.get("packages", []))
 
-    if quota.get("tools_count", 0) >= TARGET_PRODUK_HARIAN:
+    if not is_manual_run and quota.get("tools_count", 0) >= TARGET_PRODUK_HARIAN:
         state["active_work"] = 0
         update_crew(state, "pak_bram", "Monitoring", f"Target {TARGET_PRODUK_HARIAN} aplikasi pro hari ini terpenuhi!")
         state["last_updated"] = str_wib()
