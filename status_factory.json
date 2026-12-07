@@ -72,6 +72,9 @@
     }
   },
   "logs": [
+    "[17:15:52 WIB] Kendala produksi AI Factory Pro v3.0: [gemini-3.5-flash-lite] HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "[17:15:49 WIB] Raka melakukan riset live ke Hacker News & GitHub Trending untuk mencari ide produk komersial baru...",
+    "[17:15:49 WIB] Pak Bram memulai siklus riset mandiri & produksi #8/2.",
     "[17:12:07 WIB] Kendala produksi AI Factory Pro v3.0: [gemini-3.5-flash-lite] HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
     "[17:12:05 WIB] Raka melakukan riset live ke Hacker News & GitHub Trending untuk mencari ide produk komersial baru...",
     "[17:12:05 WIB] Pak Bram memulai siklus riset mandiri & produksi #8/2.",
@@ -108,10 +111,7 @@
     "[16:28:07 WIB] Laras mengirimkan Video Promo, Windows Setup.exe, Android APK, iOS, dan Web 'SRT Localization & Subtitle Studio Pro' ke Telegram.",
     "[16:28:00 WIB] Sari menyelesaikan kit penjualan Bahasa Inggris '$22 USD' untuk 'SRT Localization & Subtitle Studio Pro'.",
     "[16:28:00 WIB] Tama selesai merakit paket proyek iOS Swift/Xcode: srt_localization_workbench_pro_v1.0_iOS_Xcode_Project.zip.",
-    "[16:28:00 WIB] Catatan build Android APK: Gradle APK build failed: .internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingWithNoActions(DefaultTaskNodeExecutor.java:289)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingOnlyIf(DefaultTaskNodeExecutor.java:272)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeCatchingFailures(DefaultTaskNodeExecutor.java:228)\n\t... 20 more\n\n\nBUILD FAILED in 1m 6s\n",
-    "[16:26:53 WIB] Tama mengompilasi Android APK native untuk 'SRT Localization & Subtitle Studio Pro' via Gradle...",
-    "[16:26:53 WIB] Catatan build Windows Setup.exe: Command '['makensis', '-V2', '/tmp/win_srt_localization_workbench_pro/installer.nsi']' returned non-zero exit status 1.",
-    "[16:26:53 WIB] Tama selesai merender Video Iklan Promo English 1080p 60fps: srt_localization_workbench_pro_v1.0_PROMO_AD_1080p.mp4."
+    "[16:28:00 WIB] Catatan build Android APK: Gradle APK build failed: .internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingWithNoActions(DefaultTaskNodeExecutor.java:289)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingOnlyIf(DefaultTaskNodeExecutor.java:272)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeCatchingFailures(DefaultTaskNodeExecutor.java:228)\n\t... 20 more\n\n\nBUILD FAILED in 1m 6s\n"
   ],
   "watchlist": [
     {
@@ -147,5 +147,5 @@
     "approval_status": "published_to_stores",
     "updated_at": "2026-12-07 16:59:49 WIB"
   },
-  "last_updated": "2026-12-07 17:12:08 WIB"
+  "last_updated": "2026-12-07 17:15:52 WIB"
 }
