@@ -35,7 +35,8 @@ jobs:
       - name: Jalankan Karyawan AI Lantai 3 (Motion Pulse)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FB_COOKIES_JSON: ${{ secrets.FB_COOKIES_JSON }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python worker_fb.py
