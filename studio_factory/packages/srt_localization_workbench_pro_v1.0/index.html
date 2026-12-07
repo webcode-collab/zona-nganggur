@@ -6,267 +6,361 @@
     <title>SRT Localization & Subtitle Studio Pro</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="manifest" href="manifest.json">
-    <!-- Google Fonts & FontAwesome for icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body class="dark-theme">
     <div class="app-container">
-        <!-- Top Command Header -->
-        <header class="app-header">
-            <div class="header-left">
-                <div class="brand-logo">
-                    <i class="fa-solid fa-closed-captioning"></i>
-                    <span>Subtitle Studio <small>Pro v2.0</small></span>
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Main Navigation">
+            <div class="brand-area">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        <line x1="9" y1="9" x2="15" y2="9"></line>
+                        <line x1="9" y1="13" x2="13" y2="13"></line>
+                    </svg>
                 </div>
-                <nav class="workspace-tabs">
-                    <button class="tab-btn active" data-tab="editor"><i class="fa-solid fa-table-cells"></i> Cue Editor</button>
-                    <button class="tab-btn" data-tab="timeline"><i class="fa-solid fa-timeline"></i> Timeline & Wave</button>
-                    <button class="tab-btn" data-tab="qc"><i class="fa-solid fa-shield-halved"></i> Quality Check</button>
-                </nav>
-            </div>
-            <div class="header-right">
-                <div class="autosave-status" id="autosaveStatus">
-                    <i class="fa-solid fa-circle-check"></i> Saved to LocalStorage
-                </div>
-                <button class="btn btn-secondary" id="loadSampleBtn" title="Load Sample Bilingual SRT">
-                    <i class="fa-solid fa-bolt"></i> Load Sample Demo
-                </button>
-                <button class="btn btn-secondary" id="themeToggleBtn" title="Toggle Dark/Light Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-                <button class="btn btn-secondary" id="shortcutsBtn" title="Keyboard Shortcuts">
-                    <i class="fa-solid fa-keyboard"></i>
-                </button>
-                <div class="dropdown">
-                    <button class="btn btn-primary" id="exportDropdownBtn">
-                        <i class="fa-solid fa-download"></i> Export <i class="fa-solid fa-chevron-down"></i>
-                    </button>
-                    <div class="dropdown-menu" id="exportMenu">
-                        <button id="exportSrtBtn"><i class="fa-solid fa-file-lines"></i> Export as .SRT</button>
-                        <button id="exportVttBtn"><i class="fa-solid fa-file-code"></i> Export as WebVTT (.VTT)</button>
-                        <button id="exportJsonBtn"><i class="fa-solid fa-file-arrow-down"></i> Export Project JSON</button>
-                    </div>
+                <div class="brand-text">
+                    <h1>SubStudio</h1>
+                    <span>Pro v2.0</span>
                 </div>
             </div>
-        </header>
 
-        <!-- Main Workspace Grid -->
-        <div class="main-workspace">
-            <!-- Left Navigation / Quick Tools Sidebar -->
-            <aside class="sidebar">
-                <div class="sidebar-section">
-                    <h3><i class="fa-solid fa-toolbox"></i> Quick Actions</h3>
-                    <button class="tool-btn" id="timeShiftModalBtn">
-                        <i class="fa-solid fa-clock-rotate-left"></i> Time Shift Cues
-                    </button>
-                    <button class="tool-btn" id="findReplaceModalBtn">
-                        <i class="fa-solid fa-magnifying-glass-arrow-right"></i> Find & Replace
-                    </button>
-                    <button class="tool-btn" id="autoFixOverlapBtn">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Fix Overlaps
-                    </button>
-                    <button class="tool-btn" id="renumberCuesBtn">
-                        <i class="fa-solid fa-list-ol"></i> Renumber Sequence
-                    </button>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="workspace" title="Subtitle Workspace">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                        <line x1="9" y1="21" x2="9" y2="9"></line>
+                    </svg>
+                    <span>Workspace</span>
+                </button>
+                <button class="nav-item" data-tab="timeline" title="Visual Timeline Preview">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <span>Timeline & Waveform</span>
+                </button>
+                <button class="nav-item" data-tab="batch" title="Batch Tools & Regex">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span>Batch Tools</span>
+                </button>
+                <button class="nav-item" data-tab="analytics" title="Quality Control & Stats">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 20V10"></path>
+                        <path d="M12 20V4"></path>
+                        <path d="M6 20v-6"></path>
+                    </svg>
+                    <span>QC Analytics</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-item" id="help-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span>Help & Shortcuts</span>
+                </button>
+                <div class="user-badge">
+                    <div class="avatar">AI</div>
+                    <div class="user-meta">
+                        <strong>Studio Pro</strong>
+                        <span>Commercial License</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Application Wrapper -->
+        <div class="main-wrapper">
+            <!-- Top Header Command Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="project-title-wrapper">
+                        <input type="text" id="project-title-input" value="Interstellar_Teaser_Loc_EN_ID.srt" aria-label="Project File Name">
+                        <span class="status-pill" id="auto-save-status">
+                            <span class="status-dot"></span>
+                            <span>Saved to LocalStorage</span>
+                        </span>
+                    </div>
                 </div>
 
-                <div class="sidebar-section">
-                    <h3><i class="fa-solid fa-language"></i> Localization Stats</h3>
-                    <div class="stat-box">
-                        <span class="stat-label">Total Cues</span>
-                        <span class="stat-value" id="statTotalCues">0</span>
+                <div class="header-right">
+                    <div class="search-box">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="global-search" placeholder="Search cues... (Ctrl+F)">
                     </div>
-                    <div class="stat-box">
-                        <span class="stat-label">Total Duration</span>
-                        <span class="stat-value" id="statDuration">00:00:00</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-label">Avg. Reading Speed</span>
-                        <span class="stat-value" id="statAvgCps">0.0 CPS</span>
-                    </div>
-                    <div class="stat-box alert">
-                        <span class="stat-label">Length Violations</span>
-                        <span class="stat-value" id="statViolations">0</span>
-                    </div>
-                </div>
 
-                <div class="sidebar-section">
-                    <h3><i class="fa-solid fa-folder-open"></i> Import File</h3>
-                    <label class="file-upload-label">
-                        <input type="file" id="importFile" accept=".srt,.vtt,.txt">
-                        <i class="fa-solid fa-cloud-arrow-up"></i> Browse .SRT / .VTT
-                    </label>
-                </div>
-            </aside>
+                    <button class="btn btn-secondary" id="load-sample-btn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Load Sample Demo
+                    </button>
 
-            <!-- Center Interactive Workstation -->
-            <main class="workstation">
-                <!-- Tab 1: Cue Editor -->
-                <section class="tab-content active" id="tabEditor">
-                    <div class="table-toolbar">
-                        <div class="search-box">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                            <input type="text" id="searchInput" placeholder="Search in source or translation...">
+                    <div class="file-input-wrapper">
+                        <button class="btn btn-secondary">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            Import File
+                        </button>
+                        <input type="file" id="import-file-input" accept=".srt,.vtt">
+                    </div>
+
+                    <div class="dropdown">
+                        <button class="btn btn-primary" id="export-dropdown-btn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Export Subtitles
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="dropdown-menu" id="export-menu">
+                            <button id="export-srt">Export as .SRT (SubRip)</button>
+                            <button id="export-vtt">Export as .VTT (WebVTT)</button>
+                            <button id="export-json">Export as JSON Package</button>
                         </div>
-                        <div class="table-actions">
-                            <button class="btn btn-sm" id="addNewCueBtn"><i class="fa-solid fa-plus"></i> Add Subtitle</button>
-                            <button class="btn btn-sm btn-danger-soft" id="clearAllBtn"><i class="fa-solid fa-trash"></i> Clear All</button>
-                        </div>
                     </div>
-                    
+
+                    <button class="theme-toggle" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+                        <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Workspace Content Area -->
+            <main class="workspace-body">
+                <!-- Tab 1: Workspace Dual Column Table -->
+                <div class="tab-pane active" id="tab-workspace">
                     <div class="table-container">
-                        <table class="cue-table">
+                        <table class="sub-table" id="sub-grid-table">
                             <thead>
                                 <tr>
-                                    <th style="width: 60px;">#</th>
-                                    <th style="width: 180px;">Timecodes</th>
-                                    <th>Source Subtitle (Read-Only)</th>
-                                    <th>Target Translation & Validator</th>
-                                    <th style="width: 80px;">Actions</th>
+                                    <th class="col-no">#</th>
+                                    <th class="col-time">Timecodes (Start &rarr; End)</th>
+                                    <th class="col-source">Source Subtitle (English Reference)</th>
+                                    <th class="col-target">Target Subtitle (Localization) &amp; CPS</th>
+                                    <th class="col-actions">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="cueTableBody">
-                                <!-- Cues will be injected dynamically via app.js -->
+                            <tbody id="cue-table-body">
+                                <!-- Dynamically populated by app.js -->
                             </tbody>
                         </table>
                     </div>
-                </section>
+                </div>
 
-                <!-- Tab 2: Timeline & Wave -->
-                <section class="tab-content" id="tabTimeline">
+                <!-- Tab 2: Visual Timeline & Canvas Preview -->
+                <div class="tab-pane" id="tab-timeline">
                     <div class="timeline-wrapper">
-                        <h2><i class="fa-solid fa-wave-square"></i> Visual Timeline & Canvas Waveform</h2>
-                        <p class="section-desc">Interactive visual cue placement and audio-waveform simulation.</p>
-                        <div class="canvas-container">
-                            <canvas id="waveformCanvas" width="1000" height="200"></canvas>
+                        <div class="video-preview-card">
+                            <div class="canvas-container">
+                                <canvas id="video-canvas" width="960" height="540"></canvas>
+                                <div class="canvas-overlay-text" id="canvas-subtitle-display">Loading preview...</div>
+                            </div>
+                            <div class="player-controls">
+                                <button class="btn-icon" id="play-btn" title="Play Preview">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                </button>
+                                <span id="current-time-code">00:00:00,000</span>
+                                <input type="range" id="timeline-scrubber" min="0" max="100" value="0">
+                                <span id="total-time-code">00:00:30,000</span>
+                            </div>
                         </div>
-                        <div class="timeline-controls">
-                            <button class="btn btn-primary" id="playSimBtn"><i class="fa-solid fa-play"></i> Play Simulation</button>
-                            <span class="timecode-display" id="simTimecode">00:00:00,000</span>
+                        <div class="timeline-tracks">
+                            <h3>Waveform & Cue Blocks</h3>
+                            <div class="waveform-canvas-box">
+                                <canvas id="waveform-canvas" width="960" height="120"></canvas>
+                            </div>
                         </div>
                     </div>
-                </section>
+                </div>
 
-                <!-- Tab 3: Quality Check -->
-                <section class="tab-content" id="tabQC">
-                    <div class="qc-wrapper">
-                        <h2><i class="fa-solid fa-clipboard-check"></i> Automated Quality Assurance</h2>
-                        <p class="section-desc">Verify compliance with professional broadcasting standards (Netflix, BBC, Disney+).</p>
-                        <div class="qc-grid">
-                            <div class="qc-card">
-                                <div class="qc-icon pass"><i class="fa-solid fa-check"></i></div>
-                                <div class="qc-info">
-                                    <h4>Line Length Limit</h4>
-                                    <p>Max 42 characters per line. Checked across all translation cues.</p>
-                                </div>
+                <!-- Tab 3: Batch Tools & Regex -->
+                <div class="tab-pane" id="tab-batch">
+                    <div class="batch-grid">
+                        <div class="panel-card">
+                            <h3>Precision Millisecond Time-Shifter</h3>
+                            <p class="panel-desc">Shift all timestamps forward or backward globally or for selected cues.</p>
+                            <div class="form-group">
+                                <label for="shift-offset-ms">Offset Magnitude (Milliseconds):</label>
+                                <input type="number" id="shift-offset-ms" value="500" step="100">
                             </div>
-                            <div class="qc-card">
-                                <div class="qc-icon pass" id="qcCpsIcon"><i class="fa-solid fa-check"></i></div>
-                                <div class="qc-info">
-                                    <h4>Reading Speed (CPS)</h4>
-                                    <p>Optimal limit: &lt; 21 Characters Per Second for comfortable reading.</p>
-                                </div>
-                            </div>
-                            <div class="qc-card">
-                                <div class="qc-icon pass" id="qcOverlapIcon"><i class="fa-solid fa-check"></i></div>
-                                <div class="qc-info">
-                                    <h4>Timestamp Overlaps</h4>
-                                    <p>Ensures no cue starts before the previous cue ends.</p>
-                                </div>
+                            <div class="btn-row">
+                                <button class="btn btn-primary" id="shift-forward-btn">Shift Forward (+)</button>
+                                <button class="btn btn-secondary" id="shift-backward-btn">Shift Backward (-)</button>
                             </div>
                         </div>
-                        <button class="btn btn-primary" id="runFullQcBtn" style="margin-top: 20px;"><i class="fa-solid fa-rotate"></i> Run Full QC Audit</button>
+
+                        <div class="panel-card">
+                            <h3>Regex Find &amp; Replace</h3>
+                            <p class="panel-desc">Advanced pattern matching across all target subtitle cues.</p>
+                            <div class="form-group">
+                                <label for="regex-find">Find Pattern (Regex or Text):</label>
+                                <input type="text" id="regex-find" placeholder="e.g. [A-Z]{3,}">
+                            </div>
+                            <div class="form-group">
+                                <label for="regex-replace">Replace With:</label>
+                                <input type="text" id="regex-replace" placeholder="Replacement string">
+                            </div>
+                            <button class="btn btn-primary" id="run-regex-btn">Execute Find &amp; Replace</button>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>Automatic Overlap Fixer</h3>
+                            <p class="panel-desc">Detects and automatically resolves overlapping timestamps between adjacent subtitle cues.</p>
+                            <div class="stat-box">
+                                <span class="stat-num" id="overlap-count-badge">0 Overlaps Detected</span>
+                            </div>
+                            <button class="btn btn-primary" id="fix-overlaps-btn">One-Click Auto-Fix Overlaps</button>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>Case Normalizer &amp; Formatter</h3>
+                            <p class="panel-desc">Standardize capitalization and clean up redundant whitespace.</p>
+                            <div class="btn-row">
+                                <button class="btn btn-secondary" id="sentence-case-btn">Sentence Case</button>
+                                <button class="btn btn-secondary" id="strip-html-btn">Strip HTML Tags</button>
+                            </div>
+                        </div>
                     </div>
-                </section>
+                </div>
+
+                <!-- Tab 4: QC Analytics -->
+                <div class="tab-pane" id="tab-analytics">
+                    <div class="analytics-dashboard">
+                        <div class="metric-card">
+                            <h4>Total Cues</h4>
+                            <span class="metric-value" id="stat-total-cues">0</span>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Average CPS</h4>
+                            <span class="metric-value" id="stat-avg-cps">0.0</span>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Max Line Length</h4>
+                            <span class="metric-value" id="stat-max-len">0 chars</span>
+                        </div>
+                        <div class="metric-card">
+                            <h4>QC Health Score</h4>
+                            <span class="metric-value text-green" id="stat-qc-score">100%</span>
+                        </div>
+                    </div>
+                    <div class="qc-report-box">
+                        <h3>Broadcast Compliance Check (Netflix &amp; BBC Guidelines)</h3>
+                        <ul id="qc-issues-list" class="qc-list">
+                            <li class="qc-ok">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                All subtitle lines are within the 42-character limit.
+                            </li>
+                            <li class="qc-ok">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                Reading speed (CPS) is optimal across all cues.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </main>
 
             <!-- Right Inspector / Properties Drawer -->
-            <aside class="inspector">
+            <aside class="inspector-drawer" id="inspector-drawer">
                 <div class="inspector-header">
-                    <h3><i class="fa-solid fa-sliders"></i> Cue Inspector</h3>
+                    <h3>Cue Inspector</h3>
+                    <button class="btn-icon-close" id="close-inspector">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
                 </div>
-                <div class="inspector-body" id="inspectorBody">
-                    <p class="placeholder-text">Select a subtitle cue in the table to inspect properties, adjust exact millisecond timings, and view formatting metrics.</p>
+                <div class="inspector-body">
+                    <div class="form-group">
+                        <label>Cue Index</label>
+                        <input type="text" id="ins-index" readonly>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Timecode</label>
+                            <input type="text" id="ins-start">
+                        </div>
+                        <div class="form-group">
+                            <label>End Timecode</label>
+                            <input type="text" id="ins-end">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Duration (Seconds)</label>
+                        <input type="text" id="ins-duration" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Source Reference (Read-only)</label>
+                        <textarea id="ins-source" rows="3" readonly></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Target Localization</label>
+                        <textarea id="ins-target" rows="3"></textarea>
+                    </div>
+                    <div class="inspector-metrics">
+                        <div class="metric-row">
+                            <span>Character Count:</span>
+                            <strong id="ins-char-count">0 / 42</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Reading Speed:</span>
+                            <strong id="ins-cps">0.0 CPS</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Validation Status:</span>
+                            <span class="badge badge-green" id="ins-badge">Optimal</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full" id="save-inspector-btn">Apply Changes</button>
                 </div>
             </aside>
         </div>
-
-        <!-- Modals -->
-        <!-- Time Shift Modal -->
-        <div class="modal-backdrop" id="timeShiftModal">
-            <div class="modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Precision Time-Shifter</h3>
-                    <button class="close-modal">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <p>Shift all subtitle timestamps forward or backward by a specified millisecond offset.</p>
-                    <div class="form-group">
-                        <label>Offset Amount (Milliseconds):</label>
-                        <input type="number" id="shiftMsInput" value="500" step="100">
-                        <small>Use negative numbers (e.g. -500) to shift earlier, positive for later.</small>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary closeModalBtn">Cancel</button>
-                    <button class="btn btn-primary" id="applyTimeShiftBtn">Apply Time Shift</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Find & Replace Modal -->
-        <div class="modal-backdrop" id="findReplaceModal">
-            <div class="modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-magnifying-glass-arrow-right"></i> Regex Find & Replace</h3>
-                    <button class="close-modal">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label>Find:</label>
-                        <input type="text" id="findInput" placeholder="Search text or regex...">
-                    </div>
-                    <div class="form-group">
-                        <label>Replace with:</label>
-                        <input type="text" id="replaceInput" placeholder="Replacement text...">
-                    </div>
-                    <div class="form-group checkbox-group">
-                        <label><input type="checkbox" id="regexToggle"> Use Regular Expressions (Regex)</label>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary closeModalBtn">Cancel</button>
-                    <button class="btn btn-primary" id="applyFindReplaceBtn">Replace All</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Shortcuts Modal -->
-        <div class="modal-backdrop" id="shortcutsModal">
-            <div class="modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-keyboard"></i> Keyboard Shortcuts</h3>
-                    <button class="close-modal">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <ul class="shortcuts-list">
-                        <li><span>Ctrl + S</span> <span>Save to LocalStorage / Quick Backup</span></li>
-                        <li><span>Ctrl + E</span> <span>Open Export Menu</span></li>
-                        <li><span>Ctrl + F</span> <span>Focus Search Bar</span></li>
-                        <li><span>Alt + N</span> <span>Add New Cue</span></li>
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-primary closeModalBtn">Got It</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Toast Container -->
-        <div class="toast-container" id="toastContainer"></div>
     </div>
+
+    <!-- Help & Shortcuts Modal -->
+    <div class="modal-backdrop" id="help-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Keyboard Shortcuts &amp; Help</h3>
+                <button class="btn-icon-close" id="close-help-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <table class="shortcuts-table">
+                    <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Save Project State / Trigger Export</td></tr>
+                    <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Focus Global Search Bar</td></tr>
+                    <tr><td><kbd>Spacebar</kbd></td><td>Play / Pause Video Preview (Timeline Tab)</td></tr>
+                    <tr><td><kbd>Enter</kbd></td><td>Save Inline Editing / Open Inspector</td></tr>
+                    <tr><td><kbd>Esc</kbd></td><td>Close Modal / Inspector Drawer</td></tr>
+                </table>
+                <div class="modal-note">
+                    <p><strong>SRT Localization Studio Pro v2.0</strong> is fully compliant with broadcast standards (Netflix timed text style guide: max 42 characters per line, max 2 lines per cue, 15-20 CPS reading speed).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
 </body>
 </html>

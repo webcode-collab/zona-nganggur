@@ -5,7 +5,8 @@
     "studio_watermark_pro_suite",
     "affiliate_analytics_utm_pro",
     "srt_localization_workbench_pro",
-    "freelance_erp_invoice_pro"
+    "freelance_erp_invoice_pro",
+    "srt_localization_workbench_pro"
   ],
   "packages": [
     {
@@ -82,6 +83,21 @@
       "promo_video": "studio_factory/promo_videos/freelance_erp_invoice_pro_v1.0_PROMO_AD_1080p.mp4",
       "status": "published_itch_and_gumroad",
       "created_at": "2026-12-07 16:42:53 WIB"
+    },
+    {
+      "product_name": "SRT Localization & Subtitle Studio Pro",
+      "slug": "srt_localization_workbench_pro",
+      "version": "v1.0",
+      "price_usd": 22,
+      "price_idr": 352000,
+      "gumroad_url": "",
+      "web_zip": "studio_factory/releases/srt_localization_workbench_pro_v1.0_PRO_WEB_20261207_165949.zip",
+      "win_exe_built": false,
+      "apk_built": false,
+      "ios_zip": "studio_factory/ios_builds/srt_localization_workbench_pro_v1.0_iOS_Xcode_Project.zip",
+      "promo_video": "studio_factory/promo_videos/srt_localization_workbench_pro_v1.0_PROMO_AD_1080p.mp4",
+      "status": "published_new_gumroad_and_itch",
+      "created_at": "2026-12-07 17:00:09 WIB"
     }
   ]
 }
