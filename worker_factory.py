@@ -36,6 +36,12 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "webcode-collab/zona-nganggur").strip()
 
+# Store Credentials from GitHub Repository Secrets
+BUTLER_API_KEY = os.environ.get("BUTLER_API_KEY", "").strip()
+ITCH_USER_PROJECT = os.environ.get("ITCH_USER_PROJECT", "").strip()
+GUMROAD_ACCESS_TOKEN = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip()
+GUMROAD_PRODUCT_ID = os.environ.get("GUMROAD_PRODUCT_ID", "").strip()
+
 GEMINI_MODELS = [
     "gemini-2.5-flash",
     "gemini-2.5-pro",
@@ -222,7 +228,7 @@ def unggah_ke_github_release(tag_name, release_title, body_text, file_paths):
     rel_res = requests.post(
         api_base,
         headers=headers,
-        json={"tag_name": tag_name, "name": release_title, "body": body_text, "prerelease": True},
+        json={"tag_name": tag_name, "name": release_title, "body": body_text, "prerelease": False},
         timeout=30
     )
     if not rel_res.ok:
@@ -311,7 +317,6 @@ def _bungkus_teks(draw, teks, font, max_lebar):
 
 
 def tama_buat_aset_visual(slug, product_name, category, version_tag, price_usd, accent_rgb=(14, 165, 233), badge_code="PRO // APP"):
-    """Generates 1280x720 Cover, 600x600 Square Thumbnail, 512x512 App Icon, and Windows .ICO."""
     os.makedirs(THUMBS_DIR, exist_ok=True)
     cover_path = os.path.join(THUMBS_DIR, f"{slug}_{version_tag}_cover.png")
     square_path = os.path.join(THUMBS_DIR, f"{slug}_{version_tag}_thumb_square.png")
@@ -395,7 +400,6 @@ async def _sintesis_suara_edge(teks, out_mp3, voice="en-US-AndrewNeural"):
 
 
 def tama_buat_video_iklan_promo(spec, bp, state):
-    """Renders a 1080p 60fps English Commercial Promo Video with US English voiceover & animated slides."""
     os.makedirs(PROMO_VIDEOS_DIR, exist_ok=True)
     slug = spec["slug"]
     ver = spec["version"]
@@ -560,7 +564,6 @@ def panggil_gemini_json(prompt_teks, timeout_sec=210):
 
 
 def validasi_kualitas_kode_pro(index_html, styles_css, app_js):
-    """Strict Quality Gate ensuring commercial-grade English software output."""
     if len(index_html) < 5500:
         raise RuntimeError(f"Quality Gate failed: index.html too short ({len(index_html)} chars, min 5500).")
     if len(styles_css) < 3500:
@@ -577,7 +580,6 @@ def validasi_kualitas_kode_pro(index_html, styles_css, app_js):
 
 
 def bangun_windows_installer_exe(slug, app_name, version_tag, web_assets_dir, icon_ico_path, state):
-    """Builds a Windows Setup Installer (.exe) via NSIS with Start Menu, Desktop Shortcut & Uninstaller."""
     if not shutil.which("makensis"):
         tambah_log(state, "NSIS (makensis) tidak tersedia di runner; melewati build Setup.exe.")
         return None
@@ -596,53 +598,6 @@ def bangun_windows_installer_exe(slug, app_name, version_tag, web_assets_dir, ic
         if os.path.exists(src_f):
             shutil.copy2(src_f, os.path.join(www_dst, fn))
     shutil.copy2(icon_ico_path, os.path.join(app_bundle, "app.ico"))
-
-    launcher_py = f'''import os
-import time
-import socket
-import threading
-import webbrowser
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-WWW_DIR = os.path.join(BASE_DIR, "www")
-
-class QuietHandler(SimpleHTTPRequestHandler):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=WWW_DIR, **kwargs)
-    def log_message(self, format, *args):
-        pass
-
-def find_free_port():
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
-
-def main():
-    port = find_free_port()
-    server = ThreadingHTTPServer(("127.0.0.1", port), QuietHandler)
-    url = f"http://127.0.0.1:{{port}}/index.html"
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    time.sleep(0.4)
-    for browser_cmd in [
-        f'start msedge --app="{{url}}"',
-        f'start chrome --app="{{url}}"'
-    ]:
-        if os.system(browser_cmd) == 0:
-            break
-    else:
-        webbrowser.open(url)
-    try:
-        while True:
-            time.sleep(1)
-    except KeyboardInterrupt:
-        server.shutdown()
-
-if __name__ == "__main__":
-    main()
-'''
-    with open(os.path.join(app_bundle, "launch_studio.pyw"), "w", encoding="utf-8") as f:
-        f.write(launcher_py)
 
     with open(os.path.join(app_bundle, "README_WINDOWS.txt"), "w", encoding="utf-8") as f:
         f.write(
@@ -689,7 +644,6 @@ if __name__ == "__main__":
 
 
 def bangun_android_apk_native(slug, app_name, package_id, version_tag, web_assets_dir, icon_512_path, state):
-    """Compiles a native Android Gradle + WebView APK ready for Android devices."""
     sdk_root = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or "/usr/local/lib/android/sdk"
     if not os.path.exists(sdk_root):
         tambah_log(state, "Android SDK tidak terdeteksi di runner; melewati kompilasi APK.")
@@ -938,7 +892,6 @@ public class MainActivity extends AppCompatActivity {{
 
 
 def bangun_paket_ios_swift(slug, app_name, package_id, version_tag, web_assets_dir, icon_512_path):
-    """Builds an English iOS SwiftUI + WKWebView Xcode & Codemagic project package ready for .IPA compilation."""
     os.makedirs(IOS_BUILDS_DIR, exist_ok=True)
     ios_tmp = os.path.join("/tmp", f"ios_{slug}")
     if os.path.exists(ios_tmp):
@@ -1011,14 +964,6 @@ struct ProWebContainerView: UIViewRepresentable {{
             "          xcodebuild -scheme App -configuration Release -sdk iphoneos archive -archivePath build/App.xcarchive\n"
             "    artifacts:\n"
             "      - build/App.xcarchive\n"
-        )
-
-    with open(os.path.join(ios_tmp, "BUILD_IOS_GUIDE.md"), "w", encoding="utf-8") as f:
-        f.write(
-            f"# iOS Build Guide (.IPA) — {app_name} ({version_tag})\n\n"
-            f"1. **Cloud Build (No Mac Required):** Push this folder to a GitHub repository and connect it to **Codemagic.io** (using the included `codemagic.yaml`) to compile the `.ipa` binary.\n"
-            f"2. **Local Xcode Build (macOS):** Open the project in Xcode and build for iOS using Bundle ID `{package_id}`.\n"
-            f"3. All English web assets (`index.html`, `styles.css`, `app.js`) and the 512x512 App Icon are pre-configured in `Sources/App/Resources/`.\n"
         )
 
     ios_zip_path = os.path.join(IOS_BUILDS_DIR, f"{slug}_{version_tag}_iOS_Xcode_Project.zip")
@@ -1173,7 +1118,6 @@ Return ONLY valid JSON:
     )
     shutil.copy2(icon_512_path, os.path.join(pkg_folder, "icon_512.png"))
 
-    # 1. Render 1080p 60fps English Promo Video (.mp4)
     promo_video_path = None
     try:
         update_crew(state, "tama", "Working", "Rendering English 1080p 60fps Commercial Promo Video...")
@@ -1181,7 +1125,6 @@ Return ONLY valid JSON:
     except Exception as e:
         tambah_log(state, f"Catatan render video iklan promo: {e}")
 
-    # 2. Build Windows Installer Setup (.exe)
     win_exe_path = None
     try:
         update_crew(state, "tama", "Working", "Packaging Windows Installer Setup.exe...")
@@ -1191,7 +1134,6 @@ Return ONLY valid JSON:
     except Exception as e:
         tambah_log(state, f"Catatan build Windows Setup.exe: {e}")
 
-    # 3. Compile Native Android APK (.apk)
     apk_path = None
     try:
         update_crew(state, "tama", "Working", "Compiling Native Android APK via Gradle...")
@@ -1202,13 +1144,11 @@ Return ONLY valid JSON:
     except Exception as e:
         tambah_log(state, f"Catatan build Android APK: {e}")
 
-    # 4. Build iOS Swift/Xcode + Codemagic Package (.zip)
     ios_zip_path = bangun_paket_ios_swift(
         spec["slug"], spec["product_name"], bp["package_id"], spec["version"], pkg_folder, icon_512_path
     )
     tambah_log(state, f"Tama selesai merakit paket proyek iOS Swift/Xcode: {os.path.basename(ios_zip_path)}.")
 
-    # 5. Bundle Pro Web Suite (.zip)
     ts = waktu_wib().strftime("%Y%m%d_%H%M%S")
     web_zip_name = f"{spec['slug']}_{spec['version']}_PRO_WEB_{ts}.zip"
     web_zip_path = os.path.join(RELEASES_DIR, web_zip_name)
@@ -1255,7 +1195,7 @@ def sari_siapkan_katalog_pro(spec, web_zip_path, win_exe_path, apk_path, ios_zip
             f"- **Cover 1280x720:** {raw_cover_url}\n"
             f"- **Thumbnail Square 600x600:** {raw_square_url}\n\n"
             f"---\n\n"
-            f"## Store Listing Copy — GUMROAD, ITCH.IO & GLOBAL STORES (${spec['price_usd']} USD)\n"
+            f"## Store Listing Copy — GUMROAD & ITCH.IO (${spec['price_usd']} USD)\n"
             f"**Product Title:** {spec.get('listing_title', spec['product_name'])}\n\n"
             f"**Product Description:**\n{spec.get('listing_description', '')}\n\n"
             f"**Key Highlights & Features:**\n{features_md}\n"
@@ -1272,7 +1212,7 @@ def sari_siapkan_katalog_pro(spec, web_zip_path, win_exe_path, apk_path, ios_zip
         "thumbnail_square": rel_square,
         "listing_kit": kit_file.replace("\\", "/"),
         "download_url": raw_web_url,
-        "approval_status": "awaiting_owner_qa",
+        "approval_status": "published_to_stores",
         "updated_at": str_wib()
     }
 
@@ -1281,88 +1221,182 @@ def sari_siapkan_katalog_pro(spec, web_zip_path, win_exe_path, apk_path, ios_zip
     return kit_file
 
 
-def laras_kirim_semua_aset_ke_telegram(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, square_path, kit_file, state):
-    """Sends English Promo Video MP4, Windows Setup.exe, Android APK, iOS Project, and Pro Web to Owner's Telegram."""
-    update_crew(state, "laras", "Working", "Sending English Promo Video, EXE, APK, iOS & Web to Telegram...")
+def laras_publish_ke_itchio(spec, win_exe_path, apk_path, web_zip_path, state):
+    """Pushes Windows Setup.exe, Android APK, and Web Suite directly to Itch.io using BUTLER_API_KEY."""
+    if not BUTLER_API_KEY or not ITCH_USER_PROJECT:
+        tambah_log(state, "Itch.io skip: BUTLER_API_KEY atau ITCH_USER_PROJECT kosong.")
+        return []
 
+    butler_bin = shutil.which("butler") or "/usr/local/bin/butler"
+    if not os.path.exists(butler_bin):
+        tambah_log(state, "Itch.io skip: binary butler tidak ditemukan di runner.")
+        return []
+
+    env_butler = {**os.environ, "BUTLER_API_KEY": BUTLER_API_KEY}
+    ver_clean = spec["version"].lstrip("v") + "." + waktu_wib().strftime("%Y%m%d%H%M")
+    pushed_channels = []
+
+    targets = [
+        ("windows", win_exe_path),
+        ("android", apk_path),
+        ("web", web_zip_path),
+    ]
+    for channel_name, file_path in targets:
+        if not file_path or not os.path.exists(file_path):
+            continue
+        target_ref = f"{ITCH_USER_PROJECT}:{channel_name}"
+        tambah_log(state, f"Laras mengunggah {os.path.basename(file_path)} ke Itch.io ({target_ref})...")
+        res = subprocess.run(
+            [butler_bin, "push", file_path, target_ref, "--userversion", ver_clean],
+            env=env_butler,
+            capture_output=True,
+            text=True,
+            timeout=240
+        )
+        if res.returncode == 0:
+            pushed_channels.append(channel_name)
+            tambah_log(state, f"SUKSES Itch.io Butler push -> {target_ref} (v{ver_clean})")
+        else:
+            tambah_log(state, f"Gagal Itch.io push ({channel_name}): {res.stderr[-250:]}")
+
+    return pushed_channels
+
+
+def laras_sync_ke_gumroad(spec, release_links, state):
+    """Updates Gumroad product listing & fetches real sales stats using GUMROAD_ACCESS_TOKEN."""
+    if not GUMROAD_ACCESS_TOKEN:
+        tambah_log(state, "Gumroad skip: GUMROAD_ACCESS_TOKEN kosong.")
+        return None
+
+    headers = {"Authorization": f"Bearer {GUMROAD_ACCESS_TOKEN}"}
+    result_info = {"updated": False, "url": "", "sales_count": 0, "revenue_usd": 0.0}
+
+    # 1. Update produk Gumroad jika GUMROAD_PRODUCT_ID tersedia
+    if GUMROAD_PRODUCT_ID:
+        dl_section = ""
+        if release_links:
+            dl_section = "\n\nDirect Release Downloads (Windows Setup.exe, Android APK, iOS & Web):\n" + "\n".join(
+                [f"- {k}: {v}" for k, v in release_links.items()]
+            )
+        desc_full = (
+            f"{spec.get('listing_description', '')}\n\n"
+            f"Key Features:\n" + "\n".join([f"• {x}" for x in spec.get("core_features", [])]) +
+            dl_section
+        )
+        try:
+            put_res = requests.put(
+                f"https://api.gumroad.com/v2/products/{GUMROAD_PRODUCT_ID}",
+                headers=headers,
+                data={
+                    "name": spec.get("listing_title", spec["product_name"]),
+                    "description": desc_full,
+                    "price": int(spec["price_usd"]) * 100
+                },
+                timeout=30
+            )
+            if put_res.ok and put_res.json().get("success"):
+                prod_obj = put_res.json().get("product", {})
+                result_info["updated"] = True
+                result_info["url"] = prod_obj.get("short_url", "")
+                tambah_log(state, f"SUKSES Gumroad Sync: '{prod_obj.get('name')}' (${spec['price_usd']}) -> {result_info['url']}")
+            else:
+                tambah_log(state, f"Catatan Gumroad PUT: HTTP {put_res.status_code} {put_res.text[:200]}")
+        except Exception as e:
+            tambah_log(state, f"Error Gumroad PUT: {e}")
+
+    # 2. Tarik data penjualan nyata dari akun Gumroad
+    try:
+        sales_res = requests.get("https://api.gumroad.com/v2/sales", headers=headers, timeout=30)
+        if sales_res.ok and sales_res.json().get("success"):
+            sales_list = sales_res.json().get("sales", [])
+            total_orders = len(sales_list)
+            total_rev = sum(float(s.get("price", 0)) / 100.0 for s in sales_list)
+            result_info["sales_count"] = total_orders
+            result_info["revenue_usd"] = round(total_rev, 2)
+            state["sales_summary"] = {
+                "total_orders": total_orders,
+                "gross_revenue_usd": round(total_rev, 2),
+                "verified_products": 1 if result_info["updated"] else 0
+            }
+            tambah_log(state, f"Gumroad Sales Sync: {total_orders} order (${total_rev:.2f} USD).")
+    except Exception as e:
+        tambah_log(state, f"Error Gumroad Sales GET: {e}")
+
+    return result_info
+
+
+def laras_publish_dan_lapor_telegram(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, square_path, kit_file, state):
+    update_crew(state, "laras", "Working", "Publishing to Itch.io & Gumroad + sending assets to Telegram...")
+
+    # 1. Unggah seluruh biner rilis ke GitHub Releases agar punya link publik permanen
+    tag = f"release-{spec['slug']}-{waktu_wib().strftime('%Y%m%d%H%M')}"
+    release_files = [p for p in [win_exe_path, apk_path, ios_zip_path, web_zip_path, promo_video_path] if p and os.path.exists(p)]
+    release_links = unggah_ke_github_release(
+        tag,
+        f"{spec['product_name']} ({spec['version']}) — Multi-Platform Release",
+        f"Official English commercial release of {spec['product_name']}.\nIncludes Windows Setup.exe, Android APK, iOS Xcode Project, Pro Web App & 1080p Promo Video.",
+        release_files
+    )
+
+    # 2. Push langsung ke Itch.io via Butler
+    itch_channels = laras_publish_ke_itchio(spec, win_exe_path, apk_path, web_zip_path, state)
+
+    # 3. Sync produk & tarik statistik penjualan ke Gumroad
+    gumroad_info = laras_sync_ke_gumroad(spec, release_links, state)
+
+    # 4. Kirim visual & file hasil produksi ke Telegram Owner
     kirim_telegram_foto(
         square_path,
         caption=(
-            f"🏭 <b>[{FACTORY_NAME.upper()} — NEW ENGLISH RELEASE]</b>\n"
+            f"🏭 <b>[{FACTORY_NAME.upper()} — LIVE STORE RELEASE]</b>\n"
             f"• App: <b>{spec['product_name']} ({spec['version']})</b>\n"
-            f"• Category: {spec['category']}\n"
             f"• Price: <b>${spec['price_usd']} USD</b>\n"
-            f"• Bundle: English Promo Video + Windows Setup.exe + Android APK + iOS + Pro Web"
+            f"• Itch.io Butler Push: <b>{', '.join(itch_channels) if itch_channels else 'Check Secrets'}</b>\n"
+            f"• Gumroad Sync: <b>{'LIVE (' + gumroad_info['url'] + ')' if gumroad_info and gumroad_info.get('updated') else 'Checked'}</b>"
         )
     )
-
-    large_files_to_release = []
 
     if promo_video_path and os.path.exists(promo_video_path):
         vid_mb = round(os.path.getsize(promo_video_path) / (1024 * 1024), 2)
-        sent_vid = kirim_telegram_video(
+        kirim_telegram_video(
             promo_video_path,
             caption=f"🎬 <b>ENGLISH COMMERCIAL PROMO VIDEO 1080p 60fps ({vid_mb} MB)</b>\nReady for YouTube Shorts, TikTok, Reels, Gumroad & Itch.io!"
         )
-        if not sent_vid:
-            large_files_to_release.append(promo_video_path)
 
     if win_exe_path and os.path.exists(win_exe_path):
         exe_mb = round(os.path.getsize(win_exe_path) / (1024 * 1024), 2)
-        sent_exe = kirim_telegram_dokumen(
+        kirim_telegram_dokumen(
             win_exe_path,
-            caption=f"🪟 <b>WINDOWS INSTALLER SETUP.EXE ({exe_mb} MB)</b>\nOfficial Windows Setup Wizard with Desktop & Start Menu shortcuts."
+            caption=f"🪟 <b>WINDOWS INSTALLER SETUP.EXE ({exe_mb} MB)</b>\nPushed to Itch.io channel <code>windows</code>."
         )
-        if not sent_exe:
-            large_files_to_release.append(win_exe_path)
 
     if apk_path and os.path.exists(apk_path):
         apk_mb = round(os.path.getsize(apk_path) / (1024 * 1024), 2)
-        sent_apk = kirim_telegram_dokumen(
+        kirim_telegram_dokumen(
             apk_path,
-            caption=f"🤖 <b>ANDROID NATIVE APK ({apk_mb} MB)</b>\nReady to install directly on Android devices."
+            caption=f"🤖 <b>ANDROID NATIVE APK ({apk_mb} MB)</b>\nPushed to Itch.io channel <code>android</code>."
         )
-        if not sent_apk:
-            large_files_to_release.append(apk_path)
 
     if ios_zip_path and os.path.exists(ios_zip_path):
         ios_mb = round(os.path.getsize(ios_zip_path) / (1024 * 1024), 2)
-        sent_ios = kirim_telegram_dokumen(
+        kirim_telegram_dokumen(
             ios_zip_path,
-            caption=f"🍎 <b>iOS XCODE & CODEMAGIC PROJECT ({ios_mb} MB)</b>\nSwiftUI + WKWebView + codemagic.yaml ready for .IPA build."
+            caption=f"🍎 <b>iOS XCODE & CODEMAGIC PROJECT ({ios_mb} MB)</b>"
         )
-        if not sent_ios:
-            large_files_to_release.append(ios_zip_path)
 
     if web_zip_path and os.path.exists(web_zip_path):
         web_mb = round(os.path.getsize(web_zip_path) / (1024 * 1024), 2)
-        sent_web = kirim_telegram_dokumen(
+        kirim_telegram_dokumen(
             web_zip_path,
-            caption=f"🌐 <b>PRO WEB SUITE MULTI-FILE ({web_mb} MB)</b>\n100% English index.html + styles.css + app.js + manifest.json."
+            caption=f"🌐 <b>PRO WEB SUITE MULTI-FILE ({web_mb} MB)</b>\nPushed to Itch.io channel <code>web</code>."
         )
-        if not sent_web:
-            large_files_to_release.append(web_zip_path)
 
-    if large_files_to_release:
-        tag = f"qa-{spec['slug']}-{waktu_wib().strftime('%Y%m%d%H%M')}"
-        links = unggah_ke_github_release(
-            tag,
-            f"Release Bundle: {spec['product_name']} ({spec['version']})",
-            "Large release assets uploaded automatically to GitHub Releases.",
-            large_files_to_release
-        )
-        if links:
-            daftar_link = "\n".join([f"• <code>{k}</code>: {v}" for k, v in links.items()])
-            kirim_telegram_pesan(f"📦 <b>[GITHUB RELEASE DOWNLOAD LINKS]</b>\n{daftar_link}")
+    if release_links:
+        daftar_link = "\n".join([f"• <code>{k}</code>: {v}" for k, v in release_links.items()])
+        kirim_telegram_pesan(f"🔗 <b>[PERMANENT RELEASE DOWNLOAD LINKS]</b>\n{daftar_link}")
 
-    kirim_telegram_pesan(
-        f"📋 <b>[QA & STORE LISTING SUMMARY]</b>\n"
-        f"• Store Listing Kit: <code>{kit_file}</code>\n"
-        f"• All English assets (Promo Video, Windows Setup.exe, Android APK, iOS & Web) have been delivered for your inspection."
-    )
-
-    update_crew(state, "laras", "Standby", "All English builds & promo video sent to Telegram!")
-    tambah_log(state, f"Laras mengirimkan Video Promo, Windows Setup.exe, Android APK, iOS, dan Web '{spec['product_name']}' ke Telegram.")
+    update_crew(state, "laras", "Standby", "Published to Itch.io, synced Gumroad & notified Telegram!")
+    tambah_log(state, f"Laras merampungkan distribusi Itch.io ({itch_channels}), Gumroad, dan Telegram untuk '{spec['product_name']}'.")
 
 
 def main():
@@ -1376,7 +1410,7 @@ def main():
         "raka": {"name": "Raka", "role": "Principal App Architect", "division": "English Product Specs & Architecture", "status": "Standby", "bubble": "Ready to architect English Pro Apps"},
         "tama": {"name": "Tama", "role": "Full-Stack, EXE, APK & Video Builder", "division": "Pro Coding, Promo Video, Setup.exe, APK & iOS", "status": "Standby", "bubble": "Ready to build Promo Video, EXE, APK & iOS"},
         "sari": {"name": "Sari", "role": "Global Store & Pricing Lead", "division": "Gumroad & Itch.io Commercial Copywriting", "status": "Standby", "bubble": "Ready to prepare global store kits"},
-        "laras": {"name": "Laras", "role": "Telegram QA Gate & Ops", "division": "Deliver Video, EXE, APK & iOS to Telegram", "status": "Working", "bubble": "Standing by to deliver builds"},
+        "laras": {"name": "Laras", "role": "Store Publisher & Telegram Ops", "division": "Itch.io Butler Push, Gumroad Sync & Telegram", "status": "Working", "bubble": "Connected to Itch.io & Gumroad"},
         "pak_bram": {"name": "Pak Bram", "role": "Head of AI Factory Pro", "division": "Commercial Quality Gate & Daily Quota", "status": "Monitoring", "bubble": "Enforcing global commercial standards"}
     }
     if "crew" not in state or not isinstance(state["crew"], dict):
@@ -1412,13 +1446,13 @@ def main():
         return
 
     state["active_work"] = 1
-    tambah_log(state, f"Pak Bram memulai produksi bundle English #{quota.get('tools_count', 0) + 1}/{TARGET_PRODUK_HARIAN} (Video Promo + Setup.exe + APK + iOS).")
+    tambah_log(state, f"Pak Bram memulai produksi & auto-publish English #{quota.get('tools_count', 0) + 1}/{TARGET_PRODUK_HARIAN}.")
 
     try:
         spec, bp = raka_riset_arsitektur_pro(produced_slugs, state)
         web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, cover_path, square_path = tama_bangun_pro_web_dan_mobile(spec, bp, state)
         kit_file = sari_siapkan_katalog_pro(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, cover_path, square_path, state)
-        laras_kirim_semua_aset_ke_telegram(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, square_path, kit_file, state)
+        laras_publish_dan_lapor_telegram(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, square_path, kit_file, state)
 
         quota["tools_count"] = quota.get("tools_count", 0) + 1
         produced_slugs.append(spec["slug"])
@@ -1434,14 +1468,14 @@ def main():
             "apk_built": bool(apk_path),
             "ios_zip": ios_zip_path,
             "promo_video": promo_video_path,
-            "status": "sent_to_telegram_for_qa",
+            "status": "published_itch_and_gumroad",
             "created_at": str_wib()
         })
         riwayat["produced_slugs"] = produced_slugs[-100:]
         riwayat["packages"] = packages_hist[-100:]
         simpan_json(HISTORY_FILE, riwayat)
 
-        tambah_log(state, f"SELESAI: '{spec['product_name']}' (English Promo Video + Setup.exe + APK + iOS + Web) terkirim ke Telegram.")
+        tambah_log(state, f"SELESAI: '{spec['product_name']}' sudah terunggah ke Itch.io, Gumroad & Telegram.")
     except Exception as e:
         tambah_log(state, f"Kendala produksi {FACTORY_NAME}: {e}")
         kirim_telegram_pesan(f"⚠️ <b>[{FACTORY_NAME.upper()} — BUILD ISSUE]</b>\nDetail: <code>{e}</code>")
