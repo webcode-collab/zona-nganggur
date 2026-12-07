@@ -62,6 +62,29 @@
     .dot.monitoring { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
     .dot.break { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
 
+    .building-tag {
+      position: absolute; transform: translate(-50%, -50%); pointer-events: none; z-index: 4;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid #475569; color: #f8fafc;
+      padding: 3px 9px; border-radius: 8px; font-size: 10px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    }
+    .yt-mini-logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 13px; border-radius: 3px; background: #ff0000; color: #ffffff;
+      font-size: 8px; line-height: 1; font-weight: 900;
+    }
+    .fb-mini-logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 15px; height: 15px; border-radius: 4px; background: #0284c7; color: #ffffff;
+      font-size: 9px; line-height: 1; font-weight: 900;
+    }
+    .fac-mini-logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 15px; height: 15px; border-radius: 4px; background: #0d9488; color: #ffffff;
+      font-size: 9px; line-height: 1; font-weight: 900;
+    }
+
     .cam-controls {
       position: absolute; top: 12px; right: 12px; display: flex; gap: 5px; z-index: 12; flex-wrap: wrap; justify-content: flex-end;
     }
@@ -147,12 +170,18 @@
       <div id="label-laras" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot working"></span>Laras</div></div>
       <div id="label-pak_bram" class="agent-label"><div class="bubble"></div><div class="nametag"><span class="dot monitoring"></span>Pak Bram</div></div>
 
+      <div id="btag-lt4" class="building-tag"><span class="fac-mini-logo">⚙️</span>LT. 4 • AI FACTORY</div>
+      <div id="btag-lt3" class="building-tag"><span class="fb-mini-logo">▶</span>LT. 3 • FB MOTION PULSE</div>
+      <div id="btag-lt2" class="building-tag"><span class="yt-mini-logo">▶</span>LT. 2 • YAK BAYAK (YOUTUBE)</div>
+      <div id="btag-lt1" class="building-tag"><span class="yt-mini-logo">▶</span>LT. 1 • DRAMA AI (YOUTUBE)</div>
+      <div id="btag-lt0" class="building-tag">🏢 LOBI &amp; PONDASI GEDUNG</div>
+
       <div class="cam-controls">
         <button class="cam-btn" onclick="setCameraView('overview')">🎥 Utama</button>
+        <button class="cam-btn" onclick="setCameraView('building')">🏢 Gedung &amp; Divisi</button>
         <button class="cam-btn" onclick="setCameraView('desks')">💻 Meja Tim</button>
         <button class="cam-btn" onclick="setCameraView('manager')">👔 Ruang Pak Bram</button>
         <button class="cam-btn" onclick="setCameraView('qc')">📦 QC &amp; Pantry</button>
-        <button class="cam-btn" onclick="setCameraView('outdoor')">🚗 Lalu Lintas Lt.4</button>
       </div>
 
       <div class="command-box">
@@ -205,10 +234,10 @@
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0b1320);
-    scene.fog = new THREE.FogExp2(0x0b1320, 0.0085);
+    scene.fog = new THREE.FogExp2(0x0b1320, 0.0075);
 
     const camera = new THREE.PerspectiveCamera(42, Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1), 0.1, 1000);
-    camera.position.set(17.5, 14.5, 21.5);
+    camera.position.set(19.5, 11.5, 24.5);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
@@ -220,7 +249,7 @@
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.maxPolarAngle = Math.PI / 2.05;
-    controls.target.set(0.0, 1.1, 0.0);
+    controls.target.set(-1.5, -1.8, -1.0);
 
     window.addEventListener('resize', () => {
       camera.aspect = container.clientWidth / container.clientHeight;
@@ -229,11 +258,11 @@
     });
 
     function setCameraView(mode) {
-      if (mode === 'overview') { camera.position.set(17.5, 14.5, 21.5); controls.target.set(0.0, 1.1, 0.0); }
+      if (mode === 'overview') { camera.position.set(19.5, 11.5, 24.5); controls.target.set(-1.5, -1.8, -1.0); }
+      if (mode === 'building') { camera.position.set(-22.5, 2.5, 21.0); controls.target.set(-1.5, -3.4, -1.0); }
       if (mode === 'desks')    { camera.position.set(-4.5, 7.2, 10.5);  controls.target.set(-6.2, 1.1, -1.8); }
       if (mode === 'manager')  { camera.position.set(13.8, 6.8, 13.5);  controls.target.set(9.0, 1.2, 4.8); }
       if (mode === 'qc')       { camera.position.set(13.2, 6.2, 3.8);   controls.target.set(8.6, 0.8, -4.5); }
-      if (mode === 'outdoor')  { camera.position.set(-4.5, 4.2, 5.5);   controls.target.set(-20.0, -3.5, -2.0); }
     }
 
     function buatTeksturKayu() {
@@ -298,12 +327,74 @@
       return new THREE.CanvasTexture(canvas);
     }
 
+    function buatTeksturPlangGedung(titleText, subText, accentColor, logoType) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512; canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 512, 128);
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(3, 3, 506, 122);
+
+      if (logoType === 'youtube') {
+        ctx.fillStyle = '#ff0000';
+        ctx.beginPath();
+        ctx.roundRect(22, 32, 92, 64, 16);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(56, 48);
+        ctx.lineTo(84, 64);
+        ctx.lineTo(56, 80);
+        ctx.closePath();
+        ctx.fill();
+      } else if (logoType === 'fb') {
+        ctx.fillStyle = '#0284c7';
+        ctx.beginPath();
+        ctx.roundRect(26, 30, 68, 68, 14);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(50, 46);
+        ctx.lineTo(74, 64);
+        ctx.lineTo(50, 82);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#0d9488';
+        ctx.beginPath();
+        ctx.roundRect(26, 30, 68, 68, 14);
+        ctx.fill();
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(60, 64, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(60, 64, 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const textX = (logoType === 'youtube') ? 128 : 112;
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText(titleText, textX, 58);
+
+      ctx.fillStyle = accentColor;
+      ctx.font = 'bold 17px sans-serif';
+      ctx.fillText(subText, textX, 90);
+
+      return new THREE.CanvasTexture(canvas);
+    }
+
     const activeScreenTexture = buatTeksturLayarKerja();
     const boardTexture = buatTeksturPapanIde();
 
-    const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x4a3525, 0.88);
+    const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x4a3525, 0.9);
     scene.add(hemiLight);
-    const dirLight = new THREE.DirectionalLight(0xf0f9ff, 0.95);
+    const dirLight = new THREE.DirectionalLight(0xf0f9ff, 1.0);
     dirLight.position.set(12, 22, 14);
     dirLight.castShadow = true;
     scene.add(dirLight);
@@ -314,25 +405,27 @@
     managerRoomLight.position.set(9.0, 3.5, 4.8);
     scene.add(managerRoomLight);
 
-    const streetY = -7.2;
+    // Jalan & lingkungan luar di bawah (gedung menapak ke streetY)
+    const streetY = -12.8;
     const outdoorGround = new THREE.Mesh(
-      new THREE.PlaneGeometry(140, 140),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.2 })
+      new THREE.PlaneGeometry(160, 160),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.2 })
     );
     outdoorGround.rotation.x = -Math.PI / 2;
-    outdoorGround.position.set(-22, streetY, -10);
+    outdoorGround.position.set(-18, streetY, -8);
     scene.add(outdoorGround);
 
-    for (let z = -45; z <= 40; z += 4.5) {
+    for (let z = -50; z <= 45; z += 4.5) {
       const dash = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.02, 2.2), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
       dash.position.set(-20.5, streetY + 0.02, z);
       scene.add(dash);
     }
 
-    const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.16, 85), new THREE.MeshStandardMaterial({ color: 0x475569 }));
-    sidewalk.position.set(-15.2, streetY + 0.08, -6);
+    const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.16, 95), new THREE.MeshStandardMaterial({ color: 0x475569 }));
+    sidewalk.position.set(-15.2, streetY + 0.08, -4);
     scene.add(sidewalk);
 
+    // Kendaraan lalu lalang di luar gedung
     const trafficCars = [];
     const carColors = [0xef4444, 0x38bdf8, 0xf59e0b, 0x22c55e, 0xa855f7, 0xf8fafc];
     for (let i = 0; i < 8; i++) {
@@ -367,7 +460,7 @@
     }
 
     const streetLights = [];
-    for (let z = -22; z <= 16; z += 13) {
+    for (let z = -24; z <= 18; z += 14) {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 6.2), new THREE.MeshStandardMaterial({ color: 0x334155 }));
       pole.position.set(-15.6, streetY + 3.1, z); scene.add(pole);
       const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
@@ -390,17 +483,17 @@
       trees.push(treeGrp);
     }
     buatPohonLuar(-15.0, -14.0);
-    buatPohonLuar(-15.0, 4.5);
+    buatPohonLuar(-15.0, 5.5);
     buatPohonLuar(-5.0, -13.0);
     buatPohonLuar(6.0, -13.0);
 
     for (let i = 0; i < 8; i++) {
-      const h = 12.0 + (i % 3) * 4.5;
+      const h = 14.0 + (i % 3) * 4.5;
       const bldg = new THREE.Mesh(
-        new THREE.BoxGeometry(4.2, h, 4.2),
+        new THREE.BoxGeometry(4.4, h, 4.4),
         new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65 })
       );
-      const bx = (i < 4) ? -29 : (-12 + (i - 4) * 9.5);
+      const bx = (i < 4) ? -30 : (-12 + (i - 4) * 9.5);
       const bz = (i < 4) ? (-24 + i * 11) : -22;
       bldg.position.set(bx, h / 2 + streetY, bz);
       scene.add(bldg);
@@ -411,7 +504,7 @@
     const rainPositions = new Float32Array(rainCount * 3);
     for (let i = 0; i < rainCount; i++) {
       rainPositions[i * 3] = -13.5 - Math.random() * 18;
-      rainPositions[i * 3 + 1] = streetY + Math.random() * 20;
+      rainPositions[i * 3 + 1] = streetY + Math.random() * 24;
       rainPositions[i * 3 + 2] = -25 + Math.random() * 45;
     }
     rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPositions, 3));
@@ -420,14 +513,89 @@
     rainSystem.visible = false;
     scene.add(rainSystem);
 
+    // Gedung di bawah Lantai 4 (menapak penuh dari y = -0.3 sampai streetY = -12.8)
+    const towerW = 23.5;
+    const towerD = 16.0;
+    const towerCenterX = -0.8;
+    const towerCenterZ = 0.0;
+    const towerBottomY = streetY;
+    const towerTopY = -0.3;
+    const towerHeight = towerTopY - towerBottomY;
+
+    const towerShell = new THREE.Mesh(
+      new THREE.BoxGeometry(towerW, towerHeight, towerD),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.25 })
+    );
+    towerShell.position.set(towerCenterX, towerBottomY + towerHeight / 2, towerCenterZ);
+    towerShell.receiveShadow = true;
+    scene.add(towerShell);
+
+    const floorLevels = [
+      { y: -3.4,  title: 'LANTAI 3 • FB MOTION PULSE', sub: 'Divisi Reels & Video Pendek', accent: '#38bdf8', logo: 'fb' },
+      { y: -6.5,  title: 'LANTAI 2 • YAK BAYAK',        sub: 'Divisi YouTube US Channel',   accent: '#ff4d4d', logo: 'youtube' },
+      { y: -9.6,  title: 'LANTAI 1 • DRAMA AI',         sub: 'Divisi YouTube Drama Series', accent: '#ff4d4d', logo: 'youtube' },
+      { y: -12.0, title: 'LANTAI DASAR • LOBI UTAMA',   sub: 'Akses Gedung & Resepsionis',  accent: '#2dd4bf', logo: 'factory' }
+    ];
+
+    floorLevels.forEach((fl) => {
+      const band = new THREE.Mesh(
+        new THREE.BoxGeometry(towerW + 0.18, 0.24, towerD + 0.18),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.5 })
+      );
+      band.position.set(towerCenterX, fl.y + 1.55, towerCenterZ);
+      scene.add(band);
+
+      for (let x = -10.5; x <= 9.5; x += 2.5) {
+        const winFront = new THREE.Mesh(
+          new THREE.BoxGeometry(1.45, 1.1, 0.08),
+          new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x0ea5e9, emissiveIntensity: 0.25, roughness: 0.15 })
+        );
+        winFront.position.set(x, fl.y + 0.55, towerD / 2 + 0.02);
+        scene.add(winFront);
+      }
+
+      for (let z = -6.0; z <= 6.0; z += 2.5) {
+        const winLeft = new THREE.Mesh(
+          new THREE.BoxGeometry(0.08, 1.1, 1.45),
+          new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x0ea5e9, emissiveIntensity: 0.25, roughness: 0.15 })
+        );
+        winLeft.position.set(towerCenterX - towerW / 2 - 0.02, fl.y + 0.55, z);
+        scene.add(winLeft);
+      }
+
+      const signTex = buatTeksturPlangGedung(fl.title, fl.sub, fl.accent, fl.logo);
+      const signFront = new THREE.Mesh(
+        new THREE.BoxGeometry(4.8, 1.15, 0.12),
+        new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.3 })
+      );
+      signFront.position.set(-2.5, fl.y + 0.65, towerD / 2 + 0.08);
+      scene.add(signFront);
+
+      const signLeft = new THREE.Mesh(
+        new THREE.BoxGeometry(0.12, 1.15, 4.8),
+        new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.3 })
+      );
+      signLeft.position.set(towerCenterX - towerW / 2 - 0.08, fl.y + 0.65, 1.5);
+      scene.add(signLeft);
+    });
+
+    const lt4SignTex = buatTeksturPlangGedung('LANTAI 4 • AI FACTORY', 'Divisi Micro-Tool Studio', '#2dd4bf', 'factory');
+    const lt4SignFront = new THREE.Mesh(
+      new THREE.BoxGeometry(4.8, 1.1, 0.12),
+      new THREE.MeshStandardMaterial({ map: lt4SignTex, roughness: 0.3 })
+    );
+    lt4SignFront.position.set(-2.5, -0.85, towerD / 2 + 0.08);
+    scene.add(lt4SignFront);
+
+    // Interior Lantai 4 — warna cat sage-slate & lis teal
     const woodFloorMat = new THREE.MeshStandardMaterial({ map: buatTeksturKayu(), roughness: 0.45 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.55, roughness: 0.35 });
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.72 });
     const wainscotMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.6 });
     const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.22, roughness: 0.08 });
 
-    const floorMain = new THREE.Mesh(new THREE.BoxGeometry(23.5, 0.3, 16.0), woodFloorMat);
-    floorMain.position.set(-0.8, -0.15, 0); floorMain.receiveShadow = true; scene.add(floorMain);
+    const floorMain = new THREE.Mesh(new THREE.BoxGeometry(towerW, 0.3, towerD), woodFloorMat);
+    floorMain.position.set(towerCenterX, -0.15, towerCenterZ); floorMain.receiveShadow = true; scene.add(floorMain);
 
     const wallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.95, 16), wainscotMat);
     wallLeftBottom.position.set(-12.35, 0.475, 0); scene.add(wallLeftBottom);
@@ -721,6 +889,28 @@
       return id.charAt(0).toUpperCase() + id.slice(1);
     }
 
+    const buildingTags = [
+      { id: 'btag-lt4', worldPos: new THREE.Vector3(-12.6, 1.4, 2.0) },
+      { id: 'btag-lt3', worldPos: new THREE.Vector3(-12.6, -2.5, 2.0) },
+      { id: 'btag-lt2', worldPos: new THREE.Vector3(-12.6, -5.6, 2.0) },
+      { id: 'btag-lt1', worldPos: new THREE.Vector3(-12.6, -8.7, 2.0) },
+      { id: 'btag-lt0', worldPos: new THREE.Vector3(-12.6, -11.5, 2.0) }
+    ];
+
+    function updateBuildingTags() {
+      buildingTags.forEach(bt => {
+        const el = document.getElementById(bt.id);
+        if (!el) return;
+        const p = bt.worldPos.clone().project(camera);
+        if (p.z > 1) { el.style.display = 'none'; return; }
+        const x = (p.x * 0.5 + 0.5) * container.clientWidth;
+        const y = (-(p.y * 0.5) + 0.5) * container.clientHeight;
+        el.style.display = 'inline-flex';
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+      });
+    }
+
     let weatherState = { is_day: false, is_raining: false, wind_speed: 4 };
     async function syncWeather() {
       try {
@@ -740,12 +930,12 @@
         if (isDay) {
           scene.background.setHex(isRaining ? 0x475569 : 0x38bdf8);
           scene.fog.color.setHex(isRaining ? 0x475569 : 0x38bdf8);
-          hemiLight.intensity = isRaining ? 0.78 : 1.08;
+          hemiLight.intensity = isRaining ? 0.8 : 1.1;
           streetLights.forEach(sl => { sl.bulbMat.color.setHex(0x64748b); sl.ptLight.intensity = 0; });
         } else {
           scene.background.setHex(0x0b1320);
           scene.fog.color.setHex(0x0b1320);
-          hemiLight.intensity = 0.88;
+          hemiLight.intensity = 0.9;
           streetLights.forEach(sl => { sl.bulbMat.color.setHex(0xfef08a); sl.ptLight.intensity = 1.3; });
         }
         rainSystem.visible = isRaining;
@@ -769,7 +959,7 @@
         const posArr = rainGeo.attributes.position.array;
         for (let i = 0; i < rainCount; i++) {
           posArr[i * 3 + 1] -= 14.0 * dt;
-          if (posArr[i * 3 + 1] < streetY) posArr[i * 3 + 1] = streetY + 19;
+          if (posArr[i * 3 + 1] < streetY) posArr[i * 3 + 1] = streetY + 23;
         }
         rainGeo.attributes.position.needsUpdate = true;
       }
@@ -922,6 +1112,7 @@
       }
 
       mgrDoorPivot.rotation.y += ((pintuManajerHarusBuka ? (Math.PI / 2.2) : 0) - mgrDoorPivot.rotation.y) * 0.15;
+      updateBuildingTags();
     }
 
     function animate() {
