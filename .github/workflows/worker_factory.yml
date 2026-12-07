@@ -1,4 +1,4 @@
-name: AI Factory - Pro Web, Android APK & iOS Studio
+name: AI Factory Pro v2 - Web, Android APK, iOS, Windows Setup.exe & Promo Video
 
 on:
   schedule:
@@ -21,39 +21,33 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Set up Java 17 & Android SDK 34
+      - name: Set up Android SDK 34 & Build Tools
         run: |
           echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
           echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
           /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Install Python Dependencies & Butler CLI
+      - name: Install FFmpeg, NSIS (Windows Installer Builder) & Python Packages
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg nsis zip unzip
           python -m pip install --upgrade pip
-          pip install requests pillow
-          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
-          sudo unzip -q butler.zip -d /usr/local/bin/
-          sudo chmod +x /usr/local/bin/butler
-          rm -f butler.zip
-          butler -V
+          pip install requests pillow edge-tts
 
-      - name: Run AI Factory Pro Worker
+      - name: Run AI Factory Pro v2 Worker
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
-          ITCH_USER_PROJECT: ${{ secrets.ITCH_USER_PROJECT }}
-          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
-          GUMROAD_PRODUCT_ID: ${{ secrets.GUMROAD_PRODUCT_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python worker_factory.py
 
-      - name: Commit & Push Releases, Thumbnails & Status (Exclude Heavy Binaries)
+      - name: Commit & Push Releases, Promo Videos & Status (Exclude Heavy Binaries)
         run: |
           git config --local user.email "action@github.com"
-          git config --local user.name "AI Factory Bot"
+          git config --local user.name "AI Factory Pro Bot"
           git add status_factory.json riwayat_factory.json studio_factory/
           git reset -- studio_factory/apk_builds/*.apk || true
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(ai-factory): rilis pro app, kit & thumbnail" && git push)
+          git reset -- studio_factory/win_builds/*.exe || true
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(ai-factory-v2): rilis pro app, promo video, apk, ios & setup.exe" && git push)
