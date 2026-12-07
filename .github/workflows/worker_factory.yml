@@ -2,41 +2,35 @@ name: AI Factory - Micro-Tool & APK Store Studio
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
-  push:
-    paths:
-      - 'studio_factory/apk_releases/*.apk'
+    - cron: '0 2,14 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  run-ai-factory:
+  build_and_release:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Setup Python 3.11
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install Dependencies & Itch.io Butler CLI
+      - name: Install dependencies (Requests, Pillow & Butler CLI)
         run: |
-          pip install --upgrade pip
-          pip install requests
+          python -m pip install --upgrade pip
+          pip install requests pillow
           curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q butler.zip -d /usr/local/bin/
           chmod +x /usr/local/bin/butler
           butler -V
 
-      - name: Jalankan Tim AI Factory (Raka, Tama, Sari, Laras, Pak Bram)
+      - name: Run AI Factory Worker
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -47,14 +41,9 @@ jobs:
           GUMROAD_PRODUCT_ID: ${{ secrets.GUMROAD_PRODUCT_ID }}
         run: python worker_factory.py
 
-      - name: Commit & Push Status AI Factory & Listing Kits
+      - name: Commit & Push Releases, Thumbnails & Status
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
+          git config --local user.email "action@github.com"
+          git config --local user.name "AI Factory Bot"
           git add status_factory.json riwayat_factory.json studio_factory/
-          if ! git diff --staged --quiet; then
-            git commit -m "Update AI Factory micro-tool, APK release & listing kits [skip ci]"
-            git fetch origin main
-            git rebase -X theirs origin/main || (git rebase --abort && git merge -s recursive -X ours origin/main -m "Auto-merge AI Factory status [skip ci]")
-            git push origin main
-          fi
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(ai-factory): rilis produk & thumbnail otomatis" && git push)
