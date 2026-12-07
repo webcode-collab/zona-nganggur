@@ -2,7 +2,8 @@
   "produced_slugs": [
     "srt_subtitle_editor_cleaner",
     "batch_watermark_resize_studio",
-    "studio_watermark_pro_suite"
+    "studio_watermark_pro_suite",
+    "affiliate_analytics_utm_pro"
   ],
   "packages": [
     {
@@ -37,6 +38,20 @@
       "ios_zip": "studio_factory/ios_builds/studio_watermark_pro_suite_v1.0_iOS_Xcode_Project.zip",
       "status": "sent_to_telegram_for_qa",
       "created_at": "2026-12-07 13:00:21 WIB"
+    },
+    {
+      "product_name": "Affiliate Vault, UTM & QR Studio Pro",
+      "slug": "affiliate_analytics_utm_pro",
+      "version": "v1.0",
+      "price_usd": 18,
+      "price_idr": 75000,
+      "web_zip": "studio_factory/releases/affiliate_analytics_utm_pro_v1.0_PRO_WEB_20261207_161554.zip",
+      "win_exe_built": false,
+      "apk_built": false,
+      "ios_zip": "studio_factory/ios_builds/affiliate_analytics_utm_pro_v1.0_iOS_Xcode_Project.zip",
+      "promo_video": "studio_factory/promo_videos/affiliate_analytics_utm_pro_v1.0_PROMO_AD_1080p.mp4",
+      "status": "sent_to_telegram_for_qa",
+      "created_at": "2026-12-07 16:16:00 WIB"
     }
   ]
 }

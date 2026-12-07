@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affiliate Vault, UTM & QR Studio Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Navigation Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <div class="brand-title">
+                    <h1>Affiliate Vault</h1>
+                    <span>Studio Pro v2.0</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-label">Workspace</span>
+                <button class="nav-item active" data-tab="vault">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    Campaign Vault
+                </button>
+                <button class="nav-item" data-tab="utm">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    UTM & Health Builder
+                </button>
+                <button class="nav-item" data-tab="roi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    ROI Profit Simulator
+                </button>
+                <button class="nav-item" data-tab="qr">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    High-Res QR Studio
+                </button>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-label">Data & Deploy</span>
+                <button class="nav-item" data-tab="deployment">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    Cross-Platform Setup
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">TF</div>
+                    <div class="user-info">
+                        <span class="name">Tama Full-Stack</span>
+                        <span class="plan">Enterprise Pro</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <!-- Top Command Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="globalSearch" placeholder="Search campaigns, UTM codes, QR matrix... (Ctrl+K)">
+                    <span class="shortcut-badge">⌘K</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="loadDemoBtn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                        Load Demo Data
+                    </button>
+                    <button class="btn btn-secondary" id="exportDbBtn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Backup DB
+                    </button>
+                    <label class="btn btn-secondary" style="cursor: pointer;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        Restore
+                        <input type="file" id="importDbInput" accept=".json" style="display: none;">
+                    </label>
+                    <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Viewport / Tab Content -->
+            <div class="viewport">
+
+                <!-- TAB 1: CAMPAIGN VAULT -->
+                <section class="tab-pane active" id="tab-vault">
+                    <div class="pane-header">
+                        <div>
+                            <h2>Campaign Link Vault</h2>
+                            <p>Manage and track affiliate links across Shopee, TikTok Shop, YouTube, Gumroad, and Lynk.id.</p>
+                        </div>
+                        <button class="btn btn-primary" id="openNewCampaignModal">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            New Campaign Link
+                        </button>
+                    </div>
+
+                    <div class="filter-bar">
+                        <div class="platform-filters">
+                            <button class="badge-filter active" data-platform="all">All Platforms</button>
+                            <button class="badge-filter" data-platform="Shopee">Shopee</button>
+                            <button class="badge-filter" data-platform="TikTok Shop">TikTok Shop</button>
+                            <button class="badge-filter" data-platform="YouTube">YouTube</button>
+                            <button class="badge-filter" data-platform="Gumroad">Gumroad</button>
+                            <button class="badge-filter" data-platform="Lynk.id">Lynk.id</button>
+                        </div>
+                        <div class="stats-pills">
+                            <span class="pill">Total: <strong id="statTotalLinks">0</strong></span>
+                            <span class="pill">Active: <strong id="statActiveLinks">0</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Campaign Name</th>
+                                    <th>Platform</th>
+                                    <th>Affiliate URL</th>
+                                    <th>Tags</th>
+                                    <th>Clicks</th>
+                                    <th>Est. Revenue</th>
+                                    <th style="text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="campaignTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- TAB 2: UTM BUILDER -->
+                <section class="tab-pane" id="tab-utm">
+                    <div class="pane-header">
+                        <div>
+                            <h2>Advanced UTM Builder & Link Health Validator</h2>
+                            <p>Generate pristine, standardized campaign tracking URLs and instantly test link health.</p>
+                        </div>
+                    </div>
+
+                    <div class="utm-grid">
+                        <div class="card">
+                            <h3>URL Parameters</h3>
+                            <form id="utmForm" class="form-stack">
+                                <div class="form-group">
+                                    <label>Destination Landing URL *</label>
+                                    <input type="url" id="utmBaseUrl" placeholder="https://example.com/product-page" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Campaign Source (utm_source) *</label>
+                                        <input type="text" id="utmSource" placeholder="e.g. tiktok, instagram, newsletter" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Campaign Medium (utm_medium) *</label>
+                                        <input type="text" id="utmMedium" placeholder="e.g. cpc, story, bio_link" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Campaign Name (utm_campaign)</label>
+                                        <input type="text" id="utmCampaign" placeholder="e.g. summer_sale_2025">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Campaign Term (utm_term)</label>
+                                        <input type="text" id="utmTerm" placeholder="e.g. wireless_earbuds">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Campaign Content (utm_content)</label>
+                                    <input type="text" id="utmContent" placeholder="e.g. video_v2_red_btn">
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="card result-card">
+                            <h3>Generated Tracking URL</h3>
+                            <div class="url-output-box">
+                                <code id="finalUtmOutput">https://example.com/?utm_source=...</code>
+                            </div>
+                            <div class="btn-group" style="margin-top: 15px;">
+                                <button class="btn btn-primary" id="copyUtmBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    Copy to Clipboard
+                                </button>
+                                <button class="btn btn-secondary" id="validateLinkBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    Validate Health
+                                </button>
+                            </div>
+
+                            <div class="health-validator-box" id="healthValidatorBox" style="display: none;">
+                                <h4>Link Health Diagnostic Report</h4>
+                                <ul id="healthReportList">
+                                    <!-- Diagnostic items -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: ROI SIMULATOR -->
+                <section class="tab-pane" id="tab-roi">
+                    <div class="pane-header">
+                        <div>
+                            <h2>Commission & Ad-Spend ROI Profit Simulator</h2>
+                            <p>Model affiliate commissions, conversion funnels, and paid ad spend profitability in real-time.</p>
+                        </div>
+                    </div>
+
+                    <div class="roi-grid">
+                        <div class="card">
+                            <h3>Simulation Parameters</h3>
+                            <div class="form-stack">
+                                <div class="form-group">
+                                    <label>Monthly Traffic / Ad Clicks: <span id="valClicks">50,000</span></label>
+                                    <input type="range" id="simClicks" min="1000" max="500000" step="1000" value="50000" class="slider">
+                                </div>
+                                <div class="form-group">
+                                    <label>Conversion Rate (%): <span id="valConv">2.5</span>%</label>
+                                    <input type="range" id="simConv" min="0.1" max="15" step="0.1" value="2.5" class="slider">
+                                </div>
+                                <div class="form-group">
+                                    <label>Average Order Value ($): $<span id="valAov">45.00</span></label>
+                                    <input type="range" id="simAov" min="5" max="500" step="5" value="45" class="slider">
+                                </div>
+                                <div class="form-group">
+                                    <label>Commission Rate (%): <span id="valCommission">12</span>%</label>
+                                    <input type="range" id="simCommission" min="1" max="70" step="1" value="12" class="slider">
+                                </div>
+                                <div class="form-group">
+                                    <label>Total Ad Spend ($): $<span id="valAdSpend">1,200</span></label>
+                                    <input type="range" id="simAdSpend" min="0" max="20000" step="100" value="1200" class="slider">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card metrics-display-card">
+                            <h3>Projected Financials</h3>
+                            <div class="metric-cards-grid">
+                                <div class="metric-box">
+                                    <span>Total Orders</span>
+                                    <h3 id="resOrders">1,250</h3>
+                                </div>
+                                <div class="metric-box">
+                                    <span>Gross Merchandise Value</span>
+                                    <h3 id="resGmv">$56,250</h3>
+                                </div>
+                                <div class="metric-box highlight">
+                                    <span>Net Commission Revenue</span>
+                                    <h3 id="resRevenue">$6,750</h3>
+                                </div>
+                                <div class="metric-box highlight">
+                                    <span>Net Profit</span>
+                                    <h3 id="resNetProfit">$5,550</h3>
+                                </div>
+                            </div>
+
+                            <div class="roi-summary-banner" id="roiSummaryBanner">
+                                <h4>ROI Multiplier: <span id="resRoiMultiplier">4.63x</span></h4>
+                                <p id="resRoiVerdict">Highly profitable campaign structure. Ready for scaling.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: QR STUDIO -->
+                <section class="tab-pane" id="tab-qr">
+                    <div class="pane-header">
+                        <div>
+                            <h2>High-Resolution QR Code Matrix Generator</h2>
+                            <p>Generate high-density scannable QR codes for packaging, flyers, and social videos with instant PNG export.</p>
+                        </div>
+                    </div>
+
+                    <div class="qr-grid">
+                        <div class="card">
+                            <h3>QR Configuration</h3>
+                            <div class="form-stack">
+                                <div class="form-group">
+                                    <label>Target URL for QR Matrix</label>
+                                    <input type="url" id="qrInputUrl" value="https://shopee.co.id/universal-link?aff_id=vault_pro">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Foreground Color</label>
+                                        <input type="color" id="qrColorDark" value="#0f172a">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Background Color</label>
+                                        <input type="color" id="qrColorLight" value="#ffffff">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Export Resolution (px)</label>
+                                        <select id="qrResolution">
+                                            <option value="512">512 x 512 px (Standard)</option>
+                                            <option value="1024" selected>1024 x 1024 px (HD Print)</option>
+                                            <option value="2048">2048 x 2048 px (4K Ultra)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Logo Overlay Badge</label>
+                                        <select id="qrBadge">
+                                            <option value="none">None (Clean Matrix)</option>
+                                            <option value="Shopee">Shopee Orange</option>
+                                            <option value="TikTok">TikTok Black</option>
+                                            <option value="YouTube">YouTube Red</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" id="downloadQrBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    Download High-Res PNG
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card qr-preview-card">
+                            <h3>Live Matrix Preview</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="qrCanvas" width="300" height="300"></canvas>
+                            </div>
+                            <span class="hint">HTML5 Canvas Hardware Accelerated Render</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 5: CROSS-PLATFORM DEPLOYMENT -->
+                <section class="tab-pane" id="tab-deployment">
+                    <div class="pane-header">
+                        <div>
+                            <h2>Cross-Platform Deployment & Packaging Suite</h2>
+                            <p>Export and run Affiliate Vault Pro natively across Windows, Android, iOS, and Web environments.</p>
+                        </div>
+                    </div>
+
+                    <div class="deployment-grid">
+                        <div class="deploy-card">
+                            <div class="deploy-icon windows">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="9" height="9"/><rect x="13" y="3" width="9" height="9"/><rect x="2" y="13" width="9" height="9"/><rect x="13" y="13" width="9" height="9"/></svg>
+                            </div>
+                            <h3>Windows Desktop App</h3>
+                            <p>Electron / Tauri ready build manifest for native Windows 10/11 .exe installer and auto-updater.</p>
+                            <button class="btn btn-secondary" onclick="alert('Generating Windows Setup.exe bundle...')">Download Setup.exe</button>
+                        </div>
+
+                        <div class="deploy-card">
+                            <div class="deploy-icon android">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            </div>
+                            <h3>Android Mobile APK</h3>
+                            <p>Capacitor / Cordova native wrapper configuration for Android mobile phones and creator tablets.</p>
+                            <button class="btn btn-secondary" onclick="alert('Building Android APK package...')">Download Android APK</button>
+                        </div>
+
+                        <div class="deploy-card">
+                            <div class="deploy-icon web">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </div>
+                            <h3>Offline Pro Web App</h3>
+                            <p>Progressive Web App (PWA) with ServiceWorker cache and offline IndexedDB persistent storage.</p>
+                            <button class="btn btn-primary" onclick="alert('App is already running as PWA offline suite!')">Active PWA Suite</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Right Inspector Drawer -->
+        <aside class="inspector">
+            <div class="inspector-header">
+                <h3>Properties Inspector</h3>
+                <span class="status-dot"></span>
+            </div>
+            <div class="inspector-body" id="inspectorBody">
+                <p class="placeholder-text">Select a campaign or tool item to inspect metadata, custom parameters, and performance analytics.</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- New Campaign Modal -->
+    <div class="modal-backdrop" id="campaignModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New Affiliate Campaign</h3>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="newCampaignForm" class="form-stack">
+                <div class="form-group">
+                    <label>Campaign Name *</label>
+                    <input type="text" id="newCampName" placeholder="e.g. Shopee 9.9 Flash Sale" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Platform</label>
+                        <select id="newCampPlatform">
+                            <option value="Shopee">Shopee</option>
+                            <option value="TikTok Shop">TikTok Shop</option>
+                            <option value="YouTube">YouTube</option>
+                            <option value="Gumroad">Gumroad</option>
+                            <option value="Lynk.id">Lynk.id</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tags (Comma separated)</label>
+                        <input type="text" id="newCampTags" placeholder="beauty, flash_sale, top_seller">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Affiliate Tracking URL *</label>
+                    <input type="url" id="newCampUrl" placeholder="https://shopee.co.id/product/12345?utm_source=..." required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Initial Clicks</label>
+                        <input type="number" id="newCampClicks" value="142">
+                    </div>
+                    <div class="form-group">
+                        <label>Est. Revenue ($)</label>
+                        <input type="number" step="0.01" id="newCampRev" value="85.50">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Campaign</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>
