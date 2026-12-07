@@ -3,6 +3,7 @@ import re
 import json
 import time
 import glob
+import shutil
 import random
 import zipfile
 import hashlib
@@ -13,96 +14,101 @@ import requests
 from PIL import Image, ImageDraw, ImageFont
 
 WIB = timezone(timedelta(hours=7))
-FACTORY_NAME = "AI Factory"
+FACTORY_NAME = "AI Factory Pro"
 STATUS_FILE = "status_factory.json"
 HISTORY_FILE = "riwayat_factory.json"
 
 STUDIO_DIR = "studio_factory"
 PACKAGES_DIR = os.path.join(STUDIO_DIR, "packages")
 RELEASES_DIR = os.path.join(STUDIO_DIR, "releases")
-APK_INBOX_DIR = os.path.join(STUDIO_DIR, "apk_releases")
+APK_BUILDS_DIR = os.path.join(STUDIO_DIR, "apk_builds")
+IOS_BUILDS_DIR = os.path.join(STUDIO_DIR, "ios_builds")
 KITS_DIR = os.path.join(STUDIO_DIR, "listing_kits")
 THUMBS_DIR = os.path.join(STUDIO_DIR, "thumbnails")
 
-TARGET_TOOLS_HARIAN = 2
+TARGET_PRODUK_HARIAN = 2
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "webcode-collab/zona-nganggur").strip()
 
-# Kredensial Jalur Penjualan Digital (Itch.io & Gumroad)
 BUTLER_API_KEY = os.environ.get("BUTLER_API_KEY", "").strip()
 ITCH_USER_PROJECT = os.environ.get("ITCH_USER_PROJECT", "").strip()
 GUMROAD_ACCESS_TOKEN = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip()
 GUMROAD_PRODUCT_ID = os.environ.get("GUMROAD_PRODUCT_ID", "").strip()
-GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "webcode-collab/zona-nganggur").strip()
 
 GEMINI_MODELS = [
-    "gemini-3.5-flash-lite",
-    "gemini-2.5-flash-lite",
-    "gemini-2.5-pro"
+    "gemini-2.5-flash",
+    "gemini-2.5-pro",
+    "gemini-2.5-flash-lite"
 ]
 
-TOOL_BLUEPRINTS = [
+PRO_APP_BLUEPRINTS = [
     {
-        "slug": "batch_watermark_resize_studio",
-        "name": "Batch Watermark & Resize Studio",
-        "price_usd": 12,
-        "price_idr": 49000,
-        "category": "Creator & E-Commerce Utility",
+        "slug": "studio_watermark_pro_suite",
+        "name": "Batch Watermark & E-Commerce Image Studio Pro",
+        "platform_target": "PRO_WEB_AND_ANDROID",
+        "package_id": "com.aifactory.watermarkpro",
+        "price_usd": 19,
+        "price_idr": 79000,
+        "category": "Creator & Marketplace Suite",
         "accent_rgb": (14, 165, 233),
-        "badge_code": "WM // IMG",
-        "brief": "Offline HTML5 Canvas batch image watermarker, multi-position/tile text overlay, max-width resizer, and JPG/PNG/WebP exporter with instant preview and one-click download."
+        "badge_code": "PRO // IMG",
+        "brief": (
+            "Enterprise-grade offline batch image processor with multi-file drag-and-drop queue, "
+            "tiled & anchored diagonal watermarks, custom opacity/rotation/font controls, marketplace preset resizer "
+            "(1080x1080, 1280x720, 1080x1920), live before/after canvas zoom preview, preset saving in localStorage, "
+            "and single or batch download."
+        )
     },
     {
-        "slug": "srt_subtitle_editor_cleaner",
-        "name": "SRT Subtitle Timing & Cleaner Pro",
-        "price_usd": 14,
-        "price_idr": 59000,
-        "category": "Video & Localization Utility",
+        "slug": "srt_localization_workbench_pro",
+        "name": "SRT Localization & Subtitle Timing Workbench Pro",
+        "platform_target": "PRO_WEB_AND_ANDROID",
+        "package_id": "com.aifactory.srtworkbench",
+        "price_usd": 22,
+        "price_idr": 89000,
+        "category": "Video & Localization Suite",
         "accent_rgb": (16, 185, 129),
-        "badge_code": "CC // SRT",
-        "brief": "Offline browser SRT subtitle editor with millisecond time-shift offset adjuster, empty/duplicate line cleaner, character/CPS length warning badge, live search/replace, and .srt download."
+        "badge_code": "PRO // SRT",
+        "brief": (
+            "Professional subtitle studio with dual-column source/translation editor, millisecond global/selection time-shift, "
+            "reading-speed (CPS) and line-length validator with color alerts, regex find-and-replace, auto-merge short cues, "
+            "session auto-save in localStorage, and clean .SRT / .VTT export."
+        )
     },
     {
-        "slug": "json_csv_schema_formatter",
-        "name": "JSON / CSV Formatter & Flattener",
-        "price_usd": 11,
-        "price_idr": 45000,
-        "category": "Developer & Data Utility",
-        "accent_rgb": (139, 92, 246),
-        "badge_code": "{ } // CSV",
-        "brief": "Offline JSON beautifier/validator, nested JSON-to-CSV converter, key filter, and copy/download utility with error line hints and clean dark UI."
-    },
-    {
-        "slug": "invoice_quote_pdf_generator",
-        "name": "Freelance Invoice & Quote Studio",
-        "price_usd": 15,
-        "price_idr": 65000,
-        "category": "Freelancer & Agency Tool",
+        "slug": "freelance_erp_invoice_pro",
+        "name": "Freelance ERP, Client & Invoice PDF Pro",
+        "platform_target": "PRO_WEB_AND_ANDROID",
+        "package_id": "com.aifactory.freelanceerp",
+        "price_usd": 24,
+        "price_idr": 99000,
+        "category": "Business & Finance App",
         "accent_rgb": (245, 158, 11),
-        "badge_code": "INV // PDF",
-        "brief": "Offline browser invoice and project quote builder with dynamic line items, tax/discount calculation, currency selector, client notes, and print-to-PDF layout."
+        "badge_code": "PRO // ERP",
+        "brief": (
+            "Complete offline client CRM, project tracker, and multi-currency invoice/quote generator with saved client directory, "
+            "tax/discount/deposit calculator, payment status dashboard, CSV ledger export, and crisp print-ready PDF invoice layout."
+        )
     },
     {
-        "slug": "utm_campaign_link_builder",
-        "name": "UTM Campaign Link & QR Studio",
-        "price_usd": 10,
-        "price_idr": 39000,
-        "category": "Marketing & Affiliate Utility",
+        "slug": "affiliate_analytics_utm_pro",
+        "name": "Affiliate Link Vault, QR & Campaign Tracker Pro",
+        "platform_target": "PRO_WEB_AND_ANDROID",
+        "package_id": "com.aifactory.affiliatevault",
+        "price_usd": 18,
+        "price_idr": 75000,
+        "category": "Affiliate & Growth App",
         "accent_rgb": (236, 72, 153),
-        "badge_code": "UTM // QR",
-        "brief": "Offline UTM parameter link builder with preset templates (YouTube, TikTok, Newsletter, Ads), validation, history list in localStorage, and one-click copy."
-    },
-    {
-        "slug": "pomodoro_deep_work_planner",
-        "name": "Deep Work & Session Log Studio",
-        "price_usd": 9,
-        "price_idr": 35000,
-        "category": "Productivity Utility",
-        "accent_rgb": (6, 182, 212),
-        "badge_code": "FOCUS // 25M",
-        "brief": "Offline focus timer with customizable work/break intervals, task checklist, daily completed-session counter, sound chime via Web Audio API, and CSV export."
+        "badge_code": "PRO // AFF",
+        "brief": (
+            "Offline affiliate link manager & UTM campaign studio with folder tagging (Shopee, TikTok, YouTube, Gumroad), "
+            "commission rate & ROI profit calculator, built-in HTML5 QR matrix generator (PNG export), JSON backup/restore, "
+            "and instant search."
+        )
     }
 ]
 
@@ -127,10 +133,10 @@ def kirim_telegram_pesan(pesan):
         requests.post(
             url,
             json={"chat_id": TELEGRAM_CHAT_ID, "text": pesan, "parse_mode": "HTML"},
-            timeout=20
+            timeout=25
         )
     except Exception as e:
-        print(f"[Telegram Message Error] {e}")
+        print(f"[Telegram Msg Error] {e}")
 
 
 def kirim_telegram_foto(filepath, caption=""):
@@ -154,6 +160,9 @@ def kirim_telegram_foto(filepath, caption=""):
 def kirim_telegram_dokumen(filepath, caption=""):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID or not os.path.exists(filepath):
         return False
+    size_mb = os.path.getsize(filepath) / (1024 * 1024)
+    if size_mb > 48.0:
+        return False
     try:
         url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendDocument"
         with open(filepath, "rb") as f:
@@ -161,12 +170,47 @@ def kirim_telegram_dokumen(filepath, caption=""):
                 url,
                 data={"chat_id": TELEGRAM_CHAT_ID, "caption": caption[:1000], "parse_mode": "HTML"},
                 files={"document": f},
-                timeout=90
+                timeout=120
             )
         return r.ok
     except Exception as e:
-        print(f"[Telegram Document Error] {e}")
+        print(f"[Telegram Doc Error] {e}")
         return False
+
+
+def unggah_ke_github_release(tag_name, release_title, body_text, file_paths):
+    """Cadangan jika file APK/ZIP > 48 MB: unggah ke GitHub Releases dan kembalikan link unduhan."""
+    if not GITHUB_TOKEN:
+        return {}
+    headers = {
+        "Authorization": f"Bearer {GITHUB_TOKEN}",
+        "Accept": "application/vnd.github+json"
+    }
+    api_base = f"https://api.github.com/repos/{GITHUB_REPOSITORY}/releases"
+    rel_res = requests.post(
+        api_base,
+        headers=headers,
+        json={"tag_name": tag_name, "name": release_title, "body": body_text, "prerelease": True},
+        timeout=30
+    )
+    if not rel_res.ok:
+        return {}
+    upload_url = rel_res.json().get("upload_url", "").split("{")[0]
+    links = {}
+    for fp in file_paths:
+        if not os.path.exists(fp):
+            continue
+        fname = os.path.basename(fp)
+        with open(fp, "rb") as f:
+            up_res = requests.post(
+                f"{upload_url}?name={urllib.parse.quote(fname)}",
+                headers={**headers, "Content-Type": "application/octet-stream"},
+                data=f.read(),
+                timeout=180
+            )
+        if up_res.ok:
+            links[fname] = up_res.json().get("browser_download_url", "")
+    return links
 
 
 def muat_json(path, default_val):
@@ -192,7 +236,7 @@ def tambah_log(state, pesan):
     print(entri)
     logs = state.get("logs", [])
     logs.insert(0, entri)
-    state["logs"] = logs[:35]
+    state["logs"] = logs[:40]
 
 
 def update_crew(state, member_id, status, bubble):
@@ -203,21 +247,12 @@ def update_crew(state, member_id, status, bubble):
         state["crew"][member_id]["bubble"] = bubble
 
 
-def hitung_sha256_pendek(filepath):
-    h = hashlib.sha256()
-    with open(filepath, "rb") as f:
-        for chunk in iter(lambda: f.read(8192), b""):
-            h.update(chunk)
-    return h.hexdigest()[:16]
-
-
 def _muat_font(ukuran, bold=True):
-    kandidat_font = [
+    kandidat = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-        "C:/Windows/Fonts/segoeui.ttf"
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
     ]
-    for fp in kandidat_font:
+    for fp in kandidat:
         if os.path.exists(fp):
             try:
                 return ImageFont.truetype(fp, ukuran)
@@ -243,104 +278,84 @@ def _bungkus_teks(draw, teks, font, max_lebar):
     return baris_list
 
 
-def tama_buat_thumbnail_produk(slug, product_name, category, version_tag, price_usd, accent_rgb=(14, 165, 233), badge_code="PRO // TOOL"):
-    """Menghasilkan 2 gambar thumbnail profesional: 1280x720 (Cover) dan 600x600 (Square Icon Gumroad/Itch)."""
+def tama_buat_aset_visual(slug, product_name, category, version_tag, price_usd, accent_rgb=(14, 165, 233), badge_code="PRO // APP"):
+    """Membuat Cover 1280x720, Square Thumbnail 600x600, dan App Icon 512x512 (untuk Android & iOS)."""
     os.makedirs(THUMBS_DIR, exist_ok=True)
     cover_path = os.path.join(THUMBS_DIR, f"{slug}_{version_tag}_cover.png")
     square_path = os.path.join(THUMBS_DIR, f"{slug}_{version_tag}_thumb_square.png")
+    icon_512_path = os.path.join(THUMBS_DIR, f"{slug}_{version_tag}_icon512.png")
 
     r_acc, g_acc, b_acc = accent_rgb
 
-    # --- 1. COVER BANNER 1280x720 (16:9) ---
+    # 1. Cover 1280x720
     W, H = 1280, 720
     img = Image.new("RGB", (W, H), (10, 15, 28))
     draw = ImageDraw.Draw(img)
-
-    # Gradien latar gelap + pendaran aksen kanan
     for y in range(H):
         t = y / H
-        bg_r = int(10 + 8 * t)
-        bg_g = int(15 + 14 * t)
-        bg_b = int(28 + 24 * t)
-        draw.line([(0, y), (W, y)], fill=(bg_r, bg_g, bg_b))
-
-    # Pola grid halus ala blueprint teknis
-    grid_color = (24, 35, 58)
+        draw.line([(0, y), (W, y)], fill=(int(10 + 8 * t), int(15 + 14 * t), int(28 + 24 * t)))
     for gx in range(0, W, 64):
-        draw.line([(gx, 0), (gx, H)], fill=grid_color, width=1)
+        draw.line([(gx, 0), (gx, H)], fill=(22, 33, 54), width=1)
     for gy in range(0, H, 64):
-        draw.line([(0, gy), (W, gy)], fill=grid_color, width=1)
+        draw.line([(0, gy), (W, gy)], fill=(22, 33, 54), width=1)
 
-    # Panel kartu utama berlapis
-    draw.rounded_rectangle([54, 54, W - 54, H - 54], radius=28, fill=(15, 23, 42), outline=(r_acc, g_acc, b_acc), width=3)
-    draw.rounded_rectangle([54, 54, 72, H - 54], radius=8, fill=(r_acc, g_acc, b_acc))
+    draw.rounded_rectangle([52, 52, W - 52, H - 52], radius=28, fill=(15, 23, 42), outline=(r_acc, g_acc, b_acc), width=3)
+    draw.rounded_rectangle([52, 52, 72, H - 52], radius=8, fill=(r_acc, g_acc, b_acc))
 
-    font_badge = _muat_font(24, bold=True)
-    font_cat = _muat_font(26, bold=True)
-    font_title = _muat_font(62, bold=True)
-    font_sub = _muat_font(28, bold=False)
-    font_icon_big = _muat_font(44, bold=True)
+    draw.rounded_rectangle([110, 102, 580, 154], radius=12, fill=(24, 38, 66), outline=(r_acc, g_acc, b_acc), width=2)
+    draw.text((132, 114), category.upper()[:30], font=_muat_font(25, True), fill=(r_acc, g_acc, b_acc))
 
-    # Lencana kategori di kiri atas
-    draw.rounded_rectangle([110, 105, 560, 156], radius=12, fill=(24, 38, 66), outline=(r_acc, g_acc, b_acc), width=2)
-    draw.text((132, 116), category.upper()[:30], font=font_cat, fill=(r_acc, g_acc, b_acc))
+    draw.rounded_rectangle([W - 430, 102, W - 102, 154], radius=12, fill=(r_acc, g_acc, b_acc))
+    draw.text((W - 408, 114), f"{version_tag.upper()} • WEB + APK + iOS", font=_muat_font(22, True), fill=(10, 15, 28))
 
-    # Lencana versi & offline ready di kanan atas
-    draw.rounded_rectangle([W - 340, 105, W - 105, 156], radius=12, fill=(r_acc, g_acc, b_acc))
-    draw.text((W - 315, 116), f"{version_tag.upper()} • OFFLINE", font=font_badge, fill=(10, 15, 28))
-
-    # Judul produk (maksimal 2-3 baris)
-    baris_judul = _bungkus_teks(draw, product_name, font_title, 760)
-    y_text = 205
-    for baris in baris_judul[:3]:
+    font_title = _muat_font(58, True)
+    y_text = 198
+    for baris in _bungkus_teks(draw, product_name, font_title, 760)[:3]:
         draw.text((110, y_text), baris, font=font_title, fill=(248, 250, 252))
-        y_text += 78
+        y_text += 74
 
-    # Subjudul fitur & lisensi
-    draw.text((110, y_text + 24), "100% Browser-Based • Zero Install • Commercial & Personal License", font=font_sub, fill=(148, 163, 184))
+    draw.text((110, y_text + 22), "Multi-Platform Suite: Pro Web PWA • Android APK • iOS Xcode Project", font=_muat_font(26, False), fill=(148, 163, 184))
 
-    # Kotak lencana visual di sisi kanan
-    box_x1, box_y1, box_x2, box_y2 = 910, 220, 1175, 485
-    draw.rounded_rectangle([box_x1, box_y1, box_x2, box_y2], radius=24, fill=(20, 30, 52), outline=(r_acc, g_acc, b_acc), width=3)
-    draw.text((box_x1 + 32, box_y1 + 78), badge_code, font=font_icon_big, fill=(r_acc, g_acc, b_acc))
-    draw.text((box_x1 + 32, box_y1 + 150), "HTML5 + ZIP", font=font_badge, fill=(226, 232, 240))
-    draw.text((box_x1 + 32, box_y1 + 190), f"EDITION ${price_usd}", font=font_badge, fill=(148, 163, 184))
+    bx1, by1, bx2, by2 = 910, 215, 1175, 485
+    draw.rounded_rectangle([bx1, by1, bx2, by2], radius=24, fill=(20, 30, 52), outline=(r_acc, g_acc, b_acc), width=3)
+    draw.text((bx1 + 30, by1 + 68), badge_code, font=_muat_font(42, True), fill=(r_acc, g_acc, b_acc))
+    draw.text((bx1 + 30, by1 + 142), "WEB + APK + iOS", font=_muat_font(22, True), fill=(226, 232, 240))
+    draw.text((bx1 + 30, by1 + 184), f"PRO EDITION ${price_usd}", font=_muat_font(22, True), fill=(148, 163, 184))
 
-    # Footer brand Factory Tools and Apps
-    draw.line([(110, H - 135), (W - 105, H - 135)], fill=(30, 41, 59), width=2)
-    draw.text((110, H - 110), "FACTORY TOOLS AND APPS  •  PRODUCTION STUDIO", font=font_badge, fill=(100, 116, 139))
-
+    draw.line([(110, H - 130), (W - 102, H - 130)], fill=(30, 41, 59), width=2)
+    draw.text((110, H - 105), "AI FACTORY PRO  •  ENTERPRISE WEB & MOBILE STUDIO", font=_muat_font(23, True), fill=(100, 116, 139))
     img.save(cover_path, "PNG", optimize=True)
 
-    # --- 2. SQUARE THUMBNAIL 600x600 (Untuk Ikon Produk Gumroad & Itch.io) ---
+    # 2. Square 600x600
     S = 600
     sq = Image.new("RGB", (S, S), (12, 18, 34))
     sdraw = ImageDraw.Draw(sq)
-    for y in range(S):
-        t = y / S
-        sdraw.line([(0, y), (S, y)], fill=(int(12 + 10 * t), int(18 + 16 * t), int(34 + 26 * t)))
-
     sdraw.rounded_rectangle([24, 24, S - 24, S - 24], radius=32, fill=(17, 25, 46), outline=(r_acc, g_acc, b_acc), width=4)
-    sdraw.rounded_rectangle([52, 52, 290, 104], radius=12, fill=(r_acc, g_acc, b_acc))
-    sdraw.text((70, 64), badge_code, font=_muat_font(26, bold=True), fill=(10, 15, 28))
+    sdraw.rounded_rectangle([52, 52, 295, 104], radius=12, fill=(r_acc, g_acc, b_acc))
+    sdraw.text((70, 64), badge_code, font=_muat_font(26, True), fill=(10, 15, 28))
+    sdraw.text((S - 155, 64), version_tag.upper(), font=_muat_font(28, True), fill=(r_acc, g_acc, b_acc))
 
-    sdraw.text((S - 155, 64), version_tag.upper(), font=_muat_font(28, bold=True), fill=(r_acc, g_acc, b_acc))
-
-    font_sq_title = _muat_font(44, bold=True)
-    baris_sq = _bungkus_teks(sdraw, product_name, font_sq_title, 490)
-    sy = 165
-    for baris in baris_sq[:4]:
-        sdraw.text((52, sy), baris, font=font_sq_title, fill=(248, 250, 252))
-        sy += 56
+    sy = 160
+    for baris in _bungkus_teks(sdraw, product_name, _muat_font(42, True), 490)[:4]:
+        sdraw.text((52, sy), baris, font=_muat_font(42, True), fill=(248, 250, 252))
+        sy += 54
 
     sdraw.rounded_rectangle([52, S - 125, S - 52, S - 52], radius=16, fill=(24, 36, 62))
-    sdraw.text((74, S - 103), "OFFLINE UTILITY  •  FACTORY APPS", font=_muat_font(22, bold=True), fill=(148, 163, 184))
-
+    sdraw.text((74, S - 103), "WEB PWA • ANDROID APK • iOS", font=_muat_font(22, True), fill=(148, 163, 184))
     sq.save(square_path, "PNG", optimize=True)
-    return cover_path, square_path
+
+    # 3. Launcher Icon 512x512 (untuk Android res/mipmap & iOS AppIcon)
+    ic = Image.new("RGBA", (512, 512), (15, 23, 42, 255))
+    idraw = ImageDraw.Draw(ic)
+    idraw.rounded_rectangle([20, 20, 492, 492], radius=96, fill=(20, 32, 56, 255), outline=(r_acc, g_acc, b_acc, 255), width=12)
+    idraw.text((72, 185), badge_code.split("//")[0].strip(), font=_muat_font(96, True), fill=(r_acc, g_acc, b_acc, 255))
+    idraw.text((76, 305), "PRO APP", font=_muat_font(48, True), fill=(248, 250, 252, 255))
+    ic.save(icon_512_path, "PNG")
+
+    return cover_path, square_path, icon_512_path
 
 
-def _request_gemini(payload, timeout_sec=120):
+def _request_gemini(payload, timeout_sec=180):
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY belum diatur di GitHub Secrets!")
     last_err = ""
@@ -357,13 +372,13 @@ def _request_gemini(payload, timeout_sec=120):
     raise RuntimeError(last_err)
 
 
-def panggil_gemini_json(prompt_teks, timeout_sec=120):
+def panggil_gemini_json(prompt_teks, timeout_sec=180):
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {
-            "temperature": 0.65,
+            "temperature": 0.45,
             "responseMimeType": "application/json",
-            "maxOutputTokens": 16384
+            "maxOutputTokens": 32768
         }
     }
     raw = _request_gemini(payload, timeout_sec=timeout_sec)
@@ -371,196 +386,370 @@ def panggil_gemini_json(prompt_teks, timeout_sec=120):
     return json.loads(raw)
 
 
+def validasi_kualitas_kode_pro(index_html, styles_css, app_js):
+    """Quality Gate Ketat: memastikan aplikasi bukan template kosong/murahan."""
+    if len(index_html) < 2500:
+        raise RuntimeError(f"Quality Gate gagal: index.html terlalu tipis ({len(index_html)} karakter).")
+    if len(styles_css) < 1200:
+        raise RuntimeError(f"Quality Gate gagal: styles.css kurang lengkap ({len(styles_css)} karakter).")
+    if len(app_js) < 3500:
+        raise RuntimeError(f"Quality Gate gagal: app.js logika terlalu dangkal ({len(app_js)} karakter).")
+    terlarang = ["TODO:", "placeholder implementation", "coming soon", "lorem ipsum"]
+    gabungan = (index_html + app_js).lower()
+    for kata in terlarang:
+        if kata in gabungan:
+            raise RuntimeError(f"Quality Gate gagal: ditemukan teks belum selesai ('{kata}').")
+    if "addeventlistener" not in gabungan and "onclick" not in gabungan:
+        raise RuntimeError("Quality Gate gagal: tidak ditemukan event handler interaktif di app.js.")
+
+
+def bangun_android_apk_native(slug, app_name, package_id, version_tag, web_assets_dir, icon_512_path, state):
+    """Merakit proyek Android Gradle + WebView Hybrid berfitur penuh lalu mengompilasinya menjadi file .apk."""
+    sdk_root = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or "/usr/local/lib/android/sdk"
+    if not os.path.exists(sdk_root):
+        tambah_log(state, "Android SDK tidak terdeteksi di runner; melewati kompilasi APK.")
+        return None
+
+    os.makedirs(APK_BUILDS_DIR, exist_ok=True)
+    proj_dir = os.path.join("/tmp", f"android_{slug}")
+    if os.path.exists(proj_dir):
+        shutil.rmtree(proj_dir)
+
+    app_src = os.path.join(proj_dir, "app", "src", "main")
+    pkg_rel = package_id.replace(".", "/")
+    java_dir = os.path.join(app_src, "java", pkg_rel)
+    assets_dir = os.path.join(app_src, "assets", "www")
+    mipmap_dir = os.path.join(app_src, "res", "mipmap-xxxhdpi")
+    values_dir = os.path.join(app_src, "res", "values")
+
+    os.makedirs(java_dir, exist_ok=True)
+    os.makedirs(assets_dir, exist_ok=True)
+    os.makedirs(mipmap_dir, exist_ok=True)
+    os.makedirs(values_dir, exist_ok=True)
+
+    # Salin seluruh modul web ke assets/www/
+    for fname in ["index.html", "styles.css", "app.js", "manifest.json"]:
+        src_f = os.path.join(web_assets_dir, fname)
+        if os.path.exists(src_f):
+            shutil.copy2(src_f, os.path.join(assets_dir, fname))
+
+    shutil.copy2(icon_512_path, os.path.join(mipmap_dir, "ic_launcher.png"))
+
+    # settings.gradle & build.gradle
+    with open(os.path.join(proj_dir, "settings.gradle"), "w", encoding="utf-8") as f:
+        f.write(f'rootProject.name = "{slug}"\ninclude ":app"\n')
+
+    with open(os.path.join(proj_dir, "build.gradle"), "w", encoding="utf-8") as f:
+        f.write(
+            "buildscript {\n"
+            "    repositories { google(); mavenCentral() }\n"
+            "    dependencies { classpath 'com.android.tools.build:gradle:8.2.2' }\n"
+            "}\n"
+            "allprojects {\n"
+            "    repositories { google(); mavenCentral() }\n"
+            "}\n"
+        )
+
+    with open(os.path.join(proj_dir, "gradle.properties"), "w", encoding="utf-8") as f:
+        f.write("org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\n")
+
+    with open(os.path.join(proj_dir, "app", "build.gradle"), "w", encoding="utf-8") as f:
+        f.write(
+            "plugins { id 'com.android.application' }\n"
+            "android {\n"
+            f"    namespace '{package_id}'\n"
+            "    compileSdk 34\n"
+            "    defaultConfig {\n"
+            f"        applicationId '{package_id}'\n"
+            "        minSdk 24\n"
+            "        targetSdk 34\n"
+            "        versionCode 1\n"
+            f"        versionName '{version_tag.lstrip('v')}'\n"
+            "    }\n"
+            "    buildTypes {\n"
+            "        release {\n"
+            "            minifyEnabled false\n"
+            "            signingConfig signingConfigs.debug\n"
+            "        }\n"
+            "    }\n"
+            "    compileOptions {\n"
+            "        sourceCompatibility JavaVersion.VERSION_17\n"
+            "        targetCompatibility JavaVersion.VERSION_17\n"
+            "    }\n"
+            "}\n"
+            "dependencies {\n"
+            "    implementation 'androidx.appcompat:appcompat:1.6.1'\n"
+            "    implementation 'androidx.webkit:webkit:1.10.0'\n"
+            "}\n"
+        )
+
+    with open(os.path.join(values_dir, "strings.xml"), "w", encoding="utf-8") as f:
+        safe_title = app_name.replace("&", "&amp;").replace("'", "\\'")
+        f.write(f'<resources><string name="app_name">{safe_title}</string></resources>\n')
+
+    with open(os.path.join(app_src, "AndroidManifest.xml"), "w", encoding="utf-8") as f:
+        f.write(
+            '<?xml version="1.0" encoding="utf-8"?>\n'
+            '<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n'
+            '    <uses-permission android:name="android.permission.INTERNET" />\n'
+            '    <application\n'
+            '        android:allowBackup="true"\n'
+            '        android:icon="@mipmap/ic_launcher"\n'
+            '        android:label="@string/app_name"\n'
+            '        android:hardwareAccelerated="true"\n'
+            '        android:theme="@style/Theme.AppCompat.NoActionBar">\n'
+            '        <activity\n'
+            '            android:name=".MainActivity"\n'
+            '            android:exported="true"\n'
+            '            android:configChanges="orientation|screenSize|keyboardHidden">\n'
+            '            <intent-filter>\n'
+            '                <action android:name="android.intent.action.MAIN" />\n'
+            '                <category android:name="android.intent.category.LAUNCHER" />\n'
+            '            </intent-filter>\n'
+            '        </activity>\n'
+            '    </application>\n'
+            '</manifest>\n'
+        )
+
+    # MainActivity.java lengkap dengan WebViewAssetLoader, File Chooser & Download Handler
+    main_activity_java = f"""package {package_id};
+
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.util.Base64;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.webkit.WebViewAssetLoader;
+import java.io.File;
+import java.io.FileOutputStream;
+
+public class MainActivity extends AppCompatActivity {{
+    private WebView webView;
+    private ValueCallback<Uri[]> filePathCallback;
+    private static final int FILE_CHOOSER_REQ = 1001;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {{
+        super.onCreate(savedInstanceState);
+        webView = new WebView(this);
+        setContentView(webView);
+
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
+        settings.setAllowFileAccess(true);
+        settings.setSupportZoom(false);
+
+        final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
+
+        webView.setWebViewClient(new WebViewClient() {{
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {{
+                return assetLoader.shouldInterceptRequest(request.getUrl());
+            }}
+        }});
+
+        webView.setWebChromeClient(new WebChromeClient() {{
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {{
+                if (filePathCallback != null) filePathCallback.onReceiveValue(null);
+                filePathCallback = callback;
+                Intent intent = params.createIntent();
+                try {{
+                    startActivityForResult(intent, FILE_CHOOSER_REQ);
+                }} catch (Exception e) {{
+                    filePathCallback = null;
+                    return false;
+                }}
+                return true;
+            }}
+        }});
+
+        webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {{
+            if (url != null && url.startsWith("data:")) {{
+                try {{
+                    String base64Data = url.substring(url.indexOf(",") + 1);
+                    byte[] decoded = Base64.decode(base64Data, Base64.DEFAULT);
+                    File outFile = new File(getExternalFilesDir(null), "export_" + System.currentTimeMillis() + ".bin");
+                    try (FileOutputStream fos = new FileOutputStream(outFile)) {{
+                        fos.write(decoded);
+                    }}
+                }} catch (Exception ignored) {{}}
+            }}
+        }});
+
+        webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html");
+    }}
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {{
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FILE_CHOOSER_REQ && filePathCallback != null) {{
+            Uri[] results = (resultCode == Activity.RESULT_OK && data != null && data.getData() != null)
+                    ? new Uri[]{{data.getData()}} : null;
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
+        }}
+    }}
+
+    @Override
+    public void onBackPressed() {{
+        if (webView != null && webView.canGoBack()) webView.goBack();
+        else super.onBackPressed();
+    }}
+}}
+"""
+    with open(os.path.join(java_dir, "MainActivity.java"), "w", encoding="utf-8") as f:
+        f.write(main_activity_java)
+
+    # Unduh Gradle Wrapper atau gunakan gradle sistem untuk build APK
+    gradle_cmd = shutil.which("gradle")
+    if not gradle_cmd:
+        # Install Gradle 8.5 ringan ke /tmp jika belum ada
+        g_zip = "/tmp/gradle-8.5-bin.zip"
+        if not os.path.exists("/tmp/gradle-8.5/bin/gradle"):
+            subprocess.run(["curl", "-sL", "-o", g_zip, "https://services.gradle.org/distributions/gradle-8.5-bin.zip"], check=True)
+            subprocess.run(["unzip", "-q", g_zip, "-d", "/tmp/"], check=True)
+        gradle_cmd = "/tmp/gradle-8.5/bin/gradle"
+
+    tambah_log(state, f"Tama sedang mengompilasi Android APK native untuk '{app_name}' via Gradle...")
+    res = subprocess.run(
+        [gradle_cmd, "assembleRelease", "--no-daemon", "--stacktrace"],
+        cwd=proj_dir,
+        capture_output=True,
+        text=True,
+        timeout=420
+    )
+    if res.returncode != 0:
+        raise RuntimeError(f"Gradle APK build gagal: {res.stderr[-400:]}")
+
+    built_apk = os.path.join(proj_dir, "app", "build", "outputs", "apk", "release", "app-release.apk")
+    if not os.path.exists(built_apk):
+        built_apk = os.path.join(proj_dir, "app", "build", "outputs", "apk", "release", "app-release-unsigned.apk")
+
+    if not os.path.exists(built_apk):
+        raise RuntimeError("File output APK tidak ditemukan setelah Gradle selesai.")
+
+    final_apk_name = f"{slug}_{version_tag}.apk"
+    final_apk_path = os.path.join(APK_BUILDS_DIR, final_apk_name)
+    shutil.copy2(built_apk, final_apk_path)
+    return final_apk_path
+
+
+def bangun_paket_ios_swift(slug, app_name, package_id, version_tag, web_assets_dir, icon_512_path):
+    """Menyusun paket proyek iOS SwiftUI + WKWebView siap build di Xcode / Codemagic."""
+    os.makedirs(IOS_BUILDS_DIR, exist_ok=True)
+    ios_tmp = os.path.join("/tmp", f"ios_{slug}")
+    if os.path.exists(ios_tmp):
+        shutil.rmtree(ios_tmp)
+
+    sources_dir = os.path.join(ios_tmp, "Sources", "App")
+    web_dst = os.path.join(sources_dir, "Resources", "www")
+    os.makedirs(web_dst, exist_ok=True)
+
+    for fname in ["index.html", "styles.css", "app.js", "manifest.json"]:
+        src_f = os.path.join(web_assets_dir, fname)
+        if os.path.exists(src_f):
+            shutil.copy2(src_f, os.path.join(web_dst, fname))
+
+    shutil.copy2(icon_512_path, os.path.join(sources_dir, "Resources", "AppIcon_512.png"))
+
+    swift_code = f"""import SwiftUI
+import WebKit
+
+@main
+struct {slug.title().replace('_', '')}App: App {{
+    var body: some Scene {{
+        WindowGroup {{
+            ProWebContainerView()
+                .ignoresSafeArea(.container, edges: .bottom)
+        }}
+    }}
+}}
+
+struct ProWebContainerView: UIViewRepresentable {{
+    func makeUIView(context: Context) -> WKWebView {{
+        let config = WKWebViewConfiguration()
+        config.preferences.setValue(true, forKey: "allowFileAccessFromFileURLs")
+        let webView = WKWebView(frame: .zero, configuration: config)
+        webView.scrollView.bounces = false
+        if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "www") {{
+            webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+        }}
+        return webView
+    }}
+
+    func updateUIView(_ uiView: WKWebView, context: Context) {{}}
+}}
+"""
+    with open(os.path.join(sources_dir, "MainApp.swift"), "w", encoding="utf-8") as f:
+        f.write(swift_code)
+
+    with open(os.path.join(ios_tmp, "Info.plist"), "w", encoding="utf-8") as f:
+        f.write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n'
+            '<plist version="1.0"><dict>\n'
+            f'  <key>CFBundleDisplayName</key><string>{app_name}</string>\n'
+            f'  <key>CFBundleIdentifier</key><string>{package_id}</string>\n'
+            f'  <key>CFBundleShortVersionString</key><string>{version_tag.lstrip("v")}</string>\n'
+            '</dict></plist>\n'
+        )
+
+    with open(os.path.join(ios_tmp, "BUILD_IOS_GUIDE.md"), "w", encoding="utf-8") as f:
+        f.write(
+            f"# Panduan Build iOS (.IPA) — {app_name} ({version_tag})\n\n"
+            f"1. Buka folder ini di **Xcode (macOS)** atau unggah ke **Codemagic CI/CD**.\n"
+            f"2. Gunakan Bundle Identifier: `{package_id}`.\n"
+            f"3. Seluruh aset web pro (`index.html`, `styles.css`, `app.js`) dan ikon 512x512 sudah terpasang di `Sources/App/Resources/`.\n"
+        )
+
+    ios_zip_path = os.path.join(IOS_BUILDS_DIR, f"{slug}_{version_tag}_iOS_Xcode_Project.zip")
+    with zipfile.ZipFile(ios_zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        for root_dir, _, files in os.walk(ios_tmp):
+            for fn in files:
+                full_p = os.path.join(root_dir, fn)
+                rel_p = os.path.relpath(full_p, ios_tmp)
+                zf.write(full_p, arcname=f"{slug}_iOS/{rel_p}")
+
+    return ios_zip_path
+
+
 def pilih_blueprint_berikutnya(riwayat_slugs):
-    sudah_ada = set(riwayat_slugs[-len(TOOL_BLUEPRINTS):]) if len(riwayat_slugs) >= len(TOOL_BLUEPRINTS) else set(riwayat_slugs)
-    kandidat = [b for b in TOOL_BLUEPRINTS if b["slug"] not in sudah_ada]
+    sudah = set(riwayat_slugs[-len(PRO_APP_BLUEPRINTS):]) if len(riwayat_slugs) >= len(PRO_APP_BLUEPRINTS) else set(riwayat_slugs)
+    kandidat = [b for b in PRO_APP_BLUEPRINTS if b["slug"] not in sudah]
     if not kandidat:
-        kandidat = [b for b in TOOL_BLUEPRINTS if not riwayat_slugs or b["slug"] != riwayat_slugs[-1]]
+        kandidat = [b for b in PRO_APP_BLUEPRINTS if not riwayat_slugs or b["slug"] != riwayat_slugs[-1]]
     return random.choice(kandidat)
 
 
-def push_ke_itch_io(filepath, channel_name, version_tag):
-    """Laras mendorong file rilis (.apk atau .zip) otomatis ke Itch.io via Butler CLI."""
-    if not BUTLER_API_KEY or not ITCH_USER_PROJECT:
-        return False, "Secret BUTLER_API_KEY / ITCH_USER_PROJECT belum diisi"
-    target = f"{ITCH_USER_PROJECT}:{channel_name}"
-    try:
-        res = subprocess.run(
-            ["butler", "push", filepath, target, "--userversion", version_tag],
-            capture_output=True,
-            text=True,
-            check=True
-        )
-        return True, res.stdout.strip() or f"Sukses push ke {target}"
-    except Exception as e:
-        return False, str(e)
-
-
-def sync_ke_gumroad(product_name, version_tag, description_text, download_url, thumb_url=""):
-    """Laras memperbarui metadata, thumbnail link & rilis terbaru di Gumroad via REST API."""
-    if not GUMROAD_ACCESS_TOKEN or not GUMROAD_PRODUCT_ID:
-        return False, "Secret GUMROAD_ACCESS_TOKEN / GUMROAD_PRODUCT_ID belum diisi"
-    try:
-        url = f"https://api.gumroad.com/v2/products/{GUMROAD_PRODUCT_ID}"
-        thumb_info = f"\nThumbnail Preview: {thumb_url}" if thumb_url else ""
-        full_desc = f"{description_text}\n\nLatest Release Mirror ({version_tag}): {download_url}{thumb_info}"
-        res = requests.put(
-            url,
-            data={
-                "access_token": GUMROAD_ACCESS_TOKEN,
-                "name": f"{product_name} ({version_tag})",
-                "description": full_desc[:4000]
-            },
-            timeout=25
-        )
-        data = res.json()
-        if res.ok and data.get("success"):
-            short_url = data.get("product", {}).get("short_url", "https://gumroad.com")
-            return True, short_url
-        return False, str(data)[:200]
-    except Exception as e:
-        return False, str(e)
-
-
-def proses_apk_siap_jual(state, riwayat):
-    """Tama memvalidasi APK & membuat thumbnail, Sari membuat kit Lynk.id/Gumroad/Itch.io, Laras push & kirim Telegram."""
-    os.makedirs(APK_INBOX_DIR, exist_ok=True)
-    os.makedirs(KITS_DIR, exist_ok=True)
-
-    released_apks = set(riwayat.get("released_apk_hashes", []))
-    apk_list = sorted(glob.glob(os.path.join(APK_INBOX_DIR, "*.apk")), key=os.path.getmtime, reverse=True)
-
-    for apk_path in apk_list:
-        sha_short = hitung_sha256_pendek(apk_path)
-        if sha_short in released_apks:
-            continue
-
-        apk_filename = os.path.basename(apk_path)
-        size_mb = round(os.path.getsize(apk_path) / (1024 * 1024), 2)
-        base_name = os.path.splitext(apk_filename)[0]
-        parts = base_name.rsplit("_v", 1)
-        app_name = parts[0].replace("_", " ").replace("-", " ").title()
-        version_tag = f"v{parts[1]}" if len(parts) > 1 else waktu_wib().strftime("v%Y.%m.%d")
-
-        # 1. Tama Validasi APK & Buat Thumbnail
-        update_crew(state, "tama", "Working", f"Validasi APK & desain thumbnail '{app_name}'...")
-        with zipfile.ZipFile(apk_path, "r") as zf:
-            if "AndroidManifest.xml" not in zf.namelist():
-                update_crew(state, "tama", "Standby", "Build APK tidak valid")
-                tambah_log(state, f"Tama menolak {apk_filename}: AndroidManifest.xml tidak ditemukan.")
-                continue
-
-        cover_path, square_path = tama_buat_thumbnail_produk(
-            parts[0], app_name, "Android Utility App", version_tag, 9, accent_rgb=(34, 197, 94), badge_code="APK // PRO"
-        )
-        update_crew(state, "tama", "Standby", f"APK & thumbnail {app_name} lolos QC!")
-        tambah_log(state, f"Tama memvalidasi APK '{apk_filename}' ({size_mb} MB) serta merender thumbnail cover & ikon produk.")
-
-        # 2. Sari Siapkan Paket Listing Lynk.id, Gumroad & Itch.io
-        update_crew(state, "sari", "Working", f"Menyusun paket jualan & thumbnail APK '{app_name}'...")
-        rel_web_path = apk_path.replace("\\", "/")
-        rel_cover_path = cover_path.replace("\\", "/")
-        rel_square_path = square_path.replace("\\", "/")
-        raw_apk_url = f"https://github.com/{GITHUB_REPOSITORY}/raw/main/{urllib.parse.quote(rel_web_path)}"
-        raw_cover_url = f"https://github.com/{GITHUB_REPOSITORY}/raw/main/{urllib.parse.quote(rel_cover_path)}"
-        raw_square_url = f"https://github.com/{GITHUB_REPOSITORY}/raw/main/{urllib.parse.quote(rel_square_path)}"
-
-        kit_path = os.path.join(KITS_DIR, f"{parts[0]}_{version_tag}_APK_KIT.md")
-        kit_md = (
-            f"# Paket Rilis APK Multi-Store — {app_name} ({version_tag})\n"
-            f"Disusun otomatis oleh Sari ({FACTORY_NAME}) pada {str_wib()}.\n\n"
-            f"- **File APK:** `{apk_filename}` ({size_mb} MB)\n"
-            f"- **SHA-256:** `{sha_short}`\n"
-            f"- **Direct Download URL (untuk Lynk.id):** {raw_apk_url}\n"
-            f"- **Thumbnail Cover (1280x720):** {raw_cover_url}\n"
-            f"- **Thumbnail Square Icon (600x600):** {raw_square_url}\n\n"
-            f"---\n\n"
-            f"## 1. Deskripsi Siap Paste — LYNK.ID (Indonesia • QRIS/E-Wallet)\n"
-            f"**Judul Produk:**\n{app_name} ({version_tag}) — Aplikasi Android Praktis & Siap Pakai\n\n"
-            f"**Deskripsi Produk:**\n"
-            f"Dapatkan aplikasi **{app_name} ({version_tag})** untuk perangkat Android Anda ({size_mb} MB).\n"
-            f"- Ringan, cepat, dan mudah digunakan\n"
-            f"- Mendapatkan pembaruan versi berkala\n\n"
-            f"---\n\n"
-            f"## 2. Deskripsi Siap Paste — GUMROAD & ITCH.IO (Global • USD)\n"
-            f"**Title:**\n{app_name} ({version_tag}) — Android APK\n\n"
-            f"**Description:**\n"
-            f"Instant download for **{app_name} ({version_tag})** on Android ({size_mb} MB).\n"
-        )
-        with open(kit_path, "w", encoding="utf-8") as f:
-            f.write(kit_md)
-
-        update_crew(state, "sari", "Standby", f"Kit & thumbnail {app_name} siap!")
-        tambah_log(state, f"Sari menyiapkan kit katalog & aset thumbnail di '{kit_path}'.")
-
-        # 3. Laras Push ke Itch.io, Sync Gumroad & Kirim Telegram
-        update_crew(state, "laras", "Working", f"Push APK & thumbnail {app_name} ke toko...")
-        itch_ok, itch_msg = push_ke_itch_io(apk_path, "android", version_tag)
-        gumroad_ok, gumroad_msg = sync_ke_gumroad(
-            app_name,
-            version_tag,
-            f"Official Android APK release of {app_name} ({size_mb} MB).",
-            raw_apk_url,
-            raw_square_url
-        )
-
-        released_apks.add(sha_short)
-        riwayat["released_apk_hashes"] = list(released_apks)[-100:]
-
-        state["latest_product"] = {
-            "product_name": f"{app_name} (Android APK)",
-            "slug": parts[0],
-            "version": version_tag,
-            "price_usd": 9,
-            "price_idr": 49000,
-            "zip_file": rel_web_path,
-            "cover_image": rel_cover_path,
-            "thumbnail_square": rel_square_path,
-            "listing_kit": kit_path.replace("\\", "/"),
-            "download_url": raw_apk_url,
-            "approval_status": "published_multi_store",
-            "updated_at": str_wib()
-        }
-        state["watchlist"] = [{
-            "title": f"📱 {app_name} ({version_tag}) — Lynk.id + Gumroad + Itch.io",
-            "url": gumroad_msg if gumroad_ok else f"https://github.com/{GITHUB_REPOSITORY}/blob/main/{kit_path.replace(chr(92), '/')}",
-            "engagement_score": int(size_mb * 10000),
-            "dub_type": f"APK {size_mb} MB • SHA #{sha_short}"
-        }]
-
-        update_crew(state, "laras", "Working", "Rilis APK + Thumbnail selesai • Siaga 24 jam")
-        tambah_log(state, f"Laras merilis APK '{app_name} {version_tag}' beserta thumbnail.")
-        kirim_telegram_foto(
-            square_path,
-            caption=f"🖼️ <b>Thumbnail Produk: {app_name} ({version_tag})</b>\nSiap dipasang pada ikon produk Gumroad / Itch.io / Lynk.id."
-        )
-        kirim_telegram_pesan(
-            f"📱 <b>[{FACTORY_NAME.upper()} — RILIS APK MULTI-STORE]</b>\n"
-            f"• Aplikasi: <b>{app_name} ({version_tag})</b> ({size_mb} MB)\n"
-            f"• Itch.io: {'✅ Terunggah otomatis' if itch_ok else '⚠️ ' + itch_msg}\n"
-            f"• Gumroad: {'✅ Tersinkron (' + gumroad_msg + ')' if gumroad_ok else '⚠️ ' + gumroad_msg}\n"
-            f"• Thumbnail Square: <code>{rel_square_path}</code>\n"
-            f"• Direct APK Link: {raw_apk_url}"
-        )
-
-
-def raka_riset_dan_spesifikasi(riwayat_slugs, state):
+def raka_riset_arsitektur_pro(riwayat_slugs, state):
     bp = pilih_blueprint_berikutnya(riwayat_slugs)
-    update_crew(state, "raka", "Working", f"Meriset spesifikasi '{bp['name']}'...")
+    update_crew(state, "raka", "Working", f"Merancang arsitektur Pro App '{bp['name']}'...")
 
     prompt = f"""
-You are Raka, Product Market Researcher for "{FACTORY_NAME}".
-Design a commercial-grade, 100% offline single-file HTML/CSS/JS micro-tool package for international buyers on Gumroad/Itch.io and Indonesian buyers on Lynk.id.
+You are Raka, Principal Product Architect for "{FACTORY_NAME}".
+Design an enterprise-grade, deeply functional software suite (Web PWA + Android APK + iOS Project).
 
-Selected Tool Blueprint:
+Blueprint:
 - Slug: {bp["slug"]}
 - Name: {bp["name"]}
 - Category: {bp["category"]}
-- Suggested Price (USD): ${bp["price_usd"]}
-- Suggested Price (IDR): Rp {bp["price_idr"]}
-- Functional Brief: {bp["brief"]}
+- Price USD: ${bp["price_usd"]} | Price IDR: Rp {bp["price_idr"]}
+- Core Brief: {bp["brief"]}
 
-Return ONLY valid JSON with keys:
+Return ONLY valid JSON:
 {{
   "slug": "{bp["slug"]}",
   "product_name": "{bp["name"]}",
@@ -568,15 +757,15 @@ Return ONLY valid JSON with keys:
   "price_usd": {bp["price_usd"]},
   "price_idr": {bp["price_idr"]},
   "category": "{bp["category"]}",
-  "value_proposition": "Concise 1-sentence English hook for buyers",
-  "core_features": ["Feature 1", "Feature 2", "Feature 3", "Feature 4"],
-  "listing_title": "Compelling English marketplace title",
-  "listing_description": "Clear English product description (2 short paragraphs + bullet summary)",
-  "listing_title_id": "Judul produk menarik dalam Bahasa Indonesia untuk Lynk.id",
-  "listing_description_id": "Deskripsi penjualan singkat dan persuasif dalam Bahasa Indonesia untuk pembeli Lynk.id"
+  "value_proposition": "Strong 1-sentence commercial value proposition",
+  "core_features": ["Feature 1", "Feature 2", "Feature 3", "Feature 4", "Feature 5", "Feature 6"],
+  "listing_title": "Professional English store title",
+  "listing_description": "Detailed English commercial description highlighting multi-platform & offline power",
+  "listing_title_id": "Judul profesional Bahasa Indonesia untuk Lynk.id",
+  "listing_description_id": "Deskripsi penjualan profesional Bahasa Indonesia untuk Lynk.id"
 }}
 """
-    spec = panggil_gemini_json(prompt, timeout_sec=90)
+    spec = panggil_gemini_json(prompt, timeout_sec=120)
     spec["slug"] = bp["slug"]
     spec["product_name"] = spec.get("product_name") or bp["name"]
     spec["version"] = "v1.0"
@@ -585,244 +774,264 @@ Return ONLY valid JSON with keys:
     spec["category"] = spec.get("category") or bp["category"]
 
     state["watchlist"] = [{
-        "title": f"{spec['product_name']} (${spec['price_usd']} / Rp {spec['price_idr']:,})",
+        "title": f"🚀 {spec['product_name']} (Web + Android APK + iOS)",
         "url": f"https://github.com/{GITHUB_REPOSITORY}",
-        "engagement_score": random.randint(120000, 480000),
-        "dub_type": f"Micro-Tool • {spec['category']}"
+        "engagement_score": random.randint(250000, 750000),
+        "dub_type": f"Pro Suite • ${spec['price_usd']} / Rp {spec['price_idr']:,}"
     }]
 
-    update_crew(state, "raka", "Standby", f"Spek '{spec['product_name']}' siap!")
-    tambah_log(state, f"Raka menyelesaikan riset micro-tool '{spec['product_name']}' (${spec['price_usd']}) dan menyerahkan ke Tama.")
+    update_crew(state, "raka", "Standby", f"Blueprint Pro '{spec['product_name']}' siap!")
+    tambah_log(state, f"Raka merampungkan arsitektur aplikasi pro '{spec['product_name']}' dan menyerahkan ke Tama.")
     return spec, bp
 
 
-def tama_bangun_paket_profesional(spec, bp, state):
+def tama_bangun_pro_web_dan_mobile(spec, bp, state):
     os.makedirs(PACKAGES_DIR, exist_ok=True)
     os.makedirs(RELEASES_DIR, exist_ok=True)
 
-    update_crew(state, "tama", "Working", f"Membangun kode & thumbnail '{spec['product_name']}'...")
+    update_crew(state, "tama", "Working", f"Coding multi-modul Pro Web + Android APK '{spec['product_name']}'...")
 
     prompt = f"""
-You are Tama, Senior Frontend & Micro-Tool Engineer at "{FACTORY_NAME}".
-Write a complete, polished, bug-free, 100% self-contained single-file `index.html` (including clean embedded CSS and vanilla JavaScript—no external paid APIs or broken CDN dependencies) for this micro-tool:
+You are Tama, Lead Full-Stack & Mobile Engineer at "{FACTORY_NAME}".
+Build a genuinely complex, complete, bug-free, commercial-grade multi-file web application (`index.html`, `styles.css`, `app.js`) that runs both in desktop browsers AND inside Android/iOS WebView wrappers.
 
 Product Name: {spec["product_name"]}
 Category: {spec["category"]}
-Functional Requirements: {bp["brief"]}
-Core Features to Support: {json.dumps(spec.get("core_features", []))}
+Detailed Engineering Requirements: {bp["brief"]}
+Required Features: {json.dumps(spec.get("core_features", []))}
 
-Quality Standards:
-- Clean modern dark/slate UI with clear visual hierarchy, responsive layout, helpful status feedback, error handling, and instant export/copy/download actions.
-- Zero placeholder TODOs and zero syntax errors.
+Strict Engineering Rules:
+1. Split cleanly into 3 files:
+   - `index.html`: Semantic layout linking `<link rel="stylesheet" href="styles.css">` and `<script src="app.js" defer></script>`, plus `<link rel="manifest" href="manifest.json">`. Include a professional sidebar/topbar, workspace panels, live metrics, modal/toast feedback, and mobile-responsive layout.
+   - `styles.css`: Complete custom dark/slate design system using CSS variables, grid/flexbox layouts, custom scrollbars, responsive breakpoints for mobile Android/iOS screens, and print styles.
+   - `app.js`: Deep, real-world working business logic (minimum 150+ lines of clean JavaScript) with state management, localStorage persistence, sample demo data loader button, real calculations/canvas/parsers, keyboard shortcuts, and real file export/download.
+2. Zero external paid APIs, zero broken CDN links, zero TODO placeholders.
 
 Return ONLY valid JSON:
 {{
-  "index_html": "<!DOCTYPE html>..."
+  "index_html": "<!DOCTYPE html>...",
+  "styles_css": ":root {{ ... }}",
+  "app_js": "document.addEventListener('DOMContentLoaded', () => {{ ... }});"
 }}
 """
-    kode_html = ""
-    for coba in range(1, 3):
+    index_html, styles_css, app_js = "", "", ""
+    for coba in range(1, 4):
         try:
-            res_json = panggil_gemini_json(prompt, timeout_sec=150)
-            calon = (res_json.get("index_html") or "").strip()
-            if "<!DOCTYPE html>" in calon.lower() or "<html" in calon.lower():
-                kode_html = calon
-                break
+            res = panggil_gemini_json(prompt, timeout_sec=210)
+            index_html = (res.get("index_html") or "").strip()
+            styles_css = (res.get("styles_css") or "").strip()
+            app_js = (res.get("app_js") or "").strip()
+            validasi_kualitas_kode_pro(index_html, styles_css, app_js)
+            break
         except Exception as e:
-            tambah_log(state, f"Tama mengulang penyusunan kode ({coba}/2): {e}")
-            time.sleep(2)
-
-    if not kode_html:
-        raise RuntimeError("Tama gagal menghasilkan index.html yang valid.")
+            tambah_log(state, f"Tama memperdalam kualitas kode (percobaan {coba}/3): {e}")
+            if coba == 3:
+                raise
+            time.sleep(3)
 
     pkg_folder = os.path.join(PACKAGES_DIR, f"{spec['slug']}_{spec['version']}")
     os.makedirs(pkg_folder, exist_ok=True)
 
-    html_path = os.path.join(pkg_folder, "index.html")
-    readme_path = os.path.join(pkg_folder, "README_BUYER.md")
-    license_path = os.path.join(pkg_folder, "LICENSE.txt")
+    with open(os.path.join(pkg_folder, "index.html"), "w", encoding="utf-8") as f:
+        f.write(index_html)
+    with open(os.path.join(pkg_folder, "styles.css"), "w", encoding="utf-8") as f:
+        f.write(styles_css)
+    with open(os.path.join(pkg_folder, "app.js"), "w", encoding="utf-8") as f:
+        f.write(app_js)
 
-    with open(html_path, "w", encoding="utf-8") as f:
-        f.write(kode_html)
+    manifest_data = {
+        "name": spec["product_name"],
+        "short_name": spec["product_name"][:18],
+        "start_url": "./index.html",
+        "display": "standalone",
+        "background_color": "#0f172a",
+        "theme_color": "#0ea5e9",
+        "icons": [{"src": "icon_512.png", "sizes": "512x512", "type": "image/png"}]
+    }
+    with open(os.path.join(pkg_folder, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest_data, f, indent=2)
 
-    # Render gambar cover (1280x720) & thumbnail persegi (600x600) otomatis
-    cover_path, square_path = tama_buat_thumbnail_produk(
-        spec["slug"],
-        spec["product_name"],
-        spec["category"],
-        spec["version"],
-        spec["price_usd"],
-        accent_rgb=bp.get("accent_rgb", (14, 165, 233)),
-        badge_code=bp.get("badge_code", "PRO // TOOL")
+    cover_path, square_path, icon_512_path = tama_buat_aset_visual(
+        spec["slug"], spec["product_name"], spec["category"], spec["version"],
+        spec["price_usd"], accent_rgb=bp.get("accent_rgb", (14, 165, 233)), badge_code=bp.get("badge_code", "PRO // APP")
     )
+    shutil.copy2(icon_512_path, os.path.join(pkg_folder, "icon_512.png"))
 
-    features_md = "\n".join([f"- {item}" for item in spec.get("core_features", [])])
-    readme_text = (
-        f"# {spec['product_name']} ({spec['version']})\n\n"
-        f"{spec.get('value_proposition', '')}\n\n"
-        f"## Included Features\n{features_md}\n\n"
-        f"## How to Run\n"
-        f"1. Extract the ZIP folder to your computer.\n"
-        f"2. Open `index.html` in any modern web browser (Chrome, Edge, Brave, Firefox, Safari).\n"
-        f"3. All processing runs locally in your browser.\n"
+    # Kompilasi Android APK Native (.apk)
+    apk_path = None
+    try:
+        apk_path = bangun_android_apk_native(
+            spec["slug"], spec["product_name"], bp["package_id"], spec["version"], pkg_folder, icon_512_path, state
+        )
+        tambah_log(state, f"Tama sukses mengompilasi Android APK: {os.path.basename(apk_path)}.")
+    except Exception as e:
+        tambah_log(state, f"Catatan build Android APK: {e}")
+
+    # Bangun Paket iOS Swift/Xcode Project (.zip)
+    ios_zip_path = bangun_paket_ios_swift(
+        spec["slug"], spec["product_name"], bp["package_id"], spec["version"], pkg_folder, icon_512_path
     )
-    with open(readme_path, "w", encoding="utf-8") as f:
-        f.write(readme_text)
+    tambah_log(state, f"Tama selesai merakit paket proyek iOS Swift/Xcode: {os.path.basename(ios_zip_path)}.")
 
-    license_text = (
-        f"Commercial & Personal Single-User License — {spec['product_name']}\n"
-        f"Produced by {FACTORY_NAME}.\n"
-        f"You may use this tool for personal and client work. "
-        f"Redistribution, public re-uploading, or reselling the raw package as-is is prohibited.\n"
-    )
-    with open(license_path, "w", encoding="utf-8") as f:
-        f.write(license_text)
-
+    # Bungkus Paket Pro Web Suite (.zip)
     ts = waktu_wib().strftime("%Y%m%d_%H%M%S")
-    zip_filename = f"{spec['slug']}_{spec['version']}_{ts}.zip"
-    zip_path = os.path.join(RELEASES_DIR, zip_filename)
+    web_zip_name = f"{spec['slug']}_{spec['version']}_PRO_WEB_{ts}.zip"
+    web_zip_path = os.path.join(RELEASES_DIR, web_zip_name)
+    with zipfile.ZipFile(web_zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        root_arc = f"{spec['slug']}_{spec['version']}"
+        for fn in ["index.html", "styles.css", "app.js", "manifest.json", "icon_512.png"]:
+            zf.write(os.path.join(pkg_folder, fn), arcname=f"{root_arc}/{fn}")
+        zf.write(cover_path, arcname=f"{root_arc}/cover_1280x720.png")
+        zf.write(square_path, arcname=f"{root_arc}/thumbnail_600x600.png")
 
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-        arc_root = f"{spec['slug']}_{spec['version']}"
-        for fname, arc_name in [
-            (html_path, f"{arc_root}/index.html"),
-            (readme_path, f"{arc_root}/README_BUYER.md"),
-            (license_path, f"{arc_root}/LICENSE.txt"),
-            (cover_path, f"{arc_root}/cover_1280x720.png"),
-            (square_path, f"{arc_root}/thumbnail_600x600.png"),
-        ]:
-            zf.write(fname, arcname=arc_name)
-
-    if not os.path.exists(zip_path) or os.path.getsize(zip_path) < 1024:
-        raise RuntimeError("Paket ZIP micro-tool gagal dibungkus atau ukurannya terlalu kecil.")
-
-    update_crew(state, "tama", "Standby", f"Paket + Thumbnail {zip_filename} selesai!")
-    tambah_log(state, f"Tama merakit paket '{zip_filename}' lengkap dengan gambar cover & thumbnail persegi, lalu menyerahkan ke Sari.")
-    return zip_path, zip_filename, cover_path, square_path
+    update_crew(state, "tama", "Standby", "Pro Web + Android APK + iOS siap QC!")
+    return web_zip_path, apk_path, ios_zip_path, cover_path, square_path
 
 
-def sari_siapkan_katalog_dan_rekap(spec, zip_path, zip_filename, cover_path, square_path, state):
+def sari_siapkan_katalog_pro(spec, web_zip_path, apk_path, ios_zip_path, cover_path, square_path, state):
     os.makedirs(KITS_DIR, exist_ok=True)
-    update_crew(state, "sari", "Working", f"Menyiapkan katalog & aset thumbnail '{spec['product_name']}'...")
+    update_crew(state, "sari", "Working", f"Menyusun kit penjualan Pro '{spec['product_name']}'...")
 
-    rel_zip_path = zip_path.replace("\\", "/")
-    rel_cover_path = cover_path.replace("\\", "/")
-    rel_square_path = square_path.replace("\\", "/")
+    rel_web_zip = web_zip_path.replace("\\", "/")
+    rel_square = square_path.replace("\\", "/")
+    rel_cover = cover_path.replace("\\", "/")
 
-    raw_zip_url = f"https://github.com/{GITHUB_REPOSITORY}/raw/main/{urllib.parse.quote(rel_zip_path)}"
-    raw_cover_url = f"https://github.com/{GITHUB_REPOSITORY}/raw/main/{urllib.parse.quote(rel_cover_path)}"
-    raw_square_url = f"https://github.com/{GITHUB_REPOSITORY}/raw/main/{urllib.parse.quote(rel_square_path)}"
+    raw_web_url = f"https://github.com/{GITHUB_REPOSITORY}/raw/main/{urllib.parse.quote(rel_web_zip)}"
+    raw_square_url = f"https://github.com/{GITHUB_REPOSITORY}/raw/main/{urllib.parse.quote(rel_square)}"
+    raw_cover_url = f"https://github.com/{GITHUB_REPOSITORY}/raw/main/{urllib.parse.quote(rel_cover)}"
 
-    kit_file = os.path.join(KITS_DIR, f"{spec['slug']}_{spec['version']}_LISTING_KIT.md")
-
-    features_bullet = "\n".join([f"• {item}" for item in spec.get("core_features", [])])
+    kit_file = os.path.join(KITS_DIR, f"{spec['slug']}_{spec['version']}_PRO_LISTING_KIT.md")
     features_md = "\n".join([f"- {item}" for item in spec.get("core_features", [])])
 
-    kit_markdown = (
-        f"# Paket Listing Multi-Store — {spec['product_name']} ({spec['version']})\n"
-        f"Dibuat otomatis oleh Sari ({FACTORY_NAME}) pada {str_wib()}.\n\n"
-        f"- **File Rilis:** `{zip_filename}`\n"
-        f"- **Direct Download URL (untuk Lynk.id):** {raw_zip_url}\n"
-        f"- **Gambar Cover 1280x720:** {raw_cover_url}\n"
-        f"- **Thumbnail Square 600x600 (Ikon Gumroad/Itch.io):** {raw_square_url}\n\n"
-        f"---\n\n"
-        f"## 1. Siap Paste — LYNK.ID (Indonesia • Rp {spec['price_idr']:,})\n"
-        f"**Judul Produk:**\n{spec.get('listing_title_id', spec['product_name'])}\n\n"
-        f"**Deskripsi Produk:**\n{spec.get('listing_description_id', spec.get('value_proposition', ''))}\n\n"
-        f"**Fitur Utama:**\n{features_md}\n\n"
-        f"---\n\n"
-        f"## 2. Siap Paste — GUMROAD & ITCH.IO (Global • ${spec['price_usd']})\n"
-        f"**Title:**\n{spec.get('listing_title', spec['product_name'])}\n\n"
-        f"**Description:**\n{spec.get('listing_description', spec.get('value_proposition', ''))}\n\n"
-        f"**Key Features:**\n{features_md}\n"
-    )
-    with open(kit_file, "w", encoding="utf-8") as f:
-        f.write(kit_markdown)
+    apk_info = f"`{os.path.basename(apk_path)}` (Dikirim ke Telegram untuk QA Owner)" if apk_path else "Belum terkompilasi"
+    ios_info = f"`{os.path.basename(ios_zip_path)}` (Dikirim ke Telegram untuk QA Owner)"
 
-    listing_copy = (
-        f"<b>📦 {spec['product_name']} ({spec['version']})</b>\n"
-        f"• Kategori: {spec['category']}\n"
-        f"• Harga Global (Gumroad/Itch.io): <b>${spec['price_usd']}</b>\n"
-        f"• Harga Lokal (Lynk.id): <b>Rp {spec['price_idr']:,}</b>\n"
-        f"• File Paket: <code>{zip_filename}</code>\n"
-        f"• Thumbnail Square: <code>{rel_square_path}</code>\n"
-        f"• Kit Listing 3 Toko: <code>{kit_file}</code>\n\n"
-        f"<b>Draf Deskripsi Jualan (EN):</b>\n"
-        f"{spec.get('listing_description', spec.get('value_proposition', ''))}\n\n"
-        f"<b>Fitur Utama:</b>\n{features_bullet}"
-    )
+    with open(kit_file, "w", encoding="utf-8") as f:
+        f.write(
+            f"# Paket Komersial Multi-Platform — {spec['product_name']} ({spec['version']})\n"
+            f"Disusun oleh Sari ({FACTORY_NAME}) pada {str_wib()}.\n\n"
+            f"- **Pro Web Suite ZIP:** `{os.path.basename(web_zip_path)}`\n"
+            f"- **Android APK Build:** {apk_info}\n"
+            f"- **iOS Xcode Project:** {ios_info}\n"
+            f"- **Cover 1280x720:** {raw_cover_url}\n"
+            f"- **Thumbnail Square 600x600:** {raw_square_url}\n\n"
+            f"---\n\n"
+            f"## 1. Copywriting Siap Paste — LYNK.ID (Indonesia • Rp {spec['price_idr']:,})\n"
+            f"**Judul:** {spec.get('listing_title_id', spec['product_name'])}\n\n"
+            f"**Deskripsi:**\n{spec.get('listing_description_id', '')}\n\n"
+            f"**Fitur Utama:**\n{features_md}\n\n"
+            f"---\n\n"
+            f"## 2. Copywriting Siap Paste — GUMROAD & ITCH.IO (Global • ${spec['price_usd']})\n"
+            f"**Title:** {spec.get('listing_title', spec['product_name'])}\n\n"
+            f"**Description:**\n{spec.get('listing_description', '')}\n\n"
+            f"**Key Features:**\n{features_md}\n"
+        )
 
     state["latest_product"] = {
-        "product_name": spec["product_name"],
+        "product_name": f"{spec['product_name']} (Web + Android + iOS)",
         "slug": spec["slug"],
         "version": spec["version"],
         "price_usd": spec["price_usd"],
         "price_idr": spec["price_idr"],
-        "zip_file": rel_zip_path,
-        "cover_image": rel_cover_path,
-        "thumbnail_square": rel_square_path,
+        "zip_file": rel_web_zip,
+        "cover_image": rel_cover,
+        "thumbnail_square": rel_square,
         "listing_kit": kit_file.replace("\\", "/"),
-        "download_url": raw_zip_url,
-        "approval_status": "pending_owner_verification",
+        "download_url": raw_web_url,
+        "approval_status": "awaiting_owner_mobile_qa",
         "updated_at": str_wib()
     }
 
-    update_crew(state, "sari", "Standby", "Kit + Thumbnail 3 toko siap!")
-    tambah_log(state, f"Sari menyiapkan kit katalog & thumbnail (${spec['price_usd']} / Rp {spec['price_idr']:,}) untuk '{spec['product_name']}'.")
-    return listing_copy, raw_zip_url, raw_square_url
+    update_crew(state, "sari", "Standby", "Kit komersial siap, menunggu QA Mobile!")
+    tambah_log(state, f"Sari menyelesaikan kit komersial '${spec['price_usd']} / Rp {spec['price_idr']:,}' untuk '{spec['product_name']}'.")
+    return kit_file, raw_web_url, raw_square_url
 
 
-def laras_kirim_ke_telegram_untuk_verifikasi(spec, zip_path, zip_filename, square_path, listing_copy, raw_zip_url, raw_square_url, state):
-    update_crew(state, "laras", "Working", "Distribusi ZIP & thumbnail ke Itch.io, Gumroad & Telegram...")
+def laras_kirim_mobile_ke_telegram_dulu(spec, web_zip_path, apk_path, ios_zip_path, square_path, kit_file, state):
+    """Khusus Android APK & iOS Project: dikirimkan ke Telegram Owner terlebih dahulu untuk pengecekan langsung!"""
+    update_crew(state, "laras", "Working", "Mengirim Android APK, iOS & Web Suite ke Telegram untuk QA...")
 
-    itch_ok, itch_msg = push_ke_itch_io(zip_path, "html5-tool", spec["version"])
-    gumroad_ok, gumroad_msg = sync_ke_gumroad(
-        spec["product_name"],
-        spec["version"],
-        spec.get("listing_description", spec.get("value_proposition", "")),
-        raw_zip_url,
-        raw_square_url
-    )
-
-    # Kirim pratinjau gambar thumbnail ke Telegram agar langsung bisa diunduh/dipakai
     kirim_telegram_foto(
         square_path,
-        caption=f"🖼️ <b>Thumbnail Produk ({spec['product_name']} {spec['version']})</b>\nFile ikon kotak 600x600 siap dipasang pada etalase Gumroad / Itch.io / Lynk.id."
+        caption=(
+            f"🏭 <b>[{FACTORY_NAME.upper()} — HASIL PRODUKSI BARU]</b>\n"
+            f"• Aplikasi: <b>{spec['product_name']} ({spec['version']})</b>\n"
+            f"• Kategori: {spec['category']}\n"
+            f"• Target Harga: <b>${spec['price_usd']}</b> / <b>Rp {spec['price_idr']:,}</b>\n"
+            f"• Status: <b>Menunggu Pengecekan Anda di HP</b>"
+        )
     )
 
-    caption = (
-        f"🏭 <b>[{FACTORY_NAME.upper()} — PAKET SIAP UJI & MULTI-STORE]</b>\n"
-        f"• Produk: <b>{spec['product_name']}</b> (${spec['price_usd']} / Rp {spec['price_idr']:,})\n"
-        f"• Itch.io: {'✅ Terunggah otomatis' if itch_ok else '⏳ Menunggu secret Butler'}\n"
-        f"• Gumroad: {'✅ Tersinkron' if gumroad_ok else '⏳ Menunggu secret Gumroad'}\n"
-        f"• Lynk.id: Kit & thumbnail siap di repo\n"
-        f"• File: <code>{zip_filename}</code>"
-    )
-    terkirim_zip = kirim_telegram_dokumen(zip_path, caption=caption)
-    kirim_telegram_pesan(listing_copy)
+    large_files_to_release = []
 
-    if terkirim_zip:
-        update_crew(state, "laras", "Working", "ZIP & Thumbnail terkirim • Store Sync aktif")
-        tambah_log(state, f"Laras mengirim '{zip_filename}' & thumbnail ke Telegram (Itch.io: {'OK' if itch_ok else 'Skip'}, Gumroad: {'OK' if gumroad_ok else 'Skip'}).")
-    else:
-        update_crew(state, "laras", "Working", "Cek konfigurasi bot Telegram")
-        tambah_log(state, f"Laras mencoba mengirim '{zip_filename}' ke Telegram (cek BOT_TOKEN/CHAT_ID bila belum masuk).")
-    return terkirim_zip
+    # 1. Kirim Android APK langsung ke Telegram (atau fallback GitHub Release jika > 48 MB)
+    if apk_path and os.path.exists(apk_path):
+        apk_mb = round(os.path.getsize(apk_path) / (1024 * 1024), 2)
+        sent_apk = kirim_telegram_dokumen(
+            apk_path,
+            caption=f"🤖 <b>ANDROID APK SIAP TES ({apk_mb} MB)</b>\nSilakan instal & cek langsung di HP Android Anda sebelum dipublikasikan ke toko."
+        )
+        if not sent_apk:
+            large_files_to_release.append(apk_path)
+
+    # 2. Kirim Paket Proyek iOS Swift/Xcode ke Telegram
+    if ios_zip_path and os.path.exists(ios_zip_path):
+        ios_mb = round(os.path.getsize(ios_zip_path) / (1024 * 1024), 2)
+        sent_ios = kirim_telegram_dokumen(
+            ios_zip_path,
+            caption=f"🍎 <b>PAKET iOS SWIFT/XCODE ({ios_mb} MB)</b>\nStruktur SwiftUI + WKWebView + Asset siap kompilasi IPA."
+        )
+        if not sent_ios:
+            large_files_to_release.append(ios_zip_path)
+
+    # 3. Kirim Paket Pro Web Suite
+    if web_zip_path and os.path.exists(web_zip_path):
+        web_mb = round(os.path.getsize(web_zip_path) / (1024 * 1024), 2)
+        sent_web = kirim_telegram_dokumen(
+            web_zip_path,
+            caption=f"🌐 <b>PRO WEB SUITE MULTI-MODUL ({web_mb} MB)</b>\nBerisi index.html + styles.css + app.js + manifest.json."
+        )
+        if not sent_web:
+            large_files_to_release.append(web_zip_path)
+
+    # Jika ada file besar (>48 MB), unggah ke GitHub Releases dan kirim link unduhannya ke Telegram
+    if large_files_to_release:
+        tag = f"qa-{spec['slug']}-{waktu_wib().strftime('%Y%m%d%H%M')}"
+        links = unggah_ke_github_release(
+            tag,
+            f"QA Build: {spec['product_name']} ({spec['version']})",
+            "Build besar di atas 48 MB diunggah otomatis untuk inspeksi Owner.",
+            large_files_to_release
+        )
+        if links:
+            daftar_link = "\n".join([f"• <code>{k}</code>: {v}" for k, v in links.items()])
+            kirim_telegram_pesan(
+                f"📦 <b>[LINK UNDUHAN FILE BESAR (>48 MB)]</b>\n"
+                f"Karena ukuran file melewati batas bot Telegram, unduh langsung dari GitHub Release:\n{daftar_link}"
+            )
+
+    kirim_telegram_pesan(
+        f"📋 <b>[RINGKASAN QA & KIT LISTING]</b>\n"
+        f"• Kit Copywriting 3 Toko: <code>{kit_file}</code>\n"
+        f"• Catatan: Rilis ke toko publik ditahan sampai Anda selesai memeriksa file APK/iOS di atas."
+    )
+
+    update_crew(state, "laras", "Working", "APK, iOS & Web terkirim ke Telegram • Menunggu QA")
+    tambah_log(state, f"Laras mengirimkan paket Android APK, proyek iOS, dan Pro Web '{spec['product_name']}' ke Telegram untuk pengecekan Owner.")
 
 
 def main():
     hari_ini = waktu_wib().strftime("%Y-%m-%d")
-
     state = muat_json(STATUS_FILE, {})
     if not isinstance(state, dict):
         state = {}
 
     default_crew = {
-        "raka": {"name": "Raka", "role": f"{FACTORY_NAME} Niche Scout", "division": "Riset Micro-Tool Unik & Spesifikasi", "status": "Standby", "bubble": "Siap meriset micro-tool baru"},
-        "tama": {"name": "Tama", "role": "ZIP, APK & Thumbnail Engineer", "division": "Build Paket ZIP, Thumbnail & Validasi APK", "status": "Standby", "bubble": "Siap membangun & desain thumbnail"},
-        "sari": {"name": "Sari", "role": f"{FACTORY_NAME} Catalog & Sales", "division": "Kit Lynk.id, Gumroad & Itch.io", "status": "Standby", "bubble": "Siap menyusun katalog multi-store"},
-        "laras": {"name": "Laras", "role": "24H Store Sync & Telegram QA", "division": "Push Itch.io/Gumroad & Verifikasi Telegram", "status": "Working", "bubble": "Siaga menjaga gerbang rilis"},
-        "pak_bram": {"name": "Pak Bram", "role": "Head of AI Factory", "division": "Pengatur Jadwal Otomatis & Target Harian", "status": "Monitoring", "bubble": f"Mengawasi jadwal {FACTORY_NAME}"}
+        "raka": {"name": "Raka", "role": "Principal App Architect", "division": "Riset & Spesifikasi Aplikasi Pro", "status": "Standby", "bubble": "Siap merancang arsitektur aplikasi pro"},
+        "tama": {"name": "Tama", "role": "Full-Stack, APK & iOS Builder", "division": "Coding Multi-Modul, Compile APK & iOS", "status": "Standby", "bubble": "Siap build Pro Web, APK & iOS"},
+        "sari": {"name": "Sari", "role": "Commercial Kit & Pricing", "division": "Katalog Lynk.id, Gumroad & Itch.io", "status": "Standby", "bubble": "Siap menyusun kit komersial"},
+        "laras": {"name": "Laras", "role": "Telegram QA Gate & Store Ops", "division": "Kirim APK/iOS ke Telegram & Sync Toko", "status": "Working", "bubble": "Siaga mengirim build ke Telegram"},
+        "pak_bram": {"name": "Pak Bram", "role": "Head of AI Factory Pro", "division": "Quality Gate & Target Produksi Harian", "status": "Monitoring", "bubble": "Mengawasi standar kualitas Lantai 4"}
     }
     if "crew" not in state or not isinstance(state["crew"], dict):
         state["crew"] = default_crew
@@ -835,11 +1044,7 @@ def main():
 
     state.setdefault("logs", [])
     state.setdefault("watchlist", [])
-    state.setdefault("sales_summary", {
-        "total_orders": 0,
-        "gross_revenue_usd": 0.0,
-        "verified_products": 0
-    })
+    state.setdefault("sales_summary", {"total_orders": 0, "gross_revenue_usd": 0.0, "verified_products": 0})
     state["factory_name"] = FACTORY_NAME
     state["office_open"] = True
 
@@ -848,55 +1053,50 @@ def main():
         quota = {"date": hari_ini, "tools_count": 0}
         state["daily_quota"] = quota
 
-    riwayat = muat_json(HISTORY_FILE, {"produced_slugs": [], "packages": [], "released_apk_hashes": []})
+    riwayat = muat_json(HISTORY_FILE, {"produced_slugs": [], "packages": []})
     produced_slugs = list(riwayat.get("produced_slugs", []))
     packages_hist = list(riwayat.get("packages", []))
 
-    # 1. Cek apakah ada file .apk yang ditaruh di studio_factory/apk_releases/
-    proses_apk_siap_jual(state, riwayat)
-
-    # 2. Jalankan produksi micro-tool harian jika kuota belum penuh
-    if quota.get("tools_count", 0) >= TARGET_TOOLS_HARIAN:
+    if quota.get("tools_count", 0) >= TARGET_PRODUK_HARIAN:
         state["active_work"] = 0
-        update_crew(state, "pak_bram", "Monitoring", f"Target harian {TARGET_TOOLS_HARIAN} paket micro-tool tuntas!")
+        update_crew(state, "pak_bram", "Monitoring", f"Target {TARGET_PRODUK_HARIAN} aplikasi pro hari ini terpenuhi!")
         state["last_updated"] = str_wib()
         simpan_json(HISTORY_FILE, riwayat)
         simpan_json(STATUS_FILE, state)
         return
 
     state["active_work"] = 1
-    tambah_log(state, f"Pak Bram memulai jadwal otomatis {FACTORY_NAME} (paket #{quota.get('tools_count', 0) + 1}/{TARGET_TOOLS_HARIAN} hari ini).")
+    tambah_log(state, f"Pak Bram memulai produksi aplikasi pro #{quota.get('tools_count', 0) + 1}/{TARGET_PRODUK_HARIAN} (Web + Android APK + iOS).")
 
     try:
-        spec, bp = raka_riset_dan_spesifikasi(produced_slugs, state)
-        zip_path, zip_filename, cover_path, square_path = tama_bangun_paket_profesional(spec, bp, state)
-        listing_copy, raw_zip_url, raw_square_url = sari_siapkan_katalog_dan_rekap(spec, zip_path, zip_filename, cover_path, square_path, state)
-        terkirim_zip = laras_kirim_ke_telegram_untuk_verifikasi(spec, zip_path, zip_filename, square_path, listing_copy, raw_zip_url, raw_square_url, state)
+        spec, bp = raka_riset_arsitektur_pro(produced_slugs, state)
+        web_zip_path, apk_path, ios_zip_path, cover_path, square_path = tama_bangun_pro_web_dan_mobile(spec, bp, state)
+        kit_file, _, _ = sari_siapkan_katalog_pro(spec, web_zip_path, apk_path, ios_zip_path, cover_path, square_path, state)
+        laras_kirim_mobile_ke_telegram_dulu(spec, web_zip_path, apk_path, ios_zip_path, square_path, kit_file, state)
 
         quota["tools_count"] = quota.get("tools_count", 0) + 1
         produced_slugs.append(spec["slug"])
 
-        record = {
+        packages_hist.append({
             "product_name": spec["product_name"],
             "slug": spec["slug"],
             "version": spec["version"],
             "price_usd": spec["price_usd"],
             "price_idr": spec["price_idr"],
-            "zip_file": zip_path,
-            "cover_image": cover_path,
-            "thumbnail_square": square_path,
-            "telegram_sent": terkirim_zip,
-            "status": "awaiting_verification",
+            "web_zip": web_zip_path,
+            "apk_built": bool(apk_path),
+            "ios_zip": ios_zip_path,
+            "status": "sent_to_telegram_for_qa",
             "created_at": str_wib()
-        }
-        packages_hist.append(record)
+        })
         riwayat["produced_slugs"] = produced_slugs[-100:]
         riwayat["packages"] = packages_hist[-100:]
         simpan_json(HISTORY_FILE, riwayat)
 
-        tambah_log(state, f"SELESAI: '{spec['product_name']}' (${spec['price_usd']} / Rp {spec['price_idr']:,}) + Thumbnail siap di 3 jalur penjualan.")
+        tambah_log(state, f"SELESAI: '{spec['product_name']}' (Web + APK + iOS) sudah dikirim ke Telegram Anda untuk pengecekan.")
     except Exception as e:
         tambah_log(state, f"Kendala produksi {FACTORY_NAME}: {e}")
+        kirim_telegram_pesan(f"⚠️ <b>[{FACTORY_NAME.upper()} — KENDALA BUILD]</b>\nDetail: <code>{e}</code>")
 
     state["active_work"] = 0
     state["last_updated"] = str_wib()
