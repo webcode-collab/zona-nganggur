@@ -44,8 +44,8 @@
     },
     "tama": {
       "name": "Tama",
-      "role": "ZIP & APK Build Engineer",
-      "division": "Build Paket ZIP & Validasi APK",
+      "role": "ZIP, APK & Thumbnail Engineer",
+      "division": "Build Paket ZIP, Thumbnail & Validasi APK",
       "status": "Standby",
       "bubble": "Paket batch_watermark_resize_studio_v1.0_20261207_102726.zip selesai!"
     },
@@ -68,7 +68,7 @@
       "role": "Head of AI Factory",
       "division": "Pengatur Jadwal Otomatis & Target Harian",
       "status": "Monitoring",
-      "bubble": "Mengawasi jadwal AI Factory"
+      "bubble": "Target harian 2 paket micro-tool tuntas!"
     }
   },
   "logs": [
@@ -117,5 +117,5 @@
     "approval_status": "pending_owner_verification",
     "updated_at": "2026-12-07 10:27:26 WIB"
   },
-  "last_updated": "2026-12-07 10:27:31 WIB"
+  "last_updated": "2026-12-07 11:21:14 WIB"
 }
