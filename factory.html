@@ -43,7 +43,7 @@
     .bubble {
       background: rgba(255, 255, 255, 0.95); color: #0f172a; padding: 3px 8px; border-radius: 6px;
       font-size: 10px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.45);
-      max-width: 205px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       display: none; border: 1px solid #cbd5e1;
     }
     .bubble::after {
@@ -147,12 +147,13 @@
       <div class="cam-controls">
         <button class="cam-btn" onclick="setCameraView('overview')">🎥 Utama</button>
         <button class="cam-btn" onclick="setCameraView('desks')">💻 Meja Tim</button>
-        <button class="cam-btn" onclick="setCameraView('manager')">👔 Bos Jem</button>
+        <button class="cam-btn" onclick="setCameraView('qc')">📦 Meja QC &amp; Bos</button>
+        <button class="cam-btn" onclick="setCameraView('board')">📋 Papan SOP</button>
       </div>
 
       <div class="command-box">
         <div class="cloud-info">
-          🏭 <strong>AI Factory Auto-Pipeline: Nana (Riset Micro-Tool) ➔ Bimo (Build Paket ZIP) ➔ Dina (Katalog & Rekap) ➔ Indah (Kirim Telegram Verifikasi)</strong>
+          🏭 <strong>AI Factory Auto-Pipeline: Nana (Riset Micro-Tool) ➔ Bimo (Build Paket ZIP) ➔ Dina (Katalog &amp; Rekap) ➔ Indah (Kirim Telegram Verifikasi)</strong>
         </div>
         <div class="command-actions">
           <button onclick="bukaActions()">🚀 Jalankan Factory</button>
@@ -165,11 +166,11 @@
       <div id="crew-list"></div>
 
       <div class="panel-title">
-        <span>⚙️ Siklus Otomatis & Verifikasi</span>
+        <span>⚙️ Siklus Otomatis &amp; Verifikasi</span>
         <span style="color:#3fb950; font-size:10px;">● CRON + TELEGRAM</span>
       </div>
       <div class="auto-engine-card">
-        <strong>Alur Gerbang Persetujuan:</strong> Setiap jadwal otomatis membangun paket micro-tool profesional + draf jualan, mengirim ke <strong>Telegram</strong> untuk kamu uji coba, lalu merekap penjualan & peluang riset berikutnya.
+        <strong>Alur Gerbang Persetujuan:</strong> Setiap jadwal otomatis membangun paket micro-tool profesional + draf jualan, mengirim ke <strong>Telegram</strong> untuk kamu uji coba, lalu merekap penjualan &amp; peluang riset berikutnya.
       </div>
 
       <div class="panel-title">Riset Micro-Tool Aktif (Hasil Nana)</div>
@@ -200,15 +201,16 @@
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x070b14);
-    scene.fog = new THREE.FogExp2(0x070b14, 0.01);
+    scene.fog = new THREE.FogExp2(0x070b14, 0.0095);
 
     const camera = new THREE.PerspectiveCamera(42, Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1), 0.1, 1000);
-    camera.position.set(16.0, 13.5, 19.5);
+    camera.position.set(17.0, 14.0, 20.5);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -223,72 +225,271 @@
     });
 
     function setCameraView(mode) {
-      if (mode === 'overview') { camera.position.set(16.0, 13.5, 19.5); controls.target.set(0.0, 1.0, 0.0); }
-      if (mode === 'desks')    { camera.position.set(-4.5, 7.0, 10.0);  controls.target.set(-6.2, 1.1, -1.8); }
-      if (mode === 'manager')  { camera.position.set(12.5, 6.5, 12.5);  controls.target.set(8.2, 1.2, 4.2); }
+      if (mode === 'overview') { camera.position.set(17.0, 14.0, 20.5); controls.target.set(0.0, 1.0, 0.0); }
+      if (mode === 'desks')    { camera.position.set(-4.5, 7.2, 9.8);   controls.target.set(-6.2, 1.1, -1.5); }
+      if (mode === 'qc')       { camera.position.set(12.8, 6.8, 12.5);  controls.target.set(8.2, 1.1, 2.2); }
+      if (mode === 'board')    { camera.position.set(-2.2, 4.6, 2.5);   controls.target.set(-2.2, 2.0, -7.5); }
     }
 
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.85);
+    function buatTeksturKayu() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512; canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#7c4d30'; ctx.fillRect(0, 0, 512, 512);
+      const planks = 8, plankW = 512 / planks;
+      for (let i = 0; i < planks; i++) {
+        ctx.fillStyle = (i % 2 === 0) ? '#875435' : '#734529';
+        ctx.fillRect(i * plankW + 1, 0, plankW - 2, 512);
+        ctx.fillStyle = 'rgba(40, 20, 10, 0.25)';
+        ctx.fillRect(i * plankW, 0, 2, 512);
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(7, 5);
+      return tex;
+    }
+
+    function buatTeksturLayar() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256; canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 256, 128);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(6, 6, 56, 116);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(70, 14, 145, 10);
+      ctx.fillStyle = '#22c55e'; ctx.fillRect(70, 34, 172, 12);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(70, 54, 118, 12);
+      ctx.fillStyle = '#a855f7'; ctx.fillRect(70, 74, 162, 24);
+      ctx.fillStyle = '#334155'; ctx.fillRect(70, 106, 175, 12);
+      return new THREE.CanvasTexture(canvas);
+    }
+
+    function buatTeksturPapanSOP() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512; canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('AI FACTORY — MICRO-TOOL & APPROVAL SOP', 22, 36);
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(22, 48, 468, 4);
+
+      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(26, 70, 215, 70);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('1. NANA & BIMO BUILD', 38, 96);
+      ctx.font = '11.5px sans-serif';
+      ctx.fillText('Offline HTML/JS + ZIP + README', 38, 118);
+
+      ctx.fillStyle = '#0f766e'; ctx.fillRect(265, 70, 221, 70);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('2. INDAH & DINA GATE', 277, 96);
+      ctx.font = '11.5px sans-serif';
+      ctx.fillText('Kirim Telegram -> Cek -> Jual', 277, 118);
+
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(26, 156, 460, 72);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12.5px sans-serif';
+      ctx.fillText('LOOP RISET BERIKUTNYA: Rekap Penjualan -> Evaluasi Niche -> Build Baru', 38, 185);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '11px sans-serif';
+      ctx.fillText('Verifikasi manual oleh Owner sebelum rilis publik & pencatatan hasil', 38, 208);
+      return new THREE.CanvasTexture(canvas);
+    }
+
+    const screenTex = buatTeksturLayar();
+    const boardTex = buatTeksturPapanSOP();
+
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x3f2e21, 0.78);
     scene.add(hemiLight);
     const dirLight = new THREE.DirectionalLight(0xe0f2fe, 0.9);
-    dirLight.position.set(10, 18, 12);
+    dirLight.position.set(10, 20, 12);
     dirLight.castShadow = true;
     scene.add(dirLight);
+    const ceilingLight = new THREE.PointLight(0xf8fafc, 0.9, 28);
+    ceilingLight.position.set(-2.5, 3.6, -1.0);
+    scene.add(ceilingLight);
+    const mgrLight = new THREE.PointLight(0xfef3c7, 0.85, 14);
+    mgrLight.position.set(8.8, 3.5, 4.6);
+    scene.add(mgrLight);
 
-    const floorMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(22.0, 0.3, 15.0),
-      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.55 })
+    const woodFloorMat = new THREE.MeshStandardMaterial({ map: buatTeksturKayu(), roughness: 0.45 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.75 });
+    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.18, roughness: 0.08 });
+
+    const mainFloor = new THREE.Mesh(new THREE.BoxGeometry(24.0, 0.3, 16.0), woodFloorMat);
+    mainFloor.position.set(0, -0.15, 0);
+    mainFloor.receiveShadow = true;
+    scene.add(mainFloor);
+
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(24.0, 3.8, 0.3), wallMat);
+    backWall.position.set(0, 1.9, -7.85);
+    scene.add(backWall);
+
+    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.3, 3.8, 16.0), wallMat);
+    leftWall.position.set(-11.85, 1.9, 0);
+    scene.add(leftWall);
+
+    const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(3.5, 1.7, 0.08), trimMat);
+    boardFrame.position.set(-2.2, 2.05, -7.65);
+    scene.add(boardFrame);
+    const boardSurface = new THREE.Mesh(
+      new THREE.BoxGeometry(3.34, 1.54, 0.09),
+      new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.25 })
     );
-    floorMesh.position.set(0, -0.15, 0);
-    floorMesh.receiveShadow = true;
-    scene.add(floorMesh);
+    boardSurface.position.set(-2.2, 2.05, -7.64);
+    scene.add(boardSurface);
+
+    const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.025, 5.4), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
+    mgrFloor.position.set(8.2, 0.013, 4.8);
+    scene.add(mgrFloor);
+
+    const mgrWallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.4, 5.4), trimMat);
+    mgrWallLeft.position.set(4.6, 1.7, 4.8);
+    scene.add(mgrWallLeft);
+    const mgrGlassLeft = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.4, 5.2), glassMat);
+    mgrGlassLeft.position.set(4.6, 2.0, 4.8);
+    scene.add(mgrGlassLeft);
+
+    const mgrWallBack = new THREE.Mesh(new THREE.BoxGeometry(7.2, 3.4, 0.14), trimMat);
+    mgrWallBack.position.set(8.2, 1.7, 2.1);
+    scene.add(mgrWallBack);
+    const mgrGlassBack = new THREE.Mesh(new THREE.BoxGeometry(5.6, 2.4, 0.05), glassMat);
+    mgrGlassBack.position.set(8.8, 2.0, 2.1);
+    scene.add(mgrGlassBack);
+
+    // Meja QC & Packing Paket ZIP (area Indah & pengiriman Telegram)
+    const qcTable = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.82, 1.1), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.45 }));
+    qcTable.position.set(7.6, 0.41, -1.5);
+    qcTable.castShadow = true;
+    scene.add(qcTable);
+
+    const boxColors = [0xd97706, 0x0284c7, 0x16a34a];
+    boxColors.forEach((col, idx) => {
+      const zipBox = new THREE.Mesh(
+        new THREE.BoxGeometry(0.46, 0.34, 0.38),
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.6 })
+      );
+      zipBox.position.set(6.95 + idx * 0.58, 0.99, -1.5);
+      zipBox.castShadow = true;
+      scene.add(zipBox);
+    });
+
+    // Rak server build & pot tanaman
+    const serverRack = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.2, 0.85), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7, roughness: 0.3 }));
+    serverRack.position.set(-10.8, 1.1, -6.5);
+    scene.add(serverRack);
+    const serverLed = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.6, 0.05), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
+    serverLed.position.set(-10.3, 1.1, -6.5);
+    scene.add(serverLed);
+
+    function buatTanaman(x, z) {
+      const grp = new THREE.Group();
+      grp.position.set(x, 0, z);
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.2, 0.44, 16), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.7 }));
+      pot.position.y = 0.22;
+      grp.add(pot);
+      const daun = new THREE.Mesh(new THREE.DodecahedronGeometry(0.44, 1), new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.6 }));
+      daun.position.y = 0.7;
+      grp.add(daun);
+      scene.add(grp);
+    }
+    buatTanaman(-10.8, 6.5);
+    buatTanaman(3.8, 6.5);
+    buatTanaman(3.8, -6.8);
 
     const agents3D = {};
     const deskCoords = {
-      nana:    { x: -8.2, z: -3.5, color: 0xf43f5e },
-      bimo:    { x: -4.0, z: -3.5, color: 0x3b82f6 },
-      dina:    { x: -8.2, z:  1.2, color: 0x10b981 },
-      indah:   { x: -4.0, z:  1.2, color: 0xec4899 },
-      bos_jem: { x:  7.8, z:  3.8, color: 0xdc2626 }
+      nana:    { x: -8.2, z: -3.6, shirt: 0xf43f5e, hair: 0x1e1b18 },
+      bimo:    { x: -4.0, z: -3.6, shirt: 0x3b82f6, hair: 0x0f172a },
+      dina:    { x: -8.2, z:  1.4, shirt: 0x10b981, hair: 0x111827 },
+      indah:   { x: -4.0, z:  1.4, shirt: 0xec4899, hair: 0x451a03 },
+      bos_jem: { x:  8.2, z:  4.6, shirt: 0xdc2626, hair: 0x090d16, isBoss: true }
     };
 
     for (const [id, cfg] of Object.entries(deskCoords)) {
-      const desk = new THREE.Mesh(
-        new THREE.BoxGeometry(2.0, 0.78, 1.0),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 })
-      );
-      desk.position.set(cfg.x, 0.39, cfg.z + 0.45);
-      desk.castShadow = true;
-      scene.add(desk);
+      const deskGroup = new THREE.Group();
+      deskGroup.position.set(cfg.x, 0, cfg.z);
 
-      const monitor = new THREE.Mesh(
-        new THREE.BoxGeometry(1.0, 0.5, 0.06),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x38bdf8, emissiveIntensity: 0.45 })
+      const dw = cfg.isBoss ? 2.4 : 2.1;
+      const deskTop = new THREE.Mesh(
+        new THREE.BoxGeometry(dw, 0.08, 1.05),
+        new THREE.MeshStandardMaterial({ color: cfg.isBoss ? 0x1e293b : 0xf8fafc, roughness: 0.4 })
       );
-      monitor.position.set(cfg.x, 1.08, cfg.z + 0.62);
-      scene.add(monitor);
+      deskTop.position.set(0, 0.78, 0.55);
+      deskTop.castShadow = true;
+      deskTop.receiveShadow = true;
+      deskGroup.add(deskTop);
+
+      const legL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.76, 0.9), trimMat);
+      legL.position.set(-dw / 2 + 0.15, 0.38, 0.55);
+      deskGroup.add(legL);
+      const legR = legL.clone();
+      legR.position.set(dw / 2 - 0.15, 0.38, 0.55);
+      deskGroup.add(legR);
+
+      const monitor = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.54, 0.05), trimMat);
+      monitor.position.set(0, 1.22, 0.72);
+      deskGroup.add(monitor);
+
+      const screenMat = new THREE.MeshStandardMaterial({
+        color: 0x05080f, map: screenTex, emissive: 0x38bdf8, emissiveMap: screenTex, emissiveIntensity: 0.0
+      });
+      const screen = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.48, 0.06), screenMat);
+      screen.position.set(0, 1.22, 0.71);
+      deskGroup.add(screen);
+
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, 0.52), trimMat);
+      seat.position.set(0, 0.46, -0.15);
+      deskGroup.add(seat);
+      const back = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.66, 0.08), trimMat);
+      back.position.set(0, 0.83, -0.40);
+      deskGroup.add(back);
+
+      scene.add(deskGroup);
 
       const root = new THREE.Group();
-      root.position.set(cfg.x, 0, cfg.z - 0.15);
+      const homePos = new THREE.Vector3(cfg.x, 0, cfg.z - 0.14);
+      root.position.copy(homePos);
 
-      const torso = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.2, 0.18, 0.56, 16),
-        new THREE.MeshStandardMaterial({ color: cfg.color, roughness: 0.7 })
-      );
-      torso.position.y = 0.88;
+      const bodyPivot = new THREE.Group();
+      root.add(bodyPivot);
+
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.6 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: cfg.shirt, roughness: 0.7 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
+
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.18, 0.58, 16), shirtMat);
+      torso.position.set(0, 0.95, 0);
       torso.castShadow = true;
-      root.add(torso);
+      bodyPivot.add(torso);
 
-      const head = new THREE.Mesh(
-        new THREE.SphereGeometry(0.18, 18, 18),
-        new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.6 })
-      );
-      head.position.y = 1.34;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 20), skinMat);
+      head.position.set(0, 1.42, 0);
       head.castShadow = true;
-      root.add(head);
+      bodyPivot.add(head);
+
+      const hair = new THREE.Mesh(
+        new THREE.SphereGeometry(0.19, 20, 20, 0, Math.PI * 2, 0, Math.PI * 0.55),
+        new THREE.MeshStandardMaterial({ color: cfg.hair, roughness: 0.85 })
+      );
+      hair.position.set(0, 1.44, -0.01);
+      bodyPivot.add(hair);
+
+      const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.05, 0.48, 12), shirtMat);
+      armL.position.set(-0.24, 1.02, 0);
+      bodyPivot.add(armL);
+      const armR = armL.clone();
+      armR.position.set(0.24, 1.02, 0);
+      bodyPivot.add(armR);
+
+      const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.62, 12), pantsMat);
+      legL.position.set(-0.10, 0.35, 0);
+      bodyPivot.add(legL);
+      const legR = legL.clone();
+      legR.position.set(0.10, 0.35, 0);
+      bodyPivot.add(legR);
 
       scene.add(root);
-      agents3D[id] = { root, head, torso, serverStatus: 'Standby', serverBubble: '' };
+      agents3D[id] = {
+        id, root, bodyPivot, head, armL, armR, legL, legR, screenMat,
+        homePos, serverStatus: 'Standby', serverBubble: ''
+      };
     }
 
     const clock = new THREE.Clock();
@@ -298,10 +499,26 @@
       controls.update();
 
       for (const [id, ag] of Object.entries(agents3D)) {
-        ag.head.position.y = 1.34 + Math.sin(t * 3 + id.length) * 0.015;
+        const isActive = (ag.serverStatus === 'Working' || ag.serverStatus === 'Monitoring');
+        ag.bodyPivot.position.y = -0.18 + Math.sin(t * 2.2 + id.length) * 0.01;
+        ag.legL.rotation.x = -Math.PI / 2.2;
+        ag.legR.rotation.x = -Math.PI / 2.2;
+
+        if (isActive) {
+          ag.armL.rotation.x = -Math.PI / 3 + Math.sin(t * 18 + id.length) * 0.09;
+          ag.armR.rotation.x = -Math.PI / 3 + Math.cos(t * 18 + id.length) * 0.09;
+          ag.screenMat.color.setHex(0xffffff);
+          ag.screenMat.emissiveIntensity = 0.8 + Math.sin(t * 7) * 0.12;
+        } else {
+          ag.armL.rotation.x = -Math.PI / 3.6;
+          ag.armR.rotation.x = -Math.PI / 3.6 + Math.sin(t * 1.4 + id.length) * 0.04;
+          ag.screenMat.color.setHex(0x94a3b8);
+          ag.screenMat.emissiveIntensity = 0.32;
+        }
+
         const pos = new THREE.Vector3();
         ag.root.getWorldPosition(pos);
-        pos.y += 1.62;
+        pos.y += 1.65;
         pos.project(camera);
 
         const x = (pos.x * 0.5 + 0.5) * container.clientWidth;
