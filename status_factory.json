@@ -34,9 +34,50 @@
       "division": "Pengatur Jadwal Otomatis & Target Harian",
       "status": "Monitoring",
       "bubble": "Mengawasi jadwal AI Factory"
+    },
+    "raka": {
+      "name": "Raka",
+      "role": "AI Factory Niche Scout",
+      "division": "Riset Micro-Tool Unik & Spesifikasi",
+      "status": "Standby",
+      "bubble": "Spek 'Batch Watermark & Resize Studio' siap!"
+    },
+    "tama": {
+      "name": "Tama",
+      "role": "ZIP & APK Build Engineer",
+      "division": "Build Paket ZIP & Validasi APK",
+      "status": "Standby",
+      "bubble": "Paket batch_watermark_resize_studio_v1.0_20261207_102726.zip selesai!"
+    },
+    "sari": {
+      "name": "Sari",
+      "role": "AI Factory Catalog & Sales",
+      "division": "Kit Lynk.id, Gumroad & Itch.io",
+      "status": "Standby",
+      "bubble": "Kit Lynk.id, Gumroad & Itch.io siap!"
+    },
+    "laras": {
+      "name": "Laras",
+      "role": "24H Store Sync & Telegram QA",
+      "division": "Push Itch.io/Gumroad & Verifikasi Telegram",
+      "status": "Working",
+      "bubble": "Terkirim ke Telegram • Store Sync aktif"
+    },
+    "pak_bram": {
+      "name": "Pak Bram",
+      "role": "Head of AI Factory",
+      "division": "Pengatur Jadwal Otomatis & Target Harian",
+      "status": "Monitoring",
+      "bubble": "Mengawasi jadwal AI Factory"
     }
   },
   "logs": [
+    "[10:27:31 WIB] SELESAI: 'Batch Watermark & Resize Studio' ($12 / Rp 49,000) siap di 3 jalur penjualan.",
+    "[10:27:31 WIB] Laras mengirim 'batch_watermark_resize_studio_v1.0_20261207_102726.zip' ke Telegram (Itch.io: OK, Gumroad: OK).",
+    "[10:27:26 WIB] Sari menyiapkan kit katalog ($12 / Rp 49,000) untuk 'Batch Watermark & Resize Studio'.",
+    "[10:27:26 WIB] Tama merakit paket profesional 'batch_watermark_resize_studio_v1.0_20261207_102726.zip' (6489 bytes) dan menyerahkan ke Sari.",
+    "[10:27:13 WIB] Raka menyelesaikan riset micro-tool 'Batch Watermark & Resize Studio' ($12) dan menyerahkan ke Tama.",
+    "[10:27:11 WIB] Pak Bram memulai jadwal otomatis AI Factory (paket #2/2 hari ini).",
     "[08:00:21 WIB] SELESAI: 'SRT Subtitle Timing & Cleaner Pro' ($14) dikirim ke Telegram untuk diverifikasi.",
     "[08:00:21 WIB] Indah mengirim 'srt_subtitle_editor_cleaner_v1.0_20261207_080020.zip' + draf jualan ke Telegram untuk kamu uji coba.",
     "[08:00:20 WIB] Dina menyiapkan draf katalog '$14' untuk 'SRT Subtitle Timing & Cleaner Pro'.",
@@ -46,10 +87,10 @@
   ],
   "watchlist": [
     {
-      "title": "SRT Subtitle Timing & Cleaner Pro ($14)",
+      "title": "Batch Watermark & Resize Studio ($12 / Rp 49,000)",
       "url": "https://github.com/webcode-collab/zona-nganggur",
-      "engagement_score": 158895,
-      "dub_type": "Micro-Tool • Video & Localization Utility"
+      "engagement_score": 474753,
+      "dub_type": "Micro-Tool • Creator & E-Commerce Utility"
     }
   ],
   "sales_summary": {
@@ -61,17 +102,20 @@
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-07",
-    "tools_count": 1
+    "tools_count": 2
   },
   "active_work": 0,
   "latest_product": {
-    "product_name": "SRT Subtitle Timing & Cleaner Pro",
-    "slug": "srt_subtitle_editor_cleaner",
+    "product_name": "Batch Watermark & Resize Studio",
+    "slug": "batch_watermark_resize_studio",
     "version": "v1.0",
-    "price_usd": 14,
-    "zip_file": "studio_factory/releases/srt_subtitle_editor_cleaner_v1.0_20261207_080020.zip",
+    "price_usd": 12,
+    "price_idr": 49000,
+    "zip_file": "studio_factory/releases/batch_watermark_resize_studio_v1.0_20261207_102726.zip",
+    "listing_kit": "studio_factory/listing_kits/batch_watermark_resize_studio_v1.0_LISTING_KIT.md",
+    "download_url": "https://github.com/webcode-collab/zona-nganggur/raw/main/studio_factory/releases/batch_watermark_resize_studio_v1.0_20261207_102726.zip",
     "approval_status": "pending_owner_verification",
-    "updated_at": "2026-12-07 08:00:20 WIB"
+    "updated_at": "2026-12-07 10:27:26 WIB"
   },
-  "last_updated": "2026-12-07 08:00:21 WIB"
+  "last_updated": "2026-12-07 10:27:31 WIB"
 }

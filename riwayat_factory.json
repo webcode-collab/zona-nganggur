@@ -1,6 +1,7 @@
 {
   "produced_slugs": [
-    "srt_subtitle_editor_cleaner"
+    "srt_subtitle_editor_cleaner",
+    "batch_watermark_resize_studio"
   ],
   "packages": [
     {
@@ -12,6 +13,17 @@
       "telegram_sent": true,
       "status": "awaiting_verification",
       "created_at": "2026-12-07 08:00:21 WIB"
+    },
+    {
+      "product_name": "Batch Watermark & Resize Studio",
+      "slug": "batch_watermark_resize_studio",
+      "version": "v1.0",
+      "price_usd": 12,
+      "price_idr": 49000,
+      "zip_file": "studio_factory/releases/batch_watermark_resize_studio_v1.0_20261207_102726.zip",
+      "telegram_sent": true,
+      "status": "awaiting_verification",
+      "created_at": "2026-12-07 10:27:31 WIB"
     }
   ]
 }
