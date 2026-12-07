@@ -1,0 +1,77 @@
+{
+  "crew": {
+    "nana": {
+      "name": "Nana",
+      "role": "AI Factory Niche Scout",
+      "division": "Riset Micro-Tool Unik & Spesifikasi",
+      "status": "Standby",
+      "bubble": "Spek 'SRT Subtitle Timing & Cleaner Pro' siap!"
+    },
+    "bimo": {
+      "name": "Bimo",
+      "role": "Micro-Tool Builder",
+      "division": "Coding Aplikasi Offline & Paket ZIP",
+      "status": "Standby",
+      "bubble": "Paket srt_subtitle_editor_cleaner_v1.0_20261207_080020.zip selesai!"
+    },
+    "dina": {
+      "name": "Dina",
+      "role": "AI Factory Catalog & Sales",
+      "division": "Materi Jualan & Rekap Penjualan",
+      "status": "Standby",
+      "bubble": "Materi katalog & rekap siap!"
+    },
+    "indah": {
+      "name": "Indah",
+      "role": "24H QA & Approval Guard",
+      "division": "Kirim Uji Coba Telegram & Gerbang Rilis",
+      "status": "Working",
+      "bubble": "Terkirim ke Telegram • Menunggu verifikasi"
+    },
+    "bos_jem": {
+      "name": "Bos Jem",
+      "role": "Head of AI Factory",
+      "division": "Pengatur Jadwal Otomatis & Target Harian",
+      "status": "Monitoring",
+      "bubble": "Mengawasi jadwal AI Factory"
+    }
+  },
+  "logs": [
+    "[08:00:21 WIB] SELESAI: 'SRT Subtitle Timing & Cleaner Pro' ($14) dikirim ke Telegram untuk diverifikasi.",
+    "[08:00:21 WIB] Indah mengirim 'srt_subtitle_editor_cleaner_v1.0_20261207_080020.zip' + draf jualan ke Telegram untuk kamu uji coba.",
+    "[08:00:20 WIB] Dina menyiapkan draf katalog '$14' untuk 'SRT Subtitle Timing & Cleaner Pro'.",
+    "[08:00:20 WIB] Bimo merakit paket profesional 'srt_subtitle_editor_cleaner_v1.0_20261207_080020.zip' (6733 bytes) dan menyerahkan ke Dina.",
+    "[08:00:04 WIB] Nana menyelesaikan riset micro-tool 'SRT Subtitle Timing & Cleaner Pro' ($14) dan menyerahkan ke Bimo.",
+    "[08:00:03 WIB] Bos Jem memulai jadwal otomatis AI Factory (paket #1/2 hari ini)."
+  ],
+  "watchlist": [
+    {
+      "title": "SRT Subtitle Timing & Cleaner Pro ($14)",
+      "url": "https://github.com/webcode-collab/zona-nganggur",
+      "engagement_score": 158895,
+      "dub_type": "Micro-Tool • Video & Localization Utility"
+    }
+  ],
+  "sales_summary": {
+    "total_orders": 0,
+    "gross_revenue_usd": 0.0,
+    "verified_products": 0
+  },
+  "factory_name": "AI Factory",
+  "office_open": true,
+  "daily_quota": {
+    "date": "2026-12-07",
+    "tools_count": 1
+  },
+  "active_work": 0,
+  "latest_product": {
+    "product_name": "SRT Subtitle Timing & Cleaner Pro",
+    "slug": "srt_subtitle_editor_cleaner",
+    "version": "v1.0",
+    "price_usd": 14,
+    "zip_file": "studio_factory/releases/srt_subtitle_editor_cleaner_v1.0_20261207_080020.zip",
+    "approval_status": "pending_owner_verification",
+    "updated_at": "2026-12-07 08:00:20 WIB"
+  },
+  "last_updated": "2026-12-07 08:00:21 WIB"
+}

@@ -1,0 +1,17 @@
+{
+  "produced_slugs": [
+    "srt_subtitle_editor_cleaner"
+  ],
+  "packages": [
+    {
+      "product_name": "SRT Subtitle Timing & Cleaner Pro",
+      "slug": "srt_subtitle_editor_cleaner",
+      "version": "v1.0",
+      "price_usd": 14,
+      "zip_file": "studio_factory/releases/srt_subtitle_editor_cleaner_v1.0_20261207_080020.zip",
+      "telegram_sent": true,
+      "status": "awaiting_verification",
+      "created_at": "2026-12-07 08:00:21 WIB"
+    }
+  ]
+}
