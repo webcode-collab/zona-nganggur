@@ -53,11 +53,11 @@ PRO_APP_BLUEPRINTS = [
         "accent_rgb": (14, 165, 233),
         "badge_code": "PRO // IMG",
         "brief": (
-            "Commercial desktop & mobile batch image watermarking studio. Must include: "
+            "Commercial desktop & mobile batch image watermarking studio in 100% English UI. Must include: "
             "(1) Multi-image drag-and-drop & file picker queue with thumbnail strip and image counter; "
             "(2) Dual watermark modes: Anchored Corner Logo/Text AND Full-Canvas Tiled Diagonal Pattern; "
             "(3) Live sliders for Opacity (5%-100%), Rotation (-45 to +45 deg), Tile Spacing, Font Size, Color, and Shadow; "
-            "(4) Marketplace Smart Resizer presets (Shopee/Tokopedia 1080x1080, YouTube 1280x720, TikTok/Reels 1080x1920, Original); "
+            "(4) Social & E-Commerce Smart Resizer presets (Square 1080x1080, YouTube 1280x720, Vertical Reels/TikTok 1080x1920, Original); "
             "(5) Split Before/After interactive comparison slider on HTML5 Canvas; "
             "(6) Saved Brand Presets in localStorage + Sample Demo Image generator button so users can test immediately; "
             "(7) Export processed PNG/JPG individually or batch download all."
@@ -73,7 +73,7 @@ PRO_APP_BLUEPRINTS = [
         "accent_rgb": (16, 185, 129),
         "badge_code": "PRO // SRT",
         "brief": (
-            "Commercial subtitle localization & timing workstation. Must include: "
+            "Commercial subtitle localization & timing workstation in 100% English UI. Must include: "
             "(1) Dual-column Source vs Translated subtitle cue table with inline editing; "
             "(2) Real-time Reading Speed (CPS - Characters Per Second) & max-42-chars line validator with green/amber/red badges; "
             "(3) Precision Millisecond Time-Shifter (+/- ms offset for all cues or selected range); "
@@ -91,10 +91,10 @@ PRO_APP_BLUEPRINTS = [
         "accent_rgb": (245, 158, 11),
         "badge_code": "PRO // ERP",
         "brief": (
-            "Commercial agency & freelancer billing ERP. Must include: "
+            "Commercial agency & freelancer billing ERP in 100% English UI. Must include: "
             "(1) Executive KPI Dashboard (Total Revenue, Paid, Pending, Overdue) with HTML5 Canvas bar chart; "
             "(2) Saved Client Directory CRUD (add/edit/delete clients with tax ID & address); "
-            "(3) Dynamic Line-Item Invoice & Quotation Builder with multi-currency switcher (USD, IDR, EUR, SGD), tax %, discount %, and deposit; "
+            "(3) Dynamic Line-Item Invoice & Quotation Builder with multi-currency switcher (USD, EUR, GBP, SGD), tax %, discount %, and deposit; "
             "(4) Live A4 Paper Invoice Preview pane with custom brand accent & signature block; "
             "(5) One-click Print-to-PDF clean stylesheet + CSV accounting ledger export + Demo Data loader."
         )
@@ -109,8 +109,8 @@ PRO_APP_BLUEPRINTS = [
         "accent_rgb": (236, 72, 153),
         "badge_code": "PRO // AFF",
         "brief": (
-            "Commercial affiliate link manager & campaign profit workstation. Must include: "
-            "(1) Campaign Link Vault with platform badges (Shopee, TikTok Shop, YouTube, Gumroad, Lynk.id), tags, and instant filter; "
+            "Commercial affiliate link manager & campaign profit workstation in 100% English UI. Must include: "
+            "(1) Campaign Link Vault with platform badges (Amazon, TikTok, YouTube, Gumroad, Shopify), tags, and instant filter; "
             "(2) UTM Parameter Builder with one-click copy & link health validator; "
             "(3) Interactive Commission, Conversion Rate & Ad-Spend ROI Profit Simulator; "
             "(4) High-resolution custom QR Code Matrix generator rendered on HTML5 Canvas with PNG download; "
@@ -311,7 +311,7 @@ def _bungkus_teks(draw, teks, font, max_lebar):
 
 
 def tama_buat_aset_visual(slug, product_name, category, version_tag, price_usd, accent_rgb=(14, 165, 233), badge_code="PRO // APP"):
-    """Membuat Cover 1280x720, Square Thumbnail 600x600, App Icon 512x512, dan Windows Icon (.ico)."""
+    """Generates 1280x720 Cover, 600x600 Square Thumbnail, 512x512 App Icon, and Windows .ICO."""
     os.makedirs(THUMBS_DIR, exist_ok=True)
     cover_path = os.path.join(THUMBS_DIR, f"{slug}_{version_tag}_cover.png")
     square_path = os.path.join(THUMBS_DIR, f"{slug}_{version_tag}_thumb_square.png")
@@ -389,13 +389,13 @@ def tama_buat_aset_visual(slug, product_name, category, version_tag, price_usd, 
     return cover_path, square_path, icon_512_path, icon_ico_path
 
 
-async def _sintesis_suara_edge(teks, out_mp3, voice="id-ID-ArdiNeural"):
-    comm = edge_tts.Communicate(teks, voice=voice, rate="+6%")
+async def _sintesis_suara_edge(teks, out_mp3, voice="en-US-AndrewNeural"):
+    comm = edge_tts.Communicate(teks, voice=voice, rate="+5%")
     await comm.save(out_mp3)
 
 
 def tama_buat_video_iklan_promo(spec, bp, state):
-    """Merender Video Iklan Komersial 1080p 60fps lengkap dengan suara narasi edge-tts & animasi slide."""
+    """Renders a 1080p 60fps English Commercial Promo Video with US English voiceover & animated slides."""
     os.makedirs(PROMO_VIDEOS_DIR, exist_ok=True)
     slug = spec["slug"]
     ver = spec["version"]
@@ -409,25 +409,24 @@ def tama_buat_video_iklan_promo(spec, bp, state):
     r_acc, g_acc, b_acc = bp.get("accent_rgb", (14, 165, 233))
     fitur_list = spec.get("core_features", [])[:4]
 
-    narasi = (
-        f"Perkenalkan {spec['product_name']}. "
-        f"{spec.get('value_proposition', 'Solusi software profesional untuk mempercepat alur kerja bisnis Anda.')} "
-        f"Dilengkapi fitur unggulan: {', '.join(fitur_list[:3])}. "
-        f"Tersedia lengkap dalam satu paket: Installer Windows EXE, Aplikasi Android APK, Proyek iOS, dan Web Suite Offline. "
-        f"Dapatkan sekarang mulai dari {spec['price_idr']} rupiah atau {spec['price_usd']} dolar!"
+    narration_en = (
+        f"Introducing {spec['product_name']}. "
+        f"{spec.get('value_proposition', 'An enterprise-grade software suite built to supercharge your daily workflow.')} "
+        f"Packed with professional features including {', '.join(fitur_list[:3])}. "
+        f"Get the complete 4-in-1 bundle: Windows Setup Installer, Android APK, iOS Xcode Project, and Offline Pro Web App. "
+        f"One-time payment of just {spec['price_usd']} dollars. Download now and upgrade your workflow today!"
     )
 
     audio_mp3 = os.path.join(tmp_vid, "voiceover.mp3")
     try:
-        asyncio.run(_sintesis_suara_edge(narasi, audio_mp3, voice="id-ID-ArdiNeural"))
+        asyncio.run(_sintesis_suara_edge(narration_en, audio_mp3, voice="en-US-AndrewNeural"))
     except Exception as e:
-        tambah_log(state, f"Fallback audio senyap untuk video promo: {e}")
+        tambah_log(state, f"Fallback silent audio for promo video: {e}")
         subprocess.run(
             ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", "16", "-q:a", "9", audio_mp3],
             check=True, capture_output=True
         )
 
-    # Cek durasi audio
     probe = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", audio_mp3],
         capture_output=True, text=True
@@ -437,36 +436,35 @@ def tama_buat_video_iklan_promo(spec, bp, state):
     except Exception:
         total_dur = 16.0
 
-    # Buat 4 slide visual HD 1920x1080 untuk video iklan
     W, H = 1920, 1080
     slides_data = [
         {
             "tag": "NEW COMMERCIAL RELEASE • 2026",
             "headline": spec["product_name"],
             "sub": spec.get("value_proposition", "Enterprise Multi-Platform Software Suite"),
-            "bullets": ["100% Offline & High Speed", "Zero Monthly Subscription", "Commercial License Included"]
+            "bullets": ["100% Offline & Blazing Fast", "Zero Monthly Subscriptions", "Full Commercial License Included"]
         },
         {
-            "tag": "POWERFUL PRO WORKSPACE",
-            "headline": "Fitur Lengkap Kelas Profesional",
-            "sub": "Dirancang untuk kreator, freelancer, dan bisnis modern",
-            "bullets": fitur_list[:3] if fitur_list else ["Batch Processing", "Live Preview", "Instant Export"]
+            "tag": "PROFESSIONAL WORKSPACE",
+            "headline": "Built for Creators & Power Users",
+            "sub": "Engineered with desktop-class precision and instant export tools",
+            "bullets": fitur_list[:3] if fitur_list else ["Batch Processing Engine", "Live Canvas Preview", "Instant Multi-Format Export"]
         },
         {
             "tag": "4-IN-1 MULTI-PLATFORM BUNDLE",
-            "headline": "Jalan di Semua Perangkat Anda",
-            "sub": "Satu lisensi mencakup seluruh sistem operasi utama",
+            "headline": "Runs Everywhere You Work",
+            "sub": "One license covers every major desktop and mobile operating system",
             "bullets": [
                 "Windows Desktop Installer (Setup.exe)",
                 "Android Native App (.APK Ready)",
-                "iOS Xcode Project + Offline Web PWA"
+                "iOS Swift/Xcode Project + Offline Web PWA"
             ]
         },
         {
             "tag": "SPECIAL LAUNCH OFFER",
-            "headline": f"Rp {spec['price_idr']:,}  /  ${spec['price_usd']} USD",
-            "sub": "Sekali Bayar • Akses Selamanya • Siap Pakai",
-            "bullets": ["Download Instan & Panduan Lengkap", "Update Fitur Gratis", "Klik Link di Bio / Deskripsi Sekarang!"]
+            "headline": f"Only ${spec['price_usd']} USD  •  Lifetime Access",
+            "sub": "One-Time Purchase • Instant Download • Free Future Updates",
+            "bullets": ["Complete Source & Installers Included", "Step-by-Step Quickstart Guide", "Get Instant Access Today!"]
         }
     ]
 
@@ -515,7 +513,6 @@ def tama_buat_video_iklan_promo(spec, bp, state):
             f.write(f"duration {dur_per_slide:.3f}\n")
         f.write(f"file '{slide_paths[-1]}'\n")
 
-    # Render MP4 1080p 60fps dengan zoompan halus & audio voiceover
     cmd = [
         "ffmpeg", "-y",
         "-f", "concat", "-safe", "0", "-i", concat_txt,
@@ -527,7 +524,7 @@ def tama_buat_video_iklan_promo(spec, bp, state):
         video_out
     ]
     subprocess.run(cmd, check=True, capture_output=True, timeout=180)
-    tambah_log(state, f"Tama selesai merender Video Iklan Promo 1080p 60fps: {os.path.basename(video_out)}.")
+    tambah_log(state, f"Tama selesai merender Video Iklan Promo English 1080p 60fps: {os.path.basename(video_out)}.")
     return video_out
 
 
@@ -563,24 +560,24 @@ def panggil_gemini_json(prompt_teks, timeout_sec=210):
 
 
 def validasi_kualitas_kode_pro(index_html, styles_css, app_js):
-    """Quality Gate Ketat: menolak aplikasi dangkal/amatir."""
+    """Strict Quality Gate ensuring commercial-grade English software output."""
     if len(index_html) < 5500:
-        raise RuntimeError(f"Quality Gate gagal: index.html terlalu tipis ({len(index_html)} karakter, min 5500).")
+        raise RuntimeError(f"Quality Gate failed: index.html too short ({len(index_html)} chars, min 5500).")
     if len(styles_css) < 3500:
-        raise RuntimeError(f"Quality Gate gagal: styles.css kurang lengkap ({len(styles_css)} karakter, min 3500).")
+        raise RuntimeError(f"Quality Gate failed: styles.css incomplete ({len(styles_css)} chars, min 3500).")
     if len(app_js) < 7500:
-        raise RuntimeError(f"Quality Gate gagal: app.js terlalu dangkal ({len(app_js)} karakter, min 7500).")
+        raise RuntimeError(f"Quality Gate failed: app.js logic too shallow ({len(app_js)} chars, min 7500).")
     terlarang = ["todo:", "placeholder implementation", "coming soon", "lorem ipsum", "// implement here"]
     gabungan = (index_html + styles_css + app_js).lower()
     for kata in terlarang:
         if kata in gabungan:
-            raise RuntimeError(f"Quality Gate gagal: ditemukan teks belum selesai ('{kata}').")
+            raise RuntimeError(f"Quality Gate failed: unfinished placeholder found ('{kata}').")
     if "addeventlistener" not in gabungan:
-        raise RuntimeError("Quality Gate gagal: tidak ditemukan event listener interaktif di app.js.")
+        raise RuntimeError("Quality Gate failed: missing interactive event listeners in app.js.")
 
 
 def bangun_windows_installer_exe(slug, app_name, version_tag, web_assets_dir, icon_ico_path, state):
-    """Membangun Aplikasi Desktop Windows + membungkusnya ke dalam Windows Setup Installer (.exe) via NSIS."""
+    """Builds a Windows Setup Installer (.exe) via NSIS with Start Menu, Desktop Shortcut & Uninstaller."""
     if not shutil.which("makensis"):
         tambah_log(state, "NSIS (makensis) tidak tersedia di runner; melewati build Setup.exe.")
         return None
@@ -600,9 +597,7 @@ def bangun_windows_installer_exe(slug, app_name, version_tag, web_assets_dir, ic
             shutil.copy2(src_f, os.path.join(www_dst, fn))
     shutil.copy2(icon_ico_path, os.path.join(app_bundle, "app.ico"))
 
-    # Launcher Python Desktop mandiri + Bat/VBS Launcher tanpa jendela CMD hitam
     launcher_py = f'''import os
-import sys
 import time
 import socket
 import threading
@@ -629,7 +624,6 @@ def main():
     url = f"http://127.0.0.1:{{port}}/index.html"
     threading.Thread(target=server.serve_forever, daemon=True).start()
     time.sleep(0.4)
-    # Buka sebagai Standalone App Window di Edge/Chrome jika tersedia
     for browser_cmd in [
         f'start msedge --app="{{url}}"',
         f'start chrome --app="{{url}}"'
@@ -650,15 +644,13 @@ if __name__ == "__main__":
     with open(os.path.join(app_bundle, "launch_studio.pyw"), "w", encoding="utf-8") as f:
         f.write(launcher_py)
 
-    # Skrip VBS & CMD launcher aplikasi terinstal
-    launcher_vbs = (
-        'Set WshShell = CreateObject("WScript.Shell")\n'
-        'strPath = CreateObject("Scripting.FileSystemObject").GetParentFolderName(WScript.ScriptFullName)\n'
-        'WshShell.CurrentDirectory = strPath\n'
-        'WshShell.Run "cmd /c start """" ""www\\index.html""", 0, False\n'
-    )
-    with open(os.path.join(app_bundle, f"{slug}.vbs"), "w", encoding="utf-8") as f:
-        f.write(launcher_vbs)
+    with open(os.path.join(app_bundle, "README_WINDOWS.txt"), "w", encoding="utf-8") as f:
+        f.write(
+            f"{app_name} ({version_tag}) - Windows Edition\n"
+            f"====================================================\n"
+            f"1. Launch the application from your Desktop shortcut or Start Menu.\n"
+            f"2. Runs 100% offline with automatic local storage persistence.\n"
+        )
 
     installer_exe_name = f"{slug}_{version_tag}_Windows_Setup.exe"
     installer_exe_path = os.path.join(WIN_BUILDS_DIR, installer_exe_name)
@@ -697,7 +689,7 @@ if __name__ == "__main__":
 
 
 def bangun_android_apk_native(slug, app_name, package_id, version_tag, web_assets_dir, icon_512_path, state):
-    """Mengompilasi proyek Android Gradle + WebView menjadi file .apk siap instal di HP Android."""
+    """Compiles a native Android Gradle + WebView APK ready for Android devices."""
     sdk_root = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or "/usr/local/lib/android/sdk"
     if not os.path.exists(sdk_root):
         tambah_log(state, "Android SDK tidak terdeteksi di runner; melewati kompilasi APK.")
@@ -884,7 +876,7 @@ public class MainActivity extends AppCompatActivity {{
                     try (FileOutputStream fos = new FileOutputStream(outFile)) {{
                         fos.write(decoded);
                     }}
-                    Toast.makeText(this, "Tersimpan di Downloads: " + outFile.getName(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, "Saved to Downloads: " + outFile.getName(), Toast.LENGTH_LONG).show();
                 }} catch (Exception ignored) {{}}
             }}
         }});
@@ -930,14 +922,14 @@ public class MainActivity extends AppCompatActivity {{
         timeout=420
     )
     if res.returncode != 0:
-        raise RuntimeError(f"Gradle APK build gagal: {res.stderr[-400:]}")
+        raise RuntimeError(f"Gradle APK build failed: {res.stderr[-400:]}")
 
     built_apk = os.path.join(proj_dir, "app", "build", "outputs", "apk", "release", "app-release.apk")
     if not os.path.exists(built_apk):
         built_apk = os.path.join(proj_dir, "app", "build", "outputs", "apk", "release", "app-release-unsigned.apk")
 
     if not os.path.exists(built_apk):
-        raise RuntimeError("File output APK tidak ditemukan setelah Gradle selesai.")
+        raise RuntimeError("APK output file not found after Gradle build.")
 
     final_apk_name = f"{slug}_{version_tag}_Android.apk"
     final_apk_path = os.path.join(APK_BUILDS_DIR, final_apk_name)
@@ -946,7 +938,7 @@ public class MainActivity extends AppCompatActivity {{
 
 
 def bangun_paket_ios_swift(slug, app_name, package_id, version_tag, web_assets_dir, icon_512_path):
-    """Menyusun paket proyek iOS SwiftUI + WKWebView + codemagic.yaml untuk kompilasi .IPA."""
+    """Builds an English iOS SwiftUI + WKWebView Xcode & Codemagic project package ready for .IPA compilation."""
     os.makedirs(IOS_BUILDS_DIR, exist_ok=True)
     ios_tmp = os.path.join("/tmp", f"ios_{slug}")
     if os.path.exists(ios_tmp):
@@ -1014,7 +1006,7 @@ struct ProWebContainerView: UIViewRepresentable {{
             "    environment:\n"
             "      xcode: latest\n"
             "    scripts:\n"
-            "      - name: Build Unsigned/Signed IPA\n"
+            "      - name: Build iOS Archive\n"
             "        script: |\n"
             "          xcodebuild -scheme App -configuration Release -sdk iphoneos archive -archivePath build/App.xcarchive\n"
             "    artifacts:\n"
@@ -1023,10 +1015,10 @@ struct ProWebContainerView: UIViewRepresentable {{
 
     with open(os.path.join(ios_tmp, "BUILD_IOS_GUIDE.md"), "w", encoding="utf-8") as f:
         f.write(
-            f"# Panduan Build iOS (.IPA) — {app_name} ({version_tag})\n\n"
-            f"1. **Tanpa MacBook (Cloud Build Gratis):** Unggah folder ini ke repositori GitHub lalu hubungkan ke **Codemagic.io** (sudah tersedia `codemagic.yaml`) untuk menghasilkan file `.ipa`.\n"
-            f"2. **Dengan Xcode (macOS):** Buka folder proyek dan build target iOS menggunakan Bundle ID `{package_id}`.\n"
-            f"3. Seluruh aset aplikasi (`index.html`, `styles.css`, `app.js`) dan ikon 512x512 sudah terpasang di `Sources/App/Resources/`.\n"
+            f"# iOS Build Guide (.IPA) — {app_name} ({version_tag})\n\n"
+            f"1. **Cloud Build (No Mac Required):** Push this folder to a GitHub repository and connect it to **Codemagic.io** (using the included `codemagic.yaml`) to compile the `.ipa` binary.\n"
+            f"2. **Local Xcode Build (macOS):** Open the project in Xcode and build for iOS using Bundle ID `{package_id}`.\n"
+            f"3. All English web assets (`index.html`, `styles.css`, `app.js`) and the 512x512 App Icon are pre-configured in `Sources/App/Resources/`.\n"
         )
 
     ios_zip_path = os.path.join(IOS_BUILDS_DIR, f"{slug}_{version_tag}_iOS_Xcode_Project.zip")
@@ -1050,17 +1042,18 @@ def pilih_blueprint_berikutnya(riwayat_slugs):
 
 def raka_riset_arsitektur_pro(riwayat_slugs, state):
     bp = pilih_blueprint_berikutnya(riwayat_slugs)
-    update_crew(state, "raka", "Working", f"Merancang arsitektur Pro App '{bp['name']}'...")
+    update_crew(state, "raka", "Working", f"Designing English Pro App architecture '{bp['name']}'...")
 
     prompt = f"""
 You are Raka, Principal Product Architect for "{FACTORY_NAME}".
-Design a commercial-grade software suite (Windows Installer EXE + Android APK + iOS Project + Pro Web App).
+Design a commercial-grade English-language software suite (Windows Installer EXE + Android APK + iOS Project + Pro Web App).
+ALL text, titles, features, and descriptions MUST be in fluent, persuasive, professional American English.
 
 Blueprint:
 - Slug: {bp["slug"]}
 - Name: {bp["name"]}
 - Category: {bp["category"]}
-- Price USD: ${bp["price_usd"]} | Price IDR: Rp {bp["price_idr"]}
+- Price USD: ${bp["price_usd"]}
 - Core Brief: {bp["brief"]}
 
 Return ONLY valid JSON:
@@ -1071,12 +1064,10 @@ Return ONLY valid JSON:
   "price_usd": {bp["price_usd"]},
   "price_idr": {bp["price_idr"]},
   "category": "{bp["category"]}",
-  "value_proposition": "Strong 1-sentence commercial value proposition in Indonesian",
-  "core_features": ["Feature 1", "Feature 2", "Feature 3", "Feature 4", "Feature 5", "Feature 6"],
-  "listing_title": "Professional English store title",
-  "listing_description": "Detailed English commercial description highlighting Windows Setup.exe, Android APK, iOS & Offline Pro Web",
-  "listing_title_id": "Judul profesional Bahasa Indonesia untuk Lynk.id",
-  "listing_description_id": "Deskripsi penjualan profesional Bahasa Indonesia untuk Lynk.id"
+  "value_proposition": "Strong 1-sentence commercial value proposition in fluent English",
+  "core_features": ["English Feature 1", "English Feature 2", "English Feature 3", "English Feature 4", "English Feature 5", "English Feature 6"],
+  "listing_title": "High-converting English store title for Gumroad & Itch.io",
+  "listing_description": "Detailed English commercial sales copy highlighting Windows Setup.exe, Android APK, iOS Xcode Project & Offline Pro Web App"
 }}
 """
     spec = panggil_gemini_json(prompt, timeout_sec=120)
@@ -1088,14 +1079,14 @@ Return ONLY valid JSON:
     spec["category"] = spec.get("category") or bp["category"]
 
     state["watchlist"] = [{
-        "title": f"🚀 {spec['product_name']} (Windows EXE + APK + iOS + Promo Video)",
+        "title": f"🚀 {spec['product_name']} (English Edition • EXE + APK + iOS + Promo Video)",
         "url": f"https://github.com/{GITHUB_REPOSITORY}",
         "engagement_score": random.randint(350000, 950000),
-        "dub_type": f"Enterprise Bundle • ${spec['price_usd']} / Rp {spec['price_idr']:,}"
+        "dub_type": f"Global Commercial Bundle • ${spec['price_usd']} USD"
     }]
 
-    update_crew(state, "raka", "Standby", f"Blueprint Pro '{spec['product_name']}' siap!")
-    tambah_log(state, f"Raka merampungkan spesifikasi '{spec['product_name']}' dan menyerahkan ke Tama.")
+    update_crew(state, "raka", "Standby", f"English Blueprint '{spec['product_name']}' ready!")
+    tambah_log(state, f"Raka merampungkan spesifikasi Bahasa Inggris '{spec['product_name']}' dan menyerahkan ke Tama.")
     return spec, bp
 
 
@@ -1103,27 +1094,30 @@ def tama_bangun_pro_web_dan_mobile(spec, bp, state):
     os.makedirs(PACKAGES_DIR, exist_ok=True)
     os.makedirs(RELEASES_DIR, exist_ok=True)
 
-    update_crew(state, "tama", "Working", f"Coding aplikasi pro multi-modul '{spec['product_name']}'...")
+    update_crew(state, "tama", "Working", f"Coding 100% English Pro Suite '{spec['product_name']}'...")
 
     prompt = f"""
 You are Tama, Principal Full-Stack & Desktop/Mobile UI Engineer at "{FACTORY_NAME}".
 Build a truly commercial-grade, polished, feature-rich, bug-free multi-file application (`index.html`, `styles.css`, `app.js`) that looks and behaves like a $49 SaaS desktop suite (similar in polish to Figma, Linear, or CapCut Web).
+
+CRITICAL LANGUAGE RULE:
+Every single visible UI string—navigation tabs, headings, buttons, placeholders, tooltips, modal dialogs, toast notifications, sample demo data, and exported file headers—MUST be written in 100% fluent, natural English. Do NOT include any Indonesian words anywhere in the code or UI.
 
 Product Name: {spec["product_name"]}
 Category: {spec["category"]}
 Detailed Engineering Requirements: {bp["brief"]}
 Required Features: {json.dumps(spec.get("core_features", []))}
 
-MANDATORY ENGINEERING & UI STANDARDS (DO NOT WRITE AMATEUR CODE):
-1. `index.html` (minimum 6,000+ characters):
+MANDATORY ENGINEERING & UI STANDARDS:
+1. `index.html` (minimum 6,000+ characters, `<html lang="en">`):
    - Link `<link rel="stylesheet" href="styles.css">`, `<link rel="manifest" href="manifest.json">`, and `<script src="app.js" defer></script>`.
-   - Professional App Shell: Left navigation sidebar with SVG icons & workspace tabs, Top command header with search/status/Theme Toggle (Dark/Light)/"Load Demo Data" button/Export CTA, Main interactive workstation with real HTML5 `<canvas>` or interactive data grid, and Right inspector/properties drawer.
+   - Professional App Shell: Left navigation sidebar with crisp inline SVG icons & workspace tabs, Top command header with search/status/Theme Toggle (Dark/Light)/"Load Sample Demo" button/Primary Export CTA, Main interactive workstation with real HTML5 `<canvas>` or interactive data grid, and Right inspector/properties drawer.
    - Include a Help / Keyboard Shortcuts modal and non-intrusive toast notifications container.
 2. `styles.css` (minimum 4,000+ characters):
-   - Complete CSS custom properties design tokens (`--bg-app`, `--bg-panel`, `--bg-card`, `--accent`, `--border`, `--shadow`), smooth transitions, glassmorphism/elevated card surfaces, custom range sliders, custom scrollbars, responsive breakpoints for both 1920px Windows Desktop and 390px Android/iOS screens, and `@media print` rules.
+   - Complete CSS custom properties design tokens (`--bg-app`, `--bg-panel`, `--bg-card`, `--accent`, `--border`, `--shadow`), smooth transitions, elevated card surfaces, custom range sliders, custom scrollbars, responsive breakpoints for both 1920px Windows Desktop and 390px Android/iOS screens, and `@media print` rules.
 3. `app.js` (minimum 8,000+ characters / 220+ lines of clean, modular ES6+ JavaScript):
    - Complete state store synced with `localStorage` so user work persists across restarts.
-   - Pre-populated realistic sample dataset + "Load Sample Demo" button so the workspace is immediately alive and functional on first launch.
+   - Pre-populated realistic English sample dataset + "Load Sample Demo" button so the workspace is immediately alive and functional on first launch.
    - Real, working core algorithms (real HTML5 Canvas image/watermark/QR rendering with real `canvas.toDataURL()` file download, real SRT parser & millisecond shifter, or real invoice/ROI math engine).
    - Keyboard shortcuts (Ctrl+S save, Ctrl+E export) and full error handling.
 4. Zero external paid APIs, zero broken CDN links, zero TODO placeholders.
@@ -1163,6 +1157,7 @@ Return ONLY valid JSON:
     manifest_data = {
         "name": spec["product_name"],
         "short_name": spec["product_name"][:18],
+        "lang": "en-US",
         "start_url": "./index.html",
         "display": "standalone",
         "background_color": "#0f172a",
@@ -1178,28 +1173,28 @@ Return ONLY valid JSON:
     )
     shutil.copy2(icon_512_path, os.path.join(pkg_folder, "icon_512.png"))
 
-    # 1. Render Video Iklan Promo 1080p 60fps (.mp4)
+    # 1. Render 1080p 60fps English Promo Video (.mp4)
     promo_video_path = None
     try:
-        update_crew(state, "tama", "Working", "Merender Video Iklan Promo 1080p 60fps + Voiceover...")
+        update_crew(state, "tama", "Working", "Rendering English 1080p 60fps Commercial Promo Video...")
         promo_video_path = tama_buat_video_iklan_promo(spec, bp, state)
     except Exception as e:
         tambah_log(state, f"Catatan render video iklan promo: {e}")
 
-    # 2. Bangun Windows Installer Setup (.exe)
+    # 2. Build Windows Installer Setup (.exe)
     win_exe_path = None
     try:
-        update_crew(state, "tama", "Working", "Membungkus Windows Installer Setup.exe...")
+        update_crew(state, "tama", "Working", "Packaging Windows Installer Setup.exe...")
         win_exe_path = bangun_windows_installer_exe(
             spec["slug"], spec["product_name"], spec["version"], pkg_folder, icon_ico_path, state
         )
     except Exception as e:
         tambah_log(state, f"Catatan build Windows Setup.exe: {e}")
 
-    # 3. Kompilasi Android APK Native (.apk)
+    # 3. Compile Native Android APK (.apk)
     apk_path = None
     try:
-        update_crew(state, "tama", "Working", "Mengompilasi Android APK Native via Gradle...")
+        update_crew(state, "tama", "Working", "Compiling Native Android APK via Gradle...")
         apk_path = bangun_android_apk_native(
             spec["slug"], spec["product_name"], bp["package_id"], spec["version"], pkg_folder, icon_512_path, state
         )
@@ -1207,13 +1202,13 @@ Return ONLY valid JSON:
     except Exception as e:
         tambah_log(state, f"Catatan build Android APK: {e}")
 
-    # 4. Bangun Paket iOS Swift/Xcode + Codemagic (.zip)
+    # 4. Build iOS Swift/Xcode + Codemagic Package (.zip)
     ios_zip_path = bangun_paket_ios_swift(
         spec["slug"], spec["product_name"], bp["package_id"], spec["version"], pkg_folder, icon_512_path
     )
     tambah_log(state, f"Tama selesai merakit paket proyek iOS Swift/Xcode: {os.path.basename(ios_zip_path)}.")
 
-    # 5. Bungkus Paket Pro Web Suite (.zip)
+    # 5. Bundle Pro Web Suite (.zip)
     ts = waktu_wib().strftime("%Y%m%d_%H%M%S")
     web_zip_name = f"{spec['slug']}_{spec['version']}_PRO_WEB_{ts}.zip"
     web_zip_path = os.path.join(RELEASES_DIR, web_zip_name)
@@ -1224,13 +1219,13 @@ Return ONLY valid JSON:
         zf.write(cover_path, arcname=f"{root_arc}/cover_1280x720.png")
         zf.write(square_path, arcname=f"{root_arc}/thumbnail_600x600.png")
 
-    update_crew(state, "tama", "Standby", "Video Promo, EXE, APK, iOS & Web siap!")
+    update_crew(state, "tama", "Standby", "English Promo Video, EXE, APK, iOS & Web ready!")
     return web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, cover_path, square_path
 
 
 def sari_siapkan_katalog_pro(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, cover_path, square_path, state):
     os.makedirs(KITS_DIR, exist_ok=True)
-    update_crew(state, "sari", "Working", f"Menyusun kit penjualan Pro '{spec['product_name']}'...")
+    update_crew(state, "sari", "Working", f"Preparing English commercial kit for '{spec['product_name']}'...")
 
     rel_web_zip = web_zip_path.replace("\\", "/")
     rel_square = square_path.replace("\\", "/")
@@ -1243,16 +1238,16 @@ def sari_siapkan_katalog_pro(spec, web_zip_path, win_exe_path, apk_path, ios_zip
     kit_file = os.path.join(KITS_DIR, f"{spec['slug']}_{spec['version']}_PRO_LISTING_KIT.md")
     features_md = "\n".join([f"- {item}" for item in spec.get("core_features", [])])
 
-    win_info = f"`{os.path.basename(win_exe_path)}` (Windows Installer Setup)" if win_exe_path else "Belum terkompilasi"
-    apk_info = f"`{os.path.basename(apk_path)}` (Android Native APK)" if apk_path else "Belum terkompilasi"
+    win_info = f"`{os.path.basename(win_exe_path)}` (Windows Setup Installer)" if win_exe_path else "Not compiled"
+    apk_info = f"`{os.path.basename(apk_path)}` (Android Native APK)" if apk_path else "Not compiled"
     ios_info = f"`{os.path.basename(ios_zip_path)}` (iOS Xcode + Codemagic)"
-    vid_info = f"`{os.path.basename(promo_video_path)}` (Video Iklan 1080p 60fps)" if promo_video_path else "Tidak tersedia"
+    vid_info = f"`{os.path.basename(promo_video_path)}` (1080p 60fps English Commercial Video)" if promo_video_path else "Not available"
 
     with open(kit_file, "w", encoding="utf-8") as f:
         f.write(
-            f"# Paket Komersial Multi-Platform — {spec['product_name']} ({spec['version']})\n"
-            f"Disusun oleh Sari ({FACTORY_NAME}) pada {str_wib()}.\n\n"
-            f"- **Video Iklan Promo:** {vid_info}\n"
+            f"# Commercial Multi-Platform Store Kit — {spec['product_name']} ({spec['version']})\n"
+            f"Generated by {FACTORY_NAME} on {str_wib()}.\n\n"
+            f"- **Promo Commercial Video:** {vid_info}\n"
             f"- **Windows Installer (.EXE):** {win_info}\n"
             f"- **Android Native (.APK):** {apk_info}\n"
             f"- **iOS Xcode & Codemagic (.ZIP):** {ios_info}\n"
@@ -1260,19 +1255,14 @@ def sari_siapkan_katalog_pro(spec, web_zip_path, win_exe_path, apk_path, ios_zip
             f"- **Cover 1280x720:** {raw_cover_url}\n"
             f"- **Thumbnail Square 600x600:** {raw_square_url}\n\n"
             f"---\n\n"
-            f"## 1. Copywriting Siap Paste — LYNK.ID (Indonesia • Rp {spec['price_idr']:,})\n"
-            f"**Judul:** {spec.get('listing_title_id', spec['product_name'])}\n\n"
-            f"**Deskripsi:**\n{spec.get('listing_description_id', '')}\n\n"
-            f"**Fitur Utama:**\n{features_md}\n\n"
-            f"---\n\n"
-            f"## 2. Copywriting Siap Paste — GUMROAD & ITCH.IO (Global • ${spec['price_usd']})\n"
-            f"**Title:** {spec.get('listing_title', spec['product_name'])}\n\n"
-            f"**Description:**\n{spec.get('listing_description', '')}\n\n"
-            f"**Key Features:**\n{features_md}\n"
+            f"## Store Listing Copy — GUMROAD, ITCH.IO & GLOBAL STORES (${spec['price_usd']} USD)\n"
+            f"**Product Title:** {spec.get('listing_title', spec['product_name'])}\n\n"
+            f"**Product Description:**\n{spec.get('listing_description', '')}\n\n"
+            f"**Key Highlights & Features:**\n{features_md}\n"
         )
 
     state["latest_product"] = {
-        "product_name": f"{spec['product_name']} (EXE + APK + iOS + Video Ad)",
+        "product_name": f"{spec['product_name']} (English • EXE + APK + iOS + Video Ad)",
         "slug": spec["slug"],
         "version": spec["version"],
         "price_usd": spec["price_usd"],
@@ -1286,74 +1276,69 @@ def sari_siapkan_katalog_pro(spec, web_zip_path, win_exe_path, apk_path, ios_zip
         "updated_at": str_wib()
     }
 
-    update_crew(state, "sari", "Standby", "Kit komersial & naskah iklan siap!")
-    tambah_log(state, f"Sari menyelesaikan kit komersial '${spec['price_usd']} / Rp {spec['price_idr']:,}' untuk '{spec['product_name']}'.")
+    update_crew(state, "sari", "Standby", "English store kit ready!")
+    tambah_log(state, f"Sari menyelesaikan kit penjualan Bahasa Inggris '${spec['price_usd']} USD' untuk '{spec['product_name']}'.")
     return kit_file
 
 
 def laras_kirim_semua_aset_ke_telegram(spec, web_zip_path, win_exe_path, apk_path, ios_zip_path, promo_video_path, square_path, kit_file, state):
-    """Mengirimkan Video Iklan MP4, Windows Setup.exe, Android APK, iOS Project, dan Pro Web ke Telegram Owner."""
-    update_crew(state, "laras", "Working", "Mengirim Video Promo, EXE, APK, iOS & Web ke Telegram...")
+    """Sends English Promo Video MP4, Windows Setup.exe, Android APK, iOS Project, and Pro Web to Owner's Telegram."""
+    update_crew(state, "laras", "Working", "Sending English Promo Video, EXE, APK, iOS & Web to Telegram...")
 
     kirim_telegram_foto(
         square_path,
         caption=(
-            f"🏭 <b>[{FACTORY_NAME.upper()} — RILIS PRODUK BARU]</b>\n"
-            f"• Aplikasi: <b>{spec['product_name']} ({spec['version']})</b>\n"
-            f"• Kategori: {spec['category']}\n"
-            f"• Target Harga: <b>${spec['price_usd']}</b> / <b>Rp {spec['price_idr']:,}</b>\n"
-            f"• Paket Lengkap: Video Iklan MP4 + Windows Setup.exe + Android APK + iOS + Pro Web"
+            f"🏭 <b>[{FACTORY_NAME.upper()} — NEW ENGLISH RELEASE]</b>\n"
+            f"• App: <b>{spec['product_name']} ({spec['version']})</b>\n"
+            f"• Category: {spec['category']}\n"
+            f"• Price: <b>${spec['price_usd']} USD</b>\n"
+            f"• Bundle: English Promo Video + Windows Setup.exe + Android APK + iOS + Pro Web"
         )
     )
 
     large_files_to_release = []
 
-    # 1. Kirim Video Iklan Promo 1080p MP4
     if promo_video_path and os.path.exists(promo_video_path):
         vid_mb = round(os.path.getsize(promo_video_path) / (1024 * 1024), 2)
         sent_vid = kirim_telegram_video(
             promo_video_path,
-            caption=f"🎬 <b>VIDEO IKLAN PROMO 1080p 60fps ({vid_mb} MB)</b>\nSiap upload ke TikTok, Reels, YouTube Shorts, Gumroad & Lynk.id!"
+            caption=f"🎬 <b>ENGLISH COMMERCIAL PROMO VIDEO 1080p 60fps ({vid_mb} MB)</b>\nReady for YouTube Shorts, TikTok, Reels, Gumroad & Itch.io!"
         )
         if not sent_vid:
             large_files_to_release.append(promo_video_path)
 
-    # 2. Kirim Windows Installer Setup.exe
     if win_exe_path and os.path.exists(win_exe_path):
         exe_mb = round(os.path.getsize(win_exe_path) / (1024 * 1024), 2)
         sent_exe = kirim_telegram_dokumen(
             win_exe_path,
-            caption=f"🪟 <b>WINDOWS INSTALLER SETUP.EXE ({exe_mb} MB)</b>\nInstaller resmi Windows (Wizard Install + Desktop & Start Menu Shortcut)."
+            caption=f"🪟 <b>WINDOWS INSTALLER SETUP.EXE ({exe_mb} MB)</b>\nOfficial Windows Setup Wizard with Desktop & Start Menu shortcuts."
         )
         if not sent_exe:
             large_files_to_release.append(win_exe_path)
 
-    # 3. Kirim Android APK Native
     if apk_path and os.path.exists(apk_path):
         apk_mb = round(os.path.getsize(apk_path) / (1024 * 1024), 2)
         sent_apk = kirim_telegram_dokumen(
             apk_path,
-            caption=f"🤖 <b>ANDROID NATIVE APK ({apk_mb} MB)</b>\nSiap instal langsung di perangkat Android."
+            caption=f"🤖 <b>ANDROID NATIVE APK ({apk_mb} MB)</b>\nReady to install directly on Android devices."
         )
         if not sent_apk:
             large_files_to_release.append(apk_path)
 
-    # 4. Kirim Proyek iOS Swift/Xcode + Codemagic
     if ios_zip_path and os.path.exists(ios_zip_path):
         ios_mb = round(os.path.getsize(ios_zip_path) / (1024 * 1024), 2)
         sent_ios = kirim_telegram_dokumen(
             ios_zip_path,
-            caption=f"🍎 <b>PROYEK iOS XCODE & CODEMAGIC ({ios_mb} MB)</b>\nBerisi SwiftUI + WKWebView + codemagic.yaml siap build IPA."
+            caption=f"🍎 <b>iOS XCODE & CODEMAGIC PROJECT ({ios_mb} MB)</b>\nSwiftUI + WKWebView + codemagic.yaml ready for .IPA build."
         )
         if not sent_ios:
             large_files_to_release.append(ios_zip_path)
 
-    # 5. Kirim Paket Pro Web Multi-File
     if web_zip_path and os.path.exists(web_zip_path):
         web_mb = round(os.path.getsize(web_zip_path) / (1024 * 1024), 2)
         sent_web = kirim_telegram_dokumen(
             web_zip_path,
-            caption=f"🌐 <b>PRO WEB SUITE MULTI-FILE ({web_mb} MB)</b>\nindex.html + styles.css + app.js + manifest.json."
+            caption=f"🌐 <b>PRO WEB SUITE MULTI-FILE ({web_mb} MB)</b>\n100% English index.html + styles.css + app.js + manifest.json."
         )
         if not sent_web:
             large_files_to_release.append(web_zip_path)
@@ -1363,20 +1348,20 @@ def laras_kirim_semua_aset_ke_telegram(spec, web_zip_path, win_exe_path, apk_pat
         links = unggah_ke_github_release(
             tag,
             f"Release Bundle: {spec['product_name']} ({spec['version']})",
-            "Aset berukuran besar diunggah otomatis ke GitHub Releases.",
+            "Large release assets uploaded automatically to GitHub Releases.",
             large_files_to_release
         )
         if links:
             daftar_link = "\n".join([f"• <code>{k}</code>: {v}" for k, v in links.items()])
-            kirim_telegram_pesan(f"📦 <b>[LINK UNDUHAN GITHUB RELEASE]</b>\n{daftar_link}")
+            kirim_telegram_pesan(f"📦 <b>[GITHUB RELEASE DOWNLOAD LINKS]</b>\n{daftar_link}")
 
     kirim_telegram_pesan(
-        f"📋 <b>[RINGKASAN QA & KIT LISTING]</b>\n"
-        f"• Kit Copywriting Toko: <code>{kit_file}</code>\n"
-        f"• Seluruh file (Video Promo, Windows Setup.exe, Android APK, iOS & Web) sudah dikirim untuk inspeksi Anda."
+        f"📋 <b>[QA & STORE LISTING SUMMARY]</b>\n"
+        f"• Store Listing Kit: <code>{kit_file}</code>\n"
+        f"• All English assets (Promo Video, Windows Setup.exe, Android APK, iOS & Web) have been delivered for your inspection."
     )
 
-    update_crew(state, "laras", "Standby", "Semua paket & video promo terkirim ke Telegram!")
+    update_crew(state, "laras", "Standby", "All English builds & promo video sent to Telegram!")
     tambah_log(state, f"Laras mengirimkan Video Promo, Windows Setup.exe, Android APK, iOS, dan Web '{spec['product_name']}' ke Telegram.")
 
 
@@ -1388,11 +1373,11 @@ def main():
         state = {}
 
     default_crew = {
-        "raka": {"name": "Raka", "role": "Principal App Architect", "division": "Riset & Spesifikasi Aplikasi Pro", "status": "Standby", "bubble": "Siap merancang arsitektur aplikasi pro"},
-        "tama": {"name": "Tama", "role": "Full-Stack, EXE, APK & Video Builder", "division": "Coding Pro, Video Iklan, Setup.exe, APK & iOS", "status": "Standby", "bubble": "Siap build Video Promo, EXE, APK & iOS"},
-        "sari": {"name": "Sari", "role": "Commercial Kit & Pricing", "division": "Katalog Lynk.id, Gumroad & Itch.io", "status": "Standby", "bubble": "Siap menyusun kit komersial"},
-        "laras": {"name": "Laras", "role": "Telegram QA Gate & Store Ops", "division": "Kirim Video, EXE, APK & iOS ke Telegram", "status": "Working", "bubble": "Siaga mengirim build ke Telegram"},
-        "pak_bram": {"name": "Pak Bram", "role": "Head of AI Factory Pro", "division": "Quality Gate & Target Produksi Harian", "status": "Monitoring", "bubble": "Mengawasi standar kualitas komersial"}
+        "raka": {"name": "Raka", "role": "Principal App Architect", "division": "English Product Specs & Architecture", "status": "Standby", "bubble": "Ready to architect English Pro Apps"},
+        "tama": {"name": "Tama", "role": "Full-Stack, EXE, APK & Video Builder", "division": "Pro Coding, Promo Video, Setup.exe, APK & iOS", "status": "Standby", "bubble": "Ready to build Promo Video, EXE, APK & iOS"},
+        "sari": {"name": "Sari", "role": "Global Store & Pricing Lead", "division": "Gumroad & Itch.io Commercial Copywriting", "status": "Standby", "bubble": "Ready to prepare global store kits"},
+        "laras": {"name": "Laras", "role": "Telegram QA Gate & Ops", "division": "Deliver Video, EXE, APK & iOS to Telegram", "status": "Working", "bubble": "Standing by to deliver builds"},
+        "pak_bram": {"name": "Pak Bram", "role": "Head of AI Factory Pro", "division": "Commercial Quality Gate & Daily Quota", "status": "Monitoring", "bubble": "Enforcing global commercial standards"}
     }
     if "crew" not in state or not isinstance(state["crew"], dict):
         state["crew"] = default_crew
@@ -1427,7 +1412,7 @@ def main():
         return
 
     state["active_work"] = 1
-    tambah_log(state, f"Pak Bram memulai produksi bundle komersial #{quota.get('tools_count', 0) + 1}/{TARGET_PRODUK_HARIAN} (Video Promo + Setup.exe + APK + iOS).")
+    tambah_log(state, f"Pak Bram memulai produksi bundle English #{quota.get('tools_count', 0) + 1}/{TARGET_PRODUK_HARIAN} (Video Promo + Setup.exe + APK + iOS).")
 
     try:
         spec, bp = raka_riset_arsitektur_pro(produced_slugs, state)
@@ -1456,10 +1441,10 @@ def main():
         riwayat["packages"] = packages_hist[-100:]
         simpan_json(HISTORY_FILE, riwayat)
 
-        tambah_log(state, f"SELESAI: '{spec['product_name']}' (Video Promo + Windows Setup.exe + APK + iOS + Web) sudah dikirim ke Telegram.")
+        tambah_log(state, f"SELESAI: '{spec['product_name']}' (English Promo Video + Setup.exe + APK + iOS + Web) terkirim ke Telegram.")
     except Exception as e:
         tambah_log(state, f"Kendala produksi {FACTORY_NAME}: {e}")
-        kirim_telegram_pesan(f"⚠️ <b>[{FACTORY_NAME.upper()} — KENDALA BUILD]</b>\nDetail: <code>{e}</code>")
+        kirim_telegram_pesan(f"⚠️ <b>[{FACTORY_NAME.upper()} — BUILD ISSUE]</b>\nDetail: <code>{e}</code>")
 
     state["active_work"] = 0
     state["last_updated"] = str_wib()
