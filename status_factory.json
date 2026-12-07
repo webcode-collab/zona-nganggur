@@ -37,38 +37,38 @@
     },
     "raka": {
       "name": "Raka",
-      "role": "AI Factory Niche Scout",
-      "division": "Riset Micro-Tool Unik & Spesifikasi",
+      "role": "Principal App Architect",
+      "division": "Riset & Spesifikasi Aplikasi Pro",
       "status": "Standby",
       "bubble": "Spek 'Batch Watermark & Resize Studio' siap!"
     },
     "tama": {
       "name": "Tama",
-      "role": "ZIP, APK & Thumbnail Engineer",
-      "division": "Build Paket ZIP, Thumbnail & Validasi APK",
+      "role": "Full-Stack, APK & iOS Builder",
+      "division": "Coding Multi-Modul, Compile APK & iOS",
       "status": "Standby",
       "bubble": "Paket batch_watermark_resize_studio_v1.0_20261207_102726.zip selesai!"
     },
     "sari": {
       "name": "Sari",
-      "role": "AI Factory Catalog & Sales",
-      "division": "Kit Lynk.id, Gumroad & Itch.io",
+      "role": "Commercial Kit & Pricing",
+      "division": "Katalog Lynk.id, Gumroad & Itch.io",
       "status": "Standby",
       "bubble": "Kit Lynk.id, Gumroad & Itch.io siap!"
     },
     "laras": {
       "name": "Laras",
-      "role": "24H Store Sync & Telegram QA",
-      "division": "Push Itch.io/Gumroad & Verifikasi Telegram",
+      "role": "Telegram QA Gate & Store Ops",
+      "division": "Kirim APK/iOS ke Telegram & Sync Toko",
       "status": "Working",
       "bubble": "Terkirim ke Telegram • Store Sync aktif"
     },
     "pak_bram": {
       "name": "Pak Bram",
-      "role": "Head of AI Factory",
-      "division": "Pengatur Jadwal Otomatis & Target Harian",
+      "role": "Head of AI Factory Pro",
+      "division": "Quality Gate & Target Produksi Harian",
       "status": "Monitoring",
-      "bubble": "Target harian 2 paket micro-tool tuntas!"
+      "bubble": "Target 2 aplikasi pro hari ini terpenuhi!"
     }
   },
   "logs": [
@@ -98,7 +98,7 @@
     "gross_revenue_usd": 0.0,
     "verified_products": 0
   },
-  "factory_name": "AI Factory",
+  "factory_name": "AI Factory Pro",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-07",
@@ -117,5 +117,5 @@
     "approval_status": "pending_owner_verification",
     "updated_at": "2026-12-07 10:27:26 WIB"
   },
-  "last_updated": "2026-12-07 11:21:14 WIB"
+  "last_updated": "2026-12-07 12:44:27 WIB"
 }
