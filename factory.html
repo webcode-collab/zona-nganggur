@@ -18,13 +18,13 @@
     .badge { background: #21262d; border: 1px solid #30363d; padding: 3px 8px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
     .badge.green { border-color: #2ea043; color: #3fb950; background: rgba(46, 160, 67, 0.12); }
     .badge.closed { border-color: #da3633; color: #f85149; background: rgba(218, 54, 51, 0.12); }
-    .badge.sales { border-color: #0284c7; color: #38bdf8; background: rgba(2, 132, 199, 0.12); }
+    .badge.sales { border-color: #0d9488; color: #2dd4bf; background: rgba(13, 148, 136, 0.14); }
 
     .floor-switch-btn {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff;
-      border: 1px solid #60a5fa; padding: 4px 11px; border-radius: 6px;
+      background: linear-gradient(135deg, #0d9488, #0f766e); color: #ffffff;
+      border: 1px solid #5eead4; padding: 4px 11px; border-radius: 6px;
       font-weight: 700; font-size: 11px; text-decoration: none; white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(13, 148, 136, 0.35);
       transition: transform 0.15s, filter 0.15s;
     }
     .floor-switch-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
@@ -34,21 +34,22 @@
     @keyframes pulseLive { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
 
     .workspace { display: flex; flex: 1; position: relative; overflow: hidden; width: 100%; min-height: 0; }
-    #canvas-container { flex: 1; position: relative; min-width: 0; background: #070b14; overflow: hidden; }
+    #canvas-container { flex: 1; position: relative; min-width: 0; background: #1e293b; overflow: hidden; }
 
     .agent-label {
       position: absolute; transform: translate(-50%, -100%); pointer-events: none;
       display: flex; flex-direction: column; align-items: center; gap: 3px; z-index: 5;
+      transition: opacity 0.2s;
     }
     .bubble {
-      background: rgba(255, 255, 255, 0.95); color: #0f172a; padding: 3px 8px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.96); color: #0f172a; padding: 3px 8px; border-radius: 6px;
       font-size: 10px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.45);
-      max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      max-width: 205px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       display: none; border: 1px solid #cbd5e1;
     }
     .bubble::after {
       content: ''; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
-      border-width: 4px 4px 0; border-style: solid; border-color: rgba(255, 255, 255, 0.95) transparent transparent;
+      border-width: 4px 4px 0; border-style: solid; border-color: rgba(255, 255, 255, 0.96) transparent transparent;
     }
     .nametag {
       background: rgba(15, 23, 42, 0.88); border: 1px solid #475569; color: #f8fafc;
@@ -67,7 +68,7 @@
       background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; color: #e2e8f0;
       padding: 5px 9px; font-size: 11px; border-radius: 6px; backdrop-filter: blur(6px); cursor: pointer;
     }
-    .cam-btn:hover { background: #1e293b; border-color: #38bdf8; }
+    .cam-btn:hover { background: #1e293b; border-color: #2dd4bf; }
 
     .command-box {
       position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(22, 27, 34, 0.92);
@@ -94,18 +95,18 @@
     .crew-status { font-size: 11px; margin-top: 3px; color: #58a6ff; }
 
     .auto-engine-card {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(34, 197, 94, 0.08));
-      border: 1px solid #1e3a5f; border-radius: 8px; padding: 9px 11px; font-size: 11px; color: #cbd5e1; line-height: 1.45;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.14), rgba(2, 132, 199, 0.1));
+      border: 1px solid #115e59; border-radius: 8px; padding: 9px 11px; font-size: 11px; color: #cbd5e1; line-height: 1.45;
     }
-    .auto-engine-card strong { color: #38bdf8; }
+    .auto-engine-card strong { color: #2dd4bf; }
 
-    .watchlist-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 58px; max-height: 110px; overflow-y: auto; }
-    .watch-item { padding: 4px 0; border-bottom: 1px solid #21262d; }
+    .watchlist-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; min-height: 62px; max-height: 115px; overflow-y: auto; }
+    .watch-item { padding: 5px 0; border-bottom: 1px solid #21262d; }
     .watch-item:last-child { border-bottom: none; }
     .watch-item a { color: #58a6ff; text-decoration: none; font-weight: 600; }
     .watch-meta { color: #8b949e; font-size: 10px; margin-top: 2px; }
 
-    .log-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; flex: 1; min-height: 165px; max-height: 245px; overflow-y: auto; color: #c9d1d9; line-height: 1.45; }
+    .log-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 8px 10px; font-size: 11px; flex: 1; min-height: 170px; max-height: 250px; overflow-y: auto; color: #c9d1d9; line-height: 1.45; }
     .log-box div { margin-bottom: 5px; border-bottom: 1px solid #161b22; padding-bottom: 4px; }
     .log-box div:first-child { color: #3fb950; font-weight: 600; }
 
@@ -123,9 +124,9 @@
     <div class="badges">
       <span class="brand-title">🏭 <strong>AI FACTORY — MICRO-TOOL STUDIO</strong></span>
       <a href="./index.html" class="floor-switch-btn">🔽 Lt. 1 (Drama AI)</a>
-      <a href="./kids.html" class="floor-switch-btn" style="background: linear-gradient(135deg, #0284c7, #2563eb);">🔼 Lt. 2 (Yak Bayak)</a>
-      <a href="./lantai3.html" class="floor-switch-btn" style="background: linear-gradient(135deg, #0ea5e9, #1d4ed8);">🔼 Lt. 3 (FB Motion Pulse)</a>
-      <span class="badge green" id="crew-active">AUTO-SCHEDULE</span>
+      <a href="./kids.html" class="floor-switch-btn" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">🔼 Lt. 2 (Yak Bayak)</a>
+      <a href="./lantai3.html" class="floor-switch-btn" style="background: linear-gradient(135deg, #0284c7, #0369a1);">🔼 Lt. 3 (FB Motion Pulse)</a>
+      <span class="badge green" id="crew-active">AUTO-FACTORY</span>
       <span class="badge" id="quota-badge">🛠️ Micro-Tools 0/2</span>
       <span class="badge sales" id="sales-badge">💵 Sales: $0.00 (0)</span>
       <span class="badge" id="realtime-clock">🕒 WIB...</span>
@@ -147,7 +148,8 @@
       <div class="cam-controls">
         <button class="cam-btn" onclick="setCameraView('overview')">🎥 Utama</button>
         <button class="cam-btn" onclick="setCameraView('desks')">💻 Meja Tim</button>
-        <button class="cam-btn" onclick="setCameraView('qc')">📦 Meja QC &amp; Bos</button>
+        <button class="cam-btn" onclick="setCameraView('manager')">👔 Ruang Bos</button>
+        <button class="cam-btn" onclick="setCameraView('qc')">📦 Area QC &amp; Pantry</button>
         <button class="cam-btn" onclick="setCameraView('board')">📋 Papan SOP</button>
       </div>
 
@@ -200,11 +202,11 @@
 
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x070b14);
-    scene.fog = new THREE.FogExp2(0x070b14, 0.0095);
+    scene.background = new THREE.Color(0x38bdf8);
+    scene.fog = new THREE.FogExp2(0x7dd3fc, 0.006);
 
     const camera = new THREE.PerspectiveCamera(42, Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1), 0.1, 1000);
-    camera.position.set(17.0, 14.0, 20.5);
+    camera.position.set(17.5, 14.5, 21.5);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
@@ -216,7 +218,7 @@
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.maxPolarAngle = Math.PI / 2.05;
-    controls.target.set(0.0, 1.0, 0.0);
+    controls.target.set(0.0, 1.1, 0.0);
 
     window.addEventListener('resize', () => {
       camera.aspect = container.clientWidth / container.clientHeight;
@@ -225,22 +227,23 @@
     });
 
     function setCameraView(mode) {
-      if (mode === 'overview') { camera.position.set(17.0, 14.0, 20.5); controls.target.set(0.0, 1.0, 0.0); }
-      if (mode === 'desks')    { camera.position.set(-4.5, 7.2, 9.8);   controls.target.set(-6.2, 1.1, -1.5); }
-      if (mode === 'qc')       { camera.position.set(12.8, 6.8, 12.5);  controls.target.set(8.2, 1.1, 2.2); }
-      if (mode === 'board')    { camera.position.set(-2.2, 4.6, 2.5);   controls.target.set(-2.2, 2.0, -7.5); }
+      if (mode === 'overview') { camera.position.set(17.5, 14.5, 21.5); controls.target.set(0.0, 1.1, 0.0); }
+      if (mode === 'desks')    { camera.position.set(-4.5, 7.2, 10.5);  controls.target.set(-6.2, 1.1, -1.8); }
+      if (mode === 'manager')  { camera.position.set(13.8, 6.8, 13.5);  controls.target.set(8.8, 1.2, 4.8); }
+      if (mode === 'qc')       { camera.position.set(13.0, 6.2, 4.5);   controls.target.set(8.5, 0.8, -4.2); }
+      if (mode === 'board')    { camera.position.set(-2.2, 4.8, 2.5);   controls.target.set(-2.2, 2.05, -7.65); }
     }
 
     function buatTeksturKayu() {
       const canvas = document.createElement('canvas');
       canvas.width = 512; canvas.height = 512;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#7c4d30'; ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = '#9a6b43'; ctx.fillRect(0, 0, 512, 512);
       const planks = 8, plankW = 512 / planks;
       for (let i = 0; i < planks; i++) {
-        ctx.fillStyle = (i % 2 === 0) ? '#875435' : '#734529';
+        ctx.fillStyle = (i % 2 === 0) ? '#a6754c' : '#8e603a';
         ctx.fillRect(i * plankW + 1, 0, plankW - 2, 512);
-        ctx.fillStyle = 'rgba(40, 20, 10, 0.25)';
+        ctx.fillStyle = 'rgba(45, 25, 10, 0.22)';
         ctx.fillRect(i * plankW, 0, 2, 512);
       }
       const tex = new THREE.CanvasTexture(canvas);
@@ -248,297 +251,517 @@
       return tex;
     }
 
-    function buatTeksturLayar() {
+    function buatTeksturLayarKerja() {
       const canvas = document.createElement('canvas');
       canvas.width = 256; canvas.height = 128;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 256, 128);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(6, 6, 56, 116);
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(70, 14, 145, 10);
-      ctx.fillStyle = '#22c55e'; ctx.fillRect(70, 34, 172, 12);
-      ctx.fillStyle = '#f59e0b'; ctx.fillRect(70, 54, 118, 12);
-      ctx.fillStyle = '#a855f7'; ctx.fillRect(70, 74, 162, 24);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(6, 6, 55, 116);
+      ctx.fillStyle = '#2dd4bf'; ctx.fillRect(70, 14, 140, 10);
+      ctx.fillStyle = '#22c55e'; ctx.fillRect(70, 34, 170, 12);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(70, 54, 110, 12);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(70, 74, 160, 24);
       ctx.fillStyle = '#334155'; ctx.fillRect(70, 106, 175, 12);
       return new THREE.CanvasTexture(canvas);
     }
 
-    function buatTeksturPapanSOP() {
+    function buatTeksturPapanIde() {
       const canvas = document.createElement('canvas');
       canvas.width = 512; canvas.height = 256;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, 512, 256);
       ctx.fillStyle = '#0f172a'; ctx.font = 'bold 18px sans-serif';
       ctx.fillText('AI FACTORY — MICRO-TOOL & APPROVAL SOP', 22, 36);
-      ctx.fillStyle = '#0284c7'; ctx.fillRect(22, 48, 468, 4);
+      ctx.fillStyle = '#0d9488'; ctx.fillRect(22, 48, 468, 4);
 
-      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(26, 70, 215, 70);
+      ctx.fillStyle = '#0f766e'; ctx.fillRect(28, 72, 212, 68);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('1. NANA & BIMO BUILD', 38, 96);
+      ctx.fillText('NANA & BIMO: MICRO-TOOLS', 40, 98);
       ctx.font = '11.5px sans-serif';
-      ctx.fillText('Offline HTML/JS + ZIP + README', 38, 118);
+      ctx.fillText('Offline HTML/JS + ZIP + README', 40, 120);
 
-      ctx.fillStyle = '#0f766e'; ctx.fillRect(265, 70, 221, 70);
+      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(262, 72, 222, 68);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('2. INDAH & DINA GATE', 277, 96);
+      ctx.fillText('INDAH & DINA: VERIFY GATE', 274, 98);
       ctx.font = '11.5px sans-serif';
-      ctx.fillText('Kirim Telegram -> Cek -> Jual', 277, 118);
+      ctx.fillText('Telegram Test -> Sell -> Rekap', 274, 120);
 
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(26, 156, 460, 72);
-      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12.5px sans-serif';
-      ctx.fillText('LOOP RISET BERIKUTNYA: Rekap Penjualan -> Evaluasi Niche -> Build Baru', 38, 185);
-      ctx.fillStyle = '#cbd5e1'; ctx.font = '11px sans-serif';
-      ctx.fillText('Verifikasi manual oleh Owner sebelum rilis publik & pencatatan hasil', 38, 208);
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(28, 158, 142, 66);
+      ctx.fillStyle = '#0d9488'; ctx.fillRect(185, 158, 142, 66);
+      ctx.fillStyle = '#334155'; ctx.fillRect(342, 158, 142, 66);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('Nana: Niche Scout', 38, 195);
+      ctx.fillText('Bimo: ZIP Builder', 196, 195);
+      ctx.fillText('Dina: Sales Loop', 354, 195);
       return new THREE.CanvasTexture(canvas);
     }
 
-    const screenTex = buatTeksturLayar();
-    const boardTex = buatTeksturPapanSOP();
+    const activeScreenTexture = buatTeksturLayarKerja();
+    const boardTexture = buatTeksturPapanIde();
 
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x3f2e21, 0.78);
+    // Pencahayaan studio yang terang (tidak gelap)
+    const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x9a6b43, 1.05);
     scene.add(hemiLight);
-    const dirLight = new THREE.DirectionalLight(0xe0f2fe, 0.9);
-    dirLight.position.set(10, 20, 12);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
+    dirLight.position.set(12, 22, 14);
     dirLight.castShadow = true;
     scene.add(dirLight);
-    const ceilingLight = new THREE.PointLight(0xf8fafc, 0.9, 28);
-    ceilingLight.position.set(-2.5, 3.6, -1.0);
-    scene.add(ceilingLight);
-    const mgrLight = new THREE.PointLight(0xfef3c7, 0.85, 14);
-    mgrLight.position.set(8.8, 3.5, 4.6);
-    scene.add(mgrLight);
+    const officeCeilingLight = new THREE.PointLight(0xffffff, 1.0, 32);
+    officeCeilingLight.position.set(-2.5, 3.6, -1.0);
+    scene.add(officeCeilingLight);
+    const managerRoomLight = new THREE.PointLight(0xfffbeb, 0.95, 16);
+    managerRoomLight.position.set(9.0, 3.5, 4.8);
+    scene.add(managerRoomLight);
 
     const woodFloorMat = new THREE.MeshStandardMaterial({ map: buatTeksturKayu(), roughness: 0.45 });
-    const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 });
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.75 });
-    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.18, roughness: 0.08 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.55, roughness: 0.35 });
+    // Warna cat dinding berbeda: abu-sage kebiruan terang (#cbd5e1) + aksen lis #0d9488
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.72 });
+    const wainscotMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.65 });
+    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.22, roughness: 0.08 });
 
-    const mainFloor = new THREE.Mesh(new THREE.BoxGeometry(24.0, 0.3, 16.0), woodFloorMat);
-    mainFloor.position.set(0, -0.15, 0);
-    mainFloor.receiveShadow = true;
-    scene.add(mainFloor);
+    const floorMain = new THREE.Mesh(new THREE.BoxGeometry(24.0, 0.3, 16.0), woodFloorMat);
+    floorMain.position.set(0, -0.15, 0);
+    floorMain.receiveShadow = true;
+    scene.add(floorMain);
 
-    const backWall = new THREE.Mesh(new THREE.BoxGeometry(24.0, 3.8, 0.3), wallMat);
-    backWall.position.set(0, 1.9, -7.85);
-    scene.add(backWall);
+    // Dinding kiri & belakang dengan list panel bawah
+    const wallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.3, 3.8, 16.0), wallMat);
+    wallLeft.position.set(-11.85, 1.9, 0);
+    scene.add(wallLeft);
+    const wallLeftDado = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.0, 16.0), wainscotMat);
+    wallLeftDado.position.set(-11.85, 0.5, 0);
+    scene.add(wallLeftDado);
 
-    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.3, 3.8, 16.0), wallMat);
-    leftWall.position.set(-11.85, 1.9, 0);
-    scene.add(leftWall);
+    const wallBack = new THREE.Mesh(new THREE.BoxGeometry(24.0, 3.8, 0.3), wallMat);
+    wallBack.position.set(0, 1.9, -7.85);
+    scene.add(wallBack);
+    const wallBackDado = new THREE.Mesh(new THREE.BoxGeometry(24.0, 1.0, 0.34), wainscotMat);
+    wallBackDado.position.set(0, 0.5, -7.85);
+    scene.add(wallBackDado);
 
-    const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(3.5, 1.7, 0.08), trimMat);
-    boardFrame.position.set(-2.2, 2.05, -7.65);
+    // Papan SOP AI Factory
+    const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.65, 0.08), trimMat);
+    boardFrame.position.set(-2.2, 2.05, -7.66);
     scene.add(boardFrame);
     const boardSurface = new THREE.Mesh(
-      new THREE.BoxGeometry(3.34, 1.54, 0.09),
-      new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.25 })
+      new THREE.BoxGeometry(3.25, 1.50, 0.09),
+      new THREE.MeshStandardMaterial({ map: boardTexture, roughness: 0.25 })
     );
-    boardSurface.position.set(-2.2, 2.05, -7.64);
+    boardSurface.position.set(-2.2, 2.05, -7.65);
     scene.add(boardSurface);
 
-    const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.025, 5.4), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
-    mgrFloor.position.set(8.2, 0.013, 4.8);
-    scene.add(mgrFloor);
+    // Area Pantry & Meja QC / Packing Paket ZIP (sisi kanan belakang)
+    const pantryFloor = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.03, 3.4), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.6 }));
+    pantryFloor.position.set(8.6, 0.015, -5.8);
+    scene.add(pantryFloor);
 
-    const mgrWallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.4, 5.4), trimMat);
-    mgrWallLeft.position.set(4.6, 1.7, 4.8);
-    scene.add(mgrWallLeft);
-    const mgrGlassLeft = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.4, 5.2), glassMat);
-    mgrGlassLeft.position.set(4.6, 2.0, 4.8);
-    scene.add(mgrGlassLeft);
+    const counter = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.95, 0.75), new THREE.MeshStandardMaterial({ color: 0xf1f5f9 }));
+    counter.position.set(8.6, 0.475, -7.1);
+    scene.add(counter);
 
-    const mgrWallBack = new THREE.Mesh(new THREE.BoxGeometry(7.2, 3.4, 0.14), trimMat);
-    mgrWallBack.position.set(8.2, 1.7, 2.1);
-    scene.add(mgrWallBack);
-    const mgrGlassBack = new THREE.Mesh(new THREE.BoxGeometry(5.6, 2.4, 0.05), glassMat);
-    mgrGlassBack.position.set(8.8, 2.0, 2.1);
-    scene.add(mgrGlassBack);
+    const coffeeMachine = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.45), new THREE.MeshStandardMaterial({ color: 0x0f766e }));
+    coffeeMachine.position.set(7.9, 1.22, -7.1);
+    scene.add(coffeeMachine);
 
-    // Meja QC & Packing Paket ZIP (area Indah & pengiriman Telegram)
-    const qcTable = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.82, 1.1), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.45 }));
-    qcTable.position.set(7.6, 0.41, -1.5);
+    // Meja QC & Packing boks produk ZIP
+    const qcTable = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.84, 1.15), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.45 }));
+    qcTable.position.set(8.4, 0.42, -3.4);
     qcTable.castShadow = true;
     scene.add(qcTable);
 
-    const boxColors = [0xd97706, 0x0284c7, 0x16a34a];
-    boxColors.forEach((col, idx) => {
-      const zipBox = new THREE.Mesh(
-        new THREE.BoxGeometry(0.46, 0.34, 0.38),
-        new THREE.MeshStandardMaterial({ color: col, roughness: 0.6 })
+    const boxPalette = [0x0d9488, 0x2563eb, 0xd97706];
+    boxPalette.forEach((col, i) => {
+      const boxMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(0.48, 0.34, 0.40),
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.55 })
       );
-      zipBox.position.set(6.95 + idx * 0.58, 0.99, -1.5);
-      zipBox.castShadow = true;
-      scene.add(zipBox);
+      boxMesh.position.set(7.7 + i * 0.62, 1.01, -3.4);
+      boxMesh.castShadow = true;
+      scene.add(boxMesh);
     });
 
-    // Rak server build & pot tanaman
+    // Ruang Kepala Pabrik (Bos Jem) di kanan depan
+    const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.025, 5.4), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 }));
+    mgrFloor.position.set(8.8, 0.012, 4.9);
+    scene.add(mgrFloor);
+
+    const mgrWallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.78, 5.4), trimMat);
+    mgrWallLeftBottom.position.set(5.15, 0.39, 4.9);
+    scene.add(mgrWallLeftBottom);
+    const mgrWallLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.30, 5.4), trimMat);
+    mgrWallLeftTop.position.set(5.15, 3.45, 4.9);
+    scene.add(mgrWallLeftTop);
+    const mgrGlassLeft = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.52, 5.3), glassMat);
+    mgrGlassLeft.position.set(5.15, 2.04, 4.9);
+    scene.add(mgrGlassLeft);
+
+    const mgrWallBackBottom = new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.78, 0.14), trimMat);
+    mgrWallBackBottom.position.set(9.8, 0.39, 2.2);
+    scene.add(mgrWallBackBottom);
+    const mgrWallBackTop = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.30, 0.14), trimMat);
+    mgrWallBackTop.position.set(8.8, 3.45, 2.2);
+    scene.add(mgrWallBackTop);
+    const mgrGlassBack = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.52, 0.05), glassMat);
+    mgrGlassBack.position.set(9.8, 2.04, 2.2);
+    scene.add(mgrGlassBack);
+
+    const mgrDoorPivot = new THREE.Group();
+    mgrDoorPivot.position.set(7.1, 0, 2.2);
+    const mgrDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.22, 2.55, 0.06), glassMat);
+    mgrDoorFrame.position.set(-0.61, 1.275, 0);
+    const mgrDoorRim = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.08, 0.08), trimMat);
+    mgrDoorRim.position.set(-0.61, 2.52, 0);
+    mgrDoorPivot.add(mgrDoorFrame);
+    mgrDoorPivot.add(mgrDoorRim);
+    scene.add(mgrDoorPivot);
+
+    const mgrBookshelf = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.1, 0.45), new THREE.MeshStandardMaterial({ color: 0x0f766e }));
+    mgrBookshelf.position.set(11.4, 1.05, 6.7);
+    scene.add(mgrBookshelf);
+
+    // Rak server & tanaman pot
     const serverRack = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.2, 0.85), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7, roughness: 0.3 }));
     serverRack.position.set(-10.8, 1.1, -6.5);
     scene.add(serverRack);
-    const serverLed = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.6, 0.05), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
+    const serverLed = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.6, 0.05), new THREE.MeshBasicMaterial({ color: 0x2dd4bf }));
     serverLed.position.set(-10.3, 1.1, -6.5);
     scene.add(serverLed);
 
-    function buatTanaman(x, z) {
-      const grp = new THREE.Group();
-      grp.position.set(x, 0, z);
-      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.2, 0.44, 16), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.7 }));
-      pot.position.y = 0.22;
-      grp.add(pot);
-      const daun = new THREE.Mesh(new THREE.DodecahedronGeometry(0.44, 1), new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.6 }));
-      daun.position.y = 0.7;
-      grp.add(daun);
-      scene.add(grp);
+    function buatTanamanPot(x, z) {
+      const potGrp = new THREE.Group();
+      potGrp.position.set(x, 0, z);
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.20, 0.45, 16), new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.65 }));
+      pot.position.y = 0.225;
+      potGrp.add(pot);
+      const daun = new THREE.Mesh(new THREE.DodecahedronGeometry(0.45, 1), new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.6 }));
+      daun.position.y = 0.72;
+      potGrp.add(daun);
+      scene.add(potGrp);
     }
-    buatTanaman(-10.8, 6.5);
-    buatTanaman(3.8, 6.5);
-    buatTanaman(3.8, -6.8);
+    buatTanamanPot(-10.8, 6.5);
+    buatTanamanPot(4.2, 6.5);
+    buatTanamanPot(4.5, -6.8);
 
     const agents3D = {};
-    const deskCoords = {
-      nana:    { x: -8.2, z: -3.6, shirt: 0xf43f5e, hair: 0x1e1b18 },
-      bimo:    { x: -4.0, z: -3.6, shirt: 0x3b82f6, hair: 0x0f172a },
-      dina:    { x: -8.2, z:  1.4, shirt: 0x10b981, hair: 0x111827 },
-      indah:   { x: -4.0, z:  1.4, shirt: 0xec4899, hair: 0x451a03 },
-      bos_jem: { x:  8.2, z:  4.6, shirt: 0xdc2626, hair: 0x090d16, isBoss: true }
+    const deskZones = {
+      nana:    { x: -8.6, z: -4.2, aisleX: -6.6, corridorZ: -1.4, peer: 'bimo' },
+      bimo:    { x: -4.4, z: -4.2, aisleX: -2.2, corridorZ: -1.4, peer: 'nana' },
+      dina:    { x: -8.6, z:  0.8, aisleX: -6.6, corridorZ:  3.0, peer: 'indah' },
+      indah:   { x: -4.4, z:  0.8, aisleX: -2.2, corridorZ:  3.0, peer: 'dina' },
+      bos_jem: { x:  8.8, z:  4.6, aisleX:  6.4, corridorZ:  0.0, peer: 'bimo', inManagerRoom: true }
     };
 
-    for (const [id, cfg] of Object.entries(deskCoords)) {
-      const deskGroup = new THREE.Group();
-      deskGroup.position.set(cfg.x, 0, cfg.z);
+    const obrolanSantaiBank = {
+      nana_bimo: [["💬 Bim, ide micro-tool baru udah matang!", "💬 Siap Na, langsung kubungkus jadi paket ZIP + README!"]],
+      bimo_nana: [["💬 Na, paket ZIP micro-tool udah siap di meja QC!", "💬 Mantap, oper ke Dina & Indah buat cek katalog & Telegram!"]],
+      dina_indah: [["💬 Ndah, paket udah dikirim ke Telegram buat dicek owner?", "💬 Udah Din! Tinggal nunggu verifikasi sebelum rilis jualan."]],
+      indah_dina: [["💬 Din, katalog & saran harga udah rapi untuk produk ini.", "💬 Mantap, kalau udah laku tinggal kita rekap buat riset berikutnya!"]],
+      bos_jem_bimo: [["💬 Gimana progres build micro-tool hari ini?", "💬 Aman Bos, paket rapi & siap diverifikasi di Telegram!"]]
+    };
 
-      const dw = cfg.isBoss ? 2.4 : 2.1;
-      const deskTop = new THREE.Mesh(
-        new THREE.BoxGeometry(dw, 0.08, 1.05),
-        new THREE.MeshStandardMaterial({ color: cfg.isBoss ? 0x1e293b : 0xf8fafc, roughness: 0.4 })
-      );
-      deskTop.position.set(0, 0.78, 0.55);
-      deskTop.castShadow = true;
-      deskTop.receiveShadow = true;
+    const obstacleBoxes = [
+      ...Object.values(deskZones).map(z => ({ minX: z.x - 1.25, maxX: z.x + 1.25, minZ: z.z - 0.05, maxZ: z.z + 1.25 })),
+      { minX: 4.9, maxX: 5.4, minZ: 2.1, maxZ: 7.7 },
+      { minX: 7.1, maxX: 12.6, minZ: 1.95, maxZ: 2.45 },
+      { minX: 7.1, maxX: 9.7, minZ: -4.0, maxZ: -2.8 }
+    ];
+
+    function cegahTembusRintangan(pos) {
+      for (const box of obstacleBoxes) {
+        if (pos.x > box.minX && pos.x < box.maxX && pos.z > box.minZ && pos.z < box.maxZ) {
+          const dLeft = Math.abs(pos.x - box.minX), dRight = Math.abs(pos.x - box.maxX);
+          const dBack = Math.abs(pos.z - box.minZ), dFront = Math.abs(pos.z - box.maxZ);
+          const minD = Math.min(dLeft, dRight, dBack, dFront);
+          if (minD === dBack) pos.z = box.minZ - 0.10;
+          else if (minD === dFront) pos.z = box.maxZ + 0.10;
+          else if (minD === dLeft) pos.x = box.minX - 0.10;
+          else pos.x = box.maxX + 0.10;
+        }
+      }
+    }
+
+    function buatWorkstationDanStaf(id, shirtColor, hairColor) {
+      const zone = deskZones[id];
+      const deskGroup = new THREE.Group();
+      deskGroup.position.set(zone.x, 0, zone.z);
+
+      const deskWidth = id === 'bos_jem' ? 2.4 : 2.1;
+      const deskColor = id === 'bos_jem' ? 0x0f766e : 0xf8fafc;
+
+      const deskTop = new THREE.Mesh(new THREE.BoxGeometry(deskWidth, 0.08, 1.05), new THREE.MeshStandardMaterial({ color: deskColor }));
+      deskTop.position.set(0, 0.78, 0.55); deskTop.castShadow = true; deskTop.receiveShadow = true;
       deskGroup.add(deskTop);
 
-      const legL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.76, 0.9), trimMat);
-      legL.position.set(-dw / 2 + 0.15, 0.38, 0.55);
-      deskGroup.add(legL);
-      const legR = legL.clone();
-      legR.position.set(dw / 2 - 0.15, 0.38, 0.55);
-      deskGroup.add(legR);
+      const deskLegL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.76, 0.9), trimMat);
+      deskLegL.position.set(-deskWidth / 2 + 0.15, 0.38, 0.55); deskGroup.add(deskLegL);
+      const deskLegR = deskLegL.clone(); deskLegR.position.set(deskWidth / 2 - 0.15, 0.38, 0.55); deskGroup.add(deskLegR);
 
-      const monitor = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.54, 0.05), trimMat);
-      monitor.position.set(0, 1.22, 0.72);
-      deskGroup.add(monitor);
+      const monitor = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.56, 0.05), trimMat);
+      monitor.position.set(0, 1.24, 0.72); deskGroup.add(monitor);
 
       const screenMat = new THREE.MeshStandardMaterial({
-        color: 0x05080f, map: screenTex, emissive: 0x38bdf8, emissiveMap: screenTex, emissiveIntensity: 0.0
+        color: 0x05080f, map: activeScreenTexture, emissive: 0x2dd4bf, emissiveMap: activeScreenTexture, emissiveIntensity: 0.0
       });
-      const screen = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.48, 0.06), screenMat);
-      screen.position.set(0, 1.22, 0.71);
-      deskGroup.add(screen);
+      const screen = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.50, 0.06), screenMat);
+      screen.position.set(0, 1.24, 0.71); deskGroup.add(screen);
 
       const seat = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, 0.52), trimMat);
-      seat.position.set(0, 0.46, -0.15);
-      deskGroup.add(seat);
-      const back = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.66, 0.08), trimMat);
-      back.position.set(0, 0.83, -0.40);
-      deskGroup.add(back);
+      seat.position.set(0, 0.46, -0.15); deskGroup.add(seat);
+      const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.68, 0.08), trimMat);
+      backrest.position.set(0, 0.84, -0.40); deskGroup.add(backrest);
 
       scene.add(deskGroup);
 
-      const root = new THREE.Group();
-      const homePos = new THREE.Vector3(cfg.x, 0, cfg.z - 0.14);
-      root.position.copy(homePos);
-
-      const bodyPivot = new THREE.Group();
-      root.add(bodyPivot);
+      const charRoot = new THREE.Group();
+      const homePos = new THREE.Vector3(zone.x, 0, zone.z - 0.14);
+      charRoot.position.copy(homePos);
 
       const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.6 });
-      const shirtMat = new THREE.MeshStandardMaterial({ color: cfg.shirt, roughness: 0.7 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.7 });
       const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
 
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.18, 0.58, 16), shirtMat);
-      torso.position.set(0, 0.95, 0);
-      torso.castShadow = true;
+      const bodyPivot = new THREE.Group();
+      charRoot.add(bodyPivot);
+
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.18, 0.58, 16), shirtMat);
+      torso.position.set(0, 0.95, 0); torso.castShadow = true;
       bodyPivot.add(torso);
 
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 20), skinMat);
-      head.position.set(0, 1.42, 0);
-      head.castShadow = true;
+      head.position.set(0, 1.42, 0); head.castShadow = true;
       bodyPivot.add(head);
 
       const hair = new THREE.Mesh(
         new THREE.SphereGeometry(0.19, 20, 20, 0, Math.PI * 2, 0, Math.PI * 0.55),
-        new THREE.MeshStandardMaterial({ color: cfg.hair, roughness: 0.85 })
+        new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.85 })
       );
       hair.position.set(0, 1.44, -0.01);
       bodyPivot.add(hair);
 
       const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.05, 0.48, 12), shirtMat);
-      armL.position.set(-0.24, 1.02, 0);
-      bodyPivot.add(armL);
-      const armR = armL.clone();
-      armR.position.set(0.24, 1.02, 0);
-      bodyPivot.add(armR);
+      armL.position.set(-0.24, 1.02, 0); bodyPivot.add(armL);
+      const armR = armL.clone(); armR.position.set(0.24, 1.02, 0); bodyPivot.add(armR);
+
+      const folderProp = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.03, 0.34), new THREE.MeshStandardMaterial({ color: 0x2dd4bf }));
+      folderProp.position.set(0, -0.22, 0.14); folderProp.visible = false;
+      armR.add(folderProp);
 
       const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.62, 12), pantsMat);
-      legL.position.set(-0.10, 0.35, 0);
-      bodyPivot.add(legL);
-      const legR = legL.clone();
-      legR.position.set(0.10, 0.35, 0);
-      bodyPivot.add(legR);
+      legL.position.set(-0.10, 0.35, 0); bodyPivot.add(legL);
+      const legR = legL.clone(); legR.position.set(0.10, 0.35, 0); bodyPivot.add(legR);
 
-      scene.add(root);
+      scene.add(charRoot);
+
       agents3D[id] = {
-        id, root, bodyPivot, head, armL, armR, legL, legR, screenMat,
-        homePos, serverStatus: 'Standby', serverBubble: ''
+        id, root: charRoot, body: bodyPivot, armL, armR, legL, legR, screenMat, folderProp,
+        homePos: homePos.clone(), aisleX: zone.aisleX, corridorZ: zone.corridorZ,
+        peerId: zone.peer, inManagerRoom: Boolean(zone.inManagerRoom),
+        waypoints: [], prevServerStatus: 'Standby', serverStatus: 'Standby',
+        serverBubble: '', mode: 'AT_DESK', timer: 14 + Math.random() * 18,
+        localBubble: '', breakType: '', chatPartner: null, pendingChatLine: '', chatReplyText: ''
       };
     }
 
+    buatWorkstationDanStaf('nana',    0x0d9488, 0x1e1b18);
+    buatWorkstationDanStaf('bimo',    0x2563eb, 0x0f172a);
+    buatWorkstationDanStaf('dina',    0xd97706, 0x111827);
+    buatWorkstationDanStaf('indah',   0xec4899, 0x451a03);
+    buatWorkstationDanStaf('bos_jem', 0xdc2626, 0x090d16);
+
+    function buatRuteAman(ag, jenisTujuan) {
+      const rute = [];
+      if (ag.inManagerRoom) {
+        rute.push(new THREE.Vector3(6.4, 0, 4.4), new THREE.Vector3(6.4, 0, 2.2), new THREE.Vector3(6.4, 0, 0.0));
+      } else {
+        rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z), new THREE.Vector3(ag.aisleX, 0, ag.corridorZ));
+      }
+
+      if (jenisTujuan === 'QC_TABLE') {
+        rute.push(new THREE.Vector3(ag.aisleX, 0, -1.4), new THREE.Vector3(7.0, 0, -1.4), new THREE.Vector3(7.0, 0, -3.4));
+      } else if (jenisTujuan === 'WHITEBOARD') {
+        rute.push(new THREE.Vector3(-2.2, 0, ag.corridorZ), new THREE.Vector3(-2.2, 0, -6.3));
+      } else if (jenisTujuan === 'CHAT_PEER') {
+        const peerZone = deskZones[ag.peerId];
+        rute.push(new THREE.Vector3(peerZone.aisleX, 0, peerZone.corridorZ), new THREE.Vector3(peerZone.aisleX, 0, peerZone.z - 0.15));
+      } else if (jenisTujuan === 'REPORT_MANAGER') {
+        rute.push(new THREE.Vector3(ag.aisleX, 0, 0.0), new THREE.Vector3(6.4, 0, 0.0), new THREE.Vector3(6.4, 0, 2.2), new THREE.Vector3(7.1, 0, 4.4));
+      } else {
+        rute.length = 0;
+        if (ag.inManagerRoom) rute.push(new THREE.Vector3(6.4, 0, 4.4));
+        else rute.push(new THREE.Vector3(ag.aisleX, 0, ag.homePos.z - 0.15));
+      }
+      ag.waypoints = rute;
+    }
+
+    function buatRutePulang(ag) {
+      const rute = [];
+      if (ag.breakType === 'WHITEBOARD' || ag.breakType === 'QC_TABLE') {
+        rute.push(new THREE.Vector3(ag.root.position.x, 0, -1.4), new THREE.Vector3(ag.aisleX, 0, -1.4));
+      } else if (ag.breakType === 'REPORT_MANAGER') {
+        rute.push(new THREE.Vector3(6.4, 0, 4.4), new THREE.Vector3(6.4, 0, 2.2), new THREE.Vector3(6.4, 0, 0.0), new THREE.Vector3(ag.aisleX, 0, 0.0));
+      } else if (ag.breakType !== 'STRETCH') {
+        const safeZ = (ag.root.position.z < 0.5) ? -1.4 : 3.0;
+        rute.push(new THREE.Vector3(ag.root.position.x, 0, safeZ));
+      }
+
+      if (ag.inManagerRoom) {
+        rute.push(new THREE.Vector3(6.4, 0, 0.0), new THREE.Vector3(6.4, 0, 2.2), new THREE.Vector3(6.4, 0, 4.4), ag.homePos.clone());
+      } else {
+        if (ag.breakType !== 'STRETCH') {
+          rute.push(new THREE.Vector3(ag.aisleX, 0, ag.corridorZ), new THREE.Vector3(ag.aisleX, 0, ag.homePos.z));
+        }
+        rute.push(ag.homePos.clone());
+      }
+      ag.waypoints = rute;
+    }
+
+    function namaKapital(id) {
+      if (id === 'bos_jem') return 'Bos Jem';
+      return id.charAt(0).toUpperCase() + id.slice(1);
+    }
+
     const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
+    function updateLivingStudio() {
+      const dt = Math.min(clock.getDelta(), 0.1);
       const t = clock.getElapsedTime();
-      controls.update();
 
       for (const [id, ag] of Object.entries(agents3D)) {
-        const isActive = (ag.serverStatus === 'Working' || ag.serverStatus === 'Monitoring');
-        ag.bodyPivot.position.y = -0.18 + Math.sin(t * 2.2 + id.length) * 0.01;
-        ag.legL.rotation.x = -Math.PI / 2.2;
-        ag.legR.rotation.x = -Math.PI / 2.2;
+        if (ag.serverStatus !== 'Working') {
+          ag.timer -= dt;
+          if (ag.timer <= 0) {
+            if (ag.mode === 'AT_DESK') {
+              const pilihan = ag.inManagerRoom
+                ? ['WHITEBOARD', 'STRETCH']
+                : ['CHAT_PEER', 'QC_TABLE', 'WHITEBOARD', 'REPORT_MANAGER', 'STRETCH'];
+              const acak = pilihan[Math.floor(Math.random() * pilihan.length)];
+              const peerAg = agents3D[ag.peerId];
+              ag.breakType = (acak === 'CHAT_PEER' && (!peerAg || peerAg.mode !== 'AT_DESK')) ? 'STRETCH' : acak;
+              ag.mode = 'BREAK_GO';
+              ag.folderProp.visible = (ag.breakType === 'REPORT_MANAGER' || ag.breakType === 'QC_TABLE');
+              buatRuteAman(ag, ag.breakType);
 
-        if (isActive) {
-          ag.armL.rotation.x = -Math.PI / 3 + Math.sin(t * 18 + id.length) * 0.09;
-          ag.armR.rotation.x = -Math.PI / 3 + Math.cos(t * 18 + id.length) * 0.09;
-          ag.screenMat.color.setHex(0xffffff);
-          ag.screenMat.emissiveIntensity = 0.8 + Math.sin(t * 7) * 0.12;
+              if (ag.breakType === 'CHAT_PEER' && peerAg) {
+                const bank = obrolanSantaiBank[`${id}_${ag.peerId}`] || [["💬 Progres micro-tool gimana?", "💬 Aman, paket ZIP siap dicek!"]];
+                const d = bank[Math.floor(Math.random() * bank.length)];
+                ag.chatPartner = peerAg; ag.pendingChatLine = d[0]; ag.chatReplyText = d[1];
+                ag.localBubble = `🚶 Menghampiri ${namaKapital(peerAg.id)}...`;
+              } else if (ag.breakType === 'QC_TABLE') {
+                ag.localBubble = '📦 Cek boks paket ZIP & README...';
+              } else if (ag.breakType === 'WHITEBOARD') {
+                ag.localBubble = '📋 Cek SOP & verifikasi Telegram...';
+              } else if (ag.breakType === 'REPORT_MANAGER') {
+                ag.localBubble = '📂 Melapor ke ruang Bos Jem...';
+              } else {
+                ag.localBubble = '🙆 Peregangan sejenak...';
+              }
+            } else if (ag.mode === 'BREAK_STAY') {
+              if (ag.chatPartner) { ag.chatPartner.localBubble = ''; ag.chatPartner.root.rotation.y = 0; ag.chatPartner = null; }
+              ag.mode = 'BREAK_BACK';
+              buatRutePulang(ag);
+              ag.folderProp.visible = false;
+              ag.localBubble = 'Kembali ke meja kerja...';
+            }
+          }
+        } else if (ag.mode === 'BREAK_GO' || ag.mode === 'BREAK_STAY') {
+          ag.mode = 'BREAK_BACK';
+          buatRutePulang(ag);
+          ag.folderProp.visible = false;
+        }
+
+        if (ag.waypoints.length > 0) {
+          const nextPt = ag.waypoints[0];
+          const dist = ag.root.position.distanceTo(nextPt);
+          if (dist > 0.08) {
+            ag.body.position.y = Math.abs(Math.sin(t * 10)) * 0.035;
+            const dir = new THREE.Vector3().subVectors(nextPt, ag.root.position).normalize();
+            ag.root.position.addScaledVector(dir, 2.45 * dt);
+            cegahTembusRintangan(ag.root.position);
+            ag.root.rotation.y = Math.atan2(dir.x, dir.z);
+            ag.legL.rotation.x = Math.sin(t * 10) * 0.55; ag.legR.rotation.x = -Math.sin(t * 10) * 0.55;
+            ag.armL.rotation.x = -Math.sin(t * 10) * 0.42; ag.armR.rotation.x = ag.folderProp.visible ? -Math.PI / 3 : Math.sin(t * 10) * 0.42;
+          } else {
+            ag.root.position.copy(nextPt);
+            ag.waypoints.shift();
+          }
         } else {
-          ag.armL.rotation.x = -Math.PI / 3.6;
-          ag.armR.rotation.x = -Math.PI / 3.6 + Math.sin(t * 1.4 + id.length) * 0.04;
-          ag.screenMat.color.setHex(0x94a3b8);
-          ag.screenMat.emissiveIntensity = 0.32;
+          if (ag.mode === 'BREAK_BACK') {
+            ag.mode = 'AT_DESK';
+            ag.breakType = '';
+            ag.timer = 18 + Math.random() * 24;
+            ag.localBubble = '';
+            ag.root.rotation.y = 0;
+          } else if (ag.mode === 'BREAK_GO') {
+            ag.mode = 'BREAK_STAY';
+            ag.timer = 6.5;
+            if (ag.breakType === 'CHAT_PEER' && ag.chatPartner) {
+              ag.localBubble = ag.pendingChatLine;
+              const dx = ag.chatPartner.root.position.x - ag.root.position.x;
+              const dz = ag.chatPartner.root.position.z - ag.root.position.z;
+              ag.root.rotation.y = Math.atan2(dx, dz);
+              ag.chatPartner.root.rotation.y = Math.atan2(-dx, -dz);
+              ag.chatPartner.localBubble = ag.chatReplyText;
+            } else if (ag.breakType === 'QC_TABLE') {
+              ag.localBubble = '📦 Paket ZIP & lisensi aman!';
+            } else if (ag.breakType === 'WHITEBOARD') {
+              ag.root.rotation.y = Math.PI;
+              ag.localBubble = '📋 Target micro-tool terkendali';
+            } else if (ag.breakType === 'REPORT_MANAGER') {
+              ag.localBubble = '📂 Laporan AI Factory aman Bos!';
+            }
+          }
+
+          if (ag.mode === 'AT_DESK') {
+            ag.body.position.y = -0.18 + Math.sin(t * 2.2 + id.length) * 0.01;
+            ag.legL.rotation.x = -Math.PI / 2.2; ag.legR.rotation.x = -Math.PI / 2.2;
+            if (ag.serverStatus === 'Working' || ag.serverStatus === 'Monitoring') {
+              ag.armL.rotation.x = -Math.PI / 3 + Math.sin(t * 20) * 0.10;
+              ag.armR.rotation.x = -Math.PI / 3 + Math.cos(t * 20) * 0.10;
+              ag.screenMat.color.setHex(0xffffff);
+              ag.screenMat.emissiveIntensity = 0.85 + Math.sin(t * 8) * 0.12;
+            } else {
+              ag.armL.rotation.x = -Math.PI / 3.6;
+              ag.armR.rotation.x = -Math.PI / 3.6 + Math.sin(t * 1.5) * 0.04;
+              ag.screenMat.color.setHex(0x94a3b8);
+              ag.screenMat.emissiveIntensity = 0.35;
+            }
+          } else {
+            ag.screenMat.color.setHex(0x05080f);
+            ag.screenMat.emissiveIntensity = 0.0;
+            ag.body.position.y = Math.sin(t * 2.5) * 0.015;
+            ag.legL.rotation.x = 0; ag.legR.rotation.x = 0;
+            ag.armL.rotation.x = 0; ag.armR.rotation.x = 0;
+          }
         }
 
         const pos = new THREE.Vector3();
         ag.root.getWorldPosition(pos);
-        pos.y += 1.65;
+        pos.y += (ag.mode === 'AT_DESK') ? 1.65 : 1.85;
         pos.project(camera);
 
         const x = (pos.x * 0.5 + 0.5) * container.clientWidth;
         const y = (-(pos.y * 0.5) + 0.5) * container.clientHeight;
         const el = document.getElementById(`label-${id}`);
         if (el) {
-          el.style.left = `${x}px`;
-          el.style.top = `${y}px`;
-          const bubbleEl = el.querySelector('.bubble');
-          const dotEl = el.querySelector('.dot');
-          if (ag.serverBubble) {
-            bubbleEl.style.display = 'block';
-            bubbleEl.innerText = ag.serverBubble;
-          } else {
-            bubbleEl.style.display = 'none';
-          }
-          dotEl.className = (ag.serverStatus === 'Working') ? 'dot working' : (ag.serverStatus === 'Monitoring' ? 'dot monitoring' : 'dot');
+          el.style.left = `${x}px`; el.style.top = `${y}px`;
+          const bubbleEl = el.querySelector('.bubble'), dotEl = el.querySelector('.dot');
+          const teks = ag.localBubble || ag.serverBubble || '';
+          if (teks) { bubbleEl.style.display = 'block'; bubbleEl.innerText = teks; } else { bubbleEl.style.display = 'none'; }
+          if (ag.mode.startsWith('BREAK_')) dotEl.className = 'dot break';
+          else if (ag.serverStatus === 'Working') dotEl.className = 'dot working';
+          else if (ag.serverStatus === 'Monitoring') dotEl.className = 'dot monitoring';
+          else dotEl.className = 'dot';
         }
       }
 
+      const pintuBuka = Object.values(agents3D).some(a => Math.hypot(a.root.position.x - 7.1, a.root.position.z - 2.2) < 1.25 && a.waypoints.length > 0);
+      mgrDoorPivot.rotation.y += ((pintuBuka ? (Math.PI / 2.2) : 0) - mgrDoorPivot.rotation.y) * 0.15;
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      updateLivingStudio();
       renderer.render(scene, camera);
     }
     animate();
@@ -572,11 +795,13 @@
             agents3D[key].serverStatus = info.status || 'Standby';
             agents3D[key].serverBubble = info.bubble || '';
           }
+          const ag = agents3D[key];
+          const statusTampil = (ag && ag.localBubble) ? ag.localBubble : (info.bubble || 'Siaga di meja');
           crewList.innerHTML += `
             <div class="crew-card">
               <div class="crew-header"><span>${info.name}</span><span style="color:#3fb950">${info.status || 'Standby'}</span></div>
               <div class="crew-role">${info.role} • ${info.division}</div>
-              <div class="crew-status">${info.bubble || 'Siaga'}</div>
+              <div class="crew-status">${statusTampil}</div>
             </div>
           `;
         }
