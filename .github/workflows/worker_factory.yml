@@ -1,4 +1,4 @@
-name: AI Factory Pro v2 - Web, Android APK, iOS, Windows Setup.exe & Store Sync
+name: AI Factory Pro v2 - Web, Android APK, iOS, Windows Setup.exe & Multi-Store Auto-Create
 
 on:
   schedule:
@@ -28,7 +28,7 @@ jobs:
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
           /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Install FFmpeg, NSIS, Itch.io Butler & Python Packages
+      - name: Install FFmpeg, NSIS, Itch.io Butler, Playwright & Python Packages
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg nsis zip unzip curl
@@ -36,7 +36,8 @@ jobs:
           sudo unzip -q /tmp/butler.zip -d /usr/local/bin/
           sudo chmod +x /usr/local/bin/butler
           python -m pip install --upgrade pip
-          pip install requests pillow edge-tts
+          pip install requests pillow edge-tts playwright
+          playwright install chromium --with-deps
 
       - name: Run AI Factory Pro v2 Worker
         env:
@@ -48,6 +49,7 @@ jobs:
           ITCH_USER_PROJECT: ${{ secrets.ITCH_USER_PROJECT }}
           GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
           GUMROAD_PRODUCT_ID: ${{ secrets.GUMROAD_PRODUCT_ID }}
+          GUMROAD_COOKIES_JSON: ${{ secrets.GUMROAD_COOKIES_JSON }}
         run: python worker_factory.py
 
       - name: Commit & Push Releases, Promo Videos & Status (Exclude Heavy Binaries)
@@ -57,4 +59,4 @@ jobs:
           git add status_factory.json riwayat_factory.json studio_factory/
           git reset -- studio_factory/apk_builds/*.apk || true
           git reset -- studio_factory/win_builds/*.exe || true
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(ai-factory-v2): rilis pro app, promo video, itch.io & gumroad sync" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(ai-factory-v2): rilis produk baru, promo video, gumroad & itch.io" && git push)
