@@ -5,7 +5,7 @@
       "role": "Motion Pulse Analogy Lead",
       "division": "Riset Problem Solving & Naskah Scene",
       "status": "Standby",
-      "bubble": "Analogi 'The Scuba Ascent Blueprint...' siap!"
+      "bubble": "Analogi 'The Gravity Lift Blueprint...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,24 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Scuba Ascent Blueprint",
+      "title": "The Gravity Lift Blueprint",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 622461,
+      "engagement_score": 449073,
       "dub_type": "Tari Autonomous Code • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Scuba Ascent Blueprint",
-    "fb_url": "https://www.facebook.com/reel/1816828839428965"
+    "fb_title": "The Gravity Lift Blueprint",
+    "fb_url": "https://www.facebook.com/reel/1473013601010583"
   },
   "logs": [
+    "[12:55:52 WIB] SUKSES TAYANG [Motion Pulse FB #2/2]: The Gravity Lift Blueprint (https://www.facebook.com/reel/1473013601010583)",
+    "[12:55:49 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[12:55:45 WIB] Maya membuka sesi unggah Graph API (Video ID: 1473013601010583)...",
+    "[12:55:45 WIB] BERHASIL! Tari merender Reel 51.0s (8 scene) dengan vocal AI.",
+    "[12:54:45 WIB] Tari menulis kode 'tari_fb_job_20261207_125316.py' (516 baris) & merender...",
+    "[12:53:16 WIB] Raka menyerahkan konsep 'The Gravity Lift Blueprint' (8 scene) ke Tari.",
+    "[12:53:14 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel #2/2 untuk Motion Pulse...",
     "[12:26:03 WIB] SUKSES TAYANG [Motion Pulse FB #1/2]: The Scuba Ascent Blueprint (https://www.facebook.com/reel/1816828839428965)",
     "[12:26:01 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[12:25:56 WIB] Maya membuka sesi unggah Graph API (Video ID: 1816828839428965)...",
@@ -62,8 +69,8 @@
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-07",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-07 12:26:04 WIB"
+  "last_updated": "2026-12-07 12:55:53 WIB"
 }
