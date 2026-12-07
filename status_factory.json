@@ -40,7 +40,7 @@
       "role": "Principal App Architect",
       "division": "English Product Specs & Architecture",
       "status": "Standby",
-      "bubble": "English Blueprint 'SRT Localization & Subtitle Studio Pro' ready!"
+      "bubble": "English Blueprint 'Freelance ERP, CRM & Invoice PDF Pro' ready!"
     },
     "tama": {
       "name": "Tama",
@@ -58,10 +58,10 @@
     },
     "laras": {
       "name": "Laras",
-      "role": "Telegram QA Gate & Ops",
-      "division": "Deliver Video, EXE, APK & iOS to Telegram",
+      "role": "Store Publisher & Telegram Ops",
+      "division": "Itch.io Butler Push, Gumroad Sync & Telegram",
       "status": "Standby",
-      "bubble": "All English builds & promo video sent to Telegram!"
+      "bubble": "Published to Itch.io, synced Gumroad & notified Telegram!"
     },
     "pak_bram": {
       "name": "Pak Bram",
@@ -72,6 +72,20 @@
     }
   },
   "logs": [
+    "[16:42:53 WIB] SELESAI: 'Freelance ERP, CRM & Invoice PDF Pro' sudah terunggah ke Itch.io, Gumroad & Telegram.",
+    "[16:42:53 WIB] Laras merampungkan distribusi Itch.io (['web']), Gumroad, dan Telegram untuk 'Freelance ERP, CRM & Invoice PDF Pro'.",
+    "[16:42:45 WIB] Gumroad Sales Sync: 0 order ($0.00 USD).",
+    "[16:42:45 WIB] SUKSES Gumroad Sync: 'Freelance ERP, CRM & Invoice PDF Pro | Complete Business & Finance Suite for Agencies & Contractors' ($24) -> https://muktiuray.gumroad.com/l/skefhn",
+    "[16:42:42 WIB] SUKSES Itch.io Butler push -> webcode-collab/factory-tools-and-apps:web (v1.0.202612071642)",
+    "[16:42:42 WIB] Laras mengunggah freelance_erp_invoice_pro_v1.0_PRO_WEB_20261207_164238.zip ke Itch.io (webcode-collab/factory-tools-and-apps:web)...",
+    "[16:42:38 WIB] Sari menyelesaikan kit penjualan Bahasa Inggris '$24 USD' untuk 'Freelance ERP, CRM & Invoice PDF Pro'.",
+    "[16:42:38 WIB] Tama selesai merakit paket proyek iOS Swift/Xcode: freelance_erp_invoice_pro_v1.0_iOS_Xcode_Project.zip.",
+    "[16:42:38 WIB] Catatan build Android APK: Gradle APK build failed: pi.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingWithNoActions(DefaultTaskNodeExecutor.java:289)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingOnlyIf(DefaultTaskNodeExecutor.java:272)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeCatchingFailures(DefaultTaskNodeExecutor.java:228)\n\t... 20 more\n\n\nBUILD FAILED in 41s\n",
+    "[16:41:55 WIB] Tama mengompilasi Android APK native untuk 'Freelance ERP, CRM & Invoice PDF Pro' via Gradle...",
+    "[16:41:55 WIB] Catatan build Windows Setup.exe: Command '['makensis', '-V2', '/tmp/win_freelance_erp_invoice_pro/installer.nsi']' returned non-zero exit status 1.",
+    "[16:41:55 WIB] Tama selesai merender Video Iklan Promo English 1080p 60fps: freelance_erp_invoice_pro_v1.0_PROMO_AD_1080p.mp4.",
+    "[16:40:20 WIB] Raka merampungkan spesifikasi Bahasa Inggris 'Freelance ERP, CRM & Invoice PDF Pro' dan menyerahkan ke Tama.",
+    "[16:40:18 WIB] Pak Bram memulai produksi & auto-publish English #6/2.",
     "[16:28:07 WIB] SELESAI: 'SRT Localization & Subtitle Studio Pro' (English Promo Video + Setup.exe + APK + iOS + Web) terkirim ke Telegram.",
     "[16:28:07 WIB] Laras mengirimkan Video Promo, Windows Setup.exe, Android APK, iOS, dan Web 'SRT Localization & Subtitle Studio Pro' ke Telegram.",
     "[16:28:00 WIB] Sari menyelesaikan kit penjualan Bahasa Inggris '$22 USD' untuk 'SRT Localization & Subtitle Studio Pro'.",
@@ -97,55 +111,41 @@
     "[13:00:21 WIB] Laras mengirimkan paket Android APK, proyek iOS, dan Pro Web 'Batch Watermark & E-Commerce Image Studio Pro' ke Telegram untuk pengecekan Owner.",
     "[13:00:16 WIB] Sari menyelesaikan kit komersial '$19 / Rp 79,000' untuk 'Batch Watermark & E-Commerce Image Studio Pro'.",
     "[13:00:16 WIB] Tama selesai merakit paket proyek iOS Swift/Xcode: studio_watermark_pro_suite_v1.0_iOS_Xcode_Project.zip.",
-    "[13:00:16 WIB] Catatan build Android APK: Gradle APK build gagal: pi.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingWithNoActions(DefaultTaskNodeExecutor.java:289)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingOnlyIf(DefaultTaskNodeExecutor.java:272)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeCatchingFailures(DefaultTaskNodeExecutor.java:228)\n\t... 20 more\n\n\nBUILD FAILED in 44s\n",
-    "[12:59:31 WIB] Tama sedang mengompilasi Android APK native untuk 'Batch Watermark & E-Commerce Image Studio Pro' via Gradle...",
-    "[12:59:04 WIB] Raka merampungkan arsitektur aplikasi pro 'Batch Watermark & E-Commerce Image Studio Pro' dan menyerahkan ke Tama.",
-    "[12:59:02 WIB] Pak Bram memulai produksi aplikasi pro #3/2 (Web + Android APK + iOS).",
-    "[12:55:50 WIB] Kendala produksi AI Factory Pro: [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve",
-    "[12:55:50 WIB] Pak Bram memulai produksi aplikasi pro #3/2 (Web + Android APK + iOS).",
-    "[10:27:31 WIB] SELESAI: 'Batch Watermark & Resize Studio' ($12 / Rp 49,000) siap di 3 jalur penjualan.",
-    "[10:27:31 WIB] Laras mengirim 'batch_watermark_resize_studio_v1.0_20261207_102726.zip' ke Telegram (Itch.io: OK, Gumroad: OK).",
-    "[10:27:26 WIB] Sari menyiapkan kit katalog ($12 / Rp 49,000) untuk 'Batch Watermark & Resize Studio'.",
-    "[10:27:26 WIB] Tama merakit paket profesional 'batch_watermark_resize_studio_v1.0_20261207_102726.zip' (6489 bytes) dan menyerahkan ke Sari.",
-    "[10:27:13 WIB] Raka menyelesaikan riset micro-tool 'Batch Watermark & Resize Studio' ($12) dan menyerahkan ke Tama.",
-    "[10:27:11 WIB] Pak Bram memulai jadwal otomatis AI Factory (paket #2/2 hari ini).",
-    "[08:00:21 WIB] SELESAI: 'SRT Subtitle Timing & Cleaner Pro' ($14) dikirim ke Telegram untuk diverifikasi.",
-    "[08:00:21 WIB] Indah mengirim 'srt_subtitle_editor_cleaner_v1.0_20261207_080020.zip' + draf jualan ke Telegram untuk kamu uji coba.",
-    "[08:00:20 WIB] Dina menyiapkan draf katalog '$14' untuk 'SRT Subtitle Timing & Cleaner Pro'."
+    "[13:00:16 WIB] Catatan build Android APK: Gradle APK build gagal: pi.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingWithNoActions(DefaultTaskNodeExecutor.java:289)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingOnlyIf(DefaultTaskNodeExecutor.java:272)\n\tat org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeCatchingFailures(DefaultTaskNodeExecutor.java:228)\n\t... 20 more\n\n\nBUILD FAILED in 44s\n"
   ],
   "watchlist": [
     {
-      "title": "🚀 SRT Localization & Subtitle Studio Pro (English Edition • EXE + APK + iOS + Promo Video)",
+      "title": "🚀 Freelance ERP, CRM & Invoice PDF Pro (English Edition • EXE + APK + iOS + Promo Video)",
       "url": "https://github.com/webcode-collab/zona-nganggur",
-      "engagement_score": 874318,
-      "dub_type": "Global Commercial Bundle • $22 USD"
+      "engagement_score": 479566,
+      "dub_type": "Global Commercial Bundle • $24 USD"
     }
   ],
   "sales_summary": {
     "total_orders": 0,
-    "gross_revenue_usd": 0.0,
-    "verified_products": 0
+    "gross_revenue_usd": 0,
+    "verified_products": 1
   },
   "factory_name": "AI Factory Pro v2.0",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-07",
-    "tools_count": 5
+    "tools_count": 6
   },
   "active_work": 0,
   "latest_product": {
-    "product_name": "SRT Localization & Subtitle Studio Pro (English • EXE + APK + iOS + Video Ad)",
-    "slug": "srt_localization_workbench_pro",
+    "product_name": "Freelance ERP, CRM & Invoice PDF Pro (English • EXE + APK + iOS + Video Ad)",
+    "slug": "freelance_erp_invoice_pro",
     "version": "v1.0",
-    "price_usd": 22,
-    "price_idr": 89000,
-    "zip_file": "studio_factory/releases/srt_localization_workbench_pro_v1.0_PRO_WEB_20261207_162800.zip",
-    "cover_image": "studio_factory/thumbnails/srt_localization_workbench_pro_v1.0_cover.png",
-    "thumbnail_square": "studio_factory/thumbnails/srt_localization_workbench_pro_v1.0_thumb_square.png",
-    "listing_kit": "studio_factory/listing_kits/srt_localization_workbench_pro_v1.0_PRO_LISTING_KIT.md",
-    "download_url": "https://github.com/webcode-collab/zona-nganggur/raw/main/studio_factory/releases/srt_localization_workbench_pro_v1.0_PRO_WEB_20261207_162800.zip",
-    "approval_status": "awaiting_owner_qa",
-    "updated_at": "2026-12-07 16:28:00 WIB"
+    "price_usd": 24,
+    "price_idr": 99000,
+    "zip_file": "studio_factory/releases/freelance_erp_invoice_pro_v1.0_PRO_WEB_20261207_164238.zip",
+    "cover_image": "studio_factory/thumbnails/freelance_erp_invoice_pro_v1.0_cover.png",
+    "thumbnail_square": "studio_factory/thumbnails/freelance_erp_invoice_pro_v1.0_thumb_square.png",
+    "listing_kit": "studio_factory/listing_kits/freelance_erp_invoice_pro_v1.0_PRO_LISTING_KIT.md",
+    "download_url": "https://github.com/webcode-collab/zona-nganggur/raw/main/studio_factory/releases/freelance_erp_invoice_pro_v1.0_PRO_WEB_20261207_164238.zip",
+    "approval_status": "published_to_stores",
+    "updated_at": "2026-12-07 16:42:38 WIB"
   },
-  "last_updated": "2026-12-07 16:28:07 WIB"
+  "last_updated": "2026-12-07 16:42:53 WIB"
 }

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelance ERP, CRM & Invoice PDF Pro | AI Factory Pro v2.0</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand-area">
+                <div class="brand-icon">💼</div>
+                <div class="brand-title">
+                    <h1>Invoice ERP</h1>
+                    <span>Pro v2.0 Enterprise</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section-title">Main Menu</div>
+                <button class="nav-item active" data-tab="dashboard">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                    Dashboard & KPIs
+                </button>
+                <button class="nav-item" data-tab="invoices">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Invoice & Quotation Builder
+                </button>
+                <button class="nav-item" data-tab="clients">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Client Directory CRM
+                </button>
+                <button class="nav-item" data-tab="ledger">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h2"/><path d="M6 10h2"/><path d="M6 14h2"/></svg>
+                    Accounting Ledger
+                </button>
+
+                <div class="nav-section-title">Preferences</div>
+                <button class="nav-item" data-tab="settings">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1.13 1.57l-.46.25a2 2 0 0 1-2.08-.15l-.15-.1a2 2 0 0 0-2.13.05l-.3.22a2 2 0 0 0-.69 2.32l.1.3a2 2 0 0 1-.45 2.1l-.32.22a2 2 0 0 0-.94 1.83v.44a2 2 0 0 0 1 1.73l.3.18a2 2 0 0 1 1.07 1.57l.05.37a2 2 0 0 0 .95 1.77l.28.16a2 2 0 0 1 .9 2.14l-.06.33a2 2 0 0 0 1.25 2.17l.3.11a2 2 0 0 1 1.3 1.75V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1.13-1.57l.46-.25a2 2 0 0 1 2.08.15l.15.1a2 2 0 0 0 2.13-.05l.3-.22a2 2 0 0 0 .69-2.32l-.1-.3a2 2 0 0 1 .45-2.1l.32-.22a2 2 0 0 0 .94-1.83v-.44a2 2 0 0 0-1-1.73l-.3-.18a2 2 0 0 1-1.07-1.57l-.05-.37a2 2 0 0 0-.95-1.77l-.28-.16a2 2 0 0 1-.9-2.14l.06-.33a2 2 0 0 0-1.25-2.17l-.3-.11a2 2 0 0 1-1.3-1.75V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    Business Settings
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">TF</div>
+                    <div class="user-info">
+                        <span class="user-name">TechFlow Agency</span>
+                        <span class="user-role">Verified Enterprise</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="main-content">
+            <!-- TOP COMMAND HEADER -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-toggle" id="mobileToggle" title="Toggle Menu">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div class="breadcrumb" id="breadcrumb">Dashboard & KPIs</div>
+                </div>
+
+                <div class="header-right">
+                    <button class="btn btn-secondary" id="loadDemoBtn">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Load Sample Demo
+                    </button>
+                    <button class="btn btn-secondary" id="themeToggle" title="Toggle Light/Dark Theme">
+                        <svg class="sun-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="moon-icon" style="display:none" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                    <button class="btn btn-secondary" id="helpBtn" title="Keyboard Shortcuts">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </button>
+                    <button class="btn btn-primary" id="globalNewInvoiceBtn">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        New Invoice
+                    </button>
+                </div>
+            </header>
+
+            <!-- TAB CONTENT CONTAINER -->
+            <div class="workspace-body">
+                <!-- TAB 1: DASHBOARD -->
+                <section class="tab-pane active" id="tab-dashboard">
+                    <div class="dashboard-header">
+                        <div>
+                            <h2>Executive Financial Overview</h2>
+                            <p>Real-time revenue metrics, collection status, and annual performance analytics.</p>
+                        </div>
+                        <div class="date-filter-group">
+                            <select id="dashTimeframe" class="form-control">
+                                <option value="all">All Time Period</option>
+                                <option value="year" selected>Current Fiscal Year (2025)</option>
+                                <option value="q4">Q4 2024</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon revenue">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <div class="kpi-content">
+                                <span>Total Invoiced Revenue</span>
+                                <h3 id="kpiTotalRev">$0.00</h3>
+                                <span class="trend positive">+12.4% from last period</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-icon paid">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                            <div class="kpi-content">
+                                <span>Paid Collections</span>
+                                <h3 id="kpiPaidRev">$0.00</h3>
+                                <span class="trend positive" id="kpiPaidPercent">0% collection rate</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-icon pending">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div class="kpi-content">
+                                <span>Pending Receivables</span>
+                                <h3 id="kpiPendingRev">$0.00</h3>
+                                <span class="trend warning" id="kpiPendingCount">0 invoices awaiting</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-icon overdue">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="danger-text">Overdue Balances</span>
+                                <h3 id="kpiOverdueRev">$0.00</h3>
+                                <span class="trend danger" id="kpiOverdueCount">Requires attention</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-section">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>Monthly Revenue & Cash Flow Analytics</h3>
+                                <div class="chart-legend">
+                                    <span class="legend-item"><span class="dot paid"></span> Paid</span>
+                                    <span class="legend-item"><span class="dot pending"></span> Pending</span>
+                                    <span class="legend-item"><span class="dot overdue"></span> Overdue</span>
+                                </div>
+                            </div>
+                            <div class="canvas-container">
+                                <canvas id="revenueCanvas"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card recent-activity-card">
+                            <div class="card-header">
+                                <h3>Recent Invoices</h3>
+                                <button class="link-btn" id="gotoInvoicesBtn">View All</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table" id="recentInvoicesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Invoice #</th>
+                                            <th>Client</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamically populated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: INVOICES & QUOTATIONS -->
+                <section class="tab-pane" id="tab-invoices">
+                    <div class="invoice-builder-layout">
+                        <!-- LEFT EDITOR FORM -->
+                        <div class="card invoice-form-panel">
+                            <div class="card-header">
+                                <h2>Document Builder</h2>
+                                <div class="doc-type-toggle">
+                                    <button class="type-btn active" data-type="invoice">Invoice</button>
+                                    <button class="type-btn" data-type="quotation">Quotation</button>
+                                </div>
+                            </div>
+
+                            <form id="invoiceForm" class="form-grid">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Document Number</label>
+                                        <input type="text" id="invNumber" class="form-control" value="INV-2025-001" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Currency</label>
+                                        <select id="invCurrency" class="form-control">
+                                            <option value="USD">USD ($)</option>
+                                            <option value="EUR">EUR (€)</option>
+                                            <option value="GBP">GBP (£)</option>
+                                            <option value="SGD">SGD (S$)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Select Client</label>
+                                        <select id="invClientSelect" class="form-control" required>
+                                            <!-- Dynamically populated from CRM -->
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Status</label>
+                                        <select id="invStatus" class="form-control">
+                                            <option value="Pending">Pending</option>
+                                            <option value="Paid">Paid</option>
+                                            <option value="Overdue">Overdue</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Issue Date</label>
+                                        <input type="date" id="invIssueDate" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Due Date</label>
+                                        <input type="date" id="invDueDate" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <div class="line-items-wrapper">
+                                    <div class="section-sub-header">
+                                        <label>Line Items</label>
+                                        <button type="button" class="btn btn-sm btn-secondary" id="addLineItemBtn">+ Add Item</button>
+                                    </div>
+                                    <div id="lineItemsContainer">
+                                        <!-- Dynamically injected rows -->
+                                    </div>
+                                </div>
+
+                                <div class="financial-adjustments">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Tax Rate (%)</label>
+                                            <input type="number" id="invTaxRate" class="form-control" value="10" min="0" max="100" step="0.5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Discount (%)</label>
+                                            <input type="number" id="invDiscountRate" class="form-control" value="0" min="0" max="100" step="0.5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Deposit Paid</label>
+                                            <input type="number" id="invDeposit" class="form-control" value="0" min="0" step="1">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Payment Terms & Notes</label>
+                                    <textarea id="invNotes" class="form-control" rows="2">Payment is due within 30 days of invoice date. Please send wire transfers to Bank of America, Account #482910482.</textarea>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary" id="saveDraftBtn">Save Draft</button>
+                                    <button type="submit" class="btn btn-primary" id="saveInvoiceBtn">Save & Finalize Invoice</button>
+                                </div>
+                            </form>
+
+                            <div class="existing-invoices-list">
+                                <h3>All Saved Invoices & Quotations</h3>
+                                <div class="table-responsive">
+                                    <table class="data-table" id="allInvoicesTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Doc #</th>
+                                                <th>Client</th>
+                                                <th>Total</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Dynamically populated -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT LIVE A4 PREVIEW PANE -->
+                        <div class="invoice-preview-wrapper">
+                            <div class="preview-toolbar">
+                                <span>Live A4 Paper Preview</span>
+                                <div class="preview-actions">
+                                    <button class="btn btn-sm btn-primary" id="printPdfBtn">
+                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                                        Print / Save PDF
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="a4-sheet" id="a4InvoicePreview">
+                                <div class="invoice-header">
+                                    <div class="brand-block">
+                                        <h2 id="prevSenderName">TechFlow Agency</h2>
+                                        <p id="prevSenderDetails">100 Silicon Way, Suite 400<br>San Francisco, CA 94107<br>Tax ID: US-982736192</p>
+                                    </div>
+                                    <div class="invoice-meta-block">
+                                        <h1 id="prevDocTitle">INVOICE</h1>
+                                        <p><strong>Invoice #:</strong> <span id="prevInvNum">INV-2025-001</span></p>
+                                        <p><strong>Issue Date:</strong> <span id="prevIssueDate">2025-01-15</span></p>
+                                        <p><strong>Due Date:</strong> <span id="prevDueDate">2025-02-15</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="client-invoice-block">
+                                    <div class="bill-to">
+                                        <span>Billed To:</span>
+                                        <h4 id="prevClientName">Acme Corporation</h4>
+                                        <p id="prevClientAddress">742 Evergreen Terrace<br>Springfield, OR 97477<br>Tax ID: US-123456789</p>
+                                    </div>
+                                    <div class="status-badge-preview" id="prevStatusBadge">Pending</div>
+                                </div>
+
+                                <table class="preview-items-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Description</th>
+                                            <th class="text-right">Qty</th>
+                                            <th class="text-right">Rate</th>
+                                            <th class="text-right">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="prevItemsTableBody">
+                                        <!-- Dynamically rendered -->
+                                    </tbody>
+                                </table>
+
+                                <div class="invoice-summary-block">
+                                    <div class="notes-area">
+                                        <strong>Notes & Payment Instructions:</strong>
+                                        <p id="prevNotes">Payment is due within 30 days...</p>
+                                    </div>
+                                    <div class="totals-calculation">
+                                        <div class="calc-row">
+                                            <span>Subtotal</span>
+                                            <span id="prevSubtotal">$0.00</span>
+                                        </div>
+                                        <div class="calc-row" id="prevTaxRow">
+                                            <span>Tax (<span id="prevTaxRateDisplay">10</span>%)</span>
+                                            <span id="prevTaxAmount">$0.00</span>
+                                        </div>
+                                        <div class="calc-row" id="prevDiscountRow">
+                                            <span>Discount (<span id="prevDiscRateDisplay">0</span>%)</span>
+                                            <span id="prevDiscountAmount">-$0.00</span>
+                                        </div>
+                                        <div class="calc-row" id="prevDepositRow">
+                                            <span>Deposit Paid</span>
+                                            <span id="prevDepositAmount">-$0.00</span>
+                                        </div>
+                                        <div class="calc-row grand-total">
+                                            <span>Total Due</span>
+                                            <span id="prevGrandTotal">$0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="signature-block">
+                                    <div class="sig-line">
+                                        <p>Authorized Signature</p>
+                                    </div>
+                                    <div class="stamp-area">
+                                        <div class="stamp-box" id="prevStampBox">APPROVED</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: CLIENT DIRECTORY CRM -->
+                <section class="tab-pane" id="tab-clients">
+                    <div class="section-header-flex">
+                        <div>
+                            <h2>Client Directory CRM</h2>
+                            <p>Manage your corporate clients, billing addresses, and tax identifiers.</p>
+                        </div>
+                        <button class="btn btn-primary" id="openAddClientModal">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Add New Client
+                        </button>
+                    </div>
+
+                    <div class="search-filter-bar">
+                        <div class="search-input-wrap">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="clientSearchInput" class="form-control" placeholder="Search clients by name, email, or tax ID...">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="data-table" id="clientDirectoryTable">
+                               <thead>
+                                   <tr>
+                                       <th>Company Name</th>
+                                       <th>Contact Person</th>
+                                       <th>Email & Phone</th>
+                                       <th>Tax ID</th>
+                                       <th>Billing Address</th>
+                                       <th>Actions</th>
+                                   </tr>
+                               </thead>
+                               <tbody>
+                                   <!-- Dynamically populated -->
+                               </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: ACCOUNTING LEDGER -->
+                <section class="tab-pane" id="tab-ledger">
+                    <div class="section-header-flex">
+                        <div>
+                            <h2>Accounting Ledger & Cash Flow Export</h2>
+                            <p>Complete historical financial ledger. Export clean CSV records for tax accounting.</p>
+                        </div>
+                        <button class="btn btn-primary" id="exportLedgerCsvBtn">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Export Ledger to CSV
+                        </button>
+                    </div>
+
+                    <div class="ledger-stats">
+                        <div class="card">
+                            <span>Total Recorded Volume</span>
+                            <h3 id="ledgerTotalVolume">$0.00</h3>
+                        </div>
+                        <div class="card">
+                            <span>Total Collected Earnings</span>
+                            <h3 id="ledgerTotalCollected">$0.00</h3>
+                        </div>
+                        <div class="card">
+                            <span>Tax Collected (Estimated)</span>
+                            <h3 id="ledgerTotalTax">$0.00</h3>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="data-table" id="accountingLedgerTable">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Doc #</th>
+                                        <th>Client</th>
+                                        <th>Type</th>
+                                        <th>Currency</th>
+                                        <th>Subtotal</th>
+                                        <th>Tax</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamically populated -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 5: SETTINGS -->
+                <section class="tab-pane" id="tab-settings">
+                    <div class="section-header-flex">
+                        <div>
+                            <h2>Business Profile Settings</h2>
+                            <p>Configure your agency details, default tax rates, and invoice branding.</p>
+                        </div>
+                    </div>
+
+                    <div class="card settings-card">
+                        <form id="settingsForm" class="form-grid">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Agency / Freelancer Name</label>
+                                    <input type="text" id="setSenderName" class="form-control" value="TechFlow Agency" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Business Tax ID / VAT Number</label>
+                                    <input type="text" id="setSenderTaxId" class="form-control" value="US-982736192" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Billing Address</label>
+                                <textarea id="setSenderAddress" class="form-control" rows="2" required>100 Silicon Way, Suite 400
+San Francisco, CA 94107</textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Default Currency</label>
+                                    <select id="setSenderCurrency" class="form-control">
+                                        <option value="USD">USD ($)</option>
+                                        <option value="EUR">EUR (€)</option>
+                                        <option value="GBP">GBP (£)</option>
+                                        <option value="SGD">SGD (S$)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Brand Accent Color</label>
+                                    <input type="color" id="setBrandColor" class="form-control color-picker" value="#2563eb">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Business Profile</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- CLIENT MODAL -->
+    <div class="modal-backdrop" id="clientModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="clientModalTitle">Add New Client</h3>
+                <button class="modal-close" id="closeClientModal">&times;</button>
+            </div>
+            <form id="clientForm">
+                <input type="hidden" id="clientId">
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" id="clientCompany" class="form-control" required placeholder="Acme Corporation">
+                </div>
+                <div class="form-group">
+                    <label>Contact Person</label>
+                    <input type="text" id="clientContact" class="form-control" required placeholder="John Doe">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="clientEmail" class="form-control" required placeholder="john@acme.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="clientPhone" class="form-control" placeholder="+1 (555) 019-2834">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tax ID / VAT Number</label>
+                    <input type="text" id="clientTaxId" class="form-control" placeholder="US-123456789">
+                </div>
+                <div class="form-group">
+                    <label>Billing Address</label>
+                    <textarea id="clientAddress" class="form-control" rows="3" placeholder="742 Evergreen Terrace, Springfield, OR 97477"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelClientBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Client</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- KEYBOARD SHORTCUTS MODAL -->
+    <div class="modal-backdrop" id="helpModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Keyboard Shortcuts & Guide</h3>
+                <button class="modal-close" id="closeHelpModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul class="shortcuts-list">
+                    <li><span>Load Sample Demo Data</span> <code>Click Top Header Button</code></li>
+                    <li><span>Quick New Invoice</span> <code>Ctrl + I / Header Button</code></li>
+                    <li><span>Save Document</span> <code>Ctrl + S</code></li>
+                    <li><span>Print / Export PDF</span> <code>Ctrl + P</code></li>
+                    <li><span>Switch Tabs</span> <code>Sidebar Navigation</code></li>
+                </ul>
+                <div class="help-note">
+                    <p>All data is securely stored locally in your browser's <code>localStorage</code>. No remote server data collection.</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" id="closeHelpBtn">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
