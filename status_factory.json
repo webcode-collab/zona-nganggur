@@ -39,8 +39,8 @@
       "name": "Raka",
       "role": "Principal App Architect",
       "division": "Riset & Spesifikasi Aplikasi Pro",
-      "status": "Standby",
-      "bubble": "Spek 'Batch Watermark & Resize Studio' siap!"
+      "status": "Working",
+      "bubble": "Merancang arsitektur Pro App 'Freelance ERP, Client & Invoice PDF Pro'..."
     },
     "tama": {
       "name": "Tama",
@@ -72,6 +72,8 @@
     }
   },
   "logs": [
+    "[12:55:50 WIB] Kendala produksi AI Factory Pro: [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve",
+    "[12:55:50 WIB] Pak Bram memulai produksi aplikasi pro #3/2 (Web + Android APK + iOS).",
     "[10:27:31 WIB] SELESAI: 'Batch Watermark & Resize Studio' ($12 / Rp 49,000) siap di 3 jalur penjualan.",
     "[10:27:31 WIB] Laras mengirim 'batch_watermark_resize_studio_v1.0_20261207_102726.zip' ke Telegram (Itch.io: OK, Gumroad: OK).",
     "[10:27:26 WIB] Sari menyiapkan kit katalog ($12 / Rp 49,000) untuk 'Batch Watermark & Resize Studio'.",
@@ -117,5 +119,5 @@
     "approval_status": "pending_owner_verification",
     "updated_at": "2026-12-07 10:27:26 WIB"
   },
-  "last_updated": "2026-12-07 12:44:27 WIB"
+  "last_updated": "2026-12-07 12:55:51 WIB"
 }
