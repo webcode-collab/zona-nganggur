@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-09 00:03:04 WIB",
+  "last_updated": "2026-12-09 00:03:06 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[00:03:06 WIB] Indah error akses komentar: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/ch",
     "[00:03:03 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[00:03:02 WIB] Link cadangan gagal diproses (<HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?p), cek antrean berikutnya...",
     "[00:02:47 WIB] Putri mengunggah dengan SEO optimal: '4.4M views · 145K reactions | Pulang Usai 20 Ribu ...'",
@@ -121,8 +122,7 @@
     "[00:01:15 WIB] Kandidat #7 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[00:01:14 WIB] Riko menganalisis hak cipta kandidat #7 (2 jam 7 mnt): '【全集】現代青年一覺醒來穿成滿朝公認的昏君，大臣個個想糊弄他，沒想到他張口就是現...'",
     "[00:01:14 WIB] Kandidat #6 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[00:01:13 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 12 mnt): 'Dumped, then gifted a tycoon system and ...'",
-    "[00:01:13 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
+    "[00:01:13 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 12 mnt): 'Dumped, then gifted a tycoon system and ...'"
   ],
   "crew": {
     "rara": {
@@ -151,7 +151,7 @@
       "role": "23H Community & Anti-Judol Moderator",
       "division": "Moderasi Judol & Balas Komen (1-5 mnt)",
       "status": "Working",
-      "bubble": "Siaga 23 jam: Menyaring judol & cek jeda komen 1-5 mnt..."
+      "bubble": "Siaga 23 Jam • Memantau judol & balasan (jeda 1-5 mnt)"
     },
     "bos_jem": {
       "name": "Bos Jem",
