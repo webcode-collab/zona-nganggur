@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-08 19:52:32 WIB",
+  "last_updated": "2026-12-09 00:00:42 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[00:00:42 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
+    "[00:00:42 WIB] Bos Jem melewati audit API video: <HttpError 403 when requesting https://youtube.googleapis.co",
     "[19:52:32 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[19:52:30 WIB] Indah error akses komentar: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/ch",
     "[19:52:27 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
@@ -120,9 +122,7 @@
     "[19:50:40 WIB] Riko menganalisis hak cipta kandidat #9 (2 jam 24 mnt): 'Reborn, She Turns Away from the Man She ...'",
     "[19:50:40 WIB] Kandidat #8 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[19:50:38 WIB] Riko menganalisis hak cipta kandidat #8 (1 jam 57 mnt): 'My rival humiliates me by flaunting rich...'",
-    "[19:50:38 WIB] Kandidat #7 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[19:50:37 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'",
-    "[19:50:36 WIB] Kandidat #6 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
+    "[19:50:38 WIB] Kandidat #7 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -157,8 +157,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -346,7 +346,7 @@
     "418K views · 5.9K reactions | Ditinggal Kabur Mempelai Pria di | Drama AI Full Episode Sub Indo"
   ],
   "daily_quota": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "long_count": 0,
     "shorts_count": 0
   },
