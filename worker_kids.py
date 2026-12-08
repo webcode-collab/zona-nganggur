@@ -49,6 +49,7 @@ MADE_FOR_KIDS = False
 
 TARGET_SHORTS_HARIAN = 2
 TARGET_LONG_HARIAN = 1
+MAX_BALAS_KOMENTAR_PER_RUN = 20
 
 VISUAL_STYLE_SPECS = {
     "Minimalist": "Off-white/cream paper (#F8F6F0) background, ultra-clean thin #111111 vector strokes, subtle monochrome pendulums/orbits, and warm amber/yellow (#FACC15) accent highlights on key moments.",
@@ -493,26 +494,64 @@ def dina_upload_youtube_us(youtube, file_path, data_naskah, state):
     return vid_id, yt_url
 
 
-def moderasi_dan_balas_komentar(youtube, state):
-    update_crew(state, "indah", "Working", f"Memindai komentar {CHANNEL_NAME} & menyapu spam...")
+def _ambil_thread_komentar(youtube, channel_id, uploaded_ids):
+    threads_map = {}
+
+    def _kumpulkan(kwargs):
+        try:
+            page_token = None
+            halaman = 0
+            while halaman < 3:
+                params = dict(kwargs)
+                if page_token:
+                    params["pageToken"] = page_token
+                res = youtube.commentThreads().list(**params).execute()
+                for item in res.get("items", []):
+                    tid = item.get("id")
+                    if tid and tid not in threads_map:
+                        threads_map[tid] = item
+                page_token = res.get("nextPageToken")
+                halaman += 1
+                if not page_token:
+                    break
+        except Exception as e:
+            print(f"[Scan Komentar] {e}")
+
+    _kumpulkan({
+        "part": "snippet,replies",
+        "allThreadsRelatedToChannelId": channel_id,
+        "maxResults": 50,
+        "order": "time"
+    })
+
+    for vid_id in list(uploaded_ids)[-15:]:
+        _kumpulkan({
+            "part": "snippet,replies",
+            "videoId": vid_id,
+            "maxResults": 50,
+            "order": "time"
+        })
+
+    return list(threads_map.values())
+
+
+def moderasi_dan_balas_komentar(youtube, state, uploaded_ids=None):
+    update_crew(state, "indah", "Working", f"Memantau komentar baru {CHANNEL_NAME} 24 jam...")
     try:
         ch_res = youtube.channels().list(part="id", mine=True).execute()
         items = ch_res.get("items", [])
         if not items:
+            tambah_log(state, f"Indah ({CHANNEL_NAME}): Channel tidak ditemukan saat memindai komentar.")
             return
         channel_id = items[0]["id"]
 
-        threads_res = youtube.commentThreads().list(
-            part="snippet,replies",
-            allThreadsRelatedToChannelId=channel_id,
-            maxResults=25,
-            order="time"
-        ).execute()
+        all_threads = _ambil_thread_komentar(youtube, channel_id, uploaded_ids or set())
 
         spam_terhapus = 0
         komentar_dibalas = 0
+        gagal_balas = 0
 
-        for item in threads_res.get("items", []):
+        for item in all_threads:
             top = item["snippet"]["topLevelComment"]
             comment_id = top["id"]
             c_snip = top["snippet"]
@@ -538,7 +577,7 @@ def moderasi_dan_balas_komentar(youtube, state):
                 for rep in item.get("replies", {}).get("comments", [])
             )
 
-            if not sudah_dibalas and komentar_dibalas < 5:
+            if not sudah_dibalas and komentar_dibalas < MAX_BALAS_KOMENTAR_PER_RUN:
                 prompt = (
                     f"You are the thoughtful community manager for the American psychology YouTube channel '{CHANNEL_NAME}'. "
                     "Reply to this viewer's comment in warm, natural US English (max 20 words, no hashtags, no links):\n"
@@ -561,18 +600,24 @@ def moderasi_dan_balas_komentar(youtube, state):
                         }
                     ).execute()
                     komentar_dibalas += 1
-                    time.sleep(random.uniform(2.0, 5.0))
+                    time.sleep(random.uniform(1.5, 3.5))
                 except Exception as e:
-                    print(f"[Gagal balas komen] {e}")
+                    gagal_balas += 1
+                    print(f"[Gagal balas komen {comment_id}] {e}")
 
         state["deleted_judol_count"] = state.get("deleted_judol_count", 0) + spam_terhapus
-        if spam_terhapus > 0 or komentar_dibalas > 0:
-            tambah_log(state, f"Indah ({CHANNEL_NAME}): Menghapus {spam_terhapus} spam & membalas {komentar_dibalas} komentar.")
+        state["replied_comments_count"] = state.get("replied_comments_count", 0) + komentar_dibalas
+        if spam_terhapus > 0 or komentar_dibalas > 0 or gagal_balas > 0:
+            tambah_log(
+                state,
+                f"Indah ({CHANNEL_NAME}): Hapus {spam_terhapus} spam, balas {komentar_dibalas} komentar"
+                + (f" (gagal: {gagal_balas})" if gagal_balas else "")
+            )
             update_crew(state, "indah", "Working", f"Sapu {spam_terhapus} spam • Balas {komentar_dibalas} komen")
         else:
-            update_crew(state, "indah", "Working", f"Siaga 24 jam • Komentar {CHANNEL_NAME} bersih")
+            update_crew(state, "indah", "Working", f"Siaga 24 jam • Semua komentar {CHANNEL_NAME} terpantau")
     except Exception as e:
-        print(f"[Moderasi Lt.2 Error] {e}")
+        tambah_log(state, f"[Moderasi Lt.2 Error] {e}")
 
 
 def main():
@@ -586,7 +631,7 @@ def main():
         "nana": {"name": "Nana", "role": f"{CHANNEL_NAME} Creative Lead", "division": "Riset Topik Unik & Tema Gaya Visual", "status": "Standby", "bubble": "Siap meriset ide segar"},
         "bimo": {"name": "Bimo", "role": "Autonomous Creative Coder", "division": "Coding Gaya Animasi Episode & Render", "status": "Standby", "bubble": "Menunggu perintah untuk mulai coding"},
         "dina": {"name": "Dina", "role": f"{CHANNEL_NAME} Publisher", "division": "SEO Bahasa Inggris & Publikasi", "status": "Standby", "bubble": f"Siap upload ke {CHANNEL_NAME}"},
-        "indah": {"name": "Indah", "role": "23H Community & Anti-Spam", "division": "Hapus Spam & Balas Komen Inggris", "status": "Working", "bubble": f"Siaga 24 jam jaga {CHANNEL_NAME}"},
+        "indah": {"name": "Indah", "role": "24H Community & Anti-Spam", "division": "Pantau Komentar 24 Jam, Hapus Spam & Balas Komen", "status": "Working", "bubble": f"Siaga 24 jam jaga {CHANNEL_NAME}"},
         "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1 & 2)", "division": "Mandor Perintah Produksi Otonom", "status": "Monitoring", "bubble": f"Mengawasi Robot {CHANNEL_NAME}"}
     }
     if "crew" not in state or not isinstance(state["crew"], dict):
@@ -598,6 +643,7 @@ def main():
             state["crew"][k]["division"] = v["division"]
 
     state.setdefault("deleted_judol_count", 0)
+    state.setdefault("replied_comments_count", 0)
     state.setdefault("watchlist", [])
     state.setdefault("latest_seo", {})
     state.setdefault("logs", [])
@@ -617,7 +663,8 @@ def main():
 
     youtube = get_youtube_service()
 
-    moderasi_dan_balas_komentar(youtube, state)
+    # Indah selalu memantau komentar baru dan membalas yang belum dibalas terlebih dahulu
+    moderasi_dan_balas_komentar(youtube, state, uploaded_ids=uploaded_ids)
 
     target_mode = None
     if quota.get("shorts_count", 0) < TARGET_SHORTS_HARIAN:
@@ -653,6 +700,9 @@ def main():
             "topics": list(riwayat_topik)[-200:],
             "styles": riwayat_gaya[-50:]
         })
+
+        # Setelah video baru terbit, Indah cek ulang komentar terbaru
+        moderasi_dan_balas_komentar(youtube, state, uploaded_ids=uploaded_ids)
 
         if is_shorts:
             quota["shorts_count"] = quota.get("shorts_count", 0) + 1
