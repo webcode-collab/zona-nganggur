@@ -5,14 +5,14 @@
       "role": "Yak Bayak Creative Lead",
       "division": "Riset Topik Unik & Tema Gaya Visual",
       "status": "Standby",
-      "bubble": "Konsep 'The Attention Residue Pe...' [UI/UX] siap!"
+      "bubble": "Konsep 'The Phantom Anchor Effec...' [2D Character] siap!"
     },
     "bimo": {
       "name": "Bimo",
       "role": "Autonomous Creative Coder",
       "division": "Coding Gaya Animasi Episode & Render",
-      "status": "Working",
-      "bubble": "Bimo coding style 'UI/UX' (1/3)..."
+      "status": "Standby",
+      "bubble": "Video [2D Character] siap upload!"
     },
     "dina": {
       "name": "Dina",
@@ -39,17 +39,24 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "Why Task-Switching Drains Your Brain Power #Shorts",
-      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Attention%20Residue%20Penalty%3A%20Why%20Your%20Brain%20Suffers%20When%20You%20Switch%20Tasks",
-      "engagement_score": 336408,
-      "dub_type": "Style: UI/UX • 18 Scenes"
+      "title": "Why Your Brain Secretly Sabotages Your New Habits #Shorts",
+      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Phantom%20Anchor%20Effect%3A%20Why%20Your%20Brain%20Sabotages%20New%20Habits%20With%20Old%20Invisible%20Anchors",
+      "engagement_score": 430779,
+      "dub_type": "Style: 2D Character • 18 Scenes"
     }
   ],
   "latest_seo": {
-    "youtube_title": "Why Your Brain Mutes Your True Opinions #Shorts",
-    "youtube_url": "https://www.youtube.com/watch?v=uDaBl__fN-4"
+    "youtube_title": "Why Your Brain Secretly Sabotages Your New Habits #Shorts",
+    "youtube_url": "https://www.youtube.com/watch?v=PzMimZJiZqU"
   },
   "logs": [
+    "[18:50:47 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Secretly Sabotages Your New Habits #Shorts | Gaya: 2D Character (https://www.youtube.com/watch?v=PzMimZJiZqU)",
+    "[18:50:45 WIB] BERHASIL! Bimo selesai merender video [2D Character] 114.7s (18 adegan).",
+    "[18:48:57 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261208_184421.py' [Gaya: 2D Character] (306 baris) & mulai merender...",
+    "[18:48:40 WIB] Percobaan Bimo 1/3 menemui error, memerintahkan Bimo memperbaiki kodenya...",
+    "[18:48:33 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261208_184421.py' [Gaya: 2D Character] (606 baris) & mulai merender...",
+    "[18:44:21 WIB] Nana menyerahkan konsep 'Why Your Brain Secretly Sabotages Your New Habits #Shorts' (Gaya: 2D Character, 18 adegan) ke Bimo.",
+    "[18:44:03 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru...",
     "[18:38:59 WIB] Kendala produksi Bimo [Yak Bayak]: [gemini-2.5-pro] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We re",
     "[18:38:26 WIB] Nana menyerahkan konsep 'Why Task-Switching Drains Your Brain Power #Shorts' (Gaya: UI/UX, 18 adegan) ke Bimo.",
     "[18:38:16 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru...",
@@ -77,24 +84,17 @@
     "[07:23:38 WIB] Nana menyerahkan konsep baru 'Why Your Brain Only Gives You Great Ideas at Midnight' (36 adegan) ke Bimo.",
     "[07:23:30 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi YouTube Long 3.5m (16:9) baru...",
     "[05:55:49 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Sabotages You Right Before Success #Shorts (https://www.youtube.com/watch?v=RAU-7v9iQzI)",
-    "[05:55:47 WIB] BERHASIL! Bimo selesai merender video 102.3s (18 adegan berganti tiap ~5 detik) dari kodenya sendiri.",
-    "[05:54:43 WIB] Bimo menulis kodingan sendiri 'bimo_job_shorts_20261206_055356.py' (316 baris) & mulai merender...",
-    "[05:54:34 WIB] Percobaan Bimo 1/3 menemui error, memerintahkan Bimo memperbaiki kodenya...",
-    "[05:54:32 WIB] Bimo menulis kodingan sendiri 'bimo_job_shorts_20261206_055356.py' (824 baris) & mulai merender...",
-    "[05:53:56 WIB] Nana menyerahkan konsep baru 'Why Your Brain Sabotages You Right Before Success #Shorts' (18 adegan) ke Bimo.",
-    "[05:53:51 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts 90s (9:16) baru...",
-    "[05:45:01 WIB] Kendala produksi Bimo [Yak Bayak]: Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '/home/runner/work/zona-nganggur/zona-nganggur/studio_3d/generated_jobs/bimo_job_shorts_20261206_052806.py']' timed out after 900 seconds",
-    "[05:30:01 WIB] Bimo menulis kodingan sendiri 'bimo_job_shorts_20261206_052806.py' (448 baris) & mulai merender..."
+    "[05:55:47 WIB] BERHASIL! Bimo selesai merender video 102.3s (18 adegan berganti tiap ~5 detik) dari kodenya sendiri."
   ],
   "made_for_kids": false,
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-08",
     "long_count": 0,
-    "shorts_count": 0
+    "shorts_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-08 18:38:59 WIB",
+  "last_updated": "2026-12-08 18:50:48 WIB",
   "channel_name": "Yak Bayak",
   "need_backup_link": false
 }
