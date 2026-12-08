@@ -13,6 +13,7 @@ import requests
 import edge_tts
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
+from google.auth.exceptions import RefreshError
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
@@ -36,10 +37,12 @@ YOUTUBE_TOKEN_KIDS_JSON = os.environ.get("YOUTUBE_TOKEN_KIDS_JSON", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
+YOUTUBE_SCOPES = ["https://www.googleapis.com/auth/youtube"]
+
 GEMINI_MODELS = [
+    "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
-    "gemini-2.5-flash-lite",
-    "gemini-2.5-pro"
+    "gemini-2.5-flash-lite"
 ]
 
 MADE_FOR_KIDS = False
@@ -151,9 +154,15 @@ def get_youtube_service():
     if not YOUTUBE_TOKEN_KIDS_JSON:
         raise RuntimeError("Secret YOUTUBE_TOKEN_KIDS_JSON belum diatur di GitHub Secrets!")
     info = json.loads(YOUTUBE_TOKEN_KIDS_JSON)
-    creds = Credentials.from_authorized_user_info(info)
+    creds = Credentials.from_authorized_user_info(info, scopes=YOUTUBE_SCOPES)
     if creds.expired and creds.refresh_token:
-        creds.refresh(Request())
+        try:
+            creds.refresh(Request())
+        except RefreshError as e:
+            raise RuntimeError(
+                "Refresh token YOUTUBE_TOKEN_KIDS_JSON kedaluwarsa atau dicabut. "
+                "Buat ulang token dengan scope https://www.googleapis.com/auth/youtube lalu perbarui GitHub Secret."
+            ) from e
     return build("youtube", "v3", credentials=creds)
 
 
