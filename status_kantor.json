@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-08 19:50:05 WIB",
+  "last_updated": "2026-12-08 19:50:25 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -33,54 +33,54 @@
   ],
   "watchlist": [
     {
-      "id": "dORglB-UoHw",
-      "title": "A Homeless Girl Helped a Billionaire's Grandma Walk Again | Full Movie",
-      "url": "https://www.youtube.com/watch?v=dORglB-UoHw",
-      "views": 4348072,
-      "duration": 4486,
-      "is_short": false,
-      "engagement_score": 4348072,
-      "dub_type": "Drama Barat/Global AI (1 jam 14 mnt • 4,348,072 views)"
-    },
-    {
       "id": "PqBWNDtCYGQ",
       "title": "【ENG DUB | FULL】He Never Knew He Had a Daughter Until She Suddenly Came to His Office！#drama",
       "url": "https://www.youtube.com/watch?v=PqBWNDtCYGQ",
-      "views": 4013676,
+      "views": 4060600,
       "duration": 3437,
       "is_short": false,
-      "engagement_score": 4013676,
-      "dub_type": "Drama Barat/Global AI (57.3 mnt • 4,013,676 views)"
+      "engagement_score": 4060600,
+      "dub_type": "Drama Barat/Global AI (57.3 mnt • 4,060,600 views)"
     },
     {
-      "id": "3Swd_Z6WaN4",
-      "title": "【FULL】Betrayed by Ex, I Married a Mafia Boss 💔",
-      "url": "https://www.youtube.com/watch?v=3Swd_Z6WaN4",
-      "views": 3569929,
-      "duration": 4324,
+      "id": "GEl2l4PPNoI",
+      "title": "After 12 Years, She Caught Her Billionaire Husband Cheating—Then Vanished!",
+      "url": "https://www.youtube.com/watch?v=GEl2l4PPNoI",
+      "views": 2091128,
+      "duration": 5759,
       "is_short": false,
-      "engagement_score": 3569929,
-      "dub_type": "Drama Barat/Global AI (1 jam 12 mnt • 3,569,929 views)"
+      "engagement_score": 2091128,
+      "dub_type": "Drama Barat/Global AI (1 jam 35 mnt • 2,091,128 views)"
     },
     {
-      "id": "Ux5bcqh-NQs",
-      "title": "DUTY & CROWN | Full Movie | 4K (AI Film)",
-      "url": "https://www.youtube.com/watch?v=Ux5bcqh-NQs",
-      "views": 1752420,
-      "duration": 9111,
+      "id": "Or8_SAOVYxg",
+      "title": "【AI Drama】She Cleaned His Mansion. Now She's Pregnant With His Baby",
+      "url": "https://www.youtube.com/watch?v=Or8_SAOVYxg",
+      "views": 1148613,
+      "duration": 6603,
       "is_short": false,
-      "engagement_score": 2453388,
-      "dub_type": "Drama Barat/Global AI (2 jam 31 mnt • 1,752,420 views)"
+      "engagement_score": 1608058,
+      "dub_type": "Drama Barat/Global AI (1 jam 50 mnt • 1,148,613 views)"
     },
     {
-      "id": "v03oauoFveU",
-      "title": "They Rejected a Worthless Half-Blood Girl… Unaware She Was the DRAGON KING'S SECRET DAUGHTER#AIStory",
-      "url": "https://www.youtube.com/watch?v=v03oauoFveU",
-      "views": 2289662,
-      "duration": 4832,
+      "id": "0f3rYQMhY6Q",
+      "title": "My magical pregnancy forced the ruthless CEO to experience all my morning sickness!",
+      "url": "https://www.youtube.com/watch?v=0f3rYQMhY6Q",
+      "views": 1524277,
+      "duration": 5866,
       "is_short": false,
-      "engagement_score": 2289662,
-      "dub_type": "Drama Barat/Global AI (1 jam 20 mnt • 2,289,662 views)"
+      "engagement_score": 1524277,
+      "dub_type": "Drama Barat/Global AI (1 jam 37 mnt • 1,524,277 views)"
+    },
+    {
+      "id": "6ZsFn5ow3YY",
+      "title": "Reborn, I Left a Rich Family… Little Did I Know I'd Walk Into a Place That Would Change My Fate!",
+      "url": "https://www.youtube.com/watch?v=6ZsFn5ow3YY",
+      "views": 899839,
+      "duration": 6568,
+      "is_short": false,
+      "engagement_score": 899839,
+      "dub_type": "Drama Barat/Global AI (1 jam 49 mnt • 899,839 views)"
     }
   ],
   "latest_seo": {
@@ -88,6 +88,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[19:50:25 WIB] Rara selesai menganalisis 24 drama AI & menyerahkan ke Riko.",
+    "[19:50:22 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #2: 'chinese ai short drama full episode eng sub'...",
+    "[19:50:07 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #1: 'Sang Perintis Miliarder'...",
     "[19:50:05 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[19:50:05 WIB] Bos Jem melewati audit API video: <HttpError 403 when requesting https://youtube.googleapis.co",
     "[02:05:45 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
@@ -119,10 +122,7 @@
     "[02:04:24 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[02:04:17 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 42 mnt): 'He Said I Wasn’t Smart Enough for Cambri...'",
     "[02:04:17 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[02:04:12 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 20 mnt): 'They Rejected a Worthless Half-Blood Gir...'",
-    "[02:04:12 WIB] Kandidat #4 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
-    "[02:04:07 WIB] Riko menganalisis hak cipta kandidat #4 (2 jam 31 mnt): 'DUTY & CROWN | Full Movie | 4K (AI Film)...'",
-    "[02:04:07 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[02:04:12 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 20 mnt): 'They Rejected a Worthless Half-Blood Gir...'"
   ],
   "crew": {
     "rara": {
@@ -130,7 +130,7 @@
       "role": "AI Drama China & Barat Analyst",
       "division": "Riset & Analisis Tren YouTube",
       "status": "Working",
-      "bubble": "Menunggu link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "bubble": "Menyerahkan 24 kandidat hasil analisis ke Riko"
     },
     "riko": {
       "name": "Riko",
@@ -157,8 +157,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Working",
-      "bubble": "Mengaudit status takedown & blokir video..."
+      "status": "Monitoring",
+      "bubble": "Mengawasi produksi wajib: Drama Panjang (5 mnt - 3 jam)"
     }
   },
   "published_history": [
