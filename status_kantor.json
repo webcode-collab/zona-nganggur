@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-08 19:52:18 WIB",
+  "last_updated": "2026-12-08 19:52:21 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[19:52:21 WIB] Putri mengunggah dengan SEO optimal: '3.5M views · 122K reactions | Pulang Usai 20 Ribu ...'",
     "[19:52:18 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
     "[19:51:03 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
     "[19:50:59 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
@@ -121,8 +122,7 @@
     "[19:50:34 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 40 mnt): 'The World’s Top Assassin Reborn as a Pri...'",
     "[19:50:34 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[19:50:33 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'",
-    "[19:50:33 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[19:50:32 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'"
+    "[19:50:33 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -144,7 +144,7 @@
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Siap publikasi link cadangan (Panjang 0/1 & Shorts 0/1)"
+      "bubble": "Meracik SEO & mengunggah ke YouTube..."
     },
     "indah": {
       "name": "Indah",
