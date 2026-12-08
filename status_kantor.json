@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-09 00:01:30 WIB",
+  "last_updated": "2026-12-09 00:02:45 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[00:02:45 WIB] Riko menyerahkan video HD (1440x2560) & Sub Indo ke Putri!",
+    "[00:01:46 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
+    "[00:01:33 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[00:01:33 WIB] Riko memproses link cadangan Facebook: '4.4M views · 145K reactions | Pulang Usai 20 ...'",
     "[00:01:30 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
     "[00:01:30 WIB] Kandidat #18 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[00:01:29 WIB] Riko menganalisis hak cipta kandidat #18 (49.5 mnt): '【全集】昨天你視我如草芥，今天我讓你跪求做奴！新婚夜，我親手撕碎了婆婆的假面！...'",
@@ -118,11 +122,7 @@
     "[00:01:13 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[00:01:12 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 24 mnt): '【全集】🔥爸爸出軌逼離婚，我教媽媽裝綠茶，硬是把一千萬談成五個億！#ai短剧...'",
     "[00:01:12 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[00:01:10 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 33 mnt): '🔥【全集】怎麼會有這麼好看的短劇！😱流落在外二十年，弟弟婚禮她故意穿的破破爛爛回...'",
-    "[00:01:10 WIB] Kandidat #3 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[00:01:08 WIB] Riko menganalisis hak cipta kandidat #3 (2 jam 32 mnt): '彩票中獎一億兩千三百五十萬，中獎當天撞破女友出軌，被人打傷頭部後覺醒異能，能夠看...'",
-    "[00:01:08 WIB] Kandidat #2 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[00:01:06 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 33 mnt): '🔥师父假死去度假，他穿破道袍下山，一拳打懵鬼王：说好的功夫才勉强及格呢！《八岁上...'"
+    "[00:01:10 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 33 mnt): '🔥【全集】怎麼會有這麼好看的短劇！😱流落在外二十年，弟弟婚禮她故意穿的破破爛爛回...'"
   ],
   "crew": {
     "rara": {
@@ -137,7 +137,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
