@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-06 02:05:45 WIB",
+  "last_updated": "2026-12-08 19:50:05 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[19:50:05 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
+    "[19:50:05 WIB] Bos Jem melewati audit API video: <HttpError 403 when requesting https://youtube.googleapis.co",
     "[02:05:45 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[02:05:36 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[02:05:36 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
@@ -120,9 +122,7 @@
     "[02:04:12 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 20 mnt): 'They Rejected a Worthless Half-Blood Gir...'",
     "[02:04:12 WIB] Kandidat #4 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
     "[02:04:07 WIB] Riko menganalisis hak cipta kandidat #4 (2 jam 31 mnt): 'DUTY & CROWN | Full Movie | 4K (AI Film)...'",
-    "[02:04:07 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[02:04:01 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 12 mnt): '【FULL】Betrayed by Ex, I Married a Mafia ...'",
-    "[02:04:01 WIB] Kandidat #2 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya..."
+    "[02:04:07 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -157,8 +157,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -346,7 +346,7 @@
     "418K views · 5.9K reactions | Ditinggal Kabur Mempelai Pria di | Drama AI Full Episode Sub Indo"
   ],
   "daily_quota": {
-    "date": "2026-12-06",
+    "date": "2026-12-08",
     "long_count": 0,
     "shorts_count": 0
   },
