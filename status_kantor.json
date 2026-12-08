@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-08 19:52:25 WIB",
+  "last_updated": "2026-12-08 19:52:27 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[19:52:27 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[19:52:25 WIB] Link cadangan gagal diproses (<HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?p), cek antrean berikutnya...",
     "[19:52:21 WIB] Putri mengunggah dengan SEO optimal: '3.5M views · 122K reactions | Pulang Usai 20 Ribu ...'",
     "[19:52:18 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
@@ -121,8 +122,7 @@
     "[19:50:37 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'",
     "[19:50:36 WIB] Kandidat #6 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[19:50:34 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 40 mnt): 'The World’s Top Assassin Reborn as a Pri...'",
-    "[19:50:34 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[19:50:33 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'"
+    "[19:50:34 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
