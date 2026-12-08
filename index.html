@@ -136,6 +136,7 @@
       <a href="./kids.html" class="floor-switch-btn" title="Naik ke Gedung Lantai 2: Divisi YouTube Yak Bayak">🔼 Naik ke Lt. 2</a>
       <a href="./lantai3.html" class="floor-switch-btn" title="Naik ke Gedung Lantai 3: Divisi Motion Pulse FB">🔼 Naik ke Lt. 3</a>
       <a href="./factory.html" class="floor-switch-btn" title="Naik ke Gedung Lantai 4: Divisi TOOLS n APPS">🔼 Naik ke Lt. 4</a>
+      <span class="badge green" id="crew-active">SHIFT 23 JAM</span>
       <span class="badge" id="quota-badge">🎯 Panjang 0/1 • Shorts 0/1</span>
       <span class="badge judol" id="judol-badge">🛡️ Judol: 0</span>
       <span class="badge" id="realtime-clock">🕒 WIB...</span>
@@ -547,7 +548,6 @@
     const rainSystem = new THREE.Points(rainGeo, rainMat);
     scene.add(rainSystem);
 
-    // Gedung menapak penuh ke jalan (streetY = -6.8 sampai y = -0.3)
     const floorW = 26.0;
     const floorD = 16.0;
     const floorCenterX = 0.5;
@@ -594,7 +594,6 @@
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 });
     const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.18, roughness: 0.08 });
 
-    // Tangga menuju Lantai 2 (YouTube Kids)
     const stairGroup = new THREE.Group();
     stairGroup.position.set(11.8, 0, -2.6);
     for (let s = 0; s < 12; s++) {
@@ -707,7 +706,6 @@
     const waterGallon = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.45, 16), new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 }));
     waterGallon.position.set(5.8, 1.25, -7.1); scene.add(waterGallon);
 
-    // Ruang Bos Jem (dirapikan agar pas di dalam area lantai)
     const mgrFloor = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.025, 4.6), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
     mgrFloor.position.set(8.2, 0.012, 4.8); scene.add(mgrFloor);
     const mgrWallLeftBottom = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.78, 4.6), trimMat);
@@ -1230,11 +1228,13 @@
         }
 
         const badgeEl = document.getElementById('crew-active');
-        badgeEl.className = isOfficeOpenNow ? 'badge green' : 'badge closed';
-        badgeEl.innerText = isOfficeOpenNow ? `SHIFT 23 JAM` : `ISTIRAHAT`;
+        if (badgeEl) {
+          badgeEl.className = isOfficeOpenNow ? 'badge green' : 'badge closed';
+          badgeEl.innerText = isOfficeOpenNow ? 'SHIFT 23 JAM' : 'ISTIRAHAT';
+        }
 
         if (state.daily_quota) {
-          document.getElementById('quota-badge').innerText = `🎯 Panjang ${state.daily_quota.long_count}/1 • Shorts ${state.daily_quota.shorts_count}/1`;
+          document.getElementById('quota-badge').innerText = `🎯 Panjang ${state.daily_quota.long_count || 0}/1 • Shorts ${state.daily_quota.shorts_count || 0}/1`;
         }
 
         document.getElementById('judol-badge').innerText = `🛡️ Judol: ${state.deleted_judol_count || 0}`;
@@ -1242,13 +1242,14 @@
 
         const crewList = document.getElementById('crew-list');
         crewList.innerHTML = '';
+        const srvCrew = state.crew || {};
 
         const crewMap = {
-          rara:    state.crew.rara    || { name: 'Rara',    role: 'AI Drama China & Barat Analyst', division: 'Riset & Analisis Tren YouTube', status: 'Working', bubble: 'Menganalisis drama AI HD' },
-          riko:    state.crew.riko    || { name: 'Riko',    role: 'Copyright Analyst & Downloader (YT/FB)', division: 'Audit Hak Cipta & Unduhan', status: 'Working', bubble: 'Siap audit & unduh HD' },
-          putri:   state.crew.putri   || { name: 'Putri',   role: 'YouTube SEO & Publishing Expert', division: 'Optimasi SEO & Publikasi', status: 'Working', bubble: 'Menyiapkan metadata SEO' },
-          indah:   state.crew.indah   || { name: 'Indah',   role: '23H Community & Anti-Judol Moderator', division: 'Moderasi Judol & Balas Komen', status: 'Working', bubble: 'Siaga 23 jam hapus judol' },
-          bos_jem: state.crew.bos_jem || { name: 'Bos Jem', role: 'Head of Studio & Telegram Reporter', division: 'Pengawasan Lantai 1 & 2', status: 'Monitoring', bubble: 'Mengawasi seluruh tim' }
+          rara:    srvCrew.rara    || { name: 'Rara',    role: 'AI Drama China & Barat Analyst', division: 'Riset & Analisis Tren YouTube', status: 'Working', bubble: 'Menganalisis drama AI HD' },
+          riko:    srvCrew.riko    || { name: 'Riko',    role: 'Copyright Analyst & Downloader (YT/FB)', division: 'Audit Hak Cipta & Unduhan', status: 'Working', bubble: 'Siap audit & unduh HD' },
+          putri:   srvCrew.putri   || { name: 'Putri',   role: 'YouTube SEO & Publishing Expert', division: 'Optimasi SEO & Publikasi', status: 'Working', bubble: 'Menyiapkan metadata SEO' },
+          indah:   srvCrew.indah   || { name: 'Indah',   role: '23H Community & Anti-Judol Moderator', division: 'Moderasi Judol & Balas Komen', status: 'Working', bubble: 'Siaga 23 jam hapus judol' },
+          bos_jem: srvCrew.bos_jem || { name: 'Bos Jem', role: 'Head of Studio & Telegram Reporter', division: 'Pengawasan Lantai 1 & 2', status: 'Monitoring', bubble: 'Mengawasi seluruh tim' }
         };
 
         for (const [key, info] of Object.entries(crewMap)) {
