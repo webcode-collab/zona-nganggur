@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-09 22:18:40 WIB",
+  "last_updated": "2026-12-09 22:18:42 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[22:18:42 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[22:18:34 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[22:18:32 WIB] Link cadangan gagal diproses (Resolusi fisik file hanya 360x640 (wajib HD >= 720p)), cek antrean berikutnya...",
     "[22:18:16 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
@@ -122,8 +123,7 @@
     "[22:17:56 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 31 mnt): 'DUTY & CROWN | Full Movie | 4K (AI Film)...'",
     "[22:17:56 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[22:17:54 WIB] Riko menganalisis hak cipta kandidat #5 (2 jam 2 mnt): '【ENG DUB | FULL】He Didn’t Know He Had a ...'",
-    "[22:17:54 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[22:17:53 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 12 mnt): '【FULL】Betrayed by Ex, I Married a Mafia ...'"
+    "[22:17:54 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -131,21 +131,21 @@
       "role": "AI Drama China & Barat Analyst",
       "division": "Riset & Analisis Tren YouTube",
       "status": "Working",
-      "bubble": "Menyerahkan 32 kandidat hasil analisis ke Riko"
+      "bubble": "Menunggu link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
     },
     "riko": {
       "name": "Riko",
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Mengunduh video HD & Sub Indo..."
+      "bubble": "Siap unduh link cadangan dari antrean (Panjang 0/1 & Shorts 0/1)"
     },
     "putri": {
       "name": "Putri",
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Menyiapkan SEO & publikasi (Shorts 0/1)"
+      "bubble": "Siap publikasi link cadangan (Panjang 0/1 & Shorts 0/1)"
     },
     "indah": {
       "name": "Indah",
@@ -159,7 +159,7 @@
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi wajib: Drama Panjang (5 mnt - 3 jam)"
+      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
     }
   },
   "published_history": [
