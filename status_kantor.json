@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-09 00:03:08 WIB",
+  "last_updated": "2026-12-09 09:27:33 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[09:27:33 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
+    "[09:27:33 WIB] Bos Jem melewati audit API video: <HttpError 403 when requesting https://youtube.googleapis.co",
     "[00:03:08 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[00:03:06 WIB] Indah error akses komentar: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/ch",
     "[00:03:03 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
@@ -120,9 +122,7 @@
     "[00:01:16 WIB] Riko menganalisis hak cipta kandidat #9 (1 jam 44 mnt): '《陰門無路》上集（一個半小時純享版）】人死方知陰門窄，作惡終會無路歸。  #AI...'",
     "[00:01:16 WIB] Kandidat #8 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[00:01:15 WIB] Riko menganalisis hak cipta kandidat #8 (2 jam 10 mnt): '開學前彩票中了100塊，竟激活每日一億系統...'",
-    "[00:01:15 WIB] Kandidat #7 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[00:01:14 WIB] Riko menganalisis hak cipta kandidat #7 (2 jam 7 mnt): '【全集】現代青年一覺醒來穿成滿朝公認的昏君，大臣個個想糊弄他，沒想到他張口就是現...'",
-    "[00:01:14 WIB] Kandidat #6 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
+    "[00:01:15 WIB] Kandidat #7 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -157,8 +157,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
