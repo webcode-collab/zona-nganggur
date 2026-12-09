@@ -4,6 +4,7 @@ import ast
 import sys
 import json
 import time
+import base64
 import random
 import shutil
 import asyncio
@@ -23,7 +24,7 @@ FB_PAGE_NAME = "Motion Pulse"
 STATUS_FILE = "status_fb.json"
 HISTORY_FILE = "riwayat_fb.json"
 
-TARGET_REELS_HARIAN = 2
+TARGET_REELS_HARIAN = 5
 
 STORYBOARD_DIR = os.path.join("studio_3d", "storyboards_fb")
 GENERATED_JOBS_DIR = os.path.join("studio_3d", "generated_jobs_fb")
@@ -42,6 +43,13 @@ GEMINI_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-2.5-flash-lite",
     "gemini-2.5-pro"
+]
+
+ART_STYLES_2D = [
+    "Atmospheric Lo-Fi Anime 2D background art, Makoto Shinkai inspired lighting, painterly clouds, rich depth, clean composition",
+    "Modern Editorial 2D Vector & Grain Illustration, warm cinematic color palette, subtle paper texture, architectural framing",
+    "Moody Graphic Novel 2D ink and cel-shaded watercolor background, dramatic rim lighting, expressive brushstrokes, deep shadows",
+    "Stylized 2D Flat Scenic Concept Art, Studio Ghibli inspired environmental storytelling, soft volumetric light rays, crisp foreground"
 ]
 
 POLA_SPAM = re.compile(
@@ -128,7 +136,7 @@ def get_audio_duration_sec(filepath):
                 return val
         except Exception:
             pass
-    return 45.0
+    return 40.0
 
 
 def _request_gemini(payload, timeout_sec=120):
@@ -183,17 +191,79 @@ def panggil_gemini_text(prompt_teks, timeout_sec=30):
     return _request_gemini(payload, timeout_sec=timeout_sec)
 
 
+def generate_bg_image_2d(prompt_text, out_path):
+    """Menghasilkan ilustrasi latar 2D 9:16 tanpa karakter manusia via Gemini/Imagen API."""
+    if not GEMINI_API_KEY:
+        return False
+
+    full_prompt = (
+        f"{prompt_text}. Strictly 2D flat/illustrated art style, NO 3D render, "
+        f"NO people, NO humans, NO characters, NO text, NO watermarks, "
+        f"clean lower-third ground/floor space for a 2D foreground character to walk on, vertical 9:16 composition."
+    )
+
+    # Jalur 1: Imagen 3.0 Predict Endpoint
+    imagen_url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={GEMINI_API_KEY}"
+    try:
+        res = requests.post(
+            imagen_url,
+            json={
+                "instances": [{"prompt": full_prompt}],
+                "parameters": {"sampleCount": 1, "aspectRatio": "9:16"}
+            },
+            timeout=60
+        )
+        if res.ok:
+            preds = res.json().get("predictions", [])
+            if preds and preds[0].get("bytesBase64Encoded"):
+                img_bytes = base64.b64decode(preds[0]["bytesBase64Encoded"])
+                with open(out_path, "wb") as f:
+                    f.write(img_bytes)
+                return True
+    except Exception:
+        pass
+
+    # Jalur 2: Gemini Native Image Generation Fallback
+    for img_model in ["gemini-2.5-flash-image", "gemini-2.0-flash-exp-image-generation"]:
+        gen_url = f"https://generativelanguage.googleapis.com/v1beta/models/{img_model}:generateContent?key={GEMINI_API_KEY}"
+        try:
+            res = requests.post(
+                gen_url,
+                json={
+                    "contents": [{"parts": [{"text": full_prompt}]}],
+                    "generationConfig": {"responseModalities": ["IMAGE"]}
+                },
+                timeout=60
+            )
+            if res.ok:
+                parts = res.json().get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                for p in parts:
+                    inline = p.get("inlineData") or p.get("inline_data")
+                    if inline and inline.get("data"):
+                        img_bytes = base64.b64decode(inline["data"])
+                        with open(out_path, "wb") as f:
+                            f.write(img_bytes)
+                        return True
+        except Exception:
+            pass
+
+    return False
+
+
 def perintahkan_raka_buat_konsep(riwayat_topik, state):
-    update_crew(state, "raka", "Working", "Meriset analogi problem solving & naskah 8-scene...")
+    update_crew(state, "raka", "Working", "Meriset analogi 2D Hybrid & gaya seni episode...")
 
     jumlah_segmen = 8
+    chosen_art_style = random.choice(ART_STYLES_2D)
     seed_acak = f"FB Session {waktu_wib().strftime('%Y-%m-%d %H:%M:%S')} | Seed #{random.randint(10000, 99999)}"
 
     prompt = f"""
 You are RAKA, the creative director for the Facebook Reels page "{CHANNEL_NAME}".
-Create a motivational, deeply relatable US English visual metaphor about PROBLEM SOLVING & OVERCOMING OBSTACLES.
-Every ~4.5 to 5 seconds, the visual scene transitions into a clear animated metaphor (e.g., pushing a glass wall vs stepping sideways, untangling a knot, climbing stairs vs building a ramp, tuning frequency, domino momentum, filtering noise, escape velocity).
+Create a motivational, deeply relatable US English visual metaphor about PROBLEM SOLVING & OVERCOMING OBSTACLES using a **HYBRID 2D ANIMATION** format:
+- Layer 1 (AI 2D Background): Rich, atmospheric 2D scenic environment WITHOUT any people/characters (`bg_prompt`).
+- Layer 2 (Animated 2D Character): A expressive 2D human character animated in front of the background performing clear physical actions.
 
+Selected 2D Art Direction for this episode: "{chosen_art_style}"
 Randomizer seed: {seed_acak}
 STRICT RULE: NEVER repeat or closely resemble ANY of these past topics:
 {json.dumps(list(riwayat_topik)[-40:])}
@@ -202,19 +272,24 @@ Requirements:
 - Format: Facebook Reels (9:16 vertical, ~38 seconds total, {jumlah_segmen} scenes).
 - Exact number of segments: {jumlah_segmen}
 - Each segment "text" MUST be 11 to 14 words in natural, compelling US English voiceover narration (~4.5 to 5 seconds spoken).
-- Each segment MUST describe a clear 2D animated character + physical metaphor action in "scene_direction".
+- Choose `character_action` ONLY from: ["walk_heavy", "push_obstacle", "step_back_think", "climb_up", "leap_gap", "stride_confident", "stand_horizon"].
+- Choose `weather_fx` ONLY from: ["dust_motes", "light_rain", "fireflies", "wind_streaks", "none"].
 
 Return ONLY a valid JSON object with these keys:
 {{
   "topic": "Fresh problem-solving metaphor title",
-  "visual_theme": "Atmosphere & color palette (e.g. 'Deep Midnight Navy with Cyan Rim Lighting & Warm Horizon Glow')",
+  "art_style": {json.dumps(chosen_art_style)},
+  "visual_theme": "Atmosphere & color palette matching the 2D art style",
+  "accent_hex": "#38BDF8",
   "fb_caption": "2 punchy paragraphs in US English for Facebook Reels with a question CTA + 6 hashtags including #MotionPulse #ProblemSolving",
   "segments": [
     {{
       "text": "11-14 words spoken voiceover narration...",
       "headline": "3-6 word bold kinetic subtitle",
       "tag": "2-WORD STAGE",
-      "scene_direction": "Concise 15-word visual direction: minimalist character pose, obstacle/metaphor prop, energy bar/arrow, and camera zoom"
+      "character_action": "push_obstacle",
+      "weather_fx": "dust_motes",
+      "bg_prompt": "Detailed 25-word 2D scenic background description matching the art style, showing the symbolic environment/obstacle on a clear ground path, NO humans or people"
     }}
   ]
 }}
@@ -237,19 +312,19 @@ Return ONLY a valid JSON object with these keys:
         "title": data_naskah["topic"],
         "url": page_link,
         "engagement_score": random.randint(180000, 720000),
-        "dub_type": f"Tari Autonomous Code • {len(data_naskah['segments'])} Scenes"
+        "dub_type": f"Hybrid 2D • {len(data_naskah['segments'])} Scenes"
     }]
 
     os.makedirs(STORYBOARD_DIR, exist_ok=True)
     safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", data_naskah["topic"][:35]).strip("_") or "motionpulse_reel"
     simpan_json(os.path.join(STORYBOARD_DIR, f"{safe_stem}_fb.json"), data_naskah)
 
-    update_crew(state, "raka", "Standby", f"Analogi '{data_naskah['topic'][:26]}...' siap!")
-    tambah_log(state, f"Raka menyerahkan konsep '{data_naskah['topic']}' ({len(data_naskah['segments'])} scene) ke Tari.")
+    update_crew(state, "raka", "Standby", f"Konsep Hybrid 2D '{data_naskah['topic'][:22]}...' siap!")
+    tambah_log(state, f"Raka menyerahkan konsep Hybrid 2D '{data_naskah['topic']}' ({len(data_naskah['segments'])} scene) ke Tari.")
     return data_naskah
 
 
-async def _buat_audio_dan_timeline(segments, audio_path):
+async def _buat_audio_dan_timeline(segments, audio_path, bg_dir, art_style):
     full_text = " ".join([s["text"] for s in segments])
     voice = random.choice(["en-US-AndrewMultilingualNeural", "en-US-ChristopherNeural"])
     communicate = edge_tts.Communicate(full_text, voice=voice, rate="-4%", pitch="-2Hz")
@@ -257,55 +332,83 @@ async def _buat_audio_dan_timeline(segments, audio_path):
 
     total_dur = get_audio_duration_sec(audio_path)
     total_chars = max(1, sum(len(s["text"]) for s in segments))
+    os.makedirs(bg_dir, exist_ok=True)
+
     timeline = []
     cursor = 0.0
+    bg_generated_count = 0
+
     for idx, s in enumerate(segments):
         dur = (len(s["text"]) / total_chars) * total_dur
+        bg_file = os.path.abspath(os.path.join(bg_dir, f"bg_scene_{idx}.png"))
+        bg_prompt = f"{art_style}. {s.get('bg_prompt', 'Atmospheric symbolic landscape with clear path')}"
+
+        ok_img = await asyncio.to_thread(generate_bg_image_2d, bg_prompt, bg_file)
+        bg_uri = ""
+        if ok_img and os.path.exists(bg_file):
+            bg_generated_count += 1
+            with open(bg_file, "rb") as imgf:
+                b64 = base64.b64encode(imgf.read()).decode("ascii")
+                bg_uri = f"data:image/png;base64,{b64}"
+
         timeline.append({
             "index": idx,
             "start": round(cursor, 3),
             "end": round(cursor + dur, 3),
             "headline": s.get("headline", ""),
             "tag": s.get("tag", "STAGE"),
-            "scene_direction": s.get("scene_direction", "")
+            "character_action": s.get("character_action", "stride_confident"),
+            "weather_fx": s.get("weather_fx", "dust_motes"),
+            "bg_uri": bg_uri
         })
         cursor += dur
-    return total_dur, timeline
+
+    return total_dur, timeline, bg_generated_count
 
 
 def perintahkan_tari_render_reel(data_naskah, state):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(GENERATED_JOBS_DIR, exist_ok=True)
 
-    width, height, fps = 1080, 1920, 20
+    width, height, fps = 1080, 1920, 24
     ts = waktu_wib().strftime("%Y%m%d_%H%M%S")
     temp_audio = os.path.abspath(f"temp_fb_audio_{ts}.mp3")
     temp_timeline = os.path.abspath(f"temp_fb_timeline_{ts}.json")
+    temp_bg_dir = os.path.abspath(f"temp_fb_bgs_{ts}")
     tari_script_path = os.path.abspath(os.path.join(GENERATED_JOBS_DIR, f"tari_fb_job_{ts}.py"))
     out_mp4 = os.path.abspath(os.path.join(OUTPUT_DIR, f"motion_pulse_reel_{ts}.mp4"))
     ffmpeg_bin = get_ffmpeg_exe()
 
-    update_crew(state, "tari", "Working", "Membuat vocal narasi & timeline scene...")
-    total_dur, timeline = asyncio.run(_buat_audio_dan_timeline(data_naskah["segments"], temp_audio))
+    update_crew(state, "tari", "Working", "Membuat vocal AI & melukis 8 latar 2D sinematik...")
+    art_style = data_naskah.get("art_style", ART_STYLES_2D[0])
+    total_dur, timeline, bg_ok_count = asyncio.run(
+        _buat_audio_dan_timeline(data_naskah["segments"], temp_audio, temp_bg_dir, art_style)
+    )
     simpan_json(temp_timeline, timeline)
+    tambah_log(state, f"Tari melukis {bg_ok_count}/{len(timeline)} latar ilustrasi 2D AI untuk layer background.")
+
+    timeline_preview = [
+        {k: v for k, v in item.items() if k != "bg_uri"}
+        for item in timeline[:3]
+    ]
 
     catatan_error = ""
     sukses = False
 
     for percobaan in range(1, 4):
-        update_crew(state, "tari", "Working", f"Tari menulis kode animasi karakter ({percobaan}/3)...")
+        update_crew(state, "tari", "Working", f"Tari merakit animasi karakter 2D Hybrid ({percobaan}/3)...")
 
         bagian_fix = ""
         if catatan_error:
             bagian_fix = f"""
 YOUR PREVIOUS SCRIPT FAILED WITH THIS ERROR:
 {catatan_error}
-Fix the bug completely and keep the script compact (~350-440 lines total)!
+Fix the bug completely and keep the script compact (~360-440 lines total)!
 """
 
         perintah_ke_tari = f"""
-You are TARI, an autonomous creative coder and 2D motion-graphics director for "{CHANNEL_NAME}" Facebook Reels.
-Write a COMPLETE, COMPACT (~350 to 440 lines total, NEVER exceeding 500 lines), standalone Python 3 script that renders a 9:16 vertical animated story where the scene changes EVERY ~4.5-5 SECONDS ({len(timeline)} scenes).
+You are TARI, an autonomous 2D motion-graphics director for "{CHANNEL_NAME}" Facebook Reels.
+Write a COMPLETE, COMPACT (~360 to 440 lines total, NEVER exceeding 500 lines), standalone Python 3 script that renders a **HYBRID 2D ANIMATED REEL** (9:16 vertical, {len(timeline)} scenes).
 
 HARDCODE THESE EXACT CONSTANTS IN PYTHON:
 - TIMELINE_PATH = {json.dumps(temp_timeline)}
@@ -316,25 +419,39 @@ HARDCODE THESE EXACT CONSTANTS IN PYTHON:
 - HEIGHT = {height}
 - FPS = {fps}
 - TOTAL_DUR = {total_dur:.3f}
+- ACCENT_HEX = {json.dumps(data_naskah.get("accent_hex", "#38BDF8"))}
 
 EPISODE BRIEF:
 - Topic: {json.dumps(data_naskah.get("topic", ""))}
-- Visual Theme: {json.dumps(data_naskah.get("visual_theme", "Deep Midnight Navy with Cyan Rim Lighting & Warm Horizon Glow"))}
-- Segments ({len(timeline)} scenes, read full list at runtime from `TIMELINE_PATH`—do NOT duplicate the JSON inside your Python code!):
-{json.dumps(timeline[:4], indent=2)}
-... (remaining {max(0, len(timeline) - 4)} segments are inside `TIMELINE_PATH`—load `TIMELINE_PATH` in Python and inject `json.dumps(timeline)` into the HTML!)
+- Art Style: {json.dumps(art_style)}
+- Segments metadata preview (full list including base64 `bg_uri` images is inside `TIMELINE_PATH` — load `TIMELINE_PATH` at runtime and pass `json.dumps(timeline)` into the HTML!):
+{json.dumps(timeline_preview, indent=2)}
 {bagian_fix}
 
-FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 60 SECONDS):
-1. Load `TIMELINE_PATH` at runtime, generate `stage_fb.html` with HTML5 Canvas 2D + CSS, launch Chromium via `playwright.async_api.async_playwright` with `args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]` and `viewport={{"width": WIDTH, "height": HEIGHT}}, device_scale_factor=1`.
-2. FAST JPEG PIPE TO FFMPEG (NEVER use PNG screenshots):
-   - Start FFmpeg with:
-     `[FFMPEG_BIN, "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-", "-i", AUDIO_PATH, "-f", "lavfi", "-i", f"anoisesrc=color=brown:amplitude=0.018:d={{TOTAL_DUR+1:.2f}}", "-filter_complex", "[2:a]lowpass=f=340,volume=0.32[amb];[1:a][amb]amix=inputs=2:duration=first[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "ultrafast", "-crf", "22", "-c:a", "aac", "-b:a", "160k", "-shortest", OUTPUT_MP4]`
-   - In the frame loop (`for i in range(int(TOTAL_DUR * FPS)):`), call `await page.evaluate(f"window.renderAtTime({{i / FPS:.4f}})")` and capture `await page.screenshot(type="jpeg", quality=88, animations="disabled")` directly into `proc.stdin.write(...)`.
-3. CHARACTER & PROBLEM-SOLVING METAPHOR VISUALS:
-   - Render a sleek articulated minimalist character (casual t-shirt, smooth limb joints, rim lighting, energy bar/aura) interacting with physical problem-solving metaphors across `seg.index` (e.g., pushing against a glowing glass barrier, stepping back to zoom out and reveal an open gap, climbing fractured steps, aligning rotating rings, crossing a bridge of light).
-   - Include floating atmospheric particles, smooth camera zoom/pan per scene, top segmented progress bar, `@MotionPulse` watermark at bottom (`bottom: 130px`), uppercase `seg.tag` pill, and bold kinetic `seg.headline` in the upper-middle safe zone (`top: 290px`).
-4. ZERO SYNTAX ERROR RULES:
+HYBRID 2D VISUAL ARCHITECTURE (CRITICAL — NO 3D, NO STICKMEN):
+1. **Layer 1 — AI 2D Background Image + 2.5D Parallax Camera**:
+   - Each segment in `TIMELINE_PATH` has `bg_uri` (a `data:image/png;base64,...` 2D illustration). Preload all `Image()` objects in JS before rendering frames!
+   - If `seg.bg_uri` is empty for any segment, draw a rich multi-layered 2D procedural painterly sky, distant mountains/city silhouette, and textured ground path as fallback.
+   - Apply smooth Ken Burns slow zoom (1.03x to 1.13x) and subtle horizontal parallax pan (`ctx.drawImage`) plus a subtle dark vignette gradient at top & bottom so text and character pop cleanly.
+2. **Layer 2 — Expressive Full-Bodied 2D Character Rig (Animated in Foreground)**:
+   - Draw a stylized, expressive 2D human character (NOT a stickman!) standing/moving along the ground plane (`y ~ 1380px`):
+     * Detailed 2D head with expressive eyes that blink periodically, dynamic eyebrows, hair strands that sway smoothly with movement/wind, casual t-shirt (kaos oblong) with shading/rim-light matching `ACCENT_HEX`, articulated torso lean, upper/lower arms with hands, upper/lower legs with shoes, and soft contact shadow on the ground.
+   - Animate distinct, smooth, lifelike poses based on `seg.character_action`:
+     * `"walk_heavy"`: hunched shoulders, slow heavy footsteps, head tilted down.
+     * `"push_obstacle"`: leaning forward at 35 degrees, hands braced against a translucent glowing 2D energy/glass barrier with ripple rings.
+     * `"step_back_think"`: stepping backward, hand raised to chin, upward lightbulb/clarity aura pulsing.
+     * `"climb_up"`: ascending stepped 2D stone/light platforms upward across the frame.
+     * `"leap_gap"`: dynamic squash-and-stretch jump arc across a glowing chasm with trailing motion lines.
+     * `"stride_confident"`: upright chest, brisk rhythmic walk cycle, warm rim light glowing brighter.
+     * `"stand_horizon"`: standing tall facing forward/horizon, hair & shirt gently fluttering in the breeze, radiant sunrise/clarity halo.
+3. **Layer 3 — Atmospheric Weather & Kinetic Typography**:
+   - Render `seg.weather_fx` (`dust_motes`, `light_rain`, `fireflies`, `wind_streaks`) across the scene.
+   - Top segmented progress bar, uppercase `seg.tag` pill, bold kinetic `seg.headline` in the upper-middle safe zone (`top: 270px` with dark translucent backdrop blur/shadow for high readability), and subtle `@MotionPulse` watermark at `bottom: 130px`.
+4. **FAST JPEG PIPE TO FFMPEG**:
+   - Launch Chromium via `playwright.async_api.async_playwright` with `args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]` and `viewport={{"width": WIDTH, "height": HEIGHT}}, device_scale_factor=1`.
+   - Pipe JPEG screenshots (`quality=88, animations="disabled"`) directly to FFmpeg:
+     `[FFMPEG_BIN, "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-", "-i", AUDIO_PATH, "-f", "lavfi", "-i", f"anoisesrc=color=brown:amplitude=0.016:d={{TOTAL_DUR+1:.2f}}", "-filter_complex", "[2:a]lowpass=f=320,volume=0.30[amb];[1:a][amb]amix=inputs=2:duration=first[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "ultrafast", "-crf", "22", "-c:a", "aac", "-b:a", "160k", "-shortest", OUTPUT_MP4]`
+5. **ZERO SYNTAX ERROR RULES**:
    - NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
    - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
    - Ensure every triple-quoted string `'''` is closed and output ONLY raw executable Python code (no markdown fences).
@@ -350,12 +467,12 @@ FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 60 SECONDS):
         try:
             ast.parse(kode_tari)
         except SyntaxError as syn_err:
-            catatan_error = f"SyntaxError at line {syn_err.lineno}: {syn_err.msg}. Keep the script modular (~350-420 lines) and close all triple quotes!"
+            catatan_error = f"SyntaxError at line {syn_err.lineno}: {syn_err.msg}. Keep the script modular (~360-430 lines) and close all triple quotes!"
             tambah_log(state, f"Percobaan Tari {percobaan}/3 gagal sintaks ({syn_err.msg}), menulis ulang...")
             continue
 
-        tambah_log(state, f"Tari menulis kode '{os.path.basename(tari_script_path)}' ({len(kode_tari.splitlines())} baris) & merender...")
-        update_crew(state, "tari", "Working", f"Merender {len(timeline)} scene motivasi...")
+        tambah_log(state, f"Tari menulis kode Hybrid 2D '{os.path.basename(tari_script_path)}' ({len(kode_tari.splitlines())} baris) & merender...")
+        update_crew(state, "tari", "Working", f"Merender {len(timeline)} scene Hybrid 2D...")
 
         hasil = subprocess.run(
             [sys.executable, tari_script_path],
@@ -366,7 +483,7 @@ FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 60 SECONDS):
 
         if hasil.returncode == 0 and os.path.exists(out_mp4) and os.path.getsize(out_mp4) > 35000:
             sukses = True
-            tambah_log(state, f"BERHASIL! Tari merender Reel {total_dur:.1f}s ({len(timeline)} scene) dengan vocal AI.")
+            tambah_log(state, f"BERHASIL! Tari merender Reel Hybrid 2D {total_dur:.1f}s ({len(timeline)} scene, {bg_ok_count} ilustrasi AI).")
             break
         else:
             catatan_error = (hasil.stderr or hasil.stdout or "Unknown execution error")[-1500:]
@@ -383,11 +500,13 @@ FAST RENDERING & VISUAL ARCHITECTURE (CRITICAL FOR SPEED < 60 SECONDS):
                 os.remove(tmp)
             except Exception:
                 pass
+    if os.path.exists(temp_bg_dir):
+        shutil.rmtree(temp_bg_dir, ignore_errors=True)
 
     if not sukses:
         raise RuntimeError(f"Tari gagal menyelesaikan render setelah 3 percobaan. Error: {catatan_error[:300]}")
 
-    update_crew(state, "tari", "Standby", "Video Reel hasil coding Tari siap upload!")
+    update_crew(state, "tari", "Standby", "Video Reel Hybrid 2D siap upload!")
     return out_mp4
 
 
@@ -412,7 +531,7 @@ def lia_moderasi_komentar_graph_api(riwayat, state):
             timeout=25
         )
         if not res.ok:
-            update_crew(state, "lia", "Working", f"Siaga 24 jam • Graph API aktif")
+            update_crew(state, "lia", "Working", "Siaga 24 jam • Graph API aktif")
             return
 
         reels_data = res.json().get("data", [])
@@ -426,7 +545,6 @@ def lia_moderasi_komentar_graph_api(riwayat, state):
                 if not cid or not msg or author_id == FB_PAGE_ID or cid in replied_ids:
                     continue
 
-                # 1. Hapus komentar judol / spam
                 if POLA_SPAM.search(msg):
                     del_res = requests.delete(
                         f"{GRAPH_BASE_URL}/{cid}",
@@ -439,7 +557,6 @@ def lia_moderasi_komentar_graph_api(riwayat, state):
                     replied_ids.add(cid)
                     continue
 
-                # 2. Balas komentar audiens secara ramah (maksimal 2 per siklus agar hemat rate limit)
                 if moderated_count < 2:
                     reply_prompt = (
                         f"You are Lia, community manager for the motivational Facebook Reels page '{FB_PAGE_NAME}'. "
@@ -477,7 +594,6 @@ def maya_upload_reel_graph_api(file_path, caption_text, state):
     file_size = os.path.getsize(file_path)
     update_crew(state, "maya", "Working", f"Menginisiasi sesi Graph API Reels ({FB_PAGE_NAME})...")
 
-    # TAHAP 1: Start Upload Session
     start_url = f"{GRAPH_BASE_URL}/{FB_PAGE_ID}/video_reels"
     start_res = requests.post(
         start_url,
@@ -495,7 +611,6 @@ def maya_upload_reel_graph_api(file_path, caption_text, state):
     upload_url = start_data.get("upload_url", f"https://rupload.facebook.com/video-upload/{GRAPH_API_VERSION}/{video_id}")
     tambah_log(state, f"Maya membuka sesi unggah Graph API (Video ID: {video_id})...")
 
-    # TAHAP 2: Binary File Upload ke rupload.facebook.com
     update_crew(state, "maya", "Working", "Mengirim video MP4 ke server Facebook...")
     with open(file_path, "rb") as vf:
         video_bytes = vf.read()
@@ -513,7 +628,6 @@ def maya_upload_reel_graph_api(file_path, caption_text, state):
 
     tambah_log(state, "Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...")
 
-    # TAHAP 3: Finish & Publish Reel
     update_crew(state, "maya", "Working", f"Memublikasikan Reel ke Page {FB_PAGE_NAME}...")
     finish_res = requests.post(
         start_url,
@@ -543,8 +657,8 @@ def main():
         state = {}
 
     default_crew = {
-        "raka": {"name": "Raka", "role": f"{CHANNEL_NAME} Analogy Lead", "division": "Riset Problem Solving & Naskah Scene", "status": "Standby", "bubble": "Siap meriset analogi baru"},
-        "tari": {"name": "Tari", "role": "Autonomous Motion & Voice Coder", "division": "Coding Animasi 2D & Vocal AI", "status": "Standby", "bubble": "Menunggu konsep dari Raka"},
+        "raka": {"name": "Raka", "role": f"{CHANNEL_NAME} Analogy Lead", "division": "Riset Problem Solving & Gaya Seni 2D", "status": "Standby", "bubble": "Siap meriset analogi Hybrid 2D"},
+        "tari": {"name": "Tari", "role": "Autonomous Hybrid 2D & Voice Coder", "division": "Ilustrasi Latar AI + Rigging Karakter 2D", "status": "Standby", "bubble": "Menunggu konsep dari Raka"},
         "maya": {"name": "Maya", "role": f"{CHANNEL_NAME} Graph API Publisher", "division": "Caption English & Publish FB Graph API", "status": "Standby", "bubble": f"Siap publish ke {CHANNEL_NAME}"},
         "lia": {"name": "Lia", "role": "24H Graph API Community Guard", "division": "Moderasi & Balas Komentar FB API", "status": "Working", "bubble": f"Siaga 24 jam jaga {CHANNEL_NAME}"},
         "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1, 2 & 3)", "division": "Mandor Produksi Otonom Lantai 3", "status": "Monitoring", "bubble": f"Mengawasi Tim FB {CHANNEL_NAME}"}
@@ -572,7 +686,6 @@ def main():
     riwayat = muat_json(HISTORY_FILE, {"topics": [], "published_files": [], "replied_comment_ids": []})
     riwayat_topik = set(riwayat.get("topics", []))
 
-    # Lia selalu memeriksa komentar terbaru via Graph API setiap kali worker berjalan
     lia_moderasi_komentar_graph_api(riwayat, state)
 
     if quota.get("reels_count", 0) >= TARGET_REELS_HARIAN:
@@ -585,7 +698,7 @@ def main():
 
     state["active_work"] = 1
     reel_ke = quota.get("reels_count", 0) + 1
-    tambah_log(state, f"Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel #{reel_ke}/{TARGET_REELS_HARIAN} untuk {CHANNEL_NAME}...")
+    tambah_log(state, f"Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel Hybrid 2D #{reel_ke}/{TARGET_REELS_HARIAN} untuk {CHANNEL_NAME}...")
 
     try:
         data_naskah = perintahkan_raka_buat_konsep(riwayat_topik, state)
@@ -612,8 +725,8 @@ def main():
         kirim_telegram(
             f"📘🇺🇸 <b>[{CHANNEL_NAME.upper()} — LANTAI 3 FB REELS #{quota['reels_count']}/{TARGET_REELS_HARIAN} TAYANG]</b>\n"
             f"• Topik: {data_naskah['topic']}\n"
-            f"• Tema Visual: {data_naskah.get('visual_theme', '-')}\n"
-            f"• Jumlah Adegan: {len(data_naskah['segments'])} scene + Vocal AI\n"
+            f"• Gaya Seni 2D: {data_naskah.get('art_style', '-')[:65]}...\n"
+            f"• Jumlah Adegan: {len(data_naskah['segments'])} scene Hybrid 2D + Vocal AI\n"
             f"• Link Resmi: {fb_url}\n"
             f"• Kuota Hari Ini: Reels {quota['reels_count']}/{TARGET_REELS_HARIAN}"
         )
