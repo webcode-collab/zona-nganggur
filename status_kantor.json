@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-09 12:28:18 WIB",
+  "last_updated": "2026-12-09 22:17:29 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[22:17:29 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
+    "[22:17:29 WIB] ALERT BOS JEM: • Pulang Usai 20 Ribu Tahun 1 | PART 1 | Cameli... (https://youtu.be/VhhfTzDESGg) -> Video hilang / Takedown permanen dari YouTube -> Kuota DRAMA PANJANG dikembalikan menjadi 0/1 (siap posting ulang)!",
     "[12:28:18 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[12:28:10 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (1440x2560): https://www.youtube.com/watch?v=VhhfTzDESGg [Aman & Publik]",
     "[12:28:04 WIB] Putri berhasil melampirkan takarir (.srt) Bahasa Indonesia!",
@@ -121,9 +123,7 @@
     "[12:26:26 WIB] Kandidat #8 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[12:26:25 WIB] Riko menganalisis hak cipta kandidat #8 (1 jam 40 mnt): '[System] His Purchases Were Rewarded 100...'",
     "[12:26:25 WIB] Kandidat #7 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[12:26:24 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'",
-    "[12:26:24 WIB] Kandidat #6 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[12:26:22 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 40 mnt): 'The World’s Top Assassin Reborn as a Pri...'"
+    "[12:26:24 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'"
   ],
   "crew": {
     "rara": {
@@ -158,8 +158,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -301,7 +301,8 @@
       "format": "Video Panjang",
       "published_at": "2026-12-09 12:26 WIB",
       "expected_public": true,
-      "quota_refunded": false
+      "quota_refunded": true,
+      "status_takedown": "takedown"
     }
   ],
   "blocked_videos": [
@@ -311,7 +312,8 @@
     "ZQvAA6Fy7Z4",
     "SqtMc9xzCpE",
     "aejx26PqoAM",
-    "Eo39EAIEZ5Y"
+    "Eo39EAIEZ5Y",
+    "VhhfTzDESGg"
   ],
   "uploaded_titles": [
     "WAVEBORN | Episode 3: The Survivor | Cinematic AI Micro Drama | Drama Pendek Sub Indo",
@@ -365,7 +367,7 @@
   ],
   "daily_quota": {
     "date": "2026-12-09",
-    "long_count": 1,
+    "long_count": 0,
     "shorts_count": 0
   },
   "deleted_judol_count": 0,
@@ -376,7 +378,8 @@
     "ZQvAA6Fy7Z4",
     "SqtMc9xzCpE",
     "aejx26PqoAM",
-    "Eo39EAIEZ5Y"
+    "Eo39EAIEZ5Y",
+    "VhhfTzDESGg"
   ],
   "need_backup_link": false
 }
