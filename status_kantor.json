@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-09 12:09:37 WIB",
+  "last_updated": "2026-12-09 12:10:51 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[12:10:51 WIB] Riko menyerahkan video HD (1440x2560) & Sub Indo ke Putri!",
+    "[12:09:50 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
+    "[12:09:40 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[12:09:40 WIB] Riko memproses link cadangan Facebook: '4.7M views · 155K reactions | Pulang Usai 20 ...'",
     "[12:09:37 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
     "[12:09:37 WIB] Kandidat #18 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[12:09:35 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 58 mnt): '[ENG SUB] 2-Year-Old Showed Up Claiming ...'",
@@ -118,11 +122,7 @@
     "[12:09:19 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[12:09:18 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 40 mnt): 'The World’s Top Assassin Reborn as a Pri...'",
     "[12:09:18 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[12:09:16 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'",
-    "[12:09:16 WIB] Kandidat #3 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[12:09:15 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'",
-    "[12:09:15 WIB] Kandidat #2 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[12:09:14 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 50 mnt): '【AI Drama】She Cleaned His Mansion. Now S...'"
+    "[12:09:16 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'"
   ],
   "crew": {
     "rara": {
@@ -137,7 +137,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
