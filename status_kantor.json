@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-09 09:28:26 WIB",
+  "last_updated": "2026-12-09 09:28:28 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[09:28:28 WIB] Indah error akses komentar: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/ch",
     "[09:28:25 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[09:28:25 WIB] Kandidat #18 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[09:28:23 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 57 mnt): 'Future Son Travels to the 80s, He Calls ...'",
@@ -121,8 +122,7 @@
     "[09:27:59 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 20 mnt): 'Full Series💕I Married a Stranger—Who Tur...'",
     "[09:27:59 WIB] Kandidat #3 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[09:27:58 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 46 mnt): 'The Jade Pendant (Full Movie) | The Secr...'",
-    "[09:27:58 WIB] Kandidat #2 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[09:27:56 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 19 mnt): 'A Taxi Driver Gets a Dragon-God System—E...'"
+    "[09:27:58 WIB] Kandidat #2 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -151,7 +151,7 @@
       "role": "23H Community & Anti-Judol Moderator",
       "division": "Moderasi Judol & Balas Komen (1-5 mnt)",
       "status": "Working",
-      "bubble": "Siaga 23 jam: Menyaring judol & cek jeda komen 1-5 mnt..."
+      "bubble": "Siaga 23 Jam • Memantau judol & balasan (jeda 1-5 mnt)"
     },
     "bos_jem": {
       "name": "Bos Jem",
