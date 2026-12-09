@@ -320,6 +320,30 @@ def kirim_laporan_telegram_bos_jem(pesan_teks):
             print("GAGAL Telegram Bos Jem:", repr(e), flush=True)
 
 
+def panggil_gemini_api(prompt, temperature=0.8, max_tokens=450, timeout=15):
+    """Mencoba memanggil Gemini API secara berurutan dengan fallback model aktif."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+
+    for model_name in ["gemini-2.5-flash", "gemini-2.0-flash"]:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+            payload = json.dumps({
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}
+            }).encode("utf-8")
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                hasil = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                if hasil:
+                    return hasil
+        except Exception:
+            continue
+    return None
+
+
 def get_youtube_service():
     token_raw = os.environ.get("YOUTUBE_TOKEN_JSON", "").strip()
     if not token_raw:
@@ -577,33 +601,19 @@ def susun_balasan_ramah_indah(penulis, teks_komen, judul_video=""):
     if len(nama) <= 2 or nama.lower() in ["user", "akun", "channel"]:
         nama = "Kak"
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if api_key:
-        try:
-            prompt = (
-                f"Kamu adalah Indah, moderator & admin komunitas channel YouTube 'Zona Nganggur' (tayangan drama AI China & Barat sub Indo).\n"
-                f"Balas komentar penonton di bawah ini dengan bahasa Indonesia yang hangat, ramah, santai, dan sopan.\n"
-                f"Aturan:\n"
-                f"- Maksimal 1-2 kalimat singkat (maksimal 180 karakter) dengan 1-2 emoji yang sesuai.\n"
-                f"- Panggil penonton dengan nama '{nama}'.\n"
-                f"- Jangan gunakan tanda kutip di awal/akhir balasan.\n\n"
-                f"Judul Video: {judul_video}\n"
-                f"Komentar dari {nama}: {teks_komen}"
-            )
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-            payload = json.dumps({
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.85, "maxOutputTokens": 120}
-            }).encode("utf-8")
-
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                hasil = data["candidates"][0]["content"]["parts"][0]["text"].strip().strip('"').strip("'")
-                if hasil:
-                    return hasil
-        except Exception:
-            pass
+    prompt = (
+        f"Kamu adalah Indah, moderator & admin komunitas channel YouTube 'Zona Nganggur' (tayangan drama AI China & Barat sub Indo).\n"
+        f"Balas komentar penonton di bawah ini dengan bahasa Indonesia yang hangat, ramah, santai, dan sopan.\n"
+        f"Aturan:\n"
+        f"- Maksimal 1-2 kalimat singkat (maksimal 180 karakter) dengan 1-2 emoji yang sesuai.\n"
+        f"- Panggil penonton dengan nama '{nama}'.\n"
+        f"- Jangan gunakan tanda kutip di awal/akhir balasan.\n\n"
+        f"Judul Video: {judul_video}\n"
+        f"Komentar dari {nama}: {teks_komen}"
+    )
+    hasil_ai = panggil_gemini_api(prompt, temperature=0.85, max_tokens=120, timeout=12)
+    if hasil_ai:
+        return hasil_ai.strip('"').strip("'")
 
     t = teks_komen.lower().strip()
     if any(k in t for k in ["lanjut", "part 2", "episode", "eps", "kelanjutan", "mana lagi", "upload lagi", "gantung"]):
@@ -730,7 +740,11 @@ def jalankan_moderasi_judol_dan_balas_indah(youtube, state):
                     tambah_log(state, f"Indah gagal cek komen video {vid_id}: {pesan_err[:70]}")
                 continue
     except Exception as e:
-        tambah_log(state, f"Indah error akses komentar: {str(e)[:75]}")
+        err_msg = str(e)
+        if "403" in err_msg:
+            tambah_log(state, "Indah ditolak API (403): Perbarui YOUTUBE_TOKEN_JSON dengan scope 'youtube.force-ssl'!")
+        else:
+            tambah_log(state, f"Indah error akses komentar: {err_msg[:75]}")
     finally:
         ket_selesai = (
             f"Siaga 23 Jam • Hapus {judol_dihapus} judol, balas {balasan_baru} komen"
@@ -980,22 +994,27 @@ def analisis_hak_cipta_dan_hd_riko(info_dict, mode_shorts, daftar_judul_lama):
 
 
 def bersihkan_dan_terjemahkan_judul(judul_asli):
-    """Membersihkan embel-embel teknis dan menerjemahkan judul asing (China/Inggris) ke Bahasa Indonesia."""
+    """Membersihkan metrik Facebook, embel-embel teknis, dan menerjemahkan judul asing ke Bahasa Indonesia."""
     teks = str(judul_asli or "").strip()
 
     if re.match(r'^Drama Pilihan \([a-zA-Z0-9_-]+\)$', teks):
         return "Kisah Rahasia Sang Pewaris & Cinta Terlarang"
 
-    teks = re.sub(r'\[[^\]]*\]|\([^\)]*\)|【[^】]*】', ' ', teks)
+    # Hapus awalan metrik Facebook: "4.7M views · 155K reactions | " atau "12K views | "
+    teks = re.sub(r'^[\d.,]+[KMBkmb]?\s*views.*?(?:\||·|-)\s*', '', teks, flags=re.IGNORECASE)
+    teks = re.sub(r'^[\d.,]+[KMBkmb]?\s*reactions\s*\|\s*', '', teks, flags=re.IGNORECASE)
 
+    # Hapus tanda kurung, tagar, label teknis, dan elipsis terpotong "..."
+    teks = re.sub(r'\[[^\]]*\]|\([^\)]*\)|【[^】]*】', ' ', teks)
     pola_sampah = [
-        r'\b(eng\s*sub|indo\s*sub|sub\s*indo|full\s*episode|full\s*movie|official|trailer|hd|4k|1080p|720p|ai\s*generated|sora|kling|runway|veo)\b',
-        r'#\S+'
+        r'\b(eng\s*sub|indo\s*sub|sub\s*indo|full\s*episode|full\s*movie|official|trailer|hd|4k|1080p|720p|ai\s*generated|sora|kling|runway|veo|reels?|watch)\b',
+        r'#\S+',
+        r'\.{2,}$'
     ]
     for pola in pola_sampah:
         teks = re.sub(pola, ' ', teks, flags=re.IGNORECASE)
 
-    teks = re.sub(r'\s+', ' ', teks).strip(" -|•:·")
+    teks = re.sub(r'\s+', ' ', teks).strip(" -|•:·….")
 
     if teks:
         try:
@@ -1010,65 +1029,59 @@ def bersihkan_dan_terjemahkan_judul(judul_asli):
 
 def optimasi_seo_putri(judul_asli, mode_shorts, deskripsi_asli=""):
     judul_indo_dasar = bersihkan_dan_terjemahkan_judul(judul_asli)
-    ringkasan_konteks = str(deskripsi_asli or "")[:300].strip()
+    ringkasan_konteks = bersihkan_dan_terjemahkan_judul(str(deskripsi_asli or "")[:300])
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if api_key:
+    jenis = "YouTube Shorts (vertikal < 3 menit)" if mode_shorts else "Video Drama Panjang Full Episode"
+    aturan_format = (
+        "Wajib akhiri dengan '#Shorts'. Maksimal 80 karakter."
+        if mode_shorts
+        else "Gunakan gaya judul alur cerita drama yang mengalir alami (contoh: 'Pulang Membawa Uang 20 Ribu, Pria Ini Malah Dihina Mertuanya! | Drama AI Sub Indo'). Maksimal 90 karakter."
+    )
+    prompt = (
+        f"Kamu adalah Putri, penulis skrip & pakar SEO YouTube Indonesia untuk channel 'Zona Nganggur'.\n"
+        f"Tugas: Ubah potongan judul mentah berikut menjadi judul cerita drama Bahasa Indonesia yang UTUH, natural, emosional, enak dibaca manusia, dan memancing rasa penasaran.\n"
+        f"Potongan Judul Sumber: '{judul_indo_dasar}'\n"
+        f"Konteks Tambahan: '{ringkasan_konteks}'\n"
+        f"Format Tayangan: {jenis}\n"
+        f"Aturan Ketat:\n"
+        f"- JANGAN menyalin angka views/reactions atau kalimat yang terpotong '...'. Lengkapi menjadi kalimat cerita yang utuh dan menarik!\n"
+        f"- {aturan_format}\n"
+        f"- Dilarang ada huruf Mandarin/asing yang belum diterjemahkan.\n\n"
+        f"Balas HANYA dengan JSON valid tanpa markdown:\n"
+        f'{{"title": "...", "description": "2 paragraf sinopsis drama yang menggugah emosi mengandung kata kunci SEO + 5 hashtag relevan", "tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6"]}}'
+    )
+
+    raw_txt = panggil_gemini_api(prompt, temperature=0.85, max_tokens=450, timeout=15)
+    if raw_txt:
         try:
-            jenis = "YouTube Shorts (vertikal < 3 menit)" if mode_shorts else "Video Drama Panjang Full Episode"
-            aturan_format = (
-                "Sertakan '#Shorts' di akhir judul. Maksimal 80 karakter."
-                if mode_shorts
-                else "Gunakan struktur: [Judul Drama Menarik] - [Konflik Utama] | Drama AI Sub Indo. Maksimal 90 karakter."
-            )
-            prompt = (
-                f"Kamu adalah Putri, pakar SEO YouTube Indonesia untuk channel drama AI China & Barat ('Zona Nganggur').\n"
-                f"Tugas: Ubah judul sumber berikut menjadi judul & metadata SEO Bahasa Indonesia yang tinggi CTR, natural, dramatis, dan mudah dicari penonton Indonesia.\n"
-                f"Judul Asli: '{judul_asli}'\n"
-                f"Terjemahan Awal: '{judul_indo_dasar}'\n"
-                f"Konteks Tambahan: '{ringkasan_konteks}'\n"
-                f"Format Tayangan: {jenis}\n"
-                f"Aturan Judul: {aturan_format} Dilarang ada huruf Mandarin/asing yang belum diterjemahkan atau kode video.\n\n"
-                f"Balas HANYA dengan JSON valid tanpa markdown:\n"
-                f'{{"title": "...", "description": "2 paragraf sinopsis singkat mengandung kata kunci SEO + 5 hashtag relevan", "tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6"]}}'
-            )
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-            payload = json.dumps({
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.75, "maxOutputTokens": 400}
-            }).encode("utf-8")
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                raw_txt = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-                raw_txt = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw_txt).strip()
-                seo_json = json.loads(raw_txt)
+            raw_txt = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw_txt).strip()
+            seo_json = json.loads(raw_txt)
 
-                if seo_json.get("title") and seo_json.get("description"):
-                    t_final = re.sub(r'\s+', ' ', str(seo_json["title"])).strip()[:92]
-                    if mode_shorts and "#shorts" not in t_final.lower():
-                        t_final = f"{t_final[:82].strip()} #Shorts"
-                    elif not mode_shorts and "sub indo" not in t_final.lower() and len(t_final) <= 78:
-                        t_final = f"{t_final} | Sub Indo"
+            if seo_json.get("title") and seo_json.get("description"):
+                t_final = re.sub(r'\s+', ' ', str(seo_json["title"])).strip()[:92]
+                if mode_shorts and "#shorts" not in t_final.lower():
+                    t_final = f"{t_final[:82].strip()} #Shorts"
+                elif not mode_shorts and "sub indo" not in t_final.lower() and len(t_final) <= 78:
+                    t_final = f"{t_final} | Sub Indo"
 
-                    tags_final = seo_json.get("tags") or ["Drama AI", "Drama China Sub Indo", "Alur Cerita"]
-                    return t_final, seo_json["description"].strip(), tags_final
+                tags_final = seo_json.get("tags") or ["Drama AI", "Drama China Sub Indo", "Alur Cerita"]
+                return t_final, seo_json["description"].strip(), tags_final
         except Exception:
             pass
 
     if mode_shorts:
-        judul_seo = f"{judul_indo_dasar[:65]} | Drama AI Sub Indo #Shorts"
+        judul_seo = f"{judul_indo_dasar[:62]} — Bikin Nyesek! #Shorts"
         deskripsi_seo = (
-            f"Saksikan cuplikan menegangkan {judul_indo_dasar} dengan Subtitle Bahasa Indonesia.\n"
-            f"Ikuti terus kisah drama pendek AI pilihan dengan kualitas HD setiap hari di channel Zona Nganggur.\n\n"
+            f"Saksikan kisah penuh emosi {judul_indo_dasar} dengan Subtitle Bahasa Indonesia.\n"
+            f"Ikuti terus cerita drama pendek pilihan setiap hari di channel Zona Nganggur.\n\n"
             f"#Shorts #DramaAI #DramaPendek #SubIndo #AlurCerita #Dracin"
         )
         tags_seo = ["Shorts", "Drama AI", "Drama Pendek", "Sub Indo", "Alur Cerita", "Drama China Sub Indo"]
     else:
-        judul_seo = f"{judul_indo_dasar[:62]} | Drama AI Full Episode Sub Indo"
+        judul_seo = f"{judul_indo_dasar[:60]} — Kisah Penuh Air Mata | Sub Indo"
         deskripsi_seo = (
             f"Nonton {judul_indo_dasar} — Full Episode kualitas HD jernih lengkap dengan Subtitle Bahasa Indonesia.\n"
-            f"Dikurasi dan dioptimalkan oleh tim Zona Nganggur untuk menemani waktu santai Anda.\n\n"
+            f"Dikurasi oleh tim Zona Nganggur untuk menemani waktu santai Anda.\n\n"
             f"#DramaAI #FullEpisode #SubIndo #AlurCeritaDrama #DramaChinaSubIndo #DramaBarat"
         )
         tags_seo = ["Drama AI", "Full Episode", "Sub Indo", "Alur Cerita Drama", "Drama China Sub Indo", "Drama Barat"]
@@ -1145,7 +1158,7 @@ def proses_satu_kandidat_dan_upload(youtube, state, terpilih, mode_shorts, dafta
         set_staf(state, "putri", "Working", "Meracik SEO & mengunggah ke YouTube...")
         desk_sumber = meta_lengkap.get("description", "")
         judul_seo, deskripsi_seo, tags_seo = optimasi_seo_putri(terpilih["title"], mode_shorts, desk_sumber)
-        tambah_log(state, f"Putri mengunggah dengan SEO optimal: '{judul_seo[:50]}...'", sync_github=True)
+        tambah_log(state, f"Putri mengunggah dengan SEO optimal: '{judul_seo[:55]}...'", sync_github=True)
 
         body_upload = {
             "snippet": {
@@ -1165,12 +1178,17 @@ def proses_satu_kandidat_dan_upload(youtube, state, terpilih, mode_shorts, dafta
         res_up = req_up.execute()
         yt_new_id = res_up["id"]
 
+        # Isolasi unggah takarir (.srt): jika terkena 403 scope, video tetap dianggap sukses tayang
         if os.path.exists(srt_path):
-            youtube.captions().insert(
-                part="snippet",
-                body={"snippet": {"videoId": yt_new_id, "language": "id", "name": "Bahasa Indonesia"}},
-                media_body=MediaFileUpload(srt_path, mimetype="application/octet-stream")
-            ).execute()
+            try:
+                youtube.captions().insert(
+                    part="snippet",
+                    body={"snippet": {"videoId": yt_new_id, "language": "id", "name": "Bahasa Indonesia"}},
+                    media_body=MediaFileUpload(srt_path, mimetype="application/octet-stream")
+                ).execute()
+                tambah_log(state, "Putri berhasil melampirkan takarir (.srt) Bahasa Indonesia!")
+            except Exception as err_sub:
+                tambah_log(state, f"Info takarir: Video tayang, upload .srt dilewati ({str(err_sub)[:60]})")
 
         time.sleep(6)
         cek_post = youtube.videos().list(part="status,contentDetails", id=yt_new_id).execute()
