@@ -3,16 +3,16 @@
     "raka": {
       "name": "Raka",
       "role": "Motion Pulse Analogy Lead",
-      "division": "Riset Problem Solving & Naskah Scene",
+      "division": "Riset Problem Solving & Gaya Seni 2D",
       "status": "Standby",
-      "bubble": "Analogi 'The Magnetic Polarity Blue...' siap!"
+      "bubble": "Konsep Hybrid 2D 'The Lantern Drift Blue...' siap!"
     },
     "tari": {
       "name": "Tari",
-      "role": "Autonomous Motion & Voice Coder",
-      "division": "Coding Animasi 2D & Vocal AI",
+      "role": "Autonomous Hybrid 2D & Voice Coder",
+      "division": "Ilustrasi Latar AI + Rigging Karakter 2D",
       "status": "Standby",
-      "bubble": "Video Reel hasil coding Tari siap upload!"
+      "bubble": "Video Reel Hybrid 2D siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Magnetic Polarity Blueprint",
+      "title": "The Lantern Drift Blueprint",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 546369,
-      "dub_type": "Tari Autonomous Code • 8 Scenes"
+      "engagement_score": 318732,
+      "dub_type": "Hybrid 2D • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Magnetic Polarity Blueprint",
-    "fb_url": "https://www.facebook.com/reel/1914909626334074"
+    "fb_title": "The Lantern Drift Blueprint",
+    "fb_url": "https://www.facebook.com/reel/1178155168300804"
   },
   "logs": [
+    "[06:04:48 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Lantern Drift Blueprint (https://www.facebook.com/reel/1178155168300804)",
+    "[06:04:45 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[06:04:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1178155168300804)...",
+    "[06:04:40 WIB] BERHASIL! Tari merender Reel Hybrid 2D 43.6s (8 scene, 0 ilustrasi AI).",
+    "[06:04:00 WIB] Tari menulis kode Hybrid 2D 'tari_fb_job_20261210_060341.py' (497 baris) & merender...",
+    "[06:03:49 WIB] Tari melukis 0/8 latar ilustrasi 2D AI untuk layer background.",
+    "[06:03:41 WIB] Raka menyerahkan konsep Hybrid 2D 'The Lantern Drift Blueprint' (8 scene) ke Tari.",
+    "[06:03:37 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel Hybrid 2D #1/5 untuk Motion Pulse...",
     "[16:17:40 WIB] SUKSES TAYANG [Motion Pulse FB #2/2]: The Magnetic Polarity Blueprint (https://www.facebook.com/reel/1914909626334074)",
     "[16:17:37 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[16:17:29 WIB] Maya membuka sesi unggah Graph API (Video ID: 1914909626334074)...",
@@ -76,22 +84,14 @@
     "[16:35:21 WIB] Tari menulis kode 'tari_fb_job_20261208_163454.py' (614 baris) & merender...",
     "[16:34:54 WIB] Raka menyerahkan konsep 'The Sandglass Velocity Blueprint' (8 scene) ke Tari.",
     "[16:34:42 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel #1/2 untuk Motion Pulse...",
-    "[08:45:16 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Raka gagal membuat konsep analogi baru dari Gemini.",
-    "[08:45:13 WIB] Raka mengulang penyusunan analogi (3/3): [gemini-2.5-pro] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We re",
-    "[08:45:10 WIB] Raka mengulang penyusunan analogi (2/3): [gemini-2.5-pro] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We re",
-    "[08:45:06 WIB] Raka mengulang penyusunan analogi (1/3): [gemini-2.5-pro] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We re",
-    "[08:45:05 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel #1/2 untuk Motion Pulse...",
-    "[12:55:52 WIB] SUKSES TAYANG [Motion Pulse FB #2/2]: The Gravity Lift Blueprint (https://www.facebook.com/reel/1473013601010583)",
-    "[12:55:49 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[12:55:45 WIB] Maya membuka sesi unggah Graph API (Video ID: 1473013601010583)...",
-    "[12:55:45 WIB] BERHASIL! Tari merender Reel 51.0s (8 scene) dengan vocal AI."
+    "[08:45:16 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Raka gagal membuat konsep analogi baru dari Gemini."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-09",
-    "reels_count": 2
+    "date": "2026-12-10",
+    "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-09 16:17:41 WIB"
+  "last_updated": "2026-12-10 06:04:48 WIB"
 }

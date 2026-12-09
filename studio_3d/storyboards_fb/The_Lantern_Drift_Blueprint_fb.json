@@ -1,0 +1,73 @@
+{
+  "topic": "The Lantern Drift Blueprint",
+  "art_style": "Atmospheric Lo-Fi Anime 2D background art, Makoto Shinkai inspired lighting, painterly clouds, rich depth, clean composition",
+  "visual_theme": "Twilight indigo skies with warm amber paper lanterns drifting across a tranquil mountain bridge",
+  "accent_hex": "#F59E0B",
+  "fb_caption": "Every single obstacle in your path is just a heavy weight waiting for the right moment to lift. When life blocks your way, how do you find the strength to move forward?\n\nDrop your thoughts below and share your personal strategy for breaking through! #MotionPulse #ProblemSolving #OvercomingObstacles #LoFiAnime #MindsetShift #DailyMotivation",
+  "segments": [
+    {
+      "text": "Sometimes heavy challenges appear directly in front of you, completely blocking your path.",
+      "headline": "THE BLOCKED PATH",
+      "tag": "01 INITIAL WALL",
+      "character_action": "walk_heavy",
+      "weather_fx": "wind_streaks",
+      "bg_prompt": "A tranquil mountain stone bridge under a deep twilight sky, featuring heavy ancient wooden gates blocking the stone pathway, with no people."
+    },
+    {
+      "text": "Instead of turning back, you have to lean in and push against the resistance.",
+      "headline": "LEAN INTO RESISTANCE",
+      "tag": "02 CONFRONTATION",
+      "character_action": "push_obstacle",
+      "weather_fx": "dust_motes",
+      "bg_prompt": "Close up on weathered wooden gates resting on old stone pillars, softly lit by golden hour glow breaking through dense painterly clouds, no people."
+    },
+    {
+      "text": "When the pressure gets too intense, step back to observe the bigger picture clearly.",
+      "headline": "STEP BACK AND OBSERVE",
+      "tag": "03 PERSPECTIVE SHIFT",
+      "character_action": "step_back_think",
+      "weather_fx": "none",
+      "bg_prompt": "A wide picturesque mountain overlook with sweeping vistas of rolling hills under a vast Makoto Shinkai style twilight sky filled with stars, no people."
+    },
+    {
+      "text": "Every single hurdle is just a high step waiting for your deliberate effort.",
+      "headline": "RISE TO THE CHALLENGE",
+      "tag": "04 ELEVATION",
+      "character_action": "climb_up",
+      "weather_fx": "wind_streaks",
+      "bg_prompt": "A steep series of ancient moss-covered stone steps winding upward toward a glowing shrine gate on a high mountain peak, no people."
+    },
+    {
+      "text": "There comes a crucial moment when you must take a bold leap of faith.",
+      "headline": "TAKE THE LEAP",
+      "tag": "05 THE CROSSING",
+      "character_action": "leap_gap",
+      "weather_fx": "fireflies",
+      "bg_prompt": "A dramatic rocky gorge with glowing ethereal fireflies dancing over a misty abyss connecting two high cliff edges at twilight, no people."
+    },
+    {
+      "text": "Land firmly on solid ground with renewed confidence and an unbreakable focused mindset.",
+      "headline": "LAND WITH CONFIDENCE",
+      "tag": "06 THE RECOVERY",
+      "character_action": "stride_confident",
+      "weather_fx": "dust_motes",
+      "bg_prompt": "A flat, serene grassy meadow plateau glowing under warm amber sunset rays filtering through majestic painterly clouds, no people."
+    },
+    {
+      "text": "Look ahead at the vast horizon where your endless possibilities finally unfold completely.",
+      "headline": "OWN THE HORIZON",
+      "tag": "07 THE HORIZON",
+      "character_action": "stand_horizon",
+      "weather_fx": "none",
+      "bg_prompt": "A breathtaking panoramic vista of an infinite colorful sky blending violet, orange, and blue hues over a tranquil distant mountain range, no people."
+    },
+    {
+      "text": "You possess everything necessary to conquer every obstacle standing in your way today.",
+      "headline": "CONQUER YOUR LIMITS",
+      "tag": "08 ULTIMATE VICTORY",
+      "character_action": "stride_confident",
+      "weather_fx": "fireflies",
+      "bg_prompt": "A magnificent glowing summit pathway illuminated by warm floating lanterns drifting upward into a clear starry night sky, completely empty of people."
+    }
+  ]
+}
