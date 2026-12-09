@@ -1,0 +1,69 @@
+{
+  "topic": "The Fractal Prism Blueprint",
+  "art_direction": "Minimalist Apple / Dan Koe Style: Deep Obsidian background (#070A12), crisp geometric vector metaphors, glowing cyan & gold accents, smooth spring physics, bold kinetic typography",
+  "palette": {
+    "bg_dark": "#070B14",
+    "bg_mid": "#0F172A",
+    "accent": "#38BDF8",
+    "highlight": "#F59E0B"
+  },
+  "fb_caption": "Most challenges feel like rigid walls until you change how your mind processes the obstacles standing directly in your path.\n\nHow do you reframe your toughest problems when everything looks completely impossible?\n\n#MotionPulse #MotionGraphics #ProblemSolving #VisualMetaphor #CreativeDirection #DesignThinking",
+  "segments": [
+    {
+      "text": "Every complex dilemma shatters into simpler fragments once you view it through a different lens.",
+      "headline": "THE FRACTAL PRISM",
+      "highlight_word": "PRISM",
+      "tag": "01 // FRACTURE",
+      "motion_choreography": "Obsidian backdrop centers a solid cyan triangle morphing smoothly into a glowing geometric prism using spring physics parameters."
+    },
+    {
+      "text": "Stuck energy transforms into dynamic momentum the moment friction meets a well-designed strategic lever.",
+      "headline": "THE KINETIC LEVER",
+      "highlight_word": "LEVER",
+      "tag": "02 // MOMENTUM",
+      "motion_choreography": "A sharp gold fulcrum emerges while a sleek cyan vector bar pivots upward lifting heavy dark blocks effortlessly."
+    },
+    {
+      "text": "Chaotic labyrinths unravel instantly when you trace the invisible mathematical algorithms governing your daily routine.",
+      "headline": "THE ALGORITHMIC MAZE",
+      "highlight_word": "MAZE",
+      "tag": "03 // ALGORITHM",
+      "motion_choreography": "Glowing golden bezier lines sweep across the frame carving clean pathways through an intricate obsidian grid background matrix."
+    },
+    {
+      "text": "True clarity arrives not by adding more noise but by subtracting every single redundant distraction.",
+      "headline": "SUBTRACTIVE DESIGN CLARITY",
+      "highlight_word": "CLARITY",
+      "tag": "04 // REDUCTION",
+      "motion_choreography": "Multiple stacked translucent geometric layers slide outward and vanish leaving one pristine cyan circle pulsing with calm radiance."
+    },
+    {
+      "text": "Mental models act as master keys turning locked cognitive paradoxes into open pathways for growth.",
+      "headline": "THE COGNITIVE KEY",
+      "highlight_word": "KEY",
+      "tag": "05 // FRAMEWORK",
+      "motion_choreography": "Complex interlocking vector gears rotate in opposite directions until perfectly aligning to form a seamless glowing cyan lock."
+    },
+    {
+      "text": "An apparent failure is simply data redirecting your trajectory toward a much higher elevation.",
+      "headline": "THE VECTOR PIVOT",
+      "highlight_word": "PIVOT",
+      "tag": "06 // REDIRECTION",
+      "motion_choreography": "A bold gold arrow moving horizontally hits a barrier then smoothly bends upward at ninety degrees accelerating rapidly."
+    },
+    {
+      "text": "Mastering your internal friction turns insurmountable mountains into manageable stepping stones for continuous lifelong execution.",
+      "headline": "STEPPING STONE DYNAMICS",
+      "highlight_word": "DYNAMICS",
+      "tag": "07 // EXECUTION",
+      "motion_choreography": "Floating minimalist rectangular platforms rise sequentially in a staircase formation with spring bounce easing as camera pans upward."
+    },
+    {
+      "text": "Simplify your inputs upgrade your mental operating system and watch every stubborn obstacle dissolve away.",
+      "headline": "SYSTEM REBOOT NOW",
+      "highlight_word": "REBOOT",
+      "tag": "08 // MASTERY",
+      "motion_choreography": "All disparate vector fragments converge rapidly into a single luminous gold core pulsing outwards to fill the obsidian canvas."
+    }
+  ]
+}
