@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-09 22:18:13 WIB",
+  "last_updated": "2026-12-09 22:18:32 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[22:18:32 WIB] Link cadangan gagal diproses (Resolusi fisik file hanya 360x640 (wajib HD >= 720p)), cek antrean berikutnya...",
+    "[22:18:16 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[22:18:16 WIB] Riko memproses link cadangan Facebook: '325K views · 8.1K reactions | (Full eps) KAKE...'",
     "[22:18:13 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
     "[22:18:13 WIB] Kandidat #18 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[22:18:12 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 10 mnt): 'A Princess Married a Poor Man… Unaware H...'",
@@ -120,10 +123,7 @@
     "[22:17:54 WIB] Riko menganalisis hak cipta kandidat #5 (2 jam 2 mnt): '【ENG DUB | FULL】He Didn’t Know He Had a ...'",
     "[22:17:54 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[22:17:53 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 12 mnt): '【FULL】Betrayed by Ex, I Married a Mafia ...'",
-    "[22:17:53 WIB] Kandidat #3 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[22:17:51 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 14 mnt): 'A Homeless Girl Helped a Billionaire's G...'",
-    "[22:17:51 WIB] Kandidat #2 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[22:17:50 WIB] Riko menganalisis hak cipta kandidat #2 (38.0 mnt): 'The lazy twin | Full movie ...'"
+    "[22:17:53 WIB] Kandidat #3 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -138,7 +138,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
