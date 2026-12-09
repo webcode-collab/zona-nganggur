@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-09 09:28:31 WIB",
+  "last_updated": "2026-12-09 12:08:54 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[12:08:54 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
+    "[12:08:54 WIB] Bos Jem melewati audit API video: <HttpError 403 when requesting https://youtube.googleapis.co",
     "[09:28:31 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[09:28:28 WIB] Indah error akses komentar: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/ch",
     "[09:28:25 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
@@ -120,9 +122,7 @@
     "[09:28:03 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[09:28:01 WIB] Riko menganalisis hak cipta kandidat #5 (31.8 mnt): '【AI drama】 She Stole My Fiancé... So the...'",
     "[09:28:01 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[09:27:59 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 20 mnt): 'Full Series💕I Married a Stranger—Who Tur...'",
-    "[09:27:59 WIB] Kandidat #3 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[09:27:58 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 46 mnt): 'The Jade Pendant (Full Movie) | The Secr...'"
+    "[09:27:59 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 20 mnt): 'Full Series💕I Married a Stranger—Who Tur...'"
   ],
   "crew": {
     "rara": {
@@ -157,8 +157,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
