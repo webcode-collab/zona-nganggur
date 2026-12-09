@@ -5,7 +5,7 @@
       "role": "Motion Pulse Analogy Lead",
       "division": "Riset Problem Solving & Naskah Scene",
       "status": "Standby",
-      "bubble": "Analogi 'The Acoustic Tuning Circui...' siap!"
+      "bubble": "Analogi 'The Magnetic Polarity Blue...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,27 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Acoustic Tuning Circuit",
+      "title": "The Magnetic Polarity Blueprint",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 339450,
+      "engagement_score": 546369,
       "dub_type": "Tari Autonomous Code • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Acoustic Tuning Circuit",
-    "fb_url": "https://www.facebook.com/reel/1302753208725906"
+    "fb_title": "The Magnetic Polarity Blueprint",
+    "fb_url": "https://www.facebook.com/reel/1914909626334074"
   },
   "logs": [
+    "[16:17:40 WIB] SUKSES TAYANG [Motion Pulse FB #2/2]: The Magnetic Polarity Blueprint (https://www.facebook.com/reel/1914909626334074)",
+    "[16:17:37 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[16:17:29 WIB] Maya membuka sesi unggah Graph API (Video ID: 1914909626334074)...",
+    "[16:17:28 WIB] BERHASIL! Tari merender Reel 50.4s (8 scene) dengan vocal AI.",
+    "[16:16:35 WIB] Tari menulis kode 'tari_fb_job_20261209_161458.py' (509 baris) & merender...",
+    "[16:16:22 WIB] Percobaan Tari 2/3 gagal sintaks (unterminated string literal (detected at line 279)), menulis ulang...",
+    "[16:16:13 WIB] Percobaan Tari 1/3 menemui error, memperbaiki kode...",
+    "[16:16:11 WIB] Tari menulis kode 'tari_fb_job_20261209_161458.py' (534 baris) & merender...",
+    "[16:14:58 WIB] Raka menyerahkan konsep 'The Magnetic Polarity Blueprint' (8 scene) ke Tari.",
+    "[16:14:55 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel #2/2 untuk Motion Pulse...",
     "[06:27:34 WIB] SUKSES TAYANG [Motion Pulse FB #1/2]: The Acoustic Tuning Circuit (https://www.facebook.com/reel/1302753208725906)",
     "[06:27:30 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[06:27:27 WIB] Maya membuka sesi unggah Graph API (Video ID: 1302753208725906)...",
@@ -74,24 +84,14 @@
     "[12:55:52 WIB] SUKSES TAYANG [Motion Pulse FB #2/2]: The Gravity Lift Blueprint (https://www.facebook.com/reel/1473013601010583)",
     "[12:55:49 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[12:55:45 WIB] Maya membuka sesi unggah Graph API (Video ID: 1473013601010583)...",
-    "[12:55:45 WIB] BERHASIL! Tari merender Reel 51.0s (8 scene) dengan vocal AI.",
-    "[12:54:45 WIB] Tari menulis kode 'tari_fb_job_20261207_125316.py' (516 baris) & merender...",
-    "[12:53:16 WIB] Raka menyerahkan konsep 'The Gravity Lift Blueprint' (8 scene) ke Tari.",
-    "[12:53:14 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel #2/2 untuk Motion Pulse...",
-    "[12:26:03 WIB] SUKSES TAYANG [Motion Pulse FB #1/2]: The Scuba Ascent Blueprint (https://www.facebook.com/reel/1816828839428965)",
-    "[12:26:01 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[12:25:56 WIB] Maya membuka sesi unggah Graph API (Video ID: 1816828839428965)...",
-    "[12:25:55 WIB] BERHASIL! Tari merender Reel 39.5s (8 scene) dengan vocal AI.",
-    "[12:25:14 WIB] Tari menulis kode 'tari_fb_job_20261207_122450.py' (461 baris) & merender...",
-    "[12:24:50 WIB] Raka menyerahkan konsep 'The Scuba Ascent Blueprint' (8 scene) ke Tari.",
-    "[12:24:47 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel #1/2 untuk Motion Pulse..."
+    "[12:55:45 WIB] BERHASIL! Tari merender Reel 51.0s (8 scene) dengan vocal AI."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-09",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-09 06:27:34 WIB"
+  "last_updated": "2026-12-09 16:17:41 WIB"
 }
