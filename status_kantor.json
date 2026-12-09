@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-09 12:27:57 WIB",
+  "last_updated": "2026-12-09 12:27:59 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -88,6 +88,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
   },
   "logs": [
+    "[12:27:59 WIB] Putri mengunggah dengan SEO optimal: 'Pulang Usai 20 Ribu Tahun 1 | PART 1 | Camelia Putri — ...'",
     "[12:27:57 WIB] Riko menyerahkan video HD (1440x2560) & Sub Indo ke Putri!",
     "[12:26:50 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
     "[12:26:45 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
@@ -121,8 +122,7 @@
     "[12:26:22 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 40 mnt): 'The World’s Top Assassin Reborn as a Pri...'",
     "[12:26:22 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[12:26:21 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'",
-    "[12:26:21 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[12:26:20 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 22 mnt): 'CEO ex Humiliates Me With Germany Menu——...'"
+    "[12:26:21 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -144,7 +144,7 @@
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Siap publikasi link cadangan (Panjang 0/1 & Shorts 0/1)"
+      "bubble": "Meracik SEO & mengunggah ke YouTube..."
     },
     "indah": {
       "name": "Indah",
