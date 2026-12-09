@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-09 12:27:59 WIB",
+  "last_updated": "2026-12-09 12:28:10 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -18,7 +18,8 @@
     "ext_f8218cdb0a",
     "ext_e879e1f053",
     "ext_9628d3cf1b",
-    "ext_2e120047e5"
+    "ext_2e120047e5",
+    "ext_dc8d50bf0d"
   ],
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
@@ -84,10 +85,12 @@
     }
   ],
   "latest_seo": {
-    "youtube_title": "418K views · 5.9K reactions | Ditinggal Kabur Mempelai Pria di | Drama AI Full Episode Sub Indo",
-    "youtube_url": "https://www.youtube.com/watch?v=1jzLI0qzMyc"
+    "youtube_title": "Pulang Usai 20 Ribu Tahun 1 | PART 1 | Camelia Putri — Kisah Penuh Air Mata | Sub Indo",
+    "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[12:28:10 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (1440x2560): https://www.youtube.com/watch?v=VhhfTzDESGg [Aman & Publik]",
+    "[12:28:04 WIB] Putri berhasil melampirkan takarir (.srt) Bahasa Indonesia!",
     "[12:27:59 WIB] Putri mengunggah dengan SEO optimal: 'Pulang Usai 20 Ribu Tahun 1 | PART 1 | Camelia Putri — ...'",
     "[12:27:57 WIB] Riko menyerahkan video HD (1440x2560) & Sub Indo ke Putri!",
     "[12:26:50 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
@@ -120,9 +123,7 @@
     "[12:26:24 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'",
     "[12:26:24 WIB] Kandidat #6 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[12:26:22 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 40 mnt): 'The World’s Top Assassin Reborn as a Pri...'",
-    "[12:26:22 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[12:26:21 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'",
-    "[12:26:21 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
+    "[12:26:22 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -291,6 +292,16 @@
       "published_at": "2026-12-05 17:49 WIB",
       "expected_public": true,
       "quota_refunded": false
+    },
+    {
+      "yt_id": "VhhfTzDESGg",
+      "source_id": "ext_dc8d50bf0d",
+      "title": "Pulang Usai 20 Ribu Tahun 1 | PART 1 | Camelia Putri — Kisah Penuh Air Mata | Sub Indo",
+      "resolution": "1440x2560",
+      "format": "Video Panjang",
+      "published_at": "2026-12-09 12:26 WIB",
+      "expected_public": true,
+      "quota_refunded": false
     }
   ],
   "blocked_videos": [
@@ -348,11 +359,13 @@
     "4.4M views · 145K reactions | Pulang Usai 20 Ribu Tahun 1 | PA | Drama AI Full Episode Sub Indo",
     "3.5M views · 122K reactions | Pulang Usai 20 Ribu Tahun 1 | PA | Drama AI Full Episode Sub Indo",
     "SUB INDO Ditinggal Kabur Mempelai Pria | Drama AI Full Episode Sub Indo",
-    "DUB INDO | Miliarder Yang Disangka Miskin |  | Drama AI Full Episode Sub Indo"
+    "DUB INDO | Miliarder Yang Disangka Miskin |  | Drama AI Full Episode Sub Indo",
+    "4.7M views · 155K reactions | Pulang Usai 20 Ribu Tahun 1 | PART 1 #fypシ゚viralシ #fypviralシ #fypageシ #fypviral #fypシ #reelsfypシ゚ #Drachin #DramaChina #trending #DramaSeries #Kdrama #sorotan #PecintaDrama #CDrama #DracinAI | Camelia Putri",
+    "Pulang Usai 20 Ribu Tahun 1 | PART 1 | Camelia Putri — Kisah Penuh Air Mata | Sub Indo"
   ],
   "daily_quota": {
     "date": "2026-12-09",
-    "long_count": 0,
+    "long_count": 1,
     "shorts_count": 0
   },
   "deleted_judol_count": 0,
@@ -365,5 +378,5 @@
     "aejx26PqoAM",
     "Eo39EAIEZ5Y"
   ],
-  "need_backup_link": true
+  "need_backup_link": false
 }
