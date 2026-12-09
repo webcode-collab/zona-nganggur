@@ -2,8 +2,11 @@ name: Lantai 3 - Motion Pulse FB Worker
 
 on:
   schedule:
-    - cron: '0 0 * * *'   # Reel #1: Jam 07.00 WIB
-    - cron: '0 12 * * *'  # Reel #2: Jam 19.00 WIB
+    - cron: '0 0 * * *'   # Reel #1: Jam 07.00 WIB (19:00 EST / Prime Time Malam US)
+    - cron: '0 3 * * *'   # Reel #2: Jam 10.00 WIB (22:00 EST / Malam US)
+    - cron: '0 11 * * *'  # Reel #3: Jam 18.00 WIB (06:00 EST / Pagi US)
+    - cron: '0 14 * * *'  # Reel #4: Jam 21.00 WIB (09:00 EST / Pagi-Siang US)
+    - cron: '30 16 * * *' # Reel #5: Jam 23.30 WIB (11:30 EST / Siang US - aman sebelum reset 00:00 WIB)
   workflow_dispatch:
 
 permissions:
