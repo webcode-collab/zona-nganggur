@@ -1,0 +1,57 @@
+name: Lantai 3 - Math Trick FB Worker
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # Reel #1: Jam 07.00 WIB (Pagi / Berangkat Sekolah & Kerja)
+    - cron: '0 5 * * *'   # Reel #2: Jam 12.00 WIB (Istirahat Siang)
+    - cron: '0 9 * * *'   # Reel #3: Jam 16.00 WIB (Pulang Sekolah & Sore)
+    - cron: '0 12 * * *'  # Reel #4: Jam 19.00 WIB (Prime Time Malam)
+    - cron: '0 14 * * *'  # Reel #5: Jam 21.00 WIB (Santai Malam)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-mathtrick-studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies & Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install --upgrade pip
+          pip install requests edge-tts playwright imageio-ffmpeg
+          playwright install chromium --with-deps
+
+      - name: Jalankan Karyawan AI Lantai 3 (Math Trick)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID_MATHTRICK }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN_MATHTRICK }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python worker_mathtrick.py
+
+      - name: Commit & Push Status Lantai 3
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add status_mathtrick.json riwayat_mathtrick.json studio_3d/storyboards_mt studio_3d/generated_jobs_mt || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(lt3): update status_mathtrick & riwayat Math Trick [skip ci]"
+            git fetch origin main
+            git rebase -X theirs origin/main || (git rebase --abort && git merge -s recursive -X ours origin/main -m "Auto-merge Math Trick status [skip ci]")
+            git push origin main
+          fi
