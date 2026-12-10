@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Storyboard 'The Momentum Catalyst ...' siap!"
+      "bubble": "Storyboard 'The Cognitive Fulcrum ...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine & Vocal AI",
-      "status": "Working",
-      "bubble": "Merekam vocal AI per-scene untuk sinkronisasi presisi..."
+      "status": "Standby",
+      "bubble": "Video Motion Graphic hasil produksi Tari siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,17 +39,24 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Momentum Catalyst Model",
+      "title": "The Cognitive Fulcrum Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 912131,
+      "engagement_score": 356262,
       "dub_type": "30FPS Studio Motion Graphic • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Orbital Escape Blueprint",
-    "fb_url": "https://www.facebook.com/reel/1785697579170546"
+    "fb_title": "The Cognitive Fulcrum Protocol",
+    "fb_url": "https://www.facebook.com/reel/1475545884016178"
   },
   "logs": [
+    "[22:04:53 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Cognitive Fulcrum Protocol (https://www.facebook.com/reel/1475545884016178)",
+    "[22:04:49 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[22:04:46 WIB] Maya membuka sesi unggah Graph API (Video ID: 1475545884016178)...",
+    "[22:04:44 WIB] BERHASIL! Tari merender Motion Graphic Reel 48.0s (8 scene) dengan vocal AI.",
+    "[22:02:22 WIB] Tari merender 'The Cognitive Fulcrum Protocol' (48.0s @ 30fps, 8 scene)...",
+    "[22:02:09 WIB] Raka menyerahkan storyboard 'The Cognitive Fulcrum Protocol' (8 scene) ke Tari.",
+    "[22:01:44 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[21:54:55 WIB] Kendala produksi Lantai 3 [Motion Pulse]: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
     "[21:54:28 WIB] Raka menyerahkan storyboard 'The Momentum Catalyst Model' (8 scene) ke Tari.",
     "[21:54:05 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
@@ -77,21 +84,14 @@
     "[06:04:45 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[06:04:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1178155168300804)...",
     "[06:04:40 WIB] BERHASIL! Tari merender Reel Hybrid 2D 43.6s (8 scene, 0 ilustrasi AI).",
-    "[06:04:00 WIB] Tari menulis kode Hybrid 2D 'tari_fb_job_20261210_060341.py' (497 baris) & merender...",
-    "[06:03:49 WIB] Tari melukis 0/8 latar ilustrasi 2D AI untuk layer background.",
-    "[06:03:41 WIB] Raka menyerahkan konsep Hybrid 2D 'The Lantern Drift Blueprint' (8 scene) ke Tari.",
-    "[06:03:37 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel Hybrid 2D #1/5 untuk Motion Pulse...",
-    "[16:17:40 WIB] SUKSES TAYANG [Motion Pulse FB #2/2]: The Magnetic Polarity Blueprint (https://www.facebook.com/reel/1914909626334074)",
-    "[16:17:37 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:17:29 WIB] Maya membuka sesi unggah Graph API (Video ID: 1914909626334074)...",
-    "[16:17:28 WIB] BERHASIL! Tari merender Reel 50.4s (8 scene) dengan vocal AI."
+    "[06:04:00 WIB] Tari menulis kode Hybrid 2D 'tari_fb_job_20261210_060341.py' (497 baris) & merender..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-10",
-    "reels_count": 3
+    "reels_count": 4
   },
   "active_work": 0,
-  "last_updated": "2026-12-10 21:54:55 WIB"
+  "last_updated": "2026-12-10 22:04:54 WIB"
 }

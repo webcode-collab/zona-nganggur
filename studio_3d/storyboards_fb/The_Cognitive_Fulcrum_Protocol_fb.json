@@ -1,0 +1,78 @@
+{
+  "topic": "The Cognitive Fulcrum Protocol",
+  "art_direction": "Modern Isometric & Physics Momentum",
+  "fb_caption": "When your mind feels overwhelmed, it is rarely a lack of effort—it is a lack of strategic leverage. Pushing through complex obstacles with brute force only generates burn out and internal friction.\n\nBy applying physics-based mental models like isometric leverage and kinetic focus, you can channel scattered energy into laser-sharp breakthroughs. Which strategic mental model helped you overcome your biggest goal barrier?\n\n#MotionPulse #MentalModels #Psychology #FocusMindset #Productivity #SystemicThinking",
+  "segments": [
+    {
+      "text": "Mental momentum stalls when hidden internal resistance constantly fights against your goal.",
+      "headline": "OVERCOME INTERNAL FRICTION FIRST",
+      "highlight_word": "FRICTION",
+      "tag": "01 // RESISTANCE",
+      "visual_archetype": "friction_barrier",
+      "metric_label": "DRAG: 84%"
+    },
+    {
+      "text": "Unfocused thoughts orbit your mind, pulling valuable energy away from priority targets.",
+      "headline": "ALIGN YOUR CHAOTIC SATELLITES",
+      "highlight_word": "SATELLITES",
+      "tag": "02 // DISTRACTION",
+      "visual_archetype": "orbit_gravity",
+      "metric_label": "NOISE: 91%"
+    },
+    {
+      "text": "Strategic clarity dissolves overcomplicated choices into one clear and direct path.",
+      "headline": "DISSOLVE THE COMPLEX LABYRINTH",
+      "highlight_word": "LABYRINTH",
+      "tag": "03 // NAVIGATION",
+      "visual_archetype": "maze_clarity",
+      "metric_label": "PATH: LOCKED"
+    },
+    {
+      "text": "Channeling fragmented attention through a single prism creates unmatched execution power.",
+      "headline": "CONCENTRATE SCATTERED COGNITIVE RAYS",
+      "highlight_word": "COGNITIVE",
+      "tag": "04 // CONVERGENCE",
+      "visual_archetype": "prism_focus",
+      "metric_label": "FOCUS: 100%"
+    },
+    {
+      "text": "Small intentional actions positioned at the right fulcrum easily move massive obstacles.",
+      "headline": "APPLY MAXIMUM STRATEGIC LEVERAGE",
+      "highlight_word": "LEVERAGE",
+      "tag": "05 // LEVERAGE",
+      "visual_archetype": "fulcrum_lever",
+      "metric_label": "FORCE: 10X"
+    },
+    {
+      "text": "When daily habits align with vision, erratic friction converts into smooth resonance.",
+      "headline": "SYNCHRONIZE YOUR INTERNAL FREQUENCY",
+      "highlight_word": "FREQUENCY",
+      "tag": "06 // HARMONY",
+      "visual_archetype": "wave_resonance",
+      "metric_label": "SYNC: 99HZ"
+    },
+    {
+      "text": "Consistent small wins pass energy forward, generating unstoppable momentum over time.",
+      "headline": "TRANSFER UNSTOPPABLE KINETIC ENERGY",
+      "highlight_word": "KINETIC",
+      "tag": "07 // MOMENTUM",
+      "visual_archetype": "pendulum_momentum",
+      "metric_label": "VELOCITY: MAX"
+    },
+    {
+      "text": "Connected milestone nodes light your trajectory toward complete focus and mastery.",
+      "headline": "ILLUMINATE HIGHER CONSTELLATION NODES",
+      "highlight_word": "NODES",
+      "tag": "08 // MASTERY",
+      "visual_archetype": "ascending_nodes",
+      "metric_label": "HEIGHT: PEAK"
+    }
+  ],
+  "palette": {
+    "bg_dark": "#090D16",
+    "bg_mid": "#11192B",
+    "accent": "#60A5FA",
+    "highlight": "#FB7185",
+    "grid_alpha": 0.1
+  }
+}
