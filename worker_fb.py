@@ -11,6 +11,7 @@ import subprocess
 from datetime import datetime, timezone, timedelta
 import requests
 import edge_tts
+from gtts import gTTS
 
 try:
     import imageio_ffmpeg
@@ -160,7 +161,7 @@ def get_audio_duration_sec(filepath, ffmpeg_bin):
                 "-of", "default=noprint_wrappers=1:nokey=1", filepath
             ], text=True, timeout=30).strip()
             val = float(out)
-            if val > 1.0:
+            if val > 0.5:
                 return val
         except Exception:
             pass
@@ -171,11 +172,11 @@ def get_audio_duration_sec(filepath, ffmpeg_bin):
         if m:
             h, mn, sec = int(m.group(1)), int(m.group(2)), float(m.group(3))
             total = h * 3600 + mn * 60 + sec
-            if total > 1.0:
+            if total > 0.5:
                 return total
     except Exception:
         pass
-    return 38.0
+    return 4.5
 
 
 def _cari_model_aktif_otomatis():
@@ -349,17 +350,55 @@ Return ONLY a valid JSON object:
     return data_naskah
 
 
+async def _sintesis_satu_segmen(teks, out_mp3, ffmpeg_bin):
+    """Mencoba edge-tts dengan rotasi suara; otomatis fallback ke gTTS + FFmpeg pitch tuning jika IP diblokir (1006)."""
+    kandidat_suara = [
+        "en-US-GuyNeural",
+        "en-US-ChristopherNeural",
+        "en-US-EricNeural",
+        "en-US-AriaNeural"
+    ]
+    random.shuffle(kandidat_suara)
+
+    # Lapis 1: Coba edge-tts maksimal 3 kali dengan suara berbeda
+    for voice in kandidat_suara[:3]:
+        try:
+            communicate = edge_tts.Communicate(teks, voice=voice, rate="-2%", pitch="-2Hz")
+            await communicate.save(out_mp3)
+            if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 1000:
+                return
+        except Exception as e:
+            print(f"[TTS Retry] Voice {voice} gagal ({e}), mencoba fallback...")
+            await asyncio.sleep(1.5)
+
+    # Lapis 2: Fallback anti-blokir memakai gTTS + FFmpeg pitch/tempo deep-voice filter
+    raw_gtts = f"{out_mp3}_raw.mp3"
+    tts = gTTS(text=teks, lang="en", tld="com", slow=False)
+    tts.save(raw_gtts)
+
+    subprocess.run(
+        [
+            ffmpeg_bin, "-y", "-loglevel", "error",
+            "-i", raw_gtts,
+            "-af", "asetrate=24000*0.92,aresample=24000,atempo=1.08",
+            "-c:a", "libmp3lame", "-q:a", "2",
+            out_mp3
+        ],
+        check=True
+    )
+    if os.path.exists(raw_gtts):
+        os.remove(raw_gtts)
+
+
 async def _buat_audio_dan_timeline(segments, audio_path, ffmpeg_bin):
     """Merekam suara per-segmen agar durasi tiap adegan 100% presisi mengikuti ucapan aslinya!"""
-    voice = random.choice(["en-US-AndrewMultilingualNeural", "en-US-ChristopherNeural"])
     temp_parts = []
     timeline = []
     cursor = 0.0
 
     for idx, s in enumerate(segments):
         part_mp3 = f"{audio_path}_part_{idx}.mp3"
-        communicate = edge_tts.Communicate(s["text"], voice=voice, rate="-2%", pitch="-2Hz")
-        await communicate.save(part_mp3)
+        await _sintesis_satu_segmen(s["text"], part_mp3, ffmpeg_bin)
         dur = get_audio_duration_sec(part_mp3, ffmpeg_bin)
         temp_parts.append(part_mp3)
 
@@ -376,6 +415,7 @@ async def _buat_audio_dan_timeline(segments, audio_path, ffmpeg_bin):
             "metric_label": s.get("metric_label", "FOCUS: 100%")
         })
         cursor += dur
+        await asyncio.sleep(0.4)
 
     concat_list = f"{audio_path}_list.txt"
     with open(concat_list, "w", encoding="utf-8") as cf:
