@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-10 12:53:47 WIB",
+  "last_updated": "2026-12-10 12:53:50 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[12:53:50 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[12:53:42 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[12:53:42 WIB] Kandidat #18 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[12:53:40 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 27 mnt): '【新劇上線】老闆拿彩票抵工錢，竟送走十億大獎！他藏起身家返鄉，一場試探看清親友真...'",
@@ -122,8 +123,7 @@
     "[12:53:22 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 46 mnt): '【短劇全集】🔥新任美女總裁竟是拋棄我的前女友！😱我在會議室睡覺被她當場抓包，沒想...'",
     "[12:53:22 WIB] Kandidat #3 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[12:53:20 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 33 mnt): '🔥师父假死去度假，他穿破道袍下山，一拳打懵鬼王：说好的功夫才勉强及格呢！《八岁上...'",
-    "[12:53:20 WIB] Kandidat #2 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[12:53:18 WIB] Riko menganalisis hak cipta kandidat #2 (2 jam 51 mnt): '被相戀五年的女友嫌棄後，我靠送外賣百倍返利，當晚收入卻翻了100倍！...'"
+    "[12:53:20 WIB] Kandidat #2 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -131,14 +131,14 @@
       "role": "AI Drama China & Barat Analyst",
       "division": "Riset & Analisis Tren YouTube",
       "status": "Working",
-      "bubble": "Menyerahkan 31 kandidat hasil analisis ke Riko"
+      "bubble": "Menunggu link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
     },
     "riko": {
       "name": "Riko",
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Siap unduh link cadangan dari antrean (Panjang 0/1 & Shorts 0/1)"
     },
     "putri": {
       "name": "Putri",
@@ -159,7 +159,7 @@
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi wajib: Drama Panjang (5 mnt - 3 jam)"
+      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
     }
   },
   "published_history": [
