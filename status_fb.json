@@ -4,15 +4,15 @@
       "name": "Raka",
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
-      "status": "Working",
-      "bubble": "Meriset konsep psikologi & storyboard 8-scene..."
+      "status": "Standby",
+      "bubble": "Storyboard 'The Momentum Catalyst ...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine & Vocal AI",
-      "status": "Standby",
-      "bubble": "Video Motion Graphic hasil coding Tari siap upload!"
+      "status": "Working",
+      "bubble": "Merekam vocal AI per-scene untuk sinkronisasi presisi..."
     },
     "maya": {
       "name": "Maya",
@@ -39,10 +39,10 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Orbital Escape Blueprint",
+      "title": "The Momentum Catalyst Model",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 463487,
-      "dub_type": "Autonomous Motion Graphic • 8 Scenes"
+      "engagement_score": 912131,
+      "dub_type": "30FPS Studio Motion Graphic • 8 Scenes"
     }
   ],
   "latest_seo": {
@@ -50,6 +50,9 @@
     "fb_url": "https://www.facebook.com/reel/1785697579170546"
   },
   "logs": [
+    "[21:54:55 WIB] Kendala produksi Lantai 3 [Motion Pulse]: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
+    "[21:54:28 WIB] Raka menyerahkan storyboard 'The Momentum Catalyst Model' (8 scene) ke Tari.",
+    "[21:54:05 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[21:45:00 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Raka gagal membuat konsep Motion Graphic baru dari Gemini.",
     "[21:44:57 WIB] Raka mengulang penyusunan storyboard MG (3/3): [gemini-2.0-flash] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you",
     "[21:44:54 WIB] Raka mengulang penyusunan storyboard MG (2/3): [gemini-2.0-flash] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you",
@@ -81,10 +84,7 @@
     "[16:17:40 WIB] SUKSES TAYANG [Motion Pulse FB #2/2]: The Magnetic Polarity Blueprint (https://www.facebook.com/reel/1914909626334074)",
     "[16:17:37 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[16:17:29 WIB] Maya membuka sesi unggah Graph API (Video ID: 1914909626334074)...",
-    "[16:17:28 WIB] BERHASIL! Tari merender Reel 50.4s (8 scene) dengan vocal AI.",
-    "[16:16:35 WIB] Tari menulis kode 'tari_fb_job_20261209_161458.py' (509 baris) & merender...",
-    "[16:16:22 WIB] Percobaan Tari 2/3 gagal sintaks (unterminated string literal (detected at line 279)), menulis ulang...",
-    "[16:16:13 WIB] Percobaan Tari 1/3 menemui error, memperbaiki kode..."
+    "[16:17:28 WIB] BERHASIL! Tari merender Reel 50.4s (8 scene) dengan vocal AI."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
@@ -93,5 +93,5 @@
     "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-10 21:45:00 WIB"
+  "last_updated": "2026-12-10 21:54:55 WIB"
 }

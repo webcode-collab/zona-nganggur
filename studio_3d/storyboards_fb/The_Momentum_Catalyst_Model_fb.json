@@ -1,0 +1,78 @@
+{
+  "topic": "The Momentum Catalyst Model",
+  "art_direction": "Modern Isometric & Physics Momentum",
+  "fb_caption": "Most people fail to achieve high performance not due to a lack of talent, but because of unmanaged cognitive friction. When your focus is split across competing priorities, your brain wastes vital energy navigating internal obstacles rather than building true momentum.\n\nBy applying strategic mental leverage and aligning your daily habits into a single laser-focused beam, you can break through resistance and create compounding progress. What micro-action will you focus on today to unlock your next breakthrough?\n\n#MotionPulse #MentalModels #Psychology #Focus #Productivity #Mindset",
+  "segments": [
+    {
+      "text": "Mental friction keeps your potential locked behind heavy invisible psychological barriers.",
+      "headline": "OVERCOME MENTAL RESISTANCE",
+      "highlight_word": "RESISTANCE",
+      "tag": "01 // INERTIA",
+      "visual_archetype": "friction_barrier",
+      "metric_label": "RESISTANCE: 88%"
+    },
+    {
+      "text": "Overthinking turns simple decisions into endless paralyzing labyrinths of internal doubt.",
+      "headline": "NAVIGATE THE COGNITIVE MAZE",
+      "highlight_word": "COGNITIVE",
+      "tag": "02 // OVERWHELM",
+      "visual_archetype": "maze_clarity",
+      "metric_label": "PATHWAY: LOCKED"
+    },
+    {
+      "text": "Unchecked distractions orbit your mind pulling energy away from core goals.",
+      "headline": "ALIGN YOUR SCATTERED THOUGHTS",
+      "highlight_word": "SCATTERED",
+      "tag": "03 // DISTRACTION",
+      "visual_archetype": "orbit_gravity",
+      "metric_label": "ORBIT: UNSTABLE"
+    },
+    {
+      "text": "Aligning your daily habits creates powerful psychological resonance that silences chaos.",
+      "headline": "CALIBRATE INTERNAL FREQUENCY",
+      "highlight_word": "FREQUENCY",
+      "tag": "04 // HARMONY",
+      "visual_archetype": "wave_resonance",
+      "metric_label": "NOISE: SYNCHRONIZED"
+    },
+    {
+      "text": "Targeted micro actions lift massive psychological obstacles with minimal initial effort.",
+      "headline": "APPLY STRATEGIC LEVERAGE FORCE",
+      "highlight_word": "LEVERAGE",
+      "tag": "05 // LEVERAGE",
+      "visual_archetype": "fulcrum_lever",
+      "metric_label": "FORCE: 10X"
+    },
+    {
+      "text": "Filtering your energy into one focal beam cuts directly through hesitation.",
+      "headline": "CHANNEL LASER INTENTIONALITY",
+      "highlight_word": "LASER",
+      "tag": "06 // CONVERGENCE",
+      "visual_archetype": "prism_focus",
+      "metric_label": "INTENSITY: 100%"
+    },
+    {
+      "text": "Consistent small wins transfer continuous momentum forward without losing valuable energy.",
+      "headline": "TRANSFER KINETIC MOMENTUM FORWARD",
+      "highlight_word": "MOMENTUM",
+      "tag": "07 // MOMENTUM",
+      "visual_archetype": "pendulum_momentum",
+      "metric_label": "KINETIC: MAXIMUM"
+    },
+    {
+      "text": "Connected milestones build an unstoppable staircase toward total mastery and clarity.",
+      "headline": "ASCEND TO NEW PEAKS",
+      "highlight_word": "ASCEND",
+      "tag": "08 // MASTERY",
+      "visual_archetype": "ascending_nodes",
+      "metric_label": "GROWTH: UNLOCKED"
+    }
+  ],
+  "palette": {
+    "bg_dark": "#090D16",
+    "bg_mid": "#11192B",
+    "accent": "#60A5FA",
+    "highlight": "#FB7185",
+    "grid_alpha": 0.1
+  }
+}
