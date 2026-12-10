@@ -38,11 +38,11 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 GRAPH_API_VERSION = "v27.0"
 GRAPH_BASE_URL = f"https://graph.facebook.com/{GRAPH_API_VERSION}"
 
-# Model Gemini aktif dengan fallback otomatis agar tidak 404/503
+# Model Gemini terbaru + fallback otomatis
 GEMINI_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.5-pro",
-    "gemini-2.0-flash"
+    "gemini-3.8-flash",
+    "gemini-3.8-pro",
+    "gemini-3.5-flash"
 ]
 
 MOTION_STYLES = [
@@ -165,7 +165,6 @@ def get_audio_duration_sec(filepath, ffmpeg_bin):
         except Exception:
             pass
 
-    # Fallback akurat menggunakan output stderr dari ffmpeg -i
     try:
         proc = subprocess.run([ffmpeg_bin, "-i", filepath], capture_output=True, text=True, timeout=20)
         m = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", proc.stderr)
@@ -179,26 +178,63 @@ def get_audio_duration_sec(filepath, ffmpeg_bin):
     return 38.0
 
 
+def _cari_model_aktif_otomatis():
+    """Mengambil daftar model aktif langsung dari endpoint /v1beta/models jika daftar utama berubah."""
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
+        res = requests.get(url, timeout=15)
+        if res.ok:
+            models = res.json().get("models", [])
+            aktif = []
+            for m in models:
+                if "generateContent" in m.get("supportedGenerationMethods", []):
+                    nama = m.get("name", "").replace("models/", "")
+                    if "flash" in nama or "pro" in nama:
+                        aktif.append(nama)
+            aktif.sort(reverse=True)
+            return aktif[:4]
+    except Exception:
+        pass
+    return []
+
+
 def _request_gemini(payload, timeout_sec=120):
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY belum diatur!")
+
+    kandidat_model = list(GEMINI_MODELS)
+    sudah_dicoba = set()
     last_err = ""
-    for model_name in GEMINI_MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
-        for attempt in range(2):
-            try:
-                res = requests.post(url, json=payload, timeout=timeout_sec)
-                if res.ok:
-                    data = res.json()
-                    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-                last_err = f"[{model_name}] HTTP {res.status_code}: {res.text[:220]}"
-                if res.status_code in (429, 503):
-                    time.sleep(4)
-                    continue
+
+    for fase in range(2):
+        for model_name in kandidat_model:
+            if model_name in sudah_dicoba:
+                continue
+            sudah_dicoba.add(model_name)
+
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
+            for attempt in range(2):
+                try:
+                    res = requests.post(url, json=payload, timeout=timeout_sec)
+                    if res.ok:
+                        data = res.json()
+                        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    last_err = f"[{model_name}] HTTP {res.status_code}: {res.text[:220]}"
+                    if res.status_code in (429, 503):
+                        time.sleep(4)
+                        continue
+                    break
+                except Exception as e:
+                    last_err = f"[{model_name}] {e}"
+                    time.sleep(2)
+
+        if fase == 0:
+            model_dinamis = _cari_model_aktif_otomatis()
+            if model_dinamis:
+                kandidat_model = model_dinamis
+            else:
                 break
-            except Exception as e:
-                last_err = f"[{model_name}] {e}"
-                time.sleep(2)
+
     raise RuntimeError(last_err)
 
 
@@ -301,7 +337,7 @@ Return ONLY a valid JSON object:
         "title": data_naskah["topic"],
         "url": page_link,
         "engagement_score": random.randint(280000, 920000),
-        "dub_type": f"60FPS Studio Motion Graphic • {len(data_naskah['segments'])} Scenes"
+        "dub_type": f"30FPS Studio Motion Graphic • {len(data_naskah['segments'])} Scenes"
     }]
 
     os.makedirs(STORYBOARD_DIR, exist_ok=True)
@@ -341,7 +377,6 @@ async def _buat_audio_dan_timeline(segments, audio_path, ffmpeg_bin):
         })
         cursor += dur
 
-    # Gabungkan semua segmen audio menjadi satu MP3 mulus tanpa jeda patah
     concat_list = f"{audio_path}_list.txt"
     with open(concat_list, "w", encoding="utf-8") as cf:
         for p in temp_parts:
@@ -428,7 +463,6 @@ function drawBackground(t, segIdx) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle Moving Architectural Grid
   ctx.save();
   ctx.strokeStyle = `rgba(255, 255, 255, ${PALETTE.grid_alpha || 0.08})`;
   ctx.lineWidth = 1.5;
@@ -442,7 +476,6 @@ function drawBackground(t, segIdx) {
   }
   ctx.restore();
 
-  // Floating Ambient Bokeh Particles
   ctx.save();
   for (let i = 0; i < 24; i++) {
     const px = ((i * 197 + Math.sin(t * 0.4 + i) * 65) % W + W) % W;
@@ -460,15 +493,13 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
   const smoothP = easeInOutCubic(p);
 
   ctx.save();
-  // Subtle micro-camera zoom per scene
   const camZoom = 1 + 0.04 * smoothP;
   ctx.translate(cx, cy);
   ctx.scale(camZoom, camZoom);
 
   if (archetype === 'friction_barrier') {
-    // 3 Glass Barriers being shattered by a glowing kinetic sphere
     const orbX = lerp(-290, 290, smoothP);
-    [-110, 20, 150].forEach((bx, idx) => {
+    [-110, 20, 150].forEach((bx) => {
       const broken = orbX > bx - 15;
       ctx.save();
       ctx.translate(bx, 0);
@@ -491,7 +522,6 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
       ctx.restore();
     });
 
-    // Trail & Orb
     const trailGrad = ctx.createLinearGradient(orbX - 180, 0, orbX, 0);
     trailGrad.addColorStop(0, 'rgba(56,189,248,0)');
     trailGrad.addColorStop(1, PALETTE.accent);
@@ -506,7 +536,6 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
     ctx.beginPath(); ctx.arc(orbX, 0, 28, 0, Math.PI * 2); ctx.fill();
 
   } else if (archetype === 'maze_clarity') {
-    // Concentric Maze Rings dissolving into a direct glowing beam
     const fadeNoise = 1 - easeInOutCubic(clamp((p - 0.35) / 0.5, 0, 1));
     ctx.strokeStyle = `rgba(255,255,255,${0.28 * fadeNoise})`;
     ctx.lineWidth = 5;
@@ -519,7 +548,6 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
       ctx.restore();
     });
 
-    // Illuminated Direct Arrow Path
     const arrowX = lerp(-260, 260, ep);
     ctx.strokeStyle = PALETTE.accent;
     ctx.shadowColor = PALETTE.accent;
@@ -536,7 +564,6 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
     ctx.fill();
 
   } else if (archetype === 'pendulum_momentum') {
-    // 5-Ball Newton Cradle Physics
     const spacing = 68;
     const ropeLen = 210;
     const pivotY = -140;
@@ -564,7 +591,6 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
     }
 
   } else if (archetype === 'prism_focus') {
-    // Scattered chaotic rays converging through a triangular prism into 1 laser beam
     const converge = easeInOutCubic(p);
     for (let i = -3; i <= 3; i++) {
       const startY = i * 52 + Math.sin(t * 4 + i) * 14 * (1 - converge);
@@ -576,7 +602,6 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
       ctx.stroke();
     }
 
-    // Center Prism Triangle
     ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
     ctx.strokeStyle = PALETTE.accent;
     ctx.lineWidth = 5;
@@ -584,7 +609,6 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
     ctx.moveTo(0, -105); ctx.lineTo(95, 75); ctx.lineTo(-95, 75);
     ctx.closePath(); ctx.fill(); ctx.stroke();
 
-    // Focused Output Beam
     const beamEnd = lerp(55, 330, ep);
     ctx.strokeStyle = PALETTE.highlight;
     ctx.shadowColor = PALETTE.highlight;
@@ -593,7 +617,6 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
     ctx.beginPath(); ctx.moveTo(45, 0); ctx.lineTo(beamEnd, 0); ctx.stroke();
 
   } else if (archetype === 'orbit_gravity') {
-    // Central Core + Orbiting Nodes Aligning
     const pulse = 1 + Math.sin(t * 5) * 0.06;
     ctx.fillStyle = PALETTE.highlight;
     ctx.shadowColor = PALETTE.highlight;
@@ -617,30 +640,24 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
     });
 
   } else if (archetype === 'fulcrum_lever') {
-    // Isometric Fulcrum & Lever lifting heavy weight effortlessly
     const tilt = lerp(-0.34, 0.34, smoothP);
-    // Fulcrum Triangle
     ctx.fillStyle = PALETTE.accent;
     ctx.beginPath(); ctx.moveTo(0, 35); ctx.lineTo(42, 115); ctx.lineTo(-42, 115); ctx.closePath(); ctx.fill();
 
     ctx.save();
     ctx.translate(0, 35);
     ctx.rotate(tilt);
-    // Lever Plank
     ctx.fillStyle = '#E2E8F0';
     ctx.beginPath(); ctx.roundRect(-270, -10, 540, 20, 10); ctx.fill();
-    // Heavy Weight on Right
     ctx.fillStyle = 'rgba(255,255,255,0.22)';
     ctx.strokeStyle = '#FFFFFF';
     ctx.lineWidth = 4;
     ctx.beginPath(); ctx.roundRect(140, -110, 100, 100, 14); ctx.fill(); ctx.stroke();
-    // Small Precision Sphere on Left
     ctx.fillStyle = PALETTE.highlight;
     ctx.beginPath(); ctx.arc(-215, -36, 26, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
   } else if (archetype === 'wave_resonance') {
-    // Chaotic frequency smoothing into a clean harmonic wave
     const chaos = 1 - smoothP;
     ctx.strokeStyle = PALETTE.accent;
     ctx.shadowColor = PALETTE.accent;
@@ -657,7 +674,6 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
     ctx.stroke();
 
   } else {
-    // ascending_nodes (Default / Finale Constellation)
     const pts = [
       { x: -250, y: 130 },
       { x: -120, y: 40 },
@@ -694,7 +710,6 @@ function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
 window.renderAtTime = function(t) {
   ctx.clearRect(0, 0, W, H);
 
-  // Cari segmen aktif
   let seg = TIMELINE[TIMELINE.length - 1];
   for (let i = 0; i < TIMELINE.length; i++) {
     if (t >= TIMELINE[i].start && t <= TIMELINE[i].end) {
@@ -709,7 +724,7 @@ window.renderAtTime = function(t) {
 
   drawBackground(t, seg.index);
 
-  // 1. Top Segmented Reels Progress Bar (y = 85)
+  // 1. Top Segmented Reels Progress Bar
   const barTotalW = 920;
   const barGap = 10;
   const segW = (barTotalW - barGap * (seg.total - 1)) / seg.total;
@@ -727,7 +742,7 @@ window.renderAtTime = function(t) {
     }
   }
 
-  // 2. Stage Pill Badge (y = 205)
+  // 2. Stage Pill Badge
   ctx.save();
   ctx.font = '700 26px Inter, Arial, sans-serif';
   const tagText = (seg.tag || 'STAGE').toUpperCase();
@@ -742,7 +757,7 @@ window.renderAtTime = function(t) {
   ctx.fillText(tagText, W / 2, 206);
   ctx.restore();
 
-  // 3. Bold Kinetic Headline + Highlight Pill Box (y = 310..480)
+  // 3. Bold Kinetic Headline + Highlight Pill Box
   ctx.save();
   ctx.translate(W / 2, 340 + (1 - popIn) * 24);
   ctx.globalAlpha = clamp(p / 0.12, 0, 1);
@@ -776,7 +791,7 @@ window.renderAtTime = function(t) {
   });
   ctx.restore();
 
-  // 4. Center Glassmorphism Motion Graphic Stage Card (y = 530..1330)
+  // 4. Center Glassmorphism Motion Graphic Stage Card
   const cardX = 90, cardY = 530, cardW = 900, cardH = 800;
   ctx.save();
   ctx.fillStyle = 'rgba(13, 20, 38, 0.72)';
@@ -784,11 +799,9 @@ window.renderAtTime = function(t) {
   ctx.lineWidth = 2;
   ctx.beginPath(); ctx.roundRect(cardX, cardY, cardW, cardH, 36); ctx.fill(); ctx.stroke();
 
-  // Clip inside card so graphics stay razor-sharp
   ctx.beginPath(); ctx.roundRect(cardX, cardY, cardW, cardH, 36); ctx.clip();
   drawSceneVisual(seg.visual_archetype, p, t, cardX + cardW / 2, cardY + cardH / 2 + 10, cardW, cardH);
 
-  // HUD Telemetry Badge inside card top-left & top-right
   ctx.font = '600 22px Inter, monospace';
   ctx.fillStyle = 'rgba(255,255,255,0.55)';
   ctx.textAlign = 'left';
@@ -798,7 +811,7 @@ window.renderAtTime = function(t) {
   ctx.fillText((seg.metric_label || 'FOCUS: 100%').toUpperCase(), cardX + cardW - 36, cardY + 48);
   ctx.restore();
 
-  // 5. Synchronized Word-by-Word Kinetic Narration Subtitles (y = 1410..1580)
+  // 5. Synchronized Word-by-Word Kinetic Narration Subtitles
   ctx.save();
   const subFont = '600 38px Inter, Arial, sans-serif';
   const subLines = wrapLines(seg.text || '', 880, subFont);
@@ -826,7 +839,7 @@ window.renderAtTime = function(t) {
   });
   ctx.restore();
 
-  // 6. Watermark Footer (y = 1715)
+  // 6. Watermark Footer
   ctx.save();
   ctx.font = '700 26px Inter, Arial, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.45)';
@@ -866,7 +879,6 @@ WIDTH = 1080
 HEIGHT = 1920
 
 def main():
-    # Audio ambient synth pad lembut + suara narasi
     ffmpeg_cmd = [
         FFMPEG_BIN,
         "-y",
@@ -902,7 +914,6 @@ def main():
             page.goto(HTML_URI, wait_until="load")
             canvas = page.locator("#stage")
 
-            # Sanity check visual sebelum render penuh
             page.evaluate("window.renderAtTime", 1.0)
             sample = canvas.screenshot(type="jpeg", quality=85, animations="disabled")
             assert len(sample) > 15000, "Canvas render kosong!"
