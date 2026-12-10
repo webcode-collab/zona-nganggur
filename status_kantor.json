@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-10 12:53:50 WIB",
+  "last_updated": "2026-12-11 04:53:57 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[04:53:57 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[12:53:50 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[12:53:42 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[12:53:42 WIB] Kandidat #18 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
@@ -122,8 +123,7 @@
     "[12:53:23 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[12:53:22 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 46 mnt): '【短劇全集】🔥新任美女總裁竟是拋棄我的前女友！😱我在會議室睡覺被她當場抓包，沒想...'",
     "[12:53:22 WIB] Kandidat #3 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[12:53:20 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 33 mnt): '🔥师父假死去度假，他穿破道袍下山，一拳打懵鬼王：说好的功夫才勉强及格呢！《八岁上...'",
-    "[12:53:20 WIB] Kandidat #2 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
+    "[12:53:20 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 33 mnt): '🔥师父假死去度假，他穿破道袍下山，一拳打懵鬼王：说好的功夫才勉强及格呢！《八岁上...'"
   ],
   "crew": {
     "rara": {
@@ -158,8 +158,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -366,7 +366,7 @@
     "Pulang Usai 20 Ribu Tahun 1 | PART 1 | Camelia Putri — Kisah Penuh Air Mata | Sub Indo"
   ],
   "daily_quota": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "long_count": 0,
     "shorts_count": 0
   },
