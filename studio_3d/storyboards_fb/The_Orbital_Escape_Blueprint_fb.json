@@ -1,0 +1,69 @@
+{
+  "topic": "The Orbital Escape Blueprint",
+  "art_direction": "Editorial Explainer Vox / Ali Abdaal Style: Dark Slate textured grid (#0B1120), floating glassmorphism cards, animated hand-drawn style bezier arrows, highlighter sweeps, crisp data nodes",
+  "palette": {
+    "bg_dark": "#070B14",
+    "bg_mid": "#0F172A",
+    "accent": "#38BDF8",
+    "highlight": "#F59E0B"
+  },
+  "fb_caption": "Stuck in a loop of recurring problems? True mental clarity requires breaking old gravitational pulls by shifting your perspective and changing your core angle.\n\nDrop your favorite mental model in the comments below! #MotionPulse #MotionGraphics #ProblemSolving #MentalModels #VisualMetaphor #DesignThinking",
+  "segments": [
+    {
+      "text": "Every tough challenge pulls you inward like a heavy gravitational orbit.",
+      "headline": "GRAVITATIONAL PULL TRAPS",
+      "highlight_word": "TRAPS",
+      "tag": "01 // GRAVITY",
+      "motion_choreography": "Dark slate grid expands. Cyan concentric circles pulse inward, sucking glowing orange data nodes tightly into a dense central vortex point."
+    },
+    {
+      "text": "Linear thinking always crashes directly into walls of absolute frustration.",
+      "headline": "LINEAR THINKING CRASHES",
+      "highlight_word": "CRASHES",
+      "tag": "02 // FRICTION",
+      "motion_choreography": "A sharp white vector arrow shoots straight across screen, slamming hard against a solid glassmorphism block, shattering into glowing dust fragments."
+    },
+    {
+      "text": "Mental models act as master keys reshaping how reality gets structured.",
+      "headline": "UNLOCK MENTAL MODELS",
+      "highlight_word": "MODELS",
+      "tag": "03 // LENS",
+      "motion_choreography": "Glassmorphism card floats center. A curved amber highlighter sweep morphs the card into a multi-layered translucent prism refracting crisp neon light beams."
+    },
+    {
+      "text": "Zooming outward completely dissolves the invisible boundaries enclosing your immediate sight.",
+      "headline": "EXPAND YOUR VIEW",
+      "highlight_word": "VIEW",
+      "tag": "04 // SCALE",
+      "motion_choreography": "Camera scales back smoothly. Tiny isolated squares multiply into a vast, organized grid revealing a simple bypass route around the obstacle."
+    },
+    {
+      "text": "Applying strategic leverage turns monumental roadblocks into manageable sliding kinetic blocks.",
+      "headline": "HARNESS SMART LEVERAGE",
+      "highlight_word": "LEVERAGE",
+      "tag": "05 // PIVOT",
+      "motion_choreography": "A sleek fulcrum slides underneath a heavy slate bar. A gentle downward bezier swipe flips the heavy barrier effortlessly into clear air."
+    },
+    {
+      "text": "Removing friction invites smooth momentum to carry your brilliant ideas forward.",
+      "headline": "BUILD PURE MOMENTUM",
+      "highlight_word": "MOMENTUM",
+      "tag": "06 // FLOW",
+      "motion_choreography": "Jagged maze lines instantly smooth out into flowing wave curves, allowing a bright cyan beacon to glide smoothly from left to edge."
+    },
+    {
+      "text": "Complexity yields permanently to structured clarity when you reframe the puzzle.",
+      "headline": "CLARITY DEFEATS COMPLEXITY",
+      "highlight_word": "CLARITY",
+      "tag": "07 // ORDER",
+      "motion_choreography": "Scattered geometric fragments snap magnetically into place, forming a clean, glowing architectural wireframe blueprint against the dark slate textured background."
+    },
+    {
+      "text": "Master your mental architecture and watch every obstacle transform into runway.",
+      "headline": "TRANSFORM EVERY OBSTACLE",
+      "highlight_word": "OBSTACLE",
+      "tag": "08 // ASCENT",
+      "motion_choreography": "Blueprint morphs into a soaring vertical vector arrow piercing the upper frame border, leaving a glowing trail of golden data particles behind."
+    }
+  ]
+}

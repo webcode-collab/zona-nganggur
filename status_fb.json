@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Storyboard MG 'The Fractal Prism Blue...' siap!"
+      "bubble": "Storyboard MG 'The Orbital Escape Blu...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,24 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Fractal Prism Blueprint",
+      "title": "The Orbital Escape Blueprint",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 499723,
+      "engagement_score": 463487,
       "dub_type": "Autonomous Motion Graphic • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Fractal Prism Blueprint",
-    "fb_url": "https://www.facebook.com/reel/1166087526269126"
+    "fb_title": "The Orbital Escape Blueprint",
+    "fb_url": "https://www.facebook.com/reel/1785697579170546"
   },
   "logs": [
+    "[19:43:32 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Orbital Escape Blueprint (https://www.facebook.com/reel/1785697579170546)",
+    "[19:43:28 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[19:43:25 WIB] Maya membuka sesi unggah Graph API (Video ID: 1785697579170546)...",
+    "[19:43:24 WIB] BERHASIL! Tari merender Motion Graphic Reel 42.7s (8 scene) dengan vocal AI.",
+    "[19:42:00 WIB] Tari menulis kode Motion Graphic 'tari_fb_job_20261210_194130.py' (641 baris) & merender...",
+    "[19:41:30 WIB] Raka menyerahkan storyboard Motion Graphic 'The Orbital Escape Blueprint' (8 scene) ke Tari.",
+    "[19:41:27 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[06:44:32 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Fractal Prism Blueprint (https://www.facebook.com/reel/1166087526269126)",
     "[06:44:29 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[06:44:27 WIB] Maya membuka sesi unggah Graph API (Video ID: 1166087526269126)...",
@@ -77,21 +84,14 @@
     "[16:14:58 WIB] Raka menyerahkan konsep 'The Magnetic Polarity Blueprint' (8 scene) ke Tari.",
     "[16:14:55 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel #2/2 untuk Motion Pulse...",
     "[06:27:34 WIB] SUKSES TAYANG [Motion Pulse FB #1/2]: The Acoustic Tuning Circuit (https://www.facebook.com/reel/1302753208725906)",
-    "[06:27:30 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[06:27:27 WIB] Maya membuka sesi unggah Graph API (Video ID: 1302753208725906)...",
-    "[06:27:26 WIB] BERHASIL! Tari merender Reel 44.0s (8 scene) dengan vocal AI.",
-    "[06:26:54 WIB] Tari menulis kode 'tari_fb_job_20261209_062633.py' (391 baris) & merender...",
-    "[06:26:33 WIB] Raka menyerahkan konsep 'The Acoustic Tuning Circuit' (8 scene) ke Tari.",
-    "[06:26:25 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Facebook Reel #1/2 untuk Motion Pulse...",
-    "[16:36:56 WIB] SUKSES TAYANG [Motion Pulse FB #1/2]: The Sandglass Velocity Blueprint (https://www.facebook.com/reel/28592761663730822)",
-    "[16:36:52 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
+    "[06:27:30 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-10",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-10 06:44:33 WIB"
+  "last_updated": "2026-12-10 19:43:32 WIB"
 }
