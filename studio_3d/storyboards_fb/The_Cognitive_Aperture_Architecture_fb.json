@@ -1,0 +1,78 @@
+{
+  "topic": "The Cognitive Aperture Architecture",
+  "art_direction": "Editorial Explainer Vox / Ali Abdaal Style",
+  "fb_caption": "High performers often fall into the trap of overthinking, allowing internal noise to hijack their focus and momentum. By visualising your mind through structured mental models, you can systematically filter distractions and channel chaotic thoughts into pinpoint laser focus.\n\nMastering your attention requires clear friction-reducing frameworks designed to build compound momentum every single day. What is the single biggest mental barrier holding back your deep focus right now?\n\n#MotionPulse #MentalModels #Psychology #Focus #Productivity #Mindset",
+  "segments": [
+    {
+      "text": "Unfocused mental energy constantly collides with resistance, stalling your daily forward progress.",
+      "headline": "OVERCOME COGNITIVE RESISTANCE NOW",
+      "highlight_word": "RESISTANCE",
+      "tag": "01 // INERTIA",
+      "visual_archetype": "friction_barrier",
+      "metric_label": "FRICTION: 87%"
+    },
+    {
+      "text": "Mental clutter creates endless internal labyrinths that trap high achievers in decision paralysis.",
+      "headline": "DISSOLVE THE INTERNAL LABYRINTH",
+      "highlight_word": "LABYRINTH",
+      "tag": "02 // OVERWHELM",
+      "visual_archetype": "maze_clarity",
+      "metric_label": "CLUTTER: HIGH"
+    },
+    {
+      "text": "Directing scattered thoughts through deliberate structure concentrates chaotic energy into pure clarity.",
+      "headline": "CONCENTRATE YOUR SCATTERED RAYS",
+      "highlight_word": "CONCENTRATE",
+      "tag": "03 // ATTENTION",
+      "visual_archetype": "prism_focus",
+      "metric_label": "FOCUS: 94%"
+    },
+    {
+      "text": "Aligning stray distractions around your core purpose stabilizes attention like gravitational harmony.",
+      "headline": "ALIGN YOUR MENTAL ORBITS",
+      "highlight_word": "ORBITS",
+      "tag": "04 // ALIGNMENT",
+      "visual_archetype": "orbit_gravity",
+      "metric_label": "DRIFT: 0.2%"
+    },
+    {
+      "text": "Small high-leverage mental habits can effortlessly lift overwhelming workloads with surgical precision.",
+      "headline": "APPLY HIGH IMPACT LEVERAGE",
+      "highlight_word": "LEVERAGE",
+      "tag": "05 // LEVERAGE",
+      "visual_archetype": "fulcrum_lever",
+      "metric_label": "FORCE: 10X"
+    },
+    {
+      "text": "Syncing chaotic cognitive frequencies creates smooth mental flow for consistent peak output.",
+      "headline": "SYNC YOUR INTERNAL FREQUENCY",
+      "highlight_word": "FREQUENCY",
+      "tag": "06 // HARMONY",
+      "visual_archetype": "wave_resonance",
+      "metric_label": "FLOW: OPTIMAL"
+    },
+    {
+      "text": "Targeted daily momentum transfers micro wins into unstoppable long-term execution compound interest.",
+      "headline": "TRANSFER UNSTOPPABLE MOMENTUM DAILY",
+      "highlight_word": "MOMENTUM",
+      "tag": "07 // VELOCITY",
+      "visual_archetype": "pendulum_momentum",
+      "metric_label": "VELOCITY: 100%"
+    },
+    {
+      "text": "Connecting geometric milestones reveals the clear upward path to sustained personal mastery.",
+      "headline": "UNLOCK SUSTAINED PERSONAL MASTERY",
+      "highlight_word": "MASTERY",
+      "tag": "08 // MASTERY",
+      "visual_archetype": "ascending_nodes",
+      "metric_label": "MASTERY: 100%"
+    }
+  ],
+  "palette": {
+    "bg_dark": "#0A0F1D",
+    "bg_mid": "#131D36",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "grid_alpha": 0.12
+  }
+}
