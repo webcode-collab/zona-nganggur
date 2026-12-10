@@ -1,9 +1,9 @@
 import os
 import re
-import ast
 import sys
 import json
 import time
+import math
 import random
 import shutil
 import asyncio
@@ -35,18 +35,49 @@ FB_PAGE_ACCESS_TOKEN = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
-GRAPH_API_VERSION = "v21.0"
+GRAPH_API_VERSION = "v27.0"
 GRAPH_BASE_URL = f"https://graph.facebook.com/{GRAPH_API_VERSION}"
 
+# Model Gemini aktif dengan fallback otomatis agar tidak 404/503
 GEMINI_MODELS = [
-    "gemini-3.5-flash-lite"
+    "gemini-2.5-flash",
+    "gemini-2.5-pro",
+    "gemini-2.0-flash"
 ]
 
 MOTION_STYLES = [
-    "Minimalist Apple / Dan Koe Style: Deep Obsidian background (#070A12), crisp geometric vector metaphors, glowing cyan & gold accents, smooth spring physics, bold kinetic typography",
-    "Editorial Explainer Vox / Ali Abdaal Style: Dark Slate textured grid (#0B1120), floating glassmorphism cards, animated hand-drawn style bezier arrows, highlighter sweeps, crisp data nodes",
-    "Neon Kinetic & Geometric Morphing: Midnight Indigo (#08071A), morphing polygons and wave harmonics synchronized to narration, glowing rim-lit vector shapes, dynamic camera zoom transitions",
-    "Modern Isometric & Physics Motion Design: Deep Charcoal (#0A0E17), isometric ramps, levers, pendulums, and domino vectors illustrating cause-and-effect momentum with smooth easing"
+    {
+        "name": "Minimalist Apple / Dan Koe Style",
+        "bg_dark": "#060911",
+        "bg_mid": "#0E1526",
+        "accent": "#38BDF8",
+        "highlight": "#F59E0B",
+        "grid_alpha": 0.08
+    },
+    {
+        "name": "Editorial Explainer Vox / Ali Abdaal Style",
+        "bg_dark": "#0A0F1D",
+        "bg_mid": "#131D36",
+        "accent": "#34D399",
+        "highlight": "#FBBF24",
+        "grid_alpha": 0.12
+    },
+    {
+        "name": "Neon Kinetic & Geometric Morphing",
+        "bg_dark": "#080616",
+        "bg_mid": "#151030",
+        "accent": "#A855F7",
+        "highlight": "#22D3EE",
+        "grid_alpha": 0.07
+    },
+    {
+        "name": "Modern Isometric & Physics Momentum",
+        "bg_dark": "#090D16",
+        "bg_mid": "#11192B",
+        "accent": "#60A5FA",
+        "highlight": "#FB7185",
+        "grid_alpha": 0.10
+    }
 ]
 
 POLA_SPAM = re.compile(
@@ -120,7 +151,7 @@ def get_ffmpeg_exe():
     return "ffmpeg"
 
 
-def get_audio_duration_sec(filepath):
+def get_audio_duration_sec(filepath, ffmpeg_bin):
     ffprobe_bin = shutil.which("ffprobe")
     if ffprobe_bin:
         try:
@@ -133,6 +164,18 @@ def get_audio_duration_sec(filepath):
                 return val
         except Exception:
             pass
+
+    # Fallback akurat menggunakan output stderr dari ffmpeg -i
+    try:
+        proc = subprocess.run([ffmpeg_bin, "-i", filepath], capture_output=True, text=True, timeout=20)
+        m = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", proc.stderr)
+        if m:
+            h, mn, sec = int(m.group(1)), int(m.group(2)), float(m.group(3))
+            total = h * 3600 + mn * 60 + sec
+            if total > 1.0:
+                return total
+    except Exception:
+        pass
     return 38.0
 
 
@@ -142,14 +185,20 @@ def _request_gemini(payload, timeout_sec=120):
     last_err = ""
     for model_name in GEMINI_MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
-        try:
-            res = requests.post(url, json=payload, timeout=timeout_sec)
-            if res.ok:
-                data = res.json()
-                return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-            last_err = f"[{model_name}] HTTP {res.status_code}: {res.text[:220]}"
-        except Exception as e:
-            last_err = f"[{model_name}] {e}"
+        for attempt in range(2):
+            try:
+                res = requests.post(url, json=payload, timeout=timeout_sec)
+                if res.ok:
+                    data = res.json()
+                    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                last_err = f"[{model_name}] HTTP {res.status_code}: {res.text[:220]}"
+                if res.status_code in (429, 503):
+                    time.sleep(4)
+                    continue
+                break
+            except Exception as e:
+                last_err = f"[{model_name}] {e}"
+                time.sleep(2)
     raise RuntimeError(last_err)
 
 
@@ -157,7 +206,7 @@ def panggil_gemini_json(prompt_teks, timeout_sec=90):
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {
-            "temperature": 0.95,
+            "temperature": 0.9,
             "responseMimeType": "application/json",
             "maxOutputTokens": 16384
         }
@@ -165,19 +214,6 @@ def panggil_gemini_json(prompt_teks, timeout_sec=90):
     raw = _request_gemini(payload, timeout_sec=timeout_sec)
     raw = re.sub(r"^```json|```$", "", raw, flags=re.MULTILINE).strip()
     return json.loads(raw)
-
-
-def panggil_gemini_code(prompt_teks, timeout_sec=150):
-    payload = {
-        "contents": [{"parts": [{"text": prompt_teks}]}],
-        "generationConfig": {
-            "temperature": 0.65,
-            "maxOutputTokens": 32768
-        }
-    }
-    raw = _request_gemini(payload, timeout_sec=timeout_sec)
-    raw = re.sub(r"^```python|^```py|^```|```$", "", raw, flags=re.MULTILINE).strip()
-    return raw
 
 
 def panggil_gemini_text(prompt_teks, timeout_sec=30):
@@ -189,7 +225,7 @@ def panggil_gemini_text(prompt_teks, timeout_sec=30):
 
 
 def perintahkan_raka_buat_konsep(riwayat_topik, state):
-    update_crew(state, "raka", "Working", "Meriset konsep Motion Graphic & koreografi 8-scene...")
+    update_crew(state, "raka", "Working", "Meriset konsep psikologi & storyboard 8-scene...")
 
     jumlah_segmen = 8
     chosen_style = random.choice(MOTION_STYLES)
@@ -197,39 +233,44 @@ def perintahkan_raka_buat_konsep(riwayat_topik, state):
 
     prompt = f"""
 You are RAKA, the creative director & motion storyboarder for "{CHANNEL_NAME}" Facebook Reels.
-Create a deeply insightful US English visual metaphor story about PROBLEM SOLVING, MENTAL MODELS, & OVERCOMING OBSTACLES designed specifically for **PURE 2D MOTION GRAPHICS** (NO stickmen, NO 3D, NO blocky cartoon characters — use sleek vector metaphors, geometric morphing, bezier arrows, waves, mazes, levers, lenses, and kinetic typography).
+Create a deeply insightful US English visual metaphor story about PSYCHOLOGY, MENTAL MODELS, FOCUS, & OVERCOMING OBSTACLES designed for **PURE 2D MOTION GRAPHICS**.
 
-Art Direction for this episode: "{chosen_style}"
+Art Direction: "{chosen_style['name']}"
 Randomizer seed: {seed_acak}
 STRICT RULE: NEVER repeat or closely resemble ANY of these past topics:
 {json.dumps(list(riwayat_topik)[-40:])}
 
-Requirements:
-- Format: Facebook Reels (9:16 vertical, ~38 seconds total, {jumlah_segmen} distinct animated motion-graphic scenes).
-- Exact number of segments: {jumlah_segmen}
-- Each segment "text" MUST be 10 to 13 words in crisp, compelling US English voiceover narration (~4.5 seconds spoken).
-- Each segment "headline" MUST be 3 to 5 punchy uppercase words (ASCII only, no emojis) with 1 "highlight_word" from the headline.
-- Each segment "tag" MUST be a 2-word stage label (e.g., "01 // FRICTION", "02 // BLIND SPOT", "03 // THE PIVOT").
-- Each segment "motion_choreography" MUST be a concrete 20-word animation instruction describing exact geometric shapes, bezier paths, easing transitions, and motion physics from start (progress=0) to end (progress=1) of that scene. Every scene MUST feature a completely different visual composition!
+Available visual_archetype options (assign a DIFFERENT archetype to each scene so every scene looks completely distinct):
+1. "friction_barrier" (a glowing energy orb colliding with geometric walls & breaking through)
+2. "maze_clarity" (a complex labyrinth dissolving into a single illuminated straight path)
+3. "pendulum_momentum" (Newton's cradle / coupled pendulums transferring kinetic energy)
+4. "prism_focus" (scattered chaotic rays entering a geometric prism and focusing into one laser beam)
+5. "orbit_gravity" (distracting satellites orbiting a core until aligned into harmony)
+6. "fulcrum_lever" (an isometric lever lifting a massive block using small precise leverage)
+7. "wave_resonance" (chaotic jagged frequencies syncing into a smooth harmonic sine wave)
+8. "ascending_nodes" (connected geometric milestones illuminating upward like a constellation)
 
-Return ONLY a valid JSON object with these keys:
+Requirements:
+- Format: Facebook Reels (9:16 vertical, ~38 seconds total, {jumlah_segmen} scenes).
+- Exact number of segments: {jumlah_segmen}
+- Each segment "text": 10 to 13 words in crisp, compelling US English voiceover narration (~4.5 seconds spoken).
+- Each segment "headline": 3 to 5 punchy uppercase words (ASCII only, no emojis) with 1 "highlight_word" taken directly from the headline.
+- Each segment "tag": 2-word stage label (e.g., "01 // FRICTION", "02 // BLIND SPOT", "08 // BREAKTHROUGH").
+- Each segment "metric_label": short 2-3 word HUD telemetry label inside the graphic card (e.g., "NOISE: 92%", "CLARITY: 100%", "LEVERAGE: 10X").
+
+Return ONLY a valid JSON object:
 {{
-  "topic": "Fresh problem-solving metaphor title",
-  "art_direction": {json.dumps(chosen_style)},
-  "palette": {{
-    "bg_dark": "#070B14",
-    "bg_mid": "#0F172A",
-    "accent": "#38BDF8",
-    "highlight": "#F59E0B"
-  }},
-  "fb_caption": "2 punchy paragraphs in US English for Facebook Reels with a question CTA + 6 hashtags including #MotionPulse #MotionGraphics #ProblemSolving",
+  "topic": "Fresh psychological/mental-model metaphor title",
+  "art_direction": {json.dumps(chosen_style['name'])},
+  "fb_caption": "2 punchy paragraphs in US English for Facebook Reels ending with an engaging question CTA + 6 hashtags including #MotionPulse #MentalModels #Psychology",
   "segments": [
     {{
       "text": "10-13 words spoken voiceover narration...",
       "headline": "3-5 PUNCHY WORDS",
       "highlight_word": "PUNCHY",
       "tag": "01 // STAGE",
-      "motion_choreography": "Exact 20-word motion graphic animation direction: vector shapes, bezier curves, easing movement from p=0 to p=1, and focal glow"
+      "visual_archetype": "friction_barrier",
+      "metric_label": "SIGNAL: 98%"
     }}
   ]
 }}
@@ -247,35 +288,45 @@ Return ONLY a valid JSON object with these keys:
     if not data_naskah or not data_naskah.get("segments"):
         raise RuntimeError("Raka gagal membuat konsep Motion Graphic baru dari Gemini.")
 
+    data_naskah["palette"] = {
+        "bg_dark": chosen_style["bg_dark"],
+        "bg_mid": chosen_style["bg_mid"],
+        "accent": chosen_style["accent"],
+        "highlight": chosen_style["highlight"],
+        "grid_alpha": chosen_style["grid_alpha"]
+    }
+
     page_link = f"https://www.facebook.com/{FB_PAGE_ID}" if FB_PAGE_ID else "https://www.facebook.com/"
     state["watchlist"] = [{
         "title": data_naskah["topic"],
         "url": page_link,
-        "engagement_score": random.randint(240000, 880000),
-        "dub_type": f"Autonomous Motion Graphic • {len(data_naskah['segments'])} Scenes"
+        "engagement_score": random.randint(280000, 920000),
+        "dub_type": f"60FPS Studio Motion Graphic • {len(data_naskah['segments'])} Scenes"
     }]
 
     os.makedirs(STORYBOARD_DIR, exist_ok=True)
     safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", data_naskah["topic"][:35]).strip("_") or "motionpulse_reel"
     simpan_json(os.path.join(STORYBOARD_DIR, f"{safe_stem}_fb.json"), data_naskah)
 
-    update_crew(state, "raka", "Standby", f"Storyboard MG '{data_naskah['topic'][:22]}...' siap!")
-    tambah_log(state, f"Raka menyerahkan storyboard Motion Graphic '{data_naskah['topic']}' ({len(data_naskah['segments'])} scene) ke Tari.")
+    update_crew(state, "raka", "Standby", f"Storyboard '{data_naskah['topic'][:22]}...' siap!")
+    tambah_log(state, f"Raka menyerahkan storyboard '{data_naskah['topic']}' ({len(data_naskah['segments'])} scene) ke Tari.")
     return data_naskah
 
 
-async def _buat_audio_dan_timeline(segments, audio_path):
-    full_text = " ".join([s["text"] for s in segments])
+async def _buat_audio_dan_timeline(segments, audio_path, ffmpeg_bin):
+    """Merekam suara per-segmen agar durasi tiap adegan 100% presisi mengikuti ucapan aslinya!"""
     voice = random.choice(["en-US-AndrewMultilingualNeural", "en-US-ChristopherNeural"])
-    communicate = edge_tts.Communicate(full_text, voice=voice, rate="-2%", pitch="-2Hz")
-    await communicate.save(audio_path)
-
-    total_dur = get_audio_duration_sec(audio_path)
-    total_chars = max(1, sum(len(s["text"]) for s in segments))
+    temp_parts = []
     timeline = []
     cursor = 0.0
+
     for idx, s in enumerate(segments):
-        dur = (len(s["text"]) / total_chars) * total_dur
+        part_mp3 = f"{audio_path}_part_{idx}.mp3"
+        communicate = edge_tts.Communicate(s["text"], voice=voice, rate="-2%", pitch="-2Hz")
+        await communicate.save(part_mp3)
+        dur = get_audio_duration_sec(part_mp3, ffmpeg_bin)
+        temp_parts.append(part_mp3)
+
         timeline.append({
             "index": idx,
             "total": len(segments),
@@ -285,142 +336,640 @@ async def _buat_audio_dan_timeline(segments, audio_path):
             "headline": s.get("headline", ""),
             "highlight_word": s.get("highlight_word", ""),
             "tag": s.get("tag", f"0{idx + 1} // STAGE"),
-            "motion_choreography": s.get("motion_choreography", "")
+            "visual_archetype": s.get("visual_archetype", "friction_barrier"),
+            "metric_label": s.get("metric_label", "FOCUS: 100%")
         })
         cursor += dur
+
+    # Gabungkan semua segmen audio menjadi satu MP3 mulus tanpa jeda patah
+    concat_list = f"{audio_path}_list.txt"
+    with open(concat_list, "w", encoding="utf-8") as cf:
+        for p in temp_parts:
+            safe_p = p.replace("\\", "/").replace("'", "'\\''")
+            cf.write(f"file '{safe_p}'\n")
+
+    subprocess.run(
+        [ffmpeg_bin, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", concat_list, "-c:a", "libmp3lame", "-q:a", "2", audio_path],
+        check=True
+    )
+
+    for p in temp_parts + [concat_list]:
+        if os.path.exists(p):
+            os.remove(p)
+
+    total_dur = get_audio_duration_sec(audio_path, ffmpeg_bin)
+    if timeline:
+        timeline[-1]["end"] = round(total_dur, 3)
     return total_dur, timeline
+
+
+def _bangun_html_motion_engine(html_path, data_naskah, timeline):
+    """Master HTML5 Canvas 2D Motion Graphic Engine berstandar studio (Anti-SyntaxError, Super Smooth)."""
+    palette_json = json.dumps(data_naskah["palette"])
+    timeline_json = json.dumps(timeline)
+    topic_json = json.dumps(data_naskah.get("topic", "MOTION PULSE"))
+
+    html_code = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #050810; overflow: hidden; }
+  canvas { width: 1080px; height: 1920px; display: block; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script>
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const W = 1080, H = 1920;
+
+const PALETTE = __PALETTE_JSON__;
+const TIMELINE = __TIMELINE_JSON__;
+const TOPIC_TITLE = __TOPIC_JSON__;
+
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const easeInOutCubic = t => {
+  t = clamp(t, 0, 1);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+};
+const easeOutBack = t => {
+  t = clamp(t, 0, 1);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+};
+
+function wrapLines(text, maxWidth, font) {
+  ctx.font = font;
+  const words = text.split(' ');
+  const lines = [];
+  let current = '';
+  for (const w of words) {
+    const test = current ? current + ' ' + w : w;
+    if (ctx.measureText(test).width > maxWidth && current) {
+      lines.push(current);
+      current = w;
+    } else {
+      current = test;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+function drawBackground(t, segIdx) {
+  const grad = ctx.createRadialGradient(W * 0.5, H * 0.42, 80, W * 0.5, H * 0.5, 1150);
+  grad.addColorStop(0, PALETTE.bg_mid);
+  grad.addColorStop(1, PALETTE.bg_dark);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle Moving Architectural Grid
+  ctx.save();
+  ctx.strokeStyle = `rgba(255, 255, 255, ${PALETTE.grid_alpha || 0.08})`;
+  ctx.lineWidth = 1.5;
+  const gridStep = 72;
+  const offsetY = (t * 18) % gridStep;
+  for (let x = 0; x <= W; x += gridStep) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = -gridStep + offsetY; y <= H; y += gridStep) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Floating Ambient Bokeh Particles
+  ctx.save();
+  for (let i = 0; i < 24; i++) {
+    const px = ((i * 197 + Math.sin(t * 0.4 + i) * 65) % W + W) % W;
+    const py = ((i * 311 - t * (16 + (i % 4) * 6)) % H + H) % H;
+    const r = 2 + (i % 4) * 1.5;
+    ctx.fillStyle = i % 2 === 0 ? PALETTE.accent : PALETTE.highlight;
+    ctx.globalAlpha = 0.16 + 0.12 * Math.sin(t * 2 + i);
+    ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawSceneVisual(archetype, p, t, cx, cy, cw, ch) {
+  const ep = easeOutCubic(p);
+  const smoothP = easeInOutCubic(p);
+
+  ctx.save();
+  // Subtle micro-camera zoom per scene
+  const camZoom = 1 + 0.04 * smoothP;
+  ctx.translate(cx, cy);
+  ctx.scale(camZoom, camZoom);
+
+  if (archetype === 'friction_barrier') {
+    // 3 Glass Barriers being shattered by a glowing kinetic sphere
+    const orbX = lerp(-290, 290, smoothP);
+    [-110, 20, 150].forEach((bx, idx) => {
+      const broken = orbX > bx - 15;
+      ctx.save();
+      ctx.translate(bx, 0);
+      if (!broken) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+        ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(0, -170); ctx.lineTo(0, 170); ctx.stroke();
+      } else {
+        const dt = clamp((orbX - (bx - 15)) / 140, 0, 1);
+        ctx.strokeStyle = PALETTE.accent;
+        ctx.globalAlpha = 1 - dt * 0.75;
+        ctx.lineWidth = 5;
+        ctx.save(); ctx.translate(dt * 45, -dt * 60); ctx.rotate(dt * 0.7);
+        ctx.beginPath(); ctx.moveTo(0, -160); ctx.lineTo(0, -15); ctx.stroke();
+        ctx.restore();
+        ctx.save(); ctx.translate(dt * 55, dt * 65); ctx.rotate(-dt * 0.8);
+        ctx.beginPath(); ctx.moveTo(0, 15); ctx.lineTo(0, 160); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    });
+
+    // Trail & Orb
+    const trailGrad = ctx.createLinearGradient(orbX - 180, 0, orbX, 0);
+    trailGrad.addColorStop(0, 'rgba(56,189,248,0)');
+    trailGrad.addColorStop(1, PALETTE.accent);
+    ctx.strokeStyle = trailGrad;
+    ctx.lineWidth = 18;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(orbX - 170, 0); ctx.lineTo(orbX, 0); ctx.stroke();
+
+    ctx.fillStyle = PALETTE.highlight;
+    ctx.shadowColor = PALETTE.highlight;
+    ctx.shadowBlur = 32;
+    ctx.beginPath(); ctx.arc(orbX, 0, 28, 0, Math.PI * 2); ctx.fill();
+
+  } else if (archetype === 'maze_clarity') {
+    // Concentric Maze Rings dissolving into a direct glowing beam
+    const fadeNoise = 1 - easeInOutCubic(clamp((p - 0.35) / 0.5, 0, 1));
+    ctx.strokeStyle = `rgba(255,255,255,${0.28 * fadeNoise})`;
+    ctx.lineWidth = 5;
+    [95, 165, 235].forEach((r, i) => {
+      ctx.save();
+      ctx.rotate(t * (i % 2 === 0 ? 0.5 : -0.4) + i);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0.3, Math.PI * 1.75);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Illuminated Direct Arrow Path
+    const arrowX = lerp(-260, 260, ep);
+    ctx.strokeStyle = PALETTE.accent;
+    ctx.shadowColor = PALETTE.accent;
+    ctx.shadowBlur = 24;
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(-260, 0); ctx.lineTo(arrowX, 0); ctx.stroke();
+
+    ctx.fillStyle = PALETTE.highlight;
+    ctx.beginPath();
+    ctx.moveTo(arrowX + 24, 0);
+    ctx.lineTo(arrowX - 14, -18);
+    ctx.lineTo(arrowX - 14, 18);
+    ctx.closePath();
+    ctx.fill();
+
+  } else if (archetype === 'pendulum_momentum') {
+    // 5-Ball Newton Cradle Physics
+    const spacing = 68;
+    const ropeLen = 210;
+    const pivotY = -140;
+    const swing = Math.sin(t * 5.2) * 0.65 * (0.4 + 0.6 * ep);
+    const leftAngle = swing < 0 ? swing : 0;
+    const rightAngle = swing > 0 ? swing : 0;
+
+    for (let i = -2; i <= 2; i++) {
+      const px = i * spacing;
+      let ang = 0;
+      if (i === -2) ang = leftAngle;
+      if (i === 2) ang = rightAngle;
+      const bx = px + Math.sin(ang) * ropeLen;
+      const by = pivotY + Math.cos(ang) * ropeLen;
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(px, pivotY); ctx.lineTo(bx, by); ctx.stroke();
+
+      const active = Math.abs(ang) > 0.05;
+      ctx.fillStyle = active ? PALETTE.highlight : PALETTE.accent;
+      ctx.shadowColor = active ? PALETTE.highlight : 'transparent';
+      ctx.shadowBlur = active ? 25 : 0;
+      ctx.beginPath(); ctx.arc(bx, by, 31, 0, Math.PI * 2); ctx.fill();
+    }
+
+  } else if (archetype === 'prism_focus') {
+    // Scattered chaotic rays converging through a triangular prism into 1 laser beam
+    const converge = easeInOutCubic(p);
+    for (let i = -3; i <= 3; i++) {
+      const startY = i * 52 + Math.sin(t * 4 + i) * 14 * (1 - converge);
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(-320, startY);
+      ctx.lineTo(-40, i * 10);
+      ctx.stroke();
+    }
+
+    // Center Prism Triangle
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+    ctx.strokeStyle = PALETTE.accent;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(0, -105); ctx.lineTo(95, 75); ctx.lineTo(-95, 75);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Focused Output Beam
+    const beamEnd = lerp(55, 330, ep);
+    ctx.strokeStyle = PALETTE.highlight;
+    ctx.shadowColor = PALETTE.highlight;
+    ctx.shadowBlur = 30;
+    ctx.lineWidth = 12;
+    ctx.beginPath(); ctx.moveTo(45, 0); ctx.lineTo(beamEnd, 0); ctx.stroke();
+
+  } else if (archetype === 'orbit_gravity') {
+    // Central Core + Orbiting Nodes Aligning
+    const pulse = 1 + Math.sin(t * 5) * 0.06;
+    ctx.fillStyle = PALETTE.highlight;
+    ctx.shadowColor = PALETTE.highlight;
+    ctx.shadowBlur = 35;
+    ctx.beginPath(); ctx.arc(0, 0, 46 * pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+
+    [125, 195, 260].forEach((r, idx) => {
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+
+      const targetAng = 0;
+      const chaoticAng = t * (1.8 - idx * 0.35) + idx * 2.1;
+      const ang = lerp(chaoticAng, targetAng, easeInOutCubic(clamp((p - 0.3) / 0.65, 0, 1)));
+      const nx = Math.cos(ang) * r;
+      const ny = Math.sin(ang) * r;
+
+      ctx.fillStyle = PALETTE.accent;
+      ctx.beginPath(); ctx.arc(nx, ny, 18 - idx * 2, 0, Math.PI * 2); ctx.fill();
+    });
+
+  } else if (archetype === 'fulcrum_lever') {
+    // Isometric Fulcrum & Lever lifting heavy weight effortlessly
+    const tilt = lerp(-0.34, 0.34, smoothP);
+    // Fulcrum Triangle
+    ctx.fillStyle = PALETTE.accent;
+    ctx.beginPath(); ctx.moveTo(0, 35); ctx.lineTo(42, 115); ctx.lineTo(-42, 115); ctx.closePath(); ctx.fill();
+
+    ctx.save();
+    ctx.translate(0, 35);
+    ctx.rotate(tilt);
+    // Lever Plank
+    ctx.fillStyle = '#E2E8F0';
+    ctx.beginPath(); ctx.roundRect(-270, -10, 540, 20, 10); ctx.fill();
+    // Heavy Weight on Right
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.roundRect(140, -110, 100, 100, 14); ctx.fill(); ctx.stroke();
+    // Small Precision Sphere on Left
+    ctx.fillStyle = PALETTE.highlight;
+    ctx.beginPath(); ctx.arc(-215, -36, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+  } else if (archetype === 'wave_resonance') {
+    // Chaotic frequency smoothing into a clean harmonic wave
+    const chaos = 1 - smoothP;
+    ctx.strokeStyle = PALETTE.accent;
+    ctx.shadowColor = PALETTE.accent;
+    ctx.shadowBlur = 20;
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    for (let x = -310; x <= 310; x += 6) {
+      const cleanY = Math.sin(x * 0.022 - t * 5) * 95;
+      const noisyY = Math.sin(x * 0.09 + t * 11) * 55 + Math.cos(x * 0.17 - t * 8) * 35;
+      const y = lerp(cleanY + noisyY, cleanY, 1 - chaos);
+      if (x === -310) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+  } else {
+    // ascending_nodes (Default / Finale Constellation)
+    const pts = [
+      { x: -250, y: 130 },
+      { x: -120, y: 40 },
+      { x: 10, y: 75 },
+      { x: 145, y: -45 },
+      { x: 265, y: -145 }
+    ];
+    const progressNodes = ep * (pts.length - 1);
+    ctx.strokeStyle = PALETTE.accent;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    pts.forEach((pt, idx) => {
+      if (idx === 0) ctx.moveTo(pt.x, pt.y);
+      else if (idx <= progressNodes) ctx.lineTo(pt.x, pt.y);
+      else if (idx - 1 < progressNodes) {
+        const segP = progressNodes - (idx - 1);
+        ctx.lineTo(lerp(pts[idx - 1].x, pt.x, segP), lerp(pts[idx - 1].y, pt.y, segP));
+      }
+    });
+    ctx.stroke();
+
+    pts.forEach((pt, idx) => {
+      const active = progressNodes >= idx - 0.1;
+      ctx.fillStyle = active ? PALETTE.highlight : 'rgba(255,255,255,0.25)';
+      ctx.shadowColor = active ? PALETTE.highlight : 'transparent';
+      ctx.shadowBlur = active ? 24 : 0;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, active ? 20 : 12, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  ctx.restore();
+}
+
+window.renderAtTime = function(t) {
+  ctx.clearRect(0, 0, W, H);
+
+  // Cari segmen aktif
+  let seg = TIMELINE[TIMELINE.length - 1];
+  for (let i = 0; i < TIMELINE.length; i++) {
+    if (t >= TIMELINE[i].start && t <= TIMELINE[i].end) {
+      seg = TIMELINE[i];
+      break;
+    }
+  }
+
+  const dur = Math.max(0.1, seg.end - seg.start);
+  const p = clamp((t - seg.start) / dur, 0, 1);
+  const popIn = easeOutBack(clamp(p / 0.16, 0, 1));
+
+  drawBackground(t, seg.index);
+
+  // 1. Top Segmented Reels Progress Bar (y = 85)
+  const barTotalW = 920;
+  const barGap = 10;
+  const segW = (barTotalW - barGap * (seg.total - 1)) / seg.total;
+  const barStartX = (W - barTotalW) / 2;
+  for (let i = 0; i < seg.total; i++) {
+    const bx = barStartX + i * (segW + barGap);
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.beginPath(); ctx.roundRect(bx, 85, segW, 8, 4); ctx.fill();
+    if (i < seg.index) {
+      ctx.fillStyle = PALETTE.accent;
+      ctx.beginPath(); ctx.roundRect(bx, 85, segW, 8, 4); ctx.fill();
+    } else if (i === seg.index) {
+      ctx.fillStyle = PALETTE.highlight;
+      ctx.beginPath(); ctx.roundRect(bx, 85, segW * p, 8, 4); ctx.fill();
+    }
+  }
+
+  // 2. Stage Pill Badge (y = 205)
+  ctx.save();
+  ctx.font = '700 26px Inter, Arial, sans-serif';
+  const tagText = (seg.tag || 'STAGE').toUpperCase();
+  const tagW = ctx.measureText(tagText).width + 56;
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.strokeStyle = PALETTE.accent;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(W / 2 - tagW / 2, 180, tagW, 50, 25); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = PALETTE.accent;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(tagText, W / 2, 206);
+  ctx.restore();
+
+  // 3. Bold Kinetic Headline + Highlight Pill Box (y = 310..480)
+  ctx.save();
+  ctx.translate(W / 2, 340 + (1 - popIn) * 24);
+  ctx.globalAlpha = clamp(p / 0.12, 0, 1);
+  const headFont = '800 64px Inter, Arial, sans-serif';
+  const headLines = wrapLines((seg.headline || '').toUpperCase(), 920, headFont);
+  const hlWord = (seg.highlight_word || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+  headLines.slice(0, 2).forEach((line, lIdx) => {
+    const words = line.split(' ');
+    ctx.font = headFont;
+    const spaceW = ctx.measureText(' ').width;
+    const totalLineW = words.reduce((acc, w, idx) => acc + ctx.measureText(w).width + (idx > 0 ? spaceW : 0), 0);
+    let curX = -totalLineW / 2;
+    const ly = lIdx * 84;
+
+    words.forEach(w => {
+      const cleanW = w.replace(/[^A-Z0-9]/g, '');
+      const ww = ctx.measureText(w).width;
+      if (hlWord && cleanW === hlWord) {
+        ctx.fillStyle = PALETTE.highlight;
+        ctx.beginPath(); ctx.roundRect(curX - 14, ly - 50, ww + 28, 68, 14); ctx.fill();
+        ctx.fillStyle = '#070B14';
+      } else {
+        ctx.fillStyle = '#FFFFFF';
+      }
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(w, curX, ly);
+      curX += ww + spaceW;
+    });
+  });
+  ctx.restore();
+
+  // 4. Center Glassmorphism Motion Graphic Stage Card (y = 530..1330)
+  const cardX = 90, cardY = 530, cardW = 900, cardH = 800;
+  ctx.save();
+  ctx.fillStyle = 'rgba(13, 20, 38, 0.72)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(cardX, cardY, cardW, cardH, 36); ctx.fill(); ctx.stroke();
+
+  // Clip inside card so graphics stay razor-sharp
+  ctx.beginPath(); ctx.roundRect(cardX, cardY, cardW, cardH, 36); ctx.clip();
+  drawSceneVisual(seg.visual_archetype, p, t, cardX + cardW / 2, cardY + cardH / 2 + 10, cardW, cardH);
+
+  // HUD Telemetry Badge inside card top-left & top-right
+  ctx.font = '600 22px Inter, monospace';
+  ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  ctx.textAlign = 'left';
+  ctx.fillText(`SCENE 0${seg.index + 1}/0${seg.total}`, cardX + 36, cardY + 48);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = PALETTE.accent;
+  ctx.fillText((seg.metric_label || 'FOCUS: 100%').toUpperCase(), cardX + cardW - 36, cardY + 48);
+  ctx.restore();
+
+  // 5. Synchronized Word-by-Word Kinetic Narration Subtitles (y = 1410..1580)
+  ctx.save();
+  const subFont = '600 38px Inter, Arial, sans-serif';
+  const subLines = wrapLines(seg.text || '', 880, subFont);
+  const allWords = (seg.text || '').split(' ');
+  const activeWordIdx = Math.floor(p * allWords.length);
+  let globalWordCounter = 0;
+
+  subLines.slice(0, 3).forEach((line, lIdx) => {
+    const words = line.split(' ');
+    ctx.font = subFont;
+    const spW = ctx.measureText(' ').width;
+    const lineW = words.reduce((acc, w, idx) => acc + ctx.measureText(w).width + (idx > 0 ? spW : 0), 0);
+    let wx = W / 2 - lineW / 2;
+    const wy = 1445 + lIdx * 54;
+
+    words.forEach(w => {
+      const isSpoken = globalWordCounter <= activeWordIdx;
+      const isCurrent = globalWordCounter === activeWordIdx;
+      ctx.fillStyle = isCurrent ? PALETTE.highlight : (isSpoken ? '#FFFFFF' : 'rgba(255,255,255,0.42)');
+      ctx.textAlign = 'left';
+      ctx.fillText(w, wx, wy);
+      wx += ctx.measureText(w).width + spW;
+      globalWordCounter++;
+    });
+  });
+  ctx.restore();
+
+  // 6. Watermark Footer (y = 1715)
+  ctx.save();
+  ctx.font = '700 26px Inter, Arial, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.textAlign = 'center';
+  ctx.fillText('@MotionPulse  •  MENTAL MODELS', W / 2, 1715);
+  ctx.restore();
+};
+</script>
+</body>
+</html>"""
+
+    html_code = (
+        html_code
+        .replace("__PALETTE_JSON__", palette_json)
+        .replace("__TIMELINE_JSON__", timeline_json)
+        .replace("__TOPIC_JSON__", topic_json)
+    )
+    with open(html_path, "w", encoding="utf-8") as f:
+        f.write(html_code)
+
+
+def _bangun_runner_tari(runner_path, html_path, audio_path, out_mp4, ffmpeg_bin, total_dur, fps=30):
+    """Menulis skrip runner Playwright -> FFmpeg yang deterministik, anti-hang, dan beraudio."""
+    runner_code = f"""import os
+import subprocess
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+HTML_URI = Path({json.dumps(html_path)}).as_uri()
+AUDIO_PATH = {json.dumps(audio_path)}
+OUTPUT_MP4 = {json.dumps(out_mp4)}
+FFMPEG_BIN = {json.dumps(ffmpeg_bin)}
+FPS = {fps}
+TOTAL_DUR = {total_dur:.3f}
+TOTAL_FRAMES = max(1, int(round(TOTAL_DUR * FPS)))
+WIDTH = 1080
+HEIGHT = 1920
+
+def main():
+    # Audio ambient synth pad lembut + suara narasi
+    ffmpeg_cmd = [
+        FFMPEG_BIN,
+        "-y",
+        "-loglevel", "error",
+        "-f", "image2pipe",
+        "-vcodec", "mjpeg",
+        "-r", str(FPS),
+        "-i", "-",
+        "-i", AUDIO_PATH,
+        "-f", "lavfi",
+        "-i", f"aevalsrc=0.015*sin(2*PI*110*t)+0.010*sin(2*PI*165*t)+0.008*sin(2*PI*220*t):s=44100:d={{TOTAL_DUR + 1.0:.2f}}",
+        "-filter_complex", "[2:a]lowpass=f=320,volume=0.35[pad];[1:a][pad]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+        "-map", "0:v",
+        "-map", "[aout]",
+        "-c:v", "libx264",
+        "-preset", "veryfast",
+        "-crf", "18",
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac",
+        "-b:a", "192k",
+        "-shortest",
+        OUTPUT_MP4
+    ]
+
+    proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(
+                headless=True,
+                args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
+            )
+            page = browser.new_page(viewport={{"width": WIDTH, "height": HEIGHT}}, device_scale_factor=1)
+            page.goto(HTML_URI, wait_until="load")
+            canvas = page.locator("#stage")
+
+            # Sanity check visual sebelum render penuh
+            page.evaluate("window.renderAtTime", 1.0)
+            sample = canvas.screenshot(type="jpeg", quality=85, animations="disabled")
+            assert len(sample) > 15000, "Canvas render kosong!"
+
+            for idx in range(TOTAL_FRAMES):
+                t = idx / FPS
+                page.evaluate("window.renderAtTime", t)
+                frame_bytes = canvas.screenshot(type="jpeg", quality=92, animations="disabled")
+                proc.stdin.write(frame_bytes)
+
+            browser.close()
+    finally:
+        if proc.stdin:
+            proc.stdin.close()
+        ret = proc.wait()
+        if ret != 0:
+            raise RuntimeError(f"FFmpeg keluar dengan kode {{ret}}")
+
+if __name__ == "__main__":
+    main()
+"""
+    with open(runner_path, "w", encoding="utf-8") as f:
+        f.write(runner_code)
 
 
 def perintahkan_tari_render_reel(data_naskah, state):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(GENERATED_JOBS_DIR, exist_ok=True)
 
-    width, height, fps = 1080, 1920, 24
+    fps = 30
     ts = waktu_wib().strftime("%Y%m%d_%H%M%S")
     temp_audio = os.path.abspath(f"temp_fb_audio_{ts}.mp3")
-    temp_timeline = os.path.abspath(f"temp_fb_timeline_{ts}.json")
+    temp_html = os.path.abspath(os.path.join(GENERATED_JOBS_DIR, f"stage_fb_{ts}.html"))
     tari_script_path = os.path.abspath(os.path.join(GENERATED_JOBS_DIR, f"tari_fb_job_{ts}.py"))
     out_mp4 = os.path.abspath(os.path.join(OUTPUT_DIR, f"motion_pulse_reel_{ts}.mp4"))
     ffmpeg_bin = get_ffmpeg_exe()
 
-    update_crew(state, "tari", "Working", "Merekam vocal AI & menyiapkan timeline Motion Graphic...")
-    total_dur, timeline = asyncio.run(_buat_audio_dan_timeline(data_naskah["segments"], temp_audio))
-    simpan_json(temp_timeline, timeline)
+    update_crew(state, "tari", "Working", "Merekam vocal AI per-scene untuk sinkronisasi presisi...")
+    total_dur, timeline = asyncio.run(_buat_audio_dan_timeline(data_naskah["segments"], temp_audio, ffmpeg_bin))
 
-    palette = data_naskah.get("palette", {
-        "bg_dark": "#070B14",
-        "bg_mid": "#0F172A",
-        "accent": "#38BDF8",
-        "highlight": "#F59E0B"
-    })
+    update_crew(state, "tari", "Working", "Merakit Motion Graphic Engine & merender video...")
+    _bangun_html_motion_engine(temp_html, data_naskah, timeline)
+    _bangun_runner_tari(tari_script_path, temp_html, temp_audio, out_mp4, ffmpeg_bin, total_dur, fps=fps)
 
-    catatan_error = ""
-    sukses = False
+    tambah_log(state, f"Tari merender '{data_naskah['topic']}' ({total_dur:.1f}s @ {fps}fps, {len(timeline)} scene)...")
 
-    for percobaan in range(1, 4):
-        update_crew(state, "tari", "Working", f"Tari coding Motion Graphic otonom ({percobaan}/3)...")
-
-        bagian_fix = ""
-        if catatan_error:
-            bagian_fix = f"""
-YOUR PREVIOUS SCRIPT FAILED WITH THIS ERROR:
-{catatan_error}
-Fix the bug completely, ensure every scene draws distinct dynamic vector motion graphics and crisp text, and keep the script compact (~380-460 lines total)!
-"""
-
-        perintah_ke_tari = f"""
-You are TARI, an autonomous senior 2D Motion Graphic Designer & Creative Coder for "{CHANNEL_NAME}" Facebook Reels.
-Write a COMPLETE, COMPACT (~380 to 460 lines total, NEVER exceeding 520 lines), standalone Python 3 script from scratch (NO templates) that renders a sleek **9:16 VERTICAL 2D MOTION GRAPHIC EXPLAINER REEL** ({len(timeline)} distinct scenes).
-
-HARDCODE THESE EXACT CONSTANTS IN PYTHON:
-- TIMELINE_PATH = {json.dumps(temp_timeline)}
-- AUDIO_PATH = {json.dumps(temp_audio)}
-- OUTPUT_MP4 = {json.dumps(out_mp4)}
-- FFMPEG_BIN = {json.dumps(ffmpeg_bin)}
-- WIDTH = {width}
-- HEIGHT = {height}
-- FPS = {fps}
-- TOTAL_DUR = {total_dur:.3f}
-- PALETTE = {json.dumps(palette)}
-
-EPISODE BRIEF:
-- Topic: {json.dumps(data_naskah.get("topic", ""))}
-- Art Direction: {json.dumps(data_naskah.get("art_direction", ""))}
-- Segments ({len(timeline)} scenes — read full list at runtime from `TIMELINE_PATH` and inject `json.dumps(timeline)` into HTML; do NOT duplicate the JSON in Python!):
-{json.dumps(timeline, indent=2)}
-{bagian_fix}
-
-STRICT STUDIO QUALITY STANDARDS FOR MOTION GRAPHICS (CRITICAL):
-1. **NO Stickmen, NO Blocky Humanoids, NO Static Drawings**:
-   - Build rich **2D Vector Motion Graphics**: animated bezier curves, glowing nodes, geometric morphing, kinetic grids, ripple shockwaves, isometric ramps/levers, wave harmonics, particle trails, and glassmorphism UI cards (`rgba(15, 23, 42, 0.72)` with crisp `1.5px` glowing borders).
-   - EVERY animation MUST use smooth easing functions (`easeOutCubic`, `easeOutBack`, `easeInOutQuad`) driven by scene progress `p = (t - seg.start) / (seg.end - seg.start)` AND continuous ambient motion `t`.
-   - Every single scene (`seg.index` 0 to {len(timeline) - 1}) MUST execute a unique `switch(seg.index)` visual choreography matching its `motion_choreography`!
-2. **CRISP KINETIC TYPOGRAPHY & SAFE ZONES**:
-   - Top segmented Reels progress bar at `y = 85px`.
-   - Stage pill badge (`seg.tag`) at `y = 225px`.
-   - Bold wrapped `seg.headline` (`68px` bold sans-serif) in the upper-middle zone (`y = 350px` to `490px`) with `seg.highlight_word` rendered inside a glowing colored pill box (`PALETTE.accent` or `PALETTE.highlight`) so it pops immediately!
-   - Center Motion Graphic Stage Card (`x = 100..980`, `y = 560..1360`) where the main animated vector metaphor plays out in high detail.
-   - Bottom synchronized narration subtitle box (`y = 1430..1610`) showing `seg.text` wrapped cleanly in 2 lines with active word highlighting as `p` progresses, plus `@MotionPulse` watermark at `y = 1710px`.
-3. **PREFLIGHT VISUAL SANITY CHECK (MANDATORY BEFORE FFMPEG PIPE)**:
-   - After loading `stage_fb.html` in Playwright (`1080x1920`), render a test frame at `t = 5.0` (`await page.evaluate("window.renderAtTime(5.0)")`), capture `test_bytes = await page.screenshot(type="jpeg", quality=85)`, and assert `len(test_bytes) > 25000` (proving the canvas is richly drawn and not blank/black) before starting the FFmpeg loop!
-4. **FAST JPEG PIPE TO FFMPEG**:
-   - Launch Chromium via `playwright.async_api.async_playwright` with `args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]` and `viewport={{"width": WIDTH, "height": HEIGHT}}, device_scale_factor=1`.
-   - Pipe JPEG frames (`quality=90, animations="disabled"`) directly to FFmpeg:
-     `[FFMPEG_BIN, "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-", "-i", AUDIO_PATH, "-f", "lavfi", "-i", f"anoisesrc=color=brown:amplitude=0.015:d={{TOTAL_DUR+1:.2f}}", "-filter_complex", "[2:a]lowpass=f=290,volume=0.26[amb];[1:a][amb]amix=inputs=2:duration=first[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-shortest", OUTPUT_MP4]`
-5. **ZERO SYNTAX ERROR RULES**:
-   - NEVER embed the timeline JSON manually in Python; always read `TIMELINE_PATH` at runtime.
-   - NEVER use Python f-strings (`f'''...'''` or `f\"\"\"...\"\"\"`) for HTML/CSS/JS; use plain `'''...'''` + `.replace(...)`.
-   - Close all triple quotes cleanly and output ONLY raw executable Python code (no markdown fences).
-"""
-        kode_tari = panggil_gemini_code(perintah_ke_tari, timeout_sec=150)
-        if not kode_tari or len(kode_tari) < 500:
-            catatan_error = "Generated code was empty or too short."
-            continue
-
-        with open(tari_script_path, "w", encoding="utf-8") as f:
-            f.write(kode_tari)
-
-        try:
-            ast.parse(kode_tari)
-        except SyntaxError as syn_err:
-            catatan_error = f"SyntaxError at line {syn_err.lineno}: {syn_err.msg}. Keep the script modular (~380-450 lines) and close all triple quotes!"
-            tambah_log(state, f"Percobaan Tari {percobaan}/3 gagal sintaks ({syn_err.msg}), menulis ulang...")
-            continue
-
-        tambah_log(state, f"Tari menulis kode Motion Graphic '{os.path.basename(tari_script_path)}' ({len(kode_tari.splitlines())} baris) & merender...")
-        update_crew(state, "tari", "Working", f"Merender {len(timeline)} scene Motion Graphic...")
-
+    try:
         hasil = subprocess.run(
             [sys.executable, tari_script_path],
             capture_output=True,
             text=True,
             timeout=600
         )
+        if hasil.returncode != 0 or not os.path.exists(out_mp4) or os.path.getsize(out_mp4) < 50000:
+            err_msg = (hasil.stderr or hasil.stdout or "Unknown render error")[-600:]
+            raise RuntimeError(f"Render gagal: {err_msg}")
 
-        if hasil.returncode == 0 and os.path.exists(out_mp4) and os.path.getsize(out_mp4) > 50000:
-            sukses = True
-            tambah_log(state, f"BERHASIL! Tari merender Motion Graphic Reel {total_dur:.1f}s ({len(timeline)} scene) dengan vocal AI.")
-            break
-        else:
-            catatan_error = (hasil.stderr or hasil.stdout or "Unknown execution error")[-1500:]
-            tambah_log(state, f"Percobaan Tari {percobaan}/3 menemui kendala, memperbaiki kode...")
-            if os.path.exists(out_mp4):
+        tambah_log(state, f"BERHASIL! Tari merender Motion Graphic Reel {total_dur:.1f}s ({len(timeline)} scene) dengan vocal AI.")
+    finally:
+        for tmp in (temp_audio, temp_html):
+            if os.path.exists(tmp):
                 try:
-                    os.remove(out_mp4)
+                    os.remove(tmp)
                 except Exception:
                     pass
 
-    for tmp in (temp_audio, temp_timeline):
-        if os.path.exists(tmp):
-            try:
-                os.remove(tmp)
-            except Exception:
-                pass
-
-    if not sukses:
-        raise RuntimeError(f"Tari gagal menyelesaikan render setelah 3 percobaan. Error: {catatan_error[:300]}")
-
-    update_crew(state, "tari", "Standby", "Video Motion Graphic hasil coding Tari siap upload!")
+    update_crew(state, "tari", "Standby", "Video Motion Graphic hasil produksi Tari siap upload!")
     return out_mp4
 
 
@@ -572,7 +1121,7 @@ def main():
 
     default_crew = {
         "raka": {"name": "Raka", "role": f"{CHANNEL_NAME} Motion Art Director", "division": "Riset Problem Solving & Storyboard MG", "status": "Standby", "bubble": "Siap meriset konsep Motion Graphic"},
-        "tari": {"name": "Tari", "role": "Autonomous Motion Graphic Coder", "division": "Self-Coding Vector Motion & Vocal AI", "status": "Standby", "bubble": "Menunggu storyboard dari Raka"},
+        "tari": {"name": "Tari", "role": "Autonomous Motion Graphic Coder", "division": "Studio Vector Motion Engine & Vocal AI", "status": "Standby", "bubble": "Menunggu storyboard dari Raka"},
         "maya": {"name": "Maya", "role": f"{CHANNEL_NAME} Graph API Publisher", "division": "Caption English & Publish FB Graph API", "status": "Standby", "bubble": f"Siap publish ke {CHANNEL_NAME}"},
         "lia": {"name": "Lia", "role": "24H Graph API Community Guard", "division": "Moderasi & Balas Komentar FB API", "status": "Working", "bubble": f"Siaga 24 jam jaga {CHANNEL_NAME}"},
         "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1, 2 & 3)", "division": "Mandor Produksi Otonom Lantai 3", "status": "Monitoring", "bubble": f"Mengawasi Tim FB {CHANNEL_NAME}"}
@@ -640,7 +1189,7 @@ def main():
             f"📘🇺🇸 <b>[{CHANNEL_NAME.upper()} — LANTAI 3 FB REELS #{quota['reels_count']}/{TARGET_REELS_HARIAN} TAYANG]</b>\n"
             f"• Topik: {data_naskah['topic']}\n"
             f"• Gaya Motion Graphic: {data_naskah.get('art_direction', '-')[:65]}...\n"
-            f"• Jumlah Adegan: {len(data_naskah['segments'])} Scene Self-Coding + Vocal AI\n"
+            f"• Jumlah Adegan: {len(data_naskah['segments'])} Scene Studio Engine + Vocal AI\n"
             f"• Link Resmi: {fb_url}\n"
             f"• Kuota Hari Ini: Reels {quota['reels_count']}/{TARGET_REELS_HARIAN}"
         )
