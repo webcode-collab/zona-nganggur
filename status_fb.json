@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Storyboard 'The Cognitive Aperture...' siap!"
+      "bubble": "Storyboard 'The Elastic Threshold ...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,24 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Cognitive Aperture Architecture",
+      "title": "The Elastic Threshold Framework",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 311629,
+      "engagement_score": 493960,
       "dub_type": "30FPS Studio Motion Graphic • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Cognitive Aperture Architecture",
-    "fb_url": "https://www.facebook.com/reel/29587088194277429"
+    "fb_title": "The Elastic Threshold Framework",
+    "fb_url": "https://www.facebook.com/reel/1892934982138305"
   },
   "logs": [
+    "[11:24:40 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Elastic Threshold Framework (https://www.facebook.com/reel/1892934982138305)",
+    "[11:24:37 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[11:24:32 WIB] Maya membuka sesi unggah Graph API (Video ID: 1892934982138305)...",
+    "[11:24:30 WIB] BERHASIL! Tari merender Motion Graphic Reel 48.5s (8 scene) dengan vocal AI.",
+    "[11:22:12 WIB] Tari merender 'The Elastic Threshold Framework' (48.5s @ 30fps, 8 scene)...",
+    "[11:21:58 WIB] Raka menyerahkan storyboard 'The Elastic Threshold Framework' (8 scene) ke Tari.",
+    "[11:19:00 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[00:32:13 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Cognitive Aperture Architecture (https://www.facebook.com/reel/29587088194277429)",
     "[00:32:09 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[00:32:05 WIB] Maya membuka sesi unggah Graph API (Video ID: 29587088194277429)...",
@@ -77,21 +84,14 @@
     "[19:43:25 WIB] Maya membuka sesi unggah Graph API (Video ID: 1785697579170546)...",
     "[19:43:24 WIB] BERHASIL! Tari merender Motion Graphic Reel 42.7s (8 scene) dengan vocal AI.",
     "[19:42:00 WIB] Tari menulis kode Motion Graphic 'tari_fb_job_20261210_194130.py' (641 baris) & merender...",
-    "[19:41:30 WIB] Raka menyerahkan storyboard Motion Graphic 'The Orbital Escape Blueprint' (8 scene) ke Tari.",
-    "[19:41:27 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[06:44:32 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Fractal Prism Blueprint (https://www.facebook.com/reel/1166087526269126)",
-    "[06:44:29 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[06:44:27 WIB] Maya membuka sesi unggah Graph API (Video ID: 1166087526269126)...",
-    "[06:44:26 WIB] BERHASIL! Tari merender Motion Graphic Reel 53.3s (8 scene) dengan vocal AI.",
-    "[06:43:35 WIB] Tari menulis kode Motion Graphic 'tari_fb_job_20261210_064218.py' (699 baris) & merender...",
-    "[06:42:48 WIB] Percobaan Tari 1/3 gagal sintaks (unterminated triple-quoted string literal (detected at line 69)), menulis ulang..."
+    "[19:41:30 WIB] Raka menyerahkan storyboard Motion Graphic 'The Orbital Escape Blueprint' (8 scene) ke Tari."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-11",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-11 00:32:13 WIB"
+  "last_updated": "2026-12-11 11:24:41 WIB"
 }

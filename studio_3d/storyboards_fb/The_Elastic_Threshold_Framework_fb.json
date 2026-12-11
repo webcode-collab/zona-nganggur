@@ -1,0 +1,78 @@
+{
+  "topic": "The Elastic Threshold Framework",
+  "art_direction": "Neon Kinetic & Geometric Morphing",
+  "fb_caption": "Resistance is never proof that you are failing—it is proof that you are storing potential energy. When your attention scatters, every obstacle feels insurmountable, but the moment you channel your effort through a single psychological fulcrum, effortless momentum takes over.\n\nMastery is not about exerting brute force; it is about geometric alignment, calibrated leverage, and unyielding focus. Where in your daily routine are you pushing blindly instead of finding your true leverage point?\n\n#MotionPulse #MentalModels #Psychology #DeepFocus #MindsetMastery #CognitiveFlow",
+  "segments": [
+    {
+      "text": "Every ambitious breakthrough starts by colliding directly with deep internal friction.",
+      "headline": "FEEL THE HIDDEN WALL",
+      "highlight_word": "WALL",
+      "tag": "01 // RESISTANCE",
+      "visual_archetype": "friction_barrier",
+      "metric_label": "FRICTION: 88%"
+    },
+    {
+      "text": "Chaotic thoughts dissipate your strength until you synchronize your internal mental baseline.",
+      "headline": "CALM CHAOTIC FREQUENCIES NOW",
+      "highlight_word": "CHAOTIC",
+      "tag": "02 // DISSIPATION",
+      "visual_archetype": "wave_resonance",
+      "metric_label": "NOISE: 74%"
+    },
+    {
+      "text": "Overthinking creates endless deceptive dead ends that vanish when simplicity takes over.",
+      "headline": "DISSOLVE THE COMPLEX LABYRINTH",
+      "highlight_word": "LABYRINTH",
+      "tag": "03 // UNRAVELING",
+      "visual_archetype": "maze_clarity",
+      "metric_label": "CLARITY: 62%"
+    },
+    {
+      "text": "Scatter your attention everywhere and you cut nothing; focus pierces steel effortlessly.",
+      "headline": "CONVERGE YOUR SCATTERED BEAMS",
+      "highlight_word": "CONVERGE",
+      "tag": "04 // CONVERGENCE",
+      "visual_archetype": "prism_focus",
+      "metric_label": "COHERENCE: 100%"
+    },
+    {
+      "text": "Tiny adjustments applied at the correct psychological pivot lift massive impossible burdens.",
+      "headline": "FIND YOUR CRITICAL FULCRUM",
+      "highlight_word": "FULCRUM",
+      "tag": "05 // LEVERAGE",
+      "visual_archetype": "fulcrum_lever",
+      "metric_label": "FORCE: 12X"
+    },
+    {
+      "text": "Once kinetic energy flows continuously, disciplined momentum carries you through heavy fatigue.",
+      "headline": "TRANSFER PURE KINETIC MOMENTUM",
+      "highlight_word": "MOMENTUM",
+      "tag": "06 // MOMENTUM",
+      "visual_archetype": "pendulum_momentum",
+      "metric_label": "INERTIA: BROKEN"
+    },
+    {
+      "text": "Competing priorities stop pulling you apart when one dominant vision commands gravity.",
+      "headline": "ALIGN YOUR DISTRACTED ORBITS",
+      "highlight_word": "ORBITS",
+      "tag": "07 // ALIGNMENT",
+      "visual_archetype": "orbit_gravity",
+      "metric_label": "ORBIT: LOCKED"
+    },
+    {
+      "text": "Every illuminated node elevates your ceiling, turning impossible resistance into pure elevation.",
+      "headline": "ASCEND THE CONSTELLATION NODES",
+      "highlight_word": "ASCEND",
+      "tag": "08 // MASTERY",
+      "visual_archetype": "ascending_nodes",
+      "metric_label": "MASTERY: UNLOCKED"
+    }
+  ],
+  "palette": {
+    "bg_dark": "#080616",
+    "bg_mid": "#151030",
+    "accent": "#A855F7",
+    "highlight": "#22D3EE",
+    "grid_alpha": 0.07
+  }
+}
