@@ -2,17 +2,18 @@ name: Lantai 3 - Math Trick FB Worker
 
 on:
   schedule:
-    - cron: '15 0 * * *'   # Reel #1: Jam 07.15 WIB (Pagi / Berangkat Sekolah & Kerja)
-    - cron: '15 5 * * *'   # Reel #2: Jam 12.15 WIB (Istirahat Siang)
-    - cron: '15 9 * * *'   # Reel #3: Jam 16.15 WIB (Pulang Sekolah & Sore)
-    - cron: '15 12 * * *'  # Reel #4: Jam 19.15 WIB (Prime Time Malam)
-    - cron: '15 14 * * *'  # Reel #5: Jam 21.15 WIB (Santai Malam)
+    - cron: '15 0 * * *'   # Reel #1: Jam 07.15 WIB
+    - cron: '15 5 * * *'   # Reel #2: Jam 12.15 WIB
+    - cron: '15 9 * * *'   # Reel #3: Jam 16.15 WIB
+    - cron: '15 12 * * *'  # Reel #4: Jam 19.15 WIB
+    - cron: '15 14 * * *'  # Reel #5: Jam 21.15 WIB
   workflow_dispatch:
   push:
     branches:
       - main
     paths:
       - '.github/workflows/mathtrick.yml'
+      - 'worker_mathtrick.py'
 
 permissions:
   contents: write
@@ -37,7 +38,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
           pip install --upgrade pip
-          pip install requests edge-tts gTTS playwright imageio-ffmpeg google-genai Pillow
+          pip install requests edge-tts gTTS playwright imageio-ffmpeg
           playwright install chromium --with-deps
 
       - name: Jalankan Karyawan AI Lantai 3 (Math Trick)
@@ -47,13 +48,14 @@ jobs:
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN_MATHTRICK }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_POST: ${{ github.event_name != 'schedule' }}
         run: python worker_mathtrick.py
 
       - name: Commit & Push Status Lantai 3
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add status_mathtrick.json riwayat_mathtrick.json studio_3d/storyboards_mt studio_3d/generated_jobs_mt || true
+          git add status_mathtrick.json riwayat_mathtrick.json studio_mathtrick/storyboards studio_mathtrick/generated_jobs || true
           if ! git diff --staged --quiet; then
             git commit -m "chore(lt3): update status_mathtrick & riwayat Math Trick [skip ci]"
             git fetch origin main
