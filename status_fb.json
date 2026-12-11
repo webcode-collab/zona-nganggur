@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Storyboard 'The Entropy Convergenc...' siap!"
+      "bubble": "Storyboard 'The Vector Synthesis P...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,24 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Entropy Convergence Model",
+      "title": "The Vector Synthesis Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 703209,
+      "engagement_score": 532418,
       "dub_type": "30FPS Studio Motion Graphic • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Entropy Convergence Model",
-    "fb_url": "https://www.facebook.com/reel/1047707201054473"
+    "fb_title": "The Vector Synthesis Protocol",
+    "fb_url": "https://www.facebook.com/reel/1948992292745386"
   },
   "logs": [
+    "[15:13:15 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Vector Synthesis Protocol (https://www.facebook.com/reel/1948992292745386)",
+    "[15:13:12 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[15:13:08 WIB] Maya membuka sesi unggah Graph API (Video ID: 1948992292745386)...",
+    "[15:13:06 WIB] BERHASIL! Tari merender Motion Graphic Reel 47.7s (8 scene) dengan vocal AI.",
+    "[15:10:51 WIB] Tari merender 'The Vector Synthesis Protocol' (47.7s @ 30fps, 8 scene)...",
+    "[15:10:38 WIB] Raka menyerahkan storyboard 'The Vector Synthesis Protocol' (8 scene) ke Tari.",
+    "[15:10:01 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[14:02:00 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Entropy Convergence Model (https://www.facebook.com/reel/1047707201054473)",
     "[14:01:57 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[14:01:54 WIB] Maya membuka sesi unggah Graph API (Video ID: 1047707201054473)...",
@@ -77,21 +84,14 @@
     "[22:04:44 WIB] BERHASIL! Tari merender Motion Graphic Reel 48.0s (8 scene) dengan vocal AI.",
     "[22:02:22 WIB] Tari merender 'The Cognitive Fulcrum Protocol' (48.0s @ 30fps, 8 scene)...",
     "[22:02:09 WIB] Raka menyerahkan storyboard 'The Cognitive Fulcrum Protocol' (8 scene) ke Tari.",
-    "[22:01:44 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[21:54:55 WIB] Kendala produksi Lantai 3 [Motion Pulse]: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
-    "[21:54:28 WIB] Raka menyerahkan storyboard 'The Momentum Catalyst Model' (8 scene) ke Tari.",
-    "[21:54:05 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[21:45:00 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Raka gagal membuat konsep Motion Graphic baru dari Gemini.",
-    "[21:44:57 WIB] Raka mengulang penyusunan storyboard MG (3/3): [gemini-2.0-flash] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you",
-    "[21:44:54 WIB] Raka mengulang penyusunan storyboard MG (2/3): [gemini-2.0-flash] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you",
-    "[21:44:51 WIB] Raka mengulang penyusunan storyboard MG (1/3): [gemini-2.0-flash] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you"
+    "[22:01:44 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-11",
-    "reels_count": 3
+    "reels_count": 4
   },
   "active_work": 0,
-  "last_updated": "2026-12-11 14:02:00 WIB"
+  "last_updated": "2026-12-11 15:13:16 WIB"
 }

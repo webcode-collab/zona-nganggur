@@ -1,0 +1,78 @@
+{
+  "topic": "The Vector Synthesis Protocol",
+  "art_direction": "Neon Kinetic & Geometric Morphing",
+  "fb_caption": "Most people burn out not from a lack of effort, but from scattered psychological energy pulling in ten different directions. When you stop fighting friction and instead synthesize your focus into a single resonant vector, overwhelming resistance suddenly transforms into self-propelling momentum.\n\nTrue mastery is never about brute force; it is about calibrating your internal leverage until progress feels inevitable. Which distraction is draining your mental bandwidth the most this week?\n\n#MotionPulse #MentalModels #Psychology #Focus #PeakPerformance #VisualThinking",
+  "segments": [
+    {
+      "text": "Every ambitious breakthrough begins by colliding directly against your deepest internal doubts.",
+      "headline": "CONFRONT THE RESISTANCE WALL",
+      "highlight_word": "RESISTANCE",
+      "tag": "01 // RESISTANCE",
+      "visual_archetype": "friction_barrier",
+      "metric_label": "RESISTANCE: 88%"
+    },
+    {
+      "text": "Stop analyzing every corridor and illuminate the single direct path lying ahead.",
+      "headline": "DISSOLVE THE OVERTHINKING MAZE",
+      "highlight_word": "DISSOLVE",
+      "tag": "02 // DIRECTION",
+      "visual_archetype": "maze_clarity",
+      "metric_label": "PATH: RESOLVED"
+    },
+    {
+      "text": "Chaotic mental impulses coalesce into fierce precision when filtered through core purpose.",
+      "headline": "CHANNEL YOUR SCATTERED RAYS",
+      "highlight_word": "CHANNEL",
+      "tag": "03 // ALIGNMENT",
+      "visual_archetype": "prism_focus",
+      "metric_label": "BEAM INTENSITY: 100%"
+    },
+    {
+      "text": "Pull drifting peripheral distractions back into strict alignment around your primary vision.",
+      "headline": "COMMAND DISTRACTING SATELLITE THOUGHTS",
+      "highlight_word": "COMMAND",
+      "tag": "04 // GRAVITY",
+      "visual_archetype": "orbit_gravity",
+      "metric_label": "ORBIT: STABLE"
+    },
+    {
+      "text": "Small disciplined habits lift insurmountable burdens when anchored to the correct fulcrum.",
+      "headline": "APPLY PRECISE TACTICAL LEVERAGE",
+      "highlight_word": "LEVERAGE",
+      "tag": "05 // LEVERAGE",
+      "visual_archetype": "fulcrum_lever",
+      "metric_label": "LEVERAGE: 12X"
+    },
+    {
+      "text": "Erratic nervous energy smooths into effortless execution through steady, rhythmic cognitive focus.",
+      "headline": "SYNCHRONIZE INTERNAL NOISE FREQUENCIES",
+      "highlight_word": "SYNCHRONIZE",
+      "tag": "06 // FREQUENCY",
+      "visual_archetype": "wave_resonance",
+      "metric_label": "RESONANCE: OPTIMAL"
+    },
+    {
+      "text": "Each completed action strikes the next, unlocking continuous and self-sustaining psychological energy.",
+      "headline": "TRANSFER UNSTOPPABLE KINETIC MOMENTUM",
+      "highlight_word": "MOMENTUM",
+      "tag": "07 // MOMENTUM",
+      "visual_archetype": "pendulum_momentum",
+      "metric_label": "TRANSFER: 99.4%"
+    },
+    {
+      "text": "Your connected victories form an ascending constellation of permanent personal mastery.",
+      "headline": "ILLUMINATE YOUR FINAL ASCENT",
+      "highlight_word": "ASCENT",
+      "tag": "08 // ASCENT",
+      "visual_archetype": "ascending_nodes",
+      "metric_label": "ELEVATION: MAXIMUM"
+    }
+  ],
+  "palette": {
+    "bg_dark": "#080616",
+    "bg_mid": "#151030",
+    "accent": "#A855F7",
+    "highlight": "#22D3EE",
+    "grid_alpha": 0.07
+  }
+}
