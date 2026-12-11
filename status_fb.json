@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Storyboard 'The Gyrostatic Momentu...' siap!"
+      "bubble": "Konsep unik 'The Torsional Cam Ch...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine & Vocal AI",
       "status": "Standby",
-      "bubble": "Video Motion Graphic hasil produksi Tari siap upload!"
+      "bubble": "Video Motion Graphic unik siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Gyrostatic Momentum Model",
+      "title": "The Torsional Cam Chamber",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 631438,
-      "dub_type": "30FPS Studio Motion Graphic • 8 Scenes"
+      "engagement_score": 305328,
+      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Gyrostatic Momentum Model",
-    "fb_url": "https://www.facebook.com/reel/2437845090375864"
+    "fb_title": "The Torsional Cam Chamber",
+    "fb_url": "https://www.facebook.com/reel/1009199671870658"
   },
   "logs": [
+    "[06:23:29 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Torsional Cam Chamber (https://www.facebook.com/reel/1009199671870658)",
+    "[06:23:26 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[06:23:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 1009199671870658)...",
+    "[06:23:22 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 43.9s (8 scene).",
+    "[06:21:37 WIB] Tari merender 'The Torsional Cam Chamber' (43.9s @ 30fps, mode=custom)...",
+    "[06:21:37 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[06:20:07 WIB] Raka menyerahkan storyboard 'The Torsional Cam Chamber' (Neon Kinetic Stage, 8 scene) ke Tari.",
+    "[06:18:45 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[01:55:45 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Gyrostatic Momentum Model (https://www.facebook.com/reel/2437845090375864)",
     "[01:55:42 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[01:55:39 WIB] Maya membuka sesi unggah Graph API (Video ID: 2437845090375864)...",
@@ -76,22 +84,14 @@
     "[14:01:54 WIB] Maya membuka sesi unggah Graph API (Video ID: 1047707201054473)...",
     "[14:01:53 WIB] BERHASIL! Tari merender Motion Graphic Reel 49.2s (8 scene) dengan vocal AI.",
     "[13:59:28 WIB] Tari merender 'The Entropy Convergence Model' (49.2s @ 30fps, 8 scene)...",
-    "[13:59:18 WIB] Raka menyerahkan storyboard 'The Entropy Convergence Model' (8 scene) ke Tari.",
-    "[13:58:54 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[11:24:40 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Elastic Threshold Framework (https://www.facebook.com/reel/1892934982138305)",
-    "[11:24:37 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[11:24:32 WIB] Maya membuka sesi unggah Graph API (Video ID: 1892934982138305)...",
-    "[11:24:30 WIB] BERHASIL! Tari merender Motion Graphic Reel 48.5s (8 scene) dengan vocal AI.",
-    "[11:22:12 WIB] Tari merender 'The Elastic Threshold Framework' (48.5s @ 30fps, 8 scene)...",
-    "[11:21:58 WIB] Raka menyerahkan storyboard 'The Elastic Threshold Framework' (8 scene) ke Tari.",
-    "[11:19:00 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse..."
+    "[13:59:18 WIB] Raka menyerahkan storyboard 'The Entropy Convergence Model' (8 scene) ke Tari."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-12",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-12 01:55:46 WIB"
+  "last_updated": "2026-12-12 06:23:30 WIB"
 }
