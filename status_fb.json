@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Storyboard 'The Synaptic Velocity ...' siap!"
+      "bubble": "Storyboard 'The Gyrostatic Momentu...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,24 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Synaptic Velocity Engine",
+      "title": "The Gyrostatic Momentum Model",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 456998,
+      "engagement_score": 631438,
       "dub_type": "30FPS Studio Motion Graphic • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Synaptic Velocity Engine",
-    "fb_url": "https://www.facebook.com/reel/1482375859921727"
+    "fb_title": "The Gyrostatic Momentum Model",
+    "fb_url": "https://www.facebook.com/reel/2437845090375864"
   },
   "logs": [
+    "[01:55:45 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Gyrostatic Momentum Model (https://www.facebook.com/reel/2437845090375864)",
+    "[01:55:42 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[01:55:39 WIB] Maya membuka sesi unggah Graph API (Video ID: 2437845090375864)...",
+    "[01:55:38 WIB] BERHASIL! Tari merender Motion Graphic Reel 50.0s (8 scene) dengan vocal AI.",
+    "[01:53:44 WIB] Tari merender 'The Gyrostatic Momentum Model' (50.0s @ 30fps, 8 scene)...",
+    "[01:53:28 WIB] Raka menyerahkan storyboard 'The Gyrostatic Momentum Model' (8 scene) ke Tari.",
+    "[01:52:18 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[20:26:10 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Synaptic Velocity Engine (https://www.facebook.com/reel/1482375859921727)",
     "[20:26:08 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[20:26:02 WIB] Maya membuka sesi unggah Graph API (Video ID: 1482375859921727)...",
@@ -77,21 +84,14 @@
     "[11:24:30 WIB] BERHASIL! Tari merender Motion Graphic Reel 48.5s (8 scene) dengan vocal AI.",
     "[11:22:12 WIB] Tari merender 'The Elastic Threshold Framework' (48.5s @ 30fps, 8 scene)...",
     "[11:21:58 WIB] Raka menyerahkan storyboard 'The Elastic Threshold Framework' (8 scene) ke Tari.",
-    "[11:19:00 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[00:32:13 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Cognitive Aperture Architecture (https://www.facebook.com/reel/29587088194277429)",
-    "[00:32:09 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[00:32:05 WIB] Maya membuka sesi unggah Graph API (Video ID: 29587088194277429)...",
-    "[00:32:03 WIB] BERHASIL! Tari merender Motion Graphic Reel 51.5s (8 scene) dengan vocal AI.",
-    "[00:30:13 WIB] Tari merender 'The Cognitive Aperture Architecture' (51.5s @ 30fps, 8 scene)...",
-    "[00:30:01 WIB] Raka menyerahkan storyboard 'The Cognitive Aperture Architecture' (8 scene) ke Tari.",
-    "[00:28:42 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse..."
+    "[11:19:00 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-11",
-    "reels_count": 5
+    "date": "2026-12-12",
+    "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-11 20:26:11 WIB"
+  "last_updated": "2026-12-12 01:55:46 WIB"
 }
