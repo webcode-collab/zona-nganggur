@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-11 18:55:28 WIB",
+  "last_updated": "2026-12-11 18:56:00 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[18:56:00 WIB] Link cadangan gagal diproses (Resolusi fisik file hanya 480x854 (wajib HD >= 720p)), cek antrean berikutnya...",
+    "[18:55:31 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[18:55:31 WIB] Riko memproses link cadangan Facebook: '329K views · 5.5K reactions | Dewa abadi kemb...'",
     "[18:55:28 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
     "[18:55:28 WIB] Kandidat #18 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[18:55:26 WIB] Riko menganalisis hak cipta kandidat #18 (55.3 mnt): '🔥蜜月当天，丈夫偷偷退掉她的机票，把同行人换成前妻！她靠一处时间差，让他的算计当...'",
@@ -120,10 +123,7 @@
     "[18:55:11 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 33 mnt): '🔥【全集】怎麼會有這麼好看的短劇！😱流落在外二十年，弟弟婚禮她故意穿的破破爛爛回...'",
     "[18:55:11 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[18:55:10 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 34 mnt): '這部新劇真是爽飛了！全集看完大呼過癮！全程無嘴炮不拖戲，主角智商在線不降智，一路...'",
-    "[18:55:10 WIB] Kandidat #3 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[18:55:09 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 46 mnt): '【短劇全集】🔥新任美女總裁竟是拋棄我的前女友！😱我在會議室睡覺被她當場抓包，沒想...'",
-    "[18:55:09 WIB] Kandidat #2 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[18:55:08 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 33 mnt): '🔥师父假死去度假，他穿破道袍下山，一拳打懵鬼王：说好的功夫才勉强及格呢！《八岁上...'"
+    "[18:55:10 WIB] Kandidat #3 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -138,7 +138,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
