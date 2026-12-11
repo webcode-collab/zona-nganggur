@@ -5,14 +5,14 @@
       "role": "Yak Bayak Creative Lead",
       "division": "Riset Topik Unik & Tema Gaya Visual",
       "status": "Standby",
-      "bubble": "Konsep 'The Phantom Anchor Effec...' [2D Character] siap!"
+      "bubble": "Konsep 'The Complexity Addiction...' [Memphis / Geometric] siap!"
     },
     "bimo": {
       "name": "Bimo",
       "role": "Autonomous Creative Coder",
       "division": "Coding Gaya Animasi Episode & Render",
       "status": "Standby",
-      "bubble": "Video [2D Character] siap upload!"
+      "bubble": "Video [Memphis / Geometric] siap upload!"
     },
     "dina": {
       "name": "Dina",
@@ -23,10 +23,10 @@
     },
     "indah": {
       "name": "Indah",
-      "role": "23H Community & Anti-Spam",
-      "division": "Hapus Spam & Balas Komen Inggris",
+      "role": "24H Community & Anti-Spam",
+      "division": "Pantau Komentar 24 Jam, Hapus Spam & Balas Komen",
       "status": "Working",
-      "bubble": "Memindai komentar Yak Bayak & menyapu spam..."
+      "bubble": "Siaga 24 jam • Semua komentar Yak Bayak terpantau"
     },
     "bos_jem": {
       "name": "Bos Jem",
@@ -39,17 +39,22 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "Why Your Brain Secretly Sabotages Your New Habits #Shorts",
-      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Phantom%20Anchor%20Effect%3A%20Why%20Your%20Brain%20Sabotages%20New%20Habits%20With%20Old%20Invisible%20Anchors",
-      "engagement_score": 430779,
-      "dub_type": "Style: 2D Character • 18 Scenes"
+      "title": "Why Your Brain Hates Simple Answers #Shorts",
+      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Complexity%20Addiction%3A%20Why%20Your%20Brain%20Rejects%20Simple%20Solutions",
+      "engagement_score": 236020,
+      "dub_type": "Style: Memphis / Geometric • 18 Scenes"
     }
   ],
   "latest_seo": {
-    "youtube_title": "Why Your Brain Secretly Sabotages Your New Habits #Shorts",
-    "youtube_url": "https://www.youtube.com/watch?v=PzMimZJiZqU"
+    "youtube_title": "Why Your Brain Hates Simple Answers #Shorts",
+    "youtube_url": "https://www.youtube.com/watch?v=0xOdHKj3k0A"
   },
   "logs": [
+    "[05:40:19 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Hates Simple Answers #Shorts | Gaya: Memphis / Geometric (https://www.youtube.com/watch?v=0xOdHKj3k0A)",
+    "[05:40:15 WIB] BERHASIL! Bimo selesai merender video [Memphis / Geometric] 105.7s (18 adegan).",
+    "[05:38:38 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261212_053543.py' [Gaya: Memphis / Geometric] (394 baris) & mulai merender...",
+    "[05:35:43 WIB] Nana menyerahkan konsep 'Why Your Brain Hates Simple Answers #Shorts' (Gaya: Memphis / Geometric, 18 adegan) ke Bimo.",
+    "[05:34:45 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru...",
     "[18:50:47 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Secretly Sabotages Your New Habits #Shorts | Gaya: 2D Character (https://www.youtube.com/watch?v=PzMimZJiZqU)",
     "[18:50:45 WIB] BERHASIL! Bimo selesai merender video [2D Character] 114.7s (18 adegan).",
     "[18:48:57 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261208_184421.py' [Gaya: 2D Character] (306 baris) & mulai merender...",
@@ -79,22 +84,18 @@
     "[14:56:45 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #2/2 90s (9:16) baru...",
     "[14:56:45 WIB] Indah (Yak Bayak): Menghapus 0 spam & membalas 1 komentar.",
     "[07:27:55 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Only Gives You Great Ideas at Midnight (https://www.youtube.com/watch?v=GlshFo3D7ic)",
-    "[07:27:51 WIB] BERHASIL! Bimo selesai merender video 224.5s (36 adegan berganti tiap ~5 detik) dari kodenya sendiri.",
-    "[07:25:47 WIB] Bimo menulis kodingan sendiri 'bimo_job_long_20261206_072338.py' (364 baris) & mulai merender...",
-    "[07:23:38 WIB] Nana menyerahkan konsep baru 'Why Your Brain Only Gives You Great Ideas at Midnight' (36 adegan) ke Bimo.",
-    "[07:23:30 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi YouTube Long 3.5m (16:9) baru...",
-    "[05:55:49 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Sabotages You Right Before Success #Shorts (https://www.youtube.com/watch?v=RAU-7v9iQzI)",
-    "[05:55:47 WIB] BERHASIL! Bimo selesai merender video 102.3s (18 adegan berganti tiap ~5 detik) dari kodenya sendiri."
+    "[07:27:51 WIB] BERHASIL! Bimo selesai merender video 224.5s (36 adegan berganti tiap ~5 detik) dari kodenya sendiri."
   ],
   "made_for_kids": false,
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
     "long_count": 0,
     "shorts_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-08 18:50:48 WIB",
+  "last_updated": "2026-12-12 05:40:20 WIB",
   "channel_name": "Yak Bayak",
-  "need_backup_link": false
+  "need_backup_link": false,
+  "replied_comments_count": 0
 }
