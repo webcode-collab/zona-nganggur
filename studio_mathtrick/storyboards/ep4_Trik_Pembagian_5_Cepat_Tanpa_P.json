@@ -1,0 +1,86 @@
+{
+  "episode_number": 4,
+  "topic": "Trik Pembagian 5 Cepat Tanpa Porogapit",
+  "challenge_question": "430 ÷ 5 = ?",
+  "challenge_answer": "86",
+  "art_direction": "Emerald Smart-Board Studio",
+  "diagram_type": "digit_split",
+  "fb_caption": "Masih suka pusing dan corat-coret panjang kalau ketemu soal pembagian lima? Mulai sekarang tinggalkan cara lama porogapit yang makan waktu!\n\nCukup gandakan angkanya lalu coret nol di belakangnya, selesai dalam 3 detik! Coba buktikan sekarang dengan soal tantangan ini: 430 ÷ 5 = ?\n\nTulis jawaban kamu di kolom komentar, dan jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TipsBelajar #TrikPembagian",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH PAKAI POROGAPIT?!",
+      "visual_main": "340 ÷ 5 = ?",
+      "visual_sub": "Trik Bagi 5 Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu pembagian lima, kamu masih corat-coret pakai cara porogapit panjang? Kelamaan! Pakai trik tiga detik ini, yuk!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL UTAMA 🎯",
+      "headline": "PERHATIKAN ANGKA INI!",
+      "visual_main": "340 ÷ 5 = ?",
+      "visual_sub": "Kuncinya: Kali 2 lalu Coret Nol",
+      "voice_text": "Oke, perhatiin ya! Soalnya tiga ratus empat puluh dibagi lima. Jangan panik, kamu cuma butuh dua langkah super gampang ini.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ⚡",
+      "headline": "KALI DUA ANGKA DEPANNYA",
+      "visual_main": "340 × 2 = 680",
+      "visual_sub": "Lipat Gandakan Angkanya Dulu",
+      "voice_text": "Langkah pertama, kalikan dua angka yang mau dibagi. Tiga ratus empat puluh dikali dua, hasilnya enam ratus delapan puluh.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL ✅",
+      "headline": "CORET SATU NOL DI AKHIR!",
+      "visual_main": "680 ➔ 68",
+      "visual_sub": "Jawaban Akhir: 340 ÷ 5 = 68",
+      "voice_text": "Langkah kedua, tinggal coret satu angka nol di belakangnya! Jadi, tiga ratus empat puluh dibagi lima hasilnya enam puluh delapan. Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU 🔥",
+      "headline": "GILIRAN KAMU TEBAK!",
+      "visual_main": "430 ÷ 5 = ?",
+      "visual_sub": "Tulis Jawabanmu di Komentar!",
+      "voice_text": "Nah, sekarang coba tes kemampuan kamu. Kalau empat ratus tiga puluh dibagi lima, kira-kira berapa hasilnya? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "LEVEL UP 🚀",
+      "headline": "SIMPAN & SHARE TRIK INI!",
+      "visual_main": "FOLLOW @MathTrick",
+      "visual_sub": "Trik Baru Setiap Hari!",
+      "voice_text": "Biar kamu makin jago berhitung dan enggak panik saat ujian, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    }
+  ],
+  "visual_system": {
+    "name": "Emerald Smart-Board Studio",
+    "bg_mode": "diagonal_rulers",
+    "bg_dark": "#071A17",
+    "bg_card": "#0E2924",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#38BDF8"
+  }
+}
