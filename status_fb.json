@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Storyboard 'The Elastic Threshold ...' siap!"
+      "bubble": "Storyboard 'The Entropy Convergenc...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,24 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Elastic Threshold Framework",
+      "title": "The Entropy Convergence Model",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 493960,
+      "engagement_score": 703209,
       "dub_type": "30FPS Studio Motion Graphic • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Elastic Threshold Framework",
-    "fb_url": "https://www.facebook.com/reel/1892934982138305"
+    "fb_title": "The Entropy Convergence Model",
+    "fb_url": "https://www.facebook.com/reel/1047707201054473"
   },
   "logs": [
+    "[14:02:00 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Entropy Convergence Model (https://www.facebook.com/reel/1047707201054473)",
+    "[14:01:57 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[14:01:54 WIB] Maya membuka sesi unggah Graph API (Video ID: 1047707201054473)...",
+    "[14:01:53 WIB] BERHASIL! Tari merender Motion Graphic Reel 49.2s (8 scene) dengan vocal AI.",
+    "[13:59:28 WIB] Tari merender 'The Entropy Convergence Model' (49.2s @ 30fps, 8 scene)...",
+    "[13:59:18 WIB] Raka menyerahkan storyboard 'The Entropy Convergence Model' (8 scene) ke Tari.",
+    "[13:58:54 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[11:24:40 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Elastic Threshold Framework (https://www.facebook.com/reel/1892934982138305)",
     "[11:24:37 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[11:24:32 WIB] Maya membuka sesi unggah Graph API (Video ID: 1892934982138305)...",
@@ -77,21 +84,14 @@
     "[21:45:00 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Raka gagal membuat konsep Motion Graphic baru dari Gemini.",
     "[21:44:57 WIB] Raka mengulang penyusunan storyboard MG (3/3): [gemini-2.0-flash] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you",
     "[21:44:54 WIB] Raka mengulang penyusunan storyboard MG (2/3): [gemini-2.0-flash] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you",
-    "[21:44:51 WIB] Raka mengulang penyusunan storyboard MG (1/3): [gemini-2.0-flash] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you",
-    "[21:44:50 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[19:43:32 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Orbital Escape Blueprint (https://www.facebook.com/reel/1785697579170546)",
-    "[19:43:28 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[19:43:25 WIB] Maya membuka sesi unggah Graph API (Video ID: 1785697579170546)...",
-    "[19:43:24 WIB] BERHASIL! Tari merender Motion Graphic Reel 42.7s (8 scene) dengan vocal AI.",
-    "[19:42:00 WIB] Tari menulis kode Motion Graphic 'tari_fb_job_20261210_194130.py' (641 baris) & merender...",
-    "[19:41:30 WIB] Raka menyerahkan storyboard Motion Graphic 'The Orbital Escape Blueprint' (8 scene) ke Tari."
+    "[21:44:51 WIB] Raka mengulang penyusunan storyboard MG (1/3): [gemini-2.0-flash] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-11",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-11 11:24:41 WIB"
+  "last_updated": "2026-12-11 14:02:00 WIB"
 }
