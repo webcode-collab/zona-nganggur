@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-11 04:54:46 WIB",
+  "last_updated": "2026-12-11 18:54:48 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[18:54:48 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[04:54:46 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[04:54:38 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[04:54:38 WIB] Kandidat #18 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
@@ -122,8 +123,7 @@
     "[04:54:20 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[04:54:19 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 23 mnt): 'DUB✨He returns after five years to wed h...'",
     "[04:54:19 WIB] Kandidat #3 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[04:54:18 WIB] Riko menganalisis hak cipta kandidat #3 (57.3 mnt): '【ENG DUB | FULL】He Never Knew He Had a D...'",
-    "[04:54:18 WIB] Kandidat #2 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
+    "[04:54:18 WIB] Riko menganalisis hak cipta kandidat #3 (57.3 mnt): '【ENG DUB | FULL】He Never Knew He Had a D...'"
   ],
   "crew": {
     "rara": {
@@ -158,8 +158,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
