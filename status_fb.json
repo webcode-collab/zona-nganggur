@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Storyboard 'The Vector Synthesis P...' siap!"
+      "bubble": "Storyboard 'The Synaptic Velocity ...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,24 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Vector Synthesis Protocol",
+      "title": "The Synaptic Velocity Engine",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 532418,
+      "engagement_score": 456998,
       "dub_type": "30FPS Studio Motion Graphic • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Vector Synthesis Protocol",
-    "fb_url": "https://www.facebook.com/reel/1948992292745386"
+    "fb_title": "The Synaptic Velocity Engine",
+    "fb_url": "https://www.facebook.com/reel/1482375859921727"
   },
   "logs": [
+    "[20:26:10 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Synaptic Velocity Engine (https://www.facebook.com/reel/1482375859921727)",
+    "[20:26:08 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[20:26:02 WIB] Maya membuka sesi unggah Graph API (Video ID: 1482375859921727)...",
+    "[20:26:01 WIB] BERHASIL! Tari merender Motion Graphic Reel 49.8s (8 scene) dengan vocal AI.",
+    "[20:23:41 WIB] Tari merender 'The Synaptic Velocity Engine' (49.8s @ 30fps, 8 scene)...",
+    "[20:23:26 WIB] Raka menyerahkan storyboard 'The Synaptic Velocity Engine' (8 scene) ke Tari.",
+    "[20:22:33 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[15:13:15 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Vector Synthesis Protocol (https://www.facebook.com/reel/1948992292745386)",
     "[15:13:12 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[15:13:08 WIB] Maya membuka sesi unggah Graph API (Video ID: 1948992292745386)...",
@@ -77,21 +84,14 @@
     "[00:32:03 WIB] BERHASIL! Tari merender Motion Graphic Reel 51.5s (8 scene) dengan vocal AI.",
     "[00:30:13 WIB] Tari merender 'The Cognitive Aperture Architecture' (51.5s @ 30fps, 8 scene)...",
     "[00:30:01 WIB] Raka menyerahkan storyboard 'The Cognitive Aperture Architecture' (8 scene) ke Tari.",
-    "[00:28:42 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[22:04:53 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Cognitive Fulcrum Protocol (https://www.facebook.com/reel/1475545884016178)",
-    "[22:04:49 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[22:04:46 WIB] Maya membuka sesi unggah Graph API (Video ID: 1475545884016178)...",
-    "[22:04:44 WIB] BERHASIL! Tari merender Motion Graphic Reel 48.0s (8 scene) dengan vocal AI.",
-    "[22:02:22 WIB] Tari merender 'The Cognitive Fulcrum Protocol' (48.0s @ 30fps, 8 scene)...",
-    "[22:02:09 WIB] Raka menyerahkan storyboard 'The Cognitive Fulcrum Protocol' (8 scene) ke Tari.",
-    "[22:01:44 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse..."
+    "[00:28:42 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-11",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-11 15:13:16 WIB"
+  "last_updated": "2026-12-11 20:26:11 WIB"
 }
