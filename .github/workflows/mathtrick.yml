@@ -35,9 +35,9 @@ jobs:
       - name: Install Dependencies & Chromium
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
           pip install --upgrade pip
-          pip install requests edge-tts playwright imageio-ffmpeg google-genai Pillow
+          pip install requests edge-tts gTTS playwright imageio-ffmpeg google-genai Pillow
           playwright install chromium --with-deps
 
       - name: Jalankan Karyawan AI Lantai 3 (Math Trick)
