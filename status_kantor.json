@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-11 18:56:07 WIB",
+  "last_updated": "2026-12-11 18:56:09 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[18:56:09 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[18:56:02 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[18:56:00 WIB] Link cadangan gagal diproses (Resolusi fisik file hanya 480x854 (wajib HD >= 720p)), cek antrean berikutnya...",
     "[18:55:31 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
@@ -122,8 +123,7 @@
     "[18:55:12 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 42 mnt): '[Multi SUB] （全集）穿越重生後，他本來想隱藏身分躺平當鹹魚，誰知開局...'",
     "[18:55:12 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[18:55:11 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 33 mnt): '🔥【全集】怎麼會有這麼好看的短劇！😱流落在外二十年，弟弟婚禮她故意穿的破破爛爛回...'",
-    "[18:55:11 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[18:55:10 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 34 mnt): '這部新劇真是爽飛了！全集看完大呼過癮！全程無嘴炮不拖戲，主角智商在線不降智，一路...'"
+    "[18:55:11 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -131,14 +131,14 @@
       "role": "AI Drama China & Barat Analyst",
       "division": "Riset & Analisis Tren YouTube",
       "status": "Working",
-      "bubble": "Menyerahkan 29 kandidat hasil analisis ke Riko"
+      "bubble": "Menunggu link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
     },
     "riko": {
       "name": "Riko",
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Mengunduh video HD & Sub Indo..."
+      "bubble": "Siap unduh link cadangan dari antrean (Panjang 0/1 & Shorts 0/1)"
     },
     "putri": {
       "name": "Putri",
@@ -159,7 +159,7 @@
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi wajib: Drama Panjang (5 mnt - 3 jam)"
+      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
     }
   },
   "published_history": [
