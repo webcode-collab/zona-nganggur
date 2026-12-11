@@ -3,6 +3,8 @@ import re
 import sys
 import json
 import time
+import math
+import hashlib
 import random
 import shutil
 import asyncio
@@ -38,16 +40,17 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 GRAPH_API_VERSION = "v27.0"
 GRAPH_BASE_URL = f"https://graph.facebook.com/{GRAPH_API_VERSION}"
 
-GEMINI_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.5-pro",
-    "gemini-2.0-flash"
+# Fallback cadangan jika endpoint discovery gagal
+FALLBACK_GEMINI_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.8-pro",
+    "gemini-3.5-flash",
+    "gemini-3.5-pro"
 ]
 
-# Variasi gaya visual, tata letak (layout), dan tipografi agar tiap postingan berbeda drastis
 VISUAL_SYSTEMS = [
     {
-        "name": "Swiss Editorial & Bold Typography",
+        "name": "Swiss Editorial Split",
         "layout_mode": "editorial_split",
         "bg_mode": "paper_grid",
         "font_heading": "Impact, 'Arial Black', sans-serif",
@@ -57,7 +60,7 @@ VISUAL_SYSTEMS = [
         "highlight": "#FACC15"
     },
     {
-        "name": "Cyber Telemetry & Blueprint HUD",
+        "name": "Cyber Telemetry Blueprint",
         "layout_mode": "hud_frame",
         "bg_mode": "radial_radar",
         "font_heading": "'Courier New', monospace",
@@ -67,17 +70,17 @@ VISUAL_SYSTEMS = [
         "highlight": "#22C55E"
     },
     {
-        "name": "Minimalist Apple / Dan Koe Monochrome + Pop",
+        "name": "Minimalist Monochrome Pop",
         "layout_mode": "full_bleed_minimal",
         "bg_mode": "clean_void",
         "font_heading": "Inter, Helvetica, Arial, sans-serif",
         "bg_dark": "#050505",
-        "bg_mid": "#121212",
-        "accent": "#FFFFFF",
+        "bg_mid": "#141414",
+        "accent": "#E2E8F0",
         "highlight": "#38BDF8"
     },
     {
-        "name": "Vox / Ali Abdaal Warm Studio Explainer",
+        "name": "Warm Studio Explainer",
         "layout_mode": "card_stack",
         "bg_mode": "diagonal_lines",
         "font_heading": "Georgia, serif",
@@ -87,7 +90,7 @@ VISUAL_SYSTEMS = [
         "highlight": "#FBBF24"
     },
     {
-        "name": "Neon Kinetic & Geometric Morphing",
+        "name": "Neon Kinetic Stage",
         "layout_mode": "floating_stage",
         "bg_mode": "starfield_drift",
         "font_heading": "Inter, Arial, sans-serif",
@@ -102,6 +105,8 @@ POLA_SPAM = re.compile(
     r"(slot|gacor|maxwin|zeus|scatter|togel|judi|depo|withdraw|situs\s*resmi|link\s*bio|crypto\s*signals|whatsapp\s*me|telegram\s*me|free\s*money|sugar\s*daddy)",
     re.IGNORECASE
 )
+
+_CACHED_ACTIVE_MODELS = []
 
 
 def waktu_wib():
@@ -196,30 +201,55 @@ def get_audio_duration_sec(filepath, ffmpeg_bin):
     return 4.5
 
 
-def _cari_model_aktif_otomatis():
+def dapatkan_model_gemini_aktif(force_refresh=False):
+    """Query langsung ke /v1beta/models agar selalu memakai model terbaru yang aktif di API Key."""
+    global _CACHED_ACTIVE_MODELS
+    if _CACHED_ACTIVE_MODELS and not force_refresh:
+        return _CACHED_ACTIVE_MODELS
+
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
         res = requests.get(url, timeout=15)
         if res.ok:
             models = res.json().get("models", [])
-            aktif = []
+            kandidat = []
             for m in models:
-                if "generateContent" in m.get("supportedGenerationMethods", []):
-                    nama = m.get("name", "").replace("models/", "")
-                    if "flash" in nama or "pro" in nama:
-                        aktif.append(nama)
-            aktif.sort(reverse=True)
-            return aktif[:4]
-    except Exception:
-        pass
-    return []
+                if "generateContent" not in m.get("supportedGenerationMethods", []):
+                    continue
+                nama = m.get("name", "").replace("models/", "")
+                if not nama.startswith("gemini-"):
+                    continue
+                # Hindari model eksperimen lama/audio-only/embedding/tts
+                if any(skip in nama for skip in ("embedding", "tts", "audio", "vision", "1.0", "1.5", "2.0")):
+                    continue
+                if "flash" in nama or "pro" in nama:
+                    kandidat.append(nama)
+
+            # Urutkan versi terbaru dulu, prioritaskan flash-latest / versi angka tertinggi
+            def skor_model(n):
+                nums = [int(x) for x in re.findall(r"\d+", n)]
+                major = nums[0] if len(nums) > 0 else 0
+                minor = nums[1] if len(nums) > 1 else 0
+                is_flash = 1 if "flash" in n else 0
+                is_exp = -1 if ("exp" in n or "preview" in n) else 0
+                return (major, minor, is_flash, is_exp, n)
+
+            kandidat.sort(key=skor_model, reverse=True)
+            if kandidat:
+                _CACHED_ACTIVE_MODELS = kandidat[:5]
+                print(f"[Gemini Discovery] Model aktif terdeteksi: {_CACHED_ACTIVE_MODELS}")
+                return _CACHED_ACTIVE_MODELS
+    except Exception as e:
+        print(f"[Gemini Discovery Warning] {e}")
+
+    return list(FALLBACK_GEMINI_MODELS)
 
 
-def _request_gemini(payload, timeout_sec=120):
+def _request_gemini(payload, timeout_sec=110):
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY belum diatur!")
 
-    kandidat_model = list(GEMINI_MODELS)
+    kandidat_model = dapatkan_model_gemini_aktif()
     sudah_dicoba = set()
     last_err = ""
 
@@ -246,16 +276,12 @@ def _request_gemini(payload, timeout_sec=120):
                     time.sleep(2)
 
         if fase == 0:
-            model_dinamis = _cari_model_aktif_otomatis()
-            if model_dinamis:
-                kandidat_model = model_dinamis
-            else:
-                break
+            kandidat_model = dapatkan_model_gemini_aktif(force_refresh=True)
 
     raise RuntimeError(last_err)
 
 
-def panggil_gemini_json(prompt_teks, timeout_sec=110):
+def panggil_gemini_json(prompt_teks, timeout_sec=100):
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {
@@ -269,7 +295,7 @@ def panggil_gemini_json(prompt_teks, timeout_sec=110):
     return json.loads(raw)
 
 
-def panggil_gemini_text(prompt_teks, timeout_sec=60, temp=0.8):
+def panggil_gemini_text(prompt_teks, timeout_sec=90, temp=0.75):
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {"temperature": temp, "maxOutputTokens": 16384}
@@ -286,19 +312,20 @@ def perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, state):
     seed_acak = f"FB Session {waktu_wib().strftime('%Y-%m-%d %H:%M:%S')} | Seed #{random.randint(10000, 99999)}"
 
     angles = [
-        "Cognitive Bias & Decision Traps",
-        "Stoic & Tactical Emotional Control",
+        "Cognitive Bias & Hidden Decision Traps",
+        "Stoic & Tactical Emotional Control Under Pressure",
         "Deep Work, Attention & Dopamine Mechanics",
         "Systems Thinking & Second-Order Consequences",
-        "Habit Architecture & Identity Shifts",
-        "Negotiation, Leverage & Social Dynamics"
+        "Habit Architecture & Identity Transformation",
+        "Negotiation, Leverage & Social Dynamics",
+        "Mental Clarity, Overthinking & Decision Velocity"
     ]
     chosen_angle = random.choice(angles)
 
     prompt = f"""
 You are RAKA, the creative director & motion storyboarder for "{CHANNEL_NAME}" Facebook Reels.
 Create a completely original US English visual metaphor story in the domain: "{chosen_angle}".
-Every post MUST feel like a brand-new video—never reuse clichés or past structures.
+Every post MUST feel like a brand-new video—never reuse past structures or clichés.
 
 Visual System: "{chosen_style['name']}" (Layout: {chosen_style['layout_mode']})
 Randomizer seed: {seed_acak}
@@ -312,7 +339,7 @@ Requirements:
 - Each segment "headline": 3 to 5 punchy uppercase words (ASCII only, no emojis) with 1 "highlight_word" taken directly from the headline.
 - Each segment "tag": 2-word stage label (e.g., "01 // TRAP", "02 // MECHANISM", "08 // SHIFT").
 - Each segment "metric_label": short 2-3 word HUD telemetry label (e.g., "FOCUS: 14%", "SIGNAL: 99%").
-- Each segment "custom_visual_brief": Specific, concrete geometric/vector motion choreography instructions for an HTML5 Canvas animator (specify exact shapes, physics, trajectories, counters, graphs, or object transformations—NO generic descriptions).
+- Each segment "custom_visual_brief": Concrete geometric/vector motion choreography instructions for an HTML5 Canvas animator (specify exact shapes, physics, trajectories, counters, graphs, or object transformations).
 
 Return ONLY a valid JSON object:
 {{
@@ -335,7 +362,7 @@ Return ONLY a valid JSON object:
     data_naskah = None
     for coba in range(1, 4):
         try:
-            data_naskah = panggil_gemini_json(prompt, timeout_sec=95)
+            data_naskah = panggil_gemini_json(prompt, timeout_sec=100)
             if data_naskah and len(data_naskah.get("segments", [])) >= 6:
                 break
         except Exception as e:
@@ -449,6 +476,34 @@ async def _buat_audio_dan_timeline(segments, audio_path, ffmpeg_bin):
     return total_dur, timeline
 
 
+def _validasi_sintaks_js(js_code):
+    """Memeriksa validitas sintaks JavaScript memakai Node.js sebelum dirender di Playwright."""
+    if not js_code or "function drawCustomScene" not in js_code:
+        return False
+    # Cek keseimbangan kurung kurawal dasar
+    if js_code.count("{") != js_code.count("}") or js_code.count("(") != js_code.count(")"):
+        return False
+
+    node_bin = shutil.which("node")
+    if not node_bin:
+        return True
+
+    tmp_js = os.path.abspath(f"tmp_check_{random.randint(10000, 99999)}.js")
+    try:
+        with open(tmp_js, "w", encoding="utf-8") as f:
+            f.write(js_code)
+        res = subprocess.run([node_bin, "--check", tmp_js], capture_output=True, text=True, timeout=15)
+        return res.returncode == 0
+    except Exception:
+        return False
+    finally:
+        if os.path.exists(tmp_js):
+            try:
+                os.remove(tmp_js)
+            except Exception:
+                pass
+
+
 def _tari_tulis_kode_visual_unik(data_naskah, timeline):
     """Tari menulis fungsi JavaScript Canvas 2D khusus untuk topik & visual brief video ini."""
     briefs = [
@@ -462,69 +517,156 @@ def _tari_tulis_kode_visual_unik(data_naskah, timeline):
     ]
 
     prompt = f"""
-You are TARI, an elite creative technologist & HTML5 Canvas 2D motion graphics programmer.
-Write ONLY a valid JavaScript function named `drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE)` that renders bespoke, high-craft vector motion graphics for EACH scene of this specific video.
+You are TARI, an elite HTML5 Canvas 2D motion graphics engineer.
+Write ONLY a rock-solid, bug-free JavaScript function named `drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE)` that draws bespoke vector motion graphics for EACH scene of this video.
 
 Topic: {json.dumps(data_naskah.get("topic"))}
 Visual System: {json.dumps(data_naskah.get("visual_system"))}
-Scenes to animate:
+Scenes:
 {json.dumps(briefs, indent=2)}
 
-STRICT TECHNICAL RULES:
-1. Output ONLY raw JavaScript code defining `function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{ ... }}`. Do NOT include markdown fences, HTML tags, or explanations.
-2. `seg.index` ranges from 0 to {len(timeline) - 1}. Write a distinct `switch (seg.index)` branch for EVERY single scene index so every scene has completely different geometry, physics, and visual storytelling matching its `visual_brief`!
-3. Coordinates: `(cx, cy)` is the center of the stage (`cw` width ~900, `ch` height ~780). Keep all drawings safely within `[-cw*0.42, cw*0.42]` and `[-ch*0.42, ch*0.42]` around `(cx, cy)`.
-4. `p` is normalized scene progress `0.0` to `1.0`. `t` is global time in seconds. Use smooth easing (`const ease = 1 - Math.pow(1 - p, 3);`) and secondary oscillation (`Math.sin(t * 4)`).
-5. Use `PALETTE.accent`, `PALETTE.highlight`, `#FFFFFF`, and `rgba(...)` with crisp line widths (3–10px), glow (`ctx.shadowBlur`), geometric primitives, procedural charts/nodes/waves/levers/particles, and clear visual progression from `p=0` to `p=1`.
-6. NEVER reference external images, DOM elements, or undeclared variables. Wrap drawing inside `ctx.save(); ... ctx.restore();`.
+CRITICAL ANTI-BUG RULES:
+1. Output ONLY raw JavaScript code defining `function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{ ... }}`. NO markdown fences, NO backticks, NO explanations.
+2. `seg.index` goes from 0 to {len(timeline) - 1}. Implement `switch (seg.index)` with a distinct case for EVERY scene index (0..{len(timeline) - 1}) plus a `default:` case.
+3. Always start with `ctx.save(); ctx.translate(cx, cy);` and end with `ctx.restore();`. Draw within `[-340, 340]` on X and `[-300, 300]` on Y.
+4. Use ONLY standard Canvas 2D methods (`beginPath`, `moveTo`, `lineTo`, `arc`, `rect`, `stroke`, `fill`, `rotate`, `scale`, `fillText`). Avoid `roundRect` inside `drawCustomScene` so older/headless engines never throw.
+5. Guard all divisions (`Math.max(0.001, ...)`), declare all variables with `const`/`let`, and NEVER reference external images or DOM APIs.
+6. Make animations rich, geometric, smooth (`const ease = 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 3);`), using `PALETTE.accent`, `PALETTE.highlight`, and `#FFFFFF`.
 """
-    raw_js = panggil_gemini_text(prompt, timeout_sec=95, temp=0.85)
-    raw_js = re.sub(r"^```(?:javascript|js)?|```$", "", raw_js, flags=re.MULTILINE).strip()
-    if "function drawCustomScene" not in raw_js:
-        raise ValueError("Output JS Tari tidak memuat fungsi drawCustomScene.")
-    return raw_js
+    for attempt in range(2):
+        raw_js = panggil_gemini_text(prompt, timeout_sec=95, temp=0.75)
+        raw_js = re.sub(r"^```(?:javascript|js)?|```$", "", raw_js, flags=re.MULTILINE).strip()
+        if _validasi_sintaks_js(raw_js):
+            return raw_js
+
+    raise ValueError("JS buatan AI gagal lolos pemeriksaan sintaks Node.js.")
 
 
 def _bangun_html_motion_engine(html_path, data_naskah, timeline, custom_js_code):
-    """Master HTML5 Canvas Engine dengan multi-layout, multi-background, dan kode animasi unik per postingan."""
+    """Master HTML5 Canvas Engine dengan multi-layout, multi-background, dan generator prosedural parametrik."""
     vsys = data_naskah["visual_system"]
     vsys_json = json.dumps(vsys)
     timeline_json = json.dumps(timeline)
+    topic_seed = int(hashlib.sha256(data_naskah.get("topic", "seed").encode("utf-8")).hexdigest()[:8], 16)
 
-    fallback_js = """
-function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {
+    # Mesin prosedural parametrik: setiap kombinasi (topic_seed + seg.index) menghasilkan geometri berbeda
+    procedural_js = f"""
+function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{
   ctx.save();
   ctx.translate(cx, cy);
-  const ease = 1 - Math.pow(1 - p, 3);
-  const sides = 3 + (seg.index % 5);
-  const baseR = 130 + ease * 85;
-  for (let layer = 0; layer < 3; layer++) {
-    ctx.save();
-    ctx.rotate(t * (layer % 2 === 0 ? 0.6 : -0.45) + layer * 0.5);
-    ctx.strokeStyle = layer === 0 ? PALETTE.highlight : PALETTE.accent;
-    ctx.globalAlpha = 1 - layer * 0.28;
-    ctx.lineWidth = 6 - layer * 1.5;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = 1 - Math.pow(1 - clamp(p, 0, 1), 3);
+  const smooth = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const seed = ({topic_seed} + seg.index * 7919) >>> 0;
+  const mode = (seed + seg.index) % 6;
+
+  if (mode === 0) {{
+    // Multi-ring Orbital Alignment
+    const rings = 3 + (seed % 3);
+    ctx.fillStyle = PALETTE.highlight;
+    ctx.beginPath(); ctx.arc(0, 0, 26 + Math.sin(t * 5) * 4, 0, Math.PI * 2); ctx.fill();
+    for (let r = 1; r <= rings; r++) {{
+      const rad = r * 72;
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
+      const startA = (seed % 6) + r * 1.3 + t * (1.8 - r * 0.25);
+      const ang = startA * (1 - smooth);
+      ctx.fillStyle = r % 2 === 0 ? PALETTE.highlight : PALETTE.accent;
+      ctx.beginPath(); ctx.arc(Math.cos(ang) * rad, Math.sin(ang) * rad, 14, 0, Math.PI * 2); ctx.fill();
+    }}
+  }} else if (mode === 1) {{
+    // Dynamic Bar/Vector Growth Chart
+    const cols = 6 + (seed % 4);
+    const barW = 46;
+    const gap = 22;
+    const totalW = cols * barW + (cols - 1) * gap;
+    for (let i = 0; i < cols; i++) {{
+      const ratio = ((i + 1) / cols);
+      const targetH = 60 + Math.pow(ratio, 1.5) * 320;
+      const curH = targetH * ease;
+      const bx = -totalW / 2 + i * (barW + gap);
+      ctx.fillStyle = i === cols - 1 ? PALETTE.highlight : PALETTE.accent;
+      ctx.globalAlpha = 0.35 + 0.65 * ratio;
+      ctx.fillRect(bx, 180 - curH, barW, curH);
+    }}
+    ctx.globalAlpha = 1;
+  }} else if (mode === 2) {{
+    // Harmonic Wave Convergence
+    ctx.strokeStyle = PALETTE.accent;
+    ctx.lineWidth = 7;
     ctx.beginPath();
-    const r = baseR - layer * 38;
-    for (let i = 0; i <= sides; i++) {
-      const a = (i / sides) * Math.PI * 2;
-      const x = Math.cos(a) * r;
-      const y = Math.sin(a) * r;
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
+    const freq = 0.018 + (seed % 5) * 0.004;
+    for (let x = -310; x <= 310; x += 6) {{
+      const clean = Math.sin(x * freq - t * 5) * 110;
+      const noise = Math.sin(x * 0.11 + t * 12) * 65 * (1 - smooth);
+      const y = clean + noise;
+      if (x === -310) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }}
     ctx.stroke();
-    ctx.restore();
-  }
-  ctx.fillStyle = PALETTE.highlight;
-  ctx.beginPath();
-  ctx.arc(0, 0, 22 + Math.sin(t * 6) * 5, 0, Math.PI * 2);
-  ctx.fill();
+  }} else if (mode === 3) {{
+    // Geometric Polygon Morphing
+    const sides = 3 + ((seed + seg.index) % 6);
+    for (let layer = 0; layer < 4; layer++) {{
+      ctx.save();
+      ctx.rotate(t * (layer % 2 === 0 ? 0.55 : -0.4) * (1 - smooth * 0.7) + layer * 0.35);
+      ctx.strokeStyle = layer === 0 ? PALETTE.highlight : PALETTE.accent;
+      ctx.globalAlpha = 1 - layer * 0.2;
+      ctx.lineWidth = 5;
+      const rad = (75 + layer * 55) * (0.4 + 0.6 * ease);
+      ctx.beginPath();
+      for (let s = 0; s <= sides; s++) {{
+        const a = (s / sides) * Math.PI * 2;
+        const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }}
+      ctx.closePath(); ctx.stroke();
+      ctx.restore();
+    }}
+  }} else if (mode === 4) {{
+    // Focused Beam / Prism Convergence
+    const rays = 5 + (seed % 4);
+    for (let i = 0; i < rays; i++) {{
+      const off = (i - (rays - 1) / 2) * 58;
+      ctx.strokeStyle = 'rgba(255,255,255,0.32)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-310, off); ctx.lineTo(-30, off * 0.2); ctx.stroke();
+    }}
+    ctx.strokeStyle = PALETTE.accent;
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(95, 80); ctx.lineTo(-95, 80); ctx.closePath(); ctx.stroke();
+    ctx.strokeStyle = PALETTE.highlight;
+    ctx.lineWidth = 12;
+    ctx.beginPath(); ctx.moveTo(45, 0); ctx.lineTo(45 + 275 * ease, 0); ctx.stroke();
+  }} else {{
+    // Constellation Node Network
+    const count = 6;
+    const pts = [];
+    for (let i = 0; i < count; i++) {{
+      const x = -260 + (i / (count - 1)) * 520;
+      const y = Math.sin(i * 1.7 + (seed % 5)) * 120 - i * 22;
+      pts.push({{ x, y }});
+    }}
+    const prog = ease * (count - 1);
+    ctx.strokeStyle = PALETTE.accent;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    for (let i = 0; i < count; i++) {{
+      if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
+      else if (i <= prog) ctx.lineTo(pts[i].x, pts[i].y);
+    }}
+    ctx.stroke();
+    for (let i = 0; i < count; i++) {{
+      const on = prog >= i - 0.1;
+      ctx.fillStyle = on ? PALETTE.highlight : 'rgba(255,255,255,0.25)';
+      ctx.beginPath(); ctx.arc(pts[i].x, pts[i].y, on ? 18 : 11, 0, Math.PI * 2); ctx.fill();
+    }}
+  }}
   ctx.restore();
-}
+}}
 """
 
-    active_scene_js = custom_js_code if custom_js_code else fallback_js
+    active_scene_js = custom_js_code if custom_js_code else procedural_js
 
     html_code = """<!DOCTYPE html>
 <html lang="en">
@@ -573,7 +715,7 @@ function wrapLines(text, maxWidth, font) {
 
 __CUSTOM_SCENE_JS__
 
-function drawDynamicBackground(t, segIdx) {
+function drawDynamicBackground(t) {
   const grad = ctx.createRadialGradient(W * 0.5, H * 0.42, 80, W * 0.5, H * 0.5, 1180);
   grad.addColorStop(0, PALETTE.bg_mid);
   grad.addColorStop(1, PALETTE.bg_dark);
@@ -635,7 +777,7 @@ window.renderAtTime = function(t) {
   const popIn = easeOutBack(clamp(p / 0.16, 0, 1));
   const layout = PALETTE.layout_mode || 'floating_stage';
 
-  drawDynamicBackground(t, seg.index);
+  drawDynamicBackground(t);
 
   // Top Segmented Progress Bar
   const barTotalW = 920, barGap = 10;
@@ -654,7 +796,6 @@ window.renderAtTime = function(t) {
     }
   }
 
-  // Adaptive Layout Geometry per Visual System
   let headY = 330;
   let cardX = 90, cardY = 520, cardW = 900, cardH = 810;
   let subY = 1445;
@@ -669,7 +810,6 @@ window.renderAtTime = function(t) {
     cardX = 75; cardY = 500; cardW = 930; cardH = 830;
   }
 
-  // Stage Badge
   if (layout !== 'editorial_split') {
     ctx.save();
     ctx.font = '700 25px Inter, Arial, sans-serif';
@@ -686,7 +826,6 @@ window.renderAtTime = function(t) {
     ctx.restore();
   }
 
-  // Dynamic Headline
   ctx.save();
   ctx.translate(W / 2, headY + (1 - popIn) * 22);
   ctx.globalAlpha = clamp(p / 0.12, 0, 1);
@@ -720,7 +859,6 @@ window.renderAtTime = function(t) {
   });
   ctx.restore();
 
-  // Visual Stage Container
   ctx.save();
   if (layout !== 'full_bleed_minimal') {
     ctx.fillStyle = 'rgba(13, 20, 38, 0.72)';
@@ -731,10 +869,8 @@ window.renderAtTime = function(t) {
     ctx.beginPath(); ctx.roundRect(cardX, cardY, cardW, cardH, rad); ctx.clip();
   }
 
-  // Render Unique Custom Scene Choreography
   drawCustomScene(ctx, seg, p, t, cardX + cardW / 2, cardY + cardH / 2, cardW, cardH, PALETTE);
 
-  // Telemetry Overlay
   ctx.font = '600 22px monospace';
   ctx.fillStyle = 'rgba(255,255,255,0.55)';
   ctx.textAlign = 'left';
@@ -744,7 +880,6 @@ window.renderAtTime = function(t) {
   ctx.fillText((seg.metric_label || 'SIGNAL: 100%').toUpperCase(), cardX + cardW - 34, cardY + 46);
   ctx.restore();
 
-  // Word-by-Word Kinetic Subtitles
   ctx.save();
   const subFont = '600 38px Inter, Arial, sans-serif';
   const subLines = wrapLines(seg.text || '', 880, subFont);
@@ -772,7 +907,6 @@ window.renderAtTime = function(t) {
   });
   ctx.restore();
 
-  // Watermark Footer
   ctx.save();
   ctx.font = '700 25px Inter, Arial, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.42)';
@@ -836,6 +970,7 @@ def main():
     ]
 
     proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
+    page_errors = []
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(
@@ -843,12 +978,17 @@ def main():
                 args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
             )
             page = browser.new_page(viewport={{"width": WIDTH, "height": HEIGHT}}, device_scale_factor=1)
+            page.on("pageerror", lambda err: page_errors.append(str(err)))
             page.goto(HTML_URI, wait_until="load")
             canvas = page.locator("#stage")
 
-            page.evaluate("window.renderAtTime", 1.0)
-            sample = canvas.screenshot(type="jpeg", quality=85, animations="disabled")
-            assert len(sample) > 15000, "Canvas render kosong!"
+            # Uji render awal & tengah sebelum memulai loop penuh
+            for test_t in (0.5, TOTAL_DUR * 0.5):
+                page.evaluate("window.renderAtTime", test_t)
+                if page_errors:
+                    raise RuntimeError(f"JS Runtime Error: {{page_errors[0]}}")
+                sample = canvas.screenshot(type="jpeg", quality=85, animations="disabled")
+                assert len(sample) > 15000, "Canvas render kosong!"
 
             for idx in range(TOTAL_FRAMES):
                 t = idx / FPS
@@ -886,15 +1026,14 @@ def perintahkan_tari_render_reel(data_naskah, state):
     update_crew(state, "tari", "Working", "Merekam vocal AI per-scene untuk sinkronisasi presisi...")
     total_dur, timeline = asyncio.run(_buat_audio_dan_timeline(data_naskah["segments"], temp_audio, ffmpeg_bin))
 
-    update_crew(state, "tari", "Working", "Tari menulis kode animasi Canvas 2D unik khusus topik ini...")
+    update_crew(state, "tari", "Working", "Tari menulis & memvalidasi kode animasi Canvas 2D unik...")
     custom_js = ""
     try:
         custom_js = _tari_tulis_kode_visual_unik(data_naskah, timeline)
-        tambah_log(state, "Tari berhasil menulis kode animasi Canvas 2D khusus untuk video ini.")
+        tambah_log(state, "Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.")
     except Exception as e:
-        tambah_log(state, f"Tari memakai mesin vektor prosedural cadangan ({e}).")
+        tambah_log(state, f"Tari memakai mesin prosedural parametrik ({e}).")
 
-    # Coba render dengan kode unik Tari; jika ada syntax/runtime error di JS buatan AI, otomatis fallback ke engine cadangan
     for mode_render in ("custom", "fallback"):
         use_js = custom_js if (mode_render == "custom" and custom_js) else ""
         if mode_render == "fallback" and not custom_js:
@@ -909,7 +1048,7 @@ def perintahkan_tari_render_reel(data_naskah, state):
         if hasil.returncode == 0 and os.path.exists(out_mp4) and os.path.getsize(out_mp4) >= 50000:
             break
         elif mode_render == "custom":
-            tambah_log(state, "Kode animasi custom mengalami error saat uji render, Tari beralih ke mode cadangan...")
+            tambah_log(state, "Animasi custom ditolak saat pre-check browser, beralih ke mesin prosedural parametrik...")
         else:
             err_msg = (hasil.stderr or hasil.stdout or "Unknown render error")[-600:]
             raise RuntimeError(f"Render gagal: {err_msg}")
