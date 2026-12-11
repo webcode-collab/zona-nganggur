@@ -5,7 +5,7 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Ep 4: 'Trik Pembagian 5 Cepat...' siap!"
+      "bubble": "Ep 4: 'Trik Pembagian 5 Tanpa...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -38,25 +38,25 @@
   },
   "deleted_judol_count": 0,
   "logs": [
-    "[06:08:37 WIB] SUKSES TAYANG [Math Trick Ep 4 | #1/5]: Trik Pembagian 5 Cepat Tanpa Porogapit (https://www.facebook.com/reel/1161978743369400)",
-    "[06:08:30 WIB] Maya membuka sesi unggah Graph API (Video ID: 1161978743369400)...",
-    "[06:08:29 WIB] BERHASIL! Video Episode 4 selesai dirender (69.4 detik).",
-    "[06:05:56 WIB] Tari merender Episode 4 ('Trik Pembagian 5 Cepat Tanpa Porogapit', 69.4s @ 30fps)...",
-    "[06:05:25 WIB] Raka menyerahkan naskah Episode 4 ('Trik Pembagian 5 Cepat Tanpa Porogapit') ke Tari.",
-    "[06:04:47 WIB] Bos Jem memulai produksi terjadwal Reel #1/5 (Episode 4)..."
+    "[06:13:54 WIB] SUKSES TAYANG [Math Trick Ep 4 | #1/5]: Trik Pembagian 5 Tanpa Porogapit (https://www.facebook.com/reel/3105123779879564)",
+    "[06:13:48 WIB] Maya membuka sesi unggah Graph API (Video ID: 3105123779879564)...",
+    "[06:13:47 WIB] BERHASIL! Video Episode 4 selesai dirender (72.3 detik).",
+    "[06:10:34 WIB] Tari merender Episode 4 ('Trik Pembagian 5 Tanpa Porogapit', 72.3s @ 30fps)...",
+    "[06:09:59 WIB] Raka menyerahkan naskah Episode 4 ('Trik Pembagian 5 Tanpa Porogapit') ke Tari.",
+    "[06:08:36 WIB] Bos Jem memulai produksi terjadwal Reel #1/5 (Episode 4)..."
   ],
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-12",
     "reels_count": 1,
-    "last_post_epoch": 1797030517
+    "last_post_epoch": 1797030834
   },
   "active_work": 0,
   "latest_post": {
     "episode": 4,
-    "title": "Trik Pembagian 5 Cepat Tanpa Porogapit",
-    "fb_url": "https://www.facebook.com/reel/1161978743369400"
+    "title": "Trik Pembagian 5 Tanpa Porogapit",
+    "fb_url": "https://www.facebook.com/reel/3105123779879564"
   },
-  "last_updated": "2026-12-12 06:08:37 WIB"
+  "last_updated": "2026-12-12 06:13:55 WIB"
 }

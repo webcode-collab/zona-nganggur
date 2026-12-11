@@ -1,0 +1,86 @@
+{
+  "episode_number": 4,
+  "topic": "Trik Pembagian 5 Tanpa Porogapit",
+  "challenge_question": "421 ÷ 5 = ?",
+  "challenge_answer": "84.2",
+  "art_direction": "Emerald Smart-Board Studio",
+  "diagram_type": "digit_split",
+  "fb_caption": "Masih membagi angka lima pakai cara porogapit panjang yang bikin pusing dan habisin kertas? Tinggalkan cara lama itu sekarang juga!\n\nTernyata cukup kalikan dua angkanya, lalu geser satu koma dari belakang. Langsung ketemu jawabannya cuma dalam tiga detik tanpa kalkulator! Coba buktikan sendiri di soal tantangan ini: 421 ÷ 5 = ? Tulis jawabanmu di kolom komentar dan jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikCepat #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH PAKAI POROGAPIT?!",
+      "visual_main": "314 ÷ 5 = ?",
+      "visual_sub": "Trik Bagi 5 Cepat Tanpa Cakar Kertas!",
+      "voice_text": "Eh, kalau ketemu pembagian lima, masih pusing bikin coret-coretan porogapit? Tinggalin cara lama yang ribet itu, pakai trik kilat tiga detik ini!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL KILAT ⚡",
+      "headline": "FOKUS KE ANGKA DEPANNYA!",
+      "visual_main": "314 ÷ 5",
+      "visual_sub": "Perhatikan Angka 314",
+      "voice_text": "Oke, perhatiin ya! Misalnya ada soal tiga ratus empat belas dibagi lima. Kuncinya simpel banget, kita sama sekali nggak perlu membagi!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "KALI DUA ANGKA UTAMANYA",
+      "visual_main": "314 × 2 = 628",
+      "visual_sub": "Lipat Gandakan Angkanya",
+      "voice_text": "Langkah pertama, cukup kalikan angka utamanya dengan dua. Tiga ratus empat belas dikali dua, hasilnya enam ratus dua puluh delapan. Gampang banget kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 ✅",
+      "headline": "GESER SATU KOMA!",
+      "visual_main": "628 ➔ 62.8",
+      "visual_sub": "Hasil Akhir: 314 ÷ 5 = 62.8",
+      "voice_text": "Langkah kedua, tinggal geser koma satu angka dari kanan. Dari enam ratus dua puluh delapan, jadinya enam puluh dua koma delapan. Mantap, itu dia jawaban akhirnya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU 🔥",
+      "headline": "GILIRAN KAMU TEBAK!",
+      "visual_main": "421 ÷ 5 = ?",
+      "visual_sub": "Tulis Jawabanmu di Kolom Komentar!",
+      "voice_text": "Nah, sekarang giliran kamu! Kalau empat ratus dua puluh satu dibagi lima, berapa hasilnya? Coba tebak dan tulis di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW US ⭐",
+      "headline": "MAU TRIK KILAT LAINNYA?",
+      "visual_main": "Simpan & Bagikan Video Ini!",
+      "visual_sub": "Trik Hitung Cepat Setiap Hari",
+      "voice_text": "Biar kamu makin jago hitung cepat tanpa kalkulator, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    }
+  ],
+  "visual_system": {
+    "name": "Emerald Smart-Board Studio",
+    "bg_mode": "diagonal_rulers",
+    "bg_dark": "#071A17",
+    "bg_card": "#0E2924",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#38BDF8"
+  }
+}
