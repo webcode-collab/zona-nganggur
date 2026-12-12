@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Torsional Cam Ch...' siap!"
+      "bubble": "Konsep unik 'The Pneumatic Bypass...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Torsional Cam Chamber",
+      "title": "The Pneumatic Bypass Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 305328,
-      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
+      "engagement_score": 822124,
+      "dub_type": "HUD_FRAME • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Torsional Cam Chamber",
-    "fb_url": "https://www.facebook.com/reel/1009199671870658"
+    "fb_title": "The Pneumatic Bypass Protocol",
+    "fb_url": "https://www.facebook.com/reel/1515773277326135"
   },
   "logs": [
+    "[11:09:25 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Pneumatic Bypass Protocol (https://www.facebook.com/reel/1515773277326135)",
+    "[11:09:21 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[11:09:15 WIB] Maya membuka sesi unggah Graph API (Video ID: 1515773277326135)...",
+    "[11:09:14 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 40.7s (7 scene).",
+    "[11:07:45 WIB] Tari merender 'The Pneumatic Bypass Protocol' (40.7s @ 30fps, mode=custom)...",
+    "[11:07:45 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[11:05:59 WIB] Raka menyerahkan storyboard 'The Pneumatic Bypass Protocol' (Cyber Telemetry Blueprint, 7 scene) ke Tari.",
+    "[11:05:03 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[06:23:29 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Torsional Cam Chamber (https://www.facebook.com/reel/1009199671870658)",
     "[06:23:26 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[06:23:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 1009199671870658)...",
@@ -76,22 +84,14 @@
     "[15:13:12 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[15:13:08 WIB] Maya membuka sesi unggah Graph API (Video ID: 1948992292745386)...",
     "[15:13:06 WIB] BERHASIL! Tari merender Motion Graphic Reel 47.7s (8 scene) dengan vocal AI.",
-    "[15:10:51 WIB] Tari merender 'The Vector Synthesis Protocol' (47.7s @ 30fps, 8 scene)...",
-    "[15:10:38 WIB] Raka menyerahkan storyboard 'The Vector Synthesis Protocol' (8 scene) ke Tari.",
-    "[15:10:01 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[14:02:00 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Entropy Convergence Model (https://www.facebook.com/reel/1047707201054473)",
-    "[14:01:57 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[14:01:54 WIB] Maya membuka sesi unggah Graph API (Video ID: 1047707201054473)...",
-    "[14:01:53 WIB] BERHASIL! Tari merender Motion Graphic Reel 49.2s (8 scene) dengan vocal AI.",
-    "[13:59:28 WIB] Tari merender 'The Entropy Convergence Model' (49.2s @ 30fps, 8 scene)...",
-    "[13:59:18 WIB] Raka menyerahkan storyboard 'The Entropy Convergence Model' (8 scene) ke Tari."
+    "[15:10:51 WIB] Tari merender 'The Vector Synthesis Protocol' (47.7s @ 30fps, 8 scene)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-12",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-12 06:23:30 WIB"
+  "last_updated": "2026-12-12 11:09:25 WIB"
 }

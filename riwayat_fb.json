@@ -1,24 +1,26 @@
 {
   "topics": [
-    "The Acoustic Tuning Circuit",
-    "The Magnetic Polarity Blueprint",
-    "The Vector Synthesis Protocol",
-    "The Synaptic Velocity Engine",
-    "The Scuba Ascent Blueprint",
+    "The Pneumatic Bypass Protocol",
     "The Sandglass Velocity Blueprint",
-    "The Gravity Lift Blueprint",
-    "The Gyrostatic Momentum Model",
-    "The Fractal Prism Blueprint",
-    "The Cognitive Fulcrum Protocol",
-    "The Orbital Escape Blueprint",
+    "The Scuba Ascent Blueprint",
+    "The Magnetic Polarity Blueprint",
     "The Entropy Convergence Model",
     "The Lantern Drift Blueprint",
-    "The Cognitive Aperture Architecture",
     "The Elastic Threshold Framework",
-    "The Torsional Cam Chamber"
+    "The Orbital Escape Blueprint",
+    "The Cognitive Aperture Architecture",
+    "The Torsional Cam Chamber",
+    "The Acoustic Tuning Circuit",
+    "The Cognitive Fulcrum Protocol",
+    "The Fractal Prism Blueprint",
+    "The Synaptic Velocity Engine",
+    "The Gyrostatic Momentum Model",
+    "The Gravity Lift Blueprint",
+    "The Vector Synthesis Protocol"
   ],
   "styles": [
-    "Neon Kinetic Stage"
+    "Neon Kinetic Stage",
+    "Cyber Telemetry Blueprint"
   ],
   "published_files": [
     "motion_pulse_reel_20261207_122450.mp4 (ID:1816828839428965)",
@@ -36,7 +38,8 @@
     "motion_pulse_reel_20261211_151038.mp4 (ID:1948992292745386)",
     "motion_pulse_reel_20261211_202326.mp4 (ID:1482375859921727)",
     "motion_pulse_reel_20261212_015328.mp4 (ID:2437845090375864)",
-    "motion_pulse_reel_20261212_062007.mp4 (ID:1009199671870658)"
+    "motion_pulse_reel_20261212_062007.mp4 (ID:1009199671870658)",
+    "motion_pulse_reel_20261212_110559.mp4 (ID:1515773277326135)"
   ],
   "replied_comment_ids": []
 }
