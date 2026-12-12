@@ -1,28 +1,30 @@
 {
   "topics": [
-    "The Gravity Lift Blueprint",
-    "The Pneumatic Bypass Protocol",
-    "The Orbital Escape Blueprint",
-    "The Lantern Drift Blueprint",
-    "The Magnetic Polarity Blueprint",
-    "The Synaptic Velocity Engine",
-    "The Vector Synthesis Protocol",
-    "The Torsional Cam Chamber",
-    "The Cognitive Fulcrum Protocol",
-    "The Modular Keel Architecture",
-    "The Cognitive Aperture Architecture",
-    "The Acoustic Tuning Circuit",
-    "The Sandglass Velocity Blueprint",
-    "The Gyrostatic Momentum Model",
-    "The Entropy Convergence Model",
     "The Fractal Prism Blueprint",
+    "The Lantern Drift Blueprint",
+    "The Cognitive Fulcrum Protocol",
+    "The Orbital Escape Blueprint",
+    "The Gravity Lift Blueprint",
+    "The Vector Synthesis Protocol",
+    "The Pneumatic Bypass Protocol",
+    "The Gyrostatic Momentum Model",
+    "The Sandglass Velocity Blueprint",
+    "The Magnetic Polarity Blueprint",
+    "The Scuba Ascent Blueprint",
     "The Elastic Threshold Framework",
-    "The Scuba Ascent Blueprint"
+    "The Acoustic Tuning Circuit",
+    "The Torsional Cam Chamber",
+    "The Entropy Convergence Model",
+    "The Synaptic Velocity Engine",
+    "The Inertial Ratchet Trap",
+    "The Modular Keel Architecture",
+    "The Cognitive Aperture Architecture"
   ],
   "styles": [
     "Neon Kinetic Stage",
     "Cyber Telemetry Blueprint",
-    "Swiss Editorial Split"
+    "Swiss Editorial Split",
+    "Minimalist Monochrome Pop"
   ],
   "published_files": [
     "motion_pulse_reel_20261207_122450.mp4 (ID:1816828839428965)",
@@ -42,7 +44,8 @@
     "motion_pulse_reel_20261212_015328.mp4 (ID:2437845090375864)",
     "motion_pulse_reel_20261212_062007.mp4 (ID:1009199671870658)",
     "motion_pulse_reel_20261212_110559.mp4 (ID:1515773277326135)",
-    "motion_pulse_reel_20261212_135755.mp4 (ID:1434426582098949)"
+    "motion_pulse_reel_20261212_135755.mp4 (ID:1434426582098949)",
+    "motion_pulse_reel_20261212_152111.mp4 (ID:1193720773305176)"
   ],
   "replied_comment_ids": []
 }

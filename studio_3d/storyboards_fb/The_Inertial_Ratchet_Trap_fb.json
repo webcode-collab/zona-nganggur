@@ -1,0 +1,82 @@
+{
+  "topic": "The Inertial Ratchet Trap",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Minimalist Monochrome Pop",
+  "fb_caption": "We often mistake stubborn inertia for heroic endurance. When you've poured months into a failing initiative, your brain manufactures an irrational commitment: walking away feels like erasing your own history. But past investment is already spent, whether you stay or fold.\n\nThe real cost isn't what you already surrendered—it's the compounding loss of staying locked into a sinking trajectory. What project or commitment are you holding onto simply because quitting hurts your pride?\n\n#MotionPulse #MentalModels #Psychology #DecisionMaking #CognitiveBias #SunkCostFallacy",
+  "segments": [
+    {
+      "text": "You keep pouring energy into dying projects simply because you started them.",
+      "headline": "THE SUNK COST ILLUSION",
+      "highlight_word": "ILLUSION",
+      "tag": "01 // HOOK",
+      "metric_label": "SUNK CAPITAL: 84%",
+      "custom_visual_brief": "Pitch-black canvas. A minimalist vertical funnel drawn with ultra-fine 1px white lines. Small hollow white circles rain steadily down into the neck of the funnel, collecting into an overflowing basin highlighted with a neon acid-yellow pulse (#E2F800). A downward vector arrow ticks in micro-increments at 60fps."
+    },
+    {
+      "text": "Every past investment clicks like a one-way ratchet, preventing your graceful retreat.",
+      "headline": "ONE WAY RATCHET GEAR",
+      "highlight_word": "RATCHET",
+      "tag": "02 // MECHANISM",
+      "metric_label": "RETREAT: BLOCKED",
+      "custom_visual_brief": "The funnel flattens into an oversized technical ratchet wheel rendered in stark white outlines. A mechanical pawl clicks downward between sharp triangular teeth with spring recoil physics. Every clockwise rotation emits an expanding acid-yellow concentric ring, while counter-clockwise movement is locked solid."
+    },
+    {
+      "text": "Pride convinces you that walking away now wastes everything already spent.",
+      "headline": "EGO DISGUISES SUNK LOSS",
+      "highlight_word": "EGO",
+      "tag": "03 // ILLUSION",
+      "metric_label": "EGO TAX: +68%",
+      "custom_visual_brief": "A central silhouette of a balanced geometric square begins to distort as an internal wireframe cage expands. Bold typography ghosts behind the geometry while white horizontal calipers clamp down from both canvas borders, visually compressing the center square until its perimeter glows saturated acid-yellow under pressure."
+    },
+    {
+      "text": "So you double down on bad bets, feeding dead weight fresh fuel.",
+      "headline": "FEEDING A DEAD WEIGHT",
+      "highlight_word": "DEAD",
+      "tag": "04 // SPIRAL",
+      "metric_label": "BURNDOWN: CRITICAL",
+      "custom_visual_brief": "Split screen technical diagram. Left side: an anchor-shaped downward vector sinking across a linear grid. Right side: rapid geometric fuel bars in stark monochrome discharging horizontally into the sinking anchor. Particle sparks fly off the anchor in high-contrast acid-yellow streaks upon each impact."
+    },
+    {
+      "text": "Sunk resources are completely gone whether you abandon the mission or not.",
+      "headline": "PAST SPEND IS GONE",
+      "highlight_word": "GONE",
+      "tag": "05 // REALITY",
+      "metric_label": "RECOVERY: 0.0%",
+      "custom_visual_brief": "A thick horizontal baseline bisects the screen. A massive accumulated cluster of white vector nodes above the line suddenly loses opacity and fractures into falling binary dust, crossing a threshold marked with an acid-yellow zero line. The canvas flashes clean, leaving only empty coordinate axes."
+    },
+    {
+      "text": "Measure only future return against the fresh capital you must invest tomorrow.",
+      "headline": "EVALUATE FUTURE COST ONLY",
+      "highlight_word": "FUTURE",
+      "tag": "06 // CRITERIA",
+      "metric_label": "FUTURE ROI: +42%",
+      "custom_visual_brief": "Two clean geometric trajectories emerge from the origin: a decaying dashed gray line sloping downward, and a razor-sharp solid white ray angled upward at 45 degrees. A single vibrant acid-yellow crosshair locks onto the upward ray, with HUD coordinate text floating dynamically beside it."
+    },
+    {
+      "text": "Disengage the mechanical pawl and sever emotional ties to expired efforts.",
+      "headline": "SEVER THE EXPIRED EFFORT",
+      "highlight_word": "SEVER",
+      "tag": "07 // DETACH",
+      "metric_label": "PAWL: DISENGAGED",
+      "custom_visual_brief": "Extreme close-up of the ratchet mechanism from Scene 2. An animated neon acid-yellow lever snaps the mechanical pawl upward, releasing the tension spring. The gear wheel spins freely in reverse with high-speed radial motion blur lines, shedding white particle sparks that drift offscreen."
+    },
+    {
+      "text": "True strategic courage is leaving bad paths before they bankrupt your future.",
+      "headline": "RECLAIM YOUR TOMORROW TODAY",
+      "highlight_word": "RECLAIM",
+      "tag": "08 // CLARITY",
+      "metric_label": "AGENCY: RESTORED",
+      "custom_visual_brief": "The camera pulls out to reveal an expansive open grid layout. A single luminous white cursor path pivots decisively 90 degrees away from the downward vector track, darting upward into infinite black space. An expanding acid-yellow circular shockwave ripples across the canvas as the frame locks into pristine symmetry."
+    }
+  ],
+  "visual_system": {
+    "name": "Minimalist Monochrome Pop",
+    "layout_mode": "full_bleed_minimal",
+    "bg_mode": "clean_void",
+    "font_heading": "Inter, Helvetica, Arial, sans-serif",
+    "bg_dark": "#050505",
+    "bg_mid": "#141414",
+    "accent": "#E2E8F0",
+    "highlight": "#38BDF8"
+  }
+}
