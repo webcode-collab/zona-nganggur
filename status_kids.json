@@ -5,14 +5,14 @@
       "role": "Yak Bayak Creative Lead",
       "division": "Riset Topik Unik & Tema Gaya Visual",
       "status": "Standby",
-      "bubble": "Konsep 'The Complexity Addiction...' [Memphis / Geometric] siap!"
+      "bubble": "Konsep 'The Metric Substitution ...' [UI/UX] siap!"
     },
     "bimo": {
       "name": "Bimo",
       "role": "Autonomous Creative Coder",
       "division": "Coding Gaya Animasi Episode & Render",
       "status": "Standby",
-      "bubble": "Video [Memphis / Geometric] siap upload!"
+      "bubble": "Video [UI/UX] siap upload!"
     },
     "dina": {
       "name": "Dina",
@@ -39,17 +39,22 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "Why Your Brain Hates Simple Answers #Shorts",
-      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Complexity%20Addiction%3A%20Why%20Your%20Brain%20Rejects%20Simple%20Solutions",
-      "engagement_score": 236020,
-      "dub_type": "Style: Memphis / Geometric • 18 Scenes"
+      "title": "Why Your Brain Loves Tracking Habits (And Hates Doing Them) #Shorts",
+      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Metric%20Substitution%20Fallacy%3A%20Why%20Tracking%20Your%20Habits%20Secretly%20Kills%20Your%20Drive",
+      "engagement_score": 188528,
+      "dub_type": "Style: UI/UX • 18 Scenes"
     }
   ],
   "latest_seo": {
-    "youtube_title": "Why Your Brain Hates Simple Answers #Shorts",
-    "youtube_url": "https://www.youtube.com/watch?v=0xOdHKj3k0A"
+    "youtube_title": "Why Your Brain Loves Tracking Habits (And Hates Doing Them) #Shorts",
+    "youtube_url": "https://www.youtube.com/watch?v=DLTGtKDNRQw"
   },
   "logs": [
+    "[10:04:59 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Loves Tracking Habits (And Hates Doing Them) #Shorts | Gaya: UI/UX (https://www.youtube.com/watch?v=DLTGtKDNRQw)",
+    "[10:04:56 WIB] BERHASIL! Bimo selesai merender video [UI/UX] 109.7s (18 adegan).",
+    "[10:03:12 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261212_100025.py' [Gaya: UI/UX] (400 baris) & mulai merender...",
+    "[10:00:25 WIB] Nana menyerahkan konsep 'Why Your Brain Loves Tracking Habits (And Hates Doing Them) #Shorts' (Gaya: UI/UX, 18 adegan) ke Bimo.",
+    "[09:59:26 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #2/2 90s (9:16) baru...",
     "[05:40:19 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Hates Simple Answers #Shorts | Gaya: Memphis / Geometric (https://www.youtube.com/watch?v=0xOdHKj3k0A)",
     "[05:40:15 WIB] BERHASIL! Bimo selesai merender video [Memphis / Geometric] 105.7s (18 adegan).",
     "[05:38:38 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261212_053543.py' [Gaya: Memphis / Geometric] (394 baris) & mulai merender...",
@@ -79,22 +84,17 @@
     "[05:58:18 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru...",
     "[15:00:30 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Creates Fake Identities Under Pressure #Shorts (https://www.youtube.com/watch?v=F2RpqD3Ype4)",
     "[15:00:27 WIB] BERHASIL! Bimo selesai merender video 103.8s (18 adegan berganti tiap ~5 detik) dari kodenya sendiri.",
-    "[14:58:51 WIB] Bimo menulis kodingan sendiri 'bimo_job_shorts_20261206_145650.py' (462 baris) & mulai merender...",
-    "[14:56:50 WIB] Nana menyerahkan konsep baru 'Why Your Brain Creates Fake Identities Under Pressure #Shorts' (18 adegan) ke Bimo.",
-    "[14:56:45 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #2/2 90s (9:16) baru...",
-    "[14:56:45 WIB] Indah (Yak Bayak): Menghapus 0 spam & membalas 1 komentar.",
-    "[07:27:55 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Only Gives You Great Ideas at Midnight (https://www.youtube.com/watch?v=GlshFo3D7ic)",
-    "[07:27:51 WIB] BERHASIL! Bimo selesai merender video 224.5s (36 adegan berganti tiap ~5 detik) dari kodenya sendiri."
+    "[14:58:51 WIB] Bimo menulis kodingan sendiri 'bimo_job_shorts_20261206_145650.py' (462 baris) & mulai merender..."
   ],
   "made_for_kids": false,
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-12",
     "long_count": 0,
-    "shorts_count": 1
+    "shorts_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-12 05:40:20 WIB",
+  "last_updated": "2026-12-12 10:05:01 WIB",
   "channel_name": "Yak Bayak",
   "need_backup_link": false,
   "replied_comments_count": 0
