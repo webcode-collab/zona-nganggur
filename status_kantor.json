@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-11 18:56:09 WIB",
+  "last_updated": "2026-12-12 12:00:29 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[12:00:29 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[18:56:09 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[18:56:02 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[18:56:00 WIB] Link cadangan gagal diproses (Resolusi fisik file hanya 480x854 (wajib HD >= 720p)), cek antrean berikutnya...",
@@ -122,8 +123,7 @@
     "[18:55:13 WIB] Kandidat #6 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
     "[18:55:12 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 42 mnt): '[Multi SUB] （全集）穿越重生後，他本來想隱藏身分躺平當鹹魚，誰知開局...'",
     "[18:55:12 WIB] Kandidat #5 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya...",
-    "[18:55:11 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 33 mnt): '🔥【全集】怎麼會有這麼好看的短劇！😱流落在外二十年，弟弟婚禮她故意穿的破破爛爛回...'",
-    "[18:55:11 WIB] Kandidat #4 dilewati (cannot access local variable 'new_player_ytcfg' where it is not associated with a value), Riko lanjut kandidat berikutnya..."
+    "[18:55:11 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 33 mnt): '🔥【全集】怎麼會有這麼好看的短劇！😱流落在外二十年，弟弟婚禮她故意穿的破破爛爛回...'"
   ],
   "crew": {
     "rara": {
@@ -158,8 +158,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -366,7 +366,7 @@
     "Pulang Usai 20 Ribu Tahun 1 | PART 1 | Camelia Putri — Kisah Penuh Air Mata | Sub Indo"
   ],
   "daily_quota": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "long_count": 0,
     "shorts_count": 0
   },
