@@ -1,19 +1,22 @@
 {
-  "last_episode": 5,
+  "last_episode": 6,
   "topics": [
-    "Trik Perkalian Belasan Cepat",
-    "Trik Perkalian Angka 99 dalam 3 Detik",
+    "Trik Kuadrat Angka Berakhiran 5",
+    "Trik Pengurangan dari 1000 Tanpa Pinjam",
     "Trik Pembagian 5 Tanpa Porogapit",
+    "Trik Perkalian Belasan Cepat",
     "Trik Perkalian Angka 11 dalam 3 Detik",
-    "Trik Kuadrat Angka Berakhiran 5"
+    "Trik Perkalian Angka 99 dalam 3 Detik"
   ],
   "styles": [
     "Emerald Smart-Board Studio",
-    "Navy Blueprint Chalkboard"
+    "Navy Blueprint Chalkboard",
+    "Royal Slate Abacus Grid"
   ],
   "published_files": [
     "Ep4: Trik Pembagian 5 Tanpa Porogapit (ID:3105123779879564)",
-    "Ep5: Trik Perkalian Belasan Cepat (ID:1694196279048258)"
+    "Ep5: Trik Perkalian Belasan Cepat (ID:1694196279048258)",
+    "Ep6: Trik Pengurangan dari 1000 Tanpa Pinjam (ID:2226394048752794)"
   ],
   "replied_comment_ids": []
 }

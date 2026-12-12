@@ -1,0 +1,86 @@
+{
+  "episode_number": 6,
+  "topic": "Trik Pengurangan dari 1000 Tanpa Pinjam",
+  "challenge_question": "1000 - 582 = ?",
+  "challenge_answer": "418",
+  "art_direction": "Royal Slate Abacus Grid",
+  "diagram_type": "digit_split",
+  "fb_caption": "Masih sering pusing dan coret-coret waktu ngurangin angka dari 1000? Tinggalin cara lama pinjam-meminjam yang bikin bingung!\n\nPake trik rahasia ini: kurangi semua digit dari 9, dan digit terakhir dari 10. Langsung beres dalam 3 detik! Coba buktikan sendiri dengan jawab tantangan ini: 1000 - 582 = ? Tulis jawabanmu di kolom komentar ya. Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikCepat #TipsBerhitung",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH SISTEM PINJAM-MEMINJAM?!",
+      "visual_main": "1000 - 364 = ?",
+      "visual_sub": "Trik Hitung Pengurangan Kilat 3 Detik",
+      "voice_text": "Masih pusing ngurangin angka dari seribu pakai sistem pinjam-meminjam yang coret-coret? Duh, kelamaan! Sini aku kasih tahu trik tiga detik tanpa kalkulator!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "KUNCI RAHASIA 💡",
+      "headline": "RUMUS 9-9-10",
+      "visual_main": "1000 - 364",
+      "visual_sub": "Semua Kurang 9, Paling Belakang Kurang 10",
+      "voice_text": "Oke, perhatiin ya! Soalnya seribu dikurang tiga ratus enam puluh empat. Kuncinya simpel banget: kurangi semua angka dari sembilan, kecuali angka yang paling belakang dikurang sepuluh!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✏️",
+      "headline": "KURANGKAN DARI 9",
+      "visual_main": "9 - 3 = 6 | 9 - 6 = 3",
+      "visual_sub": "Digit Depan & Tengah: 63",
+      "voice_text": "Langkah pertama, kurangkan dua angka di depan dari sembilan. Sembilan dikurang tiga hasilnya enam, lalu sembilan dikurang enam hasilnya tiga. Kita simpan angka enam puluh tiga!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 🎯",
+      "headline": "ANGKA TERAKHIR DARI 10",
+      "visual_main": "10 - 4 = 6 ➔ 636",
+      "visual_sub": "Jawaban Akhir = 636 (Tepat!)",
+      "voice_text": "Langkah kedua, angka paling belakang yaitu empat kita kurangkan dari sepuluh. Sepuluh dikurang empat hasilnya enam. Tinggal satukan semuanya, hasilnya enam ratus tiga puluh enam! Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "COBA TEBAK DALAM 3 DETIK!",
+      "visual_main": "1000 - 582 = ?",
+      "visual_sub": "Ketik Jawabanmu di Kolom Komentar! 💬",
+      "voice_text": "Nah, sekarang giliran kamu! Kalau seribu dikurang lima ratus delapan puluh dua, hasilnya berapa ya? Coba tes trik tadi dan tulis jawabanmu di kolom komentar!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW US ✨",
+      "headline": "MAKIN JAGO MATEMATIKA",
+      "visual_main": "LIKE & FOLLOW 🚀",
+      "visual_sub": "Simpan Video Ini Biar Nggak Lupa!",
+      "voice_text": "Keren kan triknya? Biar kamu makin jago dan nggak ketinggalan tips kilat berikutnya, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Royal Slate Abacus Grid",
+    "bg_mode": "concentric_arcs",
+    "bg_dark": "#101226",
+    "bg_card": "#191D3A",
+    "accent": "#A78BFA",
+    "highlight": "#FACC15",
+    "success": "#34D399"
+  }
+}
