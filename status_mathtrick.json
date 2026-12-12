@@ -60,9 +60,9 @@
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-12",
-    "reels_count": 3,
-    "last_post_epoch": 1797086981
+    "date": "2026-12-13",
+    "reels_count": 0,
+    "last_post_epoch": 0
   },
   "active_work": 0,
   "latest_post": {
@@ -70,5 +70,5 @@
     "title": "Trik Pengurangan dari 1000 Tanpa Pinjam",
     "fb_url": "https://www.facebook.com/reel/2226394048752794"
   },
-  "last_updated": "2026-12-12 21:49:42 WIB"
+  "last_updated": "2026-12-13 03:49:18 WIB"
 }
