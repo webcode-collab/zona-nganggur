@@ -1,0 +1,86 @@
+{
+  "episode_number": 5,
+  "topic": "Trik Perkalian Belasan Cepat",
+  "challenge_question": "14 × 12 = ?",
+  "challenge_answer": "168",
+  "art_direction": "Navy Blueprint Chalkboard",
+  "diagram_type": "digit_split",
+  "fb_caption": "Masih ngitung perkalian belasan pakai cara susun ke bawah yang bikin pusing? Ternyata ada trik rahasia yang bikin kamu bisa jawab soal begini cuma dalam hitungan 3 detik di luar kepala!\n\nCoba buktikan sendiri keampuhan trik ini di soal tantangan berikut: 14 × 12 = ? Tulis jawaban tercepat kamu di kolom komentar ya!\n\nJangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikBelasan #EdukasiReels",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH PAKAI CARA SUSUN?!",
+      "visual_main": "13 × 12 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Masih ngitung perkalian belasan pakai cara susun ke bawah yang ribet? Aduh, kuno banget! Sini aku kasih tahu rahasia kilatnya cuma dalam tiga detik!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK KILAT ⚡",
+      "headline": "FOKUS KE ANGKA BELASAN",
+      "visual_main": "13 × 12 = ...",
+      "visual_sub": "Perhatikan Angka Depan & Ekornya",
+      "voice_text": "Oke, perhatiin ya! Soalnya tiga belas dikali dua belas. Caranya super simpel dan bisa di luar kepala!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ➕",
+      "headline": "JUMLAHKAN DENGAN EKOR",
+      "visual_main": "13 + 2 = 15",
+      "visual_sub": "Angka Pertama + Ekor Angka Kedua",
+      "voice_text": "Langkah pertama, ambil angka pertama yaitu tiga belas, lalu jumlahkan sama ekor angka kedua yaitu dua. Tiga belas ditambah dua hasilnya lima belas. Simpan di kepala!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🎯",
+      "headline": "KALI EKOR LALU GABUNG",
+      "visual_main": "3 × 2 = 6  ➔  156",
+      "visual_sub": "13 × 12 = 156",
+      "voice_text": "Langkah kedua, kalikan kedua ekornya. Tiga dikali dua hasilnya enam. Tinggal tempel di belakang angka lima belas tadi, jadi seratus lima puluh enam! Cepat banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN BUAT KAMU 🧠",
+      "headline": "COBA TEBAK DALAM 3 DETIK!",
+      "visual_main": "14 × 12 = ?",
+      "visual_sub": "Tulis Jawabanmu di Komentar!",
+      "voice_text": "Nah, sekarang giliran kamu! Kalau empat belas dikali dua belas, berapa ya hasilnya? Tulis jawabanmu di kolom komentar!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW DULU BIAR PINTAR 💡",
+      "headline": "MAU TRIK LAINNYA?",
+      "visual_main": "Trik Belasan Terkuak! ✨",
+      "visual_sub": "Bagikan ke Teman Kelasmu!",
+      "voice_text": "Biar kamu makin jago matematika dan nggak ketinggalan trik seru lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    }
+  ],
+  "visual_system": {
+    "name": "Navy Blueprint Chalkboard",
+    "bg_mode": "math_grid",
+    "bg_dark": "#0D192B",
+    "bg_card": "#13233A",
+    "accent": "#38BDF8",
+    "highlight": "#FFB800",
+    "success": "#22C55E"
+  }
+}
