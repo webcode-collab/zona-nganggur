@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Pneumatic Bypass...' siap!"
+      "bubble": "Konsep unik 'The Modular Keel Arc...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Pneumatic Bypass Protocol",
+      "title": "The Modular Keel Architecture",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 822124,
-      "dub_type": "HUD_FRAME • 7 Custom Scenes"
+      "engagement_score": 286150,
+      "dub_type": "EDITORIAL_SPLIT • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Pneumatic Bypass Protocol",
-    "fb_url": "https://www.facebook.com/reel/1515773277326135"
+    "fb_title": "The Modular Keel Architecture",
+    "fb_url": "https://www.facebook.com/reel/1434426582098949"
   },
   "logs": [
+    "[14:10:25 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Modular Keel Architecture (https://www.facebook.com/reel/1434426582098949)",
+    "[14:10:23 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[14:10:18 WIB] Maya membuka sesi unggah Graph API (Video ID: 1434426582098949)...",
+    "[14:10:17 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 49.2s (9 scene).",
+    "[14:08:33 WIB] Tari merender 'The Modular Keel Architecture' (49.2s @ 30fps, mode=custom)...",
+    "[14:08:33 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js.).",
+    "[13:57:55 WIB] Raka menyerahkan storyboard 'The Modular Keel Architecture' (Swiss Editorial Split, 9 scene) ke Tari.",
+    "[13:57:05 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[11:09:25 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Pneumatic Bypass Protocol (https://www.facebook.com/reel/1515773277326135)",
     "[11:09:21 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[11:09:15 WIB] Maya membuka sesi unggah Graph API (Video ID: 1515773277326135)...",
@@ -76,22 +84,14 @@
     "[20:26:10 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Synaptic Velocity Engine (https://www.facebook.com/reel/1482375859921727)",
     "[20:26:08 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[20:26:02 WIB] Maya membuka sesi unggah Graph API (Video ID: 1482375859921727)...",
-    "[20:26:01 WIB] BERHASIL! Tari merender Motion Graphic Reel 49.8s (8 scene) dengan vocal AI.",
-    "[20:23:41 WIB] Tari merender 'The Synaptic Velocity Engine' (49.8s @ 30fps, 8 scene)...",
-    "[20:23:26 WIB] Raka menyerahkan storyboard 'The Synaptic Velocity Engine' (8 scene) ke Tari.",
-    "[20:22:33 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
-    "[15:13:15 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Vector Synthesis Protocol (https://www.facebook.com/reel/1948992292745386)",
-    "[15:13:12 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[15:13:08 WIB] Maya membuka sesi unggah Graph API (Video ID: 1948992292745386)...",
-    "[15:13:06 WIB] BERHASIL! Tari merender Motion Graphic Reel 47.7s (8 scene) dengan vocal AI.",
-    "[15:10:51 WIB] Tari merender 'The Vector Synthesis Protocol' (47.7s @ 30fps, 8 scene)..."
+    "[20:26:01 WIB] BERHASIL! Tari merender Motion Graphic Reel 49.8s (8 scene) dengan vocal AI."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-12",
-    "reels_count": 3
+    "reels_count": 4
   },
   "active_work": 0,
-  "last_updated": "2026-12-12 11:09:25 WIB"
+  "last_updated": "2026-12-12 14:10:26 WIB"
 }

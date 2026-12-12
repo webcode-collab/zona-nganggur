@@ -1,0 +1,90 @@
+{
+  "topic": "The Modular Keel Architecture",
+  "angle": "Habit Architecture & Identity Transformation",
+  "art_direction": "Swiss Editorial Split",
+  "fb_caption": "Most habit systems fail because they operate strictly on the surface. When you rely solely on willpower, every unexpected current threatens to capsize your progress. True behavioral transformation isn't about fighting surface chop; it's about dropping an unshakeable structural counterweight so deep that lateral turbulence actually propels you forward.\n\nWhen your daily identity becomes cast iron beneath the waterline, motivation stops being a negotiation. What baseline habit can you lock in place today to anchor who you are becoming? #MotionPulse #MentalModels #Psychology #HabitArchitecture #IdentityShift #SystemsThinking",
+  "segments": [
+    {
+      "text": "You keep steering tiny surface ripples while ignoring your deep underwater ballast.",
+      "headline": "STEER FROM BELOW",
+      "highlight_word": "BELOW",
+      "tag": "01 // ANOMALY",
+      "metric_label": "DRAFT: -0.4M",
+      "custom_visual_brief": "Vertical 50/50 split canvas. Left panel: stark bone white with a razor-thin vermilion wave oscillating erratically at 12Hz. Right panel: deep charcoal displaying an unballasted wireframe vessel hull rolling violently on a horizontal datum line, showing tilt angle telemetry spiking past 45 degrees."
+    },
+    {
+      "text": "Fleeting motivation behaves like sailcloth snapping wildly in sudden gale winds.",
+      "headline": "WILLPOWER IS FRAGILE",
+      "highlight_word": "FRAGILE",
+      "tag": "02 // FRICTION",
+      "metric_label": "TORQUE: 880NM",
+      "custom_visual_brief": "Split screen. Left panel: technical strain gauge graph with needle shivering violently against red warning thresholds. Right panel: inverted geometric sail triangle flexing under dynamic dashed aerodynamic shear vectors, illustrating structural stress points flashing white at the joints."
+    },
+    {
+      "text": "Lasting change demands lowering a dense counterweight far beneath daily conscious effort.",
+      "headline": "LOWER THE COUNTERWEIGHT",
+      "highlight_word": "COUNTERWEIGHT",
+      "tag": "03 // FOUNDATION",
+      "metric_label": "MASS: 1200KG",
+      "custom_visual_brief": "Split screen. Left panel: vertical coordinate readout descending from 0.00 to minus 12.50 meters in Swiss bold mono font. Right panel: solid rectangular cast-iron keel extrusion dropping from the vessel hull into dark negative space, dragging the luminous center-of-gravity dot downward."
+    },
+    {
+      "text": "A sunken keel converts violent crosswinds into effortless forward gliding velocity.",
+      "headline": "HARNESS LATERAL TURBULENCE",
+      "highlight_word": "TURBULENCE",
+      "tag": "04 // CONVERSION",
+      "metric_label": "VORTEX: STABLE",
+      "custom_visual_brief": "Split screen. Left panel: circular flow diagram where incoming lateral vermilion arrows impact a vertical barrier and redirect 90 degrees into forward white thrust vectors. Right panel: cross-sectional hull stabilizes instantly as side forces hit the foil surface, producing zero lateral drift."
+    },
+    {
+      "text": "Routine actions are structural bolts securing your new identity into solid granite.",
+      "headline": "ANCHOR YOUR HABITS",
+      "highlight_word": "ANCHOR",
+      "tag": "05 // LOCKING",
+      "metric_label": "TENSION: NOMINAL",
+      "custom_visual_brief": "Split screen. Left panel: four concentric circular alignment crosshairs shrinking inward to calibrate dead center. Right panel: three heavy geometric hex bolts punching downward through overlapping titanium plates in rhythmic 120BPM sequence, locking them with crisp kinetic impact bursts."
+    },
+    {
+      "text": "Eliminate morning deliberation by locking baseline protocols before friction even arrives.",
+      "headline": "BYPASS DAILY DELIBERATION",
+      "highlight_word": "DELIBERATION",
+      "tag": "06 // AUTOMATION",
+      "metric_label": "DECISION: ZERO",
+      "custom_visual_brief": "Split screen. Left panel: branching decision tree diagram rapidly collapsing into a single unbroken linear spine. Right panel: frictionless polished chrome sphere traveling down a perfectly straight milled channel, ignoring oscillating magnetic deflector pads along both flanks."
+    },
+    {
+      "text": "You become the stabilized vessel rather than an exhausted survivor of storms.",
+      "headline": "BECOME THE VESSEL",
+      "highlight_word": "VESSEL",
+      "tag": "07 // IDENTITY",
+      "metric_label": "STABILITY: 99.4%",
+      "custom_visual_brief": "Split screen. Left panel: dual analog telemetry bars locking perfectly at ninety-nine point four percent balance. Right panel: isometric wireframe hull slicing through a high-frequency grid array with dead-flat horizontal trim, leaving perfectly symmetrical wake lines."
+    },
+    {
+      "text": "External conditions bend naturally around anyone possessing an immovable internal center.",
+      "headline": "COMMAND EXTERNAL CURRENTS",
+      "highlight_word": "COMMAND",
+      "tag": "08 // MASTERY",
+      "metric_label": "VECTOR: TRUE",
+      "custom_visual_brief": "Split screen. Left panel: hydrodynamic particle field streaming across screen, parting smoothly around an immovable vermilion monolith with zero wake disturbance. Right panel: technical circular compass sweep maintaining true north lock despite rotating coordinate grid beneath it."
+    },
+    {
+      "text": "Sink your permanent anchor today and let the surface storms rage powerless.",
+      "headline": "CAST YOUR FOUNDATION",
+      "highlight_word": "FOUNDATION",
+      "tag": "09 // INTEGRATION",
+      "metric_label": "DRIFT: 0.00MM",
+      "custom_visual_brief": "Split screen. Left panel: massive Swiss uppercase typographic lockup reads 'ZERO DRIFT' in vermilion over bone white. Right panel: full architecture view showing the keel, hull, and anchor pins locked in rigid isometric alignment, outlined with sharp high-contrast white vector illumination."
+    }
+  ],
+  "visual_system": {
+    "name": "Swiss Editorial Split",
+    "layout_mode": "editorial_split",
+    "bg_mode": "paper_grid",
+    "font_heading": "Impact, 'Arial Black', sans-serif",
+    "bg_dark": "#090A0F",
+    "bg_mid": "#141824",
+    "accent": "#F97316",
+    "highlight": "#FACC15"
+  }
+}
