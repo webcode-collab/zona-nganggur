@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Inertial Ratchet...' siap!"
+      "bubble": "Konsep unik 'The Submerged Ballas...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Inertial Ratchet Trap",
+      "title": "The Submerged Ballast Dilemma",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 629099,
-      "dub_type": "FULL_BLEED_MINIMAL • 8 Custom Scenes"
+      "engagement_score": 350566,
+      "dub_type": "CARD_STACK • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Inertial Ratchet Trap",
-    "fb_url": "https://www.facebook.com/reel/1193720773305176"
+    "fb_title": "The Submerged Ballast Dilemma",
+    "fb_url": "https://www.facebook.com/reel/2271076860291400"
   },
   "logs": [
+    "[00:36:18 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Submerged Ballast Dilemma (https://www.facebook.com/reel/2271076860291400)",
+    "[00:36:15 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[00:36:11 WIB] Maya membuka sesi unggah Graph API (Video ID: 2271076860291400)...",
+    "[00:36:10 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 49.5s (9 scene).",
+    "[00:33:59 WIB] Tari merender 'The Submerged Ballast Dilemma' (49.5s @ 30fps, mode=custom)...",
+    "[00:33:59 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[00:31:57 WIB] Raka menyerahkan storyboard 'The Submerged Ballast Dilemma' (Warm Studio Explainer, 9 scene) ke Tari.",
+    "[00:31:21 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[15:26:35 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Inertial Ratchet Trap (https://www.facebook.com/reel/1193720773305176)",
     "[15:26:31 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[15:26:29 WIB] Maya membuka sesi unggah Graph API (Video ID: 1193720773305176)...",
@@ -76,22 +84,14 @@
     "[11:05:03 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[06:23:29 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Torsional Cam Chamber (https://www.facebook.com/reel/1009199671870658)",
     "[06:23:26 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[06:23:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 1009199671870658)...",
-    "[06:23:22 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 43.9s (8 scene).",
-    "[06:21:37 WIB] Tari merender 'The Torsional Cam Chamber' (43.9s @ 30fps, mode=custom)...",
-    "[06:21:37 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[06:20:07 WIB] Raka menyerahkan storyboard 'The Torsional Cam Chamber' (Neon Kinetic Stage, 8 scene) ke Tari.",
-    "[06:18:45 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[01:55:45 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Gyrostatic Momentum Model (https://www.facebook.com/reel/2437845090375864)",
-    "[01:55:42 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[01:55:39 WIB] Maya membuka sesi unggah Graph API (Video ID: 2437845090375864)..."
+    "[06:23:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 1009199671870658)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-12",
-    "reels_count": 5
+    "date": "2026-12-13",
+    "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-12 20:27:23 WIB"
+  "last_updated": "2026-12-13 00:36:18 WIB"
 }

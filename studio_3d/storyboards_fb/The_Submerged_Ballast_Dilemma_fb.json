@@ -1,0 +1,90 @@
+{
+  "topic": "The Submerged Ballast Dilemma",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Warm Studio Explainer",
+  "fb_caption": "We often trap ourselves inside failing projects simply because walking away feels like admitting defeat. This cognitive trap convinces our brains that past sacrifices must justify continuous exhaustion, dragging our focus into an irreversible deficit.\n\nWhen was the last time you cut ties with a dead-end project before it drained your energy completely? Drop your thoughts below.\n\n#MotionPulse #MentalModels #Psychology #CognitiveBias #DecisionMaking #Productivity",
+  "segments": [
+    {
+      "text": "You keep pouring energy into failing projects just because you started them.",
+      "headline": "THE SUNK BALLAST DILEMMA",
+      "highlight_word": "BALLAST",
+      "tag": "01 // OBSESSION",
+      "metric_label": "CARGO: 100%",
+      "custom_visual_brief": "Warm cream canvas background (#FAF6F0). Three stacked rounded cards in terracotta (#D35230) and charcoal (#211F1D) rest on a central pedestal. A downward vector force line pulses from the bottom card, drawing the entire card stack lower as a discrete numeric counter ticks down from 0 to -50px."
+    },
+    {
+      "text": "Your brain interprets previous investments as active value rather than lost capital.",
+      "headline": "FALSE VALUE PERCEPTION",
+      "highlight_word": "PERCEPTION",
+      "tag": "02 // BLINDSPOT",
+      "metric_label": "DEPTH: -420M",
+      "custom_visual_brief": "Top card in the stack slides forward with a smooth ease-out card shuffle. An amber dashed circle (#EAA844) projects an artificial ghost outline above the card, falsely labeling empty sunken weight as an upward asset while the physics engine keeps dragging the card cluster down."
+    },
+    {
+      "text": "Each additional commitment anchors your perspective deeper into an unrecoverable deficit.",
+      "headline": "ANCHORING DEEPER DOWN",
+      "highlight_word": "ANCHORING",
+      "tag": "03 // ESCALATION",
+      "metric_label": "DRAG: +88%",
+      "custom_visual_brief": "Vertical cross-section layout. A heavy slate-gray ballast weight attaches to a dotted tether connecting through the card stack. Two tension arcs bow inward under strain, and a vertical drag meter on the right HUD fills with warm terracotta hash marks up to 88%."
+    },
+    {
+      "text": "Psychologists call this escalation of commitment, where pride overrides rational judgment.",
+      "headline": "PRIDE OVERRIDES LOGIC",
+      "highlight_word": "LOGIC",
+      "tag": "04 // PSYCHOLOGY",
+      "metric_label": "BIAS: ACTIVE",
+      "custom_visual_brief": "Two overlapping paper-like cards display balancing scales rendered in charcoal lines. One card tilts severely under a solid terracotta circle labeled 'PRIDE', while the opposite card holding an outline labeled 'LOGIC' is elevated uselessly into negative space."
+    },
+    {
+      "text": "Notice how clinging to spent time prevents you from seizing current opportunities.",
+      "headline": "CLINGING DRAINS MOMENTUM",
+      "highlight_word": "DRAINS",
+      "tag": "05 // FRICTION",
+      "metric_label": "FLOW: CRITICAL",
+      "custom_visual_brief": "The card stack is locked inside an amber clamp fixture. Golden opportunity particles fly past the left and right margins, but the cards cannot pivot to capture them because the anchor line underneath remains taut and rigid."
+    },
+    {
+      "text": "True strategic agility requires separating past sunk costs from future net gains.",
+      "headline": "SEPARATE SUNK COSTS",
+      "highlight_word": "SEPARATE",
+      "tag": "06 // RUPTURE",
+      "metric_label": "SPLIT: INITIATED",
+      "custom_visual_brief": "A crisp horizontal vector line slices across the bottom tether. The lower ballast card disconnects with paper-tear particles, while a clean cream-and-terracotta card above flashes bright white and realigns its center axis."
+    },
+    {
+      "text": "Cutting the tether does not erase lessons; it restores your immediate buoyancy.",
+      "headline": "RELEASE THE TETHER",
+      "highlight_word": "RELEASE",
+      "tag": "07 // DETACHMENT",
+      "metric_label": "LIFT: +64%",
+      "custom_visual_brief": "The detached heavy weights drop rapidly off the bottom canvas boundary with a smooth motion blur. The primary card stack undergoes an elastic upward rebound, expanding slightly with soft box-shadows against the warm cream background."
+    },
+    {
+      "text": "When you jettison stagnant weight, your cognitive bandwidth reclaims full forward propulsion.",
+      "headline": "RECLAIM FORWARD PROPULSION",
+      "highlight_word": "PROPULSION",
+      "tag": "08 // ASCENT",
+      "metric_label": "THRUST: OPTIMAL",
+      "custom_visual_brief": "The remaining cards fan out smoothly into a horizontal chevron formation. Crisp directional arrow vectors shoot from behind each card card, accelerating upward along a grid of subtle warm taupe coordinates."
+    },
+    {
+      "text": "Stop feeding dying efforts and reallocate your focus toward genuine future yields.",
+      "headline": "FUND YOUR TOMORROW",
+      "highlight_word": "TOMORROW",
+      "tag": "09 // MASTERY",
+      "metric_label": "YIELD: PEAK",
+      "custom_visual_brief": "Final master card stack snaps into a solid, balanced monolithic card at the screen center. A luminous amber halo pulses outward at 60fps, and HUD telemetry stabilizes into a calm steady state with 'YIELD: PEAK' glowing crisp charcoal."
+    }
+  ],
+  "visual_system": {
+    "name": "Warm Studio Explainer",
+    "layout_mode": "card_stack",
+    "bg_mode": "diagonal_lines",
+    "font_heading": "Georgia, serif",
+    "bg_dark": "#110E0C",
+    "bg_mid": "#211A15",
+    "accent": "#34D399",
+    "highlight": "#FBBF24"
+  }
+}
