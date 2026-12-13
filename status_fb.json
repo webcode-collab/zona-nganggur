@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Planar Shear Pro...' siap!"
+      "bubble": "Konsep unik 'The Kinetic Baffle P...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Planar Shear Protocol",
+      "title": "The Kinetic Baffle Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 882261,
-      "dub_type": "EDITORIAL_SPLIT • 9 Custom Scenes"
+      "engagement_score": 432639,
+      "dub_type": "FULL_BLEED_MINIMAL • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Planar Shear Protocol",
-    "fb_url": "https://www.facebook.com/reel/1790679422038663"
+    "fb_title": "The Kinetic Baffle Protocol",
+    "fb_url": "https://www.facebook.com/reel/1173992568366593"
   },
   "logs": [
+    "[12:35:25 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Kinetic Baffle Protocol (https://www.facebook.com/reel/1173992568366593)",
+    "[12:35:21 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[12:35:19 WIB] Maya membuka sesi unggah Graph API (Video ID: 1173992568366593)...",
+    "[12:35:17 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 56.8s (9 scene).",
+    "[12:33:21 WIB] Tari merender 'The Kinetic Baffle Protocol' (56.8s @ 30fps, mode=custom)...",
+    "[12:33:21 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[12:31:57 WIB] Raka menyerahkan storyboard 'The Kinetic Baffle Protocol' (Minimalist Monochrome Pop, 9 scene) ke Tari.",
+    "[12:31:09 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[09:47:07 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Planar Shear Protocol (https://www.facebook.com/reel/1790679422038663)",
     "[09:47:02 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[09:46:59 WIB] Maya membuka sesi unggah Graph API (Video ID: 1790679422038663)...",
@@ -76,22 +84,14 @@
     "[15:20:02 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[14:10:25 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Modular Keel Architecture (https://www.facebook.com/reel/1434426582098949)",
     "[14:10:23 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[14:10:18 WIB] Maya membuka sesi unggah Graph API (Video ID: 1434426582098949)...",
-    "[14:10:17 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 49.2s (9 scene).",
-    "[14:08:33 WIB] Tari merender 'The Modular Keel Architecture' (49.2s @ 30fps, mode=custom)...",
-    "[14:08:33 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js.).",
-    "[13:57:55 WIB] Raka menyerahkan storyboard 'The Modular Keel Architecture' (Swiss Editorial Split, 9 scene) ke Tari.",
-    "[13:57:05 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[11:09:25 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Pneumatic Bypass Protocol (https://www.facebook.com/reel/1515773277326135)",
-    "[11:09:21 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[11:09:15 WIB] Maya membuka sesi unggah Graph API (Video ID: 1515773277326135)..."
+    "[14:10:18 WIB] Maya membuka sesi unggah Graph API (Video ID: 1434426582098949)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-13",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-13 09:47:08 WIB"
+  "last_updated": "2026-12-13 12:35:25 WIB"
 }
