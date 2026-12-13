@@ -1,0 +1,86 @@
+{
+  "episode_number": 7,
+  "topic": "Trik Pecahan Kupu-Kupu",
+  "challenge_question": "3/4 + 1/5 = ?",
+  "challenge_answer": "19/20",
+  "art_direction": "Emerald Smart-Board Studio",
+  "diagram_type": "butterfly_cross",
+  "fb_caption": "Masih sering pusing dan kehabisan waktu gara-gara harus cari KPK buat menyamakan penyebut pecahan? Tinggalkan cara lama itu, sekarang ada metode kupu-kupu yang bikin kamu bisa menyelesaikan penjumlahan pecahan cuma dalam tiga detik tanpa coret-coretan rumit!\n\nSekarang giliran kamu yang buktikan sendiri kecepatannya! Coba hitung 3/4 + 1/5 dan tulis jawaban tercepatmu di kolom komentar. Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #PecahanKupuKupu #MatematikaMudah #BelajarMatematika #TipsMatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH CARI KPK SAMAIN PENYEBUT?!",
+      "visual_main": "2/3 + 1/4 = ?",
+      "visual_sub": "Pecahan Rumit Jadi Beres 3 Detik!",
+      "voice_text": "Aduh, masih zaman ya mau jumlahin pecahan harus repot-repot cari kelipatan persekutuan terkecil dulu? Kelamaan! Pakai trik kupu-kupu tiga detik ini langsung beres!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK KILAT ⚡",
+      "headline": "METODE KUPU-KUPU",
+      "visual_main": "2/3 + 1/4 = ...",
+      "visual_sub": "Perhatikan Pola Sayap & Bawah",
+      "voice_text": "Oke, perhatiin baik-baik ya. Di layar ada dua per tiga ditambah satu per empat. Kita selesaikan tanpa coret-coretan panjang!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 🦋",
+      "headline": "KALI SILANG SAYAPNYA!",
+      "visual_main": "(2 × 4) + (1 × 3) = 8 + 3",
+      "visual_sub": "Pembilang: 8 + 3 = 11",
+      "voice_text": "Langkah pertama, bikin sayap kupu-kupunya dengan kali silang! Dua dikali empat hasilnya delapan, lalu satu dikali tiga hasilnya tiga. Sekarang tinggal kita jumlahkan, delapan ditambah tiga sama dengan sebelas. Simpan di bagian atas ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL ✅",
+      "headline": "KALI BAGIAN BAWAH!",
+      "visual_main": "3 × 4 = 12 ➔ 11/12",
+      "visual_sub": "Jawaban Akhir: 11/12",
+      "voice_text": "Langkah kedua, kalikan angka penyebut di bawahnya. Tiga dikali empat sama dengan dua belas. Gabungkan, hasilnya adalah sebelas per dua belas! Wow, gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU 🔥",
+      "headline": "COBA TEBAK DALAM 3 DETIK!",
+      "visual_main": "3/4 + 1/5 = ?",
+      "visual_sub": "Ketik Jawabanmu di Komentar!",
+      "voice_text": "Nah, sekarang giliran kamu! Kalau tiga per empat ditambah satu per lima, kira-kira berapa hasilnya? Coba tebak dan tulis jawabanmu di kolom komentar!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 6,
+      "badge": "SHARE & FOLLOW 🚀",
+      "headline": "MAU TRIK LAINNYA?",
+      "visual_main": "Tap Love ❤️ & Share",
+      "visual_sub": "Ikuti Math Trick Setiap Hari!",
+      "voice_text": "Biar kamu makin jago matematika dan nggak ketinggalan trik kilat lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    }
+  ],
+  "visual_system": {
+    "name": "Emerald Smart-Board Studio",
+    "bg_mode": "diagonal_rulers",
+    "bg_dark": "#071A17",
+    "bg_card": "#0E2924",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#38BDF8"
+  }
+}
