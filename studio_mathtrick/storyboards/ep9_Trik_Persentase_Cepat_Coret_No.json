@@ -1,0 +1,86 @@
+{
+  "episode_number": 9,
+  "topic": "Trik Persentase Cepat Coret Nol",
+  "challenge_question": "30% dari 70 = ?",
+  "challenge_answer": "21",
+  "art_direction": "Royal Slate Abacus Grid",
+  "diagram_type": "digit_split",
+  "fb_caption": "Masih bingung kalau disuruh ngitung persentase pas belanja atau ujian? Tinggal pakai trik coret nol ini, cuma butuh waktu tiga detik tanpa kalkulator sama sekali!\n\nCoba sekarang giliran kamu yang jawab soal tantangannya: 30% dari 70 berapa hayo? Tulis jawabanmu di kolom komentar ya! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #TrikPersen #MatematikaMudah #TipsBelajar",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG PERSEN RIBET?!",
+      "visual_main": "40% dari 90 = ?",
+      "visual_sub": "Trik Hitung Persen Cuma 3 Detik!",
+      "voice_text": "Eh, kalau disuruh hitung empat puluh persen dari sembilan puluh, masih pakai rumus pecahan yang ribet? Sini aku kasih tahu trik tiga detiknya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "PERHATIKAN DUA ANGKA INI!",
+      "visual_main": "40% dari 90",
+      "visual_sub": "Fokus pada angka depannya!",
+      "voice_text": "Oke, perhatiin ya. Soalnya adalah empat puluh persen dari sembilan puluh. Kuncinya, kedua angka ini sama-sama punya nol di belakang!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✂️",
+      "headline": "CORET KEDUA NOL!",
+      "visual_main": "4[0]% dari 9[0] ➔ 4 & 9",
+      "visual_sub": "Eliminasi angka nol di kedua bilangan",
+      "voice_text": "Langkah pertama, langsung saja kita coret kedua angka nolnya. Sekarang kita cuma punya angka empat dan sembilan.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 ⚡",
+      "headline": "KALIKAN SISA ANGKA!",
+      "visual_main": "4 × 9 = 36",
+      "visual_sub": "Jawaban: 36 (Selesai!)",
+      "voice_text": "Langkah terakhir, tinggal kalikan empat dengan sembilan. Hasilnya adalah tiga puluh enam! Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "GILIRAN KAMU COBA!",
+      "visual_main": "30% dari 70 = ?",
+      "visual_sub": "Tulis jawabanmu di kolom komentar!",
+      "voice_text": "Nah, sekarang giliran kamu coba sendiri! Kalau tiga puluh persen dari tujuh puluh, jawabannya berapa ya? Tulis di komentar!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW DULU 🚀",
+      "headline": "MAU TRIK LAINNYA?",
+      "visual_main": "Follow @MathTrick",
+      "visual_sub": "Biar makin jago matematika!",
+      "voice_text": "Biar kamu makin jago dan nggak ketinggalan trik matematika seru lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    }
+  ],
+  "visual_system": {
+    "name": "Royal Slate Abacus Grid",
+    "bg_mode": "concentric_arcs",
+    "bg_dark": "#101226",
+    "bg_card": "#191D3A",
+    "accent": "#A78BFA",
+    "highlight": "#FACC15",
+    "success": "#34D399"
+  }
+}
