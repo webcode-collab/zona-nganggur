@@ -1,0 +1,90 @@
+{
+  "topic": "The Seismic Decoupling Grid",
+  "angle": "Stoic & Tactical Emotional Control Under Pressure",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "When chaos hits, the rigid mind shatters while the decoupled mind adapts. True tactical composure isn't about resisting the shockwave—it's about isolating your internal command deck from the chaos below.\n\nHow do you keep your decision-making level when everything around you starts shaking?\n\n#MotionPulse #MentalModels #Psychology #Stoicism #EmotionalControl #HighPerformance",
+  "segments": [
+    {
+      "text": "Unexpected crises send violent shockwaves directly into your immediate decision making loop.",
+      "headline": "THE GROUND SHAKES HARD",
+      "highlight_word": "SHAKES",
+      "tag": "01 // IMPACT",
+      "metric_label": "GROUND ACCEL: 8.4G",
+      "custom_visual_brief": "Isometric floating neon platform on a dark grid. A sharp, jagged electric amber seismic wave jolts across the bottom substrate at y=800, displacing neon grid lines laterally with high-frequency particle jitter."
+    },
+    {
+      "text": "Rigid minds try fighting every vibration, developing fatal structural stress fractures instantly.",
+      "headline": "BRITTLE DEFENSES WILL CRACK",
+      "highlight_word": "CRACK",
+      "tag": "02 // FAULT",
+      "metric_label": "STRESS LOAD: 96%",
+      "custom_visual_brief": "A monolithic cyan neon pillar anchored rigidly to the vibrating floor develops bright magenta fracture lines traveling upward, glowing intensely as stress percentage counter spikes from 40% to 96%."
+    },
+    {
+      "text": "Master tacticians physically decouple their central core from ground level turbulence.",
+      "headline": "SEPARATE CORE FROM IMPACT",
+      "highlight_word": "SEPARATE",
+      "tag": "03 // DECOUPLE",
+      "metric_label": "ISOLATION: ACTIVE",
+      "custom_visual_brief": "The rigid connection cuts clean. The upper platform detaches and hovers on a magnetic neon gap, revealing four cylindrical lead-rubber bearing nodes glowing with pulsating teal rings."
+    },
+    {
+      "text": "High-pressure fluid dampers absorb violent external energy before it travels upwards.",
+      "headline": "DAMPEN THE INITIAL SHOCK",
+      "highlight_word": "DAMPEN",
+      "tag": "04 // DISSIPATE",
+      "metric_label": "VISCOSITY: 420 CST",
+      "custom_visual_brief": "Horizontal cross-section of neon piston chambers compressing and extending. Amber kinetic energy waves enter the base but turn into fading purple particle dissipation inside the hydraulic fluid chambers."
+    },
+    {
+      "text": "A heavy floating ballast slides against the chaos, canceling destructive oscillations.",
+      "headline": "COUNTERACT CHAOTIC MOMENTUM SWINGS",
+      "highlight_word": "COUNTERACT",
+      "tag": "05 // COUNTERWEIGHT",
+      "metric_label": "DRIFT PHASE: 180°",
+      "custom_visual_brief": "Top-down view of a floating circular tungsten sphere suspended by neon cables. As the outer frame pitches violently left, the heavy core slides smoothly right, neutralizing the system's kinetic vector."
+    },
+    {
+      "text": "Above the flexible horizon, your perception platform remains completely level and still.",
+      "headline": "PRESERVE LEVEL EXECUTIVE VISION",
+      "highlight_word": "LEVEL",
+      "tag": "06 // EQUILIBRIUM",
+      "metric_label": "HORIZON TILT: 0.0°",
+      "custom_visual_brief": "Split screen comparison: the base platform violently oscillates with high-amplitude amber sine waves, while the floating command deck above maintains an ultra-crisp, perfectly horizontal cyan laser line."
+    },
+    {
+      "text": "Tactical pauses allow frantic panic signals to exhaust their kinetic energy harmlessly.",
+      "headline": "LET TREMORS RUN OUT",
+      "highlight_word": "TREMORS",
+      "tag": "07 // BUFFER",
+      "metric_label": "DISSIPATION: 91%",
+      "custom_visual_brief": "Time-dilation effect on canvas: shock pulses slow down as they enter an illuminated circular perimeter fence, dissolving into harmless blue ambient dust while telemetry counters descend toward zero."
+    },
+    {
+      "text": "With internal clarity preserved, strike outward with precise and deliberate execution.",
+      "headline": "RESPOND WITH CALCULATED FORCE",
+      "highlight_word": "CALCULATED",
+      "tag": "08 // PRECISION",
+      "metric_label": "TARGET LOCK: 100%",
+      "custom_visual_brief": "A focused neon beam discharges vertically from the steady upper core, piercing through the lingering ambient turbulence with a laser-sharp reticle snapping instantly onto the target coordinate."
+    },
+    {
+      "text": "You cannot calm the storm; you can only isolate your compass.",
+      "headline": "BECOME AN ISOLATED CORE",
+      "highlight_word": "ISOLATED",
+      "tag": "09 // MASTERY",
+      "metric_label": "SYSTEM STATE: STABLE",
+      "custom_visual_brief": "Camera pulls back to a wide 9:16 vertical view showing the entire neon structure: chaotic amber ground tremors below, floating silently beneath an unshakeable, perfectly balanced cyan executive core."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  }
+}
