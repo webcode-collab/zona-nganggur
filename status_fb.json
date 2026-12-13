@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Seismic Decoupli...' siap!"
+      "bubble": "Konsep unik 'The Calibrated Datum...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,26 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Seismic Decoupling Grid",
+      "title": "The Calibrated Datum Lock",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 337557,
-      "dub_type": "FLOATING_STAGE • 9 Custom Scenes"
+      "engagement_score": 846136,
+      "dub_type": "HUD_FRAME • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Seismic Decoupling Grid",
-    "fb_url": "https://www.facebook.com/reel/1173005955659159"
+    "fb_title": "The Calibrated Datum Lock",
+    "fb_url": "https://www.facebook.com/reel/1179988437725506"
   },
   "logs": [
+    "[18:27:33 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Calibrated Datum Lock (https://www.facebook.com/reel/1179988437725506)",
+    "[18:27:30 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[18:27:26 WIB] Maya membuka sesi unggah Graph API (Video ID: 1179988437725506)...",
+    "[18:27:24 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 39.2s (7 scene).",
+    "[18:25:34 WIB] Tari merender 'The Calibrated Datum Lock' (39.2s @ 30fps, mode=custom)...",
+    "[18:25:34 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[18:24:17 WIB] Raka menyerahkan storyboard 'The Calibrated Datum Lock' (Cyber Telemetry Blueprint, 7 scene) ke Tari.",
+    "[18:23:32 WIB] Raka mengulang penyusunan konsep (1/3): Expecting ',' delimiter: line 6 column 3 (char 727)",
+    "[18:23:07 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[13:38:12 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Seismic Decoupling Grid (https://www.facebook.com/reel/1173005955659159)",
     "[13:38:08 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[13:38:06 WIB] Maya membuka sesi unggah Graph API (Video ID: 1173005955659159)...",
@@ -75,23 +84,14 @@
     "[09:43:36 WIB] Raka menyerahkan storyboard 'The Planar Shear Protocol' (Swiss Editorial Split, 9 scene) ke Tari.",
     "[09:42:34 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[00:36:18 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Submerged Ballast Dilemma (https://www.facebook.com/reel/2271076860291400)",
-    "[00:36:15 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[00:36:11 WIB] Maya membuka sesi unggah Graph API (Video ID: 2271076860291400)...",
-    "[00:36:10 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 49.5s (9 scene).",
-    "[00:33:59 WIB] Tari merender 'The Submerged Ballast Dilemma' (49.5s @ 30fps, mode=custom)...",
-    "[00:33:59 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[00:31:57 WIB] Raka menyerahkan storyboard 'The Submerged Ballast Dilemma' (Warm Studio Explainer, 9 scene) ke Tari.",
-    "[00:31:21 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[15:26:35 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Inertial Ratchet Trap (https://www.facebook.com/reel/1193720773305176)",
-    "[15:26:31 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[15:26:29 WIB] Maya membuka sesi unggah Graph API (Video ID: 1193720773305176)..."
+    "[00:36:15 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-13",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-13 13:38:12 WIB"
+  "last_updated": "2026-12-13 18:27:34 WIB"
 }
