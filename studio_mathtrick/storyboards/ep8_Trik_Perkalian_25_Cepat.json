@@ -1,0 +1,86 @@
+{
+  "episode_number": 8,
+  "topic": "Trik Perkalian 25 Cepat",
+  "challenge_question": "64 × 25 = ?",
+  "challenge_answer": "1600",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Masih ngitung perkalian 25 pakai cara susun ke bawah yang bikin pusing? Stop cara lama sekarang juga! Cuma butuh waktu 3 detik di luar kepala, kamu udah bisa selesaikan soal perkalian 25 dengan trik rahasia ini.\n\nKuncinya ada di pembagian 4 dan nambah dua angka nol di belakangnya! Coba buktikan sendiri dengan menjawab soal tantangan ini:\n👉 64 × 25 = ?\n\nTulis jawaban tercepatmu di kolom komentar! Mau rahasia hitung cepat lainnya? Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TipsBelajar #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH NGITUNG SUSUN 25?!",
+      "visual_main": "48 × 25 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau disuruh hitung empat puluh delapan dikali dua puluh lima, masa masih corat-coret perkalian susun ke bawah? Kelamaan! Ada trik kilat tiga detik tanpa kalkulator!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK KILAT ⚡",
+      "headline": "FOKUS KE KUNCI 25",
+      "visual_main": "48 × 25",
+      "visual_sub": "Kunci: 25 = 100 ÷ 4",
+      "voice_text": "Oke, perhatiin ya. Kuncinya simpel banget, dua puluh lima itu kan sama saja dengan seratus dibagi empat. Jadi, kita tinggal main bagi empat saja!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✏️",
+      "headline": "BAGI ANGKA DEPAN DENGAN 4",
+      "visual_main": "48 ÷ 4 = 12",
+      "visual_sub": "Bagi angka pasangannya dengan 4",
+      "voice_text": "Langkah pertama, ambil angka empat puluh delapan, lalu langsung bagi empat. Empat puluh delapan dibagi empat hasilnya dua belas. Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 🎯",
+      "headline": "TEMPELKAN DUA ANGKA NOL!",
+      "visual_main": "12 → 1.200",
+      "visual_sub": "48 × 25 = 1.200",
+      "voice_text": "Langkah kedua, tinggal tempelkan dua angka nol di belakangnya! Dua belas ditambah dua nol jadi seribu dua ratus. Tuh, cuma tiga detik langsung ketemu hasilnya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🔥",
+      "headline": "GILIRAN KAMU COBA!",
+      "visual_main": "64 × 25 = ?",
+      "visual_sub": "Tulis jawabanmu di kolom komentar!",
+      "voice_text": "Nah, sekarang giliran kamu yang tes trik sakti ini. Coba tes sendiri deh, kalau enam puluh empat dikali dua puluh lima, berapa hasilnya? Tulis di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "SIMPAN & SHARE 📌",
+      "headline": "MAU TRIK LAINNYA?",
+      "visual_main": "Follow @MathTrick",
+      "visual_sub": "Update Trik Hitung Cepat Setiap Hari",
+      "voice_text": "Biar kamu makin jago matematika dan nggak ketinggalan trik seru lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}
