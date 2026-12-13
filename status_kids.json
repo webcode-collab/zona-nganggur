@@ -5,14 +5,14 @@
       "role": "Yak Bayak Creative Lead",
       "division": "Riset Topik Unik & Tema Gaya Visual",
       "status": "Standby",
-      "bubble": "Konsep 'The Pre-Execution Drain:...' [Kinetic Typography] siap!"
+      "bubble": "Konsep 'The Anticipatory Drain: ...' [Typography Kinetic Collage] siap!"
     },
     "bimo": {
       "name": "Bimo",
       "role": "Autonomous Creative Coder",
       "division": "Coding Gaya Animasi Episode & Render",
-      "status": "Working",
-      "bubble": "Membuat narasi & timeline [Kinetic Typography]..."
+      "status": "Standby",
+      "bubble": "Video [Typography Kinetic Collage] siap upload!"
     },
     "dina": {
       "name": "Dina",
@@ -39,17 +39,22 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "Why Thinking About Work Exhausts You Before You Start #Shorts",
-      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Pre-Execution%20Drain%3A%20Why%20Imagining%20Work%20Exhausts%20You%20Before%20You%20Begin",
-      "engagement_score": 267366,
-      "dub_type": "Style: Kinetic Typography • 18 Scenes"
+      "title": "Why You're Exhausted Before Doing Anything #Shorts",
+      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Anticipatory%20Drain%3A%20Why%20Imagining%20Work%20Tires%20You%20Out",
+      "engagement_score": 555275,
+      "dub_type": "Style: Typography Kinetic Collage • 18 Scenes"
     }
   ],
   "latest_seo": {
-    "youtube_title": "Why Your Brain Loves Tracking Habits (And Hates Doing Them) #Shorts",
-    "youtube_url": "https://www.youtube.com/watch?v=DLTGtKDNRQw"
+    "youtube_title": "Why You're Exhausted Before Doing Anything #Shorts",
+    "youtube_url": "https://www.youtube.com/watch?v=j16MRhwipXI"
   },
   "logs": [
+    "[14:18:56 WIB] SUKSES TAYANG [Yak Bayak]: Why You're Exhausted Before Doing Anything #Shorts | Gaya: Typography Kinetic Collage (https://www.youtube.com/watch?v=j16MRhwipXI)",
+    "[14:18:53 WIB] BERHASIL! Bimo selesai merender video [Typography Kinetic Collage] 120.4s (18 adegan).",
+    "[14:17:35 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261213_141511.py' [Gaya: Typography Kinetic Collage] (500 baris) & mulai merender...",
+    "[14:15:11 WIB] Nana menyerahkan konsep 'Why You're Exhausted Before Doing Anything #Shorts' (Gaya: Typography Kinetic Collage, 18 adegan) ke Bimo.",
+    "[14:13:56 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru...",
     "[00:49:07 WIB] Kendala produksi Bimo [Yak Bayak]: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
     "[00:48:57 WIB] Nana menyerahkan konsep 'Why Thinking About Work Exhausts You Before You Start #Shorts' (Gaya: Kinetic Typography, 18 adegan) ke Bimo.",
     "[00:48:14 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru...",
@@ -79,22 +84,17 @@
     "[11:00:24 WIB] Nana menyerahkan konsep 'Why Your Brain Mutes Your True Opinions #Shorts' (Gaya: Minimalist, 18 adegan) ke Bimo.",
     "[11:00:20 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #2/2 90s (9:16) baru...",
     "[06:00:25 WIB] SUKSES TAYANG [Yak Bayak]: Why You Chase Dead Dreams (The Sunk Horizon Fallacy) #Shorts | Gaya: Flat Design (https://www.youtube.com/watch?v=ZxgryTBnBFU)",
-    "[06:00:24 WIB] BERHASIL! Bimo selesai merender video [Flat Design] 90.7s (18 adegan).",
-    "[05:59:21 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261207_055823.py' [Gaya: Flat Design] (267 baris) & mulai merender...",
-    "[05:59:14 WIB] Percobaan Bimo 1/3 menemui error, memerintahkan Bimo memperbaiki kodenya...",
-    "[05:59:12 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261207_055823.py' [Gaya: Flat Design] (257 baris) & mulai merender...",
-    "[05:58:23 WIB] Nana menyerahkan konsep 'Why You Chase Dead Dreams (The Sunk Horizon Fallacy) #Shorts' (Gaya: Flat Design, 18 adegan) ke Bimo.",
-    "[05:58:18 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru..."
+    "[06:00:24 WIB] BERHASIL! Bimo selesai merender video [Flat Design] 90.7s (18 adegan)."
   ],
   "made_for_kids": false,
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-13",
     "long_count": 0,
-    "shorts_count": 0
+    "shorts_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-13 00:49:07 WIB",
+  "last_updated": "2026-12-13 14:18:57 WIB",
   "channel_name": "Yak Bayak",
   "need_backup_link": false,
   "replied_comments_count": 0
