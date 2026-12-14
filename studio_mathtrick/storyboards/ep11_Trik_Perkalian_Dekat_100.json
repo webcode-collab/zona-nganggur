@@ -1,0 +1,86 @@
+{
+  "episode_number": 11,
+  "topic": "Trik Perkalian Dekat 100",
+  "challenge_question": "95 × 98 = ?",
+  "challenge_answer": "9310",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Masih ngitung perkalian puluhan besar pakai cara susun ke bawah yang bikin pusing? Cobain trik cerdas basis 100 ini, kamu bisa hitung angka mendekati 100 hanya dalam 3 detik!\n\nSekarang giliran kamu: 95 × 98 hasilnya berapa? Tulis jawabanmu di kolom komentar, dan jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikCepat #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH NGOTRET SUSUN KE BAWAH?!",
+      "visual_main": "96 × 97 = ?",
+      "visual_sub": "Trik Kilat 3 Detik Basis 100!",
+      "voice_text": "Eh, kalau ketemu perkalian angka besar kayak sembilan puluh enam dikali sembilan puluh tujuh, jangan dikotret susun ke bawah ya! Bikin pusing dan buang waktu. Sini, aku kasih tahu trik tiga detik tanpa kalkulator!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "PERHATIKAN JARAK KE 100",
+      "visual_main": "96 × 97",
+      "visual_sub": "(100 - 4) × (100 - 3)",
+      "voice_text": "Oke, perhatiin baik-baik ya. Soalnya adalah sembilan puluh enam dikali sembilan puluh tujuh. Dua angka ini posisinya sama-sama dekat banget ke angka seratus!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "HITUNG SELISIH & KURANG SILANG",
+      "visual_main": "96 (-4) | 97 (-3)",
+      "visual_sub": "96 - 3 = 93 (Bagian Depan)",
+      "voice_text": "Langkah pertama, cari selisih ke seratus. Sembilan puluh enam itu kurang empat, dan sembilan puluh tujuh itu kurang tiga. Sekarang, kurangkan silang! Sembilan puluh enam dikurang tiga hasilnya sembilan puluh tiga. Tulis sembilan puluh tiga di depan!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL ✨",
+      "headline": "KALIKAN SELISIHNYA!",
+      "visual_main": "4 × 3 = 12",
+      "visual_sub": "Hasil Akhir: 9312 ✅",
+      "voice_text": "Langkah kedua, tinggal kalikan kedua selisih tadi! Empat dikali tiga hasilnya dua belas. Langsung gabungkan di belakang angka sembilan puluh tiga, jadi sembilan ribu tiga ratus dua belas! Wah, gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "GILIRAN KAMU COBA!",
+      "visual_main": "95 × 98 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar!",
+      "voice_text": "Sekarang giliran kamu tes kecepatan otak! Berapa hasil dari sembilan puluh lima dikali sembilan puluh delapan? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+6%",
+      "pitch": "+4Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW US 🔥",
+      "headline": "JADI JAGO MATEMATIKA!",
+      "visual_main": "Math Trick ID",
+      "visual_sub": "Tips & Trik Hitung Cepat Tiap Hari",
+      "voice_text": "Keren banget, kan? Biar makin jago dan nggak ketinggalan trik matematika seru lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.5
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}

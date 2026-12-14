@@ -5,21 +5,21 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Ep 10: 'Trik Perkalian Puluhan...' siap!"
+      "bubble": "Ep 11: 'Trik Perkalian Dekat 1...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Motion Graphic & Voice Coder",
       "division": "Animasi 9:16 & Suara Natural Wanita",
       "status": "Standby",
-      "bubble": "Video Ep 10 siap tayang!"
+      "bubble": "Video Ep 11 siap tayang!"
     },
     "maya": {
       "name": "Maya",
       "role": "Math Trick Scheduled Publisher",
       "division": "Upload Terjadwal via Graph API",
-      "status": "Standby",
-      "bubble": "Reel Math Trick tayang!"
+      "status": "Working",
+      "bubble": "Mengirim file video MP4 ke Facebook..."
     },
     "lia": {
       "name": "Lia",
@@ -38,6 +38,12 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[12:16:38 WIB] Kendala produksi Math Trick Ep 11: Gagal mengunggah biner video ke Facebook: {\"debug_info\": {\"retriable\": false, \"type\": \"ProcessingFailedError\", \"message\": \"Request processing failed\"}}",
+    "[12:14:32 WIB] Maya membuka sesi unggah Graph API (Video ID: 1212198891328915)...",
+    "[12:14:30 WIB] BERHASIL! Video Episode 11 selesai dirender (93.4 detik).",
+    "[12:10:24 WIB] Tari merender Episode 11 ('Trik Perkalian Dekat 100', 93.4s @ 30fps)...",
+    "[12:09:53 WIB] Raka menyerahkan naskah Episode 11 ('Trik Perkalian Dekat 100') ke Tari.",
+    "[12:09:14 WIB] Bos Jem memulai produksi terjadwal Reel #2/5 (Episode 11)...",
     "[08:04:08 WIB] SUKSES TAYANG [Math Trick Ep 10 | #1/5]: Trik Perkalian Puluhan Sama Satuan Berjumlah 10 (https://www.facebook.com/reel/3330845647106800)",
     "[08:04:02 WIB] Maya membuka sesi unggah Graph API (Video ID: 3330845647106800)...",
     "[08:04:00 WIB] BERHASIL! Video Episode 10 selesai dirender (78.0 detik).",
@@ -71,13 +77,7 @@
     "[12:57:25 WIB] SUKSES TAYANG [Math Trick Ep 5 | #2/5]: Trik Perkalian Belasan Cepat (https://www.facebook.com/reel/1694196279048258)",
     "[12:57:17 WIB] Maya membuka sesi unggah Graph API (Video ID: 1694196279048258)...",
     "[12:57:16 WIB] BERHASIL! Video Episode 5 selesai dirender (73.0 detik).",
-    "[12:54:47 WIB] Tari merender Episode 5 ('Trik Perkalian Belasan Cepat', 73.0s @ 30fps)...",
-    "[12:54:20 WIB] Raka menyerahkan naskah Episode 5 ('Trik Perkalian Belasan Cepat') ke Tari.",
-    "[12:53:45 WIB] Bos Jem memulai produksi terjadwal Reel #2/5 (Episode 5)...",
-    "[06:13:54 WIB] SUKSES TAYANG [Math Trick Ep 4 | #1/5]: Trik Pembagian 5 Tanpa Porogapit (https://www.facebook.com/reel/3105123779879564)",
-    "[06:13:48 WIB] Maya membuka sesi unggah Graph API (Video ID: 3105123779879564)...",
-    "[06:13:47 WIB] BERHASIL! Video Episode 4 selesai dirender (72.3 detik).",
-    "[06:10:34 WIB] Tari merender Episode 4 ('Trik Pembagian 5 Tanpa Porogapit', 72.3s @ 30fps)..."
+    "[12:54:47 WIB] Tari merender Episode 5 ('Trik Perkalian Belasan Cepat', 73.0s @ 30fps)..."
   ],
   "channel_name": "Math Trick",
   "office_open": true,
@@ -92,5 +92,5 @@
     "title": "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
     "fb_url": "https://www.facebook.com/reel/3330845647106800"
   },
-  "last_updated": "2026-12-14 10:48:38 WIB"
+  "last_updated": "2026-12-14 12:16:38 WIB"
 }
