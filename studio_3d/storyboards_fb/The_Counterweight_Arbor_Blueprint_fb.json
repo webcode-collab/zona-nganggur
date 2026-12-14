@@ -1,0 +1,82 @@
+{
+  "topic": "The Counterweight Arbor Blueprint",
+  "angle": "Negotiation, Leverage & Social Dynamics",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "Most people walk into tense negotiations trying to drag an immovable weight by sheer willpower. When your opponent holds the high ground, pulling harder on the rope only tears your hands apart and signals desperation.\n\nThe real tacticians never fight gravity directly. They install a counterweight arbor behind the curtain—stacking viable alternatives until the heaviest demand floats at fingertip control. How do you balance the scales before you even step into the room?\n\n#MotionPulse #MentalModels #Psychology #Negotiation #GameTheory #LeverageStrategy",
+  "segments": [
+    {
+      "text": "Amateur negotiators pull raw weight, exhausting their stamina against immovable counterpart demands.",
+      "headline": "STOP PULLING DEAD WEIGHT",
+      "highlight_word": "DEAD",
+      "tag": "01 // RESISTANCE",
+      "metric_label": "LOAD: 980 KG",
+      "custom_visual_brief": "Isometric floating dark-slate stage platform. A dense glowing red cubic mass rests dead center. A neon cyan braided cable leads upward through an overhead pulley and strains downward to an anchoring clamp. Particle sparks erupt along the cable under intense vertical tensile stress; dynamic HUD strain gauges spike into red territory at 980 KG."
+    },
+    {
+      "text": "Direct friction burns out your leverage before the real bargaining even starts.",
+      "headline": "FRICTION DRAINS YOUR LEVERAGE",
+      "highlight_word": "FRICTION",
+      "tag": "02 // FRICTION",
+      "metric_label": "THERMAL: CRITICAL",
+      "custom_visual_brief": "Camera pushes closer to the bronze grooved pulley wheel. The cable vibrates violently with high-frequency sine-wave distortion. Concentric neon-orange thermal heat rings radiate from the axle pin. A floating digital HUD dial sweeps clockwise from 40 degrees Celsius to an overheating critical zone with strobing amber warning brackets."
+    },
+    {
+      "text": "Master strategists install a counterweight arbor behind the scenes to balance forces.",
+      "headline": "INSTALL THE HIDDEN ARBOR",
+      "highlight_word": "ARBOR",
+      "tag": "03 // COUNTERWEIGHT",
+      "metric_label": "OFFSET: 50%",
+      "custom_visual_brief": "The floating stage rotates 45 degrees revealing a twin vertical gantry track behind the main frame. A matte obsidian carriage frame lined with neon cyan guide rails smoothly locks into vertical alignment. Dual steel guide wires snap taut with neon flash lines as the counter-carriage connects mechanically to the overhead pulley array."
+    },
+    {
+      "text": "Every independent alternative you build stacks steel plates into your counterweight carriage.",
+      "headline": "STACK SOLID BATNA PLATES",
+      "highlight_word": "PLATES",
+      "tag": "04 // CALIBRATION",
+      "metric_label": "BALLAST: STACKING",
+      "custom_visual_brief": "Rectangular neon-green ballast plates drop sequentially into the carriage frame with hydraulic clamping sound effects visualised as shockwave rings: 250 KG, 500 KG, 750 KG. With each stacked plate, the opposing heavy red cubic load shifts upward slightly, its red hue diffusing into a tempered gold as equilibrium approaches."
+    },
+    {
+      "text": "When opposing pressure rises, your loaded carriage neutralizes their entire perceived advantage.",
+      "headline": "NEUTRALIZE PERCEIVED PRESSURE",
+      "highlight_word": "NEUTRALIZE",
+      "tag": "05 // EQUILIBRIUM",
+      "metric_label": "DELTA: ZERO",
+      "custom_visual_brief": "Split visual showing both towers in perfect symmetric harmony on the floating platform. Two twin neon meters converge toward a central zero point. The cable stops vibrating, transforming into a laser-straight glowing beam of cyan light. The opposing heavy mass floats suspended mid-air with zero platform contact, entirely neutralized."
+    },
+    {
+      "text": "Now a single finger controls the purchase line, moving massive outcomes effortlessly.",
+      "headline": "ONE TOUCH DICTATES TRAVEL",
+      "highlight_word": "DICTATES",
+      "tag": "06 // VELOCITY",
+      "metric_label": "EFFORT: 1.2 N",
+      "custom_visual_brief": "A minimalist neon control lever appears on the edge of the floating stage. A glowing vector point nudges the lever down 2 millimeters. Instantly, the multi-ton suspended golden block glides upward vertically along silky smooth bezier paths while telemetry tracks display negligible effort expenditure of only 1.2 Newtons."
+    },
+    {
+      "text": "They think you concede ground, unaware gravity is quietly pulling for you.",
+      "headline": "LET GRAVITY DO WORK",
+      "highlight_word": "GRAVITY",
+      "tag": "07 // ADVANTAGE",
+      "metric_label": "VECTOR: INVERTED",
+      "custom_visual_brief": "Abstract inverted gravity field animation. Translucent downward vector arrows rain behind the counterweight arbor while the golden objective cube smoothly ascends into a glowing neon circular destination ring. Floating HUD displays 'ASYMMETRY DETECTED' with an oscillating cyan sine curve showing zero resistance."
+    },
+    {
+      "text": "Never enter a room pulling rope without your counterweights already locked in.",
+      "headline": "SECURE YOUR ARBOR FIRST",
+      "highlight_word": "SECURE",
+      "tag": "08 // MASTERY",
+      "metric_label": "LEVERAGE: TOTAL",
+      "custom_visual_brief": "Wide isometric reveal of the complete kinetic stage. Neon gold safety pins slam through the arbor locking collar, emitting a circular pulse ring across the stage floor. A final luminous HUD emblem stamp locks in over the rig reading 'ARBOR BALANCED // LEVERAGE ABSOLUTE' with ambient volumetric neon cyan lighting."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  }
+}

@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Coupled Metronom...' siap!"
+      "bubble": "Konsep unik 'The Counterweight Ar...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -18,8 +18,8 @@
       "name": "Maya",
       "role": "Motion Pulse Graph API Publisher",
       "division": "Caption English & Publish FB Graph API",
-      "status": "Working",
-      "bubble": "Mengirim video MP4 ke server Facebook..."
+      "status": "Standby",
+      "bubble": "Reel Motion Pulse tayang via Graph API!"
     },
     "lia": {
       "name": "Lia",
@@ -39,17 +39,27 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Coupled Metronome Framework",
+      "title": "The Counterweight Arbor Blueprint",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 825383,
+      "engagement_score": 373595,
       "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Spark Gap Threshold",
-    "fb_url": "https://www.facebook.com/reel/1217784894537168"
+    "fb_title": "The Counterweight Arbor Blueprint",
+    "fb_url": "https://www.facebook.com/reel/29433373862981655"
   },
   "logs": [
+    "[13:51:30 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Counterweight Arbor Blueprint (https://www.facebook.com/reel/29433373862981655)",
+    "[13:51:26 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[13:51:22 WIB] Maya membuka sesi unggah Graph API (Video ID: 29433373862981655)...",
+    "[13:51:21 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 45.9s (8 scene).",
+    "[13:49:17 WIB] Tari merender 'The Counterweight Arbor Blueprint' (45.9s @ 30fps, mode=fallback)...",
+    "[13:49:17 WIB] Animasi custom ditolak saat pre-check browser, beralih ke mesin prosedural parametrik...",
+    "[13:48:44 WIB] Tari merender 'The Counterweight Arbor Blueprint' (45.9s @ 30fps, mode=custom)...",
+    "[13:48:44 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[13:38:38 WIB] Raka menyerahkan storyboard 'The Counterweight Arbor Blueprint' (Neon Kinetic Stage, 8 scene) ke Tari.",
+    "[13:37:08 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[12:02:48 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal mengunggah biner video ke Facebook: {\"debug_info\": {\"retriable\": false, \"type\": \"ProcessingFailedError\", \"message\": \"Request processing failed\"}}",
     "[12:00:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1689086082597780)...",
     "[12:00:38 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 49.4s (8 scene).",
@@ -74,24 +84,14 @@
     "[18:24:17 WIB] Raka menyerahkan storyboard 'The Calibrated Datum Lock' (Cyber Telemetry Blueprint, 7 scene) ke Tari.",
     "[18:23:32 WIB] Raka mengulang penyusunan konsep (1/3): Expecting ',' delimiter: line 6 column 3 (char 727)",
     "[18:23:07 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
-    "[13:38:12 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Seismic Decoupling Grid (https://www.facebook.com/reel/1173005955659159)",
-    "[13:38:08 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[13:38:06 WIB] Maya membuka sesi unggah Graph API (Video ID: 1173005955659159)...",
-    "[13:38:04 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 50.2s (9 scene).",
-    "[13:35:50 WIB] Tari merender 'The Seismic Decoupling Grid' (50.2s @ 30fps, mode=custom)...",
-    "[13:35:50 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[13:34:28 WIB] Raka menyerahkan storyboard 'The Seismic Decoupling Grid' (Neon Kinetic Stage, 9 scene) ke Tari.",
-    "[13:33:40 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[12:35:25 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Kinetic Baffle Protocol (https://www.facebook.com/reel/1173992568366593)",
-    "[12:35:21 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[12:35:19 WIB] Maya membuka sesi unggah Graph API (Video ID: 1173992568366593)..."
+    "[13:38:12 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Seismic Decoupling Grid (https://www.facebook.com/reel/1173005955659159)"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-14",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-14 12:02:48 WIB"
+  "last_updated": "2026-12-14 13:51:31 WIB"
 }
