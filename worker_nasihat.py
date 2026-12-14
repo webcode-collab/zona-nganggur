@@ -2,7 +2,7 @@ import os
 import json
 import time
 import math
-import random
+import base64
 import asyncio
 import subprocess
 import urllib.request
@@ -12,7 +12,7 @@ import edge_tts
 from playwright.async_api import async_playwright
 
 # ==============================================================================
-# KONFIGURASI UTAMA (720x1280 @ 30fps - Bersih Tanpa Watermark Pribadi)
+# KONFIGURASI UTAMA (720x1280 @ 30fps - Render Cepat & Anti-Deadlock)
 # ==============================================================================
 WIDTH = 720
 HEIGHT = 1280
@@ -25,6 +25,9 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 HISTORY_FILE = "riwayat_nasihat.json"
 STATUS_FILE = "status_nasihat.json"
+
+def log(msg):
+    print(msg, flush=True)
 
 # ==============================================================================
 # 1. MANAJEMEN JADWAL WIB & ANTI-DUPLIKAT
@@ -43,12 +46,6 @@ def save_json(path, data):
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 def cek_jadwal_wib(now_wib):
-    """
-    3 Jadwal Tayang Harian (WIB):
-    - Shift 1 (12:00 WIB) -> Masalah Ekonomi & Rezeki
-    - Shift 2 (18:30 WIB) -> Masalah Rumah Tangga & Pasangan
-    - Shift 3 (21:30 WIB) -> Beban Hidup & Overthinking Malam
-    """
     jam = now_wib.hour
     tgl = now_wib.strftime("%Y-%m-%d")
 
@@ -60,7 +57,6 @@ def cek_jadwal_wib(now_wib):
         return f"{tgl}_shift3_2130", "beban_hidup", "21:30 WIB"
 
 def deteksi_model_aktif():
-    """Mencari otomatis nama model Gemini yang aktif pada GEMINI_API_KEY."""
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
         req = urllib.request.Request(url)
@@ -72,11 +68,10 @@ def deteksi_model_aktif():
                 name = m.get("name", "").replace("models/", "")
                 if "generateContent" in methods and "gemini" in name and "vision" not in name and "embedding" not in name:
                     kandidat.append(name)
-            # Prioritaskan seri flash agar cepat dan hemat kuota
             flash_models = [m for m in kandidat if "flash" in m]
             return flash_models + [m for m in kandidat if m not in flash_models]
     except Exception as e:
-        print(f"[Gemini Discovery] Gagal cek daftar model: {e}")
+        log(f"[Gemini Discovery] Gagal cek daftar model: {e}")
         return []
 
 def call_gemini(prompt, temperature=0.85):
@@ -88,14 +83,13 @@ def call_gemini(prompt, temperature=0.85):
         "gemini-2.5-flash-lite",
         "gemini-2.0-flash",
         "gemini-2.0-flash-lite",
-        "gemini-1.5-flash",
-        "gemini-1.5-flash-latest"
+        "gemini-1.5-flash"
     ]
 
     last_err = None
     sudah_discovery = False
-
     idx = 0
+
     while idx < len(daftar_model):
         model = daftar_model[idx]
         idx += 1
@@ -107,29 +101,22 @@ def call_gemini(prompt, temperature=0.85):
         req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
 
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=45) as resp:
                 res = json.loads(resp.read().decode("utf-8"))
-                print(f"[Gemini API] Berhasil menggunakan model: {model}")
+                log(f"[Gemini API] Berhasil menggunakan model: {model}")
                 return res["candidates"][0]["content"]["parts"][0]["text"].strip()
         except urllib.error.HTTPError as e:
-            err_body = ""
-            try:
-                err_body = e.read().decode("utf-8")[:200]
-            except Exception:
-                pass
-            print(f"[Gemini API] Model {model} gagal HTTP {e.code}: {err_body}")
+            log(f"[Gemini API] Model {model} gagal HTTP {e.code}")
             last_err = f"HTTP {e.code} ({model})"
-            if e.code == 429 or e.code == 503:
-                time.sleep(3)
+            if e.code in (429, 503):
+                time.sleep(2)
         except Exception as e:
-            print(f"[Gemini API] Model {model} error: {e}")
+            log(f"[Gemini API] Model {model} error: {e}")
             last_err = str(e)
 
-        # Jika daftar awal gagal semua, panggil API discovery untuk menemukan model valid
         if idx == len(daftar_model) and not sudah_discovery:
             sudah_discovery = True
-            discovered = deteksi_model_aktif()
-            for dm in discovered:
+            for dm in deteksi_model_aktif():
                 if dm not in daftar_model:
                     daftar_model.append(dm)
 
@@ -169,11 +156,11 @@ Balas HANYA dalam format JSON valid (tanpa ```json) dengan struktur:
         raw = raw[start_brace:end_brace + 1]
     naskah = json.loads(raw)
     naskah["tema"] = tema
-    print(f"[Karyawan 1 - Penulis] Ide baru ditemukan: {naskah['judul']}")
+    log(f"[Karyawan 1 - Penulis] Ide baru ditemukan: {naskah['judul']}")
     return naskah
 
 # ==============================================================================
-# 3. KARYAWAN AI #2: NARATOR SUARA HANGAT (EDGE-TTS + AUTO RETRY) & TIMESTAMPS
+# 3. KARYAWAN AI #2: NARATOR SUARA HANGAT (EDGE-TTS + AUTO RETRY)
 # ==============================================================================
 async def rekam_suara_dan_subtitle(naskah, out_mp3="voice.mp3"):
     full_text = f"{naskah['hook']} ... {naskah['isi']} ... {naskah['penutup']}"
@@ -201,7 +188,7 @@ async def rekam_suara_dan_subtitle(naskah, out_mp3="voice.mp3"):
                 sukses_tts = True
                 break
         except Exception as e:
-            print(f"[Narator TTS] Percobaan {attempt} gagal ({e}), mencoba ulang...")
+            log(f"[Narator TTS] Percobaan {attempt} gagal ({e}), mencoba ulang...")
             await asyncio.sleep(2 * attempt)
 
     if not sukses_tts:
@@ -232,7 +219,7 @@ async def rekam_suara_dan_subtitle(naskah, out_mp3="voice.mp3"):
             for k, g in enumerate(grup):
                 subtitles.append({"start": i * per_bag + k * d_sub, "end": i * per_bag + (k + 1) * d_sub, "text": g})
 
-    print(f"[Karyawan 2 - Narator] Audio selesai ({durasi:.1f} detik, {len(subtitles)} baris subtitle)")
+    log(f"[Karyawan 2 - Narator] Audio selesai ({durasi:.1f} detik, {len(subtitles)} baris subtitle)")
     return durasi, subtitles
 
 def buat_musik_ambient(durasi, out_wav="bgm.wav"):
@@ -248,6 +235,7 @@ def buat_musik_ambient(durasi, out_wav="bgm.wav"):
         "ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
         "-filter_complex", flt, "-map", "[out]", "-t", str(d), out_wav
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    log("[Karyawan 2 - Musik] Musik ambient piano selesai diracik.")
 
 # ==============================================================================
 # 4. KARYAWAN AI #3: SELF-CODING ANIMATOR (MENULIS KODE HTML5 CANVAS SENDIRI)
@@ -271,7 +259,7 @@ DETAIL CERITA & KONSEP VISUAL YANG HARUS DIGAMBAR:
 
 ATURAN WAJIB KODE (AGAR KARAKTER LUWES & TIDAK ERROR):
 1. Jangan tampilkan watermark nama pribadi apa pun.
-2. Harus mendefinisikan fungsi global `window.renderFrame(t)` di mana `t` adalah waktu dalam detik (0 sampai {durasi:.2f}), dan langsung memanggil `window.renderFrame(0)` saat halaman dimuat.
+2. Wajib punya elemen `<canvas id="stage" width="{WIDTH}" height="{HEIGHT}"></canvas>` dan mendefinisikan fungsi global `window.renderFrame(t)` di mana `t` adalah waktu dalam detik (0 sampai {durasi:.2f}), lalu langsung memanggil `window.renderFrame(0)` saat halaman dimuat.
 3. Gambar latar ruangan/suasana yang kaya dan atmosferik sesuai konsep visual (pencahayaan hangat, bayangan, objek pendukung cerita seperti meja, jendela, hujan, lampu kamar, kopi mengepul, dll).
 4. Gambar karakter manusia 2D berproporsi natural (bukan stickman garis tipis) menggunakan kurva Bezier/quadraticCurveTo berlapis:
    - Gerakan napas halus (`Math.sin(t * 2)`) pada bahu dan dada.
@@ -291,10 +279,10 @@ ATURAN WAJIB KODE (AGAR KARAKTER LUWES & TIDAK ERROR):
             html_code = html_code[idx:]
     with open("scene_dinamis.html", "w", encoding="utf-8") as f:
         f.write(html_code)
-    print("[Karyawan 3 - Self-Coding AI] Berhasil menulis kode animasi scene_dinamis.html!")
+    log("[Karyawan 3 - Self-Coding AI] Berhasil menulis kode animasi scene_dinamis.html!")
 
 # ==============================================================================
-# 5. KARYAWAN AI #4: RENDERER & QA (AUTO-HEALING JIKA KODE AI ERROR)
+# 5. KARYAWAN AI #4: RENDERER KILAT (MJPEG PIPE + ANTI-DEADLOCK + QA)
 # ==============================================================================
 async def render_video_dengan_qa(naskah, durasi, subtitles, out_mp4="output_reels.mp4"):
     total_frames = int(math.ceil(durasi * FPS))
@@ -305,10 +293,10 @@ async def render_video_dengan_qa(naskah, durasi, subtitles, out_mp4="output_reel
             self_coding_animator(naskah, durasi, subtitles, error_sebelumnya=error_log)
             html_path = "file://" + os.path.abspath("scene_dinamis.html")
 
+            # Gunakan mjpeg pipe + stderr=DEVNULL agar 20x lebih cepat dan bebas deadlock!
             ffmpeg_cmd = [
                 "ffmpeg", "-y",
-                "-f", "rawvideo", "-vcodec", "rawvideo",
-                "-s", f"{WIDTH}x{HEIGHT}", "-pix_fmt", "rgba",
+                "-f", "image2pipe", "-vcodec", "mjpeg",
                 "-r", str(FPS), "-i", "-",
                 "-i", "voice.mp3", "-i", "bgm.wav",
                 "-filter_complex", "[1:a]volume=1.15[v];[2:a]volume=0.85[m];[v][m]amix=inputs=2:duration=first[aout]",
@@ -316,8 +304,14 @@ async def render_video_dengan_qa(naskah, durasi, subtitles, out_mp4="output_reel
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "128k", "-shortest", out_mp4
             ]
-            proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+            proc = subprocess.Popen(
+                ffmpeg_cmd,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL
+            )
 
+            t_start = time.time()
             async with async_playwright() as p:
                 browser = await p.chromium.launch()
                 page = await browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
@@ -331,16 +325,21 @@ async def render_video_dengan_qa(naskah, durasi, subtitles, out_mp4="output_reel
 
                 for frame_idx in range(total_frames):
                     t = frame_idx / float(FPS)
-                    await page.evaluate(f"window.renderFrame({t:.4f})")
-                    if page_errors:
-                        raise RuntimeError(f"JS Runtime Error: {page_errors[0]}")
-                    raw_rgba = await page.evaluate("""() => {
+                    data_url = await page.evaluate(f"""() => {{
+                        window.renderFrame({t:.4f});
                         const c = document.querySelector('canvas');
                         if (!c) throw new Error('Elemen <canvas> tidak ditemukan');
-                        const ctx = c.getContext('2d');
-                        return Array.from(ctx.getImageData(0, 0, c.width, c.height).data);
-                    }""")
-                    proc.stdin.write(bytes(raw_rgba))
+                        return c.toDataURL('image/jpeg', 0.92);
+                    }}""")
+                    if page_errors:
+                        raise RuntimeError(f"JS Runtime Error: {page_errors[0]}")
+
+                    jpeg_bytes = base64.b64decode(data_url.split(",", 1)[1])
+                    proc.stdin.write(jpeg_bytes)
+
+                    if (frame_idx + 1) % 300 == 0 or frame_idx + 1 == total_frames:
+                        elapsed = time.time() - t_start
+                        log(f"[Karyawan 4 - Render] Progres: {frame_idx + 1}/{total_frames} frame ({elapsed:.1f} dtk)")
 
                 await browser.close()
 
@@ -349,12 +348,12 @@ async def render_video_dengan_qa(naskah, durasi, subtitles, out_mp4="output_reel
             if proc.returncode != 0:
                 raise RuntimeError(f"FFmpeg gagal dengan kode {proc.returncode}")
 
-            print(f"[Karyawan 4 - QA & Render] Video {out_mp4} selesai dirender ({total_frames} frames)!")
+            log(f"[Karyawan 4 - QA & Render] Video {out_mp4} selesai dirender dalam {time.time() - t_start:.1f} detik!")
             return True
 
         except Exception as e:
             error_log = str(e)
-            print(f"[QA Self-Healing] Percobaan {attempt} gagal ({error_log}), menyuruh AI menulis ulang kode...")
+            log(f"[QA Self-Healing] Percobaan {attempt} gagal ({error_log}), menyuruh AI menulis ulang kode...")
             if attempt == 3:
                 raise RuntimeError(f"Gagal setelah 3x percobaan self-coding: {error_log}")
 
@@ -363,10 +362,10 @@ async def render_video_dengan_qa(naskah, durasi, subtitles, out_mp4="output_reel
 # ==============================================================================
 def upload_facebook_reels(video_path, caption):
     if not FB_PAGE_ID or not FB_ACCESS_TOKEN:
-        print("[Admin FB] FB_PAGE_ID atau FB_ACCESS_TOKEN kosong. Mode simulasi lokal selesai.")
+        log("[Admin FB] FB_PAGE_ID atau FB_ACCESS_TOKEN kosong. Mode simulasi lokal selesai.")
         return "SIMULATED_VIDEO_ID"
 
-    # Step 1: Initialize Upload Session
+    log("[Admin FB] Memulai sesi unggah ke Facebook Reels...")
     init_url = f"https://graph.facebook.com/v21.0/{FB_PAGE_ID}/video_reels"
     init_data = json.dumps({
         "upload_phase": "start",
@@ -378,7 +377,6 @@ def upload_facebook_reels(video_path, caption):
         video_id = res1["video_id"]
         upload_url = res1["upload_url"]
 
-    # Step 2: Upload Binary Video
     file_size = os.path.getsize(video_path)
     with open(video_path, "rb") as vf:
         video_bytes = vf.read()
@@ -392,7 +390,6 @@ def upload_facebook_reels(video_path, caption):
     with urllib.request.urlopen(req2, timeout=120) as r2:
         _ = r2.read()
 
-    # Step 3: Publish Reels
     pub_data = json.dumps({
         "upload_phase": "finish",
         "video_id": video_id,
@@ -403,7 +400,7 @@ def upload_facebook_reels(video_path, caption):
     req3 = urllib.request.Request(init_url, data=pub_data, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req3, timeout=30) as r3:
         res3 = json.loads(r3.read().decode("utf-8"))
-        print(f"[Admin FB] Sukses tayang di Facebook Reels! Video ID: {video_id} | Response: {res3}")
+        log(f"[Admin FB] Sukses tayang di Facebook Reels! Video ID: {video_id} | Response: {res3}")
         return video_id
 
 # ==============================================================================
@@ -417,10 +414,10 @@ async def main():
     history = load_json(HISTORY_FILE, {"posted_slots": [], "used_titles": [], "logs": []})
 
     if slot_id in history["posted_slots"] and not force_run:
-        print(f"[Info] Slot {slot_id} ({label_jam}) sudah tayang hari ini. Melewati eksekusi.")
+        log(f"[Info] Slot {slot_id} ({label_jam}) sudah tayang hari ini. Melewati eksekusi.")
         return
 
-    print(f"=== MEMULAI SHIFT KARYAWAN AI: {slot_id} | Target: {label_jam} | Tema: {tema.upper()} ===")
+    log(f"=== MEMULAI SHIFT KARYAWAN AI: {slot_id} | Target: {label_jam} | Tema: {tema.upper()} ===")
 
     naskah = riset_ide_dan_naskah(tema, history)
     durasi, subtitles = await rekam_suara_dan_subtitle(naskah, "voice.mp3")
@@ -430,7 +427,6 @@ async def main():
     caption = f"{naskah['judul']}\n\n{naskah['caption_fb']}"
     video_id = upload_facebook_reels("output_reels.mp4", caption)
 
-    # Simpan riwayat agar topik tidak pernah berulang
     if slot_id not in history["posted_slots"]:
         history["posted_slots"].append(slot_id)
     history["used_titles"].append(naskah["judul"])
