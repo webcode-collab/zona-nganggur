@@ -12,12 +12,13 @@ import edge_tts
 from playwright.async_api import async_playwright
 
 # ==============================================================================
-# KONFIGURASI UTAMA (720x1280 @ 30fps - Durasi > 65 Detik, Multi-Scene Dinamis)
+# KONFIGURASI UTAMA (720x1280 @ 30fps - Durasi 65-84 Detik, Multi-Scene Dinamis)
 # ==============================================================================
 WIDTH = 720
 HEIGHT = 1280
 FPS = 30
-MIN_DURATION_SEC = 65.0
+MIN_DURATION_SEC = 64.0
+MAX_REELS_SEC = 84.0
 WIB = timezone(timedelta(hours=7))
 
 FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
@@ -155,7 +156,7 @@ def call_gemini(prompt, temperature=0.88):
     raise RuntimeError(f"Semua model Gemini gagal dipanggil. Error terakhir: {last_err}")
 
 # ==============================================================================
-# 2. KARYAWAN AI #1: SUTRADARA CERITA & VISUAL STORYTELLING (10-14 SCENE, >1 MENIT)
+# 2. KARYAWAN AI #1: SUTRADARA CERITA & VISUAL STORYTELLING (10-12 SCENE, 65-82 DTK)
 # ==============================================================================
 def riset_ide_dan_storyboard(tema, history):
     riwayat_judul = history.get("used_titles", [])[-45:]
@@ -166,7 +167,7 @@ def riset_ide_dan_storyboard(tema, history):
     }[tema]
 
     prompt = f"""Kamu adalah Sutradara Animasi Refleksi Kehidupan & Penulis Monolog Emosional Indonesia.
-Buatkan 1 konsep video Reels vertikal berdurasi WAJIB LEBIH DARI 1 MENIT (target 70 - 85 detik, total 145 - 175 kata) bertema: {deskripsi_pilar}.
+Buatkan 1 konsep video Reels vertikal berdurasi antara 68 - 80 detik (total 125 - 145 kata) bertema: {deskripsi_pilar}.
 DILARANG mengulang judul yang mirip dengan: {json.dumps(riwayat_judul, ensure_ascii=False)}.
 
 GAYA BAHASA TUTUR (SANGAT PENTING AGAR SUARA TIDAK TERDENGAR SEPERTI ROBOT):
@@ -175,7 +176,7 @@ GAYA BAHASA TUTUR (SANGAT PENTING AGAR SUARA TIDAK TERDENGAR SEPERTI ROBOT):
 - Bangun alur cerita yang kontras dan menyentuh: dari situasi berat yang sering dipendam diam-diam, lalu masuk ke kesadaran yang menenangkan, hingga harapan baru.
 
 VISUAL STORYTELLING DINAMIS:
-- Rancang 10 sampai 13 SCENE BERBEDA yang berganti secara sinematik mengikuti emosi tiap kalimat (jangan mengulang latar atau simbol yang sama berturut-turut).
+- Rancang tepat 10 sampai 11 SCENE BERBEDA (masing-masing 11-14 kata) yang berganti secara sinematik mengikuti emosi tiap kalimat.
 
 Balas HANYA JSON valid (tanpa ```json) dengan struktur persis ini:
 {{
@@ -186,7 +187,7 @@ Balas HANYA JSON valid (tanpa ```json) dengan struktur persis ini:
     {{
       "badge": "Label singkat 1-2 kata di atas teks, misal: PERNAH GAK SIH | REALITA | TAPI JUJUR | PELAN-PELAN | HARAPAN",
       "akting": "pilih salah satu: bisik_lelah | tertahan_haru | renung_dalam | hangat_menguatkan | penuh_harap",
-      "narasi": "1 kalimat tutur percakapan 12-16 kata yang mengalir alami dan menyentuh.",
+      "narasi": "1 kalimat tutur percakapan 11-14 kata yang mengalir alami dan menyentuh.",
       "highlight_words": ["1 atau 2 kata kunci penting dari narasi di atas yang akan diwarnai kuning emas"],
       "latar": "pilih salah satu sesuai cerita: hujan_jendela | meja_tagihan | kamar_tengah_malam | ruang_tamu_redup | warung_sepi | teras_malam | balkon_subuh | fajar_hangat",
       "kamera": "pilih salah satu: wide_zoom_in | medium_shot | closeup_wajah | closeup_detail | pan_kanan | zoom_out_lega",
@@ -205,7 +206,7 @@ Balas HANYA JSON valid (tanpa ```json) dengan struktur persis ini:
     data = json.loads(raw)
     data["tema"] = tema
 
-    while len(data["scenes"]) < 10:
+    while len(data["scenes"]) < 9:
         data["scenes"].append({
             "badge": "HARAPAN",
             "akting": "penuh_harap",
@@ -231,11 +232,11 @@ async def rekam_studio_vokal(storyboard, out_mp3="voice.mp3"):
     suara_cadangan = "id-ID-ArdiNeural" if suara_utama == "id-ID-GadisNeural" else "id-ID-GadisNeural"
 
     akting_cfg = {
-        "bisik_lelah":       {"rate": "-14%", "pitch": "-4Hz", "jeda": 0.78},
-        "tertahan_haru":     {"rate": "-12%", "pitch": "-3Hz", "jeda": 0.72},
-        "renung_dalam":      {"rate": "-9%",  "pitch": "-2Hz", "jeda": 0.62},
-        "hangat_menguatkan": {"rate": "-6%",  "pitch": "-1Hz", "jeda": 0.55},
-        "penuh_harap":       {"rate": "-4%",  "pitch": "+1Hz", "jeda": 0.85}
+        "bisik_lelah":       {"rate": "-12%", "pitch": "-4Hz", "jeda": 0.65},
+        "tertahan_haru":     {"rate": "-10%", "pitch": "-3Hz", "jeda": 0.60},
+        "renung_dalam":      {"rate": "-8%",  "pitch": "-2Hz", "jeda": 0.52},
+        "hangat_menguatkan": {"rate": "-5%",  "pitch": "-1Hz", "jeda": 0.48},
+        "penuh_harap":       {"rate": "-4%",  "pitch": "+1Hz", "jeda": 0.70}
     }
 
     concat_list = []
@@ -245,6 +246,10 @@ async def rekam_studio_vokal(storyboard, out_mp3="voice.mp3"):
     scenes = storyboard["scenes"]
     idx = 0
     while idx < len(scenes):
+        # Jaga agar durasi ideal di rentang 65 - 84 detik (wajib > 1 menit & lolos Reels <= 90 dtk)
+        if current_time >= 76.0 and idx >= 8:
+            break
+
         sc = scenes[idx]
         akting = sc.get("akting", "renung_dalam")
         cfg = akting_cfg.get(akting, akting_cfg["renung_dalam"])
@@ -317,7 +322,8 @@ async def rekam_studio_vokal(storyboard, out_mp3="voice.mp3"):
         current_time = scene_end
         idx += 1
 
-        if idx == len(scenes) and current_time < MIN_DURATION_SEC and len(scenes) < 16:
+        # Penjaga durasi wajib > 1 menit (minimal 64 detik)
+        if idx == len(scenes) and current_time < MIN_DURATION_SEC and len(scenes) < 15:
             scenes.append({
                 "badge": "INGAT YA",
                 "akting": "penuh_harap",
@@ -1022,7 +1028,7 @@ async def render_video_kilat(storyboard, durasi, scene_timings, out_mp4="output_
     log(f"[Render Studio] Video selesai ({durasi:.1f} dtk) dalam {time.time() - t_start:.1f} detik!")
 
 # ==============================================================================
-# 6. UPLOAD OTOMATIS KE FACEBOOK (REELS <= 90 DTK | VIDEO HALAMAN > 90 DTK)
+# 6. UPLOAD OTOMATIS KE FACEBOOK REELS
 # ==============================================================================
 def upload_facebook_reels(video_path, caption):
     if not FB_PAGE_ID or not FB_ACCESS_TOKEN:
@@ -1038,9 +1044,10 @@ def upload_facebook_reels(video_path, caption):
     with open(video_path, "rb") as vf:
         video_bytes = vf.read()
 
-    if dur_vid <= 89.5:
-        log(f"[Admin FB] Mengunggah sebagai Facebook Reels ({dur_vid:.1f} dtk)...")
-        init_url = "[https://graph.facebook.com/v21.0/](https://graph.facebook.com/v21.0/)" + FB_PAGE_ID + "/video_reels"
+    log(f"[Admin FB] Mengunggah ke Facebook Reels ({dur_vid:.1f} dtk, {file_size // 1024} KB)...")
+    init_url = "[https://graph.facebook.com/v21.0/](https://graph.facebook.com/v21.0/)" + FB_PAGE_ID + "/video_reels"
+
+    try:
         req1 = urllib.request.Request(
             init_url,
             data=json.dumps({"upload_phase": "start", "access_token": FB_ACCESS_TOKEN}).encode("utf-8"),
@@ -1075,36 +1082,9 @@ def upload_facebook_reels(video_path, caption):
             res3 = json.loads(r3.read().decode("utf-8"))
             log(f"[Admin FB] Sukses tayang di Facebook Reels! Video ID: {video_id} | Response: {res3}")
             return video_id
-    else:
-        log(f"[Admin FB] Durasi {dur_vid:.1f} dtk (>90 dtk), mengunggah sebagai Facebook Video...")
-        boundary = "----BoundaryKaryawanAI778899"
-        fields = {
-            "access_token": FB_ACCESS_TOKEN,
-            "description": caption,
-            "title": caption.splitlines()[0][:100]
-        }
-        body = bytearray()
-        for k, v in fields.items():
-            body.extend(f"--{boundary}\r\n".encode("utf-8"))
-            body.extend(f'Content-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode("utf-8"))
-
-        body.extend(f"--{boundary}\r\n".encode("utf-8"))
-        body.extend(b'Content-Disposition: form-data; name="source"; filename="output_reels.mp4"\r\n')
-        body.extend(b"Content-Type: video/mp4\r\n\r\n")
-        body.extend(video_bytes)
-        body.extend(f"\r\n--{boundary}--\r\n".encode("utf-8"))
-
-        vid_url = "[https://graph-video.facebook.com/v21.0/](https://graph-video.facebook.com/v21.0/)" + FB_PAGE_ID + "/videos"
-        req = urllib.request.Request(
-            vid_url,
-            data=bytes(body),
-            headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}
-        )
-        with urllib.request.urlopen(req, timeout=180) as resp:
-            res = json.loads(resp.read().decode("utf-8"))
-            video_id = res.get("id", "UNKNOWN")
-            log(f"[Admin FB] Sukses tayang di Facebook Video! Video ID: {video_id}")
-            return video_id
+    except urllib.error.HTTPError as e:
+        err_detail = e.read().decode("utf-8", errors="ignore")
+        raise RuntimeError(f"Facebook API HTTP {e.code}: {err_detail}")
 
 # ==============================================================================
 # EKSEKUSI UTAMA
