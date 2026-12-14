@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-14 07:30:38 WIB",
+  "last_updated": "2026-12-14 07:34:37 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[07:34:37 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
+    "[07:31:04 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
+    "[07:30:41 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[07:30:41 WIB] Riko memproses link cadangan Facebook: '1.5M views · 32K reactions | Dikira Kultivato...'",
     "[07:30:38 WIB] Jalur otomatis terkendala — Riko memeriksa 2 link cadangan YT/FB dari antrean...",
     "[07:30:38 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[07:30:32 WIB] Riko menganalisis hak cipta kandidat #18 (2 jam 27 mnt): '⚡[全集]《怦然心动，吾妻小我十二岁》相差十二歲的聯姻協議，最後卻成了他的心尖偏...'",
@@ -119,11 +123,7 @@
     "[07:29:17 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[07:29:11 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 24 mnt): '【全集】🔥爸爸出軌逼離婚，我教媽媽裝綠茶，硬是把一千萬談成五個億！#ai短剧...'",
     "[07:29:11 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[07:29:05 WIB] Riko menganalisis hak cipta kandidat #4 (2 jam 38 mnt): '【穿越成菜鸟律师，我专治各种不服】中文全集丨多语言字幕...'",
-    "[07:29:05 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[07:28:57 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 46 mnt): '【短劇全集】🔥新任美女總裁竟是拋棄我的前女友！😱我在會議室睡覺被她當場抓包，沒想...'",
-    "[07:28:57 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[07:28:51 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 33 mnt): '🔥师父假死去度假，他穿破道袍下山，一拳打懵鬼王：说好的功夫才勉强及格呢！《八岁上...'"
+    "[07:29:05 WIB] Riko menganalisis hak cipta kandidat #4 (2 jam 38 mnt): '【穿越成菜鸟律师，我专治各种不服】中文全集丨多语言字幕...'"
   ],
   "crew": {
     "rara": {
@@ -138,7 +138,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
