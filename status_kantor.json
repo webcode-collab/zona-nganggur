@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-14 21:53:55 WIB",
+  "last_updated": "2026-12-14 21:53:58 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -90,6 +90,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=DhJIe1OUPV8"
   },
   "logs": [
+    "[21:53:58 WIB] Putri mengunggah dengan SEO optimal: 'menghadapi tantangan teman sekamar dan menyelesaikannya...'",
     "[21:53:55 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
     "[21:48:23 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
     "[21:47:49 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
@@ -123,8 +124,7 @@
     "[21:46:28 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 1 mnt): '千億女總裁裝成維修工去相親，卻偏偏愛上窮維修店老闆，後來別的女人多看他一眼，她都...'",
     "[21:46:28 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[21:46:21 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 46 mnt): '【短劇全集】🔥新任美女總裁竟是拋棄我的前女友！😱我在會議室睡覺被她當場抓包，沒想...'",
-    "[21:46:21 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[21:46:15 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 33 mnt): '🔥师父假死去度假，他穿破道袍下山，一拳打懵鬼王：说好的功夫才勉强及格呢！《八岁上...'"
+    "[21:46:21 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -146,7 +146,7 @@
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Menyiapkan SEO & publikasi (Shorts 0/1)"
+      "bubble": "Meracik SEO & mengunggah ke YouTube..."
     },
     "indah": {
       "name": "Indah",
