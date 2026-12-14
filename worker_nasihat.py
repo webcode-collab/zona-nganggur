@@ -947,47 +947,84 @@ def upload_facebook_reels(video_path, caption):
         log("[Admin FB] FB_PAGE_ID atau FB_ACCESS_TOKEN kosong.")
         return "SIMULATED_VIDEO_ID"
 
-    log("[Admin FB] Mengunggah video >1 menit ke Facebook Reels...")
-    init_url = f"[https://graph.facebook.com/v21.0/](https://graph.facebook.com/v21.0/){FB_PAGE_ID}/video_reels"
-    req1 = urllib.request.Request(
-        init_url,
-        data=json.dumps({"upload_phase": "start", "access_token": FB_ACCESS_TOKEN}).encode("utf-8"),
-        headers={"Content-Type": "application/json"}
-    )
-    with urllib.request.urlopen(req1, timeout=30) as r1:
-        res1 = json.loads(r1.read().decode("utf-8"))
-        video_id = res1["video_id"]
-        upload_url = res1["upload_url"]
+    # Cek durasi video aktual
+    dur_vid = float(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", video_path
+    ]).decode().strip())
 
     file_size = os.path.getsize(video_path)
     with open(video_path, "rb") as vf:
         video_bytes = vf.read()
 
-    req2 = urllib.request.Request(upload_url, data=video_bytes, headers={
-        "Authorization": f"OAuth {FB_ACCESS_TOKEN}",
-        "offset": "0",
-        "file_size": str(file_size),
-        "Content-Type": "application/octet-stream"
-    })
-    with urllib.request.urlopen(req2, timeout=120) as r2:
-        _ = r2.read()
+    # Facebook Reels maksimal 90 detik; jika > 90 detik otomatis unggah sebagai Video Halaman
+    if dur_vid <= 89.5:
+        log(f"[Admin FB] Mengunggah sebagai Facebook Reels ({dur_vid:.1f} dtk)...")
+        init_url = "https://graph.facebook.com/v21.0/" + FB_PAGE_ID + "/video_reels"
+        req1 = urllib.request.Request(
+            init_url,
+            data=json.dumps({"upload_phase": "start", "access_token": FB_ACCESS_TOKEN}).encode("utf-8"),
+            headers={"Content-Type": "application/json"}
+        )
+        with urllib.request.urlopen(req1, timeout=30) as r1:
+            res1 = json.loads(r1.read().decode("utf-8"))
+            video_id = res1["video_id"]
+            upload_url = res1["upload_url"]
 
-    req3 = urllib.request.Request(
-        init_url,
-        data=json.dumps({
-            "upload_phase": "finish",
-            "video_id": video_id,
-            "video_state": "PUBLISHED",
+        req2 = urllib.request.Request(upload_url, data=video_bytes, headers={
+            "Authorization": f"OAuth {FB_ACCESS_TOKEN}",
+            "offset": "0",
+            "file_size": str(file_size),
+            "Content-Type": "application/octet-stream"
+        })
+        with urllib.request.urlopen(req2, timeout=120) as r2:
+            _ = r2.read()
+
+        req3 = urllib.request.Request(
+            init_url,
+            data=json.dumps({
+                "upload_phase": "finish",
+                "video_id": video_id,
+                "video_state": "PUBLISHED",
+                "description": caption,
+                "access_token": FB_ACCESS_TOKEN
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"}
+        )
+        with urllib.request.urlopen(req3, timeout=30) as r3:
+            res3 = json.loads(r3.read().decode("utf-8"))
+            log(f"[Admin FB] Sukses tayang di Facebook Reels! Video ID: {video_id} | Response: {res3}")
+            return video_id
+    else:
+        log(f"[Admin FB] Durasi {dur_vid:.1f} dtk (>90 dtk), mengunggah sebagai Facebook Video...")
+        boundary = "----BoundaryKaryawanAI778899"
+        fields = {
+            "access_token": FB_ACCESS_TOKEN,
             "description": caption,
-            "access_token": FB_ACCESS_TOKEN
-        }).encode("utf-8"),
-        headers={"Content-Type": "application/json"}
-    )
-    with urllib.request.urlopen(req3, timeout=30) as r3:
-        res3 = json.loads(r3.read().decode("utf-8"))
-        log(f"[Admin FB] Sukses tayang! Video ID: {video_id} | Response: {res3}")
-        return video_id
+            "title": caption.splitlines()[0][:100]
+        }
+        body = bytearray()
+        for k, v in fields.items():
+            body.extend(f"--{boundary}\r\n".encode("utf-8"))
+            body.extend(f'Content-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode("utf-8"))
 
+        body.extend(f"--{boundary}\r\n".encode("utf-8"))
+        body.extend(b'Content-Disposition: form-data; name="source"; filename="output_reels.mp4"\r\n')
+        body.extend(b"Content-Type: video/mp4\r\n\r\n")
+        body.extend(video_bytes)
+        body.extend(f"\r\n--{boundary}--\r\n".encode("utf-8"))
+
+        vid_url = "https://graph-video.facebook.com/v21.0/" + FB_PAGE_ID + "/videos"
+        req = urllib.request.Request(
+            vid_url,
+            data=bytes(body),
+            headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}
+        )
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+            video_id = res.get("id", "UNKNOWN")
+            log(f"[Admin FB] Sukses tayang di Facebook Video! Video ID: {video_id}")
+            return video_id
 # ==============================================================================
 # EKSEKUSI UTAMA
 # ==============================================================================
