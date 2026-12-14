@@ -12,13 +12,12 @@ import edge_tts
 from playwright.async_api import async_playwright
 
 # ==============================================================================
-# KONFIGURASI UTAMA (720x1280 @ 30fps - Durasi 65-84 Detik, Multi-Scene Dinamis)
+# KONFIGURASI UTAMA (720x1280 @ 30fps - Durasi 64-84 Detik, Multi-Scene Dinamis)
 # ==============================================================================
 WIDTH = 720
 HEIGHT = 1280
 FPS = 30
 MIN_DURATION_SEC = 64.0
-MAX_REELS_SEC = 84.0
 WIB = timezone(timedelta(hours=7))
 
 FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
@@ -30,6 +29,9 @@ STATUS_FILE = "status_nasihat.json"
 
 def log(msg):
     print(msg, flush=True)
+
+def build_url(*parts):
+    return "/".join(p.strip("/") for p in parts)
 
 # ==============================================================================
 # 1. MANAJEMEN JADWAL WIB & ANTI-DUPLIKAT
@@ -59,7 +61,6 @@ def cek_jadwal_wib(now_wib):
         return f"{tgl}_shift3_2130", "beban_hidup", "21:30 WIB"
 
 def deteksi_model_terupdate():
-    """Mendeteksi model teks Gemini terbaru (seri 3.x & 2.5) dari API key."""
     ditemukan = []
     kata_terlarang = (
         "tts", "audio", "image", "vision", "embedding", "aqa",
@@ -67,7 +68,7 @@ def deteksi_model_terupdate():
     )
     for api_ver in ("v1beta", "v1"):
         try:
-            url = "https://generativelanguage.googleapis.com/" + api_ver + "/models?key=" + GEMINI_API_KEY
+            url = build_url("https://generativelanguage.googleapis.com", api_ver, f"models?key={GEMINI_API_KEY}")
             req = urllib.request.Request(url)
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
@@ -128,7 +129,7 @@ def call_gemini(prompt, temperature=0.88):
     while idx < len(daftar_kandidat):
         api_ver, model = daftar_kandidat[idx]
         idx += 1
-        url = "https://generativelanguage.googleapis.com/" + api_ver + "/models/" + model + ":generateContent?key=" + GEMINI_API_KEY
+        url = build_url("https://generativelanguage.googleapis.com", api_ver, "models", f"{model}:generateContent?key={GEMINI_API_KEY}")
         payload = json.dumps({
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temperature}
@@ -156,7 +157,7 @@ def call_gemini(prompt, temperature=0.88):
     raise RuntimeError(f"Semua model Gemini gagal dipanggil. Error terakhir: {last_err}")
 
 # ==============================================================================
-# 2. KARYAWAN AI #1: SUTRADARA CERITA & VISUAL STORYTELLING (10-12 SCENE, 65-82 DTK)
+# 2. KARYAWAN AI #1: SUTRADARA CERITA & VISUAL STORYTELLING (10-11 SCENE, 65-82 DTK)
 # ==============================================================================
 def riset_ide_dan_storyboard(tema, history):
     riwayat_judul = history.get("used_titles", [])[-45:]
@@ -246,7 +247,6 @@ async def rekam_studio_vokal(storyboard, out_mp3="voice.mp3"):
     scenes = storyboard["scenes"]
     idx = 0
     while idx < len(scenes):
-        # Jaga agar durasi ideal di rentang 65 - 84 detik (wajib > 1 menit & lolos Reels <= 90 dtk)
         if current_time >= 76.0 and idx >= 8:
             break
 
@@ -322,7 +322,6 @@ async def rekam_studio_vokal(storyboard, out_mp3="voice.mp3"):
         current_time = scene_end
         idx += 1
 
-        # Penjaga durasi wajib > 1 menit (minimal 64 detik)
         if idx == len(scenes) and current_time < MIN_DURATION_SEC and len(scenes) < 15:
             scenes.append({
                 "badge": "INGAT YA",
@@ -1045,7 +1044,8 @@ def upload_facebook_reels(video_path, caption):
         video_bytes = vf.read()
 
     log(f"[Admin FB] Mengunggah ke Facebook Reels ({dur_vid:.1f} dtk, {file_size // 1024} KB)...")
-    init_url = "[https://graph.facebook.com/v21.0/](https://graph.facebook.com/v21.0/)" + FB_PAGE_ID + "/video_reels"
+    fb_host = "https:" + chr(47) + chr(47) + "graph.facebook.com"
+    init_url = build_url(fb_host, "v21.0", FB_PAGE_ID, "video_reels")
 
     try:
         req1 = urllib.request.Request(
