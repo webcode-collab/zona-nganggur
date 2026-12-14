@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bau Kertas Koran Sisa Bungkus Cabai</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0b0b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        canvas {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            background: #111;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="stage" width="720" height="1280"></canvas>
+
+<script>
+const SUBTITLES = [
+    {"start": 0.0, "end": 2.988, "text": "Pernahkah kamu merasa lelah"},
+    {"start": 2.988, "end": 5.976, "text": "seharian berdarah-darah, tapi isi"},
+    {"start": 5.976, "end": 8.964, "text": "dompet hanya cukup untuk"},
+    {"start": 8.964, "end": 11.952, "text": "membeli sebungkus cabai?"},
+    {"start": 11.952, "end": 13.446, "text": "Rezeki itu tidak pernah"},
+    {"start": 13.446, "end": 14.94, "text": "tertukar, meski kadang jalannya"},
+    {"start": 14.94, "end": 16.434, "text": "harus melewati lorong yang"},
+    {"start": 16.434, "end": 17.928, "text": "paling sunyi. Jangan terlalu"},
+    {"start": 17.928, "end": 19.422, "text": "keras menghakimi diri sendiri"},
+    {"start": 19.422, "end": 20.916, "text": "atas hari-hari berat yang"},
+    {"start": 20.916, "end": 22.41, "text": "baru saja kamu lewati"},
+    {"start": 22.41, "end": 23.904, "text": "dengan jujur."},
+    {"start": 23.904, "end": 25.896, "text": "Tuhan tahu persis seberapa"},
+    {"start": 25.896, "end": 27.887999999999998, "text": "lelah pundakmu hari ini,"},
+    {"start": 27.887999999999998, "end": 29.88, "text": "jadi istirahatlah dengan tenang."},
+    {"start": 29.88, "end": 31.872, "text": "Apa satu hal kecil"},
+    {"start": 31.872, "end": 33.864000000000004, "text": "yang berhasil kamu syukuri"},
+    {"start": 33.864000000000004, "end": 35.856, "text": "hari ini?"}
+];
+
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+
+function drawWrappedText(context, text, x, y, maxWidth, lineHeight) {
+    context.save();
+    context.font = "bold 38px sans-serif";
+    context.fillStyle = "#ffffff";
+    context.strokeStyle = "#000000";
+    context.lineWidth = 4;
+    context.textAlign = "center";
+    context.shadowColor = "rgba(0, 0, 0, 0.9)";
+    context.shadowBlur = 10;
+
+    const words = text.split(' ');
+    let line = '';
+    let lines = [];
+
+    for(let n = 0; n < words.length; n++) {
+        let testLine = line + words[n] + ' ';
+        let metrics = context.measureText(testLine);
+        let testWidth = metrics.width;
+        if (testWidth > maxWidth && n > 0) {
+            lines.push(line);
+            line = words[n] + ' ';
+        } else {
+            line = testLine;
+        }
+    }
+    lines.push(line);
+
+    // Center block vertically around y
+    let startY = y - ((lines.length - 1) * lineHeight) / 2;
+
+    for (let k = 0; k < lines.length; k++) {
+        context.strokeText(lines[k].trim(), x, startY + (k * lineHeight));
+        context.fillText(lines[k].trim(), x, startY + (k * lineHeight));
+    }
+    context.restore();
+}
+
+window.renderFrame = function(t) {
+    // Clamp time
+    if (t < 0) t = 0;
+    if (t > 35.86) t = 35.86;
+
+    // --- 1. BACKGROUND & AMBIENCE ---
+    ctx.fillStyle = "#1a120b";
+    ctx.fillRect(0, 0, 720, 1280);
+
+    // Wall texture & Gradient (Dapur sempit lampu kuning remang)
+    let bgGrad = ctx.createRadialGradient(360, 400, 50, 360, 400, 700);
+    bgGrad.addColorStop(0, "#4a3525");
+    bgGrad.addColorStop(0.5, "#261910");
+    bgGrad.addColorStop(1, "#0d0905");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 720, 1280);
+
+    // Rak dapur/piring samar di latar belakang
+    ctx.fillStyle = "rgba(20, 14, 10, 0.5)";
+    ctx.fillRect(50, 150, 250, 15);
+    ctx.fillRect(450, 200, 220, 15);
+
+    // Lampu gantung kuning remang di atas
+    ctx.save();
+    let lightGlow = ctx.createRadialGradient(360, 0, 10, 360, 0, 500);
+    lightGlow.addColorStop(0, "rgba(255, 200, 100, 0.15)");
+    lightGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = lightGlow;
+    ctx.fillRect(0, 0, 720, 1280);
+    ctx.restore();
+
+    // --- 2. TRANSISI EMOSI KARAKTER BERDASARKAN WAKTU ---
+    // t = 0 (tegang, bungkuk, cemas) -> t = 35.86 (lega, tersenyum tipis, tenang)
+    let progress = t / 35.86; // 0 to 1
+    
+    // Pernapasan halus
+    let breath = Math.sin(t * 2) * 3;
+
+    // --- 3. GAMBAR CUCU YANG TERTIDUR PULAS (POJOK KANAN BAWAH/TENGAH) ---
+    ctx.save();
+    // Selimut/Bantalan cucu
+    ctx.fillStyle = "#3b4d5a";
+    ctx.beginPath();
+    ctx.ellipse(520, 750, 120, 70, 0.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Kepala Cucu
+    ctx.fillStyle = "#e0ac69";
+    ctx.beginPath();
+    ctx.arc(480, 710, 35, 0, Math.PI * 2);
+    ctx.fill();
+    // Rambut Cucu
+    ctx.fillStyle = "#221100";
+    ctx.beginPath();
+    ctx.arc(475, 695, 30, Math.PI, Math.PI * 2);
+    ctx.fill();
+    // Napas cucu naik turun tipis
+    let grandchildBreath = Math.sin(t * 3) * 1.5;
+    ctx.restore();
+
+    // --- 4. IBU PARUH BAYA (FOKUS UTAMA) ---
+    // Posisi tubuh bergeser sedikit tegak seiring berjalannya waktu (relief)
+    let slouch = 30 * (1 - progress); 
+    let headX = 320;
+    let headY = 480 + slouch + breath * 0.5;
+
+    // Tubuh / Bahu Ibu
+    ctx.fillStyle = "#5c4033"; // Baju / daster tua
+    ctx.beginPath();
+    ctx.moveTo(180, 750);
+    ctx.quadraticCurveTo(headX, 580 + slouch, 460, 750);
+    ctx.lineTo(480, 820);
+    ctx.lineTo(160, 820);
+    ctx.closePath();
+    ctx.fill();
+
+    // Leher
+    ctx.fillStyle = "#c68b59";
+    ctx.fillRect(headX - 15, headY + 30, 30, 40);
+
+    // Kepala Ibu
+    ctx.fillStyle = "#d49a6a";
+    ctx.beginPath();
+    ctx.ellipse(headX, headY, 45, 55, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rambut Ibu (sanggal / beruban tipis)
+    ctx.fillStyle = "#333333";
+    ctx.beginPath();
+    ctx.arc(headX, headY - 10, 47, Math.PI, Math.PI * 2);
+    ctx.fill();
+    // Sedikit uban putih
+    ctx.strokeStyle = "#aaaaaa";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(headX - 10, headY - 35, 30, Math.PI, Math.PI * 1.5);
+    ctx.stroke();
+
+    // Ekspresi Wajah (Alis & Mata)
+    // Awal (t=0): Alis menukik turun (cemas/beban), Akhir (t=35.86): Alis netral/lembut
+    let browAngle = 0.3 * (1 - progress) - 0.1 * progress;
+    
+    ctx.strokeStyle = "#221100";
+    ctx.lineWidth = 3;
+    // Alis Kiri
+    ctx.beginPath();
+    ctx.moveTo(headX - 25, headY - 10 + browAngle * 10);
+    ctx.lineTo(headX - 5, headY - 15 - browAngle * 5);
+    ctx.stroke();
+    // Alis Kanan
+    ctx.beginPath();
+    ctx.moveTo(headX + 5, headY - 15 - browAngle * 5);
+    ctx.lineTo(headX + 25, headY - 10 + browAngle * 10);
+    ctx.stroke();
+
+    // Mata (Berkedip periodik secara natural, dan semakin teduh)
+    let isBlinking = (Math.sin(t * 5) > 0.95) ? 0.2 : 1;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.ellipse(headX - 18, headY + 2, 8, 5 * isBlinking, 0, 0, Math.PI * 2);
+    ctx.ellipse(headX + 18, headY + 2, 8, 5 * isBlinking, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Pupil mata
+    ctx.fillStyle = "#110000";
+    ctx.beginPath();
+    ctx.arc(headX - 18, headY + 2, 3 * isBlinking, 0, Math.PI * 2);
+    ctx.arc(headX + 18, headY + 2, 3 * isBlinking, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Hidung & Kerut Wajah Lelah
+    ctx.strokeStyle = "#b57d50";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(headX, headY + 5);
+    ctx.lineTo(headX - 4, headY + 20);
+    ctx.lineTo(headX + 3, headY + 22);
+    ctx.stroke();
+
+    // Garis Kerut / Cemas di dahi & pipi
+    if (progress < 0.7) {
+        ctx.beginPath();
+        ctx.moveTo(headX - 15, headY - 25);
+        ctx.lineTo(headX + 15, headY - 25);
+        ctx.stroke();
+    }
+
+    // Mulut (Awal cemberut/kaku, akhir tersenyum tipis)
+    ctx.strokeStyle = "#6b3e2e";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    let mouthCurve = -5 + (progress * 10); // Dari -5 (sedih) jadi +5 (senyum tipis)
+    ctx.moveTo(headX - 12, headY + 38);
+    ctx.quadraticCurveTo(headX, headY + 38 + mouthCurve, headX + 12, headY + 38);
+    ctx.stroke();
+
+    // --- 5. TANGAN GEMETAR & MEJA / LANTAI ---
+    // Lantai kayu dapur
+    ctx.fillStyle = "#2b1810";
+    ctx.fillRect(0, 750, 720, 530);
+
+    // Lembaran Koran Bekas di Lantai
+    ctx.fillStyle = "#d4d0c5";
+    ctx.fillRect(200, 780, 320, 200);
+    // Teks koran acak (garis-garis kecil)
+    ctx.fillStyle = "#aaaaaa";
+    for(let i = 0; i < 6; i++) {
+        ctx.fillRect(220, 800 + (i * 25), 280, 8);
+        ctx.fillRect(220, 815 + (i * 25), 220, 6);
+    }
+
+    // Uang Pecahan Dua Ribuan (Hijau kusam) di atas koran
+    // Efek gemetar tangan: sedikit jitter menggunakan Math.sin
+    let jitterX = Math.sin(t * 40) * (2 * (1 - progress)); // Makin tenang di akhir
+    let jitterY = Math.cos(t * 35) * (2 * (1 - progress));
+
+    ctx.fillStyle = "#738a6e"; // Warna uang kertas dua ribuan lama
+    // Beberapa lembar berserakan
+    ctx.fillRect(250 + jitterX, 860 + jitterY, 90, 50);
+    ctx.fillRect(320 - jitterX, 890 + jitterY, 85, 45);
+    ctx.fillRect(280 + jitterY, 920 + jitterX, 90, 50);
+
+    // Nominal uang samar
+    ctx.fillStyle = "#2e3b2b";
+    ctx.font = "bold 14px monospace";
+    ctx.fillText("2000", 270 + jitterX, 890 + jitterY);
+    ctx.fillText("2000", 340 - jitterX, 920 + jitterY);
+
+    // Tangan Ibu yang menghitung uang
+    let handX = 350 + jitterX;
+    let handY = 880 + jitterY;
+    ctx.fillStyle = "#d49a6a";
+    // Lengan kanan bawah
+    ctx.beginPath();
+    ctx.moveTo(260, 750);
+    ctx.lineTo(handX, handY);
+    ctx.lineTo(handX + 40, handY + 30);
+    ctx.lineTo(280, 820);
+    ctx.closePath();
+    ctx.fill();
+
+    // Jari-jemari keriput di atas uang
+    ctx.beginPath();
+    ctx.arc(handX, handY, 20, 0, Math.PI * 2);
+    ctx.fill();
+
+
+    // --- 6. PARTIKEL DEBU / CAHAYA LEMBUT MELAYANG (MENAMBAH ATMOSFER) ---
+    ctx.fillStyle = "rgba(255, 220, 150, 0.4)";
+    for (let i = 0; i < 15; i++) {
+        let px = (Math.sin(i * 99 + t * 0.5) * 350) + 360;
+        let py = (Math.cos(i * 33 + t * 0.3) * 640) + 640;
+        let pSize = (i % 3) + 1;
+        ctx.beginPath();
+        ctx.arc(px, py, pSize, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+
+    // --- 7. AREA SUBTITLE & UI BAWAH ---
+    // Gradasi gelap bawah agar subtitle sangat kontras dan mudah dibaca
+    let subGrad = ctx.createLinearGradient(0, 800, 0, 1200);
+    subGrad.addColorStop(0, "rgba(0,0,0,0)");
+    subGrad.addColorStop(0.3, "rgba(0,0,0,0.85)");
+    subGrad.addColorStop(1, "rgba(0,0,0,0.95)");
+    ctx.fillStyle = subGrad;
+    ctx.fillRect(0, 800, 720, 480);
+
+    // Judul Kecil Elegan di Atas (y = 110)
+    ctx.save();
+    ctx.font = "600 20px sans-serif";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+    ctx.textAlign = "center";
+    ctx.shadowColor = "rgba(0, 0, 0, 0.8)";
+    ctx.shadowBlur = 6;
+    ctx.fillText("Bau Kertas Koran Sisa Bungkus Cabai", 360, 110);
+    ctx.restore();
+
+    // Render Subtitle Aktif Berdasarkan Waktu t
+    let currentSub = "";
+    for (let i = 0; i < SUBTITLES.length; i++) {
+        if (t >= SUBTITLES[i].start && t <= SUBTITLES[i].end) {
+            currentSub = SUBTITLES[i].text;
+            break;
+        }
+    }
+
+    if (currentSub !== "") {
+        drawWrappedText(ctx, currentSub, 360, 1020, 600, 50);
+    }
+};
+
+// Inisialisasi frame pertama saat load
+window.renderFrame(0);
+</script>
+
+</body>
+</html>
