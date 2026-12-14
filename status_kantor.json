@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-13 15:56:42 WIB",
+  "last_updated": "2026-12-14 07:28:26 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[07:28:26 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[15:56:42 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[15:56:35 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[15:56:35 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
@@ -122,8 +123,7 @@
     "[15:55:22 WIB] Kandidat #4 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
     "[15:55:16 WIB] Riko menganalisis hak cipta kandidat #4 (57.3 mnt): '【ENG DUB | FULL】He Never Knew He Had a D...'",
     "[15:55:16 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[15:55:10 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 14 mnt): 'A Homeless Girl Helped a Billionaire's G...'",
-    "[15:55:10 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[15:55:10 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 14 mnt): 'A Homeless Girl Helped a Billionaire's G...'"
   ],
   "crew": {
     "rara": {
@@ -158,8 +158,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -366,7 +366,7 @@
     "Pulang Usai 20 Ribu Tahun 1 | PART 1 | Camelia Putri — Kisah Penuh Air Mata | Sub Indo"
   ],
   "daily_quota": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "long_count": 0,
     "shorts_count": 0
   },
