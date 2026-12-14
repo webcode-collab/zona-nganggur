@@ -5,7 +5,8 @@
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
-    "Retak Kecil yang Kita Rekat Kembali"
+    "Retak Kecil yang Kita Rekat Kembali",
+    "Menenun Sabar yang Tersisa"
   ],
   "logs": [
     {
@@ -23,6 +24,15 @@
       "durasi_detik": 103.3,
       "jumlah_scene": 12,
       "video_id": "1225377769958654"
+    },
+    {
+      "waktu_wib": "2026-12-14 16:37:23 WIB",
+      "slot": "2026-12-14_shift2_1830",
+      "tema": "rumah_tangga",
+      "judul": "Menenun Sabar yang Tersisa",
+      "durasi_detik": 69.2,
+      "jumlah_scene": 11,
+      "video_id": "1530655122321447"
     }
   ]
 }

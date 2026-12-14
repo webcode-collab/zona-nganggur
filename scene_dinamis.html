@@ -12,10 +12,9 @@
 <canvas id="stage" width="720" height="1280"></canvas>
 <script>
 const W = 720, H = 1280;
-const DURATION = 103.310;
-const JUDUL = "Retak Kecil yang Kita Rekat Kembali";
-const SUBS = [{"start": 0.0, "end": 1.93200125, "text": "Di sudut dapur yang"}, {"start": 1.93200125, "end": 3.8640025, "text": "sunyi, aku bertanya, ke"}, {"start": 3.8640025, "end": 5.79600375, "text": "mana perginya tawa kita"}, {"start": 5.79600375, "end": 7.728005, "text": "yang dulu..."}, {"start": 8.478005, "end": 10.35000625, "text": "Tumpukan piring dan tagihan"}, {"start": 10.35000625, "end": 12.2220075, "text": "tak usai, rasanya seperti"}, {"start": 12.2220075, "end": 14.09400875, "text": "beban berat yang menghimpit"}, {"start": 14.09400875, "end": 15.96601, "text": "dada kita..."}, {"start": 16.566010000000002, "end": 18.88801125, "text": "Kadang, kata-kata tajam keluar"}, {"start": 18.88801125, "end": 21.2100125, "text": "begitu saja, melukai hati"}, {"start": 21.2100125, "end": 23.532013750000004, "text": "yang sebenarnya sudah lelah"}, {"start": 23.532013750000004, "end": 25.854015000000004, "text": "dengan keadaan..."}, {"start": 26.554015000000003, "end": 28.576016250000002, "text": "Aku melihatmu terdiam, memunggungi"}, {"start": 28.576016250000002, "end": 30.598017500000005, "text": "kenyataan bahwa kita sedang"}, {"start": 30.598017500000005, "end": 32.62001875, "text": "tidak baik-baik saja saat"}, {"start": 32.62001875, "end": 34.64202, "text": "ini..."}, {"start": 35.242020000000004, "end": 37.1380235, "text": "Ada ego yang membesar,"}, {"start": 37.1380235, "end": 39.034027, "text": "membuat ruang tamu sempit"}, {"start": 39.034027, "end": 40.9300305, "text": "ini terasa sejauh samudera"}, {"start": 40.9300305, "end": 42.82603400000001, "text": "luas..."}, {"start": 43.57603400000001, "end": 45.86203750000001, "text": "Namun, saat menatap lelapnya"}, {"start": 45.86203750000001, "end": 48.148041000000006, "text": "anak-anak, aku tersadar, mereka"}, {"start": 48.148041000000006, "end": 50.434044500000006, "text": "alasan kenapa kita tak"}, {"start": 50.434044500000006, "end": 52.720048000000006, "text": "boleh menyerah..."}, {"start": 53.270048, "end": 55.076051500000005, "text": "Mungkin aku terlalu keras"}, {"start": 55.076051500000005, "end": 56.882055, "text": "kepala, atau kita yang"}, {"start": 56.882055, "end": 58.688058500000004, "text": "lupa cara untuk saling"}, {"start": 58.688058500000004, "end": 60.494062, "text": "mendengar lagi..."}, {"start": 61.294062, "end": 63.484061999999994, "text": "Aku menarik napas, mencoba"}, {"start": 63.484061999999994, "end": 65.67406199999999, "text": "membuang sisa amarah yang"}, {"start": 65.67406199999999, "end": 67.86406199999999, "text": "hanya akan menghancurkan atap"}, {"start": 67.86406199999999, "end": 70.054062, "text": "rumah sendiri..."}, {"start": 70.754062, "end": 72.7820665, "text": "Langkahku ragu mendekatimu, ingin"}, {"start": 72.7820665, "end": 74.81007100000001, "text": "rasanya menyentuh bahumu dan"}, {"start": 74.81007100000001, "end": 76.8380755, "text": "membisikkan bahwa aku masih"}, {"start": 76.8380755, "end": 78.86608000000001, "text": "di sini..."}, {"start": 79.41608000000001, "end": 81.15608, "text": "Saat mata kita bertemu"}, {"start": 81.15608, "end": 82.89608000000001, "text": "di lampu redup, aku"}, {"start": 82.89608000000001, "end": 84.63608, "text": "melihat keletihan yang sama"}, {"start": 84.63608, "end": 86.37608, "text": "di matamu..."}, {"start": 87.17608, "end": 89.10808125, "text": "Mari rekatkan kembali retakan"}, {"start": 89.10808125, "end": 91.0400825, "text": "kecil ini, sebelum ia"}, {"start": 91.0400825, "end": 92.97208375, "text": "menjadi lubang yang menelan"}, {"start": 92.97208375, "end": 94.904085, "text": "semua kenangan..."}, {"start": 95.45408499999999, "end": 97.21808725, "text": "Karena rumah bukan hanya"}, {"start": 97.21808725, "end": 98.98208949999999, "text": "dinding, tapi pelukan yang"}, {"start": 98.98208949999999, "end": 100.74609174999999, "text": "selalu bersedia menerima kita"}, {"start": 100.74609174999999, "end": 102.510094, "text": "pulang..."}];
-const SCENES = [{"index": 0, "start": 0.0, "end": 8.478005, "latar": "dapur_sepi", "kamera": "wide_zoom_in", "pose": "menunduk_lelah", "gender": "wanita", "akting": "bisik_lelah"}, {"index": 1, "start": 8.478005, "end": 16.566010000000002, "latar": "meja_tagihan", "kamera": "closeup_detail", "pose": "pijat_kening", "gender": "wanita", "akting": "renung_dalam"}, {"index": 2, "start": 16.566010000000002, "end": 26.554015000000003, "latar": "ruang_tamu_redup", "kamera": "medium_shot", "pose": "pasangan_renggang", "gender": "wanita", "akting": "tertahan_haru"}, {"index": 3, "start": 26.554015000000003, "end": 35.242020000000004, "latar": "kamar_tengah_malam", "kamera": "closeup_wajah", "pose": "tatap_jendela", "gender": "wanita", "akting": "renung_dalam"}, {"index": 4, "start": 35.242020000000004, "end": 43.57603400000001, "latar": "teras_malam", "kamera": "pan_kanan", "pose": "peluk_lutut", "gender": "wanita", "akting": "bisik_lelah"}, {"index": 5, "start": 43.57603400000001, "end": 53.270048, "latar": "fajar_hangat", "kamera": "zoom_out_lega", "pose": "angkat_wajah_tenang", "gender": "wanita", "akting": "hangat_menguatkan"}, {"index": 6, "start": 53.270048, "end": 61.294062, "latar": "balkon_subuh", "kamera": "wide_zoom_in", "pose": "tarik_napas_lega", "gender": "wanita", "akting": "penuh_harap"}, {"index": 7, "start": 61.294062, "end": 70.754062, "latar": "hujan_jendela", "kamera": "closeup_detail", "pose": "menunduk_lelah", "gender": "wanita", "akting": "tertahan_haru"}, {"index": 8, "start": 70.754062, "end": 79.41608000000001, "latar": "ruang_tamu_redup", "kamera": "medium_shot", "pose": "pasangan_menoleh", "gender": "wanita", "akting": "hangat_menguatkan"}, {"index": 9, "start": 79.41608000000001, "end": 87.17608, "latar": "dapur_sepi", "kamera": "closeup_wajah", "pose": "pasangan_mendekat", "gender": "wanita", "akting": "penuh_harap"}, {"index": 10, "start": 87.17608, "end": 95.45408499999999, "latar": "teras_malam", "kamera": "pan_kanan", "pose": "tarik_napas_lega", "gender": "wanita", "akting": "hangat_menguatkan"}, {"index": 11, "start": 95.45408499999999, "end": 103.31009399999999, "latar": "fajar_hangat", "kamera": "zoom_out_lega", "pose": "angkat_wajah_tenang", "gender": "wanita", "akting": "penuh_harap"}];
+const DURATION = 69.236;
+const JUDUL = "Menenun Sabar yang Tersisa";
+const SCENES = [{"index": 0, "start": 0.0, "end": 6.026009, "speak_end": 5.376009, "badge": "PERNAH GAK", "narasi": "Kamu pernah gak sih, ngerasa capek banget sama semua keributan kecil di rumah?", "highlights": ["capek banget"], "latar": "kamar_tengah_malam", "kamera": "wide_zoom_in", "pose": "menunduk_lelah", "simbol": "benang_beban", "gender": "pria", "akting": "bisik_lelah"}, {"index": 1, "start": 6.026009, "end": 12.282018, "speak_end": 11.762018000000001, "badge": "REALITA", "narasi": "Rasanya kayak enggak ada habisnya, dari tumpukan cucian sampai ego yang makin keras.", "highlights": ["ego"], "latar": "meja_tagihan", "kamera": "closeup_detail", "pose": "pijat_kening", "simbol": "pikiran_kusut", "gender": "pria", "akting": "renung_dalam"}, {"index": 2, "start": 12.282018, "end": 18.858027000000003, "speak_end": 18.258027000000002, "badge": "SAKITNYA", "narasi": "Kadang, niat baik malah jadi salah paham, bikin kita cuma bisa diam membisu.", "highlights": ["salah paham"], "latar": "ruang_tamu_redup", "kamera": "medium_shot", "pose": "pasangan_renggang", "simbol": "hati_retak", "gender": "pria", "akting": "tertahan_haru"}, {"index": 3, "start": 18.858027000000003, "end": 26.012041000000004, "speak_end": 25.362041000000005, "badge": "TERTAHAN", "narasi": "Pengen banget marah, tapi ngelihat anak tidur lelap... rasanya semua kata-kata tertelan lagi.", "highlights": ["tertelan"], "latar": "kamar_tengah_malam", "kamera": "closeup_detail", "pose": "tatap_jendela", "simbol": "none", "gender": "pria", "akting": "bisik_lelah"}, {"index": 4, "start": 26.012041000000004, "end": 32.60405900000001, "speak_end": 32.084059, "badge": "TAPI JUJUR", "narasi": "Ternyata, rumah itu bukan cuma tempat tinggal, tapi tempat kita belajar buat ngalah.", "highlights": ["belajar"], "latar": "fajar_hangat", "kamera": "wide_zoom_in", "pose": "tarik_napas_lega", "simbol": "perisai_cahaya", "gender": "pria", "akting": "renung_dalam"}, {"index": 5, "start": 32.60405900000001, "end": 39.180068000000006, "speak_end": 38.70006800000001, "badge": "PELAN-PELAN", "narasi": "Aku coba nurunin ego, karena sadar... kehilangan kamu bakal jauh lebih nyakitin nantinya.", "highlights": ["nyakitin"], "latar": "balkon_subuh", "kamera": "medium_shot", "pose": "angkat_wajah_tenang", "simbol": "none", "gender": "pria", "akting": "hangat_menguatkan"}, {"index": 6, "start": 39.180068000000006, "end": 45.156077, "speak_end": 44.556077, "badge": "RENUNGAN", "narasi": "Mungkin kita cuma butuh duduk bareng sebentar, tanpa perlu cari siapa yang benar.", "highlights": ["benar"], "latar": "teras_malam", "kamera": "closeup_wajah", "pose": "menunduk_lelah", "simbol": "none", "gender": "pria", "akting": "tertahan_haru"}, {"index": 7, "start": 45.156077, "end": 50.844082, "speak_end": 50.364082, "badge": "HANGAT", "narasi": "Maafin aku ya, kalau akhir-akhir ini aku kurang sabar ngadepin semua lelah kita.", "highlights": ["lelah"], "latar": "ruang_tamu_redup", "kamera": "closeup_detail", "pose": "pasangan_menoleh", "simbol": "cahaya_hangat", "gender": "pria", "akting": "hangat_menguatkan"}, {"index": 8, "start": 50.844082, "end": 57.112087, "speak_end": 56.412087, "badge": "BERSAMA", "narasi": "Mari kita rakit lagi yang sempat retak, pelan-pelan aja... sampai semuanya utuh kembali.", "highlights": ["utuh"], "latar": "teras_malam", "kamera": "medium_shot", "pose": "pasangan_mendekat", "simbol": "hati_pulih", "gender": "pria", "akting": "penuh_harap"}, {"index": 9, "start": 57.112087, "end": 63.064105, "speak_end": 62.584105, "badge": "HARAPAN", "narasi": "Karena pada akhirnya, cuma kamu tujuan aku buat pulang... sejauh apa pun aku lari.", "highlights": ["pulang"], "latar": "fajar_hangat", "kamera": "pan_kanan", "pose": "pasangan_mendekat", "simbol": "cahaya_hangat", "gender": "pria", "akting": "hangat_menguatkan"}, {"index": 10, "start": 63.064105, "end": 69.236123, "speak_end": 68.536123, "badge": "DOA KITA", "narasi": "Semoga Tuhan selalu jaga rumah kita, biar terus hangat... meski badai sering datang.", "highlights": ["hangat"], "latar": "fajar_hangat", "kamera": "zoom_out_lega", "pose": "angkat_wajah_tenang", "simbol": "none", "gender": "pria", "akting": "penuh_harap"}];
 
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
@@ -37,6 +36,107 @@ const dustMotes = Array.from({length: 40}, (_, i) => ({
 function lerp(a, b, t) { return a + (b - a) * Math.max(0, Math.min(1, t)); }
 function easeInOut(t) { t = Math.max(0, Math.min(1, t)); return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }
 
+function drawSymbolicEffect(ctx, simbol, cx, cy, t, localP) {
+  if (!simbol || simbol === 'none') return;
+  ctx.save();
+
+  if (simbol === 'benang_beban') {
+    const alpha = lerp(0.55, 0.12, localP);
+    ctx.strokeStyle = `rgba(140, 175, 230, ${alpha})`;
+    ctx.lineWidth = 2.2;
+    for (let i = -2; i <= 2; i++) {
+      if (i === 0) continue;
+      const side = i < 0 ? -1 : 1;
+      const startX = cx + side * 65;
+      const startY = cy + 25 + Math.abs(i) * 18;
+      const endX = side < 0 ? 40 : W - 40;
+      const endY = startY - 35 + Math.sin(t * 3 + i) * 14;
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.quadraticCurveTo((startX + endX)/2, startY + Math.cos(t * 2.5 + i) * 24, endX, endY);
+      ctx.stroke();
+    }
+  } else if (simbol === 'struk_melayang') {
+    const items = [
+      { dx: -145, dy: -85, rot: -0.18 },
+      { dx: 140, dy: -65, rot: 0.22 },
+      { dx: -120, dy: 15, rot: -0.10 }
+    ];
+    items.forEach((it, idx) => {
+      const floatY = Math.sin(t * 2.2 + idx) * 9;
+      ctx.save();
+      ctx.translate(cx + it.dx, cy + it.dy + floatY);
+      ctx.rotate(it.rot + Math.sin(t + idx) * 0.05);
+      ctx.fillStyle = 'rgba(235, 228, 215, 0.72)';
+      ctx.fillRect(-24, -30, 48, 60);
+      ctx.strokeStyle = 'rgba(120, 110, 100, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-14, -14); ctx.lineTo(14, -14);
+      ctx.moveTo(-14, -2); ctx.lineTo(10, -2);
+      ctx.moveTo(-14, 10); ctx.lineTo(14, 10);
+      ctx.stroke();
+      ctx.restore();
+    });
+  } else if (simbol === 'hati_retak' || simbol === 'hati_pulih') {
+    const hy = cy - 155 + Math.sin(t * 2.5) * 6;
+    const isHealed = (simbol === 'hati_pulih');
+    ctx.save();
+    ctx.translate(cx, hy);
+    const s = 1.0 + Math.sin(t * 4) * 0.04;
+    ctx.scale(s, s);
+    ctx.fillStyle = isHealed ? 'rgba(255, 195, 110, 0.85)' : 'rgba(225, 105, 115, 0.78)';
+    ctx.beginPath();
+    ctx.moveTo(0, 14);
+    ctx.bezierCurveTo(-24, -6, -24, -24, 0, -10);
+    ctx.bezierCurveTo(24, -24, 24, -6, 0, 14);
+    ctx.fill();
+    if (!isHealed) {
+      ctx.strokeStyle = '#12151e';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -10); ctx.lineTo(-4, -1); ctx.lineTo(4, 5); ctx.lineTo(-1, 13);
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (simbol === 'pikiran_kusut') {
+    const alpha = lerp(0.65, 0.18, localP);
+    ctx.strokeStyle = `rgba(190, 205, 230, ${alpha})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let a = 0; a < Math.PI * 6; a += 0.25) {
+      const rad = 18 + Math.sin(a * 2.3 + t * 2) * 14;
+      const px = cx + Math.cos(a) * rad * 1.4;
+      const py = cy - 150 + Math.sin(a) * rad * 0.7;
+      if (a === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  } else if (simbol === 'perisai_cahaya' || simbol === 'cahaya_hangat') {
+    const rad = lerp(130, 175, easeInOut(localP)) + Math.sin(t * 2) * 6;
+    const aura = ctx.createRadialGradient(cx, cy + 20, 30, cx, cy + 20, rad);
+    aura.addColorStop(0, 'rgba(255, 210, 130, 0.28)');
+    aura.addColorStop(0.75, 'rgba(255, 195, 110, 0.12)');
+    aura.addColorStop(1, 'rgba(255, 195, 110, 0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(cx, cy + 20, rad, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (simbol === 'perisai_cahaya') {
+      ctx.strokeStyle = 'rgba(255, 220, 150, 0.42)';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([10, 8]);
+      ctx.beginPath();
+      ctx.arc(cx, cy + 20, rad * 0.85, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  ctx.restore();
+}
+
 function drawExpressiveHuman(ctx, cfg) {
   const {
     x, y, scale = 1, facing = 1,
@@ -44,7 +144,7 @@ function drawExpressiveHuman(ctx, cfg) {
     pose = 'menunduk_lelah',
     gender = 'wanita',
     shirtColor = '#3a4d66',
-    rimLight = 'rgba(255, 200, 130, 0.35)'
+    rimLight = 'rgba(255, 205, 135, 0.38)'
   } = cfg;
 
   const isFemale = (gender === 'wanita');
@@ -75,13 +175,11 @@ function drawExpressiveHuman(ctx, cfg) {
   ctx.translate(x, y);
   ctx.scale(scale * facing, scale);
 
-  // Bayangan lembut
   ctx.fillStyle = 'rgba(0,0,0,0.36)';
   ctx.beginPath();
   ctx.ellipse(0, 175, 92, 22, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Torso
   ctx.save();
   ctx.translate(0, breath * 4);
   ctx.fillStyle = shirtColor;
@@ -97,13 +195,11 @@ function drawExpressiveHuman(ctx, cfg) {
   ctx.lineWidth = 4;
   ctx.stroke();
 
-  // Leher
   ctx.fillStyle = '#cf9674';
   ctx.beginPath();
   ctx.roundRect(-13, -18 + shoulderY, 26, 34, 10);
   ctx.fill();
 
-  // Kepala
   ctx.save();
   ctx.translate(5, -28 + shoulderY);
   ctx.rotate(headAngle + breath * 0.02);
@@ -131,7 +227,6 @@ function drawExpressiveHuman(ctx, cfg) {
   ctx.closePath();
   ctx.fill();
 
-  // Alis
   ctx.save();
   ctx.translate(18, -36);
   ctx.rotate(browTilt);
@@ -143,7 +238,6 @@ function drawExpressiveHuman(ctx, cfg) {
   ctx.stroke();
   ctx.restore();
 
-  // Mata
   ctx.strokeStyle = '#1f1c24';
   ctx.lineWidth = 3.4;
   ctx.lineCap = 'round';
@@ -155,7 +249,6 @@ function drawExpressiveHuman(ctx, cfg) {
   }
   ctx.stroke();
 
-  // Mulut
   ctx.strokeStyle = '#99554a';
   ctx.lineWidth = 3;
   ctx.beginPath();
@@ -163,9 +256,8 @@ function drawExpressiveHuman(ctx, cfg) {
   ctx.quadraticCurveTo(19, -5 + mouthCurve, 26, -6);
   ctx.stroke();
 
-  ctx.restore(); // Kepala
+  ctx.restore();
 
-  // Lengan & Tangan
   ctx.strokeStyle = shirtColor;
   ctx.lineWidth = 25;
   ctx.lineCap = 'round';
@@ -204,7 +296,7 @@ function drawExpressiveHuman(ctx, cfg) {
     ctx.fill();
   }
 
-  ctx.restore(); // Torso
+  ctx.restore();
   ctx.restore();
 }
 
@@ -217,18 +309,18 @@ function drawSingleScene(ctx, scene, t) {
   if (scene.kamera === 'wide_zoom_in') {
     camScale = lerp(1.0, 1.09, localP);
   } else if (scene.kamera === 'closeup_wajah') {
-    camScale = lerp(1.22, 1.30, localP);
-    camY = -55;
+    camScale = lerp(1.20, 1.28, localP);
+    camY = -65;
   } else if (scene.kamera === 'closeup_detail') {
-    camScale = lerp(1.28, 1.36, localP);
-    camX = -35; camY = 35;
+    camScale = lerp(1.25, 1.33, localP);
+    camX = -30; camY = 20;
   } else if (scene.kamera === 'pan_kanan') {
     camScale = 1.08;
     camX = lerp(-28, 28, localP);
   } else if (scene.kamera === 'medium_shot') {
-    camScale = lerp(1.10, 1.15, localP);
+    camScale = lerp(1.08, 1.14, localP);
   } else {
-    camScale = lerp(1.14, 1.0, localP);
+    camScale = lerp(1.13, 1.0, localP);
   }
 
   ctx.translate(W / 2 + camX, H / 2 + camY);
@@ -258,53 +350,36 @@ function drawSingleScene(ctx, scene, t) {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Cahaya ambient
-  const glow = ctx.createRadialGradient(W * 0.5, H * 0.42, 20, W * 0.5, H * 0.42, 470);
-  glow.addColorStop(0, isWarm ? 'rgba(255, 198, 118, 0.52)' : 'rgba(255, 185, 110, 0.22)');
+  const glow = ctx.createRadialGradient(W * 0.5, H * 0.58, 20, W * 0.5, H * 0.58, 460);
+  glow.addColorStop(0, isWarm ? 'rgba(255, 198, 118, 0.50)' : 'rgba(255, 185, 110, 0.22)');
   glow.addColorStop(1, 'rgba(255, 185, 110, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
-  // Jendela
   ctx.fillStyle = isWarm ? '#3d293a' : '#080d14';
-  ctx.fillRect(85, 155, 550, 410);
+  ctx.fillRect(85, 350, 550, 380);
   ctx.strokeStyle = isWarm ? '#523a49' : '#263042';
   ctx.lineWidth = 12;
-  ctx.strokeRect(85, 155, 550, 410);
+  ctx.strokeRect(85, 350, 550, 380);
   ctx.beginPath();
-  ctx.moveTo(360, 155); ctx.lineTo(360, 565);
-  ctx.moveTo(85, 360); ctx.lineTo(635, 360);
+  ctx.moveTo(360, 350); ctx.lineTo(360, 730);
+  ctx.moveTo(85, 540); ctx.lineTo(635, 540);
   ctx.stroke();
 
-  // Jam dinding jika latar kamar tengah malam
-  if (scene.latar === 'kamar_tengah_malam') {
-    ctx.strokeStyle = 'rgba(200, 215, 240, 0.35)';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(165, 110, 32, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(165, 110); ctx.lineTo(175, 92);
-    ctx.moveTo(165, 110); ctx.lineTo(165, 134);
-    ctx.stroke();
-  }
-
-  // Matahari / Bulan
   ctx.fillStyle = isWarm ? 'rgba(255, 222, 145, 0.92)' : 'rgba(240, 245, 255, 0.72)';
   ctx.beginPath();
-  ctx.arc(515, isWarm ? 325 - localP * 48 : 235, isWarm ? 44 : 23, 0, Math.PI * 2);
+  ctx.arc(515, isWarm ? 490 - localP * 45 : 420, isWarm ? 42 : 22, 0, Math.PI * 2);
   ctx.fill();
 
-  // Partikel hujan / debu cahaya
   ctx.save();
   ctx.beginPath();
-  ctx.rect(90, 160, 540, 400);
+  ctx.rect(90, 355, 540, 370);
   ctx.clip();
   if (!isWarm) {
     ctx.strokeStyle = 'rgba(175, 215, 255, 0.28)';
     ctx.lineWidth = 1.6;
     rainDrops.forEach(r => {
-      const ry = 160 + ((r.y + t * r.spd) % 400);
+      const ry = 355 + ((r.y + t * r.spd) % 370);
       const rx = 90 + ((r.x + t * 25) % 540);
       ctx.beginPath();
       ctx.moveTo(rx, ry);
@@ -314,7 +389,7 @@ function drawSingleScene(ctx, scene, t) {
   } else {
     dustMotes.forEach(m => {
       const mx = 90 + ((m.x + Math.sin(t + m.phase) * 25 + 540) % 540);
-      const my = 160 + ((m.y - t * 18 + 400) % 400);
+      const my = 355 + ((m.y - t * 18 + 370) % 370);
       ctx.fillStyle = 'rgba(255, 232, 170, 0.48)';
       ctx.beginPath();
       ctx.arc(mx, my, m.r, 0, Math.PI * 2);
@@ -323,52 +398,51 @@ function drawSingleScene(ctx, scene, t) {
   }
   ctx.restore();
 
-  // Karakter & Properti sesuai latar
   const isCouple = scene.pose.startsWith('pasangan');
+  drawSymbolicEffect(ctx, scene.simbol, 360, 670, t, localP);
+
   if (isCouple) {
     ctx.fillStyle = '#251e30';
     ctx.beginPath();
-    ctx.roundRect(70, 585, 580, 175, 30);
+    ctx.roundRect(70, 745, 580, 175, 30);
     ctx.fill();
 
     const gap = scene.pose === 'pasangan_mendekat' ? lerp(24, 4, localP) : (scene.pose === 'pasangan_menoleh' ? 22 : 42);
     drawExpressiveHuman(ctx, {
-      x: 270 - gap, y: 545, scale: 1.24, facing: 1,
+      x: 270 - gap, y: 705, scale: 1.24, facing: 1,
       t, localProgress: localP, pose: scene.pose, gender: 'pria',
       shirtColor: '#374c66'
     });
     drawExpressiveHuman(ctx, {
-      x: 450 + gap, y: 552, scale: 1.18, facing: -1,
+      x: 450 + gap, y: 712, scale: 1.18, facing: -1,
       t, localProgress: localP, pose: scene.pose, gender: 'wanita',
       shirtColor: '#7d4959'
     });
   } else {
     drawExpressiveHuman(ctx, {
-      x: 345, y: 545, scale: 1.38, facing: 1,
+      x: 345, y: 705, scale: 1.38, facing: 1,
       t, localProgress: localP, pose: scene.pose, gender: scene.gender,
       shirtColor: isWarm ? '#4b6375' : '#33455c'
     });
 
-    if (scene.latar === 'meja_tagihan' || scene.latar === 'dapur_sepi' || isWarm) {
+    if (scene.latar === 'meja_tagihan' || scene.latar === 'warung_sepi' || isWarm) {
       ctx.fillStyle = '#261b17';
-      ctx.fillRect(50, 685, 620, 28);
+      ctx.fillRect(50, 845, 620, 28);
       ctx.fillStyle = '#18110e';
-      ctx.fillRect(80, 713, 560, 190);
+      ctx.fillRect(80, 873, 560, 210);
 
       if (scene.latar === 'meja_tagihan') {
-        // Kertas tagihan & buku catatan
         ctx.fillStyle = '#e8e0d5';
         ctx.save();
-        ctx.translate(435, 678);
+        ctx.translate(435, 838);
         ctx.rotate(-0.06);
         ctx.fillRect(-45, -7, 90, 12);
         ctx.restore();
       }
 
-      // Cangkir hangat + uap
       ctx.fillStyle = '#e08b5c';
       ctx.beginPath();
-      ctx.roundRect(515, 644, 38, 41, 7);
+      ctx.roundRect(515, 804, 38, 41, 7);
       ctx.fill();
 
       ctx.strokeStyle = 'rgba(255, 240, 220, 0.36)';
@@ -378,8 +452,8 @@ function drawSingleScene(ctx, scene, t) {
         const sx = 528 + s * 12;
         for (let dy = 0; dy < 40; dy += 4) {
           const wave = Math.sin(t * 3.2 + dy * 0.18 + s) * 4.5;
-          if (dy === 0) ctx.moveTo(sx + wave, 638 - dy);
-          else ctx.lineTo(sx + wave, 638 - dy);
+          if (dy === 0) ctx.moveTo(sx + wave, 798 - dy);
+          else ctx.lineTo(sx + wave, 798 - dy);
         }
         ctx.stroke();
       }
@@ -387,6 +461,81 @@ function drawSingleScene(ctx, scene, t) {
   }
 
   ctx.restore();
+}
+
+function drawTopStoryTypography(ctx, scene, t) {
+  const topGrad = ctx.createLinearGradient(0, 0, 0, 390);
+  topGrad.addColorStop(0, 'rgba(6, 9, 14, 0.96)');
+  topGrad.addColorStop(0.68, 'rgba(6, 9, 14, 0.82)');
+  topGrad.addColorStop(1, 'rgba(6, 9, 14, 0)');
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, 0, W, 390);
+
+  const badgeText = scene.badge || 'RENUNGKAN';
+  ctx.font = 'bold 18px sans-serif';
+  const bw = ctx.measureText(badgeText).width + 32;
+  const bx = (W - bw) / 2;
+  const by = 86;
+
+  ctx.fillStyle = 'rgba(255, 209, 102, 0.16)';
+  ctx.strokeStyle = 'rgba(255, 209, 102, 0.65)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(bx, by, bw, 32, 16);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#FFD166';
+  ctx.textAlign = 'center';
+  ctx.fillText(badgeText, W / 2, by + 22);
+
+  const speakDur = Math.max(0.5, scene.speak_end - scene.start);
+  const revealRatio = Math.min(1.0, (t - scene.start + 0.35) / speakDur);
+  const allWords = scene.narasi.split(' ');
+  const visibleCount = Math.max(1, Math.ceil(allWords.length * revealRatio));
+  const shownWords = allWords.slice(0, visibleCount);
+
+  ctx.font = 'bold 38px sans-serif';
+  const maxLineW = W - 100;
+  const lines = [];
+  let curLine = [];
+  let curW = 0;
+  const spaceW = ctx.measureText(' ').width;
+
+  for (const w of shownWords) {
+    const ww = ctx.measureText(w).width;
+    if (curLine.length > 0 && curW + spaceW + ww > maxLineW) {
+      lines.push(curLine);
+      curLine = [w];
+      curW = ww;
+    } else {
+      curLine.push(w);
+      curW += (curLine.length > 1 ? spaceW : 0) + ww;
+    }
+  }
+  if (curLine.length > 0) lines.push(curLine);
+
+  const highlights = scene.highlights || [];
+  let startY = 172;
+  lines.forEach((lineWords) => {
+    const totalLineW = lineWords.reduce((acc, w, i) => acc + ctx.measureText(w).width + (i > 0 ? spaceW : 0), 0);
+    let drawX = (W - totalLineW) / 2;
+    ctx.textAlign = 'left';
+
+    lineWords.forEach((w) => {
+      const cleanW = w.toLowerCase().replace(/[.,!?…]/g, '');
+      const isHighlight = highlights.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
+
+      ctx.fillStyle = 'rgba(0,0,0,0.85)';
+      ctx.fillText(w, drawX + 2, startY + 2);
+
+      ctx.fillStyle = isHighlight ? '#FFD166' : '#F8FAFC';
+      ctx.fillText(w, drawX, startY);
+
+      drawX += ctx.measureText(w).width + spaceW;
+    });
+    startY += 50;
+  });
 }
 
 window.renderFrame = function(t) {
@@ -398,73 +547,32 @@ window.renderFrame = function(t) {
 
   const timeInScene = t - activeScene.start;
   if (activeIdx > 0 && timeInScene < 0.45) {
+    const alphaPrev = 1.0 - (timeInScene / 0.45);
     ctx.save();
-    ctx.globalAlpha = 1.0 - (timeInScene / 0.45);
+    ctx.globalAlpha = alphaPrev;
     drawSingleScene(ctx, SCENES[activeIdx - 1], t);
     ctx.restore();
   }
 
-  // Vignette
   const vig = ctx.createRadialGradient(W/2, H/2, 260, W/2, H/2, 760);
   vig.addColorStop(0, 'rgba(0,0,0,0)');
-  vig.addColorStop(1, 'rgba(5,7,12,0.58)');
+  vig.addColorStop(1, 'rgba(5,7,12,0.55)');
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, W, H);
 
-  // Gradasi bawah untuk subtitle
-  const botGrad = ctx.createLinearGradient(0, 760, 0, H);
-  botGrad.addColorStop(0, 'rgba(8, 11, 16, 0)');
-  botGrad.addColorStop(0.32, 'rgba(8, 11, 16, 0.87)');
-  botGrad.addColorStop(1, 'rgba(8, 11, 16, 0.98)');
-  ctx.fillStyle = botGrad;
-  ctx.fillRect(0, 760, W, H - 760);
-
-  // Judul & Indikator Babak Dinamis
-  ctx.fillStyle = 'rgba(255, 215, 160, 0.85)';
-  ctx.font = '600 22px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(JUDUL.toUpperCase(), W / 2, 108);
+  drawTopStoryTypography(ctx, activeScene, t);
 
   const count = SCENES.length;
-  const gapB = 6;
-  const barW = Math.min(42, Math.floor((W - 180 - (count - 1) * gapB) / count));
+  const gapB = 5;
+  const barW = Math.min(40, Math.floor((W - 160 - (count - 1) * gapB) / count));
   const totalW = count * barW + (count - 1) * gapB;
   const startBX = (W - totalW) / 2;
   SCENES.forEach((_, i) => {
-    ctx.fillStyle = i <= activeIdx ? 'rgba(255, 215, 160, 0.88)' : 'rgba(255, 255, 255, 0.2)';
+    ctx.fillStyle = i <= activeIdx ? 'rgba(255, 209, 102, 0.85)' : 'rgba(255, 255, 255, 0.18)';
     ctx.beginPath();
-    ctx.roundRect(startBX + i * (barW + gapB), 76, barW, 4, 2);
+    ctx.roundRect(startBX + i * (barW + gapB), 56, barW, 4, 2);
     ctx.fill();
   });
-
-  // Subtitle aktif
-  const activeSub = SUBS.find(s => t >= s.start && t <= s.end) || SUBS[SUBS.length - 1];
-  if (activeSub) {
-    ctx.font = 'bold 42px sans-serif';
-    ctx.textAlign = 'center';
-    const words = activeSub.text.split(' ');
-    const lines = [];
-    let line = '';
-    for (const w of words) {
-      const test = line ? line + ' ' + w : w;
-      if (ctx.measureText(test).width > W - 110) {
-        lines.push(line);
-        line = w;
-      } else {
-        line = test;
-      }
-    }
-    if (line) lines.push(line);
-
-    const startY = 935 - (lines.length - 1) * 28;
-    lines.forEach((ln, idx) => {
-      const ly = startY + idx * 56;
-      ctx.fillStyle = 'rgba(0,0,0,0.88)';
-      ctx.fillText(ln, W / 2 + 3, ly + 3);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(ln, W / 2, ly);
-    });
-  }
 };
 
 window.renderFrame(0);
