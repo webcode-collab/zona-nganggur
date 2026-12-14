@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Calibrated Datum...' siap!"
+      "bubble": "Konsep unik 'The Spark Gap Thresh...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Calibrated Datum Lock",
+      "title": "The Spark Gap Threshold",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 846136,
-      "dub_type": "HUD_FRAME • 7 Custom Scenes"
+      "engagement_score": 716639,
+      "dub_type": "FULL_BLEED_MINIMAL • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Calibrated Datum Lock",
-    "fb_url": "https://www.facebook.com/reel/1179988437725506"
+    "fb_title": "The Spark Gap Threshold",
+    "fb_url": "https://www.facebook.com/reel/1217784894537168"
   },
   "logs": [
+    "[09:33:36 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Spark Gap Threshold (https://www.facebook.com/reel/1217784894537168)",
+    "[09:33:34 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[09:33:32 WIB] Maya membuka sesi unggah Graph API (Video ID: 1217784894537168)...",
+    "[09:33:31 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 42.1s (7 scene).",
+    "[09:31:49 WIB] Tari merender 'The Spark Gap Threshold' (42.1s @ 30fps, mode=custom)...",
+    "[09:31:49 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[09:27:10 WIB] Raka menyerahkan storyboard 'The Spark Gap Threshold' (Minimalist Monochrome Pop, 7 scene) ke Tari.",
+    "[09:25:56 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[18:27:33 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Calibrated Datum Lock (https://www.facebook.com/reel/1179988437725506)",
     "[18:27:30 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[18:27:26 WIB] Maya membuka sesi unggah Graph API (Video ID: 1179988437725506)...",
@@ -76,22 +84,14 @@
     "[12:31:57 WIB] Raka menyerahkan storyboard 'The Kinetic Baffle Protocol' (Minimalist Monochrome Pop, 9 scene) ke Tari.",
     "[12:31:09 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[09:47:07 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Planar Shear Protocol (https://www.facebook.com/reel/1790679422038663)",
-    "[09:47:02 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[09:46:59 WIB] Maya membuka sesi unggah Graph API (Video ID: 1790679422038663)...",
-    "[09:46:57 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 54.7s (9 scene).",
-    "[09:44:51 WIB] Tari merender 'The Planar Shear Protocol' (54.7s @ 30fps, mode=custom)...",
-    "[09:44:51 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[09:43:36 WIB] Raka menyerahkan storyboard 'The Planar Shear Protocol' (Swiss Editorial Split, 9 scene) ke Tari.",
-    "[09:42:34 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[00:36:18 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Submerged Ballast Dilemma (https://www.facebook.com/reel/2271076860291400)",
-    "[00:36:15 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
+    "[09:47:02 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-13",
-    "reels_count": 5
+    "date": "2026-12-14",
+    "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-13 23:51:50 WIB"
+  "last_updated": "2026-12-14 09:33:37 WIB"
 }
