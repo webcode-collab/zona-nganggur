@@ -1,0 +1,56 @@
+name: Karyawan AI - Halaman Nasihat Kehidupan (3x Sehari WIB)
+
+on:
+  schedule:
+    # 12:00 WIB (05:00 UTC) -> Tema Masalah Ekonomi
+    - cron: '0 5 * * *'
+    # 18:30 WIB (11:30 UTC) -> Tema Masalah Rumah Tangga
+    - cron: '30 11 * * *'
+    # 21:30 WIB (14:30 UTC) -> Tema Beban Hidup & Overthinking
+    - cron: '30 14 * * *'
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: 'Paksa jalankan dan unggah sekarang meskipun slot jam ini sudah terisi (true/false)'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+
+jobs:
+  produksi-dan-tayang:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repositori
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg & Dependensi Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install --upgrade pip
+          pip install edge-tts playwright
+          playwright install chromium
+
+      - name: Jalankan Karyawan AI (Riset, Self-Coding Animasi, Render & Upload FB)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          FORCE_RUN: ${{ github.event.inputs.force_run || 'false' }}
+        run: |
+          python worker_nasihat.py
+
+      - name: Simpan Riwayat & Kode Adegan Terbaru ke Repo
+        run: |
+          git config user.name "Karyawan AI Studio"
+          git config user.email "ai-studio@users.noreply.github.com"
+          git add riwayat_nasihat.json status_nasihat.json scene_dinamis.html || true
+          git commit -m "chore: update riwayat & kode animasi nasihat harian [skip ci]" || exit 0
+          git push
