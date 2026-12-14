@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Spark Gap Thresh...' siap!"
+      "bubble": "Konsep unik 'The Coupled Metronom...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -18,8 +18,8 @@
       "name": "Maya",
       "role": "Motion Pulse Graph API Publisher",
       "division": "Caption English & Publish FB Graph API",
-      "status": "Standby",
-      "bubble": "Reel Motion Pulse tayang via Graph API!"
+      "status": "Working",
+      "bubble": "Mengirim video MP4 ke server Facebook..."
     },
     "lia": {
       "name": "Lia",
@@ -39,10 +39,10 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Spark Gap Threshold",
+      "title": "The Coupled Metronome Framework",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 716639,
-      "dub_type": "FULL_BLEED_MINIMAL • 7 Custom Scenes"
+      "engagement_score": 825383,
+      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
@@ -50,6 +50,13 @@
     "fb_url": "https://www.facebook.com/reel/1217784894537168"
   },
   "logs": [
+    "[12:02:48 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal mengunggah biner video ke Facebook: {\"debug_info\": {\"retriable\": false, \"type\": \"ProcessingFailedError\", \"message\": \"Request processing failed\"}}",
+    "[12:00:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1689086082597780)...",
+    "[12:00:38 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 49.4s (8 scene).",
+    "[11:58:45 WIB] Tari merender 'The Coupled Metronome Framework' (49.4s @ 30fps, mode=custom)...",
+    "[11:58:45 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[11:52:52 WIB] Raka menyerahkan storyboard 'The Coupled Metronome Framework' (Neon Kinetic Stage, 8 scene) ke Tari.",
+    "[11:51:24 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[09:33:36 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Spark Gap Threshold (https://www.facebook.com/reel/1217784894537168)",
     "[09:33:34 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[09:33:32 WIB] Maya membuka sesi unggah Graph API (Video ID: 1217784894537168)...",
@@ -77,14 +84,7 @@
     "[13:33:40 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[12:35:25 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Kinetic Baffle Protocol (https://www.facebook.com/reel/1173992568366593)",
     "[12:35:21 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[12:35:19 WIB] Maya membuka sesi unggah Graph API (Video ID: 1173992568366593)...",
-    "[12:35:17 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 56.8s (9 scene).",
-    "[12:33:21 WIB] Tari merender 'The Kinetic Baffle Protocol' (56.8s @ 30fps, mode=custom)...",
-    "[12:33:21 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[12:31:57 WIB] Raka menyerahkan storyboard 'The Kinetic Baffle Protocol' (Minimalist Monochrome Pop, 9 scene) ke Tari.",
-    "[12:31:09 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[09:47:07 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Planar Shear Protocol (https://www.facebook.com/reel/1790679422038663)",
-    "[09:47:02 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
+    "[12:35:19 WIB] Maya membuka sesi unggah Graph API (Video ID: 1173992568366593)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
@@ -93,5 +93,5 @@
     "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-14 09:33:37 WIB"
+  "last_updated": "2026-12-14 12:02:48 WIB"
 }
