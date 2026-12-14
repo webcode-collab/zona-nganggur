@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-14 21:53:58 WIB",
+  "last_updated": "2026-12-14 21:54:37 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -20,7 +20,8 @@
     "ext_9628d3cf1b",
     "ext_2e120047e5",
     "ext_dc8d50bf0d",
-    "ext_93add106f2"
+    "ext_93add106f2",
+    "ext_0068ee7701"
   ],
   "replied_comment_ids": [
     "UgxfO0YCHDye-fLhVnh4AaABAg",
@@ -86,10 +87,12 @@
     }
   ],
   "latest_seo": {
-    "youtube_title": "Dikira Kultivator Cupu Level 1, Ternyata Kekuatannya Setara  — Kisah Penuh Air Mata | Sub Indo",
-    "youtube_url": "https://www.youtube.com/watch?v=DhJIe1OUPV8"
+    "youtube_title": "menghadapi tantangan teman sekamar dan menyelesaikannya deng — Kisah Penuh Air Mata | Sub Indo",
+    "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[21:54:37 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/watch?v=mXygszavkj8 [Aman & Publik]",
+    "[21:54:31 WIB] Putri berhasil melampirkan takarir (.srt) Bahasa Indonesia!",
     "[21:53:58 WIB] Putri mengunggah dengan SEO optimal: 'menghadapi tantangan teman sekamar dan menyelesaikannya...'",
     "[21:53:55 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
     "[21:48:23 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
@@ -122,9 +125,7 @@
     "[21:46:34 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 33 mnt): '🔥【全集】怎麼會有這麼好看的短劇！😱流落在外二十年，弟弟婚禮她故意穿的破破爛爛回...'",
     "[21:46:34 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[21:46:28 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 1 mnt): '千億女總裁裝成維修工去相親，卻偏偏愛上窮維修店老闆，後來別的女人多看他一眼，她都...'",
-    "[21:46:28 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[21:46:21 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 46 mnt): '【短劇全集】🔥新任美女總裁竟是拋棄我的前女友！😱我在會議室睡覺被她當場抓包，沒想...'",
-    "[21:46:21 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[21:46:28 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -315,6 +316,16 @@
       "expected_public": true,
       "quota_refunded": true,
       "status_takedown": "takedown"
+    },
+    {
+      "yt_id": "mXygszavkj8",
+      "source_id": "ext_0068ee7701",
+      "title": "menghadapi tantangan teman sekamar dan menyelesaikannya deng — Kisah Penuh Air Mata | Sub Indo",
+      "resolution": "720x1280",
+      "format": "Video Panjang",
+      "published_at": "2026-12-14 21:47 WIB",
+      "expected_public": true,
+      "quota_refunded": false
     }
   ],
   "blocked_videos": [
@@ -378,11 +389,13 @@
     "4.7M views · 155K reactions | Pulang Usai 20 Ribu Tahun 1 | PART 1 #fypシ゚viralシ #fypviralシ #fypageシ #fypviral #fypシ #reelsfypシ゚ #Drachin #DramaChina #trending #DramaSeries #Kdrama #sorotan #PecintaDrama #CDrama #DracinAI | Camelia Putri",
     "Pulang Usai 20 Ribu Tahun 1 | PART 1 | Camelia Putri — Kisah Penuh Air Mata | Sub Indo",
     "1.5M views · 32K reactions | Dikira Kultivator Cupu Level 1, Ternyata Kekuatannya Setara Master Inti Emas! Semua Takluk! | Arya Satya",
-    "Dikira Kultivator Cupu Level 1, Ternyata Kekuatannya Setara  — Kisah Penuh Air Mata | Sub Indo"
+    "Dikira Kultivator Cupu Level 1, Ternyata Kekuatannya Setara  — Kisah Penuh Air Mata | Sub Indo",
+    "81K views · 1.7K reactions | menghadapi tantangan teman sekamar dan menyelesaikannya dengan mudah | Muh Martabak",
+    "menghadapi tantangan teman sekamar dan menyelesaikannya deng — Kisah Penuh Air Mata | Sub Indo"
   ],
   "daily_quota": {
     "date": "2026-12-14",
-    "long_count": 0,
+    "long_count": 1,
     "shorts_count": 0
   },
   "deleted_judol_count": 0,
