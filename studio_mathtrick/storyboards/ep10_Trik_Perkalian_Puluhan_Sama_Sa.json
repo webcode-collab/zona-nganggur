@@ -1,0 +1,86 @@
+{
+  "episode_number": 10,
+  "topic": "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
+  "challenge_question": "82 × 88 = ?",
+  "challenge_answer": "7216",
+  "art_direction": "Emerald Smart-Board Studio",
+  "diagram_type": "digit_split",
+  "fb_caption": "Trik perkalian kilat tanpa kalkulator cuma butuh 3 detik! Kalau angka puluhannya sama dan jumlah angka satuannya pas sepuluh, kamu nggak perlu lagi pusing ngotret susun ke bawah.\n\nCoba buktikan sendiri dan selesaikan tantangan ini:\n82 × 88 = ?\n\nTulis jawabanmu di kolom komentar, dan jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #MatematikaMudah #BelajarMatematika #TipsMatematika #EdukasiReels",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH NGOTRET SUSUN KE BAWAH?!",
+      "visual_main": "63 × 67 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Masih ngotret perkalian dua digit pakai cara susun ke bawah yang bikin pusing? Sini aku kasih tahu trik tiga detik yang bikin teman kamu melongo!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "SYARAT TRIK 💡",
+      "headline": "PERHATIKAN CIRI POLA ANGKA INI",
+      "visual_main": "63 × 67",
+      "visual_sub": "Puluhan Sama (6) & Satuan (3 + 7 = 10)",
+      "voice_text": "Oke, perhatiin ya! Soal ini punya angka puluhan yang sama yaitu enam, dan satuan tiga ditambah tujuh pas sepuluh. Nah, kalau ketemu pola begini, caranya gampang banget!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ⚡",
+      "headline": "KALI ANGKA DEPAN DENGAN KAKAKNYA",
+      "visual_main": "6 × (6 + 1) = 6 × 7 = 42",
+      "visual_sub": "Tulis 42 di Bagian Depan",
+      "voice_text": "Langkah pertama, kalikan angka depan yaitu enam dengan angka setelahnya yaitu tujuh. Enam dikali tujuh hasilnya empat puluh dua. Simpan angka ini di bagian depan ya!",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL ✨",
+      "headline": "KALI SATUAN & GABUNGKAN!",
+      "visual_main": "3 × 7 = 21 ➔ 4221",
+      "visual_sub": "63 × 67 = 4221",
+      "voice_text": "Langkah kedua, kalikan satuannya, tiga dikali tujuh hasilnya dua puluh satu. Tempelkan di belakang empat puluh dua tadi, jadi hasilnya empat ribu dua ratus dua puluh satu. Keren banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU 🔥",
+      "headline": "GILIRAN KAMU COBA!",
+      "visual_main": "82 × 88 = ?",
+      "visual_sub": "Berapa hasilnya? Jawab di komentar!",
+      "voice_text": "Sekarang giliran kamu tes kecepatan otak kamu! Coba hitung delapan puluh dua dikali delapan puluh delapan pakai trik tadi. Tulis jawaban kamu di kolom komentar ya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW DULU ✅",
+      "headline": "MAU TRIK HITUNG CEPAT LAINNYA?",
+      "visual_main": "Follow Math Trick! 🚀",
+      "visual_sub": "Tips Matematika Praktis Setiap Hari",
+      "voice_text": "Biar kamu makin jago matematika dan enggak ketinggalan trik praktis lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    }
+  ],
+  "visual_system": {
+    "name": "Emerald Smart-Board Studio",
+    "bg_mode": "diagonal_rulers",
+    "bg_dark": "#071A17",
+    "bg_card": "#0E2924",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#38BDF8"
+  }
+}
