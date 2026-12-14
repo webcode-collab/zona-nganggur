@@ -1,9 +1,11 @@
 {
   "posted_slots": [
-    "2026-12-14_shift1_1200"
+    "2026-12-14_shift1_1200",
+    "2026-12-14_shift2_1830"
   ],
   "used_titles": [
-    "Bau Kertas Koran Sisa Bungkus Cabai"
+    "Bau Kertas Koran Sisa Bungkus Cabai",
+    "Retak Kecil yang Kita Rekat Kembali"
   ],
   "logs": [
     {
@@ -12,6 +14,15 @@
       "tema": "ekonomi",
       "judul": "Bau Kertas Koran Sisa Bungkus Cabai",
       "video_id": "2047493575947595"
+    },
+    {
+      "waktu_wib": "2026-12-14 16:11:30 WIB",
+      "slot": "2026-12-14_shift2_1830",
+      "tema": "rumah_tangga",
+      "judul": "Retak Kecil yang Kita Rekat Kembali",
+      "durasi_detik": 103.3,
+      "jumlah_scene": 12,
+      "video_id": "1225377769958654"
     }
   ]
 }
