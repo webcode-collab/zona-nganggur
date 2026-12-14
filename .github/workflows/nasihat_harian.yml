@@ -1,17 +1,17 @@
-name: Karyawan AI - Halaman Nasihat Kehidupan (3x Sehari WIB)
+name: Lantai 4 - Halaman Nasihat Kehidupan (3x Sehari WIB)
 
 on:
   schedule:
-    # 12:00 WIB (05:00 UTC) -> Tema Masalah Ekonomi
+    # 12:00 WIB (05:00 UTC) -> Masalah Ekonomi & Rezeki
     - cron: '0 5 * * *'
-    # 18:30 WIB (11:30 UTC) -> Tema Masalah Rumah Tangga
+    # 18:30 WIB (11:30 UTC) -> Masalah Rumah Tangga & Pasangan
     - cron: '30 11 * * *'
-    # 21:30 WIB (14:30 UTC) -> Tema Beban Hidup & Overthinking
+    # 21:30 WIB (14:30 UTC) -> Beban Hidup & Overthinking Malam
     - cron: '30 14 * * *'
   workflow_dispatch:
     inputs:
       force_run:
-        description: 'Paksa jalankan dan unggah sekarang meskipun slot jam ini sudah terisi (true/false)'
+        description: 'Paksa jalankan sekarang (true/false)'
         required: false
         default: 'true'
 
@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 jobs:
-  produksi-dan-tayang:
+  lantai-4-nasihat:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repositori
@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg & Dependensi Python
+      - name: Install FFmpeg & Dependensi
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
@@ -38,19 +38,20 @@ jobs:
           pip install edge-tts playwright
           playwright install chromium
 
-      - name: Jalankan Karyawan AI (Riset, Self-Coding Animasi, Render & Upload FB)
+      - name: Jalankan Karyawan AI Lantai 4 (Self-Coding & Upload Reels)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID_NASIHAT }}
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN_NASIHAT }}
           FORCE_RUN: ${{ github.event.inputs.force_run || 'false' }}
         run: |
           python worker_nasihat.py
 
-      - name: Simpan Riwayat & Kode Adegan Terbaru ke Repo
+      - name: Simpan Riwayat & Kode Adegan Lantai 4 (Anti-Bentrok)
         run: |
-          git config user.name "Karyawan AI Studio"
+          git config user.name "Lantai 4 AI Studio"
           git config user.email "ai-studio@users.noreply.github.com"
           git add riwayat_nasihat.json status_nasihat.json scene_dinamis.html || true
-          git commit -m "chore: update riwayat & kode animasi nasihat harian [skip ci]" || exit 0
+          git commit -m "chore(lantai-4): update riwayat & animasi nasihat [skip ci]" || exit 0
+          git pull --rebase origin main || true
           git push
