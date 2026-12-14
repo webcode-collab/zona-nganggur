@@ -1,10 +1,12 @@
 import os
 import json
 import time
+import math
 import random
 import asyncio
 import subprocess
 import urllib.request
+import urllib.error
 from datetime import datetime, timezone, timedelta
 import edge_tts
 from playwright.async_api import async_playwright
@@ -57,18 +59,81 @@ def cek_jadwal_wib(now_wib):
     else:
         return f"{tgl}_shift3_2130", "beban_hidup", "21:30 WIB"
 
+def deteksi_model_aktif():
+    """Mencari otomatis nama model Gemini yang aktif pada GEMINI_API_KEY."""
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
+        req = urllib.request.Request(url)
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            kandidat = []
+            for m in data.get("models", []):
+                methods = m.get("supportedGenerationMethods", [])
+                name = m.get("name", "").replace("models/", "")
+                if "generateContent" in methods and "gemini" in name and "vision" not in name and "embedding" not in name:
+                    kandidat.append(name)
+            # Prioritaskan seri flash agar cepat dan hemat kuota
+            flash_models = [m for m in kandidat if "flash" in m]
+            return flash_models + [m for m in kandidat if m not in flash_models]
+    except Exception as e:
+        print(f"[Gemini Discovery] Gagal cek daftar model: {e}")
+        return []
+
 def call_gemini(prompt, temperature=0.85):
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY belum diset di GitHub Secrets!")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-    payload = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": temperature}
-    }).encode("utf-8")
-    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=45) as resp:
-        res = json.loads(resp.read().decode("utf-8"))
-        return res["candidates"][0]["content"]["parts"][0]["text"].strip()
+
+    daftar_model = [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite",
+        "gemini-1.5-flash",
+        "gemini-1.5-flash-latest"
+    ]
+
+    last_err = None
+    sudah_discovery = False
+
+    idx = 0
+    while idx < len(daftar_model):
+        model = daftar_model[idx]
+        idx += 1
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+        payload = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": temperature}
+        }).encode("utf-8")
+        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+                print(f"[Gemini API] Berhasil menggunakan model: {model}")
+                return res["candidates"][0]["content"]["parts"][0]["text"].strip()
+        except urllib.error.HTTPError as e:
+            err_body = ""
+            try:
+                err_body = e.read().decode("utf-8")[:200]
+            except Exception:
+                pass
+            print(f"[Gemini API] Model {model} gagal HTTP {e.code}: {err_body}")
+            last_err = f"HTTP {e.code} ({model})"
+            if e.code == 429 or e.code == 503:
+                time.sleep(3)
+        except Exception as e:
+            print(f"[Gemini API] Model {model} error: {e}")
+            last_err = str(e)
+
+        # Jika daftar awal gagal semua, panggil API discovery untuk menemukan model valid
+        if idx == len(daftar_model) and not sudah_discovery:
+            sudah_discovery = True
+            discovered = deteksi_model_aktif()
+            for dm in discovered:
+                if dm not in daftar_model:
+                    daftar_model.append(dm)
+
+    raise RuntimeError(f"Semua model Gemini gagal dipanggil. Error terakhir: {last_err}")
 
 # ==============================================================================
 # 2. KARYAWAN AI #1: RISET IDE & PENULIS NASKAH UNIK HARIAN
@@ -98,30 +163,49 @@ Balas HANYA dalam format JSON valid (tanpa ```json) dengan struktur:
 
     raw = call_gemini(prompt, temperature=0.9)
     raw = raw.replace("```json", "").replace("```", "").strip()
+    start_brace = raw.find("{")
+    end_brace = raw.rfind("}")
+    if start_brace != -1 and end_brace != -1:
+        raw = raw[start_brace:end_brace + 1]
     naskah = json.loads(raw)
     naskah["tema"] = tema
     print(f"[Karyawan 1 - Penulis] Ide baru ditemukan: {naskah['judul']}")
     return naskah
 
 # ==============================================================================
-# 3. KARYAWAN AI #2: NARATOR SUARA HANGAT (EDGE-TTS) & TIMESTAMPS
+# 3. KARYAWAN AI #2: NARATOR SUARA HANGAT (EDGE-TTS + AUTO RETRY) & TIMESTAMPS
 # ==============================================================================
 async def rekam_suara_dan_subtitle(naskah, out_mp3="voice.mp3"):
     full_text = f"{naskah['hook']} ... {naskah['isi']} ... {naskah['penutup']}"
-    suara = naskah.get("suara", "id-ID-GadisNeural")
-    if suara not in ("id-ID-GadisNeural", "id-ID-ArdiNeural"):
-        suara = "id-ID-GadisNeural"
+    suara_utama = naskah.get("suara", "id-ID-GadisNeural")
+    if suara_utama not in ("id-ID-GadisNeural", "id-ID-ArdiNeural"):
+        suara_utama = "id-ID-GadisNeural"
+    suara_cadangan = "id-ID-ArdiNeural" if suara_utama == "id-ID-GadisNeural" else "id-ID-GadisNeural"
 
-    communicate = edge_tts.Communicate(text=full_text, voice=suara, rate="-7%", pitch="-2Hz")
     words = []
-    with open(out_mp3, "wb") as f:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                f.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                st = chunk["offset"] / 10_000_000.0
-                dur = chunk["duration"] / 10_000_000.0
-                words.append({"text": chunk["text"], "start": st, "end": st + dur})
+    sukses_tts = False
+    for attempt in range(1, 5):
+        suara = suara_utama if attempt <= 2 else suara_cadangan
+        try:
+            words = []
+            communicate = edge_tts.Communicate(text=full_text, voice=suara, rate="-7%", pitch="-2Hz")
+            with open(out_mp3, "wb") as f:
+                async for chunk in communicate.stream():
+                    if chunk["type"] == "audio":
+                        f.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        st = chunk["offset"] / 10_000_000.0
+                        dur = chunk["duration"] / 10_000_000.0
+                        words.append({"text": chunk["text"], "start": st, "end": st + dur})
+            if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 1000:
+                sukses_tts = True
+                break
+        except Exception as e:
+            print(f"[Narator TTS] Percobaan {attempt} gagal ({e}), mencoba ulang...")
+            await asyncio.sleep(2 * attempt)
+
+    if not sukses_tts:
+        raise RuntimeError("Gagal membuat audio voiceover lewat edge-tts setelah 4x percobaan.")
 
     durasi = float(subprocess.check_output([
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -357,7 +441,6 @@ async def main():
         "judul": naskah["judul"],
         "video_id": video_id
     })
-    # Jaga ukuran file log tetap ramping (simpan 100 terakhir)
     history["posted_slots"] = history["posted_slots"][-90:]
     history["used_titles"] = history["used_titles"][-150:]
     history["logs"] = history["logs"][-100:]
