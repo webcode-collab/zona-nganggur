@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-14 21:47:45 WIB",
+  "last_updated": "2026-12-14 21:53:55 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -90,6 +90,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=DhJIe1OUPV8"
   },
   "logs": [
+    "[21:53:55 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
+    "[21:48:23 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
+    "[21:47:49 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
+    "[21:47:49 WIB] Riko memproses link cadangan Facebook: '81K views · 1.7K reactions | menghadapi tanta...'",
     "[21:47:45 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
     "[21:47:45 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[21:47:38 WIB] Riko menganalisis hak cipta kandidat #18 (36.8 mnt): '✨🚀【短劇全集】《一碗水饺的分量》#AI短剧 #最新短劇全集 #短劇全集 #短劇...'",
@@ -120,11 +124,7 @@
     "[21:46:28 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[21:46:21 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 46 mnt): '【短劇全集】🔥新任美女總裁竟是拋棄我的前女友！😱我在會議室睡覺被她當場抓包，沒想...'",
     "[21:46:21 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[21:46:15 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 33 mnt): '🔥师父假死去度假，他穿破道袍下山，一拳打懵鬼王：说好的功夫才勉强及格呢！《八岁上...'",
-    "[21:46:15 WIB] Kandidat #3 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[21:46:08 WIB] Riko menganalisis hak cipta kandidat #3 (2 jam 1 mnt): 'Female Ph.D.rented bf to deal with press...'",
-    "[21:46:08 WIB] Kandidat #2 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[21:46:02 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 47 mnt): '首富給了小乞丐一碗面吃，10年後他公司破產，被兒子打斷腿趕出家門，小乞丐帶著10...'"
+    "[21:46:15 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 33 mnt): '🔥师父假死去度假，他穿破道袍下山，一拳打懵鬼王：说好的功夫才勉强及格呢！《八岁上...'"
   ],
   "crew": {
     "rara": {
@@ -139,7 +139,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
