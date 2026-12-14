@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-14 07:34:37 WIB",
+  "last_updated": "2026-12-14 07:34:40 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -89,6 +89,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=VhhfTzDESGg"
   },
   "logs": [
+    "[07:34:40 WIB] Putri mengunggah dengan SEO optimal: 'Dikira Kultivator Cupu Level 1, Ternyata Kekuatannya Se...'",
     "[07:34:37 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
     "[07:31:04 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
     "[07:30:41 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
@@ -122,8 +123,7 @@
     "[07:29:17 WIB] Riko menganalisis hak cipta kandidat #6 (2 jam 12 mnt): 'Dumped, then gifted a tycoon system and ...'",
     "[07:29:17 WIB] Kandidat #5 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[07:29:11 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 24 mnt): '【全集】🔥爸爸出軌逼離婚，我教媽媽裝綠茶，硬是把一千萬談成五個億！#ai短剧...'",
-    "[07:29:11 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[07:29:05 WIB] Riko menganalisis hak cipta kandidat #4 (2 jam 38 mnt): '【穿越成菜鸟律师，我专治各种不服】中文全集丨多语言字幕...'"
+    "[07:29:11 WIB] Kandidat #4 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -145,7 +145,7 @@
       "role": "YouTube SEO & Publishing Expert",
       "division": "Optimasi SEO & Publikasi",
       "status": "Working",
-      "bubble": "Siap publikasi link cadangan (Panjang 0/1 & Shorts 0/1)"
+      "bubble": "Meracik SEO & mengunggah ke YouTube..."
     },
     "indah": {
       "name": "Indah",
