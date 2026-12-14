@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Viscous Clutch D...' siap!"
+      "bubble": "Konsep unik 'The Surge Tank Proto...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Viscous Clutch Dilemma",
+      "title": "The Surge Tank Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 415837,
-      "dub_type": "CARD_STACK • 8 Custom Scenes"
+      "engagement_score": 661109,
+      "dub_type": "EDITORIAL_SPLIT • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Viscous Clutch Dilemma",
-    "fb_url": "https://www.facebook.com/reel/1636350981092355"
+    "fb_title": "The Surge Tank Protocol",
+    "fb_url": "https://www.facebook.com/reel/1388611413295011"
   },
   "logs": [
+    "[01:21:24 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Surge Tank Protocol (https://www.facebook.com/reel/1388611413295011)",
+    "[01:21:21 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[01:21:18 WIB] Maya membuka sesi unggah Graph API (Video ID: 1388611413295011)...",
+    "[01:21:17 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 41.0s (7 scene).",
+    "[01:19:21 WIB] Tari merender 'The Surge Tank Protocol' (41.0s @ 30fps, mode=custom)...",
+    "[01:19:21 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[01:12:48 WIB] Raka menyerahkan storyboard 'The Surge Tank Protocol' (Swiss Editorial Split, 7 scene) ke Tari.",
+    "[01:10:15 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[19:15:48 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Viscous Clutch Dilemma (https://www.facebook.com/reel/1636350981092355)",
     "[19:15:44 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[19:15:40 WIB] Maya membuka sesi unggah Graph API (Video ID: 1636350981092355)...",
@@ -76,22 +84,14 @@
     "[11:58:45 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
     "[11:52:52 WIB] Raka menyerahkan storyboard 'The Coupled Metronome Framework' (Neon Kinetic Stage, 8 scene) ke Tari.",
     "[11:51:24 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[09:33:36 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Spark Gap Threshold (https://www.facebook.com/reel/1217784894537168)",
-    "[09:33:34 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[09:33:32 WIB] Maya membuka sesi unggah Graph API (Video ID: 1217784894537168)...",
-    "[09:33:31 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 42.1s (7 scene).",
-    "[09:31:49 WIB] Tari merender 'The Spark Gap Threshold' (42.1s @ 30fps, mode=custom)...",
-    "[09:31:49 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[09:27:10 WIB] Raka menyerahkan storyboard 'The Spark Gap Threshold' (Minimalist Monochrome Pop, 7 scene) ke Tari.",
-    "[09:25:56 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[18:27:33 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Calibrated Datum Lock (https://www.facebook.com/reel/1179988437725506)"
+    "[09:33:36 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Spark Gap Threshold (https://www.facebook.com/reel/1217784894537168)"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-14",
-    "reels_count": 3
+    "date": "2026-12-15",
+    "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-14 19:15:48 WIB"
+  "last_updated": "2026-12-15 01:21:25 WIB"
 }

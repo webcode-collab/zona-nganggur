@@ -1,0 +1,74 @@
+{
+  "topic": "The Surge Tank Protocol",
+  "angle": "Stoic & Tactical Emotional Control Under Pressure",
+  "art_direction": "Swiss Editorial Split",
+  "fb_caption": "When high-stakes chaos hits, amateur minds clamp down, bottlenecking their emotional response until the entire system shatters under backpressure. Tactical operators don't suppress the surge—they bleed volatile momentum into a mental expansion chamber, observing the spike without letting it steer the ship.\n\nMastering poise isn't about feeling zero friction; it's about engineering an internal architecture wide enough to absorb shockwaves without cracking. How do you handle emotional pressure when everything spikes at once?\n\n#MotionPulse #MentalModels #Psychology #Stoicism #EmotionalDiscipline #ExecutivePresence",
+  "segments": [
+    {
+      "text": "Sudden chaos slams into your nervous system like an unchecked hydraulic surge.",
+      "headline": "SUDDEN PRESSURE SPIKES INWARD",
+      "highlight_word": "PRESSURE",
+      "tag": "01 // IMPACT",
+      "metric_label": "SURGE: 840 PSI",
+      "custom_visual_brief": "Screen split vertically 50/50: stark bone-white left pane with oversized technical text; charcoal-black right pane displaying a cross-section pipeline. High-velocity red vector fluid pulses violently from bottom to top, triggering flickering danger hash-marks and rapid numerical readout jumps."
+    },
+    {
+      "text": "Clamping down to suppress your panic violently ruptures your mental composure instead.",
+      "headline": "SUPPRESSION BREEDS INTERNAL RUPTURE",
+      "highlight_word": "RUPTURE",
+      "tag": "02 // FAULT",
+      "metric_label": "LINE: CRITICAL",
+      "custom_visual_brief": "A heavy mechanical valve snaps shut midway on the dark pane. Red vector lines slam against the blockage, bulging the pipe walls outward with jagged mechanical stress fractures, causing the split-screen divider line to jitter and distort."
+    },
+    {
+      "text": "Master strategists divert volatile spikes upward into a neutral vertical observation chamber.",
+      "headline": "DIVERT SHOCK INTO CLEARANCE",
+      "highlight_word": "DIVERT",
+      "tag": "03 // DIVERSION",
+      "metric_label": "VALVE: BYPASS",
+      "custom_visual_brief": "The layout flips to a horizontal 60/40 editorial split. The pipe now branches into an open vertical surge cylinder. The aggressive red fluid vents into the vertical column, decelerating into concentric micro-rings as it reaches calibrated Swiss grid lines."
+    },
+    {
+      "text": "High emotion rises harmlessly within the conduit while your core flow stabilizes.",
+      "headline": "OBSERVE THE TRANSIENT SPIKE",
+      "highlight_word": "TRANSIENT",
+      "tag": "04 // DECOUPLING",
+      "metric_label": "EQUILIBRIUM: 62%",
+      "custom_visual_brief": "Split screen features minimalist telemetry on the left showing an oscillating sine wave calming down. On the right, the liquid level inside the translucent surge chamber peaks cleanly at a dashed datum marker, cooling from safety vermilion to calm cobalt blue."
+    },
+    {
+      "text": "Raw autonomic friction dissipates as potential energy turns directly into tactical insight.",
+      "headline": "CONVERT FRICTION INTO LEVERAGE",
+      "highlight_word": "LEVERAGE",
+      "tag": "05 // CONVERSION",
+      "metric_label": "DISSIPATION: 88%",
+      "custom_visual_brief": "The surge tank column vents air through fine laser-cut perforations at the top. Particle vectors disperse outward in pristine geometric arrays, while the base pipe below flows smoothly at a steady, laminar velocity represented by three synchronized white dashes."
+    },
+    {
+      "text": "When the line clears, execute your decision with cold, deliberate geometric precision.",
+      "headline": "EXECUTE WITH COLD ACCURACY",
+      "highlight_word": "ACCURACY",
+      "tag": "06 // EXECUTION",
+      "metric_label": "OUTPUT: NOMINAL",
+      "custom_visual_brief": "Split panes synchronize. A solid, clean stroke bisects the frame while a sharp arrow vector snaps forward through the center axis, cutting cleanly through former stress points with crisp mechanical precision lines and zero residual oscillation."
+    },
+    {
+      "text": "Stop fighting incoming pressure; build a vessel wide enough to swallow storms.",
+      "headline": "BECOME THE INDESTRUCTIBLE VESSEL",
+      "highlight_word": "VESSEL",
+      "tag": "07 // MASTERY",
+      "metric_label": "SYSTEM: BALANCED",
+      "custom_visual_brief": "Final Swiss editorial layout: high-contrast layout locking into perfect symmetry. An iconic vector silhouette of an reinforced hydraulic surge chamber glows steadily with thin technical dimension lines, remaining rock-solid while subtle external shockwaves glide around it."
+    }
+  ],
+  "visual_system": {
+    "name": "Swiss Editorial Split",
+    "layout_mode": "editorial_split",
+    "bg_mode": "paper_grid",
+    "font_heading": "Impact, 'Arial Black', sans-serif",
+    "bg_dark": "#090A0F",
+    "bg_mid": "#141824",
+    "accent": "#F97316",
+    "highlight": "#FACC15"
+  }
+}
