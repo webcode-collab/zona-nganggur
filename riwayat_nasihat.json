@@ -1,12 +1,14 @@
 {
   "posted_slots": [
     "2026-12-14_shift1_1200",
-    "2026-12-14_shift2_1830"
+    "2026-12-14_shift2_1830",
+    "2026-12-15_shift1_1200"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
     "Retak Kecil yang Kita Rekat Kembali",
-    "Menenun Sabar yang Tersisa"
+    "Menenun Sabar yang Tersisa",
+    "Sisa Senyum di Warung Sepi"
   ],
   "logs": [
     {
@@ -33,6 +35,15 @@
       "durasi_detik": 69.2,
       "jumlah_scene": 11,
       "video_id": "1530655122321447"
+    },
+    {
+      "waktu_wib": "2026-12-15 15:50:16 WIB",
+      "slot": "2026-12-15_shift1_1200",
+      "tema": "ekonomi",
+      "judul": "Sisa Senyum di Warung Sepi",
+      "durasi_detik": 69.3,
+      "jumlah_scene": 10,
+      "video_id": "1665236321752385"
     }
   ]
 }
