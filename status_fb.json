@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Pendulum Arc Pro...' siap!"
+      "bubble": "Konsep unik 'The Fluidic Logic Va...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Pendulum Arc Protocol",
+      "title": "The Fluidic Logic Valve",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 701891,
-      "dub_type": "FULL_BLEED_MINIMAL • 7 Custom Scenes"
+      "engagement_score": 625503,
+      "dub_type": "EDITORIAL_SPLIT • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Pendulum Arc Protocol",
-    "fb_url": "https://www.facebook.com/reel/1152903447378381"
+    "fb_title": "The Fluidic Logic Valve",
+    "fb_url": "https://www.facebook.com/reel/1704797184326787"
   },
   "logs": [
+    "[05:33:17 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Fluidic Logic Valve (https://www.facebook.com/reel/1704797184326787)",
+    "[05:33:14 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[05:33:11 WIB] Maya membuka sesi unggah Graph API (Video ID: 1704797184326787)...",
+    "[05:33:11 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 45.7s (8 scene).",
+    "[05:30:59 WIB] Tari merender 'The Fluidic Logic Valve' (45.7s @ 30fps, mode=custom)...",
+    "[05:30:59 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[05:27:39 WIB] Raka menyerahkan storyboard 'The Fluidic Logic Valve' (Swiss Editorial Split, 8 scene) ke Tari.",
+    "[05:23:46 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[01:09:11 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Pendulum Arc Protocol (https://www.facebook.com/reel/1152903447378381)",
     "[01:09:08 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[01:09:03 WIB] Maya membuka sesi unggah Graph API (Video ID: 1152903447378381)...",
@@ -76,22 +84,14 @@
     "[15:30:16 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[01:21:24 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Surge Tank Protocol (https://www.facebook.com/reel/1388611413295011)",
     "[01:21:21 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[01:21:18 WIB] Maya membuka sesi unggah Graph API (Video ID: 1388611413295011)...",
-    "[01:21:17 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 41.0s (7 scene).",
-    "[01:19:21 WIB] Tari merender 'The Surge Tank Protocol' (41.0s @ 30fps, mode=custom)...",
-    "[01:19:21 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[01:12:48 WIB] Raka menyerahkan storyboard 'The Surge Tank Protocol' (Swiss Editorial Split, 7 scene) ke Tari.",
-    "[01:10:15 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[19:15:48 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Viscous Clutch Dilemma (https://www.facebook.com/reel/1636350981092355)",
-    "[19:15:44 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[19:15:40 WIB] Maya membuka sesi unggah Graph API (Video ID: 1636350981092355)..."
+    "[01:21:18 WIB] Maya membuka sesi unggah Graph API (Video ID: 1388611413295011)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-16",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-16 01:09:12 WIB"
+  "last_updated": "2026-12-16 05:33:17 WIB"
 }
