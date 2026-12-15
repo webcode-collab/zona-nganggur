@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-15 18:52:53 WIB",
+  "last_updated": "2026-12-15 18:53:30 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[18:53:30 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
+    "[18:53:30 WIB] Kandidat #18 dilewati (ERROR: [youtube] yQPz38LxqDY: This content isn’t available.), Riko lanjut kandidat berikutnya...",
+    "[18:53:25 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[18:52:55 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[18:52:53 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[18:52:51 WIB] Riko menganalisis hak cipta kandidat #18 (2 jam 38 mnt): '[Full]Reborn Before College Graduation, ...'",
     "[18:52:51 WIB] Kandidat #17 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
@@ -121,11 +125,7 @@
     "[18:50:10 WIB] Riko menganalisis hak cipta kandidat #11 (52.1 mnt): 'No one could cure CEO's 30-year eating d...'",
     "[18:50:10 WIB] Kandidat #10 dilewati (ERROR: [youtube] BzeUixPiTn4: This content isn’t available.), Riko lanjut kandidat berikutnya...",
     "[18:50:06 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[18:49:35 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[18:49:34 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[18:49:32 WIB] Riko menganalisis hak cipta kandidat #10 (44.0 mnt): 'Abandoned by Her Husband, She Saved a Si...'",
-    "[18:49:32 WIB] Kandidat #9 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
-    "[18:49:29 WIB] Riko menganalisis hak cipta kandidat #9 (1 jam 25 mnt): 'EXPOSED AS A FAKE RICH GUY, HE REBORN WI...'"
+    "[18:49:35 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #18..."
+      "bubble": "Mengunduh video HD & Sub Indo..."
     },
     "putri": {
       "name": "Putri",
@@ -410,5 +410,5 @@
     "VhhfTzDESGg",
     "DhJIe1OUPV8"
   ],
-  "need_backup_link": false
+  "need_backup_link": true
 }
