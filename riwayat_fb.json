@@ -1,33 +1,34 @@
 {
   "topics": [
-    "The Gravity Lift Blueprint",
-    "The Surge Tank Protocol",
-    "The Spark Gap Threshold",
-    "The Scuba Ascent Blueprint",
-    "The Modular Keel Architecture",
-    "The Gyrostatic Momentum Model",
-    "The Sandglass Velocity Blueprint",
-    "The Seismic Decoupling Grid",
-    "The Lantern Drift Blueprint",
-    "The Acoustic Tuning Circuit",
-    "The Cognitive Aperture Architecture",
-    "The Calibrated Datum Lock",
-    "The Entropy Convergence Model",
-    "The Fractal Prism Blueprint",
-    "The Kinetic Baffle Protocol",
-    "The Counterweight Arbor Blueprint",
-    "The Orbital Escape Blueprint",
-    "The Synaptic Velocity Engine",
-    "The Torsional Cam Chamber",
     "The Vector Synthesis Protocol",
-    "The Elastic Threshold Framework",
+    "The Entropy Convergence Model",
     "The Pneumatic Bypass Protocol",
-    "The Inertial Ratchet Trap",
-    "The Planar Shear Protocol",
+    "The Torsional Cam Chamber",
+    "The Orbital Escape Blueprint",
     "The Magnetic Polarity Blueprint",
-    "The Viscous Clutch Dilemma",
+    "The Fractal Prism Blueprint",
+    "The Surge Tank Protocol",
     "The Cognitive Fulcrum Protocol",
-    "The Submerged Ballast Dilemma"
+    "The Sandglass Velocity Blueprint",
+    "The Calibrated Datum Lock",
+    "The Counterweight Arbor Blueprint",
+    "The Gravity Lift Blueprint",
+    "The Dynamic Attenuation Circuit",
+    "The Acoustic Tuning Circuit",
+    "The Elastic Threshold Framework",
+    "The Cognitive Aperture Architecture",
+    "The Lantern Drift Blueprint",
+    "The Planar Shear Protocol",
+    "The Spark Gap Threshold",
+    "The Gyrostatic Momentum Model",
+    "The Seismic Decoupling Grid",
+    "The Scuba Ascent Blueprint",
+    "The Submerged Ballast Dilemma",
+    "The Kinetic Baffle Protocol",
+    "The Viscous Clutch Dilemma",
+    "The Inertial Ratchet Trap",
+    "The Synaptic Velocity Engine",
+    "The Modular Keel Architecture"
   ],
   "styles": [
     "Neon Kinetic Stage",
@@ -42,7 +43,8 @@
     "Minimalist Monochrome Pop",
     "Neon Kinetic Stage",
     "Warm Studio Explainer",
-    "Swiss Editorial Split"
+    "Swiss Editorial Split",
+    "Cyber Telemetry Blueprint"
   ],
   "published_files": [
     "motion_pulse_reel_20261207_122450.mp4 (ID:1816828839428965)",
@@ -72,7 +74,8 @@
     "motion_pulse_reel_20261214_092710.mp4 (ID:1217784894537168)",
     "motion_pulse_reel_20261214_133838.mp4 (ID:29433373862981655)",
     "motion_pulse_reel_20261214_190950.mp4 (ID:1636350981092355)",
-    "motion_pulse_reel_20261215_011248.mp4 (ID:1388611413295011)"
+    "motion_pulse_reel_20261215_011248.mp4 (ID:1388611413295011)",
+    "motion_pulse_reel_20261215_153429.mp4 (ID:1693141182357307)"
   ],
   "replied_comment_ids": []
 }
