@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-15 18:46:58 WIB",
+  "last_updated": "2026-12-15 18:47:37 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[18:47:37 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[18:47:35 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 20 mnt): 'Cold CEO sneaks in masked for a checkup,...'",
+    "[18:47:35 WIB] Kandidat #5 dilewati (ERROR: [youtube] Me8oUe1zUY4: This content isn’t available.), Riko lanjut kandidat berikutnya...",
+    "[18:47:30 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[18:46:59 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[18:46:58 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[18:46:56 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 37 mnt): 'They Thought She Was a Weak Village Girl...'",
     "[18:46:56 WIB] Kandidat #4 dilewati (ERROR: [youtube] yj6DzWTuhEg: This content isn’t available.), Riko lanjut kandidat berikutnya...",
@@ -120,12 +125,7 @@
     "[21:53:58 WIB] Putri mengunggah dengan SEO optimal: 'menghadapi tantangan teman sekamar dan menyelesaikannya...'",
     "[21:53:55 WIB] Riko menyerahkan video HD (720x1280) & Sub Indo ke Putri!",
     "[21:48:23 WIB] Subtitle bawaan kosong, Riko menyusun takarir Bahasa Indonesia dari dialog...",
-    "[21:47:49 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp...",
-    "[21:47:49 WIB] Riko memproses link cadangan Facebook: '81K views · 1.7K reactions | menghadapi tanta...'",
-    "[21:47:45 WIB] Jalur otomatis terkendala — Riko memeriksa 1 link cadangan YT/FB dari antrean...",
-    "[21:47:45 WIB] Kandidat #18 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[21:47:38 WIB] Riko menganalisis hak cipta kandidat #18 (36.8 mnt): '✨🚀【短劇全集】《一碗水饺的分量》#AI短剧 #最新短劇全集 #短劇全集 #短劇...'",
-    "[21:47:38 WIB] Kandidat #17 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
+    "[21:47:49 WIB] Riko mendeteksi sumber Facebook — mengunduh langsung kualitas HD via yt-dlp..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #5..."
+      "bubble": "Analisis hak cipta & HD kandidat #6..."
     },
     "putri": {
       "name": "Putri",
