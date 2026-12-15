@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-15 18:49:34 WIB",
+  "last_updated": "2026-12-15 18:50:13 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[18:50:13 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[18:50:10 WIB] Riko menganalisis hak cipta kandidat #11 (52.1 mnt): 'No one could cure CEO's 30-year eating d...'",
+    "[18:50:10 WIB] Kandidat #10 dilewati (ERROR: [youtube] BzeUixPiTn4: This content isn’t available.), Riko lanjut kandidat berikutnya...",
+    "[18:50:06 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[18:49:35 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[18:49:34 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[18:49:32 WIB] Riko menganalisis hak cipta kandidat #10 (44.0 mnt): 'Abandoned by Her Husband, She Saved a Si...'",
     "[18:49:32 WIB] Kandidat #9 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
@@ -120,12 +125,7 @@
     "[18:46:21 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[18:46:20 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[18:46:17 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'",
-    "[18:46:17 WIB] Kandidat #3 dilewati (ERROR: [youtube] H6qHi45TPIg: This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[18:46:13 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[18:45:43 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[18:45:41 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[18:45:39 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 40 mnt): 'The World’s Top Assassin Reborn as a Pri...'",
-    "[18:45:39 WIB] Kandidat #2 dilewati (ERROR: [youtube] 0f3rYQMhY6Q: This content isn’t available.), Riko lanjut kandidat berikutnya..."
+    "[18:46:17 WIB] Kandidat #3 dilewati (ERROR: [youtube] H6qHi45TPIg: This content isn’t available.), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #10..."
+      "bubble": "Analisis hak cipta & HD kandidat #11..."
     },
     "putri": {
       "name": "Putri",
