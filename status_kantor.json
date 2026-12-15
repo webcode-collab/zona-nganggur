@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-14 21:54:44 WIB",
+  "last_updated": "2026-12-15 18:44:36 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[18:44:36 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[21:54:44 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[21:54:37 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/watch?v=mXygszavkj8 [Aman & Publik]",
     "[21:54:31 WIB] Putri berhasil melampirkan takarir (.srt) Bahasa Indonesia!",
@@ -124,8 +125,7 @@
     "[21:46:39 WIB] Riko menganalisis hak cipta kandidat #8 (2 jam 22 mnt): '【大结局完整版】《糯糯回家了影帝爸爸慌了》第1~164集丨#九州快看#都市#玄幻...'",
     "[21:46:39 WIB] Kandidat #7 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[21:46:34 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 33 mnt): '🔥【全集】怎麼會有這麼好看的短劇！😱流落在外二十年，弟弟婚禮她故意穿的破破爛爛回...'",
-    "[21:46:34 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[21:46:28 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 1 mnt): '千億女總裁裝成維修工去相親，卻偏偏愛上窮維修店老闆，後來別的女人多看他一眼，她都...'"
+    "[21:46:34 WIB] Kandidat #6 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -160,8 +160,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Mengawal target belum selesai: Shorts 0/1"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -394,8 +394,8 @@
     "menghadapi tantangan teman sekamar dan menyelesaikannya deng — Kisah Penuh Air Mata | Sub Indo"
   ],
   "daily_quota": {
-    "date": "2026-12-14",
-    "long_count": 1,
+    "date": "2026-12-15",
+    "long_count": 0,
     "shorts_count": 0
   },
   "deleted_judol_count": 0,
