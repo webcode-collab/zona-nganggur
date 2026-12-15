@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-15 18:44:56 WIB",
+  "last_updated": "2026-12-15 18:45:02 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,10 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[18:45:02 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[18:45:00 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'",
+    "[18:45:00 WIB] Kandidat #1 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
+    "[18:44:57 WIB] Riko menganalisis hak cipta kandidat #1 (57.3 mnt): '【ENG DUB | FULL】He Never Knew He Had a D...'",
     "[18:44:56 WIB] Rara selesai menganalisis 21 drama AI & menyerahkan ke Riko.",
     "[18:44:53 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #2: 'chinese ai short drama full episode eng sub'...",
     "[18:44:38 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #1: 'AI短剧 全集 完整版'...",
@@ -121,11 +125,7 @@
     "[21:47:03 WIB] Kandidat #11 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
     "[21:46:57 WIB] Riko menganalisis hak cipta kandidat #11 (2 jam 0 mnt): '低调大佬摆摊遇混混闹事，保镖蜂拥而来，混混吓瘫跪地 #熱門短劇  #完結 #完整...'",
     "[21:46:57 WIB] Kandidat #10 dilewati (Ditolak Riko: Resolusi hanya 360p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[21:46:51 WIB] Riko menganalisis hak cipta kandidat #10 (2 jam 28 mnt): '🔥【娛樂圈逆襲喜劇】片場一片慌亂，他醒來卻只問「還有飯嗎」！無名龍套意外走紅，覺...'",
-    "[21:46:51 WIB] Kandidat #9 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[21:46:45 WIB] Riko menganalisis hak cipta kandidat #9 (2 jam 20 mnt): '這部新出的短劇也太精彩了吧？看完全集我全身都舒暢了！爽點密集到讓人欲罷不能，全程...'",
-    "[21:46:45 WIB] Kandidat #8 dilewati (Ditolak Riko: Resolusi hanya 202p (Wajib HD >= 720p)), Riko lanjut kandidat berikutnya...",
-    "[21:46:39 WIB] Riko menganalisis hak cipta kandidat #8 (2 jam 22 mnt): '【大结局完整版】《糯糯回家了影帝爸爸慌了》第1~164集丨#九州快看#都市#玄幻...'"
+    "[21:46:51 WIB] Riko menganalisis hak cipta kandidat #10 (2 jam 28 mnt): '🔥【娛樂圈逆襲喜劇】片場一片慌亂，他醒來卻只問「還有飯嗎」！無名龍套意外走紅，覺...'"
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Siap audit hak cipta & unduh video (Shorts 0/1)"
+      "bubble": "Analisis hak cipta & HD kandidat #2..."
     },
     "putri": {
       "name": "Putri",
