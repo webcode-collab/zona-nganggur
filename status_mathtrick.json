@@ -33,7 +33,7 @@
       "role": "Head of Studio Math Trick",
       "division": "Pengawas Jadwal 3-5 Reels/Hari",
       "status": "Monitoring",
-      "bubble": "Menunggu jeda aman antar-upload (39 menit lagi)."
+      "bubble": "Belum masuk jadwal tayang berikutnya ([7, 12, 16, 19, 21] WIB)."
     }
   },
   "deleted_judol_count": 0,
@@ -82,9 +82,9 @@
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-15",
-    "reels_count": 2,
-    "last_post_epoch": 1797329488
+    "date": "2026-12-16",
+    "reels_count": 0,
+    "last_post_epoch": 0
   },
   "active_work": 0,
   "latest_post": {
@@ -92,5 +92,5 @@
     "title": "Trik Perkalian Mendekati 100",
     "fb_url": "https://www.facebook.com/reel/2239500200336742"
   },
-  "last_updated": "2026-12-15 18:31:56 WIB"
+  "last_updated": "2026-12-16 02:30:04 WIB"
 }
