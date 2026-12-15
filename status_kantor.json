@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-15 18:50:13 WIB",
+  "last_updated": "2026-12-15 18:50:54 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,13 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[18:50:54 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[18:50:51 WIB] Riko menganalisis hak cipta kandidat #13 (1 jam 44 mnt): 'They Mocked Her as a Nobody—Until She So...'",
+    "[18:50:51 WIB] Kandidat #12 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
+    "[18:50:49 WIB] Riko menganalisis hak cipta kandidat #12 (1 jam 19 mnt): '💥He Saved His Childhood Friend, Not His ...'",
+    "[18:50:49 WIB] Kandidat #11 dilewati (ERROR: [youtube] _guCt7US7VQ: This content isn’t available.), Riko lanjut kandidat berikutnya...",
+    "[18:50:44 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[18:50:14 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[18:50:13 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[18:50:10 WIB] Riko menganalisis hak cipta kandidat #11 (52.1 mnt): 'No one could cure CEO's 30-year eating d...'",
     "[18:50:10 WIB] Kandidat #10 dilewati (ERROR: [youtube] BzeUixPiTn4: This content isn’t available.), Riko lanjut kandidat berikutnya...",
@@ -118,14 +125,7 @@
     "[18:47:35 WIB] Kandidat #5 dilewati (ERROR: [youtube] Me8oUe1zUY4: This content isn’t available.), Riko lanjut kandidat berikutnya...",
     "[18:47:30 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
     "[18:46:59 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[18:46:58 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[18:46:56 WIB] Riko menganalisis hak cipta kandidat #5 (1 jam 37 mnt): 'They Thought She Was a Weak Village Girl...'",
-    "[18:46:56 WIB] Kandidat #4 dilewati (ERROR: [youtube] yj6DzWTuhEg: This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[18:46:51 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[18:46:21 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[18:46:20 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[18:46:17 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 35 mnt): 'CEO posed as a beggar to test everyone; ...'",
-    "[18:46:17 WIB] Kandidat #3 dilewati (ERROR: [youtube] H6qHi45TPIg: This content isn’t available.), Riko lanjut kandidat berikutnya..."
+    "[18:46:58 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #11..."
+      "bubble": "Analisis hak cipta & HD kandidat #13..."
     },
     "putri": {
       "name": "Putri",
