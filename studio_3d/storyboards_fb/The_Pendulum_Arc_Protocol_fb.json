@@ -1,0 +1,74 @@
+{
+  "topic": "The Pendulum Arc Protocol",
+  "angle": "Negotiation, Leverage & Social Dynamics",
+  "art_direction": "Minimalist Monochrome Pop",
+  "fb_caption": "Most negotiations fail because people push hardest when the other side is anchored in resistance. True leverage is about altering the arc before the swing even begins.\n\nHow do you handle sudden resistance in high-stakes talks? Drop your strategy below. #MotionPulse #MentalModels #Psychology #NegotiationTactics #SocialDynamics #Leverage",
+  "segments": [
+    {
+      "text": "When you force your terms directly, the counterparty immediately hardens their defensive stance.",
+      "headline": "THE DIRECT FORCE TRAP",
+      "highlight_word": "TRAP",
+      "tag": "01 // RESISTANCE",
+      "metric_label": "FORCE: 94%",
+      "custom_visual_brief": "Full-bleed stark white canvas. A heavy charcoal rectangular block slides horizontally from left, colliding abruptly against a solid vertical barrier with a sharp red-tinted kinetic ripple."
+    },
+    {
+      "text": "Direct pressure only triggers equal and opposite resistance, locking both sides in a stalemate.",
+      "headline": "MOMENTUM MEETS A WALL",
+      "highlight_word": "WALL",
+      "tag": "02 // STALEMATE",
+      "metric_label": "VELOCITY: 0%",
+      "custom_visual_brief": "The charcoal block vibrates against the barrier while a digital HUD counter ticks rapidly from 100 down to zero, flashing a warning signal in minimalist monospace font."
+    },
+    {
+      "text": "To bypass the deadlock, you must introduce a subtle redirection of their emotional momentum.",
+      "headline": "THE PIVOT VECTOR SHIFT",
+      "highlight_word": "SHIFT",
+      "tag": "03 // REDIRECT",
+      "metric_label": "VECTOR: 45°",
+      "custom_visual_brief": "The barrier splits and rotates smoothly on a central pivot point, transforming from an immovable wall into a frictionless curved guide rail."
+    },
+    {
+      "text": "Allow their own demands to slide along your carefully calibrated conversational curve.",
+      "headline": "HARNESSING THEIR OWN ENERGY",
+      "highlight_word": "ENERGY",
+      "tag": "04 // TRACTION",
+      "metric_label": "FLOW: 88%",
+      "custom_visual_brief": "The original charcoal block detaches and glides smoothly along the newly formed curved trajectory, accelerating naturally without any added external push."
+    },
+    {
+      "text": "By shifting the axis, their pressure now works entirely in your favor.",
+      "headline": "LEVERAGE THROUGH ARCHITECTURE",
+      "highlight_word": "LEVERAGE",
+      "tag": "05 // DYNAMICS",
+      "metric_label": "GAIN: 3.2X",
+      "custom_visual_brief": "A geometric vector graphic overlay renders a mechanical pulley multiplying the block's kinetic velocity into an upward surge graph."
+    },
+    {
+      "text": "They arrive at your desired outcome believing it was entirely their own brilliant conclusion.",
+      "headline": "THE ILLUSION OF CHOICE",
+      "highlight_word": "CHOICE",
+      "tag": "06 // ALIGNMENT",
+      "metric_label": "CONSENT: 99%",
+      "custom_visual_brief": "The block smoothly settles into a glowing target slot on the right side of the screen, while the entire canvas softly pulses from white to charcoal inverse."
+    },
+    {
+      "text": "Master the arc, control the room, and never push against gravity again.",
+      "headline": "MASTER THE PENDULUM ARC",
+      "highlight_word": "ARC",
+      "tag": "07 // MASTERY",
+      "metric_label": "STATUS: READY",
+      "custom_visual_brief": "The canvas resolves to a clean split-screen monochrome layout displaying a minimalist pendulum icon swinging in perpetual, effortless equilibrium."
+    }
+  ],
+  "visual_system": {
+    "name": "Minimalist Monochrome Pop",
+    "layout_mode": "full_bleed_minimal",
+    "bg_mode": "clean_void",
+    "font_heading": "Inter, Helvetica, Arial, sans-serif",
+    "bg_dark": "#050505",
+    "bg_mid": "#141414",
+    "accent": "#E2E8F0",
+    "highlight": "#38BDF8"
+  }
+}
