@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-15 18:48:15 WIB",
+  "last_updated": "2026-12-15 18:48:53 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[18:48:53 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[18:48:51 WIB] Riko menganalisis hak cipta kandidat #8 (27.7 mnt): '❤️ SECRET LOVE | COMPLETE KOREAN ROMANCE...'",
+    "[18:48:51 WIB] Kandidat #7 dilewati (ERROR: [youtube] uhY9pXY3ZcE: This content isn’t available.), Riko lanjut kandidat berikutnya...",
+    "[18:48:47 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[18:48:17 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[18:48:15 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[18:48:13 WIB] Riko menganalisis hak cipta kandidat #7 (2 jam 22 mnt): '[Full]An Immortal Cultivator Reborn at 1...'",
     "[18:48:13 WIB] Kandidat #6 dilewati (ERROR: [youtube] IJuk3u5g4AA: This content isn’t available.), Riko lanjut kandidat berikutnya...",
@@ -120,12 +125,7 @@
     "[18:45:00 WIB] Riko menganalisis hak cipta kandidat #2 (1 jam 37 mnt): 'My magical pregnancy forced the ruthless...'",
     "[18:45:00 WIB] Kandidat #1 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
     "[18:44:57 WIB] Riko menganalisis hak cipta kandidat #1 (57.3 mnt): '【ENG DUB | FULL】He Never Knew He Had a D...'",
-    "[18:44:56 WIB] Rara selesai menganalisis 21 drama AI & menyerahkan ke Riko.",
-    "[18:44:53 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #2: 'chinese ai short drama full episode eng sub'...",
-    "[18:44:38 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #1: 'AI短剧 全集 完整版'...",
-    "[18:44:36 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
-    "[21:54:44 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
-    "[21:54:37 WIB] Putri sukses memposting Drama Panjang (5 mnt - 3 jam) [Dari Antrean Cadangan YT/FB] (720x1280): https://www.youtube.com/watch?v=mXygszavkj8 [Aman & Publik]"
+    "[18:44:56 WIB] Rara selesai menganalisis 21 drama AI & menyerahkan ke Riko."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #7..."
+      "bubble": "Analisis hak cipta & HD kandidat #8..."
     },
     "putri": {
       "name": "Putri",
