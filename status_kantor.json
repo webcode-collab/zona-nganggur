@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-15 18:50:54 WIB",
+  "last_updated": "2026-12-15 18:51:34 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,13 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[18:51:34 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[18:51:32 WIB] Riko menganalisis hak cipta kandidat #15 (1 jam 45 mnt): 'Transmigrated, she marries the violent w...'",
+    "[18:51:32 WIB] Kandidat #14 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
+    "[18:51:30 WIB] Riko menganalisis hak cipta kandidat #14 (2 jam 37 mnt): '[ENG SUB] She Fled His Family’s Pressure...'",
+    "[18:51:30 WIB] Kandidat #13 dilewati (ERROR: [youtube] bEylgXMTRt0: This content isn’t available.), Riko lanjut kandidat berikutnya...",
+    "[18:51:26 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[18:50:55 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[18:50:54 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[18:50:51 WIB] Riko menganalisis hak cipta kandidat #13 (1 jam 44 mnt): 'They Mocked Her as a Nobody—Until She So...'",
     "[18:50:51 WIB] Kandidat #12 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
@@ -118,14 +125,7 @@
     "[18:48:15 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[18:48:13 WIB] Riko menganalisis hak cipta kandidat #7 (2 jam 22 mnt): '[Full]An Immortal Cultivator Reborn at 1...'",
     "[18:48:13 WIB] Kandidat #6 dilewati (ERROR: [youtube] IJuk3u5g4AA: This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[18:48:09 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[18:47:38 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[18:47:37 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[18:47:35 WIB] Riko menganalisis hak cipta kandidat #6 (1 jam 20 mnt): 'Cold CEO sneaks in masked for a checkup,...'",
-    "[18:47:35 WIB] Kandidat #5 dilewati (ERROR: [youtube] Me8oUe1zUY4: This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[18:47:30 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[18:46:59 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[18:46:58 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh..."
+    "[18:48:09 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #13..."
+      "bubble": "Analisis hak cipta & HD kandidat #15..."
     },
     "putri": {
       "name": "Putri",
