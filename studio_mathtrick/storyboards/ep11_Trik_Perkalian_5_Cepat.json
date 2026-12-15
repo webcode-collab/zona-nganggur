@@ -1,0 +1,86 @@
+{
+  "episode_number": 11,
+  "topic": "Trik Perkalian 5 Cepat",
+  "challenge_question": "86 × 5 = ?",
+  "challenge_answer": "430",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Masih sering hitung perkalian 5 pakai cara susun ke bawah yang makan waktu? Mulai sekarang buang cara lama, kamu bisa selesaikan cuma dalam 3 detik tanpa kalkulator!\n\nCukup bagi angkanya dengan 2, lalu tambahkan angka 0 di belakangnya. Coba buktikan sendiri dengan jawab soal tantangan ini:\n86 × 5 = ?\n\nTulis jawaban kamu di kolom komentar dan tag temanmu yang masih lemot hitung perkalian! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #MatematikaMudah #TrikCepat #BelajarMatematika #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG PERKALIAN 5 BERSUSUN?",
+      "visual_main": "68 × 5 = ?",
+      "visual_sub": "Tinggalkan Cara Lama, Pakai Trik 3 Detik!",
+      "voice_text": "Eh, kalau ketemu perkalian lima kayak enam puluh delapan dikali lima, masa masih hitung susun ke bawah? Kelamaan! Pakai trik tiga detik ini, langsung ketemu jawabannya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "PERHATIKAN ANGKA DEPANNYA!",
+      "visual_main": "68 × 5 = ...",
+      "visual_sub": "Trik Rahasia: Jangan Kalikan 5!",
+      "voice_text": "Oke, perhatiin ya. Soal kita adalah enam puluh delapan dikali lima. Jangan dikali lima dulu, kita pakai logika yang jauh lebih simpel!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "BAGI DUA ANGKA UTAMANYA",
+      "visual_main": "68 ÷ 2 = 34",
+      "visual_sub": "Ambil Setengah dari 68",
+      "voice_text": "Langkah pertama, cukup bagi dua angka depannya. Enam puluh delapan kalau dibagi dua, hasilnya tiga puluh empat. Gampang banget, kan?",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL ✨",
+      "headline": "TINGGAL TEMPEL NOL!",
+      "visual_main": "34 ➜ 340",
+      "visual_sub": "68 × 5 = 340",
+      "voice_text": "Langkah kedua, tinggal tempel angka nol di paling belakang! Tiga puluh empat ditempel nol langsung jadi tiga ratus empat puluh. Yap, jawabannya tepat tiga ratus empat puluh! Cepat banget, kan?",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "SEKARANG GILIRAN KAMU!",
+      "visual_main": "86 × 5 = ?",
+      "visual_sub": "Bagi 2 lalu Tambah 0!",
+      "voice_text": "Sekarang giliran kamu yang coba tes sendiri deh! Berapa hasil dari delapan puluh enam dikali lima? Tulis tebakanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 🚀",
+      "headline": "MAKIN JAGO HITUNG CEPAT!",
+      "visual_main": "Like & Share Video Ini!",
+      "visual_sub": "Follow Akun Ini untuk Trik Harian",
+      "voice_text": "Biar makin jago matematika kilat tanpa pusing rumus ribet, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}

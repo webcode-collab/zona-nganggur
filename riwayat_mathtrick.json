@@ -1,16 +1,17 @@
 {
-  "last_episode": 10,
+  "last_episode": 11,
   "topics": [
     "Trik Pengurangan dari 1000 Tanpa Pinjam",
     "Trik Kuadrat Angka Berakhiran 5",
     "Trik Perkalian Belasan Cepat",
-    "Trik Perkalian Angka 99 dalam 3 Detik",
-    "Trik Persentase Cepat Coret Nol",
+    "Trik Pecahan Kupu-Kupu",
     "Trik Perkalian 25 Cepat",
-    "Trik Perkalian Angka 11 dalam 3 Detik",
     "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
+    "Trik Perkalian Angka 99 dalam 3 Detik",
+    "Trik Perkalian Angka 11 dalam 3 Detik",
+    "Trik Persentase Cepat Coret Nol",
     "Trik Pembagian 5 Tanpa Porogapit",
-    "Trik Pecahan Kupu-Kupu"
+    "Trik Perkalian 5 Cepat"
   ],
   "styles": [
     "Emerald Smart-Board Studio",
@@ -19,7 +20,8 @@
     "Emerald Smart-Board Studio",
     "Obsidian Geometric Lab",
     "Royal Slate Abacus Grid",
-    "Emerald Smart-Board Studio"
+    "Emerald Smart-Board Studio",
+    "Obsidian Geometric Lab"
   ],
   "published_files": [
     "Ep4: Trik Pembagian 5 Tanpa Porogapit (ID:3105123779879564)",
@@ -28,7 +30,8 @@
     "Ep7: Trik Pecahan Kupu-Kupu (ID:1836187130802151)",
     "Ep8: Trik Perkalian 25 Cepat (ID:1094576236973412)",
     "Ep9: Trik Persentase Cepat Coret Nol (ID:1717483979886556)",
-    "Ep10: Trik Perkalian Puluhan Sama Satuan Berjumlah 10 (ID:3330845647106800)"
+    "Ep10: Trik Perkalian Puluhan Sama Satuan Berjumlah 10 (ID:3330845647106800)",
+    "Ep11: Trik Perkalian 5 Cepat (ID:29094226363610849)"
   ],
   "replied_comment_ids": []
 }
