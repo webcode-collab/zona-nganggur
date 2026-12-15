@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-15 18:51:34 WIB",
+  "last_updated": "2026-12-15 18:52:12 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[18:52:12 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[18:52:10 WIB] Riko menganalisis hak cipta kandidat #16 (1 jam 3 mnt): '🔥Uncle, you look just like me！#Shorts#Dr...'",
+    "[18:52:10 WIB] Kandidat #15 dilewati (ERROR: [youtube] 7FpKfqTOPvE: This content isn’t available.), Riko lanjut kandidat berikutnya...",
+    "[18:52:06 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[18:51:36 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[18:51:34 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[18:51:32 WIB] Riko menganalisis hak cipta kandidat #15 (1 jam 45 mnt): 'Transmigrated, she marries the violent w...'",
     "[18:51:32 WIB] Kandidat #14 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
@@ -120,12 +125,7 @@
     "[18:48:53 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[18:48:51 WIB] Riko menganalisis hak cipta kandidat #8 (27.7 mnt): '❤️ SECRET LOVE | COMPLETE KOREAN ROMANCE...'",
     "[18:48:51 WIB] Kandidat #7 dilewati (ERROR: [youtube] uhY9pXY3ZcE: This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[18:48:47 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[18:48:17 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[18:48:15 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[18:48:13 WIB] Riko menganalisis hak cipta kandidat #7 (2 jam 22 mnt): '[Full]An Immortal Cultivator Reborn at 1...'",
-    "[18:48:13 WIB] Kandidat #6 dilewati (ERROR: [youtube] IJuk3u5g4AA: This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[18:48:09 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan..."
+    "[18:48:47 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #15..."
+      "bubble": "Analisis hak cipta & HD kandidat #16..."
     },
     "putri": {
       "name": "Putri",
