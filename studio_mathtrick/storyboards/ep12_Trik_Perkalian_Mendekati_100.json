@@ -1,0 +1,86 @@
+{
+  "episode_number": 12,
+  "topic": "Trik Perkalian Mendekati 100",
+  "challenge_question": "94 × 98 = ?",
+  "challenge_answer": "9212",
+  "art_direction": "Navy Blueprint Chalkboard",
+  "diagram_type": "digit_split",
+  "fb_caption": "Masih ngitung perkalian angka sembilan puluhan pakai cara susun ke bawah yang bikin pusing? Sini aku kasih tahu rahasia kilatnya, cuma butuh waktu tiga detik aja lho!\n\nDengan trik selisih ke angka seratus ini, kamu bisa langsung nebak jawabannya di luar kepala tanpa kalkulator. Coba buktikan sekarang dengan jawab soal tantangan ini: 94 × 98 = berapa ya? Tulis jawabanmu di kolom komentar dan jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikCepat #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH NGITUNG SUSUN KE BAWAH?!",
+      "visual_main": "96 × 97 = ?",
+      "visual_sub": "Trik Kilat 3 Detik Tanpa Coret-Coret!",
+      "voice_text": "Eh, kalau ketemu perkalian angka besar kayak sembilan puluh enam dikali sembilan puluh tujuh, masih kamu hitung susun ke bawah yang ribet? Kelamaan, ini ada trik kilat tiga detik!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "PERHATIKAN SELISIH KE 100!",
+      "visual_main": "96 × 97 = ?",
+      "visual_sub": "Basis Angka = 100",
+      "voice_text": "Oke, perhatiin ya. Kuncinya, kita lihat berapa jarak kedua angka ini ke seratus.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✏️",
+      "headline": "CARI SELISIH & KURANG SILANG",
+      "visual_main": "96 (-4) | 97 (-3)\n96 - 3 = 93",
+      "visual_sub": "Dua Angka Depan = 93",
+      "voice_text": "Sembilan puluh enam itu kurang empat dari seratus, dan sembilan puluh tujuh itu kurang tiga. Sekarang tinggal kurang silang, sembilan puluh enam dikurang tiga hasilnya sembilan puluh tiga. Simpan sebagai angka depan!",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 🎉",
+      "headline": "KALI SELISIH & GABUNGKAN!",
+      "visual_main": "4 × 3 = 12\n93 dan 12 ➔ 9312",
+      "visual_sub": "Hasil Akhir: 9312",
+      "voice_text": "Langkah terakhir, kalikan dua selisih tadi, yaitu empat dikali tiga hasilnya dua belas. Gabungkan deh di belakang, jadi sembilan ribu tiga ratus dua belas! Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "GILIRAN KAMU COBA!",
+      "visual_main": "94 × 98 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar!",
+      "voice_text": "Nah, sekarang coba kamu buktikan sendiri. Kalau sembilan puluh empat dikali sembilan puluh delapan, hasilnya berapa ya? Coba tebak dalam tiga detik dan tulis di kolom komentar!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 🔔",
+      "headline": "MAU PINTAR HITUNG CEPAT?",
+      "visual_main": "Like & Share!",
+      "visual_sub": "Nantikan Trik Seru Episode Berikutnya",
+      "voice_text": "Biar kamu makin jago hitung cepat setiap hari, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    }
+  ],
+  "visual_system": {
+    "name": "Navy Blueprint Chalkboard",
+    "bg_mode": "math_grid",
+    "bg_dark": "#0D192B",
+    "bg_card": "#13233A",
+    "accent": "#38BDF8",
+    "highlight": "#FFB800",
+    "success": "#22C55E"
+  }
+}

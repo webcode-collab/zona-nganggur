@@ -5,14 +5,14 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Ep 11: 'Trik Perkalian 5 Cepat...' siap!"
+      "bubble": "Ep 12: 'Trik Perkalian Mendeka...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Motion Graphic & Voice Coder",
       "division": "Animasi 9:16 & Suara Natural Wanita",
       "status": "Standby",
-      "bubble": "Video Ep 11 siap tayang!"
+      "bubble": "Video Ep 12 siap tayang!"
     },
     "maya": {
       "name": "Maya",
@@ -38,6 +38,12 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[17:11:28 WIB] SUKSES TAYANG [Math Trick Ep 12 | #2/5]: Trik Perkalian Mendekati 100 (https://www.facebook.com/reel/2239500200336742)",
+    "[17:11:21 WIB] Maya membuka sesi unggah Graph API (Video ID: 2239500200336742)...",
+    "[17:11:20 WIB] BERHASIL! Video Episode 12 selesai dirender (76.0 detik).",
+    "[17:08:00 WIB] Tari merender Episode 12 ('Trik Perkalian Mendekati 100', 76.0s @ 30fps)...",
+    "[17:07:33 WIB] Raka menyerahkan naskah Episode 12 ('Trik Perkalian Mendekati 100') ke Tari.",
+    "[17:06:07 WIB] Bos Jem memulai produksi terjadwal Reel #2/5 (Episode 12)...",
     "[13:49:51 WIB] SUKSES TAYANG [Math Trick Ep 11 | #1/5]: Trik Perkalian 5 Cepat (https://www.facebook.com/reel/29094226363610849)",
     "[13:49:43 WIB] Maya membuka sesi unggah Graph API (Video ID: 29094226363610849)...",
     "[13:49:41 WIB] BERHASIL! Video Episode 11 selesai dirender (75.5 detik).",
@@ -71,26 +77,20 @@
     "[08:19:06 WIB] SUKSES TAYANG [Math Trick Ep 7 | #1/5]: Trik Pecahan Kupu-Kupu (https://www.facebook.com/reel/1836187130802151)",
     "[08:18:56 WIB] Maya membuka sesi unggah Graph API (Video ID: 1836187130802151)...",
     "[08:18:55 WIB] BERHASIL! Video Episode 7 selesai dirender (82.8 detik).",
-    "[08:15:49 WIB] Tari merender Episode 7 ('Trik Pecahan Kupu-Kupu', 82.8s @ 30fps)...",
-    "[08:15:03 WIB] Raka menyerahkan naskah Episode 7 ('Trik Pecahan Kupu-Kupu') ke Tari.",
-    "[08:14:23 WIB] Bos Jem memulai produksi terjadwal Reel #1/5 (Episode 7)...",
-    "[21:49:41 WIB] SUKSES TAYANG [Math Trick Ep 6 | #3/5]: Trik Pengurangan dari 1000 Tanpa Pinjam (https://www.facebook.com/reel/2226394048752794)",
-    "[21:49:34 WIB] Maya membuka sesi unggah Graph API (Video ID: 2226394048752794)...",
-    "[21:49:32 WIB] BERHASIL! Video Episode 6 selesai dirender (83.9 detik).",
-    "[21:45:52 WIB] Tari merender Episode 6 ('Trik Pengurangan dari 1000 Tanpa Pinjam', 83.9s @ 30fps)..."
+    "[08:15:49 WIB] Tari merender Episode 7 ('Trik Pecahan Kupu-Kupu', 82.8s @ 30fps)..."
   ],
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-15",
-    "reels_count": 1,
-    "last_post_epoch": 1797317391
+    "reels_count": 2,
+    "last_post_epoch": 1797329488
   },
   "active_work": 0,
   "latest_post": {
-    "episode": 11,
-    "title": "Trik Perkalian 5 Cepat",
-    "fb_url": "https://www.facebook.com/reel/29094226363610849"
+    "episode": 12,
+    "title": "Trik Perkalian Mendekati 100",
+    "fb_url": "https://www.facebook.com/reel/2239500200336742"
   },
-  "last_updated": "2026-12-15 13:49:52 WIB"
+  "last_updated": "2026-12-15 17:11:28 WIB"
 }
