@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-16 12:34:15 WIB",
+  "last_updated": "2026-12-16 12:34:16 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[12:34:16 WIB] Indah error akses komentar: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_gr",
     "[12:34:13 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[12:34:13 WIB] Kandidat #18 dilewati (ERROR: [youtube] G97N92SR1qQ: Video unavailable. This content isn’t available.), Riko lanjut kandidat berikutnya...",
     "[12:33:50 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
@@ -124,8 +125,7 @@
     "[12:28:09 WIB] Riko menganalisis hak cipta kandidat #13 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'",
     "[12:28:09 WIB] Kandidat #12 dilewati (ERROR: [youtube] S2YgzZBtuvE: Video unavailable. This content isn’t available.), Riko lanjut kandidat berikutnya...",
     "[12:27:53 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[12:27:23 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[12:27:21 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh..."
+    "[12:27:23 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle..."
   ],
   "crew": {
     "rara": {
@@ -154,7 +154,7 @@
       "role": "23H Community & Anti-Judol Moderator",
       "division": "Moderasi Judol & Balas Komen (1-5 mnt)",
       "status": "Working",
-      "bubble": "Siaga 23 jam: Menyaring judol & cek jeda komen 1-5 mnt..."
+      "bubble": "Siaga 23 Jam • Memantau judol & balasan (jeda 1-5 mnt)"
     },
     "bos_jem": {
       "name": "Bos Jem",
