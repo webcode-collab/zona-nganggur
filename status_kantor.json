@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-16 12:34:16 WIB",
+  "last_updated": "2026-12-16 12:34:18 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[12:34:18 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[12:34:16 WIB] Indah error akses komentar: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_gr",
     "[12:34:13 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[12:34:13 WIB] Kandidat #18 dilewati (ERROR: [youtube] G97N92SR1qQ: Video unavailable. This content isn’t available.), Riko lanjut kandidat berikutnya...",
@@ -124,8 +125,7 @@
     "[12:28:21 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[12:28:09 WIB] Riko menganalisis hak cipta kandidat #13 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'",
     "[12:28:09 WIB] Kandidat #12 dilewati (ERROR: [youtube] S2YgzZBtuvE: Video unavailable. This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[12:27:53 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[12:27:23 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle..."
+    "[12:27:53 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan..."
   ],
   "crew": {
     "rara": {
@@ -133,14 +133,14 @@
       "role": "AI Drama China & Barat Analyst",
       "division": "Riset & Analisis Tren YouTube",
       "status": "Working",
-      "bubble": "Menyerahkan 29 kandidat hasil analisis ke Riko"
+      "bubble": "Menunggu link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
     },
     "riko": {
       "name": "Riko",
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Mengunduh video HD & Sub Indo..."
+      "bubble": "Siap unduh link cadangan dari antrean (Panjang 0/1 & Shorts 0/1)"
     },
     "putri": {
       "name": "Putri",
@@ -161,7 +161,7 @@
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
       "status": "Monitoring",
-      "bubble": "Mengawasi produksi wajib: Drama Panjang (5 mnt - 3 jam)"
+      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
     }
   },
   "published_history": [
