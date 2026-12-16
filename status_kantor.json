@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-16 12:25:06 WIB",
+  "last_updated": "2026-12-16 12:26:14 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[12:26:14 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[12:26:03 WIB] Riko menganalisis hak cipta kandidat #11 (1 jam 38 mnt): '[FULL] Accidentally Brought a CEO Home |...'",
+    "[12:26:03 WIB] Kandidat #10 dilewati (ERROR: [youtube] U33sCpNVQHk: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
+    "[12:25:37 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[12:25:07 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[12:25:06 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[12:24:53 WIB] Riko menganalisis hak cipta kandidat #10 (1 jam 40 mnt): 'The Baby Recognized Her Instantly — The ...'",
     "[12:24:53 WIB] Kandidat #9 dilewati (ERROR: [youtube] HjPWApDFh8o: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
@@ -120,12 +125,7 @@
     "[12:19:24 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[12:19:23 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[12:19:12 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 17 mnt): '【FUll】😱 she pretended to be homeless, bu...'",
-    "[12:19:12 WIB] Kandidat #3 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
-    "[12:19:01 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 46 mnt): '【Full】He kicked me out like trash. Until...'",
-    "[12:19:01 WIB] Kandidat #2 dilewati (ERROR: [youtube] 4m3u8UMUgDg: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
-    "[12:18:36 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[12:18:05 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[12:18:04 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh..."
+    "[12:19:12 WIB] Kandidat #3 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #10..."
+      "bubble": "Analisis hak cipta & HD kandidat #11..."
     },
     "putri": {
       "name": "Putri",
