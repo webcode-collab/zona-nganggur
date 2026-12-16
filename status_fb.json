@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Cavitation Colla...' siap!"
+      "bubble": "Konsep unik 'The Cascading Siphon...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Cavitation Collapse Model",
+      "title": "The Cascading Siphon Paradox",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 768310,
-      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
+      "engagement_score": 887048,
+      "dub_type": "CARD_STACK • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Cavitation Collapse Model",
-    "fb_url": "https://www.facebook.com/reel/1475097047472784"
+    "fb_title": "The Cascading Siphon Paradox",
+    "fb_url": "https://www.facebook.com/reel/1841225076930650"
   },
   "logs": [
+    "[14:52:00 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Cascading Siphon Paradox (https://www.facebook.com/reel/1841225076930650)",
+    "[14:51:57 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[14:51:48 WIB] Maya membuka sesi unggah Graph API (Video ID: 1841225076930650)...",
+    "[14:51:47 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 53.6s (9 scene).",
+    "[14:49:28 WIB] Tari merender 'The Cascading Siphon Paradox' (53.6s @ 30fps, mode=custom)...",
+    "[14:49:28 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[14:47:41 WIB] Raka menyerahkan storyboard 'The Cascading Siphon Paradox' (Warm Studio Explainer, 9 scene) ke Tari.",
+    "[14:45:21 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[14:00:42 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Cavitation Collapse Model (https://www.facebook.com/reel/1475097047472784)",
     "[14:00:39 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[14:00:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1475097047472784)...",
@@ -76,22 +84,14 @@
     "[05:23:46 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[01:09:11 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Pendulum Arc Protocol (https://www.facebook.com/reel/1152903447378381)",
     "[01:09:08 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[01:09:03 WIB] Maya membuka sesi unggah Graph API (Video ID: 1152903447378381)...",
-    "[01:09:02 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 39.2s (7 scene).",
-    "[01:07:16 WIB] Tari merender 'The Pendulum Arc Protocol' (39.2s @ 30fps, mode=custom)...",
-    "[01:07:16 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[01:03:05 WIB] Raka menyerahkan storyboard 'The Pendulum Arc Protocol' (Minimalist Monochrome Pop, 7 scene) ke Tari.",
-    "[01:00:53 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[18:20:10 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Chronometric Shutter Protocol (https://www.facebook.com/reel/1449748003807231)",
-    "[18:20:07 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[18:20:03 WIB] Maya membuka sesi unggah Graph API (Video ID: 1449748003807231)..."
+    "[01:09:03 WIB] Maya membuka sesi unggah Graph API (Video ID: 1152903447378381)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-16",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-16 14:00:43 WIB"
+  "last_updated": "2026-12-16 14:52:01 WIB"
 }
