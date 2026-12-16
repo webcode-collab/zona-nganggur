@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-16 12:18:04 WIB",
+  "last_updated": "2026-12-16 12:19:23 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,13 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[12:19:23 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[12:19:12 WIB] Riko menganalisis hak cipta kandidat #4 (1 jam 17 mnt): '【FUll】😱 she pretended to be homeless, bu...'",
+    "[12:19:12 WIB] Kandidat #3 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
+    "[12:19:01 WIB] Riko menganalisis hak cipta kandidat #3 (1 jam 46 mnt): '【Full】He kicked me out like trash. Until...'",
+    "[12:19:01 WIB] Kandidat #2 dilewati (ERROR: [youtube] 4m3u8UMUgDg: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
+    "[12:18:36 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[12:18:05 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[12:18:04 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[12:17:53 WIB] Riko menganalisis hak cipta kandidat #2 (47.9 mnt): 'CEO Paid a Stranger $100,000 a Month to ...'",
     "[12:17:53 WIB] Kandidat #1 dilewati (ERROR: [youtube] qVXG1XlPYcw: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
@@ -118,14 +125,7 @@
     "[18:52:10 WIB] Riko menganalisis hak cipta kandidat #16 (1 jam 3 mnt): '🔥Uncle, you look just like me！#Shorts#Dr...'",
     "[18:52:10 WIB] Kandidat #15 dilewati (ERROR: [youtube] 7FpKfqTOPvE: This content isn’t available.), Riko lanjut kandidat berikutnya...",
     "[18:52:06 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[18:51:36 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[18:51:34 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[18:51:32 WIB] Riko menganalisis hak cipta kandidat #15 (1 jam 45 mnt): 'Transmigrated, she marries the violent w...'",
-    "[18:51:32 WIB] Kandidat #14 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
-    "[18:51:30 WIB] Riko menganalisis hak cipta kandidat #14 (2 jam 37 mnt): '[ENG SUB] She Fled His Family’s Pressure...'",
-    "[18:51:30 WIB] Kandidat #13 dilewati (ERROR: [youtube] bEylgXMTRt0: This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[18:51:26 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[18:50:55 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle..."
+    "[18:51:36 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #2..."
+      "bubble": "Analisis hak cipta & HD kandidat #4..."
     },
     "putri": {
       "name": "Putri",
