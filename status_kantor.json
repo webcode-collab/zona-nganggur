@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-16 12:21:36 WIB",
+  "last_updated": "2026-12-16 12:22:36 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[12:22:36 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[12:22:29 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 4 mnt): 'CEO Offered a Stranger $100,000 a Month ...'",
+    "[12:22:29 WIB] Kandidat #6 dilewati (ERROR: [youtube] xttLCRnXzEI: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
+    "[12:22:08 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[12:21:37 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[12:21:36 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[12:21:26 WIB] Riko menganalisis hak cipta kandidat #6 (53.1 mnt): 'She Helped a Disabled Man Everyone Ignor...'",
     "[12:21:26 WIB] Kandidat #5 dilewati (ERROR: [youtube] sea-bsr_b5c: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
@@ -120,12 +125,7 @@
     "[12:16:30 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #1: 'AI微短剧 完整版'...",
     "[12:16:28 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[18:53:37 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
-    "[18:53:30 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
-    "[18:53:30 WIB] Kandidat #18 dilewati (ERROR: [youtube] yQPz38LxqDY: This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[18:53:25 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[18:52:55 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[18:52:53 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[18:52:51 WIB] Riko menganalisis hak cipta kandidat #18 (2 jam 38 mnt): '[Full]Reborn Before College Graduation, ...'"
+    "[18:53:30 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!"
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #6..."
+      "bubble": "Analisis hak cipta & HD kandidat #7..."
     },
     "putri": {
       "name": "Putri",
