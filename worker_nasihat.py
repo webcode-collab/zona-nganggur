@@ -270,7 +270,7 @@ def pecah_mikro_frasa(kalimat, akting):
             jeda_mikro = 0.0 if i == 0 else 0.28
         else:
             rate = "-5%" if i == 0 else "-8%"
-            pitch = "0Hz" if i == 0 else "+2Hz"
+            pitch = "+0Hz" if i == 0 else "+2Hz"
             jeda_mikro = 0.0 if i == 0 else 0.22
         hasil.append((frasa, rate, pitch, jeda_mikro))
     return hasil
@@ -342,6 +342,7 @@ async def rekam_studio_vokal(storyboard, out_mp3="voice.mp3"):
             seg_wav = f"_seg_{sub_counter}.wav"
             sub_counter += 1
 
+            await asyncio.sleep(0.35)
             sukses = False
             for attempt in range(1, 5):
                 voice_use = suara_utama if attempt <= 2 else suara_cadangan
