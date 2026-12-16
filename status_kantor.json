@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-16 12:20:33 WIB",
+  "last_updated": "2026-12-16 12:21:36 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[12:21:36 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[12:21:26 WIB] Riko menganalisis hak cipta kandidat #6 (53.1 mnt): 'She Helped a Disabled Man Everyone Ignor...'",
+    "[12:21:26 WIB] Kandidat #5 dilewati (ERROR: [youtube] sea-bsr_b5c: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
+    "[12:21:05 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[12:20:34 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[12:20:33 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[12:20:24 WIB] Riko menganalisis hak cipta kandidat #5 (2 jam 47 mnt): 'FULL MOVIE | THE TEARS OF A SINGLE MOTHE...'",
     "[12:20:24 WIB] Kandidat #4 dilewati (ERROR: [youtube] XK6Aa7evNMA: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
@@ -120,12 +125,7 @@
     "[18:53:25 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
     "[18:52:55 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[18:52:53 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[18:52:51 WIB] Riko menganalisis hak cipta kandidat #18 (2 jam 38 mnt): '[Full]Reborn Before College Graduation, ...'",
-    "[18:52:51 WIB] Kandidat #17 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
-    "[18:52:48 WIB] Riko menganalisis hak cipta kandidat #17 (57.6 mnt): '💔He Faked a Car Crash to Make My Best Fr...'",
-    "[18:52:48 WIB] Kandidat #16 dilewati (ERROR: [youtube] qvUarc3_9b0: This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[18:52:44 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[18:52:14 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle..."
+    "[18:52:51 WIB] Riko menganalisis hak cipta kandidat #18 (2 jam 38 mnt): '[Full]Reborn Before College Graduation, ...'"
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #5..."
+      "bubble": "Analisis hak cipta & HD kandidat #6..."
     },
     "putri": {
       "name": "Putri",
