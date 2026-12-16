@@ -1,0 +1,74 @@
+{
+  "topic": "The Capstan Leverage Ratio",
+  "angle": "Negotiation, Leverage & Social Dynamics",
+  "art_direction": "Warm Studio Explainer",
+  "fb_caption": "Most negotiators waste precious social capital attempting to overpower resistance with raw volume and forceful counter-offers. But maritime physics solved this centuries ago: a single deckhand can hold a fifty-ton mooring vessel with two fingers simply by wrapping the rope three times around a revolving capstan drum.\n\nWhen you establish tiny, non-threatening procedural agreements early in high-stakes discussions, you create structural friction. Their own momentum ends up locking them into place instead of exhausting your authority. How do you anchor early procedural boundaries before discussing deal terms?\n\n#MotionPulse #MentalModels #Psychology #NegotiationSkills #PowerDynamics #Strategy",
+  "segments": [
+    {
+      "text": "Direct confrontation drains your capital while giving the other side fixed resistance targets.",
+      "headline": "BRUTE FORCE COLLAPSES LEVERAGE",
+      "highlight_word": "COLLAPSES",
+      "tag": "01 // CONFRONTATION",
+      "metric_label": "TENSION: 94%",
+      "custom_visual_brief": "Warm cream card surface. A thick terracotta vector line pulls directly against a rigid charcoal block. Both ends tremble under high frequency oscillation. Red strain gauges pulse violently along the contact seam, showing mechanical fatigue before the line suddenly snaps back."
+    },
+    {
+      "text": "A revolving cylinder magnifies tiny human grip into tons of holding power.",
+      "headline": "THE CAPSTAN FRICTION EFFECT",
+      "highlight_word": "FRICTION",
+      "tag": "02 // METAPHOR",
+      "metric_label": "INPUT: 2.4 KG",
+      "custom_visual_brief": "A top-down circular brass capstan spool appears in the center card. A single thin cord wraps halfway around its circumference. Left side shows a tiny feathered touch icon, while the right side anchors a colossal charcoal block floating effortlessly in equilibrium."
+    },
+    {
+      "text": "Every gentle wrap around the drum doubles resistance without demanding extra muscle.",
+      "headline": "EXPONENTIAL TURNS AMPLIFY FORCE",
+      "highlight_word": "EXPONENTIAL",
+      "tag": "03 // MECHANIC",
+      "metric_label": "WRAPS: 3 TURNS",
+      "custom_visual_brief": "The cord loops dynamically three full revolutions around the central brass drum. Golden arc vectors sweep across the contact perimeter displaying Euler's friction equation: e^(μθ). A visual numeric multiplier ticks upward from 1x to 4x to 40x holding power in smooth kinetic motion."
+    },
+    {
+      "text": "Locking small procedural rules wraps the conversation around your chosen operating parameters.",
+      "headline": "ANCHOR SHARED PROCEDURAL AGREEMENTS",
+      "highlight_word": "ANCHOR",
+      "tag": "04 // APPLICATION",
+      "metric_label": "AGREEMENT: 3 PTS",
+      "custom_visual_brief": "The capstan morphs into an architectural meeting table ringed with three concentric brass rings. Each ring locks into position with a satisfying mechanical notch sound and radial pulse, representing agreed agenda rules, neutral arbitration terms, and timeline baselines."
+    },
+    {
+      "text": "Their aggressive demands now tighten against the mutual structure they previously accepted.",
+      "headline": "OPPONENT DRIFTS INTO CONSTRAINTS",
+      "highlight_word": "CONSTRAINTS",
+      "tag": "05 // LEVERAGE",
+      "metric_label": "SLIPPAGE: 0.1%",
+      "custom_visual_brief": "An incoming charcoal vector arrow surges outward to make an aggressive claim. Instead of colliding with the player, it catches into the pre-wrapped brass rings, flexing them into tension. The opponent's own forward force securely cinches the perimeter lock tight."
+    },
+    {
+      "text": "Release or tighten line smoothly using fingertip pressure to steer final outcomes.",
+      "headline": "CONTROL TENSION WITH EASE",
+      "highlight_word": "CONTROL",
+      "tag": "06 // EXECUTION",
+      "metric_label": "EFFORT: MINIMAL",
+      "custom_visual_brief": "Split-view technical blueprint. The operator's side requires only subtle micrometric adjustments on a smooth wooden lever. The heavy opposite side shifts obediently across a grid field, demonstrating massive steering precision with near-zero calorie expenditure."
+    },
+    {
+      "text": "True power never arm-wrestles; it builds geometry that arrests massive counterforce automatically.",
+      "headline": "MASTER STRUCTURAL HOLDING RATIOS",
+      "highlight_word": "MASTER",
+      "tag": "07 // RESOLUTION",
+      "metric_label": "RATIO: 40:1",
+      "custom_visual_brief": "Complete system elevation in warm studio layout. The entire card stack aligns into a polished brass and terracotta kinetic watchmaker assembly. A stable 40:1 balance glyph illuminates gently at the core, radiating calm geometric order against chaotic external forces."
+    }
+  ],
+  "visual_system": {
+    "name": "Warm Studio Explainer",
+    "layout_mode": "card_stack",
+    "bg_mode": "diagonal_lines",
+    "font_heading": "Georgia, serif",
+    "bg_dark": "#110E0C",
+    "bg_mid": "#211A15",
+    "accent": "#34D399",
+    "highlight": "#FBBF24"
+  }
+}

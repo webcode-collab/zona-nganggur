@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Strain Gauge Tra...' siap!"
+      "bubble": "Konsep unik 'The Capstan Leverage...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Strain Gauge Transducer",
+      "title": "The Capstan Leverage Ratio",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 308606,
-      "dub_type": "HUD_FRAME • 8 Custom Scenes"
+      "engagement_score": 461896,
+      "dub_type": "CARD_STACK • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Strain Gauge Transducer",
-    "fb_url": "https://www.facebook.com/reel/1229713732715103"
+    "fb_title": "The Capstan Leverage Ratio",
+    "fb_url": "https://www.facebook.com/reel/1481155153991256"
   },
   "logs": [
+    "[06:14:54 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Capstan Leverage Ratio (https://www.facebook.com/reel/1481155153991256)",
+    "[06:14:49 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[06:14:47 WIB] Maya membuka sesi unggah Graph API (Video ID: 1481155153991256)...",
+    "[06:14:45 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 42.2s (7 scene).",
+    "[06:12:35 WIB] Tari merender 'The Capstan Leverage Ratio' (42.2s @ 30fps, mode=custom)...",
+    "[06:12:35 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[06:11:01 WIB] Raka menyerahkan storyboard 'The Capstan Leverage Ratio' (Warm Studio Explainer, 7 scene) ke Tari.",
+    "[06:10:24 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[05:14:46 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Strain Gauge Transducer (https://www.facebook.com/reel/1229713732715103)",
     "[05:14:43 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[05:14:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1229713732715103)...",
@@ -76,22 +84,14 @@
     "[14:45:21 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[14:00:42 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Cavitation Collapse Model (https://www.facebook.com/reel/1475097047472784)",
     "[14:00:39 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[14:00:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1475097047472784)...",
-    "[14:00:33 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 46.3s (8 scene).",
-    "[13:58:30 WIB] Tari merender 'The Cavitation Collapse Model' (46.3s @ 30fps, mode=custom)...",
-    "[13:58:30 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[13:57:00 WIB] Raka menyerahkan storyboard 'The Cavitation Collapse Model' (Neon Kinetic Stage, 8 scene) ke Tari.",
-    "[13:54:34 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[12:06:33 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Hysteresis Memory Lock (https://www.facebook.com/reel/2265000774432266)",
-    "[12:06:29 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[12:06:26 WIB] Maya membuka sesi unggah Graph API (Video ID: 2265000774432266)..."
+    "[14:00:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1475097047472784)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-17",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-17 05:14:47 WIB"
+  "last_updated": "2026-12-17 06:14:55 WIB"
 }
