@@ -1,0 +1,86 @@
+{
+  "episode_number": 13,
+  "topic": "Trik Kuadrat Angka Kepala 5",
+  "challenge_question": "56 × 56 = ?",
+  "challenge_answer": "3136",
+  "art_direction": "Royal Slate Abacus Grid",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau ngitung kuadrat angka lima puluh berapa aja cuma dalam tiga detik? Sini Raka kasih tau trik rahasianya tanpa perlu kalkulator!\n\nCoba kerjain soal tantangan di bawah ini dan tulis jawaban kamu di kolom komentar ya. Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #MatematikaMudah #BelajarMatematika #TrikBerhitung #EdukasiFacebook",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH NGITUNG 53 × 53 PAKE POROGAPIT?",
+      "visual_main": "53 × 53 = ?",
+      "visual_sub": "Trik Kuadrat Angka Kepala 5!",
+      "voice_text": "Eh, kalau ketemu soal lima puluh tiga dikali lima puluh tiga, masih ngitung susun ke bawah yang ribet itu? Kelamaan!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK 3 DETIK ⚡",
+      "headline": "PERHATIKAN SOALNYA!",
+      "visual_main": "53 × 53 = ?",
+      "visual_sub": "Khusus Angka 51 Sampai 59",
+      "voice_text": "Oke, perhatiin ya! Buat angka kepala lima, kita cuma butuh dua langkah super gampang dalam tiga detik.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 🧩",
+      "headline": "HITUNG DEPANNYA",
+      "visual_main": "(5 × 5) + 3 = 28",
+      "visual_sub": "Depan Dikali Depan + Satuan",
+      "voice_text": "Langkah pertama, kalikan lima dengan lima, hasilnya dua puluh lima. Lalu tambahkan dengan angka belakangnya yaitu tiga. Dua puluh lima ditambah tiga sama dengan dua puluh delapan.",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🎯",
+      "headline": "KUADRATKAN BELAKANGNYA",
+      "visual_main": "3 × 3 = 09 ➔ 2809",
+      "visual_sub": "53 × 53 = 2809",
+      "voice_text": "Langkah kedua, kuadratkan angka belakangnya. Tiga dikali tiga sama dengan sembilan, tulis nol sembilan. Gabungkan, jadi dua ribu delapan ratus sembilan. Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN PENONTON 🔥",
+      "headline": "GILIRAN KAMU COBA!",
+      "visual_main": "56 × 56 = ?",
+      "visual_sub": "Tulis Jawabanmu di Komentar!",
+      "voice_text": "Sekarang tes sendiri deh! Berapa hasil dari lima puluh enam dikali lima puluh enam? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 🚀",
+      "headline": "SUKA TRIK INI?",
+      "visual_main": "LIKE & SHARE 💡",
+      "visual_sub": "Simpan Video Ini Buat Belajar!",
+      "voice_text": "Kalau kamu suka trik matematika seru kayak gini, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Royal Slate Abacus Grid",
+    "bg_mode": "concentric_arcs",
+    "bg_dark": "#101226",
+    "bg_card": "#191D3A",
+    "accent": "#A78BFA",
+    "highlight": "#FACC15",
+    "success": "#34D399"
+  }
+}

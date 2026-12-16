@@ -1,18 +1,19 @@
 {
-  "last_episode": 12,
+  "last_episode": 13,
   "topics": [
-    "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
-    "Trik Pembagian 5 Tanpa Porogapit",
-    "Trik Perkalian Angka 11 dalam 3 Detik",
-    "Trik Persentase Cepat Coret Nol",
-    "Trik Perkalian 5 Cepat",
-    "Trik Perkalian 25 Cepat",
-    "Trik Perkalian Belasan Cepat",
-    "Trik Pengurangan dari 1000 Tanpa Pinjam",
     "Trik Kuadrat Angka Berakhiran 5",
+    "Trik Perkalian Belasan Cepat",
+    "Trik Perkalian Angka 11 dalam 3 Detik",
+    "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
+    "Trik Perkalian 25 Cepat",
     "Trik Perkalian Mendekati 100",
     "Trik Pecahan Kupu-Kupu",
-    "Trik Perkalian Angka 99 dalam 3 Detik"
+    "Trik Persentase Cepat Coret Nol",
+    "Trik Perkalian Angka 99 dalam 3 Detik",
+    "Trik Pembagian 5 Tanpa Porogapit",
+    "Trik Perkalian 5 Cepat",
+    "Trik Pengurangan dari 1000 Tanpa Pinjam",
+    "Trik Kuadrat Angka Kepala 5"
   ],
   "styles": [
     "Emerald Smart-Board Studio",
@@ -23,7 +24,8 @@
     "Royal Slate Abacus Grid",
     "Emerald Smart-Board Studio",
     "Obsidian Geometric Lab",
-    "Navy Blueprint Chalkboard"
+    "Navy Blueprint Chalkboard",
+    "Royal Slate Abacus Grid"
   ],
   "published_files": [
     "Ep4: Trik Pembagian 5 Tanpa Porogapit (ID:3105123779879564)",
@@ -34,7 +36,8 @@
     "Ep9: Trik Persentase Cepat Coret Nol (ID:1717483979886556)",
     "Ep10: Trik Perkalian Puluhan Sama Satuan Berjumlah 10 (ID:3330845647106800)",
     "Ep11: Trik Perkalian 5 Cepat (ID:29094226363610849)",
-    "Ep12: Trik Perkalian Mendekati 100 (ID:2239500200336742)"
+    "Ep12: Trik Perkalian Mendekati 100 (ID:2239500200336742)",
+    "Ep13: Trik Kuadrat Angka Kepala 5 (ID:1485868926261638)"
   ],
   "replied_comment_ids": []
 }
