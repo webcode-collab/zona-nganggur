@@ -252,11 +252,26 @@ Balas HANYA JSON valid (tanpa ```json) dengan struktur persis ini:
 # ==============================================================================
 # 3. STUDIO VOKAL MIKRO-FRASA PENUH EMOSI + DUKUNGAN RVC (suaraku.pth)
 # ==============================================================================
+def bersihkan_teks_tts(teks):
+    """Membersihkan tanda baca berulang atau simbol aneh yang membuat edge-tts gagal bersuara."""
+    t = re.sub(r'\.{2,}', ', ', teks)
+    t = re.sub(r'[—–]+', ', ', t)
+    t = re.sub(r'[^\w\s,\.\?\!\-\'"]', ' ', t)
+    t = re.sub(r'\s+', ' ', t).strip(' ,.-')
+    return t
+
 def pecah_mikro_frasa(kalimat, akting):
-    """Memecah 1 kalimat menjadi mikro-frasa agar tempo & nada naik-turun alami."""
-    potongan = [p.strip() for p in re.split(r'(?<=[,…—])\s*|\.\.\.\s*', kalimat) if p.strip()]
+    """Memecah 1 kalimat menjadi mikro-frasa valid yang pasti mengandung kata untuk dibaca TTS."""
+    raw_potongan = re.split(r'(?<=[,…—])\s*|\.{2,}\s*', kalimat)
+    potongan = []
+    for p in raw_potongan:
+        bersih = bersihkan_teks_tts(p)
+        if re.search(r'[a-zA-Z0-9]', bersih):
+            potongan.append(bersih)
+
     if not potongan:
-        return [(kalimat, "-8%", "-2Hz", 0.0)]
+        fallback = bersihkan_teks_tts(kalimat) or "Tarik napas pelan sejenak"
+        return [(fallback, "-8%", "-2Hz", 0.0)]
 
     hasil = []
     for i, frasa in enumerate(potongan):
@@ -346,12 +361,15 @@ async def rekam_studio_vokal(storyboard, out_mp3="voice.mp3"):
             sukses = False
             for attempt in range(1, 5):
                 voice_use = suara_utama if attempt <= 2 else suara_cadangan
+                # Pada percobaan 3-4, netralkan rate/pitch ke standar agar TTS tidak menolak
+                rate_use = rate if attempt <= 2 else "-5%"
+                pitch_use = pitch if attempt <= 2 else "+0Hz"
                 try:
                     comm = edge_tts.Communicate(
                         text=frasa,
                         voice=voice_use,
-                        rate=rate,
-                        pitch=pitch
+                        rate=rate_use,
+                        pitch=pitch_use
                     )
                     with open(seg_mp3, "wb") as f:
                         async for chunk in comm.stream():
@@ -361,15 +379,19 @@ async def rekam_studio_vokal(storyboard, out_mp3="voice.mp3"):
                         sukses = True
                         break
                 except Exception as e:
-                    log(f"[Studio Vokal] Retry mikro-frasa {sub_counter} percobaan {attempt}: {e}")
+                    log(f"[Studio Vokal] Retry mikro-frasa {sub_counter} ('{frasa}') percobaan {attempt}: {e}")
                     await asyncio.sleep(1.5 * attempt)
 
             if not sukses:
-                raise RuntimeError(f"Gagal merekam mikro-frasa ke-{sub_counter}")
-
-            subprocess.run([
-                "ffmpeg", "-y", "-i", seg_mp3, "-ar", "44100", "-ac", "2", seg_wav
-            ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+                log(f"[Studio Vokal] Melewati mikro-frasa '{frasa}' dengan jeda hening 0.3 dtk.")
+                subprocess.run([
+                    "ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                    "-t", "0.3", seg_wav
+                ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            else:
+                subprocess.run([
+                    "ffmpeg", "-y", "-i", seg_mp3, "-ar", "44100", "-ac", "2", seg_wav
+                ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
 
             seg_dur = float(subprocess.check_output([
                 "ffprobe", "-v", "error", "-show_entries", "format=duration",
