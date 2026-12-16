@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-16 12:27:21 WIB",
+  "last_updated": "2026-12-16 12:28:21 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[12:28:21 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[12:28:09 WIB] Riko menganalisis hak cipta kandidat #13 (1 jam 49 mnt): 'Reborn, I Left a Rich Family… Little Did...'",
+    "[12:28:09 WIB] Kandidat #12 dilewati (ERROR: [youtube] S2YgzZBtuvE: Video unavailable. This content isn’t available.), Riko lanjut kandidat berikutnya...",
+    "[12:27:53 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[12:27:23 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[12:27:21 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[12:27:12 WIB] Riko menganalisis hak cipta kandidat #12 (1 jam 52 mnt): '【ENG DUB】He Gave Up His Art For Their 15...'",
     "[12:27:12 WIB] Kandidat #11 dilewati (ERROR: [youtube] zwqXkpYEoEM: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
@@ -120,12 +125,7 @@
     "[12:21:37 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[12:21:36 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[12:21:26 WIB] Riko menganalisis hak cipta kandidat #6 (53.1 mnt): 'She Helped a Disabled Man Everyone Ignor...'",
-    "[12:21:26 WIB] Kandidat #5 dilewati (ERROR: [youtube] sea-bsr_b5c: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
-    "[12:21:05 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[12:20:34 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[12:20:33 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[12:20:24 WIB] Riko menganalisis hak cipta kandidat #5 (2 jam 47 mnt): 'FULL MOVIE | THE TEARS OF A SINGLE MOTHE...'",
-    "[12:20:24 WIB] Kandidat #4 dilewati (ERROR: [youtube] XK6Aa7evNMA: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya..."
+    "[12:21:26 WIB] Kandidat #5 dilewati (ERROR: [youtube] sea-bsr_b5c: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #12..."
+      "bubble": "Analisis hak cipta & HD kandidat #13..."
     },
     "putri": {
       "name": "Putri",
