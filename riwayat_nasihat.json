@@ -10,7 +10,8 @@
     "Retak Kecil yang Kita Rekat Kembali",
     "Menenun Sabar yang Tersisa",
     "Sisa Senyum di Warung Sepi",
-    "Langkah Sunyi Menuju Terang"
+    "Langkah Sunyi Menuju Terang",
+    "Lentera Kecil di Dada"
   ],
   "logs": [
     {
@@ -55,9 +56,23 @@
       "durasi_detik": 83.3,
       "jumlah_scene": 8,
       "video_id": "1697577472013523"
+    },
+    {
+      "waktu_wib": "2026-12-17 05:10:07 WIB",
+      "slot": "2026-12-17_shift3_2130",
+      "tema": "beban_hidup",
+      "judul": "Lentera Kecil di Dada",
+      "pakaian": "Kemeja Lengan Pendek",
+      "durasi_detik": 81.1,
+      "jumlah_scene": 10,
+      "video_id": "1433898565201680"
     }
   ],
   "recent_worlds": [
-    "depan_cermin"
+    "depan_cermin",
+    "kamar_tengah_malam"
+  ],
+  "recent_outfits": [
+    "kemeja_pendek_harian"
   ]
 }
