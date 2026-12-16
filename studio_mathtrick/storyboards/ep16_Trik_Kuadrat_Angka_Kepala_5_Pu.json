@@ -1,0 +1,86 @@
+{
+  "episode_number": 16,
+  "topic": "Trik Kuadrat Angka Kepala 5 Puluhan Lain",
+  "challenge_question": "58 × 58 = ?",
+  "challenge_answer": "3364",
+  "art_direction": "Royal Slate Abacus Grid",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau hitung kuadrat angka lima puluhan seperti lima puluh delapan kali lima puluh delapan tanpa pusing dan tanpa kalkulator? Cukup pakai trik tiga detik ini, dijamin langsung jago matematika dalam sekejap!\n\nCobain tantangan di video ini dan tulis jawaban kamu di kolom komentar ya. Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #MatematikaMudah #BelajarMath #TipsMatematika #Education",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH PAKAI POROGAPIT LAMA?",
+      "visual_main": "54 × 54 = ?",
+      "visual_sub": "Stop Cara Manual, Ganti Trik Kilat!",
+      "voice_text": "Eh, kalau kalian ketemu soal lima puluh empat dikali lima puluh empat, jangan dihitung pakai cara susun ke bawah yang ribet itu ya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "TRIK KUADRAT KEPALA LIMA",
+      "visual_main": "54 × 54 = ?",
+      "visual_sub": "Perhatikan Langkah Mudahnya!",
+      "voice_text": "Coba perhatiin ya, khusus perkalian angka lima puluh sekian kuadrat, kita punya trik super cepat cuma tiga detik doang.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "TAMBAHKAN 25 DENGAN SATUAN",
+      "visual_main": "25 + 4 = 29",
+      "visual_sub": "Angka Depan: 25 Ditambah Satuan",
+      "voice_text": "Langkah pertama, ambil angka dasar dua puluh lima, lalu tambahkan dengan angka satuannya, yaitu empat. Hasilnya adalah dua puluh sembilan.",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 ✨",
+      "headline": "KUADRATKAN ANGKA SATUAN",
+      "visual_main": "4² = 16 | Hasil: 2916",
+      "visual_sub": "Gabungkan Menjadi Hasil Akhir",
+      "voice_text": "Langkah kedua, kuadratkan angka satuannya, yaitu empat dikali empat sama dengan enam belas. Tinggal digabungin di belakang, jadi dua ribu sembilan ratus enam belas!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.5
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🏆",
+      "headline": "SEKARANG GILIRAN KAMU!",
+      "visual_main": "58 × 58 = ?",
+      "visual_sub": "Tulis Jawabannya di Komentar!",
+      "voice_text": "Gampang banget, kan? Nah, kalau lima puluh delapan dikali lima puluh delapan, berapa ya hasilnya? Coba tebak dan tulis jawaban kamu di kolom komentar!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 🚀",
+      "headline": "JANGAN LUPA FOLLOW!",
+      "visual_main": "Follow @MathTrick",
+      "visual_sub": "Tips & Trik Matematika Setiap Hari",
+      "voice_text": "Biar nggak ketinggalan trik seru matematika lainnya yang anti ribet, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+3Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Royal Slate Abacus Grid",
+    "bg_mode": "concentric_arcs",
+    "bg_dark": "#101226",
+    "bg_card": "#191D3A",
+    "accent": "#A78BFA",
+    "highlight": "#FACC15",
+    "success": "#34D399"
+  }
+}
