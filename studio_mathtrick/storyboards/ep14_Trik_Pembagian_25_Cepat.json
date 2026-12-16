@@ -1,0 +1,86 @@
+{
+  "episode_number": 14,
+  "topic": "Trik Pembagian 25 Cepat",
+  "challenge_question": "220 ÷ 25 = ?",
+  "challenge_answer": "8.8",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Ngitung pembagian dua puluh lima masih pakai cara susun yang bikin pusing? Sini, ada trik rahasia hitung cepat cuma tiga detik tanpa kalkulator!\n\nCaranya simpel banget: kalikan angka dengan empat, lalu geser koma dua kali ke kiri. Langsung dapet deh hasilnya!\n\nTantangan hari ini: 220 ÷ 25 = ? Tulis jawabanmu di kolom komentar ya!\nJangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #MatematikaSeru #TrikHitung #EdukasiMatematika #BelajarMatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH BAGI POROGAPIT?!",
+      "visual_main": "320 ÷ 25 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal tiga ratus dua puluh dibagi dua puluh lima, masih pakai pembagian susun yang ribet?",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "TRIK 3 DETIK!",
+      "visual_main": "320 ÷ 25 = ?",
+      "visual_sub": "Cukup 2 Langkah Mudah",
+      "voice_text": "Oke, perhatiin ya! Ada trik kilat tiga detik tanpa kalkulator.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "KALIKAN DENGAN 4",
+      "visual_main": "320 × 4 = 1280",
+      "visual_sub": "Kalikan Angka Utama dengan 4",
+      "voice_text": "Langkah pertama, tinggal kalikan angkanya dengan empat. Tiga ratus dua puluh dikali empat hasilnya seribu dua ratus delapan puluh.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🚀",
+      "headline": "GESER KOMA 2 KALI!",
+      "visual_main": "1280 → 12.8",
+      "visual_sub": "320 ÷ 25 = 12.8",
+      "voice_text": "Langkah kedua, geser koma dua kali ke kiri! Dari seribu dua ratus delapan puluh jadi dua belas koma delapan. Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN PENONTON 🤔",
+      "headline": "SEKARANG GILIRANMU!",
+      "visual_main": "220 ÷ 25 = ?",
+      "visual_sub": "Tulis Jawaban di Komentar!",
+      "voice_text": "Coba tes sendiri deh! Kalau dua ratus dua puluh dibagi dua puluh lima, berapa jawabannya? Tulis di kolom komentar ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO ✨",
+      "headline": "MAU TRIK LAINNYA?",
+      "visual_main": "FOLLOW FOR MORE!",
+      "visual_sub": "Math Trick Setiap Hari",
+      "voice_text": "Biar enggak ketinggalan trik matematika seru lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}
