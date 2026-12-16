@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-16 12:22:36 WIB",
+  "last_updated": "2026-12-16 12:23:58 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,13 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[12:23:58 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[12:23:48 WIB] Riko menganalisis hak cipta kandidat #9 (1 jam 39 mnt): 'They Cut Her Poor Dad's Black Card—Not K...'",
+    "[12:23:48 WIB] Kandidat #8 dilewati (Ditolak Riko: Terdeteksi konten OTT berhak cipta), Riko lanjut kandidat berikutnya...",
+    "[12:23:37 WIB] Riko menganalisis hak cipta kandidat #8 (1 jam 29 mnt): '[FULL HD] She Married a Homeless CEO?! |...'",
+    "[12:23:37 WIB] Kandidat #7 dilewati (ERROR: [youtube] KlMJ9GZP6kk: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
+    "[12:23:08 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[12:22:38 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[12:22:36 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[12:22:29 WIB] Riko menganalisis hak cipta kandidat #7 (1 jam 4 mnt): 'CEO Offered a Stranger $100,000 a Month ...'",
     "[12:22:29 WIB] Kandidat #6 dilewati (ERROR: [youtube] xttLCRnXzEI: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
@@ -118,14 +125,7 @@
     "[12:17:53 WIB] Kandidat #1 dilewati (ERROR: [youtube] qVXG1XlPYcw: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
     "[12:17:29 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
     "[12:16:58 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[12:16:56 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[12:16:44 WIB] Riko menganalisis hak cipta kandidat #1 (51.4 mnt): 'Billionaire Pretended His Card Bounced.....'",
-    "[12:16:43 WIB] Rara selesai menganalisis 29 drama AI & menyerahkan ke Riko.",
-    "[12:16:41 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #2: 'billionaire ceo short drama full movie'...",
-    "[12:16:30 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #1: 'AI微短剧 完整版'...",
-    "[12:16:28 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
-    "[18:53:37 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
-    "[18:53:30 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!"
+    "[12:16:56 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #7..."
+      "bubble": "Analisis hak cipta & HD kandidat #9..."
     },
     "putri": {
       "name": "Putri",
