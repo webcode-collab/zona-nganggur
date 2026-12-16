@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-15 18:53:37 WIB",
+  "last_updated": "2026-12-16 12:16:28 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[12:16:28 WIB] Shift kantor 23 jam aktif — Kuota hari ini: Panjang (0/1), Shorts (0/1).",
     "[18:53:37 WIB] Bos Jem mengirim laporan lengkap shift ke Telegram Anda.",
     "[18:53:30 WIB] PERHATIAN BOS JEM: Tim butuh bantuan link cadangan YouTube / Facebook di Web Kantor!",
     "[18:53:30 WIB] Kandidat #18 dilewati (ERROR: [youtube] yQPz38LxqDY: This content isn’t available.), Riko lanjut kandidat berikutnya...",
@@ -124,8 +125,7 @@
     "[18:50:14 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[18:50:13 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[18:50:10 WIB] Riko menganalisis hak cipta kandidat #11 (52.1 mnt): 'No one could cure CEO's 30-year eating d...'",
-    "[18:50:10 WIB] Kandidat #10 dilewati (ERROR: [youtube] BzeUixPiTn4: This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[18:50:06 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan..."
+    "[18:50:10 WIB] Kandidat #10 dilewati (ERROR: [youtube] BzeUixPiTn4: This content isn’t available.), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -160,8 +160,8 @@
       "name": "Bos Jem",
       "role": "Head of Studio & Telegram Reporter",
       "division": "Pengawasan & Laporan Telegram",
-      "status": "Monitoring",
-      "bubble": "Butuh link cadangan YT/FB (Panjang 0/1 & Shorts 0/1)"
+      "status": "Working",
+      "bubble": "Mengaudit status takedown & blokir video..."
     }
   },
   "published_history": [
@@ -394,7 +394,7 @@
     "menghadapi tantangan teman sekamar dan menyelesaikannya deng — Kisah Penuh Air Mata | Sub Indo"
   ],
   "daily_quota": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "long_count": 0,
     "shorts_count": 0
   },
