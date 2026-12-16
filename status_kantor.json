@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-16 12:16:43 WIB",
+  "last_updated": "2026-12-16 12:16:56 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[12:16:56 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[12:16:44 WIB] Riko menganalisis hak cipta kandidat #1 (51.4 mnt): 'Billionaire Pretended His Card Bounced.....'",
     "[12:16:43 WIB] Rara selesai menganalisis 29 drama AI & menyerahkan ke Riko.",
     "[12:16:41 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #2: 'billionaire ceo short drama full movie'...",
     "[12:16:30 WIB] Rara menganalisis tren YouTube (DRAMA PANJANG (5 mnt - 3 jam)) #1: 'AI微短剧 完整版'...",
@@ -123,9 +125,7 @@
     "[18:50:51 WIB] Riko menganalisis hak cipta kandidat #13 (1 jam 44 mnt): 'They Mocked Her as a Nobody—Until She So...'",
     "[18:50:51 WIB] Kandidat #12 dilewati (Ditolak Riko: Risiko hak cipta: klaim lisensi ketat di deskripsi), Riko lanjut kandidat berikutnya...",
     "[18:50:49 WIB] Riko menganalisis hak cipta kandidat #12 (1 jam 19 mnt): '💥He Saved His Childhood Friend, Not His ...'",
-    "[18:50:49 WIB] Kandidat #11 dilewati (ERROR: [youtube] _guCt7US7VQ: This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[18:50:44 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[18:50:14 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle..."
+    "[18:50:49 WIB] Kandidat #11 dilewati (ERROR: [youtube] _guCt7US7VQ: This content isn’t available.), Riko lanjut kandidat berikutnya..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Siap unduh link cadangan dari antrean (Panjang 0/1 & Shorts 0/1)"
+      "bubble": "Analisis hak cipta & HD kandidat #1..."
     },
     "putri": {
       "name": "Putri",
