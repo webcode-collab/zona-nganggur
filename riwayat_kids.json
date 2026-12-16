@@ -1,34 +1,36 @@
 {
   "uploaded_ids": [
-    "0xOdHKj3k0A",
+    "RAU-7v9iQzI",
     "cFH6XWlDuw8",
+    "ncOs9yvhAdU",
     "KOWZOrUEmaE",
     "Mj5ROfzpTAQ",
-    "DLTGtKDNRQw",
-    "j16MRhwipXI",
+    "0xOdHKj3k0A",
+    "ZxgryTBnBFU",
     "GlshFo3D7ic",
     "PzMimZJiZqU",
-    "uDaBl__fN-4",
-    "ncOs9yvhAdU",
-    "RAU-7v9iQzI",
-    "F2RpqD3Ype4",
     "biENq_sDsbQ",
-    "ZxgryTBnBFU"
+    "j16MRhwipXI",
+    "uDaBl__fN-4",
+    "DLTGtKDNRQw",
+    "F2RpqD3Ype4",
+    "YwoQaQEuldM"
   ],
   "topics": [
-    "The Chrono-Lock Trap: Why Your Brain Hides Your Best Ideas Until Midnight",
-    "The Dopamine Baseline Paradox: Why Your Brain Burns Out On Constant Excitement",
     "The Phantom Boundary Paradox: Why Your Brain Sabotages Success Just Before You Win",
-    "The Integrity Debt: How Micro-Betrayals Silently Erode Decisive Power",
-    "The Decoy Identity: Why Your Brain Adopts Fake Personas Under Pressure",
-    "The Complexity Addiction: Why Your Brain Rejects Simple Solutions",
-    "The Anticipatory Drain: Why Imagining Work Tires You Out",
-    "The Consensus Echo: Why Your Brain Conspires to Mute Your True Opinions",
-    "The Phantom Anchor Effect: Why Your Brain Sabotages New Habits With Old Invisible Anchors",
     "The Phantom Clock Illusion: Why Your Brain Chronically Misjudges Future Effort",
-    "Why High Achievers Feel Empty After Reaching Their Goals",
     "The Sunk Horizon Fallacy: Why You Keep Chasing Dead Dreams",
     "The Zero-Buffer Trap: Why Maximum Efficiency Destroys Executive Decision Quality",
+    "The Consensus Echo: Why Your Brain Conspires to Mute Your True Opinions",
+    "The Anticipatory Drain: Why Imagining Work Tires You Out",
+    "The Chrono-Lock Trap: Why Your Brain Hides Your Best Ideas Until Midnight",
+    "Why High Achievers Feel Empty After Reaching Their Goals",
+    "The Dopamine Baseline Paradox: Why Your Brain Burns Out On Constant Excitement",
+    "The Complexity Addiction: Why Your Brain Rejects Simple Solutions",
+    "The Phantom Anchor Effect: Why Your Brain Sabotages New Habits With Old Invisible Anchors",
+    "The Mirage Horizon Bias: Why Your Brain Sabotages Goals The Moment They Become Easy",
+    "The Decoy Identity: Why Your Brain Adopts Fake Personas Under Pressure",
+    "The Integrity Debt: How Micro-Betrayals Silently Erode Decisive Power",
     "The Metric Substitution Fallacy: Why Tracking Your Habits Secretly Kills Your Drive"
   ],
   "styles": [
@@ -41,6 +43,7 @@
     "Corporate",
     "Flat Design",
     "Infographic / Dataviz",
-    "Swiss / Editorial"
+    "Swiss / Editorial",
+    "Memphis / Geometric"
   ]
 }
