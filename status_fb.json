@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Sintered Matrix ...' siap!"
+      "bubble": "Konsep unik 'The Strain Gauge Tra...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Sintered Matrix Protocol",
+      "title": "The Strain Gauge Transducer",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 291883,
-      "dub_type": "EDITORIAL_SPLIT • 7 Custom Scenes"
+      "engagement_score": 308606,
+      "dub_type": "HUD_FRAME • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Sintered Matrix Protocol",
-    "fb_url": "https://www.facebook.com/reel/1044331264646873"
+    "fb_title": "The Strain Gauge Transducer",
+    "fb_url": "https://www.facebook.com/reel/1229713732715103"
   },
   "logs": [
+    "[05:14:46 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Strain Gauge Transducer (https://www.facebook.com/reel/1229713732715103)",
+    "[05:14:43 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[05:14:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1229713732715103)...",
+    "[05:14:40 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 48.2s (8 scene).",
+    "[05:12:33 WIB] Tari merender 'The Strain Gauge Transducer' (48.2s @ 30fps, mode=custom)...",
+    "[05:12:33 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[05:06:25 WIB] Raka menyerahkan storyboard 'The Strain Gauge Transducer' (Cyber Telemetry Blueprint, 8 scene) ke Tari.",
+    "[05:03:48 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[03:27:42 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Sintered Matrix Protocol (https://www.facebook.com/reel/1044331264646873)",
     "[03:27:39 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[03:27:36 WIB] Maya membuka sesi unggah Graph API (Video ID: 1044331264646873)...",
@@ -76,22 +84,14 @@
     "[13:54:34 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[12:06:33 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Hysteresis Memory Lock (https://www.facebook.com/reel/2265000774432266)",
     "[12:06:29 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[12:06:26 WIB] Maya membuka sesi unggah Graph API (Video ID: 2265000774432266)...",
-    "[12:06:25 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 43.7s (7 scene).",
-    "[12:04:45 WIB] Tari merender 'The Hysteresis Memory Lock' (43.7s @ 30fps, mode=custom)...",
-    "[12:04:45 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[12:00:48 WIB] Raka menyerahkan storyboard 'The Hysteresis Memory Lock' (Cyber Telemetry Blueprint, 7 scene) ke Tari.",
-    "[12:00:06 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[05:33:17 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Fluidic Logic Valve (https://www.facebook.com/reel/1704797184326787)",
-    "[05:33:14 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[05:33:11 WIB] Maya membuka sesi unggah Graph API (Video ID: 1704797184326787)..."
+    "[12:06:26 WIB] Maya membuka sesi unggah Graph API (Video ID: 2265000774432266)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-17",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-17 03:27:43 WIB"
+  "last_updated": "2026-12-17 05:14:47 WIB"
 }
