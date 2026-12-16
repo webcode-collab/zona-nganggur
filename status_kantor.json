@@ -1,6 +1,6 @@
 {
   "office_open": true,
-  "last_updated": "2026-12-16 12:32:20 WIB",
+  "last_updated": "2026-12-16 12:33:19 WIB",
   "active_work": 1,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[12:33:19 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
+    "[12:33:12 WIB] Riko menganalisis hak cipta kandidat #18 (1 jam 19 mnt): '[FULL] The CEO Faked Being Broke on a Bl...'",
+    "[12:33:12 WIB] Kandidat #17 dilewati (ERROR: [youtube] Gs4gBZOxDuU: Video unavailable. This content isn’t available.), Riko lanjut kandidat berikutnya...",
+    "[12:32:52 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
+    "[12:32:21 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
     "[12:32:20 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[12:32:12 WIB] Riko menganalisis hak cipta kandidat #17 (1 jam 26 mnt): 'Everyone Looked Down on the Poor Girl—Un...'",
     "[12:32:12 WIB] Kandidat #16 dilewati (ERROR: [youtube] wHWPGMPQ37Y: Video unavailable. This content isn’t available.), Riko lanjut kandidat berikutnya...",
@@ -120,12 +125,7 @@
     "[12:27:12 WIB] Riko menganalisis hak cipta kandidat #12 (1 jam 52 mnt): '【ENG DUB】He Gave Up His Art For Their 15...'",
     "[12:27:12 WIB] Kandidat #11 dilewati (ERROR: [youtube] zwqXkpYEoEM: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
     "[12:26:46 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[12:26:15 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle...",
-    "[12:26:14 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
-    "[12:26:03 WIB] Riko menganalisis hak cipta kandidat #11 (1 jam 38 mnt): '[FULL] Accidentally Brought a CEO Home |...'",
-    "[12:26:03 WIB] Kandidat #10 dilewati (ERROR: [youtube] U33sCpNVQHk: Failed to extract any player response; please report this issue on  ht), Riko lanjut kandidat berikutnya...",
-    "[12:25:37 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[12:25:07 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle..."
+    "[12:26:15 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle..."
   ],
   "crew": {
     "rara": {
@@ -140,7 +140,7 @@
       "role": "Copyright Analyst & ytdown.to Acquisition",
       "division": "Audit Hak Cipta & Unduhan",
       "status": "Working",
-      "bubble": "Analisis hak cipta & HD kandidat #17..."
+      "bubble": "Analisis hak cipta & HD kandidat #18..."
     },
     "putri": {
       "name": "Putri",
