@@ -30,13 +30,20 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg & Dependensi
+      - name: Install FFmpeg & Dependensi (Termasuk RVC Suara)
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           pip install --upgrade pip
-          pip install edge-tts playwright
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install edge-tts playwright rvc-python
           playwright install chromium
+
+      - name: Siapkan Model Suara Kloning (suaraku.pth)
+        run: |
+          if [ ! -f "suaraku.pth" ]; then
+            curl -fL -o suaraku.pth https://github.com/webcode-collab/zona-nganggur/releases/download/v1.0/suaraku.pth || true
+          fi
 
       - name: Jalankan Karyawan AI Lantai 4 (Self-Coding & Upload Reels)
         env:
