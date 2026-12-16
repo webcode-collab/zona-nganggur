@@ -1,0 +1,86 @@
+{
+  "episode_number": 15,
+  "topic": "Trik Perkalian 15 Cepat",
+  "challenge_question": "64 × 15 = ?",
+  "challenge_answer": "960",
+  "art_direction": "Emerald Smart-Board Studio",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau hitung perkalian angka 15 super cepat tanpa kalkulator dan tanpa orat-oret panjang? Sini Raka kasih tahu trik rahasianya cuma 3 detik langsung ketemu jawabannya!\n\nCukup cari setengah dari angkanya, jumlahkan, lalu tambahkan angka nol di paling belakang. Gampang banget kan?\n\nCoba tes kemampuanmu: 64 × 15 = ? Tulis jawabanmu di kolom komentar ya! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #TrikPerkalian #MatematikaMudah #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH NGITUNG 15 LAMA?",
+      "visual_main": "46 × 15 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal empat puluh enam dikali lima belas, masih dihitung susun ke bawah? Lama banget!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL UTAMA 💡",
+      "headline": "COBA PAKAI TRIK INI!",
+      "visual_main": "46 × 15 = ...",
+      "visual_sub": "Perhatikan langkah mudahnya!",
+      "voice_text": "Oke, perhatiin ya. Kita selesaikan soal empat puluh enam dikali lima belas ini cuma dalam tiga detik!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✏️",
+      "headline": "BAGI DUA LALU JUMLAHKAN",
+      "visual_main": "46 ÷ 2 = 23 → 46 + 23 = 69",
+      "visual_sub": "Cari setengahnya lalu tambahkan",
+      "voice_text": "Langkah pertama, cari setengah dari empat puluh enam, yaitu dua puluh tiga. Lalu tambahkan empat puluh enam dengan dua puluh tiga, hasilnya enam puluh sembilan.",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🎯",
+      "headline": "TAMBAHKAN NOL DI UJUNG!",
+      "visual_main": "69 → 690",
+      "visual_sub": "Hasil Akhir: 46 × 15 = 690",
+      "voice_text": "Langkah terakhir, tinggal tambah angka nol di belakang enam puluh sembilan. Jadi jawabannya adalah enam ratus sembilan puluh! Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "SEKARANG GILIRANMU!",
+      "visual_main": "64 × 15 = ?",
+      "visual_sub": "Tulis jawabanmu di kolom komentar!",
+      "voice_text": "Nah, sekarang coba tes sendiri deh! Berapa hasil dari enam puluh empat dikali lima belas? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 6,
+      "badge": "TERIMA KASIH ⭐",
+      "headline": "LIKE & SHARE METODE INI",
+      "visual_main": "Jangan Lupa Follow!",
+      "visual_sub": "Sampai jumpa di Episode 16!",
+      "voice_text": "Kalau kamu suka trik matematika seru kayak gini, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Emerald Smart-Board Studio",
+    "bg_mode": "diagonal_rulers",
+    "bg_dark": "#071A17",
+    "bg_card": "#0E2924",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#38BDF8"
+  }
+}
