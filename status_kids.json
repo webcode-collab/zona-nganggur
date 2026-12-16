@@ -5,14 +5,14 @@
       "role": "Yak Bayak Creative Lead",
       "division": "Riset Topik Unik & Tema Gaya Visual",
       "status": "Standby",
-      "bubble": "Konsep 'The Dopamine Baseline Pa...' [Infographic / Dataviz] siap!"
+      "bubble": "Konsep 'The Integrity Debt: How ...' [Swiss / Editorial] siap!"
     },
     "bimo": {
       "name": "Bimo",
       "role": "Autonomous Creative Coder",
       "division": "Coding Gaya Animasi Episode & Render",
       "status": "Standby",
-      "bubble": "Video [Infographic / Dataviz] siap upload!"
+      "bubble": "Video [Swiss / Editorial] siap upload!"
     },
     "dina": {
       "name": "Dina",
@@ -39,17 +39,24 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Dopamine Trap: Why Constant Excitement Ruins Your Drive #Shorts",
-      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Dopamine%20Baseline%20Paradox%3A%20Why%20Your%20Brain%20Burns%20Out%20On%20Constant%20Excitement",
-      "engagement_score": 434544,
-      "dub_type": "Style: Infographic / Dataviz • 18 Scenes"
+      "title": "The Integrity Debt: Why You Secretly Distrust Yourself #Shorts",
+      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Integrity%20Debt%3A%20How%20Micro-Betrayals%20Silently%20Erode%20Decisive%20Power",
+      "engagement_score": 552401,
+      "dub_type": "Style: Swiss / Editorial • 18 Scenes"
     }
   ],
   "latest_seo": {
-    "youtube_title": "The Dopamine Trap: Why Constant Excitement Ruins Your Drive #Shorts",
-    "youtube_url": "https://www.youtube.com/watch?v=Mj5ROfzpTAQ"
+    "youtube_title": "The Integrity Debt: Why You Secretly Distrust Yourself #Shorts",
+    "youtube_url": "https://www.youtube.com/watch?v=KOWZOrUEmaE"
   },
   "logs": [
+    "[21:48:08 WIB] SUKSES TAYANG [Yak Bayak]: The Integrity Debt: Why You Secretly Distrust Yourself #Shorts | Gaya: Swiss / Editorial (https://www.youtube.com/watch?v=KOWZOrUEmaE)",
+    "[21:48:05 WIB] BERHASIL! Bimo selesai merender video [Swiss / Editorial] 107.4s (18 adegan).",
+    "[21:46:26 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261216_214403.py' [Gaya: Swiss / Editorial] (420 baris) & mulai merender...",
+    "[21:44:03 WIB] Nana menyerahkan konsep 'The Integrity Debt: Why You Secretly Distrust Yourself #Shorts' (Gaya: Swiss / Editorial, 18 adegan) ke Bimo.",
+    "[21:43:12 WIB] Nana mengulang penyusunan konsep (2/3): [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve",
+    "[21:41:53 WIB] Nana mengulang penyusunan konsep (1/3): [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve",
+    "[21:41:52 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #2/2 90s (9:16) baru...",
     "[10:25:32 WIB] SUKSES TAYANG [Yak Bayak]: The Dopamine Trap: Why Constant Excitement Ruins Your Drive #Shorts | Gaya: Infographic / Dataviz (https://www.youtube.com/watch?v=Mj5ROfzpTAQ)",
     "[10:25:29 WIB] BERHASIL! Bimo selesai merender video [Infographic / Dataviz] 116.2s (18 adegan).",
     "[10:23:40 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261216_102141.py' [Gaya: Infographic / Dataviz] (282 baris) & mulai merender...",
@@ -77,24 +84,17 @@
     "[00:48:57 WIB] Nana menyerahkan konsep 'Why Thinking About Work Exhausts You Before You Start #Shorts' (Gaya: Kinetic Typography, 18 adegan) ke Bimo.",
     "[00:48:14 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru...",
     "[10:04:59 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Loves Tracking Habits (And Hates Doing Them) #Shorts | Gaya: UI/UX (https://www.youtube.com/watch?v=DLTGtKDNRQw)",
-    "[10:04:56 WIB] BERHASIL! Bimo selesai merender video [UI/UX] 109.7s (18 adegan).",
-    "[10:03:12 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261212_100025.py' [Gaya: UI/UX] (400 baris) & mulai merender...",
-    "[10:00:25 WIB] Nana menyerahkan konsep 'Why Your Brain Loves Tracking Habits (And Hates Doing Them) #Shorts' (Gaya: UI/UX, 18 adegan) ke Bimo.",
-    "[09:59:26 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #2/2 90s (9:16) baru...",
-    "[05:40:19 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Hates Simple Answers #Shorts | Gaya: Memphis / Geometric (https://www.youtube.com/watch?v=0xOdHKj3k0A)",
-    "[05:40:15 WIB] BERHASIL! Bimo selesai merender video [Memphis / Geometric] 105.7s (18 adegan).",
-    "[05:38:38 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261212_053543.py' [Gaya: Memphis / Geometric] (394 baris) & mulai merender...",
-    "[05:35:43 WIB] Nana menyerahkan konsep 'Why Your Brain Hates Simple Answers #Shorts' (Gaya: Memphis / Geometric, 18 adegan) ke Bimo."
+    "[10:04:56 WIB] BERHASIL! Bimo selesai merender video [UI/UX] 109.7s (18 adegan)."
   ],
   "made_for_kids": false,
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-16",
     "long_count": 0,
-    "shorts_count": 1
+    "shorts_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-16 10:25:33 WIB",
+  "last_updated": "2026-12-16 21:48:09 WIB",
   "channel_name": "Yak Bayak",
   "need_backup_link": false,
   "replied_comments_count": 0
