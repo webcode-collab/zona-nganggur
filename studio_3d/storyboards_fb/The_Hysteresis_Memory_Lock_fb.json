@@ -1,0 +1,74 @@
+{
+  "topic": "The Hysteresis Memory Lock",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Cyber Telemetry Blueprint",
+  "fb_caption": "Ever feel trapped in a project or strategy long after the data told you to pivot? You might be experiencing cognitive hysteresis—where past emotional and financial investments drag your current decision-making far behind present reality. When we value past energy over future utility, we waste massive internal power maintaining a nonfunctional state.\n\nBy purging historical valuation and recalibrating to present conditions, you can decouple sunk costs from future direction. Watch how clearing memory lag unlocks immediate, friction-free adaptability.\n\nWhich past investment are you holding onto that no longer serves your future goal? Tell us below!\n\n#MotionPulse #MentalModels #Psychology #CognitiveBias #DecisionMaking #SunkCost",
+  "segments": [
+    {
+      "text": "Your past investments lock your current choices even when external conditions change completely.",
+      "headline": "PAST EFFORT LOCKS CHOICE",
+      "highlight_word": "LOCKS",
+      "tag": "01 // TRAP",
+      "metric_label": "LAG: +4.82 SEC",
+      "custom_visual_brief": "Cyber blueprint grid showing an S-curve hysteresis loop. A glowing red telemetry dot lags behind an oscillating white input cursor on the horizontal axis, leaving a shaded hysteresis gap."
+    },
+    {
+      "text": "We cling to outdated strategies because original energy spent feels too valuable to forfeit.",
+      "headline": "VALUING SUNK ENERGY HIGH",
+      "highlight_word": "SUNK",
+      "tag": "02 // LAG",
+      "metric_label": "RETENTION: 92.4%",
+      "custom_visual_brief": "Concentric HUD vector circles with counter-rotational torque arrows pulling backward toward a historical origin point, resisting a forward vector arrow attempting to advance right."
+    },
+    {
+      "text": "This creates cognitive hysteresis where reality shifts but your mental model remains stationary.",
+      "headline": "REALITY MOVES MODEL STAYS",
+      "highlight_word": "STAYS",
+      "tag": "03 // IMPASSE",
+      "metric_label": "OFFSET: 68.3 DEG",
+      "custom_visual_brief": "Dual split-screen blueprint telemetry. Left panel displays a rapidly dropping real-time data curve; right panel shows a static, locked blue threshold box that fails to adjust down."
+    },
+    {
+      "text": "The system consumes massive internal power just maintaining a dead nonfunctional position.",
+      "headline": "WASTING POWER ON STASIS",
+      "highlight_word": "STASIS",
+      "tag": "04 // ANATOMY",
+      "metric_label": "DRAIN: 880 WATTS",
+      "custom_visual_brief": "Wireframe thermal mesh glowing intense orange around a locked mechanical valve vector. Dynamic heat radiation lines surge outward while the central fluid flow rate indicator remains stuck at zero."
+    },
+    {
+      "text": "To break hysteresis you must purge historical valuation and calibrate to present zero.",
+      "headline": "PURGE HISTORICAL COST METRICS",
+      "highlight_word": "PURGE",
+      "tag": "05 // RESET",
+      "metric_label": "ZERO: RE-CALIBRATING",
+      "custom_visual_brief": "A sharp laser-cyan scanning pulse wipes horizontally across the HUD canvas, erasing the shaded hysteresis area and resetting the complex loop back to a single reference datum line."
+    },
+    {
+      "text": "Evaluating current assets without memory bias aligns your dynamic response with reality.",
+      "headline": "ALIGN WITH PRESENT REALITY",
+      "highlight_word": "PRESENT",
+      "tag": "06 // SHIFT",
+      "metric_label": "RESPONSE: 1:1 RATIO",
+      "custom_visual_brief": "Linear blueprint axis graph where a green output cursor tracks the white input signal instantly along a 45-degree diagonal, displaying zero phase lag or hysteresis residual."
+    },
+    {
+      "text": "Decouple past sunk costs from future direction to navigate shifting landscapes effortlessly.",
+      "headline": "DECOUPLE PAST FROM FUTURE",
+      "highlight_word": "DECOUPLE",
+      "tag": "07 // FREEDOM",
+      "metric_label": "SYSTEM: OPTIMAL",
+      "custom_visual_brief": "The outer HUD cyber frame expands smoothly outward. Bright cyan velocity vectors shoot upward through a clean grid, accompanied by rapidly confirming telemetry checkmarks."
+    }
+  ],
+  "visual_system": {
+    "name": "Cyber Telemetry Blueprint",
+    "layout_mode": "hud_frame",
+    "bg_mode": "radial_radar",
+    "font_heading": "'Courier New', monospace",
+    "bg_dark": "#030B14",
+    "bg_mid": "#081C2E",
+    "accent": "#06B6D4",
+    "highlight": "#22C55E"
+  }
+}

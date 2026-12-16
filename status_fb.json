@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Fluidic Logic Va...' siap!"
+      "bubble": "Konsep unik 'The Hysteresis Memor...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Fluidic Logic Valve",
+      "title": "The Hysteresis Memory Lock",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 625503,
-      "dub_type": "EDITORIAL_SPLIT • 8 Custom Scenes"
+      "engagement_score": 806218,
+      "dub_type": "HUD_FRAME • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Fluidic Logic Valve",
-    "fb_url": "https://www.facebook.com/reel/1704797184326787"
+    "fb_title": "The Hysteresis Memory Lock",
+    "fb_url": "https://www.facebook.com/reel/2265000774432266"
   },
   "logs": [
+    "[12:06:33 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Hysteresis Memory Lock (https://www.facebook.com/reel/2265000774432266)",
+    "[12:06:29 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[12:06:26 WIB] Maya membuka sesi unggah Graph API (Video ID: 2265000774432266)...",
+    "[12:06:25 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 43.7s (7 scene).",
+    "[12:04:45 WIB] Tari merender 'The Hysteresis Memory Lock' (43.7s @ 30fps, mode=custom)...",
+    "[12:04:45 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[12:00:48 WIB] Raka menyerahkan storyboard 'The Hysteresis Memory Lock' (Cyber Telemetry Blueprint, 7 scene) ke Tari.",
+    "[12:00:06 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[05:33:17 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Fluidic Logic Valve (https://www.facebook.com/reel/1704797184326787)",
     "[05:33:14 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[05:33:11 WIB] Maya membuka sesi unggah Graph API (Video ID: 1704797184326787)...",
@@ -76,22 +84,14 @@
     "[18:11:57 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[15:43:08 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Dynamic Attenuation Circuit (https://www.facebook.com/reel/1693141182357307)",
     "[15:43:05 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[15:43:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1693141182357307)...",
-    "[15:42:59 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 47.0s (8 scene).",
-    "[15:40:42 WIB] Tari merender 'The Dynamic Attenuation Circuit' (47.0s @ 30fps, mode=custom)...",
-    "[15:40:42 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[15:34:29 WIB] Raka menyerahkan storyboard 'The Dynamic Attenuation Circuit' (Cyber Telemetry Blueprint, 8 scene) ke Tari.",
-    "[15:30:16 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[01:21:24 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Surge Tank Protocol (https://www.facebook.com/reel/1388611413295011)",
-    "[01:21:21 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[01:21:18 WIB] Maya membuka sesi unggah Graph API (Video ID: 1388611413295011)..."
+    "[15:43:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1693141182357307)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-16",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-16 05:33:17 WIB"
+  "last_updated": "2026-12-16 12:06:34 WIB"
 }
