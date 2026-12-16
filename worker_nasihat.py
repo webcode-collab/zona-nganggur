@@ -227,7 +227,6 @@ Balas HANYA JSON valid (tanpa ```json) dengan struktur persis ini:
         "halte_hujan", "warung_sepi", "kamar_tengah_malam", "meja_makan",
         "teras_malam", "perjalanan_pulang", "depan_cermin", "fajar_terbuka"
     ]
-    # Pastikan tidak ada 2 scene berturutan dengan latar yang sama
     for i in range(1, len(data["scenes"])):
         if data["scenes"][i].get("latar") == data["scenes"][i - 1].get("latar"):
             kandidat = [l for l in semua_latar if l != data["scenes"][i - 1].get("latar")]
@@ -283,11 +282,17 @@ def konversi_ke_suaraku_rvc(in_mp3, out_mp3):
     try:
         log(f"[RVC Voice Clone] Mengubah karakter vokal ke {RVC_MODEL_PATH}...")
         from rvc_python.infer import RVCInference
+        rvc_wav = "_rvc_raw.wav"
         rvc = RVCInference(device="cpu")
         rvc.load_model(RVC_MODEL_PATH)
         rvc.set_params(f0method="rmvpe", f0up_key=0, index_rate=0.75, protect=0.33)
-        rvc.infer_file(in_mp3, out_mp3)
-        if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 1000:
+        rvc.infer_file(in_mp3, rvc_wav)
+        if os.path.exists(rvc_wav) and os.path.getsize(rvc_wav) > 1000:
+            subprocess.run([
+                "ffmpeg", "-y", "-i", rvc_wav,
+                "-af", "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11",
+                "-c:a", "libmp3lame", "-b:a", "192k", out_mp3
+            ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
             log("[RVC Voice Clone] Berhasil mengkloning warna suaramu!")
             return True
     except Exception as e:
@@ -295,7 +300,6 @@ def konversi_ke_suaraku_rvc(in_mp3, out_mp3):
     return False
 
 async def rekam_studio_vokal(storyboard, out_mp3="voice.mp3"):
-    # Gunakan suara pria (ArdiNeural) sebagai basis utama agar selaras dengan karaktermu
     suara_utama = "id-ID-ArdiNeural"
     suara_cadangan = "id-ID-GadisNeural"
 
@@ -447,18 +451,15 @@ async def rekam_studio_vokal(storyboard, out_mp3="voice.mp3"):
 # ==============================================================================
 def buat_musik_piano_dan_string(durasi, out_wav="bgm.wav"):
     d = durasi + 1.5
-    # Lapis 1: Warm Sustained String Pad (tidak pernah mati antar ketukan)
     pad = (
         "0.14*sin(2*PI*t*(if(lt(mod(t,16),4),220.00,if(lt(mod(t,16),8),174.61,if(lt(mod(t,16),12),261.63,196.00))))) + "
         "0.11*sin(2*PI*t*(if(lt(mod(t,16),4),261.63,if(lt(mod(t,16),8),220.00,if(lt(mod(t,16),12),329.63,246.94))))) + "
         "0.09*sin(2*PI*t*(if(lt(mod(t,16),4),329.63,if(lt(mod(t,16),8),261.63,if(lt(mod(t,16),12),392.00,293.66)))))"
     )
-    # Lapis 2: Arpeggio Piano tiap 1 detik
     arp = (
         "0.18*sin(2*PI*t*(if(lt(mod(t,4),1),440.00,if(lt(mod(t,4),2),523.25,if(lt(mod(t,4),3),659.25,523.25)))))*"
         "exp(-1.35*mod(t,1))"
     )
-    # Lapis 3: Sub-Bass Hangat
     bass = (
         "0.16*sin(2*PI*t*(if(lt(mod(t,16),4),110.00,if(lt(mod(t,16),8),87.31,if(lt(mod(t,16),12),130.81,98.00)))))"
     )
@@ -655,7 +656,6 @@ function drawExpressiveHuman(ctx, cfg) {{
   ctx.translate(x, y);
   ctx.scale(scale * facing, scale);
 
-  // Bayangan pijak
   ctx.fillStyle = 'rgba(0,0,0,0.38)';
   ctx.beginPath();
   ctx.ellipse(0, 175, 92, 22, 0, 0, Math.PI * 2);
@@ -664,7 +664,6 @@ function drawExpressiveHuman(ctx, cfg) {{
   ctx.save();
   ctx.translate(0, breath * 4);
 
-  // Badan
   ctx.fillStyle = shirtColor;
   ctx.beginPath();
   ctx.moveTo(-66, 170);
@@ -677,19 +676,16 @@ function drawExpressiveHuman(ctx, cfg) {{
   ctx.lineWidth = 4;
   ctx.stroke();
 
-  // Leher
   ctx.fillStyle = '#cf9674';
   ctx.beginPath();
   ctx.roundRect(-13, -18 + shoulderY, 26, 34, 10);
   ctx.fill();
 
-  // Kepala
   ctx.save();
   ctx.translate(backView ? 0 : 5, -28 + shoulderY);
   ctx.rotate((backView ? headAngle * 0.35 : headAngle) + breath * 0.02);
 
   if (backView) {{
-    // Tampak belakang (over-the-shoulder menatap cakrawala / cermin)
     ctx.fillStyle = '#181a22';
     ctx.beginPath();
     ctx.ellipse(0, -28, isFemale ? 44 : 38, isFemale ? 54 : 44, 0, 0, Math.PI * 2);
@@ -720,7 +716,6 @@ function drawExpressiveHuman(ctx, cfg) {{
     ctx.closePath();
     ctx.fill();
 
-    // Alis, mata, mulut ekspresif
     ctx.save();
     ctx.translate(18, -36);
     ctx.rotate(browTilt);
@@ -752,7 +747,6 @@ function drawExpressiveHuman(ctx, cfg) {{
   }}
   ctx.restore();
 
-  // Tangan & gesture dinamis
   if (!backView) {{
     ctx.strokeStyle = shirtColor;
     ctx.lineWidth = 25;
@@ -800,29 +794,24 @@ function drawExpressiveHuman(ctx, cfg) {{
 // --- 8 ARSITEKTUR LATAR BERBEDA TOTAL (ZERO-TEMPLATE) ---
 function drawWorldArchitecture(ctx, latar, t, localP) {{
   if (latar === 'halte_hujan') {{
-    // Langit malam hujan + lampu jalan kuning + atap halte + genangan aspal
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#09111e'); bg.addColorStop(0.65, '#16253b'); bg.addColorStop(1, '#080c14');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
-    // Tiang lampu jalan & sorot cahaya kerucut
     ctx.fillStyle = '#1d2636'; ctx.fillRect(545, 320, 14, 620);
     const cone = ctx.createRadialGradient(535, 340, 10, 500, 620, 360);
     cone.addColorStop(0, 'rgba(255, 210, 120, 0.55)');
     cone.addColorStop(1, 'rgba(255, 210, 120, 0)');
     ctx.fillStyle = cone; ctx.fillRect(0, 280, W, 720);
 
-    // Atap halte
     ctx.fillStyle = '#1b2230';
     ctx.beginPath(); ctx.moveTo(40, 410); ctx.lineTo(480, 385); ctx.lineTo(480, 405); ctx.lineTo(40, 430); ctx.fill();
     ctx.fillRect(85, 420, 12, 520);
 
-    // Aspal basah & pantulan cahaya
     ctx.fillStyle = '#0c121c'; ctx.fillRect(0, 910, W, 370);
     ctx.fillStyle = 'rgba(255, 200, 110, 0.16)';
     ctx.beginPath(); ctx.ellipse(490, 960, 130, 18, 0, 0, Math.PI * 2); ctx.fill();
 
-    // Hujan deras
     ctx.strokeStyle = 'rgba(180, 215, 255, 0.34)'; ctx.lineWidth = 1.7;
     rainDrops.forEach(r => {{
       const ry = (r.y + t * r.spd) % H;
@@ -831,12 +820,10 @@ function drawWorldArchitecture(ctx, latar, t, localP) {{
     }});
 
   }} else if (latar === 'warung_sepi') {{
-    // Dinding warung/toko redup, rak barang di belakang, lampu gantung, meja kasir
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#141118'); bg.addColorStop(0.6, '#231d29'); bg.addColorStop(1, '#0f0c12');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
-    // Rak dagangan di dinding belakang
     ctx.fillStyle = '#1a1520'; ctx.fillRect(60, 380, 600, 440);
     for (let row = 0; row < 3; row++) {{
       const ry = 460 + row * 115;
@@ -846,7 +833,6 @@ function drawWorldArchitecture(ctx, latar, t, localP) {{
         ctx.fillRect(95 + b * 68, ry - 44, 42, 44);
       }}
     }}
-    // Lampu gantung redup
     ctx.strokeStyle = '#3a3542'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(360, 260); ctx.lineTo(360, 355); ctx.stroke();
     const bulb = ctx.createRadialGradient(360, 370, 5, 360, 480, 340);
@@ -854,26 +840,21 @@ function drawWorldArchitecture(ctx, latar, t, localP) {{
     ctx.fillStyle = bulb; ctx.fillRect(0, 260, W, 650);
 
   }} else if (latar === 'kamar_tengah_malam') {{
-    // Kamar gelap, jam dinding 01:45, celah cahaya pintu biru, ranjang
     ctx.fillStyle = '#070a12'; ctx.fillRect(0, 0, W, H);
 
-    // Celah pintu cahaya biru redup di sisi kanan
     const doorGlow = ctx.createLinearGradient(540, 340, 320, 780);
     doorGlow.addColorStop(0, 'rgba(110, 165, 245, 0.26)'); doorGlow.addColorStop(1, 'rgba(110, 165, 245, 0)');
     ctx.fillStyle = doorGlow; ctx.fillRect(220, 340, 440, 600);
     ctx.fillStyle = 'rgba(155, 200, 255, 0.35)'; ctx.fillRect(610, 340, 16, 560);
 
-    // Jam dinding tengah malam
     ctx.strokeStyle = 'rgba(180, 200, 230, 0.35)'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.arc(175, 430, 44, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(175, 430); ctx.lineTo(175, 402); ctx.moveTo(175, 430); ctx.lineTo(198, 438); ctx.stroke();
 
-    // Ranjang & bantal
     ctx.fillStyle = '#131b2b'; ctx.beginPath(); ctx.roundRect(40, 820, 640, 280, 26); ctx.fill();
     ctx.fillStyle = '#1e2a40'; ctx.beginPath(); ctx.roundRect(70, 795, 170, 50, 18); ctx.fill();
 
   }} else if (latar === 'meja_makan') {{
-    // Ruang makan rumah tangga, lampu gantung hangat, piring & teko di meja
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#1c1518'); bg.addColorStop(0.6, '#2e2226'); bg.addColorStop(1, '#140f12');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
@@ -882,28 +863,23 @@ function drawWorldArchitecture(ctx, latar, t, localP) {{
     lamp.addColorStop(0, 'rgba(255, 195, 125, 0.45)'); lamp.addColorStop(1, 'rgba(255, 195, 125, 0)');
     ctx.fillStyle = lamp; ctx.fillRect(0, 300, W, 700);
 
-    // Kap lampu gantung
     ctx.fillStyle = '#3d2c2e';
     ctx.beginPath(); ctx.moveTo(310, 390); ctx.lineTo(410, 390); ctx.lineTo(380, 355); ctx.lineTo(340, 355); ctx.fill();
 
   }} else if (latar === 'teras_malam') {{
-    // Langit malam berbintang + siluet atap rumah + pagar teras
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#0b1021'); bg.addColorStop(0.6, '#1a2440'); bg.addColorStop(1, '#0d111c');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
-    // Bulan sabit & bintang
     ctx.fillStyle = 'rgba(255, 242, 200, 0.85)';
     ctx.beginPath(); ctx.arc(530, 410, 26, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#11182e';
     ctx.beginPath(); ctx.arc(540, 404, 22, 0, Math.PI * 2); ctx.fill();
 
-    // Pagar teras
     ctx.fillStyle = '#151b29'; ctx.fillRect(0, 770, W, 16);
     for (let px = 40; px < W; px += 55) ctx.fillRect(px, 770, 10, 180);
 
   }} else if (latar === 'perjalanan_pulang') {{
-    // Bokeh lampu kota bergerak malam hari (suasana pulang kerja / di jalan)
     ctx.fillStyle = '#0b0d14'; ctx.fillRect(0, 0, W, H);
     bokehLights.forEach(b => {{
       const bx = (b.x - t * b.spd + W * 4) % W;
@@ -913,18 +889,14 @@ function drawWorldArchitecture(ctx, latar, t, localP) {{
     ctx.fillStyle = '#121622'; ctx.fillRect(0, 880, W, 400);
 
   }} else if (latar === 'depan_cermin') {{
-    // Dinding kamar mandi & cermin besar di tengah (monolog dengan diri sendiri)
     ctx.fillStyle = '#121822'; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#1c2636'; ctx.fillRect(140, 360, 440, 470);
     ctx.strokeStyle = '#3b4c66'; ctx.lineWidth = 10; ctx.strokeRect(140, 360, 440, 470);
-    // Kilau kaca cermin
     ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 18;
     ctx.beginPath(); ctx.moveTo(210, 410); ctx.lineTo(310, 780); ctx.stroke();
-    // Wastafel
     ctx.fillStyle = '#253042'; ctx.fillRect(80, 860, 560, 45);
 
   }} else {{
-    // fajar_terbuka: Langit luas gradasi ungu-oranye-emas, matahari terbit, burung jauh
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#2a213d');
     bg.addColorStop(0.45, '#6b4252');
@@ -939,7 +911,6 @@ function drawWorldArchitecture(ctx, latar, t, localP) {{
     sunGlow.addColorStop(1, 'rgba(255, 185, 110, 0)');
     ctx.fillStyle = sunGlow; ctx.fillRect(0, 250, W, 750);
 
-    // Siluet bukit / cakrawala terbuka
     ctx.fillStyle = '#1b141f';
     ctx.beginPath();
     ctx.moveTo(0, 840);
@@ -947,7 +918,6 @@ function drawWorldArchitecture(ctx, latar, t, localP) {{
     ctx.quadraticCurveTo(600, 855, W, 800);
     ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
 
-    // Partikel cahaya emas naik
     dustMotes.forEach(m => {{
       const mx = (m.x + Math.sin(t + m.phase) * 28 + W) % W;
       const my = 380 + ((m.y - t * 22 + 520) % 520);
@@ -1002,7 +972,6 @@ function drawSingleScene(ctx, scene, t) {{
       shirtColor: '#7d4959'
     }});
   }} else {{
-    // Variasikan posisi kiri / tengah / kanan berdasarkan index scene agar dinamis
     const posX = (scene.index % 3 === 1) ? 290 : ((scene.index % 3 === 2) ? 410 : 350);
     const facingDir = (scene.index % 3 === 2) ? -1 : 1;
 
@@ -1013,7 +982,6 @@ function drawSingleScene(ctx, scene, t) {{
     }});
   }}
 
-  // Properti meja depan khusus latar warung_sepi & meja_makan
   if (scene.latar === 'warung_sepi' || scene.latar === 'meja_makan') {{
     ctx.fillStyle = '#261b17'; ctx.fillRect(40, 855, 640, 28);
     ctx.fillStyle = '#17100d'; ctx.fillRect(75, 883, 570, 210);
@@ -1158,7 +1126,6 @@ async def render_video_kilat(storyboard, durasi, scene_timings, out_mp4="output_
     total_frames = int(math.ceil(durasi * FPS))
     html_path = "file://" + os.path.abspath("scene_dinamis.html")
 
-    # Musik tetap hangat di 30-35% saat narator bicara, lalu naik ke 65% saat jeda
     audio_mix = (
         "[1:a]volume=1.22,asplit=2[voice][sc];"
         "[2:a][sc]sidechaincompress=threshold=0.05:ratio=2.4:attack=160:release=700[bgm_ducked];"
