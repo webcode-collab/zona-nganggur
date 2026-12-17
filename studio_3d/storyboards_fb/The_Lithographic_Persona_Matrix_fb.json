@@ -1,0 +1,90 @@
+{
+  "topic": "The Lithographic Persona Matrix",
+  "angle": "Habit Architecture & Identity Transformation",
+  "art_direction": "Minimalist Monochrome Pop",
+  "fb_caption": "Your daily actions do not just pass the time; they carve the exact impression of who you become. Every micro-decision acts as a printing plate, pressing your identity into a permanent pattern.\n\nAre you designing the master stamp, or letting random habits dictate your shape? Drop your thoughts below.\n\n#MotionPulse #MentalModels #Psychology #HabitArchitecture #IdentityDesign #PersonalGrowth",
+  "segments": [
+    {
+      "text": "Old routines press deep grooves into the canvas of your daily life.",
+      "headline": "THE WORN GROOVE",
+      "highlight_word": "GROOVE",
+      "tag": "01 // IMPRINT",
+      "metric_label": "DEPTH: 88%",
+      "custom_visual_brief": "A heavy black rectangular block repeatedly stamps down onto a pale grey canvas, leaving a dark, indented impression that deepens with each stroke."
+    },
+    {
+      "text": "Familiar patterns trap your potential inside a repeating loop of comfort.",
+      "headline": "LOCKED IN PLACE",
+      "highlight_word": "LOCKED",
+      "tag": "02 // TRAP",
+      "metric_label": "FLEX: 12%",
+      "custom_visual_brief": "White vector tracks form concentric rectangular paths where a sharp black cursor bounces endlessly in a restricted, rigid trajectory."
+    },
+    {
+      "text": "Identity shifts occur the moment you refuse to follow the stamp.",
+      "headline": "BREAK THE PLATE",
+      "highlight_word": "BREAK",
+      "tag": "03 // FRACTURE",
+      "metric_label": "STRESS: 99%",
+      "custom_visual_brief": "The central black stamping block halts mid-air, and a bright white radial fracture line shatters the plate into floating geometric shards."
+    },
+    {
+      "text": "Blank negative space opens up when you abandon your old constraints.",
+      "headline": "BLANK SLATE READY",
+      "highlight_word": "READY",
+      "tag": "04 // VOID",
+      "metric_label": "CLEAR: 100%",
+      "custom_visual_brief": "All fractured shards dissolve into pure white space, leaving only a single, precise black dot floating dead center in the upper third."
+    },
+    {
+      "text": "Intentional architectural choices construct the blueprint for a new self.",
+      "headline": "DRAW NEW LINES",
+      "highlight_word": "LINES",
+      "tag": "05 // BLUEPRINT",
+      "metric_label": "GRID: ACTIVE",
+      "custom_visual_brief": "Thin, crisp black vector lines animate outward from the center dot, constructing a balanced isometric framework across the 9:16 canvas."
+    },
+    {
+      "text": "Micro actions act as precise chisels shaping your true inner architecture.",
+      "headline": "CHISEL THE CORE",
+      "highlight_word": "CHISEL",
+      "tag": "06 // SCULPT",
+      "metric_label": "MASS: SHIFTING",
+      "custom_visual_brief": "A slender black vertical blade slices clean, geometric negative spaces out of a central expanding solid rectangle."
+    },
+    {
+      "text": "Consistency hardens liquid intent into unyielding structural metal components.",
+      "headline": "SOLIDIFY THE FRAME",
+      "highlight_word": "FRAME",
+      "tag": "07 // HARDENING",
+      "metric_label": "DENSITY: MAX",
+      "custom_visual_brief": "The carved shapes snap together magnetically, locking into a seamless, high-contrast monochrome structural skeleton that pulses once."
+    },
+    {
+      "text": "Your new reflection stands completely aligned with your highest chosen standards.",
+      "headline": "PERFECT ALIGNMENT ACHIEVED",
+      "highlight_word": "ALIGNMENT",
+      "tag": "08 // SYNC",
+      "metric_label": "MATCH: 100%",
+      "custom_visual_brief": "Two distinct black geometric profiles slide smoothly from opposite edges of the frame, merging perfectly to form a unified, striking monolith."
+    },
+    {
+      "text": "Step into the architectural weight of your newly reconstructed identity now.",
+      "headline": "OWN YOUR SHAPE",
+      "highlight_word": "SHAPE",
+      "tag": "09 // EVOLVE",
+      "metric_label": "STATUS: LIVE",
+      "custom_visual_brief": "The central monolith expands rapidly to fill the screen background, with bold typography sweeping across in crisp minimalist pop motion."
+    }
+  ],
+  "visual_system": {
+    "name": "Minimalist Monochrome Pop",
+    "layout_mode": "full_bleed_minimal",
+    "bg_mode": "clean_void",
+    "font_heading": "Inter, Helvetica, Arial, sans-serif",
+    "bg_dark": "#050505",
+    "bg_mid": "#141414",
+    "accent": "#E2E8F0",
+    "highlight": "#38BDF8"
+  }
+}

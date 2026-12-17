@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Feedback Flywhee...' siap!"
+      "bubble": "Konsep unik 'The Lithographic Per...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Feedback Flywheel Paradox",
+      "title": "The Lithographic Persona Matrix",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 497497,
-      "dub_type": "FLOATING_STAGE • 7 Custom Scenes"
+      "engagement_score": 748721,
+      "dub_type": "FULL_BLEED_MINIMAL • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Feedback Flywheel Paradox",
-    "fb_url": "https://www.facebook.com/reel/4488055661457904"
+    "fb_title": "The Lithographic Persona Matrix",
+    "fb_url": "https://www.facebook.com/reel/1153439817473623"
   },
   "logs": [
+    "[03:50:54 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Lithographic Persona Matrix (https://www.facebook.com/reel/1153439817473623)",
+    "[03:50:51 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[03:50:48 WIB] Maya membuka sesi unggah Graph API (Video ID: 1153439817473623)...",
+    "[03:50:47 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 44.3s (9 scene).",
+    "[03:48:51 WIB] Tari merender 'The Lithographic Persona Matrix' (44.3s @ 30fps, mode=custom)...",
+    "[03:48:51 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[03:46:50 WIB] Raka menyerahkan storyboard 'The Lithographic Persona Matrix' (Minimalist Monochrome Pop, 9 scene) ke Tari.",
+    "[03:41:08 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[02:01:30 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Feedback Flywheel Paradox (https://www.facebook.com/reel/4488055661457904)",
     "[02:01:26 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[02:01:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 4488055661457904)...",
@@ -76,22 +84,14 @@
     "[16:02:19 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[11:32:50 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Hydrostatic Lock Paradox (https://www.facebook.com/reel/1928415408332956)",
     "[11:32:46 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[11:32:43 WIB] Maya membuka sesi unggah Graph API (Video ID: 1928415408332956)...",
-    "[11:32:41 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 47.5s (8 scene).",
-    "[11:30:39 WIB] Tari merender 'The Hydrostatic Lock Paradox' (47.5s @ 30fps, mode=custom)...",
-    "[11:30:39 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[11:28:22 WIB] Raka menyerahkan storyboard 'The Hydrostatic Lock Paradox' (Neon Kinetic Stage, 8 scene) ke Tari.",
-    "[11:25:25 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[06:14:54 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Capstan Leverage Ratio (https://www.facebook.com/reel/1481155153991256)",
-    "[06:14:49 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[06:14:47 WIB] Maya membuka sesi unggah Graph API (Video ID: 1481155153991256)..."
+    "[11:32:43 WIB] Maya membuka sesi unggah Graph API (Video ID: 1928415408332956)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-18",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-18 02:01:31 WIB"
+  "last_updated": "2026-12-18 03:50:54 WIB"
 }
