@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Over-Center Togg...' siap!"
+      "bubble": "Konsep unik 'The Feedback Flywhee...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Over-Center Toggle Blueprint",
+      "title": "The Feedback Flywheel Paradox",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 425110,
-      "dub_type": "CARD_STACK • 8 Custom Scenes"
+      "engagement_score": 497497,
+      "dub_type": "FLOATING_STAGE • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Over-Center Toggle Blueprint",
-    "fb_url": "https://www.facebook.com/reel/1399766962084614"
+    "fb_title": "The Feedback Flywheel Paradox",
+    "fb_url": "https://www.facebook.com/reel/4488055661457904"
   },
   "logs": [
+    "[02:01:30 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Feedback Flywheel Paradox (https://www.facebook.com/reel/4488055661457904)",
+    "[02:01:26 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[02:01:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 4488055661457904)...",
+    "[02:01:21 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 43.2s (7 scene).",
+    "[01:59:30 WIB] Tari merender 'The Feedback Flywheel Paradox' (43.2s @ 30fps, mode=custom)...",
+    "[01:59:30 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[01:51:39 WIB] Raka menyerahkan storyboard 'The Feedback Flywheel Paradox' (Neon Kinetic Stage, 7 scene) ke Tari.",
+    "[01:50:26 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[00:20:17 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Over-Center Toggle Blueprint (https://www.facebook.com/reel/1399766962084614)",
     "[00:20:14 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[00:20:10 WIB] Maya membuka sesi unggah Graph API (Video ID: 1399766962084614)...",
@@ -76,22 +84,14 @@
     "[11:25:25 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[06:14:54 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Capstan Leverage Ratio (https://www.facebook.com/reel/1481155153991256)",
     "[06:14:49 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[06:14:47 WIB] Maya membuka sesi unggah Graph API (Video ID: 1481155153991256)...",
-    "[06:14:45 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 42.2s (7 scene).",
-    "[06:12:35 WIB] Tari merender 'The Capstan Leverage Ratio' (42.2s @ 30fps, mode=custom)...",
-    "[06:12:35 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[06:11:01 WIB] Raka menyerahkan storyboard 'The Capstan Leverage Ratio' (Warm Studio Explainer, 7 scene) ke Tari.",
-    "[06:10:24 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[05:14:46 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Strain Gauge Transducer (https://www.facebook.com/reel/1229713732715103)",
-    "[05:14:43 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[05:14:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1229713732715103)..."
+    "[06:14:47 WIB] Maya membuka sesi unggah Graph API (Video ID: 1481155153991256)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-18",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-18 00:20:18 WIB"
+  "last_updated": "2026-12-18 02:01:31 WIB"
 }
