@@ -1,0 +1,86 @@
+{
+  "episode_number": 18,
+  "topic": "Trik Kuadrat Angka Dekat 50",
+  "challenge_question": "56² = ?",
+  "challenge_answer": "3136",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau hitung kuadrat angka lima puluhan cuma dalam waktu tiga detik tanpa kalkulator? Sini Raka kasih tau trik rahasianya!\n\nCukup tambahkan selisih angka dari lima puluh ke angka dua puluh lima, lalu kuadratkan selisihnya. Gampang banget kan? Coba kerjakan soal tantangan ini: 56² = berapa? Tulis jawabanmu di kolom komentar ya! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #EdukasiMatematika #MatematikaMudah #TrikHitung #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG KUADRAT SUSAH?",
+      "visual_main": "53² = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal lima puluh tiga kuadrat, masih ngitung pakai perkalian bersusun yang bikin pusing?",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "CARA CEPAT ⚡",
+      "headline": "SOAL UTAMA",
+      "visual_main": "53² = ?",
+      "visual_sub": "Patokan Utama: Angka 25",
+      "voice_text": "Oke, perhatiin ya! Kunci trik ini ada di angka patokan dua puluh lima.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 🧩",
+      "headline": "BAGIAN DEPAN",
+      "visual_main": "+3 ➔ 25 + 3 = 28",
+      "visual_sub": "Angka Depan = 28",
+      "voice_text": "Langkah pertama, lima puluh tiga itu kelebihan tiga dari lima puluh. Tinggal tambahin tiga ke dua puluh lima, hasilnya dua puluh delapan.",
+      "rate": "+3%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🎯",
+      "headline": "BAGIAN BELAKANG",
+      "visual_main": "3² = 09 ➔ 2809",
+      "visual_sub": "Hasil Akhir: 2809",
+      "voice_text": "Langkah kedua, kuadratkan kelebihannya. Tiga kuadrat adalah sembilan, tulis nol sembilan. Gabungin deh, hasilnya dua ribu delapan ratus sembilan! Gampang banget, kan?",
+      "rate": "+4%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN ✍️",
+      "headline": "TES KEMAMPUANMU!",
+      "visual_main": "56² = ?",
+      "visual_sub": "Tulis Jawabanmu di Komentar!",
+      "voice_text": "Sekarang giliran kamu! Coba tes sendiri deh, berapa hasil dari lima puluh enam kuadrat?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 🔥",
+      "headline": "FOLLOW UNTUK TRIK LAINNYA",
+      "visual_main": "56² = 3136",
+      "visual_sub": "Like & Share Video Ini!",
+      "voice_text": "Tulis jawabanmu di kolom komentar dan jangan lupa follow akun ini ya!",
+      "rate": "+3%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}
