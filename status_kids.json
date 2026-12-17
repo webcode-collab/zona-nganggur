@@ -5,14 +5,14 @@
       "role": "Yak Bayak Creative Lead",
       "division": "Riset Topik Unik & Tema Gaya Visual",
       "status": "Standby",
-      "bubble": "Konsep 'The Mirage Horizon Bias:...' [Memphis / Geometric] siap!"
+      "bubble": "Konsep 'The Phantom Threshold Il...' [Minimalist] siap!"
     },
     "bimo": {
       "name": "Bimo",
       "role": "Autonomous Creative Coder",
       "division": "Coding Gaya Animasi Episode & Render",
       "status": "Standby",
-      "bubble": "Video [Memphis / Geometric] siap upload!"
+      "bubble": "Video [Minimalist] siap upload!"
     },
     "dina": {
       "name": "Dina",
@@ -39,17 +39,22 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Mirage Horizon Bias: Why Easy Goals Trigger Self-Sabotage #Shorts",
-      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Mirage%20Horizon%20Bias%3A%20Why%20Your%20Brain%20Sabotages%20Goals%20The%20Moment%20They%20Become%20Easy",
-      "engagement_score": 439156,
-      "dub_type": "Style: Memphis / Geometric • 18 Scenes"
+      "title": "The Mid-Journey Brain Trap You Never Notice #Shorts",
+      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Phantom%20Threshold%20Illusion%3A%20Why%20Your%20Brain%20Sabotages%20Mid-Journey%20Momentum",
+      "engagement_score": 214328,
+      "dub_type": "Style: Minimalist • 18 Scenes"
     }
   ],
   "latest_seo": {
-    "youtube_title": "The Mirage Horizon Bias: Why Easy Goals Trigger Self-Sabotage #Shorts",
-    "youtube_url": "https://www.youtube.com/watch?v=YwoQaQEuldM"
+    "youtube_title": "The Mid-Journey Brain Trap You Never Notice #Shorts",
+    "youtube_url": "https://www.youtube.com/watch?v=oqDxAmet6xA"
   },
   "logs": [
+    "[09:40:33 WIB] SUKSES TAYANG [Yak Bayak]: The Mid-Journey Brain Trap You Never Notice #Shorts | Gaya: Minimalist (https://www.youtube.com/watch?v=oqDxAmet6xA)",
+    "[09:40:31 WIB] BERHASIL! Bimo selesai merender video [Minimalist] 91.9s (18 adegan).",
+    "[09:39:16 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261217_093829.py' [Gaya: Minimalist] (278 baris) & mulai merender...",
+    "[09:38:29 WIB] Nana menyerahkan konsep 'The Mid-Journey Brain Trap You Never Notice #Shorts' (Gaya: Minimalist, 18 adegan) ke Bimo.",
+    "[09:38:24 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #2/2 90s (9:16) baru...",
     "[05:30:21 WIB] SUKSES TAYANG [Yak Bayak]: The Mirage Horizon Bias: Why Easy Goals Trigger Self-Sabotage #Shorts | Gaya: Memphis / Geometric (https://www.youtube.com/watch?v=YwoQaQEuldM)",
     "[05:30:17 WIB] BERHASIL! Bimo selesai merender video [Memphis / Geometric] 108.6s (18 adegan).",
     "[05:28:57 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261217_052435.py' [Gaya: Memphis / Geometric] (534 baris) & mulai merender...",
@@ -79,22 +84,17 @@
     "[05:55:29 WIB] BERHASIL! Bimo selesai merender video [Corporate] 110.8s (18 adegan).",
     "[05:53:52 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261214_055230.py' [Gaya: Corporate] (482 baris) & mulai merender...",
     "[05:52:30 WIB] Nana menyerahkan konsep 'The Zero-Buffer Trap: Why 100% Efficiency Ruins You #Shorts' (Gaya: Corporate, 18 adegan) ke Bimo.",
-    "[05:51:50 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru...",
-    "[14:18:56 WIB] SUKSES TAYANG [Yak Bayak]: Why You're Exhausted Before Doing Anything #Shorts | Gaya: Typography Kinetic Collage (https://www.youtube.com/watch?v=j16MRhwipXI)",
-    "[14:18:53 WIB] BERHASIL! Bimo selesai merender video [Typography Kinetic Collage] 120.4s (18 adegan).",
-    "[14:17:35 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261213_141511.py' [Gaya: Typography Kinetic Collage] (500 baris) & mulai merender...",
-    "[14:15:11 WIB] Nana menyerahkan konsep 'Why You're Exhausted Before Doing Anything #Shorts' (Gaya: Typography Kinetic Collage, 18 adegan) ke Bimo.",
-    "[14:13:56 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru..."
+    "[05:51:50 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru..."
   ],
   "made_for_kids": false,
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-17",
     "long_count": 0,
-    "shorts_count": 1
+    "shorts_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-17 05:30:22 WIB",
+  "last_updated": "2026-12-17 09:40:34 WIB",
   "channel_name": "Yak Bayak",
   "need_backup_link": false,
   "replied_comments_count": 0
