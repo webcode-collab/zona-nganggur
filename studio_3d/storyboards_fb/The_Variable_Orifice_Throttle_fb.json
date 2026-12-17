@@ -1,0 +1,74 @@
+{
+  "topic": "The Variable Orifice Throttle",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Minimalist Monochrome Pop",
+  "fb_caption": "Under high pressure, human cognition doesn't just speed up—it constricts. Like a mechanical variable throttle, high stress forces your mental aperture shut, blocking crucial peripheral data and locking you into tunnel vision.\n\nTo break out of the chokehold, master the art of deliberate deceleration before making critical calls. Expanding your decision aperture is the ultimate defense against high-stakes errors.\n\nWhen was the last time stress narrowed your options down to a single flawed choice? Let us know in the comments below.\n\n#MotionPulse #MentalModels #Psychology #DecisionMaking #CognitiveBias #Leadership",
+  "segments": [
+    {
+      "text": "When complex pressure spikes, your cognitive bandwidth contracts to protect core processing.",
+      "headline": "HIGH STRESS NARROWS FOCUS",
+      "highlight_word": "FOCUS",
+      "tag": "01 // PRESSURE",
+      "metric_label": "INPUT LOAD: 100%",
+      "custom_visual_brief": "Monochrome canvas. A central geometric camera iris drawn in crisp white 2px stroke against pitch black background. White data particles stream downward smoothly across a wide, fully open circular orifice."
+    },
+    {
+      "text": "Instead of gathering more data, your mind restricts incoming decision channels.",
+      "headline": "OPTIONS SLOWLY DISAPPEAR HERE",
+      "highlight_word": "DISAPPEAR",
+      "tag": "02 // CONSTRICTION",
+      "metric_label": "APERTURE: 45%",
+      "custom_visual_brief": "Interlocking geometric mechanical blades rotate inward, shrinking the center diameter from 100% to 45%. Vector streams hitting the outer perimeter deflect away as angled sharp vectors."
+    },
+    {
+      "text": "An aperture mechanism tightens, forcing complex choices through a narrow opening.",
+      "headline": "TUNNEL VISION TAKES OVER",
+      "highlight_word": "TUNNEL",
+      "tag": "03 // CHOKEPOINT",
+      "metric_label": "FLOW RATE: 12%",
+      "custom_visual_brief": "Extreme close-up on the constricted central orifice. A thick white ring pulses continuously while dense white particles crowd into a micro-pinhole chokepoint, producing turbulence vectors."
+    },
+    {
+      "text": "Reduced perspective creates an illusion of clarity while discarding superior alternatives.",
+      "headline": "FALSE SIMPLICITY EMERGES NOW",
+      "highlight_word": "SIMPLICITY",
+      "tag": "04 // ILLUSION",
+      "metric_label": "VIABILITY: LOW",
+      "custom_visual_brief": "A single straight white line passes through the pinpoint opening, while multiple rich geometric shapes (cubes, triangles, hex grids) are sheared off at the aperture border and fade out."
+    },
+    {
+      "text": "Key variables bounce off the outer rim, completely unexamined by leadership.",
+      "headline": "CRITICAL DATA IS BLOCKED",
+      "highlight_word": "BLOCKED",
+      "tag": "05 // COLLAPSE",
+      "metric_label": "ERROR RISK: 88%",
+      "custom_visual_brief": "HUD visual displaying a stark white circular barrier. Incoming diagnostic line vectors strike the ring wall and rebound violently outward as dashed collision trajectories."
+    },
+    {
+      "text": "Deliberately slowing down mechanical execution forces the aperture to widen again.",
+      "headline": "FORCE THE ORIFICE OPEN",
+      "highlight_word": "ORIFICE",
+      "tag": "06 // EXPANSION",
+      "metric_label": "VALVE RELEASE: ACTIVE",
+      "custom_visual_brief": "Smooth spring-loaded animation. The inner mechanical iris blades reverse direction, expanding dramatically outwards back into a wide 9.16 geometric circle."
+    },
+    {
+      "text": "Maintain full peripheral clarity to catch hidden solutions before choices narrow.",
+      "headline": "WIDE FOCUS DRIVES SUCCESS",
+      "highlight_word": "FOCUS",
+      "tag": "07 // MASTERY",
+      "metric_label": "APERTURE: 100%",
+      "custom_visual_brief": "Full bleed monochrome display. Wide open aperture with parallel multi-channel data streams flowing cleanly through the system, surrounded by calm concentric pulse rings."
+    }
+  ],
+  "visual_system": {
+    "name": "Minimalist Monochrome Pop",
+    "layout_mode": "full_bleed_minimal",
+    "bg_mode": "clean_void",
+    "font_heading": "Inter, Helvetica, Arial, sans-serif",
+    "bg_dark": "#050505",
+    "bg_mid": "#141414",
+    "accent": "#E2E8F0",
+    "highlight": "#38BDF8"
+  }
+}
