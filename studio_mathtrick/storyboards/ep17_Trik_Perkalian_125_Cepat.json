@@ -1,0 +1,86 @@
+{
+  "episode_number": 17,
+  "topic": "Trik Perkalian 125 Cepat",
+  "challenge_question": "48 × 125 = ?",
+  "challenge_answer": "6000",
+  "art_direction": "Navy Blueprint Chalkboard",
+  "diagram_type": "grid_blocks",
+  "fb_caption": "Ketemu soal perkalian 125 jangan buru-buru bikin cakar ayam susun ke bawah ya! Cukup ingat kuncinya: bagi 8 lalu kasih 3 nol di belakang. Praktis banget kan?\n\nCoba buktikan pemahamanmu dengan jawab soal ini:\n48 × 125 = ?\nTulis tebakanmu di kolom komentar! Mau trik matematika seru lainnya? Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikCepat #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG SUSUN KE BAWAH?!",
+      "visual_main": "72 × 125 = ?",
+      "visual_sub": "Trik Kilat 3 Detik Tanpa Kalkulator!",
+      "voice_text": "Masih ngitung perkalian seratus dua puluh lima pakai cara susun ke bawah yang panjang itu? Duh, kelamaan! Sini aku kasih tahu trik kilat tiga detik tanpa kalkulator!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 💡",
+      "headline": "KUNCINYA: DIBAGI 8!",
+      "visual_main": "72 × 125",
+      "visual_sub": "125 = 1000 ÷ 8",
+      "voice_text": "Oke, perhatiin ya! Misalnya ada soal tujuh puluh dua dikali seratus dua puluh lima. Jangan pusing dulu, kuncinya cuma dibagi delapan!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✏️",
+      "headline": "BAGI ANGKA DENGAN 8",
+      "visual_main": "72 ÷ 8 = 9",
+      "visual_sub": "Hitung pembagian dasar dulu",
+      "voice_text": "Langkah pertama, ambil angka depannya yaitu tujuh puluh dua, lalu tinggal kamu bagi dengan delapan. Tujuh puluh dua dibagi delapan hasilnya sembilan, kan?",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL ✨",
+      "headline": "TEMPEL TIGA ANGKA NOL",
+      "visual_main": "9 → 9.000",
+      "visual_sub": "72 × 125 = 9.000",
+      "voice_text": "Langkah kedua, tinggal kamu tambahkan tiga angka nol di belakangnya! Sembilan ditambah tiga nol jadinya sembilan ribu. Yap, hasilnya sembilan ribu! Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN BUAT KAMU 🔥",
+      "headline": "COBA TEBAK DALAM 3 DETIK!",
+      "visual_main": "48 × 125 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar!",
+      "voice_text": "Sekarang giliran kamu tes sendiri! Kalau empat puluh delapan dikali seratus dua puluh lima, hasilnya berapa hayo? Coba tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW SEKARANG 🚀",
+      "headline": "JAGO MATEMATIKA TANPA RIBET",
+      "visual_main": "Like & Bagikan!",
+      "visual_sub": "Follow @MathTrick untuk tips harian",
+      "voice_text": "Mau trik hitung cepat lainnya biar matematika makin asyik dan simpel? Makanya, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    }
+  ],
+  "visual_system": {
+    "name": "Navy Blueprint Chalkboard",
+    "bg_mode": "math_grid",
+    "bg_dark": "#0D192B",
+    "bg_card": "#13233A",
+    "accent": "#38BDF8",
+    "highlight": "#FFB800",
+    "success": "#22C55E"
+  }
+}
