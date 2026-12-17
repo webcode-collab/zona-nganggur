@@ -4,7 +4,8 @@
     "2026-12-14_shift2_1830",
     "2026-12-15_shift1_1200",
     "2026-12-17_shift3_2130",
-    "2026-12-17_shift2_1830"
+    "2026-12-17_shift2_1830",
+    "2026-12-18_shift3_2130"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -13,7 +14,8 @@
     "Sisa Senyum di Warung Sepi",
     "Langkah Sunyi Menuju Terang",
     "Lentera Kecil di Dada",
-    "Jahit Sisa Sabar yang Terkoyak"
+    "Jahit Sisa Sabar yang Terkoyak",
+    "Napas di Ujung Lelah"
   ],
   "logs": [
     {
@@ -78,15 +80,27 @@
       "durasi_detik": 80.8,
       "jumlah_scene": 10,
       "video_id": "2142476433083862"
+    },
+    {
+      "waktu_wib": "2026-12-18 00:19:46 WIB",
+      "slot": "2026-12-18_shift3_2130",
+      "tema": "beban_hidup",
+      "judul": "Napas di Ujung Lelah",
+      "pakaian": "Kaos Pendek Kasual",
+      "durasi_detik": 83.1,
+      "jumlah_scene": 9,
+      "video_id": "1166473452410915"
     }
   ],
   "recent_worlds": [
     "depan_cermin",
     "kamar_tengah_malam",
-    "meja_makan"
+    "meja_makan",
+    "teras_malam"
   ],
   "recent_outfits": [
     "kemeja_pendek_harian",
-    "kemeja_panjang_rapi"
+    "kemeja_panjang_rapi",
+    "kaos_pendek_kasual"
   ]
 }
