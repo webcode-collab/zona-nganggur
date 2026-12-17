@@ -5,14 +5,14 @@
       "role": "Yak Bayak Creative Lead",
       "division": "Riset Topik Unik & Tema Gaya Visual",
       "status": "Standby",
-      "bubble": "Konsep 'The Phantom Echo Chamber...' [Kinetic Typography] siap!"
+      "bubble": "Konsep 'The Applause Toxicity Tr...' [2D Character] siap!"
     },
     "bimo": {
       "name": "Bimo",
       "role": "Autonomous Creative Coder",
       "division": "Coding Gaya Animasi Episode & Render",
-      "status": "Standby",
-      "bubble": "Video [Kinetic Typography] siap upload!"
+      "status": "Working",
+      "bubble": "Membuat narasi & timeline [2D Character]..."
     },
     "dina": {
       "name": "Dina",
@@ -39,10 +39,10 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "Why Your Brain Automatically Rejects Genuine Praise #mindset",
-      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Phantom%20Echo%20Chamber%3A%20Why%20Your%20Brain%20Rejects%20Unfamiliar%20Praise",
-      "engagement_score": 624538,
-      "dub_type": "Style: Kinetic Typography • 36 Scenes"
+      "title": "Why Easy Praise Silently Destroys Your Drive #Shorts",
+      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Applause%20Toxicity%20Trap%3A%20Why%20Unearned%20Praise%20Secretly%20Crushes%20Creative%20Drive",
+      "engagement_score": 527312,
+      "dub_type": "Style: 2D Character • 18 Scenes"
     }
   ],
   "latest_seo": {
@@ -50,6 +50,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=Mb341Baczkw"
   },
   "logs": [
+    "[02:58:45 WIB] Kendala produksi Bimo [Yak Bayak]: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
+    "[02:58:35 WIB] Nana menyerahkan konsep 'Why Easy Praise Silently Destroys Your Drive #Shorts' (Gaya: 2D Character, 18 adegan) ke Bimo.",
+    "[02:58:26 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru...",
     "[16:01:59 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Automatically Rejects Genuine Praise #mindset | Gaya: Kinetic Typography (https://www.youtube.com/watch?v=Mb341Baczkw)",
     "[16:01:54 WIB] BERHASIL! Bimo selesai merender video [Kinetic Typography] 195.2s (36 adegan).",
     "[16:00:10 WIB] Bimo menulis kodingan 'bimo_job_long_20261217_155644.py' [Gaya: Kinetic Typography] (209 baris) & mulai merender...",
@@ -81,20 +84,17 @@
     "[14:53:48 WIB] Kendala produksi Bimo [Yak Bayak]: [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve",
     "[14:51:37 WIB] Nana menyerahkan konsep 'Why Your Brain Secretly Craves Unnecessary Obstacles #Shorts' (Gaya: Swiss / Editorial, 18 adegan) ke Bimo.",
     "[14:51:30 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru...",
-    "[17:29:24 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Always Lies About How Long Tasks Take #Shorts | Gaya: Flat Design (https://www.youtube.com/watch?v=biENq_sDsbQ)",
-    "[17:29:22 WIB] BERHASIL! Bimo selesai merender video [Flat Design] 104.0s (18 adegan).",
-    "[17:28:11 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261214_172452.py' [Gaya: Flat Design] (555 baris) & mulai merender...",
-    "[17:24:52 WIB] Nana menyerahkan konsep 'Why Your Brain Always Lies About How Long Tasks Take #Shorts' (Gaya: Flat Design, 18 adegan) ke Bimo."
+    "[17:29:24 WIB] SUKSES TAYANG [Yak Bayak]: Why Your Brain Always Lies About How Long Tasks Take #Shorts | Gaya: Flat Design (https://www.youtube.com/watch?v=biENq_sDsbQ)"
   ],
   "made_for_kids": false,
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-17",
-    "long_count": 1,
-    "shorts_count": 2
+    "date": "2026-12-18",
+    "long_count": 0,
+    "shorts_count": 0
   },
   "active_work": 0,
-  "last_updated": "2026-12-17 22:31:24 WIB",
+  "last_updated": "2026-12-18 02:58:45 WIB",
   "channel_name": "Yak Bayak",
   "need_backup_link": false,
   "replied_comments_count": 0
