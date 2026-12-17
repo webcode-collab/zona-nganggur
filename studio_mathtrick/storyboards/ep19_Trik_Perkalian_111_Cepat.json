@@ -1,0 +1,86 @@
+{
+  "episode_number": 19,
+  "topic": "Trik Perkalian 111 Cepat",
+  "challenge_question": "111 × 52 = ?",
+  "challenge_answer": "5772",
+  "art_direction": "Royal Slate Abacus Grid",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau hitung perkalian angka 111 dengan dua digit cuma dalam 3 detik tanpa kalkulator? Trik ini simpel banget dan bakal bikin kamu kelihatan super jenius di depan temen-temen!\n\nCukup pisahkan angka pengalinya, lalu isi dua posisi tengahnya dengan hasil penjumlahan kedua angka tersebut. Beneran gampang banget kan?\n\nCoba jawab soal ini: 111 × 52 = ?\n\nJangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #TrikBerhitung #EdukasiSiswa #MathHacks",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "PERKALIAN 111 MASIH SUSUN?",
+      "visual_main": "111 × 34 = ?",
+      "visual_sub": "Hitung Perkalian 111 Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal perkalian seratus sebelas, jangan dihitung susun ke bawah lagi ya, lama banget!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL UTAMA 💡",
+      "headline": "PERHATIIN DUA ANGKA INI!",
+      "visual_main": "111 × 34",
+      "visual_sub": "Fokus pada angka 34",
+      "voice_text": "Oke, perhatiin ya. Misal kita mau menghitung seratus sebelas dikali tiga puluh empat.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✏️",
+      "headline": "PISAHKAN ANGKA DEPAN & BELAKANG",
+      "visual_main": "3 _ _ 4",
+      "visual_sub": "Angka 3 di depan, angka 4 di belakang",
+      "voice_text": "Langkah pertama, pisahkan angka tiga puluh empat. Tulis angka tiga di paling depan dan angka empat di paling belakang.",
+      "rate": "+3%",
+      "pitch": "+1Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🎯",
+      "headline": "JUMLAHKAN DAN ISI TENGAHNYA!",
+      "visual_main": "3 + 4 = 7  ➔  3 7 7 4",
+      "visual_sub": "Hasil Akhir: 3774",
+      "voice_text": "Langkah kedua, jumlahkan tiga ditambah empat, hasilnya tujuh. Tulis angka tujuh dua kali di tengah. Hasilnya tiga ribu tujuh ratus tujuh puluh empat! Gampang banget, kan?",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN PENONTON ⚡",
+      "headline": "COBA TEBAK SOAL INI!",
+      "visual_main": "111 × 52 = ?",
+      "visual_sub": "Tulis jawabanmu di kolom komentar!",
+      "voice_text": "Sekarang giliran kamu! Coba hitung berapa seratus sebelas dikali lima puluh dua? Tulis jawaban kamu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 👋",
+      "headline": "SIMPAN & BAGIKAN!",
+      "visual_main": "Follow @MathTrick",
+      "visual_sub": "Belajar matematika jadi seru!",
+      "voice_text": "Biar kamu makin jago matematika dan gak ketinggalan trik seru lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Royal Slate Abacus Grid",
+    "bg_mode": "concentric_arcs",
+    "bg_dark": "#101226",
+    "bg_card": "#191D3A",
+    "accent": "#A78BFA",
+    "highlight": "#FACC15",
+    "success": "#34D399"
+  }
+}
