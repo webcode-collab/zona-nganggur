@@ -1,0 +1,82 @@
+{
+  "topic": "The Over-Center Toggle Blueprint",
+  "angle": "Negotiation, Leverage & Social Dynamics",
+  "art_direction": "Warm Studio Explainer",
+  "fb_caption": "In high-stakes social dynamics, pushing directly against resistance only solidifies opposition. When you apply straight-line force, the opposing counter-reaction scales identically to your effort, leading to a permanent stalemate.\n\nMaster negotiators use the over-center toggle principle. By angling your terms so their own natural push trips the internal lock, resistance transforms into automatic momentum.\n\nHow do you adjust your positioning when a counterparty refuses to budge? Let us know below.\n\n#MotionPulse #MentalModels #Psychology #Negotiation #SocialDynamics #Leverage",
+  "segments": [
+    {
+      "text": "Direct force in high-stakes negotiations always triggers an opposing counter-reaction.",
+      "headline": "PUSHING CREATES EQUAL RESISTANCE",
+      "highlight_word": "RESISTANCE",
+      "tag": "01 // FRICTION",
+      "metric_label": "FORCE: 120 N",
+      "custom_visual_brief": "Warm cream background. A horizontal geometric piston pushes right against a weighted red block; vector arrows expand proportionally to visualize equal opposing friction."
+    },
+    {
+      "text": "Linear pressure forces the other party to lock up their positions.",
+      "headline": "STRAIGHT LINE FORCE FAILS",
+      "highlight_word": "FAILS",
+      "tag": "02 // LOCKOUT",
+      "metric_label": "EFFICIENCY: 12%",
+      "custom_visual_brief": "Two flat card-like geometric blocks collide head-on in the center; red concentric pulse rings radiate outward as the coefficient of static friction peaks."
+    },
+    {
+      "text": "Shift your demands slightly off-center to alter the direction of force.",
+      "headline": "REPOSITION THE PIVOT POINT",
+      "highlight_word": "PIVOT",
+      "tag": "03 // GEOMETRY",
+      "metric_label": "ANGLE: 14 DEG",
+      "custom_visual_brief": "A central linkage bar tilts upward by 14 degrees. The straight head-on collision path morphs into a triangular pivot node rendered with warm ambient shadows."
+    },
+    {
+      "text": "Once the linkage crosses zero alignment, resistance suddenly transforms into momentum.",
+      "headline": "THE TOGGLE POINT PASSES",
+      "highlight_word": "TOGGLE",
+      "tag": "04 // LEVERAGE",
+      "metric_label": "THRESHOLD: 98%",
+      "custom_visual_brief": "The angled linkage arm swings through the dead-center horizontal axis. Dotted vector arcs illuminate in gold as resistance metrics drop to zero."
+    },
+    {
+      "text": "The opposing force now pulls the deal shut using their energy.",
+      "headline": "THE OPPONENT PULLS YOU",
+      "highlight_word": "PULLS",
+      "tag": "05 // MOMENTUM",
+      "metric_label": "VECTOR: REVERSED",
+      "custom_visual_brief": "The right block snaps automatically inward to the left, driven by the over-center toggle arm downward snap. Dynamic velocity lines trace the fast closing trajectory."
+    },
+    {
+      "text": "The structure rests in a self-holding state that requires zero maintenance.",
+      "headline": "MECHANICAL LOCK IS ENGAGED",
+      "highlight_word": "ENGAGED",
+      "tag": "06 // STABILITY",
+      "metric_label": "HOLDING: 100%",
+      "custom_visual_brief": "The linkage rests firmly against a mechanical stop pin. A glowing green boundary line flashes briefly around the joint to show zero tension needed to maintain lock."
+    },
+    {
+      "text": "Offer terms that compel the other side to lock themselves in.",
+      "headline": "FRAME CONCESSIONS AS LOCKS",
+      "highlight_word": "CONCESSIONS",
+      "tag": "07 // APPLICATION",
+      "metric_label": "CONTROL: ACTIVE",
+      "custom_visual_brief": "Three layered visual cards slide apart horizontally in a stack, revealing a central highlighted node connecting two counter-proposals into a closed loop."
+    },
+    {
+      "text": "True power isn't pushing harder; it's changing the geometry of agreement.",
+      "headline": "LEVERAGE CREATES AUTOMATIC AGREEMENT",
+      "highlight_word": "AUTOMATIC",
+      "tag": "08 // MASTERY",
+      "metric_label": "SYSTEM: LOCKED",
+      "custom_visual_brief": "Smooth wide-angle pullback showing the complete over-center toggle mechanism operating seamlessly within a warm studio card-stack frame."
+    }
+  ],
+  "visual_system": {
+    "name": "Warm Studio Explainer",
+    "layout_mode": "card_stack",
+    "bg_mode": "diagonal_lines",
+    "font_heading": "Georgia, serif",
+    "bg_dark": "#110E0C",
+    "bg_mid": "#211A15",
+    "accent": "#34D399",
+    "highlight": "#FBBF24"
+  }
+}

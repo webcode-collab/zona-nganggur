@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Variable Orifice...' siap!"
+      "bubble": "Konsep unik 'The Over-Center Togg...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Variable Orifice Throttle",
+      "title": "The Over-Center Toggle Blueprint",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 545391,
-      "dub_type": "FULL_BLEED_MINIMAL • 7 Custom Scenes"
+      "engagement_score": 425110,
+      "dub_type": "CARD_STACK • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Variable Orifice Throttle",
-    "fb_url": "https://www.facebook.com/reel/1957109565278574"
+    "fb_title": "The Over-Center Toggle Blueprint",
+    "fb_url": "https://www.facebook.com/reel/1399766962084614"
   },
   "logs": [
+    "[00:20:17 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Over-Center Toggle Blueprint (https://www.facebook.com/reel/1399766962084614)",
+    "[00:20:14 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[00:20:10 WIB] Maya membuka sesi unggah Graph API (Video ID: 1399766962084614)...",
+    "[00:20:09 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 37.9s (8 scene).",
+    "[00:18:43 WIB] Tari merender 'The Over-Center Toggle Blueprint' (37.9s @ 30fps, mode=custom)...",
+    "[00:18:43 WIB] Tari memakai mesin prosedural parametrik ([gemini-3.5-flash] HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=95)).",
+    "[00:12:25 WIB] Raka menyerahkan storyboard 'The Over-Center Toggle Blueprint' (Warm Studio Explainer, 8 scene) ke Tari.",
+    "[00:11:03 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[16:17:33 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Variable Orifice Throttle (https://www.facebook.com/reel/1957109565278574)",
     "[16:17:31 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[16:17:28 WIB] Maya membuka sesi unggah Graph API (Video ID: 1957109565278574)...",
@@ -76,22 +84,14 @@
     "[06:10:24 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[05:14:46 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Strain Gauge Transducer (https://www.facebook.com/reel/1229713732715103)",
     "[05:14:43 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[05:14:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1229713732715103)...",
-    "[05:14:40 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 48.2s (8 scene).",
-    "[05:12:33 WIB] Tari merender 'The Strain Gauge Transducer' (48.2s @ 30fps, mode=custom)...",
-    "[05:12:33 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[05:06:25 WIB] Raka menyerahkan storyboard 'The Strain Gauge Transducer' (Cyber Telemetry Blueprint, 8 scene) ke Tari.",
-    "[05:03:48 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[03:27:42 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Sintered Matrix Protocol (https://www.facebook.com/reel/1044331264646873)",
-    "[03:27:39 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[03:27:36 WIB] Maya membuka sesi unggah Graph API (Video ID: 1044331264646873)..."
+    "[05:14:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1229713732715103)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-17",
-    "reels_count": 5
+    "date": "2026-12-18",
+    "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-17 16:17:33 WIB"
+  "last_updated": "2026-12-18 00:20:18 WIB"
 }
