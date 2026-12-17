@@ -3,7 +3,8 @@
     "2026-12-14_shift1_1200",
     "2026-12-14_shift2_1830",
     "2026-12-15_shift1_1200",
-    "2026-12-17_shift3_2130"
+    "2026-12-17_shift3_2130",
+    "2026-12-17_shift2_1830"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -11,7 +12,8 @@
     "Menenun Sabar yang Tersisa",
     "Sisa Senyum di Warung Sepi",
     "Langkah Sunyi Menuju Terang",
-    "Lentera Kecil di Dada"
+    "Lentera Kecil di Dada",
+    "Jahit Sisa Sabar yang Terkoyak"
   ],
   "logs": [
     {
@@ -66,13 +68,25 @@
       "durasi_detik": 81.1,
       "jumlah_scene": 10,
       "video_id": "1433898565201680"
+    },
+    {
+      "waktu_wib": "2026-12-17 18:24:53 WIB",
+      "slot": "2026-12-17_shift2_1830",
+      "tema": "rumah_tangga",
+      "judul": "Jahit Sisa Sabar yang Terkoyak",
+      "pakaian": "Kemeja Lengan Panjang",
+      "durasi_detik": 80.8,
+      "jumlah_scene": 10,
+      "video_id": "2142476433083862"
     }
   ],
   "recent_worlds": [
     "depan_cermin",
-    "kamar_tengah_malam"
+    "kamar_tengah_malam",
+    "meja_makan"
   ],
   "recent_outfits": [
-    "kemeja_pendek_harian"
+    "kemeja_pendek_harian",
+    "kemeja_panjang_rapi"
   ]
 }
