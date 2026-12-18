@@ -4,8 +4,8 @@
       "name": "Nana",
       "role": "Yak Bayak Creative Lead",
       "division": "Riset Topik Unik & Tema Gaya Visual",
-      "status": "Standby",
-      "bubble": "Konsep 'The Catharsis Paradox: W...' [Typography Kinetic Collage] siap!"
+      "status": "Working",
+      "bubble": "Meriset konsep [UI/UX] (Shorts 90s (9:16))..."
     },
     "bimo": {
       "name": "Bimo",
@@ -50,6 +50,11 @@
     "youtube_url": "https://www.youtube.com/watch?v=7S9lBN8qH_s"
   },
   "logs": [
+    "[22:35:34 WIB] Kendala produksi Bimo [Yak Bayak]: Nana gagal membuat konsep baru dari Gemini.",
+    "[22:35:31 WIB] Nana mengulang penyusunan konsep (3/3): [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve",
+    "[22:33:56 WIB] Nana mengulang penyusunan konsep (2/3): [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve",
+    "[22:32:22 WIB] Nana mengulang penyusunan konsep (1/3): [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve",
+    "[22:30:48 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #2/2 90s (9:16) baru...",
     "[15:49:18 WIB] Kendala produksi Bimo [Yak Bayak]: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
     "[15:49:07 WIB] Nana menyerahkan konsep 'The Catharsis Paradox: Why Venting Makes You Angrier #Shorts' (Gaya: Typography Kinetic Collage, 18 adegan) ke Bimo.",
     "[15:47:51 WIB] Nana mengulang penyusunan konsep (1/3): [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve",
@@ -79,12 +84,7 @@
     "[09:38:29 WIB] Nana menyerahkan konsep 'The Mid-Journey Brain Trap You Never Notice #Shorts' (Gaya: Minimalist, 18 adegan) ke Bimo.",
     "[09:38:24 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #2/2 90s (9:16) baru...",
     "[05:30:21 WIB] SUKSES TAYANG [Yak Bayak]: The Mirage Horizon Bias: Why Easy Goals Trigger Self-Sabotage #Shorts | Gaya: Memphis / Geometric (https://www.youtube.com/watch?v=YwoQaQEuldM)",
-    "[05:30:17 WIB] BERHASIL! Bimo selesai merender video [Memphis / Geometric] 108.6s (18 adegan).",
-    "[05:28:57 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261217_052435.py' [Gaya: Memphis / Geometric] (534 baris) & mulai merender...",
-    "[05:24:35 WIB] Nana menyerahkan konsep 'The Mirage Horizon Bias: Why Easy Goals Trigger Self-Sabotage #Shorts' (Gaya: Memphis / Geometric, 18 adegan) ke Bimo.",
-    "[05:23:00 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #1/2 90s (9:16) baru...",
-    "[21:48:08 WIB] SUKSES TAYANG [Yak Bayak]: The Integrity Debt: Why You Secretly Distrust Yourself #Shorts | Gaya: Swiss / Editorial (https://www.youtube.com/watch?v=KOWZOrUEmaE)",
-    "[21:48:05 WIB] BERHASIL! Bimo selesai merender video [Swiss / Editorial] 107.4s (18 adegan)."
+    "[05:30:17 WIB] BERHASIL! Bimo selesai merender video [Memphis / Geometric] 108.6s (18 adegan)."
   ],
   "made_for_kids": false,
   "office_open": true,
@@ -94,7 +94,7 @@
     "shorts_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-18 15:49:18 WIB",
+  "last_updated": "2026-12-18 22:35:34 WIB",
   "channel_name": "Yak Bayak",
   "need_backup_link": false,
   "replied_comments_count": 0
