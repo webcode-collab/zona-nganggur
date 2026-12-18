@@ -5,14 +5,14 @@
       "role": "Yak Bayak Creative Lead",
       "division": "Riset Topik Unik & Tema Gaya Visual",
       "status": "Standby",
-      "bubble": "Konsep 'The Executive Exhaustion...' [Corporate] siap!"
+      "bubble": "Konsep 'The Friction Horizon: Wh...' [Flat Design] siap!"
     },
     "bimo": {
       "name": "Bimo",
       "role": "Autonomous Creative Coder",
       "division": "Coding Gaya Animasi Episode & Render",
-      "status": "Standby",
-      "bubble": "Video [Corporate] siap upload!"
+      "status": "Working",
+      "bubble": "Membuat narasi & timeline [Flat Design]..."
     },
     "dina": {
       "name": "Dina",
@@ -39,10 +39,10 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "Why Tracking Every Habit Secretly Kills Your Drive #Shorts",
-      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Executive%20Exhaustion%20Loop%3A%20Why%20Constant%20Performance%20Tracking%20Secretly%20Destroys%20High-Level%20Drive",
-      "engagement_score": 272168,
-      "dub_type": "Style: Corporate • 18 Scenes"
+      "title": "Why Your Brain Hates Easy Solutions #Shorts",
+      "url": "https://www.youtube.com/results?search_query=Yak%20Bayak%20The%20Friction%20Horizon%3A%20Why%20Your%20Brain%20Sabotages%20Easiest%20Paths",
+      "engagement_score": 326220,
+      "dub_type": "Style: Flat Design • 18 Scenes"
     }
   ],
   "latest_seo": {
@@ -50,6 +50,9 @@
     "youtube_url": "https://www.youtube.com/watch?v=7S9lBN8qH_s"
   },
   "logs": [
+    "[09:33:38 WIB] Kendala produksi Bimo [Yak Bayak]: The service closed the connection before it finished sending the audio, so the audio is truncated (close code 1006, received: turn.start, response). See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
+    "[09:33:37 WIB] Nana menyerahkan konsep 'Why Your Brain Hates Easy Solutions #Shorts' (Gaya: Flat Design, 18 adegan) ke Bimo.",
+    "[09:33:32 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #2/2 90s (9:16) baru...",
     "[06:25:26 WIB] SUKSES TAYANG [Yak Bayak]: Why Tracking Every Habit Secretly Kills Your Drive #Shorts | Gaya: Corporate (https://www.youtube.com/watch?v=7S9lBN8qH_s)",
     "[06:25:23 WIB] BERHASIL! Bimo selesai merender video [Corporate] 120.7s (18 adegan).",
     "[06:23:07 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261218_062100.py' [Gaya: Corporate] (396 baris) & mulai merender...",
@@ -81,10 +84,7 @@
     "[21:46:26 WIB] Bimo menulis kodingan 'bimo_job_shorts_20261216_214403.py' [Gaya: Swiss / Editorial] (420 baris) & mulai merender...",
     "[21:44:03 WIB] Nana menyerahkan konsep 'The Integrity Debt: Why You Secretly Distrust Yourself #Shorts' (Gaya: Swiss / Editorial, 18 adegan) ke Bimo.",
     "[21:43:12 WIB] Nana mengulang penyusunan konsep (2/3): [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve",
-    "[21:41:53 WIB] Nana mengulang penyusunan konsep (1/3): [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve",
-    "[21:41:52 WIB] Bos Jem memerintahkan Nana & Bimo memproduksi Shorts #2/2 90s (9:16) baru...",
-    "[10:25:32 WIB] SUKSES TAYANG [Yak Bayak]: The Dopamine Trap: Why Constant Excitement Ruins Your Drive #Shorts | Gaya: Infographic / Dataviz (https://www.youtube.com/watch?v=Mj5ROfzpTAQ)",
-    "[10:25:29 WIB] BERHASIL! Bimo selesai merender video [Infographic / Dataviz] 116.2s (18 adegan)."
+    "[21:41:53 WIB] Nana mengulang penyusunan konsep (1/3): [gemini-2.5-flash-lite] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improve"
   ],
   "made_for_kids": false,
   "office_open": true,
@@ -94,7 +94,7 @@
     "shorts_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-18 06:25:26 WIB",
+  "last_updated": "2026-12-18 09:33:38 WIB",
   "channel_name": "Yak Bayak",
   "need_backup_link": false,
   "replied_comments_count": 0
