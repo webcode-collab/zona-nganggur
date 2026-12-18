@@ -5,7 +5,8 @@
     "2026-12-15_shift1_1200",
     "2026-12-17_shift3_2130",
     "2026-12-17_shift2_1830",
-    "2026-12-18_shift3_2130"
+    "2026-12-18_shift3_2130",
+    "2026-12-18_shift2_1830"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -15,7 +16,8 @@
     "Langkah Sunyi Menuju Terang",
     "Lentera Kecil di Dada",
     "Jahit Sisa Sabar yang Terkoyak",
-    "Napas di Ujung Lelah"
+    "Napas di Ujung Lelah",
+    "Sisa Embun di Pintu Tua"
   ],
   "logs": [
     {
@@ -90,17 +92,29 @@
       "durasi_detik": 83.1,
       "jumlah_scene": 9,
       "video_id": "1166473452410915"
+    },
+    {
+      "waktu_wib": "2026-12-18 17:57:10 WIB",
+      "slot": "2026-12-18_shift2_1830",
+      "tema": "rumah_tangga",
+      "judul": "Sisa Embun di Pintu Tua",
+      "pakaian": "Baju Polo Kerah",
+      "durasi_detik": 80.1,
+      "jumlah_scene": 8,
+      "video_id": "3106440086365463"
     }
   ],
   "recent_worlds": [
     "depan_cermin",
     "kamar_tengah_malam",
     "meja_makan",
-    "teras_malam"
+    "teras_malam",
+    "depan_cermin"
   ],
   "recent_outfits": [
     "kemeja_pendek_harian",
     "kemeja_panjang_rapi",
-    "kaos_pendek_kasual"
+    "kaos_pendek_kasual",
+    "polo_kerah_santai"
   ]
 }
