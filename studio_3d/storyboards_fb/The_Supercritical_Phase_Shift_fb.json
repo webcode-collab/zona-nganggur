@@ -1,0 +1,82 @@
+{
+  "topic": "The Supercritical Phase Shift",
+  "angle": "Deep Work, Attention & Dopamine Mechanics",
+  "art_direction": "Minimalist Monochrome Pop",
+  "fb_caption": "Most people attempt deep work in a low-pressure chamber. They leave every digital window open, venting their working memory before their attention can reach critical mass. Without containment, your cognitive state stays thin, vaporous, and easily deflected by micro-distractions.\n\nWhen you seal off every peripheral vent and sustain compression, your mind undergoes a physical phase shift. In this supercritical state, mental friction drops to absolute zero and complex problems dissolve on contact. Are you keeping your attention under enough pressure to trigger the shift?\n\n#MotionPulse #MentalModels #Psychology #DeepWork #FocusHacks #FlowState",
+  "segments": [
+    {
+      "text": "Your split focus wanders because ambient distraction keeps cognitive pressure dangerously low.",
+      "headline": "LOW AMBIENT PRESSURE",
+      "highlight_word": "PRESSURE",
+      "tag": "01 // DISPERSION",
+      "metric_label": "PRESSURE: 0.18 BAR",
+      "custom_visual_brief": "Pure void black background. A translucent thin white circular chamber in center screen. Inside, 40 tiny white particles bounce lazily at random angles with long, faded trails. A digital bar gauge on the right edge sits at a dim 18% fill."
+    },
+    {
+      "text": "Subcritical thought stays trapped inside chaotic boiling loops of cheap instant stimulation.",
+      "headline": "CHAOTIC VAPOR CYCLES",
+      "highlight_word": "CHAOTIC",
+      "tag": "02 // TURBULENCE",
+      "metric_label": "ENTROPY: 92%",
+      "custom_visual_brief": "The chamber walls oscillate erratically with 1px stroke jitter. Two dotted vector vortices spin in opposite directions, churning the particles into an uncoordinated swarm. Rapid flickering text displays erratic frequency spikes in bright white typography."
+    },
+    {
+      "text": "Every notification breaks containment, venting raw mental energy before density can build.",
+      "headline": "RUPTURED ATTENTION CHAMBER",
+      "highlight_word": "RUPTURED",
+      "tag": "03 // LEAKAGE",
+      "metric_label": "LOSS: -440 J/S",
+      "custom_visual_brief": "Four radial escape vents snap open along the perimeter. Particles accelerate violently outward through the gaps into the darkness, evaporating into faint grey smoke vectors. The central gauge plummets while warning chevrons pulse once."
+    },
+    {
+      "text": "True intellectual velocity requires sealing every vent to compress your working memory.",
+      "headline": "SEAL ALL VENTS",
+      "highlight_word": "SEAL",
+      "tag": "04 // ISOLATION",
+      "metric_label": "SEAL: 100%",
+      "custom_visual_brief": "Thick solid white mechanical gates slide inward with snapping deceleration, locking the perimeter vents shut. A bold accent pop ring in Acid Lime (#CCFF00) instantly clamps around the boundary, forming a seamless hermetic barrier."
+    },
+    {
+      "text": "As pressure surges past the critical threshold, internal cognitive boundaries instantly dissolve.",
+      "headline": "THE CRITICAL THRESHOLD",
+      "highlight_word": "THRESHOLD",
+      "tag": "05 // COMPRESSION",
+      "metric_label": "DENSITY: 8.4X",
+      "custom_visual_brief": "The outer ring contracts inward from radius 180px down to 90px. Trapped particles collide with extreme kinetic frequency, compacting together into a glowing dense cluster. A central horizontal dotted line marks the critical threshold as numbers flash."
+    },
+    {
+      "text": "Neither rigid gas nor sluggish liquid, your mind becomes a supercritical solvent.",
+      "headline": "SUPERCRITICAL FLOW STATE",
+      "highlight_word": "SUPERCRITICAL",
+      "tag": "06 // PHASE SHIFT",
+      "metric_label": "STATE: CRITICAL",
+      "custom_visual_brief": "Individual particles dissolve into a continuous fluid vector disc. The core glows in solid Acid Lime with a hypnotic, ultra-smooth radial wave breathing outwards. All mechanical boundaries turn razor-sharp white against the black void."
+    },
+    {
+      "text": "Complex technical obstacles dissolve effortlessly under this singular dense state of immersion.",
+      "headline": "DISSOLVING COMPLEX RESISTANCE",
+      "highlight_word": "DISSOLVING",
+      "tag": "07 // PERMEATION",
+      "metric_label": "VISCOSITY: ZERO",
+      "custom_visual_brief": "A dense geometric lattice of jagged grey polygons enters from top-screen. As it contacts the luminous lime supercritical core, the polygon edges instantly melt into clean linear streams that pass straight through with zero resistance."
+    },
+    {
+      "text": "Stop venting friction; compress your chamber until impossible resistance turns entirely fluid.",
+      "headline": "COMPRESS YOUR FOCUS",
+      "highlight_word": "COMPRESS",
+      "tag": "08 // SYNTHESIS",
+      "metric_label": "EFFICIENCY: MAX",
+      "custom_visual_brief": "Camera pulls back to reveal the complete geometric system: a perfectly stabilized, pulsing Acid Lime singularity surrounded by clean concentric white metric rings. A minimalist telemetry readout displays steady peak performance parameters."
+    }
+  ],
+  "visual_system": {
+    "name": "Minimalist Monochrome Pop",
+    "layout_mode": "full_bleed_minimal",
+    "bg_mode": "clean_void",
+    "font_heading": "Inter, Helvetica, Arial, sans-serif",
+    "bg_dark": "#050505",
+    "bg_mid": "#141414",
+    "accent": "#E2E8F0",
+    "highlight": "#38BDF8"
+  }
+}

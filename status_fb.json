@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Optical Isolator...' siap!"
+      "bubble": "Konsep unik 'The Supercritical Ph...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Optical Isolator Protocol",
+      "title": "The Supercritical Phase Shift",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 521962,
-      "dub_type": "EDITORIAL_SPLIT • 8 Custom Scenes"
+      "engagement_score": 540607,
+      "dub_type": "FULL_BLEED_MINIMAL • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Optical Isolator Protocol",
-    "fb_url": "https://www.facebook.com/reel/2198938347420245"
+    "fb_title": "The Supercritical Phase Shift",
+    "fb_url": "https://www.facebook.com/reel/2690155691430586"
   },
   "logs": [
+    "[03:57:01 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Supercritical Phase Shift (https://www.facebook.com/reel/2690155691430586)",
+    "[03:56:59 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[03:56:56 WIB] Maya membuka sesi unggah Graph API (Video ID: 2690155691430586)...",
+    "[03:56:55 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 49.4s (8 scene).",
+    "[03:55:02 WIB] Tari merender 'The Supercritical Phase Shift' (49.4s @ 30fps, mode=custom)...",
+    "[03:55:02 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[03:43:52 WIB] Raka menyerahkan storyboard 'The Supercritical Phase Shift' (Minimalist Monochrome Pop, 8 scene) ke Tari.",
+    "[03:40:46 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[01:44:18 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Optical Isolator Protocol (https://www.facebook.com/reel/2198938347420245)",
     "[01:44:14 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[01:44:12 WIB] Maya membuka sesi unggah Graph API (Video ID: 2198938347420245)...",
@@ -76,22 +84,14 @@
     "[10:43:41 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[03:50:54 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Lithographic Persona Matrix (https://www.facebook.com/reel/1153439817473623)",
     "[03:50:51 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[03:50:48 WIB] Maya membuka sesi unggah Graph API (Video ID: 1153439817473623)...",
-    "[03:50:47 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 44.3s (9 scene).",
-    "[03:48:51 WIB] Tari merender 'The Lithographic Persona Matrix' (44.3s @ 30fps, mode=custom)...",
-    "[03:48:51 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[03:46:50 WIB] Raka menyerahkan storyboard 'The Lithographic Persona Matrix' (Minimalist Monochrome Pop, 9 scene) ke Tari.",
-    "[03:41:08 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[02:01:30 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Feedback Flywheel Paradox (https://www.facebook.com/reel/4488055661457904)",
-    "[02:01:26 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[02:01:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 4488055661457904)..."
+    "[03:50:48 WIB] Maya membuka sesi unggah Graph API (Video ID: 1153439817473623)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-19",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-19 01:44:19 WIB"
+  "last_updated": "2026-12-19 03:57:02 WIB"
 }
