@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Geneva Indexing ...' siap!"
+      "bubble": "Konsep unik 'The Tapered Collet P...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Geneva Indexing Protocol",
+      "title": "The Tapered Collet Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 499752,
-      "dub_type": "CARD_STACK • 8 Custom Scenes"
+      "engagement_score": 557701,
+      "dub_type": "HUD_FRAME • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Geneva Indexing Protocol",
-    "fb_url": "https://www.facebook.com/reel/1997994841608859"
+    "fb_title": "The Tapered Collet Protocol",
+    "fb_url": "https://www.facebook.com/reel/2054315085250138"
   },
   "logs": [
+    "[16:07:00 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Tapered Collet Protocol (https://www.facebook.com/reel/2054315085250138)",
+    "[16:06:58 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[16:06:53 WIB] Maya membuka sesi unggah Graph API (Video ID: 2054315085250138)...",
+    "[16:06:52 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 49.4s (9 scene).",
+    "[16:04:44 WIB] Tari merender 'The Tapered Collet Protocol' (49.4s @ 30fps, mode=custom)...",
+    "[16:04:44 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[16:03:35 WIB] Raka menyerahkan storyboard 'The Tapered Collet Protocol' (Cyber Telemetry Blueprint, 9 scene) ke Tari.",
+    "[15:59:14 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[10:47:56 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Geneva Indexing Protocol (https://www.facebook.com/reel/1997994841608859)",
     "[10:47:53 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[10:47:51 WIB] Maya membuka sesi unggah Graph API (Video ID: 1997994841608859)...",
@@ -76,22 +84,14 @@
     "[01:50:26 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[00:20:17 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Over-Center Toggle Blueprint (https://www.facebook.com/reel/1399766962084614)",
     "[00:20:14 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[00:20:10 WIB] Maya membuka sesi unggah Graph API (Video ID: 1399766962084614)...",
-    "[00:20:09 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 37.9s (8 scene).",
-    "[00:18:43 WIB] Tari merender 'The Over-Center Toggle Blueprint' (37.9s @ 30fps, mode=custom)...",
-    "[00:18:43 WIB] Tari memakai mesin prosedural parametrik ([gemini-3.5-flash] HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=95)).",
-    "[00:12:25 WIB] Raka menyerahkan storyboard 'The Over-Center Toggle Blueprint' (Warm Studio Explainer, 8 scene) ke Tari.",
-    "[00:11:03 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[16:17:33 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Variable Orifice Throttle (https://www.facebook.com/reel/1957109565278574)",
-    "[16:17:31 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:17:28 WIB] Maya membuka sesi unggah Graph API (Video ID: 1957109565278574)..."
+    "[00:20:10 WIB] Maya membuka sesi unggah Graph API (Video ID: 1399766962084614)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-18",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-18 10:47:57 WIB"
+  "last_updated": "2026-12-18 16:07:01 WIB"
 }

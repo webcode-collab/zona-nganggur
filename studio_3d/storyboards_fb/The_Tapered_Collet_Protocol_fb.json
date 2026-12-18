@@ -1,0 +1,90 @@
+{
+  "topic": "The Tapered Collet Protocol",
+  "angle": "Negotiation, Leverage & Social Dynamics",
+  "art_direction": "Cyber Telemetry Blueprint",
+  "fb_caption": "Most people treat tough negotiations like an exhausting tug of war, burning valuable energy fighting head-on resistance. In mechanical engineering, a tapered collet does the exact opposite: as an object pulls harder against the sleeve, the angled taper forces the grip to clamp down exponentially tighter with zero wasted effort.\n\nTrue social leverage isn't about pushing back—it's about setting structural parameters where an opponent's aggressive forward drive automatically secures your terms. When was the last time you let someone's own pressure close the deal for you?\n\n#MotionPulse #MentalModels #Psychology #Negotiation #SocialDynamics #ExecutiveMindset",
+  "segments": [
+    {
+      "text": "Amateurs treat high-stakes negotiation like an exhausting, brutal tug of war.",
+      "headline": "THE ILLUSION OF FORCE",
+      "highlight_word": "FORCE",
+      "tag": "01 // FRICTION",
+      "metric_label": "TENSION: 120 MPA",
+      "custom_visual_brief": "Cyber Telemetry HUD frame with blueprint grid lines. A central horizontal vector cable vibrates violently under opposing tension arrows, displaying red flashing strain coordinates along the seam."
+    },
+    {
+      "text": "Pulling directly against aggressive resistance only drains your vital cognitive bandwidth.",
+      "headline": "LINEAR PULL COLLAPSES",
+      "highlight_word": "COLLAPSES",
+      "tag": "02 // INSTABILITY",
+      "metric_label": "STRESS: CRITICAL",
+      "custom_visual_brief": "The central tension cable develops digital fracture lines. Telemetry line graphs drop precipitously while HUD warning nodes pulse amber across concentric coordinate rings."
+    },
+    {
+      "text": "Master negotiators replace brute resistance with a tapered, angled containment chamber.",
+      "headline": "ENTER THE COLLET",
+      "highlight_word": "COLLET",
+      "tag": "03 // ARCHITECTURE",
+      "metric_label": "CONE: 14 DEG",
+      "custom_visual_brief": "Two symmetrical cyan wedge sleeves glide inward from top and bottom boundaries, framing the horizontal central axis inside a precise 14-degree geometric taper overlay."
+    },
+    {
+      "text": "When your counterpart lunges aggressively forward, never block their incoming path.",
+      "headline": "HARNESS INCOMING MOMENTUM",
+      "highlight_word": "MOMENTUM",
+      "tag": "04 // VECTOR",
+      "metric_label": "AXIAL: +450 N",
+      "custom_visual_brief": "A golden thrust vector moves rapidly from left to right into the tapered throat. Dynamic HUD telemetry numbers rapidly track axial displacement and entry velocity."
+    },
+    {
+      "text": "Their forward trajectory forces the segmented collet sleeves to contract inward.",
+      "headline": "THE RADIAL CONVERGENCE",
+      "highlight_word": "CONVERGENCE",
+      "tag": "05 // MECHANICS",
+      "metric_label": "CLAMP: ACTIVE",
+      "custom_visual_brief": "As the core moves right, the angled outer sleeves shift laterally, translating horizontal thrust into four vertical perpendicular clamping arrows that press inward against the workpiece."
+    },
+    {
+      "text": "Their own uncalibrated momentum now supplies every ounce of your clamping force.",
+      "headline": "SELF LOCKING GEOMETRY",
+      "highlight_word": "GEOMETRY",
+      "tag": "06 // LEVERAGE",
+      "metric_label": "TORQUE: BALANCED",
+      "custom_visual_brief": "Cross-sectional blueprint view showing concentric cyan circle segments snapping closed around a golden central shaft, displaying zero-tolerance mechanical lock icons at contact points."
+    },
+    {
+      "text": "By structuring precise boundaries, you convert aggressive demands into automatic compliance.",
+      "headline": "BOUNDARY DICTATES OUTCOME",
+      "highlight_word": "BOUNDARY",
+      "tag": "07 // CONTROL",
+      "metric_label": "ANGLE: LOCKED",
+      "custom_visual_brief": "Animated dimension callout lines snap onto the assembly with glowing tick marks. Mathematical vector equations resolve in tiny monospace telemetry fonts beneath the main frame."
+    },
+    {
+      "text": "Stop pushing back against pressure when you can simply redirect its axis.",
+      "headline": "TOTAL FRAME MASTERY",
+      "highlight_word": "MASTERY",
+      "tag": "08 // DOMINANCE",
+      "metric_label": "SYSTEM: SECURE",
+      "custom_visual_brief": "The entire locked collet module rotates smoothly on a central bearing axis, re-orienting opposing directional arrows into a stabilized circular equilibrium ring."
+    },
+    {
+      "text": "Build geometric leverage so their aggression locks your position into absolute authority.",
+      "headline": "SHAPE THE ANGLE",
+      "highlight_word": "ANGLE",
+      "tag": "09 // RESOLUTION",
+      "metric_label": "STATUS: OPTIMAL",
+      "custom_visual_brief": "Camera pulls back to full 9:16 HUD layout. Outer telemetry frame flashes steady cyan, central collet locks solidly with a bright golden core, and 'LEVERAGE: ESTABLISHED' stamp resolves."
+    }
+  ],
+  "visual_system": {
+    "name": "Cyber Telemetry Blueprint",
+    "layout_mode": "hud_frame",
+    "bg_mode": "radial_radar",
+    "font_heading": "'Courier New', monospace",
+    "bg_dark": "#030B14",
+    "bg_mid": "#081C2E",
+    "accent": "#06B6D4",
+    "highlight": "#22C55E"
+  }
+}
