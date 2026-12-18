@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Tapered Collet P...' siap!"
+      "bubble": "Konsep unik 'The Optical Isolator...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Tapered Collet Protocol",
+      "title": "The Optical Isolator Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 557701,
-      "dub_type": "HUD_FRAME • 9 Custom Scenes"
+      "engagement_score": 521962,
+      "dub_type": "EDITORIAL_SPLIT • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Tapered Collet Protocol",
-    "fb_url": "https://www.facebook.com/reel/2054315085250138"
+    "fb_title": "The Optical Isolator Protocol",
+    "fb_url": "https://www.facebook.com/reel/2198938347420245"
   },
   "logs": [
+    "[01:44:18 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Optical Isolator Protocol (https://www.facebook.com/reel/2198938347420245)",
+    "[01:44:14 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[01:44:12 WIB] Maya membuka sesi unggah Graph API (Video ID: 2198938347420245)...",
+    "[01:44:10 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 48.4s (8 scene).",
+    "[01:42:21 WIB] Tari merender 'The Optical Isolator Protocol' (48.4s @ 30fps, mode=custom)...",
+    "[01:42:21 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[01:40:35 WIB] Raka menyerahkan storyboard 'The Optical Isolator Protocol' (Swiss Editorial Split, 8 scene) ke Tari.",
+    "[01:39:30 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[16:07:00 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Tapered Collet Protocol (https://www.facebook.com/reel/2054315085250138)",
     "[16:06:58 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[16:06:53 WIB] Maya membuka sesi unggah Graph API (Video ID: 2054315085250138)...",
@@ -76,22 +84,14 @@
     "[03:41:08 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[02:01:30 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Feedback Flywheel Paradox (https://www.facebook.com/reel/4488055661457904)",
     "[02:01:26 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[02:01:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 4488055661457904)...",
-    "[02:01:21 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 43.2s (7 scene).",
-    "[01:59:30 WIB] Tari merender 'The Feedback Flywheel Paradox' (43.2s @ 30fps, mode=custom)...",
-    "[01:59:30 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[01:51:39 WIB] Raka menyerahkan storyboard 'The Feedback Flywheel Paradox' (Neon Kinetic Stage, 7 scene) ke Tari.",
-    "[01:50:26 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[00:20:17 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Over-Center Toggle Blueprint (https://www.facebook.com/reel/1399766962084614)",
-    "[00:20:14 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[00:20:10 WIB] Maya membuka sesi unggah Graph API (Video ID: 1399766962084614)..."
+    "[02:01:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 4488055661457904)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-18",
-    "reels_count": 5
+    "date": "2026-12-19",
+    "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-18 23:41:52 WIB"
+  "last_updated": "2026-12-19 01:44:19 WIB"
 }
