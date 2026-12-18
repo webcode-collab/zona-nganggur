@@ -1,0 +1,86 @@
+{
+  "episode_number": 22,
+  "topic": "Trik Perkalian 9 Cepat",
+  "challenge_question": "58 × 9 = ?",
+  "challenge_answer": "522",
+  "art_direction": "Royal Slate Abacus Grid",
+  "diagram_type": "digit_split",
+  "fb_caption": "Ngapain hitung perkalian sembilan pakai cara susun ke bawah kalau ada cara yang cuma butuh tiga detik? Cukup tambahkan nol di belakang lalu kurangi dengan angka aslinya, langsung ketemu jawabannya!\n\nMetode ini bikin kamu nggak butuh kalkulator lagi saat ujian atau tes kerja. Praktis dan super akurat!\n\nCoba buktikan sendiri: 58 × 9 = ?\nTulis jawaban tercepatmu di kolom komentar dan jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #TrikPerkalian #MatematikaMudah #TipsBelajar",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH NGITUNG KALI 9 SUSUN?",
+      "visual_main": "73 × 9 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Masih ngitung perkalian sembilan pakai cara susun ke bawah? Duh, kelamaan banget! Sini aku kasih tahu cara kilat tiga detik tanpa kalkulator!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK RAKA 💡",
+      "headline": "TRIK PERKALIAN 9 KILAT",
+      "visual_main": "73 × 9 = ?",
+      "visual_sub": "Kuncinya: Kali 10, Lalu Kurangi!",
+      "voice_text": "Oke, perhatiin ya. Misalnya kita mau hitung tujuh puluh tiga dikali sembilan. Ingat kuncinya, sembilan itu sama dengan sepuluh dikurang satu.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ⚡",
+      "headline": "TAMBAH NOL DI BELAKANG",
+      "visual_main": "73 × 10 = 730",
+      "visual_sub": "Cukup tempel angka 0 di akhir!",
+      "voice_text": "Langkah pertama, kalikan tujuh puluh tiga dengan sepuluh. Tinggal tambahin nol di belakangnya, jadi tujuh ratus tiga puluh.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🎯",
+      "headline": "KURANGI ANGKA ASLI",
+      "visual_main": "730 − 73 = 657",
+      "visual_sub": "Hasil Akhir: 657 (Selesai!)",
+      "voice_text": "Langkah kedua, kurangkan tujuh ratus tiga puluh dengan angka awalnya, yaitu tujuh puluh tiga. Tujuh ratus tiga puluh dikurang tujuh puluh tiga hasilnya enam ratus lima puluh tujuh. Beres deh!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU 🏆",
+      "headline": "SEKARANG GILIRAN KAMU!",
+      "visual_main": "58 × 9 = ?",
+      "visual_sub": "Berapa 580 − 58? Tulis di komen!",
+      "voice_text": "Gampang banget, kan? Nah, sekarang coba giliran kamu. Berapa hasil dari lima puluh delapan dikali sembilan? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 6,
+      "badge": "KUIS HARI INI 🚀",
+      "headline": "JANGAN LUPA FOLLOW! ✨",
+      "visual_main": "Simpan & Share Video Ini!",
+      "visual_sub": "Math Trick bareng RAKA",
+      "voice_text": "Mau trik matematika keren lainnya yang bikin kamu jago berhitung? Jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    }
+  ],
+  "visual_system": {
+    "name": "Royal Slate Abacus Grid",
+    "bg_mode": "concentric_arcs",
+    "bg_dark": "#101226",
+    "bg_card": "#191D3A",
+    "accent": "#A78BFA",
+    "highlight": "#FACC15",
+    "success": "#34D399"
+  }
+}
