@@ -1,0 +1,86 @@
+{
+  "episode_number": 21,
+  "topic": "Trik Tukar Persen Cepat",
+  "challenge_question": "46% dari 50 = ?",
+  "challenge_answer": "23",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau hitung persen tapi angka depannya bikin pusing? Tenang, tanda persen ternyata bisa kamu tukar posisinya biar ngitungnya secepat kilat tanpa kalkulator!\n\nCoba buktikan sendiri dengan jawab soal tantangan ini di kolom komentar: 46% dari 50 = berapa ya? Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #TrikPersen #MatematikaMudah #EduReels",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH NGITUNG PERSEN RIBET?",
+      "visual_main": "28% dari 50 = ?",
+      "visual_sub": "Trik Tukar Posisi Cuma 3 Detik!",
+      "voice_text": "Eh, kalau disuruh hitung dua puluh delapan persen dari lima puluh, masih corat-coret rumus pecahan perseratus? Kelamaan!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "TRIK TUKAR POSISI PERSEN",
+      "visual_main": "28% dari 50 = 50% dari 28",
+      "visual_sub": "Tinggal Tukar Tanda Persennya!",
+      "voice_text": "Oke, perhatiin ya. Di matematika, posisi persen itu bisa kita tukar! Jadi, dua puluh delapan persen dari lima puluh itu sama persis dengan lima puluh persen dari dua puluh delapan.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 🔄",
+      "headline": "MAKNA 50 PERSEN",
+      "visual_main": "50% = Setengah (÷ 2)",
+      "visual_sub": "Cukup Bagi Dua Angkanya",
+      "voice_text": "Langkah pertama, ingat kuncinya. Lima puluh persen itu artinya setengah, alias cukup dibagi dua saja.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL KILAT ⚡",
+      "headline": "HITUNG DALAM KEPALA",
+      "visual_main": "28 ÷ 2 = 14",
+      "visual_sub": "28% dari 50 = 14",
+      "voice_text": "Langkah kedua, tinggal ambil angka dua puluh delapan lalu dibagi dua. Dapat hasilnya empat belas! Mudah dan cepat banget, kan?",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU 🫵",
+      "headline": "SAATNYA COBA SENDIRI!",
+      "visual_main": "46% dari 50 = ?",
+      "visual_sub": "Tulis Jawabanmu di Kolom Komentar!",
+      "voice_text": "Sekarang giliran kamu tes sendiri. Berapa hasil dari empat puluh enam persen dari lima puluh? Tulis jawaban kilatmu di komentar!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "CLOSING 🚀",
+      "headline": "SIMPAN & IKUTI KAMI!",
+      "visual_main": "Trik Matematika Cepat",
+      "visual_sub": "Follow untuk episode berikutnya!",
+      "voice_text": "Biar kamu makin update trik hitung kilat lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}
