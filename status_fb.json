@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Lithographic Per...' siap!"
+      "bubble": "Konsep unik 'The Geneva Indexing ...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Lithographic Persona Matrix",
+      "title": "The Geneva Indexing Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 748721,
-      "dub_type": "FULL_BLEED_MINIMAL • 9 Custom Scenes"
+      "engagement_score": 499752,
+      "dub_type": "CARD_STACK • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Lithographic Persona Matrix",
-    "fb_url": "https://www.facebook.com/reel/1153439817473623"
+    "fb_title": "The Geneva Indexing Protocol",
+    "fb_url": "https://www.facebook.com/reel/1997994841608859"
   },
   "logs": [
+    "[10:47:56 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Geneva Indexing Protocol (https://www.facebook.com/reel/1997994841608859)",
+    "[10:47:53 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[10:47:51 WIB] Maya membuka sesi unggah Graph API (Video ID: 1997994841608859)...",
+    "[10:47:50 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 49.7s (8 scene).",
+    "[10:45:41 WIB] Tari merender 'The Geneva Indexing Protocol' (49.7s @ 30fps, mode=custom)...",
+    "[10:45:41 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[10:44:46 WIB] Raka menyerahkan storyboard 'The Geneva Indexing Protocol' (Warm Studio Explainer, 8 scene) ke Tari.",
+    "[10:43:41 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[03:50:54 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Lithographic Persona Matrix (https://www.facebook.com/reel/1153439817473623)",
     "[03:50:51 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[03:50:48 WIB] Maya membuka sesi unggah Graph API (Video ID: 1153439817473623)...",
@@ -76,22 +84,14 @@
     "[00:11:03 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[16:17:33 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Variable Orifice Throttle (https://www.facebook.com/reel/1957109565278574)",
     "[16:17:31 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:17:28 WIB] Maya membuka sesi unggah Graph API (Video ID: 1957109565278574)...",
-    "[16:17:27 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 40.8s (7 scene).",
-    "[16:15:36 WIB] Tari merender 'The Variable Orifice Throttle' (40.8s @ 30fps, mode=custom)...",
-    "[16:15:36 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[16:05:47 WIB] Raka menyerahkan storyboard 'The Variable Orifice Throttle' (Minimalist Monochrome Pop, 7 scene) ke Tari.",
-    "[16:02:19 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
-    "[11:32:50 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Hydrostatic Lock Paradox (https://www.facebook.com/reel/1928415408332956)",
-    "[11:32:46 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[11:32:43 WIB] Maya membuka sesi unggah Graph API (Video ID: 1928415408332956)..."
+    "[16:17:28 WIB] Maya membuka sesi unggah Graph API (Video ID: 1957109565278574)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-18",
-    "reels_count": 3
+    "reels_count": 4
   },
   "active_work": 0,
-  "last_updated": "2026-12-18 03:50:54 WIB"
+  "last_updated": "2026-12-18 10:47:57 WIB"
 }

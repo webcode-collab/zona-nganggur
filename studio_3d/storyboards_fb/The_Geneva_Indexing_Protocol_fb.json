@@ -1,0 +1,82 @@
+{
+  "topic": "The Geneva Indexing Protocol",
+  "angle": "Mental Clarity, Overthinking & Decision Velocity",
+  "art_direction": "Warm Studio Explainer",
+  "fb_caption": "Overthinking feels like tireless labor, but continuous mental spinning delivers zero forward progress. When you let your mind freewheel without mechanical constraint, cognitive friction burns up your best energy without locking in a single result.\n\nPrecision machines don't run on endless freewheeling; they rely on Geneva indexing mechanisms that physically lock out distraction between crisp, deliberate advances. Are you letting your thoughts idle in place, or are you indexing them into locked steps?\n\n#MotionPulse #MentalModels #Psychology #DecisionVelocity #Overthinking #ProductivityHacks",
+  "segments": [
+    {
+      "text": "Your brain spins endless scenarios, yet not a single practical decision moves forward.",
+      "headline": "ENDLESS INTERNAL ROTATION",
+      "highlight_word": "ROTATION",
+      "tag": "01 // FRICTION",
+      "metric_label": "CHURN: 94%",
+      "custom_visual_brief": "Warm cream canvas (#FBF9F5). In a central card stack container, render an overhead schematic of an unconstrained brass flywheel spinning rapidly around a glowing ochre pivot. Floating telemetry shows rotational jitter without translation. A card at the top of the stack tilts erratically under high RPM friction sparks."
+    },
+    {
+      "text": "Continuous mental churn feels productive, but continuous rotation generates zero forward kinetic progress.",
+      "headline": "FALSE KINETIC MOTION",
+      "highlight_word": "FALSE",
+      "tag": "02 // PARADOX",
+      "metric_label": "TORQUE: 0.0 NM",
+      "custom_visual_brief": "A warm charcoal card drops into the stack with a soft haptic thud. The continuous wheel is depicted grinding against an idle gear tooth, spitting tiny terracotta dust particles. A vector torque dial vibrates violently while pinned at absolute zero, illustrating exhausting yet motionless mental activity."
+    },
+    {
+      "text": "A Geneva drive solves this by converting continuous spin into discrete, decisive steps.",
+      "headline": "THE INDEXING MECHANISM",
+      "highlight_word": "INDEXING",
+      "tag": "03 // MECHANISM",
+      "metric_label": "DWELL: 75 DEG",
+      "custom_visual_brief": "The card stack morphs: a Maltese cross mechanism (four radial slotted quadrants in matte charcoal) appears beneath a rotating terracotta drive wheel fitted with a single polished cylindrical pin. Studio drop shadows delineate the mechanical depth as the rotating drive enters the field of view."
+    },
+    {
+      "text": "Between movements, a curved locking cam physically blocks every wandering stray thought.",
+      "headline": "SECURE THE CAM",
+      "highlight_word": "SECURE",
+      "tag": "04 // LOCK",
+      "metric_label": "STABILITY: 100%",
+      "custom_visual_brief": "Close-up macro canvas framing: The circular crescent collar of the warm terracotta drive wheel mates flush against the concave boundary of the Maltese cross card. Concentric radial boundary rings light up in sage green, illustrating total mechanical lock and the complete prevention of wandering doubt."
+    },
+    {
+      "text": "The drive pin enters only one precise slot, forcing singular forward commitment.",
+      "headline": "COMMIT ONE SLOT",
+      "highlight_word": "COMMIT",
+      "tag": "05 // ENGAGEMENT",
+      "metric_label": "ENGAGE: PIN 01",
+      "custom_visual_brief": "Dynamic trajectory track: The terracotta pin glides smoothly into a solitary machined linear slot on the top card. A sharp linear highlight sweeps across the slot channel. The card stack shifts ninety degrees in a single, crisp, satisfying rotational transition, locking out all alternative channels."
+    },
+    {
+      "text": "Overthinking stops when you replace open-ended contemplation with strict, timed indexing cycles.",
+      "headline": "MANDATE DISCRETE CYCLES",
+      "highlight_word": "DISCRETE",
+      "tag": "06 // DISPATCH",
+      "metric_label": "VELOCITY: 4.8X",
+      "custom_visual_brief": "Split visual telemetry inside a stacked card window: Left side displays a jagged, noisy waveform flatlining; right side reveals clean, periodic ninety-degree step pulses rendered in bold terracotta ink. Each mechanical indexing pulse pushes a finished decision card cleanly into an archival tray below."
+    },
+    {
+      "text": "Each decisive click locks out regret, securing immediate ground before turning again.",
+      "headline": "LOCK OUT REGRET",
+      "highlight_word": "LOCK",
+      "tag": "07 // ADVANCE",
+      "metric_label": "REGRET: 0%",
+      "custom_visual_brief": "The Maltese cross completes its step. An illuminated detent pawl drops into place with an expanding radial shockwave on the warm studio canvas. The prior slot instantly closes with an elegant sliding hatchway, visually demonstrating that backward revision is physically impossible."
+    },
+    {
+      "text": "Stop spinning free wheels; lock your thoughts into irreversible forward indexing steps.",
+      "headline": "INDEX EVERY CHOICE",
+      "highlight_word": "INDEX",
+      "tag": "08 // MASTERY",
+      "metric_label": "CLARITY: LOCKED",
+      "custom_visual_brief": "Isometric card stack finale: A series of four interconnected Geneva units tick in synchronized, rhythmic harmony. The entire warm cream workspace displays clean, ordered vector trajectories, with discrete card layers sliding forward into an illuminated horizon of definitive, locked progress."
+    }
+  ],
+  "visual_system": {
+    "name": "Warm Studio Explainer",
+    "layout_mode": "card_stack",
+    "bg_mode": "diagonal_lines",
+    "font_heading": "Georgia, serif",
+    "bg_dark": "#110E0C",
+    "bg_mid": "#211A15",
+    "accent": "#34D399",
+    "highlight": "#FBBF24"
+  }
+}
