@@ -1,25 +1,26 @@
 {
-  "last_episode": 19,
+  "last_episode": 20,
   "topics": [
-    "Trik Kuadrat Angka Kepala 5",
-    "Trik Perkalian Angka 11 dalam 3 Detik",
-    "Trik Perkalian 111 Cepat",
-    "Trik Pembagian 25 Cepat",
-    "Trik Perkalian 25 Cepat",
     "Trik Perkalian 125 Cepat",
-    "Trik Perkalian Mendekati 100",
-    "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
-    "Trik Perkalian Angka 99 dalam 3 Detik",
-    "Trik Perkalian Belasan Cepat",
-    "Trik Pengurangan dari 1000 Tanpa Pinjam",
-    "Trik Persentase Cepat Coret Nol",
-    "Trik Perkalian 5 Cepat",
+    "Trik Pembagian 25 Cepat",
+    "Trik Kuadrat Angka Kepala 5",
     "Trik Kuadrat Angka Berakhiran 5",
     "Trik Kuadrat Angka Dekat 50",
-    "Trik Pembagian 5 Tanpa Porogapit",
+    "Trik Pengurangan dari 1000 Tanpa Pinjam",
+    "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
+    "Trik Perkalian 111 Cepat",
+    "Trik Pecahan Kupu-Kupu",
+    "Trik Perkalian Belasan Cepat",
     "Trik Kuadrat Angka Kepala 5 Puluhan Lain",
+    "Trik Pembagian 5 Tanpa Porogapit",
+    "Trik Perkalian Mendekati 100",
+    "Trik Perkalian 5 Cepat",
+    "Trik Persentase Cepat Coret Nol",
+    "Trik Perkalian 25 Cepat",
+    "Trik Perkalian Angka 99 dalam 3 Detik",
+    "Trik Perkalian 50 Cepat",
     "Trik Perkalian 15 Cepat",
-    "Trik Pecahan Kupu-Kupu"
+    "Trik Perkalian Angka 11 dalam 3 Detik"
   ],
   "styles": [
     "Emerald Smart-Board Studio",
@@ -37,7 +38,8 @@
     "Royal Slate Abacus Grid",
     "Navy Blueprint Chalkboard",
     "Obsidian Geometric Lab",
-    "Royal Slate Abacus Grid"
+    "Royal Slate Abacus Grid",
+    "Navy Blueprint Chalkboard"
   ],
   "published_files": [
     "Ep4: Trik Pembagian 5 Tanpa Porogapit (ID:3105123779879564)",
@@ -55,7 +57,8 @@
     "Ep16: Trik Kuadrat Angka Kepala 5 Puluhan Lain (ID:1174616011787540)",
     "Ep17: Trik Perkalian 125 Cepat (ID:1655075255817318)",
     "Ep18: Trik Kuadrat Angka Dekat 50 (ID:1661540242475995)",
-    "Ep19: Trik Perkalian 111 Cepat (ID:1875824330213822)"
+    "Ep19: Trik Perkalian 111 Cepat (ID:1875824330213822)",
+    "Ep20: Trik Perkalian 50 Cepat (ID:2360422827886696)"
   ],
   "replied_comment_ids": []
 }

@@ -1,0 +1,86 @@
+{
+  "episode_number": 20,
+  "topic": "Trik Perkalian 50 Cepat",
+  "challenge_question": "86 × 50 = ?",
+  "challenge_answer": "4300",
+  "art_direction": "Navy Blueprint Chalkboard",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau hitung perkalian 50 hanya dalam 3 detik tanpa kalkulator? Kuncinya bukan dikali, tapi dibagi dua lalu ditambah dua nol di belakangnya! Rahasia hitung cepat ini bikin soal sulit terasa super gampang.\n\nCoba buktikan sendiri dengan jawab soal tantangan ini: 86 × 50 = ? Tulis jawaban kamu di kolom komentar ya! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikHitung #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG PERKALIAN 50 SUSUN?",
+      "visual_main": "64 × 50 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal enam puluh empat dikali lima puluh, masih pakai cara hitung susun yang lama dan ribet? Sini Raka kasih tahu trik tiga detik!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL UTAMA 💡",
+      "headline": "PERHATIKAN SOALNYA!",
+      "visual_main": "64 × 50 = ?",
+      "visual_sub": "Tanpa Kalkulator Sama Sekali",
+      "voice_text": "Oke, perhatiin ya! Kita bakal hitung enam puluh empat dikali lima puluh tanpa kalkulator sama sekali.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✂️",
+      "headline": "BAGI DUA ANGKA DEPAN",
+      "visual_main": "64 ÷ 2 = 32",
+      "visual_sub": "Cukup Bagi 2 Angka Depannya",
+      "voice_text": "Langkah pertama, angka enam puluh empat tinggal kamu bagi dua. Hasilnya adalah tiga puluh dua.",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL ✅",
+      "headline": "TAMBAHKAN DUA NOL",
+      "visual_main": "32 + \"00\" = 3200",
+      "visual_sub": "64 × 50 = 3200",
+      "voice_text": "Langkah kedua, tinggal tambahkan dua angka nol di belakang tiga puluh dua. Jadi jawabannya tiga ribu dua ratus. Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN PENONTON 🎯",
+      "headline": "TES KEMAMPUANMU!",
+      "visual_main": "86 × 50 = ?",
+      "visual_sub": "Ketik Jawabanmu di Komentar!",
+      "voice_text": "Sekarang giliran kamu! Berapa hasil dari delapan puluh enam dikali lima puluh? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 👋",
+      "headline": "FOLLOW UNTUK TRIK LAINNYA!",
+      "visual_main": "Like & Share Video Ini!",
+      "visual_sub": "Episode 21 Tayang Besok",
+      "voice_text": "Kalau kamu suka trik matematika seru kayak gini, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Navy Blueprint Chalkboard",
+    "bg_mode": "math_grid",
+    "bg_dark": "#0D192B",
+    "bg_card": "#13233A",
+    "accent": "#38BDF8",
+    "highlight": "#FFB800",
+    "success": "#22C55E"
+  }
+}
