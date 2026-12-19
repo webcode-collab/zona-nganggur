@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Induced Drag Vor...' siap!"
+      "bubble": "Konsep unik 'The Zero-Backlash Co...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Induced Drag Vortex",
+      "title": "The Zero-Backlash Coupling",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 839228,
-      "dub_type": "CARD_STACK • 9 Custom Scenes"
+      "engagement_score": 656569,
+      "dub_type": "FULL_BLEED_MINIMAL • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Induced Drag Vortex",
-    "fb_url": "https://www.facebook.com/reel/3069107630097705"
+    "fb_title": "The Zero-Backlash Coupling",
+    "fb_url": "https://www.facebook.com/reel/1438462764778045"
   },
   "logs": [
+    "[03:03:00 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Zero-Backlash Coupling (https://www.facebook.com/reel/1438462764778045)",
+    "[03:02:55 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[03:02:52 WIB] Maya membuka sesi unggah Graph API (Video ID: 1438462764778045)...",
+    "[03:02:50 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 45.5s (8 scene).",
+    "[03:00:51 WIB] Tari merender 'The Zero-Backlash Coupling' (45.5s @ 30fps, mode=custom)...",
+    "[03:00:51 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[02:56:34 WIB] Raka menyerahkan storyboard 'The Zero-Backlash Coupling' (Minimalist Monochrome Pop, 8 scene) ke Tari.",
+    "[02:55:26 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[01:14:14 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Induced Drag Vortex (https://www.facebook.com/reel/3069107630097705)",
     "[01:14:12 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[01:14:09 WIB] Maya membuka sesi unggah Graph API (Video ID: 3069107630097705)...",
@@ -76,22 +84,14 @@
     "[15:47:10 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[10:53:26 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Bistable Detent Threshold (https://www.facebook.com/reel/1750179863332087)",
     "[10:53:23 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[10:53:20 WIB] Maya membuka sesi unggah Graph API (Video ID: 1750179863332087)...",
-    "[10:53:18 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 40.5s (7 scene).",
-    "[10:51:23 WIB] Tari merender 'The Bistable Detent Threshold' (40.5s @ 30fps, mode=custom)...",
-    "[10:51:23 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[10:40:49 WIB] Raka menyerahkan storyboard 'The Bistable Detent Threshold' (Warm Studio Explainer, 7 scene) ke Tari.",
-    "[10:39:25 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[03:57:01 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Supercritical Phase Shift (https://www.facebook.com/reel/2690155691430586)",
-    "[03:56:59 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[03:56:56 WIB] Maya membuka sesi unggah Graph API (Video ID: 2690155691430586)..."
+    "[10:53:20 WIB] Maya membuka sesi unggah Graph API (Video ID: 1750179863332087)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-20",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-20 01:14:14 WIB"
+  "last_updated": "2026-12-20 03:03:00 WIB"
 }
