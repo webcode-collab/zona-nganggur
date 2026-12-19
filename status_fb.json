@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Bistable Detent ...' siap!"
+      "bubble": "Konsep unik 'The Deadbeat Damping...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Bistable Detent Threshold",
+      "title": "The Deadbeat Damping Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 670402,
-      "dub_type": "CARD_STACK • 7 Custom Scenes"
+      "engagement_score": 393322,
+      "dub_type": "EDITORIAL_SPLIT • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Bistable Detent Threshold",
-    "fb_url": "https://www.facebook.com/reel/1750179863332087"
+    "fb_title": "The Deadbeat Damping Protocol",
+    "fb_url": "https://www.facebook.com/reel/1172973178712207"
   },
   "logs": [
+    "[15:53:54 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Deadbeat Damping Protocol (https://www.facebook.com/reel/1172973178712207)",
+    "[15:53:50 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[15:53:46 WIB] Maya membuka sesi unggah Graph API (Video ID: 1172973178712207)...",
+    "[15:53:45 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 43.9s (7 scene).",
+    "[15:51:49 WIB] Tari merender 'The Deadbeat Damping Protocol' (43.9s @ 30fps, mode=custom)...",
+    "[15:51:49 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[15:48:48 WIB] Raka menyerahkan storyboard 'The Deadbeat Damping Protocol' (Swiss Editorial Split, 7 scene) ke Tari.",
+    "[15:47:10 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[10:53:26 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Bistable Detent Threshold (https://www.facebook.com/reel/1750179863332087)",
     "[10:53:23 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[10:53:20 WIB] Maya membuka sesi unggah Graph API (Video ID: 1750179863332087)...",
@@ -76,22 +84,14 @@
     "[01:39:30 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[16:07:00 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Tapered Collet Protocol (https://www.facebook.com/reel/2054315085250138)",
     "[16:06:58 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:06:53 WIB] Maya membuka sesi unggah Graph API (Video ID: 2054315085250138)...",
-    "[16:06:52 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 49.4s (9 scene).",
-    "[16:04:44 WIB] Tari merender 'The Tapered Collet Protocol' (49.4s @ 30fps, mode=custom)...",
-    "[16:04:44 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[16:03:35 WIB] Raka menyerahkan storyboard 'The Tapered Collet Protocol' (Cyber Telemetry Blueprint, 9 scene) ke Tari.",
-    "[15:59:14 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
-    "[10:47:56 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Geneva Indexing Protocol (https://www.facebook.com/reel/1997994841608859)",
-    "[10:47:53 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[10:47:51 WIB] Maya membuka sesi unggah Graph API (Video ID: 1997994841608859)..."
+    "[16:06:53 WIB] Maya membuka sesi unggah Graph API (Video ID: 2054315085250138)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-19",
-    "reels_count": 3
+    "reels_count": 4
   },
   "active_work": 0,
-  "last_updated": "2026-12-19 10:53:28 WIB"
+  "last_updated": "2026-12-19 15:53:55 WIB"
 }
