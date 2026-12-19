@@ -1,0 +1,86 @@
+{
+  "episode_number": 24,
+  "topic": "Trik Perkalian Angka Berakhiran 1",
+  "challenge_question": "61 × 21 = ?",
+  "challenge_answer": "1281",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Ngitung perkalian dua digit berakhiran angka satu ternyata nggak butuh waktu sampai sepuluh detik! Cukup gunakan metode pisah tiga bagian: kalikan angka depan, jumlahkan angka depan, lalu tutup dengan angka satu.\n\nTrik simpel ini dijamin bikin kamu serasa punya kalkulator otomatis di kepala pas ngerjain soal ujian atau tes seleksi kerja.\n\nCoba buktikan sekarang: 61 × 21 = ? Tulis jawabanmu di kolom komentar dan jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikHitung #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH NGITUNG SUSUN KE BAWAH?!",
+      "visual_main": "51 × 31 = ?",
+      "visual_sub": "Trik 3 Detik Tanpa Cakar Kertas!",
+      "voice_text": "Masih ngitung perkalian dua digit pakai cara susun ke bawah yang bikin pusing? Sini aku kasih tahu trik tiga detiknya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "PERHATIKAN POLANYA 🎯",
+      "headline": "KHUSUS ANGKA BERAKHIRAN 1",
+      "visual_main": "51 × 31",
+      "visual_sub": "Trik khusus perkalian angka berakhiran 1",
+      "voice_text": "Oke, perhatiin ya! Kalau kamu ketemu dua angka yang sama-sama berakhiran satu, kayak lima puluh satu dikali tiga puluh satu, begini caranya.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ⚡",
+      "headline": "TULIS 1 LALU JUMLAHKAN DEPAN",
+      "visual_main": "[ 5 + 3 ] & [ 1 ]",
+      "visual_sub": "Belakang: 1 | Tengah: 5 + 3 = 8",
+      "voice_text": "Pertama, angka paling belakang pasti satu. Terus buat angka tengahnya, cukup jumlahkan angka depannya: lima ditambah tiga, hasilnya delapan!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🎉",
+      "headline": "KALIKAN ANGKA DEPAN!",
+      "visual_main": "5 × 3 = 15 ➔ 1581",
+      "visual_sub": "Gabungkan: [15] [8] [1] = 1581 ✅",
+      "voice_text": "Terakhir, kalikan angka depannya: lima dikali tiga hasilnya lima belas. Gabungkan semuanya, jadi seribu lima ratus delapan puluh satu. Gampang banget, kan?",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN BUAT KAMU 🔥",
+      "headline": "COBA TEBAK DALAM 3 DETIK!",
+      "visual_main": "61 × 21 = ?",
+      "visual_sub": "Berapa hasilnya? Tulis di komentar!",
+      "voice_text": "Sekarang giliran kamu! Coba hitung enam puluh satu dikali dua puluh satu. Tulis jawaban kamu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "SIMPAN & SHARE 🚀",
+      "headline": "MAU TRIK LAINNYA?",
+      "visual_main": "FOLLOW FOR MORE!",
+      "visual_sub": "Biar Nggak Ketinggalan Trik Hitung Cepat!",
+      "voice_text": "Biar kemampuan matematika kamu makin jago, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}
