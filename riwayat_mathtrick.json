@@ -1,30 +1,31 @@
 {
-  "last_episode": 24,
+  "last_episode": 25,
   "topics": [
-    "Trik Pengurangan dari 1000 Tanpa Pinjam",
-    "Trik Pembagian 5 Tanpa Porogapit",
-    "Trik Kuadrat Angka Kepala 5 Puluhan Lain",
-    "Trik Perkalian 50 Cepat",
+    "Trik Perkalian Selisih Dua Angka",
+    "Trik Perkalian Belasan Cepat",
+    "Trik Perkalian 15 Cepat",
     "Trik Pembagian 25 Cepat",
     "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
-    "Trik Perkalian 125 Cepat",
-    "Trik Perkalian Belasan Cepat",
-    "Trik Perkalian Mendekati 100",
-    "Trik Kuadrat Angka Berakhiran 5",
-    "Trik Perkalian 15 Cepat",
-    "Trik Perkalian Selisih Dua Angka",
-    "Trik Perkalian 25 Cepat",
-    "Trik Perkalian 9 Cepat",
-    "Trik Perkalian 111 Cepat",
-    "Trik Perkalian Angka 99 dalam 3 Detik",
-    "Trik Kuadrat Angka Dekat 50",
-    "Trik Pecahan Kupu-Kupu",
-    "Trik Perkalian Angka Berakhiran 1",
-    "Trik Tukar Persen Cepat",
+    "Trik Pembagian 5 Tanpa Porogapit",
     "Trik Perkalian Angka 11 dalam 3 Detik",
-    "Trik Persentase Cepat Coret Nol",
     "Trik Perkalian 5 Cepat",
-    "Trik Kuadrat Angka Kepala 5"
+    "Trik Perkalian Mendekati 100",
+    "Trik Tukar Persen Cepat",
+    "Trik Perkalian 9 Cepat",
+    "Trik Pengurangan dari 1000 Tanpa Pinjam",
+    "Trik Perkalian Angka Berakhiran 1",
+    "Trik Hitung 15 Persen Cepat",
+    "Trik Pecahan Kupu-Kupu",
+    "Trik Kuadrat Angka Kepala 5",
+    "Trik Persentase Cepat Coret Nol",
+    "Trik Kuadrat Angka Kepala 5 Puluhan Lain",
+    "Trik Kuadrat Angka Dekat 50",
+    "Trik Perkalian 50 Cepat",
+    "Trik Perkalian 111 Cepat",
+    "Trik Kuadrat Angka Berakhiran 5",
+    "Trik Perkalian 25 Cepat",
+    "Trik Perkalian 125 Cepat",
+    "Trik Perkalian Angka 99 dalam 3 Detik"
   ],
   "styles": [
     "Emerald Smart-Board Studio",
@@ -47,7 +48,8 @@
     "Obsidian Geometric Lab",
     "Royal Slate Abacus Grid",
     "Navy Blueprint Chalkboard",
-    "Obsidian Geometric Lab"
+    "Obsidian Geometric Lab",
+    "Emerald Smart-Board Studio"
   ],
   "published_files": [
     "Ep4: Trik Pembagian 5 Tanpa Porogapit (ID:3105123779879564)",
@@ -70,7 +72,8 @@
     "Ep21: Trik Tukar Persen Cepat (ID:1184938687520766)",
     "Ep22: Trik Perkalian 9 Cepat (ID:1814177926307425)",
     "Ep23: Trik Perkalian Selisih Dua Angka (ID:3606746379497512)",
-    "Ep24: Trik Perkalian Angka Berakhiran 1 (ID:1126367240451716)"
+    "Ep24: Trik Perkalian Angka Berakhiran 1 (ID:1126367240451716)",
+    "Ep25: Trik Hitung 15 Persen Cepat (ID:2132100941006178)"
   ],
   "replied_comment_ids": []
 }

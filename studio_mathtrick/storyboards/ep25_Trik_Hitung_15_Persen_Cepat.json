@@ -1,0 +1,86 @@
+{
+  "episode_number": 25,
+  "topic": "Trik Hitung 15 Persen Cepat",
+  "challenge_question": "15% dari 160 = ?",
+  "challenge_answer": "24",
+  "art_direction": "Emerald Smart-Board Studio",
+  "diagram_type": "digit_split",
+  "fb_caption": "Sering bingung pas mau hitung diskon atau tip 15%? Jangan pakai cara lama yang ribet dikali 15 lalu dibagi 100! Cukup pakai trik pecah 10% ditambah 5%, hasilnya langsung ketemu dalam 3 detik tanpa kalkulator.\n\nSekarang giliran kamu buktikan kemudahan trik ini. Berapa 15% dari 160? Tulis jawabanmu di kolom komentar! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #TrikPersen #MatematikaMudah #MatematikaReels",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH KALI 15 BAGI 100?!",
+      "visual_main": "15% dari 80 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau mau hitung lima belas persen, masih dikali lima belas terus dibagi seratus? Ribet banget, pusing duluan! Sini, aku kasih trik kilat tiga detik tanpa kalkulator!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 💡",
+      "headline": "PECAH JADI 10% + 5%",
+      "visual_main": "15% dari 80",
+      "visual_sub": "15% = 10% + 5%",
+      "voice_text": "Oke, perhatiin ya! Kuncinya, lima belas persen itu cukup kita pecah jadi sepuluh persen ditambah lima persen. Simpel banget, kan?",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ⚡",
+      "headline": "CARI 10% (GESER KOMA)",
+      "visual_main": "10% dari 80 = 8",
+      "visual_sub": "Coret nol atau geser satu koma",
+      "voice_text": "Langkah pertama, cari sepuluh persennya dulu. Tinggal coret satu angka nol di belakang delapan puluh, hasilnya delapan. Gampang banget kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🎯",
+      "headline": "TAMBAHKAN SEPARUHNYA",
+      "visual_main": "8 + 4 = 12",
+      "visual_sub": "10% = 8 | 5% = 4 | Total = 12",
+      "voice_text": "Langkah kedua, lima persen itu kan separuh dari sepuluh persen. Berarti separuh dari delapan adalah empat. Sekarang jumlahin deh, delapan ditambah empat hasilnya dua belas! Beres dalam sekejap!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU 🏆",
+      "headline": "GILIRAN KAMU COBA!",
+      "visual_main": "15% dari 160 = ?",
+      "visual_sub": "Cari 10%, lalu tambahkan separuhnya!",
+      "voice_text": "Sekarang giliran kamu yang tes trik ini! Coba tebak, berapa lima belas persen dari seratus enam puluh? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO ✨",
+      "headline": "SIMPAN & BAGIKAN!",
+      "visual_main": "FOLLOW @MathTrick",
+      "visual_sub": "Belajar Matematika Jadi Mudah & Seru!",
+      "voice_text": "Biar kamu makin jago dan nggak ketinggalan trik hitung cepat lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    }
+  ],
+  "visual_system": {
+    "name": "Emerald Smart-Board Studio",
+    "bg_mode": "diagonal_rulers",
+    "bg_dark": "#071A17",
+    "bg_card": "#0E2924",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#38BDF8"
+  }
+}
