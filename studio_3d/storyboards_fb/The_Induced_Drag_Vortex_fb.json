@@ -1,0 +1,90 @@
+{
+  "topic": "The Induced Drag Vortex",
+  "angle": "Systems Thinking & Second-Order Consequences",
+  "art_direction": "Warm Studio Explainer",
+  "fb_caption": "When you force sudden aggressive output, you create an invisible aerodynamic wake that penalizes your entire system. In flight dynamics, cranking the angle of attack for immediate lift spills high pressure over wingtips, spawning powerful counter-rotating vortices that bleed forward airspeed and drain fuel.\n\nEvery emergency acceleration creates systemic drag that your future self must pay for. Are you designing wide, sustainable lift, or are you suffocating in your own trailing turbulence?\n\n#MotionPulse #MentalModels #Psychology #SystemsThinking #DecisionMaking #Aerodynamics",
+  "segments": [
+    {
+      "text": "Forcing aggressive upward lift creates an invisible aerodynamic tax trailing right behind you.",
+      "headline": "FORCE CREATES INVISIBLE DRAG",
+      "highlight_word": "DRAG",
+      "tag": "01 // IMPULSE",
+      "metric_label": "LIFT ANGLE: +18 DEG",
+      "custom_visual_brief": "Warm Studio cream card background (#F8F4EE). A crisp charcoal geometric airfoil pitches upward aggressively at 18 degrees. Terracotta streamlines curve abruptly over the camber, generating faint pulsating suction ripples on top and dense amber compression grids underneath."
+    },
+    {
+      "text": "High pressure beneath the wing spills violently outward toward the low-pressure surface.",
+      "headline": "PRESSURE SPILLS AROUND EDGES",
+      "highlight_word": "SPILLS",
+      "tag": "02 // PRESSURE",
+      "metric_label": "DELTA P: 4.8 KPA",
+      "custom_visual_brief": "Cross-section camera shifts to head-on isometric perspective. Amber high-pressure vector arrows beneath the wing tip curl upward around the edge, leaking violently into the pale cream low-pressure zone above, forming a curling spiral wireframe."
+    },
+    {
+      "text": "This curling airflow locks into massive twin tornadoes spiraling off wing tips.",
+      "headline": "TWIN VORTICES IGNITE OUTWARD",
+      "highlight_word": "VORTICES",
+      "tag": "03 // SPIRAL",
+      "metric_label": "CIRCULATION: 420 M2/S",
+      "custom_visual_brief": "Card stacks backward to reveal full wingspan. Two deep terracotta corkscrew vortex ribbons spin rapidly off both wingtips, trailing backward in 3D perspective with particle tracers spiraling inward toward dense focal cores."
+    },
+    {
+      "text": "You burn exponentially more fuel simply maintaining altitude against your own wake.",
+      "headline": "ENERGY BLEEDS INTO TURBULENCE",
+      "highlight_word": "BLEEDS",
+      "tag": "04 // PENALTY",
+      "metric_label": "THRUST LOSS: 38%",
+      "custom_visual_brief": "Card splits horizontally. An amber forward velocity vector shrinks by 40%, while a backward-pulling crimson drag bracket expands exponentially. A mechanical fuel dial sweeps counterclockwise into red hash marks as the vortex trails grow denser."
+    },
+    {
+      "text": "Short-term altitude rises while forward airspeed rapidly decays toward a dangerous stall.",
+      "headline": "ALTITUDE MASKS DECAYING VELOCITY",
+      "highlight_word": "MASKS",
+      "tag": "05 // DELUSION",
+      "metric_label": "AIRSPEED: 112 KTS",
+      "custom_visual_brief": "A dual-axis studio coordinate card. A dotted terracotta altitude curve spikes upward while a solid charcoal velocity line dives downward. The two lines cross at an amber warning node marked with vibrating dashed boundary rings."
+    },
+    {
+      "text": "The wake turbulence lingers behind, destabilizing every system entering your recent path.",
+      "headline": "WAKE SHADOW STALLS DOWNSTREAM",
+      "highlight_word": "DOWNSTREAM",
+      "tag": "06 // IMPACT",
+      "metric_label": "DOWNWASH: -14 M/S",
+      "custom_visual_brief": "Top-down schematic view. The primary craft exits the frame top, leaving massive expanding amber concentric wake fields behind. Three smaller follower nodes enter the wake field and violently oscillate, knocked off their clean trajectory paths."
+    },
+    {
+      "text": "Increasing the wing aspect ratio distributes the pressure gradient across wider spans.",
+      "headline": "DISTRIBUTE SPAN OVER TENSION",
+      "highlight_word": "DISTRIBUTE",
+      "tag": "07 // ARCHITECTURE",
+      "metric_label": "ASPECT RATIO: 10.4",
+      "custom_visual_brief": "A fresh cream card slides smoothly over the previous layer. The stubby high-drag wing morphs into an ultra-slender glider wing spanning the card width. Pressure vector arrows space out evenly into calm, ultra-thin slate lines."
+    },
+    {
+      "text": "Smooth vertical winglets redirect spillover energy, converting parasitic drag back into thrust.",
+      "headline": "REDIRECT SPILLOVER INTO THRUST",
+      "highlight_word": "THRUST",
+      "tag": "08 // REDESIGN",
+      "metric_label": "VORTEX DAMPING: 84%",
+      "custom_visual_brief": "Zoom into the wingtip. An elegant vertical terracotta winglet unfolds upward like an architectural fin. The curling spiral stream meets the curved surface, untwisting cleanly into straight horizontal flow lines that push forward."
+    },
+    {
+      "text": "Sustainable elevation demands aerodynamic harmony, not brute force against systemic friction.",
+      "headline": "CLIMB THROUGH LAMINAR EFFICIENCY",
+      "highlight_word": "EFFICIENCY",
+      "tag": "09 // MASTERY",
+      "metric_label": "TOTAL EFFICIENCY: 97%",
+      "custom_visual_brief": "Final centered master card. The streamlined silhouette glides upward at an optimal shallow glide slope through whisper-thin laminar streamlines. Behind it, trails remain completely flat, clear, and turbulence-free with a steady warm studio glow."
+    }
+  ],
+  "visual_system": {
+    "name": "Warm Studio Explainer",
+    "layout_mode": "card_stack",
+    "bg_mode": "diagonal_lines",
+    "font_heading": "Georgia, serif",
+    "bg_dark": "#110E0C",
+    "bg_mid": "#211A15",
+    "accent": "#34D399",
+    "highlight": "#FBBF24"
+  }
+}
