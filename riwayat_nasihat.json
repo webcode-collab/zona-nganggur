@@ -8,7 +8,8 @@
     "2026-12-18_shift3_2130",
     "2026-12-18_shift2_1830",
     "2026-12-19_shift3_2130",
-    "2026-12-19_shift2_1830"
+    "2026-12-19_shift2_1830",
+    "2026-12-20_shift3_2130"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -21,7 +22,8 @@
     "Napas di Ujung Lelah",
     "Sisa Embun di Pintu Tua",
     "Membasuh Letih Tepian Hari",
-    "Akar Kuat dalam Badai"
+    "Akar Kuat dalam Badai",
+    "Gurat Lelah Punggung Kota"
   ],
   "logs": [
     {
@@ -126,6 +128,16 @@
       "durasi_detik": 80.5,
       "jumlah_scene": 10,
       "video_id": "2280739712474322"
+    },
+    {
+      "waktu_wib": "2026-12-20 01:45:16 WIB",
+      "slot": "2026-12-20_shift3_2130",
+      "tema": "beban_hidup",
+      "judul": "Gurat Lelah Punggung Kota",
+      "pakaian": "Kemeja Lengan Panjang",
+      "durasi_detik": 79.6,
+      "jumlah_scene": 8,
+      "video_id": "1679482930568091"
     }
   ],
   "recent_worlds": [
@@ -135,7 +147,8 @@
     "teras_malam",
     "depan_cermin",
     "kamar_tengah_malam",
-    "meja_makan"
+    "meja_makan",
+    "halte_hujan"
   ],
   "recent_outfits": [
     "kemeja_pendek_harian",
@@ -143,6 +156,7 @@
     "kaos_pendek_kasual",
     "polo_kerah_santai",
     "jaket_hoodie_malam",
-    "kemeja_pendek_harian"
+    "kemeja_pendek_harian",
+    "kemeja_panjang_rapi"
   ]
 }
