@@ -3,44 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { width: 720px; height: 1280px; overflow: hidden; background: #080b10; }
-  canvas { display: block; width: 720px; height: 1280px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 720px; height: 1280px; overflow: hidden; background: #080b10; }
+canvas { display: block; width: 720px; height: 1280px; }
 </style>
 </head>
 <body>
 <canvas id="stage" width="720" height="1280"></canvas>
 <script>
 const W = 720, H = 1280;
-const DURATION = 79.558;
-const JUDUL = "Gurat Lelah Punggung Kota";
-const SCENES = [{"index": 0, "start": 0.0, "end": 10.568050000000001, "speak_end": 9.84805, "hook_layer": "hook_1", "badge": "JUJUR AJA", "narasi": "Jujur saja, pundakmu sebenarnya sudah terlalu berat, untuk terus berpura-pura baik saja...", "highlights": ["pundakmu berat"], "latar": "halte_hujan", "kamera": "closeup_wajah", "pose": "menunduk_lelah", "simbol": "benang_beban", "gender": "pria", "keramaian": 0, "objek_koding_js": "ctx.fillStyle='#333'; ctx.fillRect(150, 850, 420, 25); ctx.fillStyle='#444'; ctx.fillRect(200, 750, 15, 100);", "akting": "bisik_lelah"}, {"index": 1, "start": 10.568050000000001, "end": 20.132087, "speak_end": 19.552087, "hook_layer": "story", "badge": "KENYATAAN", "narasi": "Kamu melihat mereka sudah berlari jauh, sementara kamu masih terjebak, di rintik ini...", "highlights": ["terjebak"], "latar": "kamar_tengah_malam", "kamera": "wide_shot", "pose": "tatap_jauh", "simbol": "pikiran_kusut", "gender": "pria", "keramaian": 1, "objek_koding_js": "ctx.strokeStyle='rgba(255,255,255,0.2)'; for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(500+i*20,450);ctx.lineTo(480+i*20,985);ctx.stroke();}", "akting": "renung_dalam"}, {"index": 2, "start": 20.132087, "end": 30.988120000000002, "speak_end": 30.268120000000003, "hook_layer": "story", "badge": "OVERTHINKING", "narasi": "Pikiranmu mulai berisik, bertanya kapan giliranmu tiba, saat semua terasa macet dan buntu...", "highlights": ["kapan giliranku"], "latar": "perjalanan_pulang", "kamera": "medium_shot", "pose": "pijat_kening", "simbol": "struk_melayang", "gender": "pria", "keramaian": 2, "objek_koding_js": "ctx.fillStyle='#ffcc00'; ctx.beginPath(); ctx.arc(100, 500, 5, 0, 7); ctx.arc(150, 520, 5, 0, 7); ctx.fill();", "akting": "bisik_lelah"}, {"index": 3, "start": 30.988120000000002, "end": 41.22814400000001, "speak_end": 40.54814400000001, "hook_layer": "hook_2", "badge": "TAPI SADAR GAK?", "narasi": "Tapi sadar gak, kalau setiap orang punya lintasan lari yang berbeda-beda, tak sebanding...", "highlights": ["lintasan berbeda"], "latar": "teras_malam", "kamera": "over_shoulder", "pose": "tatap_jauh", "simbol": "none", "gender": "pria", "keramaian": 0, "objek_koding_js": "ctx.fillStyle='#2d5a27'; ctx.beginPath(); ctx.moveTo(600, 985); ctx.lineTo(620, 930); ctx.lineTo(640, 985); ctx.fill();", "akting": "tertahan_haru"}, {"index": 4, "start": 41.22814400000001, "end": 50.91218100000001, "speak_end": 50.33218100000001, "hook_layer": "story", "badge": "PROSES", "narasi": "Dulu kamu sering menangis karena hal kecil, namun lihatlah dirimu sekarang, tetap berdiri...", "highlights": ["tetap berdiri"], "latar": "perjalanan_pulang", "kamera": "medium_shot", "pose": "peluk_lutut", "simbol": "hati_retak", "gender": "pria", "keramaian": 0, "objek_koding_js": "ctx.strokeStyle='#f1c40f'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(500, 410); ctx.lineTo(500+Math.sin(t)*15, 520); ctx.stroke();", "akting": "renung_dalam"}, {"index": 5, "start": 50.91218100000001, "end": 60.22422200000001, "speak_end": 59.70422200000001, "hook_layer": "story", "badge": "KETAHANAN", "narasi": "Kelelahan batin ini bukan tanda kamu lemah, melainkan bukti kalau kamu, pejuang yang hebat...", "highlights": ["pejuang hebat"], "latar": "teras_malam", "kamera": "closeup_wajah", "pose": "angkat_wajah_tenang", "simbol": "perisai_cahaya", "gender": "pria", "keramaian": 0, "objek_koding_js": "ctx.fillStyle='#111'; ctx.beginPath(); ctx.ellipse(150, 970, 25, 15, 0, 0, 7); ctx.fill(); ctx.arc(140, 955, 10, 0, 7); ctx.fill();", "akting": "hangat_menguatkan"}, {"index": 6, "start": 60.22422200000001, "end": 71.38826, "speak_end": 70.86826, "hook_layer": "hook_3", "badge": "DENGERIN INI", "narasi": "Dengerin ini, kamu tidak tertinggal, kamu hanya sedang diproses menjadi lebih kuat, percayalah...", "highlights": ["tidak tertinggal"], "latar": "fajar_terbuka", "kamera": "medium_shot", "pose": "tarik_napas_lega", "simbol": "cahaya_hangat", "gender": "pria", "keramaian": 0, "objek_koding_js": "ctx.fillStyle='#6b4e31'; ctx.fillRect(580, 940, 35, 25); ctx.fillStyle='#fff'; ctx.globalAlpha=0.3; ctx.fillRect(585, 920, 2, 20);", "akting": "hangat_menguatkan"}, {"index": 7, "start": 71.38826, "end": 79.558283, "speak_end": 78.808283, "hook_layer": "closing", "badge": "LEPASKAN", "narasi": "Tarik napas dalam-dalam, biarkan beban itu meluruh bersama sisa malam yang kini mulai memudar...", "highlights": ["beban meluruh"], "latar": "halte_hujan", "kamera": "pan_geser", "pose": "angkat_wajah_tenang", "simbol": "hati_pulih", "gender": "pria", "keramaian": 0, "objek_koding_js": "ctx.fillStyle='#fff'; ctx.globalAlpha=0.4; for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(100+i*150,500+i*20,50,15,0,0,7);ctx.fill();}", "akting": "penuh_harap"}];
-const OUTFIT = {"id": "kemeja_panjang_rapi", "jenis": "kemeja_panjang", "label": "Kemeja Lengan Panjang", "pria": {"baju": "#d8dee9", "celana": "#2e3440", "sepatu": "#3b2a22", "aksesori": "dasi_kendor"}, "wanita": {"baju": "#6d8a96", "celana": "#2e3440", "sepatu": "#3b2a22", "aksesori": "hijab_krem"}};
+const DURATION = 81.362;
+const JUDUL = "Riuh Gerbong Sepi Batin";
+const SCENES = [{"index": 0, "start": 0.0, "end": 8.356032, "speak_end": 7.636032, "hook_layer": "hook_1", "badge": "LELAH SUNYI", "narasi": "Di antara deru mesin dan gesekan rel, ada beban yang tak pernah turun di stasiun mana pun.", "highlights": ["beban"], "latar": "interior_krl_temaram", "kamera": "wide_shot", "pose": "tatap_jauh", "simbol": "benang_beban", "gender": "pria", "keramaian": 0, "latar_koding_js": "ctx.fillStyle='#0f172a';ctx.fillRect(0,0,W,H);let g=ctx.createLinearGradient(0,0,0,450);g.addColorStop(0,'#000');g.addColorStop(1,'#1e293b');ctx.fillStyle=g;ctx.fillRect(0,0,W,450);ctx.strokeStyle='#475569';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(0,180);ctx.lineTo(W,180);ctx.stroke();for(let i=0;i<5;i++){let x=((i*200+t*150)%(W+200))-100;ctx.beginPath();ctx.arc(x,180,30,0,Math.PI);ctx.stroke();ctx.moveTo(x,180);ctx.lineTo(x,100);ctx.stroke();}ctx.fillStyle='#334155';ctx.fillRect(0,350,W,20);", "objek_depan_js": "ctx.fillStyle='rgba(0,0,0,0.4)';ctx.fillRect(0,1100,W,180);", "akting": "bisik_lelah"}, {"index": 1, "start": 8.356032, "end": 17.256055, "speak_end": 16.676055, "hook_layer": "story", "badge": "RUANG HAMPA", "narasi": "Kita semua berdiri berhimpitan, namun sejatinya sedang menempuh perjalanan yang paling sunyi di kepala kita.", "highlights": ["perjalanan sunyi"], "latar": "jendela_kereta_bergerak", "kamera": "closeup_wajah", "pose": "menunduk_lelah", "simbol": "pikiran_kusut", "gender": "pria", "keramaian": 0, "latar_koding_js": "ctx.fillStyle='#020617';ctx.fillRect(0,0,W,H);for(let i=0;i<15;i++){let s=Math.random()*200;ctx.fillStyle='rgba(255,255,200,0.1)';ctx.fillRect((Math.random()*W-t*800)%W,400+Math.random()*400,s,2);}ctx.strokeStyle='#1e293b';ctx.lineWidth=40;ctx.strokeRect(50,400,W-100,600);ctx.fillStyle='rgba(30,41,59,0.5)';ctx.fillRect(50,400,W-100,600);", "objek_depan_js": "ctx.fillStyle='rgba(15,23,42,0.8)';ctx.fillRect(0,1050,W,230);", "akting": "renung_dalam"}, {"index": 2, "start": 17.256055, "end": 28.480068999999997, "speak_end": 27.800068999999997, "hook_layer": "story", "badge": "DILEMA", "narasi": "Sebuah pesan masuk, ibu bertanya tentang obat, sementara saldo di layar ponsel kian menipis drastis.", "highlights": ["saldo menipis"], "latar": "genggaman_ponsel", "kamera": "medium_shot", "pose": "pijat_kening", "simbol": "struk_melayang", "gender": "pria", "keramaian": 0, "latar_koding_js": "ctx.fillStyle='#111827';ctx.fillRect(0,0,W,H);ctx.fillStyle='#1f2937';ctx.beginPath();ctx.roundRect(W/2-100,500,200,400,20);ctx.fill();ctx.fillStyle='#3b82f6';ctx.fillRect(W/2-80,550,160,20);ctx.fillStyle='#94a3b8';for(let i=0;i<4;i++)ctx.fillRect(W/2-80,600+i*40,120,10);ctx.shadowBlur=20;ctx.shadowColor='#3b82f6';ctx.fillStyle='rgba(59,130,246,0.2)';ctx.fillRect(W/2-110,490,220,420);ctx.shadowBlur=0;", "objek_depan_js": "ctx.fillStyle='#030712';ctx.fillRect(0,1150,W,130);", "akting": "tertahan_haru"}, {"index": 3, "start": 28.480068999999997, "end": 37.436077999999995, "speak_end": 36.716077999999996, "hook_layer": "hook_2", "badge": "SANDARAN SEMU", "narasi": "Ingin rasanya menyandarkan lelah ini, namun tiang besi ini terasa lebih kokoh dari punggungku sendiri.", "highlights": ["tiang besi"], "latar": "tiang_kereta_dingin", "kamera": "medium_shot", "pose": "peluk_lutut", "simbol": "benang_beban", "gender": "pria", "keramaian": 0, "latar_koding_js": "ctx.fillStyle='#0f172a';ctx.fillRect(0,0,W,H);let lg=ctx.createLinearGradient(W/2-30,0,W/2+30,0);lg.addColorStop(0,'#334155');lg.addColorStop(0.5,'#94a3b8');lg.addColorStop(1,'#334155');ctx.fillStyle=lg;ctx.fillRect(W/2-25,0,50,H);for(let i=0;i<10;i++){ctx.strokeStyle='rgba(255,255,255,0.1)';ctx.beginPath();ctx.moveTo(W/2-25,i*130);ctx.lineTo(W/2+25,i*130+50);ctx.stroke();}", "objek_depan_js": "ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,1180,W,100);", "akting": "bisik_lelah"}, {"index": 4, "start": 37.436077999999995, "end": 46.072109999999995, "speak_end": 45.49211, "hook_layer": "story", "badge": "TOPENG", "narasi": "Kita memakai topeng ketangguhan, hanya agar dunia tidak tahu betapa rapuhnya fondasi yang kita bangun.", "highlights": ["topeng ketangguhan"], "latar": "sudut_gerbong_gelap", "kamera": "closeup_wajah", "pose": "tatap_jauh", "simbol": "hati_retak", "gender": "pria", "keramaian": 0, "latar_koding_js": "ctx.fillStyle='#020617';ctx.fillRect(0,0,W,H);ctx.fillStyle='#1e293b';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(200,0);ctx.lineTo(0,H);ctx.fill();ctx.strokeStyle='#334155';ctx.lineWidth=2;for(let i=0;i<20;i++){ctx.beginPath();ctx.moveTo(0,i*70);ctx.lineTo(W,i*70+200);ctx.stroke();}ctx.fillStyle='rgba(0,0,0,0.6)';ctx.fillRect(0,0,W,400);", "objek_depan_js": "", "akting": "renung_dalam"}, {"index": 5, "start": 46.072109999999995, "end": 54.746123999999995, "speak_end": 53.996123999999995, "hook_layer": "story", "badge": "PENGINGAT", "narasi": "Setiap perhentian adalah pengingat, bahwa tagihan dan harapan orang tercinta tidak mengenal kata istirahat.", "highlights": ["tagihan"], "latar": "pintu_otomatis_krl", "kamera": "wide_shot", "pose": "tarik_napas_lega", "simbol": "none", "gender": "pria", "keramaian": 0, "latar_koding_js": "ctx.fillStyle='#0f172a';ctx.fillRect(0,0,W,H);ctx.fillStyle='#1e293b';ctx.fillRect(W/2-180,300,360,700);ctx.strokeStyle='#fbbf24';ctx.lineWidth=5;ctx.strokeRect(W/2-185,300,370,700);ctx.fillStyle='#475569';ctx.fillRect(W/2-2,300,4,700);ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(W/2-220,350,10,0,7);ctx.fill();", "objek_depan_js": "ctx.fillStyle='#020617';ctx.fillRect(0,1000,W,280);", "akting": "penuh_harap"}, {"index": 6, "start": 54.746123999999995, "end": 63.438143, "speak_end": 62.718143, "hook_layer": "story", "badge": "RAPUH", "narasi": "Ada kalanya aku ingin menghilang sebentar, menjadi debu di sela jendela yang terbawa angin malam.", "highlights": ["menghilang sebentar"], "latar": "langit_malam_kota", "kamera": "zoom_out_lega", "pose": "angkat_wajah_tenang", "simbol": "perisai_cahaya", "gender": "pria", "keramaian": 0, "latar_koding_js": "ctx.fillStyle='#020617';ctx.fillRect(0,0,W,H);for(let i=0;i<50;i++){ctx.fillStyle='white';ctx.beginPath();ctx.arc(Math.random()*W,Math.random()*H,1,0,7);ctx.fill();}ctx.fillStyle='#1e293b';for(let i=0;i<5;i++){let h=200+Math.random()*300;ctx.fillRect(i*150,H-h,120,h);ctx.fillStyle='#fde047';for(let j=0;j<5;j++)ctx.fillRect(i*150+20,H-h+30+j*40,20,20);ctx.fillStyle='#1e293b';}", "objek_depan_js": "ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(0,0,W,350);", "akting": "bisik_lelah"}, {"index": 7, "start": 63.438143, "end": 73.35018399999998, "speak_end": 72.83018399999999, "hook_layer": "story", "badge": "KESADARAN", "narasi": "Namun, melihat wajah lelah di sebelahku, aku sadar kita adalah prajurit tanpa lencana yang sama.", "highlights": ["prajurit"], "latar": "kursi_prioritas_penuh", "kamera": "over_shoulder", "pose": "pasangan_menoleh", "simbol": "cahaya_hangat", "gender": "pria", "keramaian": 0, "latar_koding_js": "ctx.fillStyle='#1e293b';ctx.fillRect(0,0,W,H);ctx.fillStyle='#334155';for(let i=0;i<4;i++){ctx.beginPath();ctx.roundRect(50+i*160,700,140,300,10);ctx.fill();}ctx.strokeStyle='#475569';ctx.beginPath();ctx.moveTo(0,680);ctx.lineTo(W,680);ctx.stroke();", "objek_depan_js": "ctx.fillStyle='rgba(15,23,42,0.9)';ctx.fillRect(0,1100,W,180);", "akting": "hangat_menguatkan"}, {"index": 8, "start": 73.35018399999998, "end": 81.36220299999998, "speak_end": 80.84220299999998, "hook_layer": "story", "badge": "DAMAI", "narasi": "Aku menarik napas panjang, mencoba memaafkan diri sendiri atas segala yang belum sempat aku raih.", "highlights": ["memaafkan diri"], "latar": "lantai_gerbong_kuning", "kamera": "closeup_wajah", "pose": "tarik_napas_lega", "simbol": "hati_pulih", "gender": "pria", "keramaian": 0, "latar_koding_js": "ctx.fillStyle='#0f172a';ctx.fillRect(0,0,W,H);let rg=ctx.createRadialGradient(W/2,H/2,50,W/2,H/2,400);rg.addColorStop(0,'rgba(45,212,191,0.1)');rg.addColorStop(1,'transparent');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);ctx.strokeStyle='#2dd4bf';ctx.lineWidth=1;for(let i=0;i<10;i++){ctx.beginPath();ctx.arc(W/2,H/2,i*50+t*20,0,7);ctx.stroke();}", "objek_depan_js": "ctx.fillStyle='#020617';ctx.fillRect(0,1150,W,130);", "akting": "hangat_menguatkan"}];
+const OUTFIT = {"id": "kaos_pendek_kasual", "jenis": "kaos_pendek", "label": "Kaos Pendek Kasual", "pria": {"baju": "#2d6a8a", "celana": "#2b303a", "sepatu": "#1f2329", "aksesori": "jam"}, "wanita": {"baju": "#b56576", "celana": "#353945", "sepatu": "#2c2226", "aksesori": "tas_selempang"}};
+const ACCENT = "#264653";
 
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
-
-const rainDrops = Array.from({length: 110}, (_, i) => ({
-  x: (i * 83) % W,
-  y: (i * 157) % H,
-  len: 16 + (i % 4) * 7,
-  spd: 460 + (i % 5) * 95
-}));
-
-const bokehLights = Array.from({length: 26}, (_, i) => ({
-  x: (i * 137) % W,
-  y: 440 + ((i * 89) % 460),
-  r: 14 + (i % 5) * 9,
-  hue: i % 2 === 0 ? '255, 195, 110' : '255, 110, 95',
-  spd: 28 + (i % 4) * 14
-}));
-
-const dustMotes = Array.from({length: 45}, (_, i) => ({
-  x: (i * 131) % W,
-  y: (i * 197) % H,
-  r: 1.5 + (i % 3) * 1.3,
-  phase: i * 0.7
-}));
 
 const crowdPool = Array.from({length: 10}, (_, i) => ({
   baseX: 60 + ((i * 145) % 680),
@@ -57,9 +36,9 @@ const crowdPool = Array.from({length: 10}, (_, i) => ({
 function lerp(a, b, t) { return a + (b - a) * Math.max(0, Math.min(1, t)); }
 function easeInOut(t) { t = Math.max(0, Math.min(1, t)); return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }
 
-// Eksekutor aman untuk objek_koding_js yang ditulis Gemini per scene
-const customRenderers = SCENES.map(sc => {
-  const code = (sc.objek_koding_js || '').trim();
+// Kompilasi aman untuk latar_koding_js & objek_depan_js yang ditulis Gemini per scene
+const bgRenderers = SCENES.map(sc => {
+  const code = (sc.latar_koding_js || '').trim();
   if (!code) return null;
   try {
     return new Function('ctx', 'W', 'H', 't', 'localP', code);
@@ -68,15 +47,61 @@ const customRenderers = SCENES.map(sc => {
   }
 });
 
-function drawCustomAIObjects(ctx, sceneIndex, t, localP) {
-  const fn = customRenderers[sceneIndex];
+const fgRenderers = SCENES.map(sc => {
+  const code = (sc.objek_depan_js || '').trim();
+  if (!code) return null;
+  try {
+    return new Function('ctx', 'W', 'H', 't', 'localP', code);
+  } catch (e) {
+    return null;
+  }
+});
+
+function drawFallbackAtmosphere(ctx, t, localP, sceneIndex) {
+  const hue = (210 + sceneIndex * 27) % 360;
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, `hsl(${hue}, 28%, 8%)`);
+  bg.addColorStop(0.65, `hsl(${(hue + 18) % 360}, 26%, 16%)`);
+  bg.addColorStop(1, '#090c12');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W / 2, 620, 20, W / 2, 620, 380);
+  glow.addColorStop(0, 'rgba(255, 205, 130, 0.20)');
+  glow.addColorStop(1, 'rgba(255, 205, 130, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 260, W, 760);
+  ctx.fillStyle = '#0d1119';
+  ctx.fillRect(0, 935, W, 345);
+}
+
+function drawWorldArchitecture(ctx, latar, t, localP, extraCrowd = 0, sceneIndex = 0) {
+  const fn = bgRenderers[sceneIndex];
+  let ok = false;
+  if (fn) {
+    ctx.save();
+    try {
+      fn(ctx, W, H, t, localP);
+      ok = true;
+    } catch (e) {
+      ok = false;
+    }
+    ctx.restore();
+  }
+  if (!ok) {
+    drawFallbackAtmosphere(ctx, t, localP, sceneIndex);
+  }
+  if (extraCrowd > 0) {
+    drawBackgroundCrowd(ctx, latar, t, extraCrowd);
+  }
+}
+
+function drawForegroundAIObjects(ctx, sceneIndex, t, localP) {
+  const fn = fgRenderers[sceneIndex];
   if (!fn) return;
   ctx.save();
   try {
     fn(ctx, W, H, t, localP);
-  } catch (e) {
-    // Jika ada error runtime dari kode prosedural AI, abaikan agar video tetap selesai
-  }
+  } catch (e) {}
   ctx.restore();
 }
 
@@ -392,12 +417,8 @@ function drawFullBodyHuman(ctx, cfg) {
 }
 
 function drawBackgroundCrowd(ctx, latar, t, extraCount = 0) {
-  let jumlah = 0, groundY = 920;
-  if (latar === 'halte_hujan') { jumlah = 4; groundY = 920; }
-  else if (latar === 'perjalanan_pulang') { jumlah = 6; groundY = 900; }
-  else if (latar === 'warung_sepi') { jumlah = 1; groundY = 920; }
-  else if (latar === 'fajar_terbuka') { jumlah = 2; groundY = 855; }
-  jumlah = Math.min(crowdPool.length, jumlah + extraCount);
+  const jumlah = Math.min(crowdPool.length, Math.max(0, extraCount));
+  const groundY = 920;
 
   for (let i = 0; i < jumlah; i++) {
     const p = crowdPool[i];
@@ -406,98 +427,7 @@ function drawBackgroundCrowd(ctx, latar, t, extraCount = 0) {
       x: px, y: groundY + (i % 2) * 14, scale: p.scale, facing: p.dir, backView: false,
       t: t + i * 0.6, localProgress: 0.5, pose: 'tatap_jauh', gender: p.gender,
       jenisBaju: p.jenis, shirtColor: p.shirt, pantsColor: p.pants, shoeColor: '#171a21',
-      isWalking: true, hasUmbrella: (latar === 'halte_hujan' && p.hasUmbrella), alpha: 0.42
-    });
-  }
-}
-
-function drawWorldArchitecture(ctx, latar, t, localP, extraCrowd = 0, sceneIndex = 0) {
-  if (latar === 'halte_hujan') {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#09111e'); bg.addColorStop(0.65, '#16253b'); bg.addColorStop(1, '#080c14');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#0e1726';
-    [0, 120, 250, 390, 520, 620].forEach((gx, idx) => {
-      const gh = 220 + (idx % 3) * 80;
-      ctx.fillRect(gx, 910 - gh, 105, gh);
-    });
-    ctx.fillStyle = '#1d2636'; ctx.fillRect(585, 320, 14, 620);
-    const cone = ctx.createRadialGradient(575, 340, 10, 520, 640, 370);
-    cone.addColorStop(0, 'rgba(255, 210, 120, 0.55)'); cone.addColorStop(1, 'rgba(255, 210, 120, 0)');
-    ctx.fillStyle = cone; ctx.fillRect(0, 280, W, 720);
-    ctx.fillStyle = '#1b2230';
-    ctx.beginPath(); ctx.moveTo(30, 415); ctx.lineTo(485, 390); ctx.lineTo(485, 410); ctx.lineTo(30, 435); ctx.fill();
-    ctx.fillRect(75, 425, 12, 515); ctx.fillRect(420, 405, 10, 535);
-    ctx.fillStyle = '#0c121c'; ctx.fillRect(0, 930, W, 350);
-    drawBackgroundCrowd(ctx, latar, t, extraCrowd);
-    drawCustomAIObjects(ctx, sceneIndex, t, localP);
-    ctx.strokeStyle = 'rgba(180, 215, 255, 0.34)'; ctx.lineWidth = 1.7;
-    rainDrops.forEach(r => {
-      const ry = (r.y + t * r.spd) % H;
-      const rx = (r.x + t * 35) % W;
-      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 5, ry + r.len); ctx.stroke();
-    });
-  } else if (latar === 'warung_sepi') {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#141118'); bg.addColorStop(0.6, '#231d29'); bg.addColorStop(1, '#0f0c12');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#110d14'; ctx.fillRect(0, 930, W, 350);
-    drawBackgroundCrowd(ctx, latar, t, extraCrowd);
-    drawCustomAIObjects(ctx, sceneIndex, t, localP);
-  } else if (latar === 'kamar_tengah_malam') {
-    ctx.fillStyle = '#070a12'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#090c14'; ctx.fillRect(0, 935, W, 345);
-    drawCustomAIObjects(ctx, sceneIndex, t, localP);
-  } else if (latar === 'meja_makan') {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#1c1518'); bg.addColorStop(0.6, '#2e2226'); bg.addColorStop(1, '#140f12');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#140f12'; ctx.fillRect(0, 935, W, 345);
-    drawCustomAIObjects(ctx, sceneIndex, t, localP);
-  } else if (latar === 'teras_malam') {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#0b1021'); bg.addColorStop(0.6, '#1a2440'); bg.addColorStop(1, '#0d111c');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(255, 242, 200, 0.85)';
-    ctx.beginPath(); ctx.arc(530, 410, 26, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#0d111c'; ctx.fillRect(0, 935, W, 345);
-    drawCustomAIObjects(ctx, sceneIndex, t, localP);
-  } else if (latar === 'perjalanan_pulang') {
-    ctx.fillStyle = '#0b0d14'; ctx.fillRect(0, 0, W, H);
-    bokehLights.forEach(b => {
-      const bx = (b.x - t * b.spd + W * 4) % W;
-      ctx.fillStyle = `rgba(${b.hue}, 0.24)`;
-      ctx.beginPath(); ctx.arc(bx, b.y, b.r, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.fillStyle = '#161b26'; ctx.fillRect(0, 910, W, 370);
-    drawBackgroundCrowd(ctx, latar, t, extraCrowd);
-    drawCustomAIObjects(ctx, sceneIndex, t, localP);
-  } else if (latar === 'depan_cermin') {
-    ctx.fillStyle = '#121822'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#1c2636'; ctx.fillRect(140, 360, 440, 470);
-    ctx.strokeStyle = '#3b4c66'; ctx.lineWidth = 10; ctx.strokeRect(140, 360, 440, 470);
-    ctx.fillStyle = '#0d1118'; ctx.fillRect(0, 935, W, 345);
-    drawCustomAIObjects(ctx, sceneIndex, t, localP);
-  } else {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#2a213d'); bg.addColorStop(0.45, '#6b4252');
-    bg.addColorStop(0.76, '#bd7455'); bg.addColorStop(1, '#1c151e');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    const sunY = lerp(690, 540, localP);
-    const sunGlow = ctx.createRadialGradient(360, sunY, 15, 360, sunY, 340);
-    sunGlow.addColorStop(0, 'rgba(255, 228, 155, 0.90)');
-    sunGlow.addColorStop(1, 'rgba(255, 185, 110, 0)');
-    ctx.fillStyle = sunGlow; ctx.fillRect(0, 250, W, 750);
-    ctx.fillStyle = '#1b141f';
-    ctx.beginPath(); ctx.moveTo(0, 855); ctx.quadraticCurveTo(220, 785, 460, 835);
-    ctx.quadraticCurveTo(600, 865, W, 815); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
-    drawBackgroundCrowd(ctx, latar, t, extraCrowd);
-    drawCustomAIObjects(ctx, sceneIndex, t, localP);
-    dustMotes.forEach(m => {
-      const mx = (m.x + Math.sin(t + m.phase) * 28 + W) % W;
-      const my = 380 + ((m.y - t * 22 + 520) % 520);
-      ctx.fillStyle = 'rgba(255, 235, 175, 0.55)';
-      ctx.beginPath(); ctx.arc(mx, my, m.r, 0, Math.PI * 2); ctx.fill();
+      isWalking: true, hasUmbrella: false, alpha: 0.42
     });
   }
 }
@@ -522,7 +452,7 @@ function drawSingleScene(ctx, scene, t) {
   drawWorldArchitecture(ctx, scene.latar, t, localP, scene.keramaian || 0, scene.index);
 
   const isCouple = scene.pose.startsWith('pasangan');
-  const isBackView = (scene.kamera === 'over_shoulder' || scene.latar === 'depan_cermin' || scene.latar === 'fajar_terbuka');
+  const isBackView = (scene.kamera === 'over_shoulder');
   const groundY = 985;
   drawSymbolicEffect(ctx, scene.simbol, 360, groundY - 85, t, localP);
 
@@ -554,10 +484,11 @@ function drawSingleScene(ctx, scene, t) {
       t, localProgress: localP, pose: scene.pose, gender: scene.gender,
       jenisBaju: OUTFIT.jenis, shirtColor: chosen.baju,
       pantsColor: chosen.celana, shoeColor: chosen.sepatu, aksesori: chosen.aksesori,
-      isWalking: (scene.latar === 'perjalanan_pulang')
+      isWalking: (scene.latar || '').includes('jalan') || (scene.latar || '').includes('pulang')
     });
   }
 
+  drawForegroundAIObjects(ctx, scene.index, t, localP);
   ctx.restore();
 }
 
@@ -574,12 +505,12 @@ function drawTopStoryTypography(ctx, scene, t) {
   const bw = ctx.measureText(badgeText).width + 34;
   const bx = (W - bw) / 2, by = 86;
 
-  ctx.fillStyle = isHook ? 'rgba(255, 107, 107, 0.24)' : 'rgba(255, 209, 102, 0.16)';
-  ctx.strokeStyle = isHook ? 'rgba(255, 120, 120, 0.85)' : 'rgba(255, 209, 102, 0.65)';
+  ctx.fillStyle = isHook ? 'rgba(255, 107, 107, 0.22)' : 'rgba(255, 255, 255, 0.12)';
+  ctx.strokeStyle = isHook ? 'rgba(255, 120, 120, 0.85)' : ACCENT;
   ctx.lineWidth = 1.6;
   ctx.beginPath(); ctx.roundRect(bx, by, bw, 32, 16); ctx.fill(); ctx.stroke();
 
-  ctx.fillStyle = isHook ? '#FF9F9F' : '#FFD166';
+  ctx.fillStyle = isHook ? '#FF9F9F' : ACCENT;
   ctx.textAlign = 'center'; ctx.fillText(badgeText, W / 2, by + 22);
 
   const speakDur = Math.max(0.5, scene.speak_end - scene.start);
@@ -613,7 +544,7 @@ function drawTopStoryTypography(ctx, scene, t) {
       const cleanW = w.toLowerCase().replace(/[.,!?…]/g, '');
       const isHighlight = highlights.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
       ctx.fillStyle = 'rgba(0,0,0,0.85)'; ctx.fillText(w, drawX + 2, startY + 2);
-      ctx.fillStyle = isHighlight ? '#FFD166' : '#F8FAFC'; ctx.fillText(w, drawX, startY);
+      ctx.fillStyle = isHighlight ? ACCENT : '#F8FAFC'; ctx.fillText(w, drawX, startY);
       drawX += ctx.measureText(w).width + spaceW;
     });
     startY += 50;
@@ -645,7 +576,7 @@ window.renderFrame = function(t) {
   const barW = Math.min(40, Math.floor((W - 160 - (count - 1) * gapB) / count));
   const totalW = count * barW + (count - 1) * gapB, startBX = (W - totalW) / 2;
   SCENES.forEach((_, i) => {
-    ctx.fillStyle = i <= activeIdx ? 'rgba(255, 209, 102, 0.85)' : 'rgba(255, 255, 255, 0.18)';
+    ctx.fillStyle = i <= activeIdx ? ACCENT : 'rgba(255, 255, 255, 0.18)';
     ctx.beginPath(); ctx.roundRect(startBX + i * (barW + gapB), 56, barW, 4, 2); ctx.fill();
   });
 };

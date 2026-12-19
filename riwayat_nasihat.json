@@ -23,7 +23,8 @@
     "Sisa Embun di Pintu Tua",
     "Membasuh Letih Tepian Hari",
     "Akar Kuat dalam Badai",
-    "Gurat Lelah Punggung Kota"
+    "Gurat Lelah Punggung Kota",
+    "Riuh Gerbong Sepi Batin"
   ],
   "logs": [
     {
@@ -138,6 +139,17 @@
       "durasi_detik": 79.6,
       "jumlah_scene": 8,
       "video_id": "1679482930568091"
+    },
+    {
+      "waktu_wib": "2026-12-20 04:53:22 WIB",
+      "slot": "2026-12-20_shift3_2130",
+      "tema": "beban_hidup",
+      "judul": "Riuh Gerbong Sepi Batin",
+      "topik_riset": "Fenomena 'Lelah Kolektif' di transportasi umum Jakarta, di mana ribuan orang berdekatan secara fisik namun memanggul beban finansial dan ekspektasi keluarga masing-masing dalam kesunyian yang mencekam.",
+      "pakaian": "Kaos Pendek Kasual",
+      "durasi_detik": 81.4,
+      "jumlah_scene": 9,
+      "video_id": "1616674000503583"
     }
   ],
   "recent_worlds": [
@@ -148,7 +160,8 @@
     "depan_cermin",
     "kamar_tengah_malam",
     "meja_makan",
-    "halte_hujan"
+    "halte_hujan",
+    "interior_krl_temaram"
   ],
   "recent_outfits": [
     "kemeja_pendek_harian",
@@ -157,6 +170,10 @@
     "polo_kerah_santai",
     "jaket_hoodie_malam",
     "kemeja_pendek_harian",
-    "kemeja_panjang_rapi"
+    "kemeja_panjang_rapi",
+    "kaos_pendek_kasual"
+  ],
+  "recent_topics": [
+    "Fenomena 'Lelah Kolektif' di transportasi umum Jakarta, di mana ribuan orang berdekatan secara fisik namun memanggul beban finansial dan ekspektasi keluarga masing-masing dalam kesunyian yang mencekam."
   ]
 }
