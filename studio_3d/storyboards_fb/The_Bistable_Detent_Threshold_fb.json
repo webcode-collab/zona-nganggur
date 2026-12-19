@@ -1,0 +1,74 @@
+{
+  "topic": "The Bistable Detent Threshold",
+  "angle": "Mental Clarity, Overthinking & Decision Velocity",
+  "art_direction": "Warm Studio Explainer",
+  "fb_caption": "Overthinking is rarely an intelligence issue; it is a force issue. When you deliberate endlessly without committing, you generate internal friction without ever generating the breakaway force needed to snap into action.\n\nDecisive leaders do not eliminate resistance—they simply apply instantaneous force that crests the mechanical threshold in a single stroke. Which decision in your queue needs breakaway force today?\n\n#MotionPulse #MentalModels #Psychology #DecisionVelocity #Overthinking #Productivity",
+  "segments": [
+    {
+      "text": "Endless analysis traps your momentum in subtle friction before you even start moving.",
+      "headline": "TRAPPED BEFORE THE THRESHOLD",
+      "highlight_word": "THRESHOLD",
+      "tag": "01 // STALL",
+      "metric_label": "FRICTION: 92%",
+      "custom_visual_brief": "Warm cream canvas background. An isometric stack of three rounded square paper cards rests at center. On the top card, a polished graphite sphere vibrates anxiously inside a shallow V-shaped milled groove. Subdued amber HUD lines sketch micro-vibration vectors around the sphere with a pulsing label 'OSCILLATION: 12Hz'."
+    },
+    {
+      "text": "A mechanical ball detent locks parts tightly until sudden torque breaks them free.",
+      "headline": "THE DETENT GROOVE TRAP",
+      "highlight_word": "GROOVE",
+      "tag": "02 // ANATOMY",
+      "metric_label": "DEPTH: 4.2MM",
+      "custom_visual_brief": "The top card slides downward to expose the middle card. A cross-section diagram renders in charcoal and terracotta lines: a vertical coil spring pushes a ball downward into a machined notch. The spring tension indicator glows terracotta, showing mechanical pre-load lines locked in equilibrium."
+    },
+    {
+      "text": "Gentle pressure cannot overcome internal spring tension; it only creates exhausting mental friction.",
+      "headline": "WEAK FORCE GENERATES HEAT",
+      "highlight_word": "HEAT",
+      "tag": "03 // FRICTION",
+      "metric_label": "THERMAL: +68C",
+      "custom_visual_brief": "A lateral force vector arrow pushes weakly against the ball, displacing it only twenty percent up the groove ramp. The ball rolls back down repeatedly. A soft orange thermal bloom expands around the contact point, accompanied by jittering micro-particles that illustrate dissipated energy and zero displacement."
+    },
+    {
+      "text": "Gathering more opinions merely stiffens the spring holding you firmly inside indecision.",
+      "headline": "INFORMATION DEEPENS THE CRADLE",
+      "highlight_word": "CRADLE",
+      "tag": "04 // DECAY",
+      "metric_label": "STIFFNESS: 340N",
+      "custom_visual_brief": "A new card flips upward from the bottom of the stack with smooth tactile physics. Multiple concentric circular rings compress downward onto the coil spring, visibly increasing its coil density. The notch walls steepen inward, demonstrating how excessive secondary research physically raises the breakaway requirement."
+    },
+    {
+      "text": "True velocity requires clean commitment that forces the sphere over its peak.",
+      "headline": "SURPASS BREAKAWAY FORCE RAPIDLY",
+      "highlight_word": "BREAKAWAY",
+      "tag": "05 // RELEASE",
+      "metric_label": "IMPULSE: 880N",
+      "custom_visual_brief": "A thick, bold terracotta impulse vector strikes the sphere horizontally. A high-contrast HUD graph plots instantaneous kinetic energy spiking beyond the threshold line 'F_crit'. The sphere rides up the angled lip of the notch, compressing the spring to maximum travel in one clean frame transition."
+    },
+    {
+      "text": "Once past the crest, stored mechanical energy accelerates your choice into execution.",
+      "headline": "BISTABLE GEOMETRY SNAPS FORWARD",
+      "highlight_word": "SNAPS",
+      "tag": "06 // SNAP",
+      "metric_label": "VELOCITY: 4.8M/S",
+      "custom_visual_brief": "The card stack tilts fifteen degrees. The sphere clears the ridge crest. The compressed spring releases downward instantly, slapping the sphere into the adjacent forward resting pocket with a sharp mechanical snap ring animation. A crisp circular wave ripples across the textured cream surface."
+    },
+    {
+      "text": "Stop modulating tiny doubts; apply full breakaway force to lock clean progress.",
+      "headline": "COMMIT BEYOND THE CREST",
+      "highlight_word": "COMMIT",
+      "tag": "07 // MASTERY",
+      "metric_label": "STATE: LOCKED",
+      "custom_visual_brief": "All cards align into an immaculate vertical stack with sharp drop shadows. The top card shows the sphere seated solidly in the new forward detent slot, locked firmly under calm charcoal alignment brackets. An elegant HUD badge displays 'POSITION: ENGAGED' as the frame gently settles."
+    }
+  ],
+  "visual_system": {
+    "name": "Warm Studio Explainer",
+    "layout_mode": "card_stack",
+    "bg_mode": "diagonal_lines",
+    "font_heading": "Georgia, serif",
+    "bg_dark": "#110E0C",
+    "bg_mid": "#211A15",
+    "accent": "#34D399",
+    "highlight": "#FBBF24"
+  }
+}
