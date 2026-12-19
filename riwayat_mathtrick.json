@@ -1,28 +1,29 @@
 {
-  "last_episode": 22,
+  "last_episode": 23,
   "topics": [
-    "Trik Pembagian 25 Cepat",
-    "Trik Pembagian 5 Tanpa Porogapit",
+    "Trik Perkalian Selisih Dua Angka",
+    "Trik Perkalian 111 Cepat",
+    "Trik Perkalian 50 Cepat",
+    "Trik Perkalian 9 Cepat",
     "Trik Perkalian Mendekati 100",
+    "Trik Kuadrat Angka Berakhiran 5",
+    "Trik Perkalian Belasan Cepat",
+    "Trik Perkalian Angka 99 dalam 3 Detik",
+    "Trik Perkalian 125 Cepat",
+    "Trik Pecahan Kupu-Kupu",
+    "Trik Kuadrat Angka Dekat 50",
+    "Trik Perkalian 25 Cepat",
     "Trik Pengurangan dari 1000 Tanpa Pinjam",
     "Trik Perkalian Angka 11 dalam 3 Detik",
     "Trik Kuadrat Angka Kepala 5 Puluhan Lain",
-    "Trik Kuadrat Angka Kepala 5",
-    "Trik Pecahan Kupu-Kupu",
-    "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
-    "Trik Perkalian 50 Cepat",
-    "Trik Perkalian 125 Cepat",
-    "Trik Perkalian 15 Cepat",
-    "Trik Perkalian Belasan Cepat",
-    "Trik Perkalian 9 Cepat",
-    "Trik Perkalian 111 Cepat",
-    "Trik Kuadrat Angka Dekat 50",
-    "Trik Kuadrat Angka Berakhiran 5",
     "Trik Persentase Cepat Coret Nol",
-    "Trik Tukar Persen Cepat",
     "Trik Perkalian 5 Cepat",
-    "Trik Perkalian 25 Cepat",
-    "Trik Perkalian Angka 99 dalam 3 Detik"
+    "Trik Tukar Persen Cepat",
+    "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
+    "Trik Pembagian 5 Tanpa Porogapit",
+    "Trik Perkalian 15 Cepat",
+    "Trik Pembagian 25 Cepat",
+    "Trik Kuadrat Angka Kepala 5"
   ],
   "styles": [
     "Emerald Smart-Board Studio",
@@ -43,7 +44,8 @@
     "Royal Slate Abacus Grid",
     "Navy Blueprint Chalkboard",
     "Obsidian Geometric Lab",
-    "Royal Slate Abacus Grid"
+    "Royal Slate Abacus Grid",
+    "Navy Blueprint Chalkboard"
   ],
   "published_files": [
     "Ep4: Trik Pembagian 5 Tanpa Porogapit (ID:3105123779879564)",
@@ -64,7 +66,8 @@
     "Ep19: Trik Perkalian 111 Cepat (ID:1875824330213822)",
     "Ep20: Trik Perkalian 50 Cepat (ID:2360422827886696)",
     "Ep21: Trik Tukar Persen Cepat (ID:1184938687520766)",
-    "Ep22: Trik Perkalian 9 Cepat (ID:1814177926307425)"
+    "Ep22: Trik Perkalian 9 Cepat (ID:1814177926307425)",
+    "Ep23: Trik Perkalian Selisih Dua Angka (ID:3606746379497512)"
   ],
   "replied_comment_ids": []
 }

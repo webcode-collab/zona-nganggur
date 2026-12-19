@@ -1,0 +1,86 @@
+{
+  "episode_number": 23,
+  "topic": "Trik Perkalian Selisih Dua Angka",
+  "challenge_question": "39 × 41 = ?",
+  "challenge_answer": "1599",
+  "art_direction": "Navy Blueprint Chalkboard",
+  "diagram_type": "number_line",
+  "fb_caption": "Masih ngitung perkalian angka yang selisihnya dua pakai cara susun ke bawah yang panjang? Ternyata ada trik rahasia cuma tiga detik lho!\n\nCukup cari angka tengahnya, kuadratkan, lalu kurangi satu. Langsung dapat jawabannya tanpa kalkulator sama sekali!\n\nCoba buktikan sekarang: 39 × 41 = ? Tulis jawabanmu di kolom komentar ya! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikCepat #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH PAKAI CARA SUSUN?!",
+      "visual_main": "29 × 31 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau disuruh hitung dua puluh sembilan dikali tiga puluh satu, masih corat-coret pakai cara susun ke bawah? Lama banget, keburu bel bunyi! Pakai trik tiga detik ini yuk!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "PERIKSA ANGKA TENGAHNYA",
+      "visual_main": "29 × 31 = ...",
+      "visual_sub": "Selisih 2 Angka Berdampingan",
+      "voice_text": "Oke, perhatiin ya. Soal kita adalah dua puluh sembilan dikali tiga puluh satu. Keduanya ini cuma selisih dua angka, lho!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "KUADRATKAN ANGKA TENGAH",
+      "visual_main": "30² = 900",
+      "visual_sub": "Angka tengah antara 29 & 31 adalah 30",
+      "voice_text": "Langkah pertama, cari angka tepat di tengah-tengahnya! Antara dua puluh sembilan dan tiga puluh satu, tengahnya adalah tiga puluh. Sekarang tinggal kuadratkan. Tiga puluh dikali tiga puluh hasilnya sembilan ratus!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 ⚡",
+      "headline": "KURANGI SATU & SELESAI!",
+      "visual_main": "900 - 1 = 899",
+      "visual_sub": "29 × 31 = 899 (Akurat!)",
+      "voice_text": "Langkah kedua, tinggal kurangi satu! Sembilan ratus dikurang satu adalah delapan ratus sembilan puluh sembilan. Nah, langsung ketemu kan jawabannya? Simpel banget!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "GILIRAN KAMU COBA!",
+      "visual_main": "39 × 41 = ?",
+      "visual_sub": "Petunjuk: Angka tengahnya 40",
+      "voice_text": "Sekarang giliran kamu tes kecepatan otakmu! Berapakah hasil dari tiga puluh sembilan dikali empat puluh satu? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW YUK ✨",
+      "headline": "MAKIN JAGO TIAP HARI",
+      "visual_main": "JANGAN LUPA FOLLOW!",
+      "visual_sub": "Tips & Trik Cepat Matematika Lainnya",
+      "voice_text": "Keren banget kan triknya? Biar kamu makin jago matematika tanpa pusing, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Navy Blueprint Chalkboard",
+    "bg_mode": "math_grid",
+    "bg_dark": "#0D192B",
+    "bg_card": "#13233A",
+    "accent": "#38BDF8",
+    "highlight": "#FFB800",
+    "success": "#22C55E"
+  }
+}
