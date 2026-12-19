@@ -7,7 +7,8 @@
     "2026-12-17_shift2_1830",
     "2026-12-18_shift3_2130",
     "2026-12-18_shift2_1830",
-    "2026-12-19_shift3_2130"
+    "2026-12-19_shift3_2130",
+    "2026-12-19_shift2_1830"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -19,7 +20,8 @@
     "Jahit Sisa Sabar yang Terkoyak",
     "Napas di Ujung Lelah",
     "Sisa Embun di Pintu Tua",
-    "Membasuh Letih Tepian Hari"
+    "Membasuh Letih Tepian Hari",
+    "Akar Kuat dalam Badai"
   ],
   "logs": [
     {
@@ -114,6 +116,16 @@
       "durasi_detik": 79.1,
       "jumlah_scene": 10,
       "video_id": "1894162738244377"
+    },
+    {
+      "waktu_wib": "2026-12-19 17:28:04 WIB",
+      "slot": "2026-12-19_shift2_1830",
+      "tema": "rumah_tangga",
+      "judul": "Akar Kuat dalam Badai",
+      "pakaian": "Kemeja Lengan Pendek",
+      "durasi_detik": 80.5,
+      "jumlah_scene": 10,
+      "video_id": "2280739712474322"
     }
   ],
   "recent_worlds": [
@@ -122,13 +134,15 @@
     "meja_makan",
     "teras_malam",
     "depan_cermin",
-    "kamar_tengah_malam"
+    "kamar_tengah_malam",
+    "meja_makan"
   ],
   "recent_outfits": [
     "kemeja_pendek_harian",
     "kemeja_panjang_rapi",
     "kaos_pendek_kasual",
     "polo_kerah_santai",
-    "jaket_hoodie_malam"
+    "jaket_hoodie_malam",
+    "kemeja_pendek_harian"
   ]
 }
