@@ -9,7 +9,8 @@
     "2026-12-18_shift2_1830",
     "2026-12-19_shift3_2130",
     "2026-12-19_shift2_1830",
-    "2026-12-20_shift3_2130"
+    "2026-12-20_shift3_2130",
+    "2026-12-20_shift2_1830"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -24,7 +25,8 @@
     "Membasuh Letih Tepian Hari",
     "Akar Kuat dalam Badai",
     "Gurat Lelah Punggung Kota",
-    "Riuh Gerbong Sepi Batin"
+    "Riuh Gerbong Sepi Batin",
+    "Estafet Bekal di Ujung Malam"
   ],
   "logs": [
     {
@@ -150,6 +152,17 @@
       "durasi_detik": 81.4,
       "jumlah_scene": 9,
       "video_id": "1616674000503583"
+    },
+    {
+      "waktu_wib": "2026-12-20 17:29:19 WIB",
+      "slot": "2026-12-20_shift2_1830",
+      "tema": "rumah_tangga",
+      "judul": "Estafet Bekal di Ujung Malam",
+      "topik_riset": "Fenomena 'Pernikahan Logistik' di mana komunikasi pasangan hanya tersisa pada pertukaran kotak bekal karena perbedaan jam kerja yang ekstrem.",
+      "pakaian": "Sweater Rajut",
+      "durasi_detik": 78.3,
+      "jumlah_scene": 10,
+      "video_id": "3759774814177759"
     }
   ],
   "recent_worlds": [
@@ -161,7 +174,8 @@
     "kamar_tengah_malam",
     "meja_makan",
     "halte_hujan",
-    "interior_krl_temaram"
+    "interior_krl_temaram",
+    "lahan_parkir_gelap"
   ],
   "recent_outfits": [
     "kemeja_pendek_harian",
@@ -171,9 +185,11 @@
     "jaket_hoodie_malam",
     "kemeja_pendek_harian",
     "kemeja_panjang_rapi",
-    "kaos_pendek_kasual"
+    "kaos_pendek_kasual",
+    "sweater_hangat"
   ],
   "recent_topics": [
-    "Fenomena 'Lelah Kolektif' di transportasi umum Jakarta, di mana ribuan orang berdekatan secara fisik namun memanggul beban finansial dan ekspektasi keluarga masing-masing dalam kesunyian yang mencekam."
+    "Fenomena 'Lelah Kolektif' di transportasi umum Jakarta, di mana ribuan orang berdekatan secara fisik namun memanggul beban finansial dan ekspektasi keluarga masing-masing dalam kesunyian yang mencekam.",
+    "Fenomena 'Pernikahan Logistik' di mana komunikasi pasangan hanya tersisa pada pertukaran kotak bekal karena perbedaan jam kerja yang ekstrem."
   ]
 }
