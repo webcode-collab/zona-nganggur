@@ -1,0 +1,74 @@
+{
+  "topic": "The Framing Aperture Deflection",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Swiss Editorial Split",
+  "fb_caption": "Most decisions aren't flawed because of bad logic; they fail because the initial lens was engineered too narrow. When you accept an anchored frame without questioning its boundaries, your brain unconsciously filters out critical data that doesn't fit the preset narrative.\n\nMastering high-stakes choices requires stepping back to test alternative angles before committing resources. By widening your observation aperture, you strip away context manipulation and evaluate pure raw reality.\n\nHow often do you challenge the initial presentation of a problem before deciding? Let us know below.\n\n#MotionPulse #MentalModels #Psychology #CognitiveBias #DecisionMaking #CriticalThinking",
+  "segments": [
+    {
+      "text": "Your brain defaults to narrow frames, ignoring vast structural reality outside.",
+      "headline": "NARROW FRAMES BLIND VISION",
+      "highlight_word": "BLIND",
+      "tag": "01 // ANCHOR",
+      "metric_label": "FRAME: 15%",
+      "custom_visual_brief": "Swiss Editorial Split layout with stark black upper half and cream lower half. In the upper pane, a razor-thin crimson aperture line slides horizontally across a high-density vector grid while numerical percentage coordinates tick down."
+    },
+    {
+      "text": "Initial information locks the boundaries before objective evaluation can even begin.",
+      "headline": "INITIAL DATA LOCKS BOUNDARIES",
+      "highlight_word": "LOCKS",
+      "tag": "02 // MECHANISM",
+      "metric_label": "LOCK: 100%",
+      "custom_visual_brief": "Vertical split dividing canvas 60/40. The left pane features an expanding vermillion geometric square that clamps down on floating data dots, locking them into rigid matrix coordinates along a heavy black boundary line."
+    },
+    {
+      "text": "Subtle reframing tricks your perception without altering any underlying raw data.",
+      "headline": "REFRAMING WARPS SURROUNDING PERCEPTION",
+      "highlight_word": "WARPS",
+      "tag": "03 // ESCALATION",
+      "metric_label": "DISTORT: +42dB",
+      "custom_visual_brief": "Dual-panel horizontal split. Two identical white vector circles are rendered, but opposite optical grid patterns pulse in background panes, creating an isometric illusion that distorts their visual scale relative to each other."
+    },
+    {
+      "text": "You defend choices simply because they match the original restrictive frame.",
+      "headline": "DEFENDING RESTRICTIVE ORIGINAL CHOICE",
+      "highlight_word": "RESTRICTIVE",
+      "tag": "04 // TURNING",
+      "metric_label": "BIAS: 89%",
+      "custom_visual_brief": "Swiss editorial grid. Top section displays a glowing crimson trajectory line forcefully bending around fixed anchor nodes. Bottom section shows telemetry text scrolling at high speed before hitting a thick vertical stop marker."
+    },
+    {
+      "text": "Breaking the trap requires expanding aperture boundaries to reveal hidden alternatives.",
+      "headline": "EXPAND BOUNDARIES REVEAL ALTERNATIVES",
+      "highlight_word": "EXPAND",
+      "tag": "05 // REFRAME",
+      "metric_label": "SPAN: 360 DEG",
+      "custom_visual_brief": "Canvas splits into four distinct quadrant panels. A central circular iris dynamically expands, sweeping across all four panels to reveal hidden cyan vector paths radiating beyond the original frame boundaries."
+    },
+    {
+      "text": "Systematically test contrasting views before committing high stakes to single perspectives.",
+      "headline": "TEST CONTRASTING STAKE PERSPECTIVES",
+      "highlight_word": "CONTRASTING",
+      "tag": "06 // METHOD",
+      "metric_label": "TEST: PASS",
+      "custom_visual_brief": "Left side shows two counter-rotating geometric discs with bold Swiss typography along their rims. Right side displays a live telemetry waveform flattening out smoothly into a stark horizontal baseline as alignment locks."
+    },
+    {
+      "text": "Widen your decision lens today to bypass cognitive traps effortlessly every time.",
+      "headline": "WIDEN YOUR DECISION LENS",
+      "highlight_word": "LENS",
+      "tag": "07 // MASTERY",
+      "metric_label": "CLARITY: MAX",
+      "custom_visual_brief": "The split editorial panels collapse back into a single unified full-bleed frame. A crisp white geometric bounding box zooms outward with high acceleration, revealing a balanced full-spectrum decision blueprint underneath."
+    }
+  ],
+  "visual_system": {
+    "name": "Swiss Editorial Split",
+    "layout_mode": "editorial_split",
+    "bg_mode": "paper_grid",
+    "font_heading": "Impact, 'Arial Black', sans-serif",
+    "bg_dark": "#090A0F",
+    "bg_mid": "#141824",
+    "accent": "#F97316",
+    "highlight": "#FACC15"
+  }
+}
