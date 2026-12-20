@@ -1,0 +1,86 @@
+{
+  "episode_number": 26,
+  "topic": "Trik Perkalian Angka Kembar Puluhan",
+  "challenge_question": "55 × 7 = ?",
+  "challenge_answer": "385",
+  "art_direction": "Royal Slate Abacus Grid",
+  "diagram_type": "digit_split",
+  "fb_caption": "Ketemu perkalian angka kembar puluhan kayak 44 dikali 6? Jangan buru-buru ambil coret-coretan susun ke bawah yang bikin pusing.\n\nCukup kalikan satu digitnya, renggangkan hasilnya, lalu jumlahkan untuk angka tengahnya! Coba buktikan sendiri dengan jawab soal tantangan ini di komentar: 55 × 7 = ?\n\nJangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #TrikCepat #MatematikaMudah #EdukasiKreatif",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG SUSUN KE BAWAH?!",
+      "visual_main": "44 × 6 = ?",
+      "visual_sub": "Trik Kilat 3 Detik Tanpa Coretan!",
+      "voice_text": "Eh, kalau ketemu soal empat puluh empat dikali enam, masa masih dihitung susun ke bawah? Kelamaan! Pakai trik tiga detik ini yuk!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL UTAMA 🎯",
+      "headline": "PERHATIKAN POLANYA!",
+      "visual_main": "44 × 6 = [ ... ]",
+      "visual_sub": "Angka Kembar Puluhan × Satuan",
+      "voice_text": "Oke, perhatiin ya. Soalnya adalah empat puluh empat dikali enam.",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "KALI SATU DIGIT & RENGGANGKAN",
+      "visual_main": "4 × 6 = 24  ➜  2 _ 4",
+      "visual_sub": "Beri celah kosong di tengah",
+      "voice_text": "Langkah pertama, kalikan satu digit kembar dengan pengalinya. Empat dikali enam hasilnya dua puluh empat. Tulis dua di depan dan empat di belakang, kasih celah di tengah ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 ✨",
+      "headline": "JUMLAHKAN UNTUK ANGKA TENGAH",
+      "visual_main": "2 + 4 = 6  ➜  264",
+      "visual_sub": "Jawaban Akhir: 264 ✅",
+      "voice_text": "Langkah kedua, jumlahkan kedua angka tadi. Dua ditambah empat sama dengan enam. Selipkan enam di tengah. Jadi, hasilnya dua ratus enam puluh empat. Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "COBA TEBAK DALAM 3 DETIK!",
+      "visual_main": "55 × 7 = ?",
+      "visual_sub": "Tulis jawabanmu di kolom komentar!",
+      "voice_text": "Sekarang giliran kamu! Coba hitung berapa hasil dari lima puluh lima dikali tujuh? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "SIMPAN & SHARE 🚀",
+      "headline": "MAU TRIK LAINNYA?",
+      "visual_main": "Like, Save & Share!",
+      "visual_sub": "Tekan tombol Follow sekarang juga!",
+      "voice_text": "Biar nggak ketinggalan trik rahasia matematika lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Royal Slate Abacus Grid",
+    "bg_mode": "concentric_arcs",
+    "bg_dark": "#101226",
+    "bg_card": "#191D3A",
+    "accent": "#A78BFA",
+    "highlight": "#FACC15",
+    "success": "#34D399"
+  }
+}
