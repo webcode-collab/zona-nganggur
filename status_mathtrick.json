@@ -5,14 +5,14 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Ep 27: 'Trik Kuadrat Angka Dek...' siap!"
+      "bubble": "Ep 28: 'Trik Perkalian 101 Cep...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Motion Graphic & Voice Coder",
       "division": "Animasi 9:16 & Suara Natural Wanita",
       "status": "Standby",
-      "bubble": "Video Ep 27 siap tayang!"
+      "bubble": "Video Ep 28 siap tayang!"
     },
     "maya": {
       "name": "Maya",
@@ -38,6 +38,12 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[22:25:46 WIB] SUKSES TAYANG [Math Trick Ep 28 | #3/5]: Trik Perkalian 101 Cepat (https://www.facebook.com/reel/979331021777690)",
+    "[22:25:38 WIB] Maya membuka sesi unggah Graph API (Video ID: 979331021777690)...",
+    "[22:25:36 WIB] BERHASIL! Video Episode 28 selesai dirender (59.0 detik).",
+    "[22:23:01 WIB] Tari merender Episode 28 ('Trik Perkalian 101 Cepat', 59.0s @ 30fps)...",
+    "[22:22:33 WIB] Raka menyerahkan naskah Episode 28 ('Trik Perkalian 101 Cepat') ke Tari.",
+    "[22:16:48 WIB] Bos Jem memulai produksi terjadwal Reel #3/5 (Episode 28)...",
     "[17:57:41 WIB] SUKSES TAYANG [Math Trick Ep 27 | #2/5]: Trik Kuadrat Angka Dekat 100 (https://www.facebook.com/reel/1707232737853064)",
     "[17:57:36 WIB] Maya membuka sesi unggah Graph API (Video ID: 1707232737853064)...",
     "[17:57:34 WIB] BERHASIL! Video Episode 27 selesai dirender (62.9 detik).",
@@ -71,26 +77,20 @@
     "[22:56:49 WIB] SUKSES TAYANG [Math Trick Ep 22 | #3/5]: Trik Perkalian 9 Cepat (https://www.facebook.com/reel/1814177926307425)",
     "[22:56:42 WIB] Maya membuka sesi unggah Graph API (Video ID: 1814177926307425)...",
     "[22:56:40 WIB] BERHASIL! Video Episode 22 selesai dirender (74.5 detik).",
-    "[22:54:05 WIB] Tari merender Episode 22 ('Trik Perkalian 9 Cepat', 74.5s @ 30fps)...",
-    "[22:53:23 WIB] Raka menyerahkan naskah Episode 22 ('Trik Perkalian 9 Cepat') ke Tari.",
-    "[22:48:50 WIB] Bos Jem memulai produksi terjadwal Reel #3/5 (Episode 22)...",
-    "[18:29:32 WIB] SUKSES TAYANG [Math Trick Ep 21 | #2/5]: Trik Tukar Persen Cepat (https://www.facebook.com/reel/1184938687520766)",
-    "[18:29:27 WIB] Maya membuka sesi unggah Graph API (Video ID: 1184938687520766)...",
-    "[18:29:26 WIB] BERHASIL! Video Episode 21 selesai dirender (65.5 detik).",
-    "[18:26:32 WIB] Tari merender Episode 21 ('Trik Tukar Persen Cepat', 65.5s @ 30fps)..."
+    "[22:54:05 WIB] Tari merender Episode 22 ('Trik Perkalian 9 Cepat', 74.5s @ 30fps)..."
   ],
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-20",
-    "reels_count": 2,
-    "last_post_epoch": 1797764261
+    "reels_count": 3,
+    "last_post_epoch": 1797780346
   },
   "active_work": 0,
   "latest_post": {
-    "episode": 27,
-    "title": "Trik Kuadrat Angka Dekat 100",
-    "fb_url": "https://www.facebook.com/reel/1707232737853064"
+    "episode": 28,
+    "title": "Trik Perkalian 101 Cepat",
+    "fb_url": "https://www.facebook.com/reel/979331021777690"
   },
-  "last_updated": "2026-12-20 17:57:42 WIB"
+  "last_updated": "2026-12-20 22:25:46 WIB"
 }

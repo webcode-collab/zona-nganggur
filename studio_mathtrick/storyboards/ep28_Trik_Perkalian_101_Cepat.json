@@ -1,0 +1,86 @@
+{
+  "episode_number": 28,
+  "topic": "Trik Perkalian 101 Cepat",
+  "challenge_question": "83 × 101 = ?",
+  "challenge_answer": "8383",
+  "art_direction": "Emerald Smart-Board Studio",
+  "diagram_type": "digit_split",
+  "fb_caption": "Masih ngitung perkalian seratus satu pakai cara susun ke bawah yang makan waktu? Sini Raka kasih tahu rahasia kilat hitung perkalian dua digit dengan angka seratus satu cuma dalam waktu tiga detik aja!\n\nCaranya gampang banget, cukup tulis ulang dua digit angkanya secara berurutan! Yuk coba tes pemahaman kamu di soal ini:\n83 × 101 = ?\n\nTulis jawaban kamu di kolom komentar ya! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #EdukasiMatematika #TrikHitung #BelajarMatematika #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG CARA LAMA?!",
+      "visual_main": "67 × 101 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal enam puluh tujuh dikali seratus satu, masih hitung susun ke bawah yang ribet? Sini Raka kasih trik tiga detiknya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 💡",
+      "headline": "PERKALIAN 101 KILAT",
+      "visual_main": "67 × 101",
+      "visual_sub": "Perhatikan Dua Digit Angkanya!",
+      "voice_text": "Oke, perhatiin ya! Kita mau menghitung enam puluh tujuh dikali seratus satu.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✏️",
+      "headline": "TULIS ANGKA PERTAMA",
+      "visual_main": "67 _ _",
+      "visual_sub": "Salin 67 di depan",
+      "voice_text": "Langkah pertama, gampang banget! Tulis dulu angka enam puluh tujuh di posisi depan.",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL ✅",
+      "headline": "TULIS ULANG ANGKA SAMA",
+      "visual_main": "67 × 101 = 6767",
+      "visual_sub": "Hasil Akhir = 6767",
+      "voice_text": "Langkah kedua, tinggal tulis ulang angka enam puluh tujuh tepat di belakangnya. Hasil akhirnya adalah enam ribu tujuh ratus enam puluh tujuh! Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🎯",
+      "headline": "GILIRAN KAMU COBA!",
+      "visual_main": "83 × 101 = ?",
+      "visual_sub": "Ketik Jawabanmu di Komentar!",
+      "voice_text": "Nah, sekarang coba tes sendiri deh! Berapa hasil dari delapan puluh tiga dikali seratus satu? Tulis jawaban kamu di kolom komentar ya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 🚀",
+      "headline": "LIKE & FOLLOW!",
+      "visual_main": "Math Trick Ep 28",
+      "visual_sub": "Sampai Jumpa di Episode Berikutnya!",
+      "voice_text": "Kalau kamu suka trik matematika seru kayak gini, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Emerald Smart-Board Studio",
+    "bg_mode": "diagonal_rulers",
+    "bg_dark": "#071A17",
+    "bg_card": "#0E2924",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#38BDF8"
+  }
+}
