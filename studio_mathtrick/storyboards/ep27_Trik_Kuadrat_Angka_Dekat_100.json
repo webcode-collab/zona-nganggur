@@ -1,0 +1,86 @@
+{
+  "episode_number": 27,
+  "topic": "Trik Kuadrat Angka Dekat 100",
+  "challenge_question": "97² = ?",
+  "challenge_answer": "9409",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau hitung kuadrat angka sembilan puluhan tanpa kalkulator dan tanpa susun ke bawah? Ada trik rahasia cuma tiga detik!\n\nCukup hitung selisihnya ke angka seratus, lalu kurangkan dan kuadratkan selisihnya. Coba buktikan sendiri dengan jawab soal tantangan ini di kolom komentar ya! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #TrikKuadrat #MatematikaMudah #EdukasiReels",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH PUSING HITUNG SUSUN?!",
+      "visual_main": "96² = ?",
+      "visual_sub": "Trik Kuadrat Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal sembilan puluh enam kuadrat, jangan dihitung susun ke bawah ya, kelamaan banget!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK KILAT ⚡",
+      "headline": "CEK JARAK KE ANGKA 100",
+      "visual_main": "100 - 96 = 4",
+      "visual_sub": "Selisih ke 100 adalah 4",
+      "voice_text": "Oke, perhatiin ya. Cari tahu dulu, sembilan puluh enam itu kurang berapa biar jadi seratus? Kurang empat, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 3,
+      "badge": "BAGIAN DEPAN 🔢",
+      "headline": "LANGKAH 1: KURANGI SELISIHNYA",
+      "visual_main": "96 - 4 = 92",
+      "visual_sub": "Bagian Depan = 92",
+      "voice_text": "Langkah pertama, kurangkan langsung sembilan puluh enam dengan empat. Hasilnya sembilan puluh dua. Ini angka depan kita!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "BAGIAN BELAKANG ✨",
+      "headline": "LANGKAH 2: KUADRATKAN SELISIH",
+      "visual_main": "4² = 16 ➔ 9216",
+      "visual_sub": "96² = 9.216",
+      "voice_text": "Langkah kedua, tinggal kuadratkan angka empat tadi. Empat kuadrat adalah enam belas. Gabungin deh, hasilnya sembilan ribu dua ratus enam belas. Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "GILIRAN KAMU COBA!",
+      "visual_main": "97² = ?",
+      "visual_sub": "Ingat: 3² ditulis 09!",
+      "voice_text": "Nah, sekarang giliran kamu. Berapa hasil dari sembilan puluh tujuh kuadrat? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW US 🚀",
+      "headline": "SIMPAN & SHARE TRIK INI",
+      "visual_main": "97² = 9.409",
+      "visual_sub": "Trik Baru Tiap Hari!",
+      "voice_text": "Biar makin jago trik hitung cepat lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}
