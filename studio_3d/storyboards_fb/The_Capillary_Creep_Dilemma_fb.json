@@ -1,0 +1,74 @@
+{
+  "topic": "The Capillary Creep Dilemma",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Warm Studio Explainer",
+  "fb_caption": "Major project failures rarely happen from one massive explosion. Instead, they climb into your schedule through microscopic concessions that seem utterly harmless in isolation—much like moisture invisibly soaking upward through dry porous paper.\n\nWhen incremental commitments stack up without hard stopping points, surface tension carries the load until the entire structure sags under its own accumulated weight. Where in your current routine are you allowing tiny exceptions to soak your core priorities?\n\n#MotionPulse #MentalModels #Psychology #CognitiveBias #DecisionMaking #Strategy",
+  "segments": [
+    {
+      "text": "Small unchecked compromises quietly climb upward like fluid soaking through dry porous paper.",
+      "headline": "SILENT CREEPING ABSORPTION",
+      "highlight_word": "CREEPING",
+      "tag": "01 // INFILTRATION",
+      "metric_label": "WICKING: 18%",
+      "custom_visual_brief": "Warm Studio Explainer setup on cream backdrop (#FAF8F5). A crisp stack of layered rectangular cards is viewed from an oblique isometric angle. At the base, a warm terracotta fluid (#D35B3B) gently rises along the micro-fibers of the bottom card, drawn as animated stippled dots that crawl upward against gravity in rhythmic pulses."
+    },
+    {
+      "text": "Surface tension pulls liquid against gravity, masking how much weight is accumulating.",
+      "headline": "DEFYING VISIBLE GRAVITY",
+      "highlight_word": "GRAVITY",
+      "tag": "02 // TENSION",
+      "metric_label": "SATURATION: 42%",
+      "custom_visual_brief": "Camera punches in on two adjacent card edges. A curved meniscus forms between the paper fibers, rendered in crisp vector lines with soft terracotta fill. Thin directional arrow vectors in charcoal (#2B2D2F) animate vertically along capillary channels, showing upward hydraulic pull while subtle tension rings ripple outward."
+    },
+    {
+      "text": "You evaluate each droplet individually while ignoring the saturated foundation underneath them.",
+      "headline": "MISJUDGING THE FOUNDATION",
+      "highlight_word": "FOUNDATION",
+      "tag": "03 // ACCUMULATION",
+      "metric_label": "LOAD: 64%",
+      "custom_visual_brief": "The card stack layout expands into an exploded vertical diagram. Floating single droplets labeled with subtle dashed rings hover at the top, colored mild wheat yellow (#E5B869), while the entire lower tier of cards deepens into a saturated heavy terracotta shade, visibly sinking downward on a clean drafting scale."
+    },
+    {
+      "text": "Eventually the fibrous core loses rigidity and warps under its hidden load.",
+      "headline": "STRUCTURAL INTEGRITY FAILS",
+      "highlight_word": "INTEGRITY",
+      "tag": "04 // BENDING",
+      "metric_label": "DEFLECTION: 79%",
+      "custom_visual_brief": "Cross-section side view. The bottom cards curve into parabolic arcs as moisture density increases. Dynamic dashed stress lines appear in warm charcoal along the bending axes. Tiny particulate vectors scatter outward as the card edges fray and lose crisp geometric linearity, sagging toward the baseline."
+    },
+    {
+      "text": "Incremental drift feels completely harmless because immediate progress disguises your structural decline.",
+      "headline": "DRIFT MASKS DECLINE",
+      "highlight_word": "MASKS",
+      "tag": "05 // BLINDSPOT",
+      "metric_label": "DRIFT: CRITICAL",
+      "custom_visual_brief": "Dual-panel card comparison. The top panel shows an animated linear upward progress arrow that looks clean and steady; the lower card panel reveals the support column bowing under capillary saturation. A flashing circular focal ring highlights the widening gap between perceived progress and true mechanical fatigue."
+    },
+    {
+      "text": "Install impenetrable barriers that halt capillary flow before saturation compromises your balance.",
+      "headline": "INSTALL IMPENETRABLE BARRIERS",
+      "highlight_word": "BARRIERS",
+      "tag": "06 // ISOLATION",
+      "metric_label": "BARRIER: SEALED",
+      "custom_visual_brief": "A razor-sharp charcoal boundary plate slides horizontally between the cards like a mechanical guillotine spacer. The terracotta liquid climbs upward, strikes the non-porous divider, and flattens out completely. Particle wicking halts abruptly, and the upper card stack remains bone-dry and pristinely square."
+    },
+    {
+      "text": "Audit cumulative commitments daily so subtle absorption never forces an unexpected collapse.",
+      "headline": "PROTECT YOUR BASELINE",
+      "highlight_word": "BASELINE",
+      "tag": "07 // MASTERY",
+      "metric_label": "BALANCE: STABLE",
+      "custom_visual_brief": "Wide isometric pull-back of the full card stack resting securely on a calibrated warm stone plinth. Clean measurement ticks lock into place with sharp snap-in animations. A subtle radiant sage (#6C7A68) perimeter ring seals around the structure, indicating absolute moisture defense and rock-solid equilibrium."
+    }
+  ],
+  "visual_system": {
+    "name": "Warm Studio Explainer",
+    "layout_mode": "card_stack",
+    "bg_mode": "diagonal_lines",
+    "font_heading": "Georgia, serif",
+    "bg_dark": "#110E0C",
+    "bg_mid": "#211A15",
+    "accent": "#34D399",
+    "highlight": "#FBBF24"
+  }
+}
