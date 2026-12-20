@@ -1,0 +1,82 @@
+{
+  "topic": "The Schlieren Refraction Trap",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "We pride ourselves on making logical, objective choices, yet our thoughts naturally bend around invisible cultural assumptions and emotional pressures. Just like a light ray refracting across transparent thermal gradients, our decisions deflect long before we recognize the curve.\n\nTo correct course, you cannot rely on intuition alone—you need objective reference points that cut through the distortion. When was the last time an unseen assumption completely altered your outcome?\n\n#MotionPulse #MentalModels #Psychology #DecisionMaking #CognitiveBias #SystemThinking",
+  "segments": [
+    {
+      "text": "Your clearest decisions often bend around invisible assumptions you never notice making.",
+      "headline": "UNSEEN FORCES BEND CHOICES",
+      "highlight_word": "BEND",
+      "tag": "01 // ANOMALY",
+      "metric_label": "REFRACTION: 12.4°",
+      "custom_visual_brief": "Isometric floating neon platform suspended in deep navy space. A razor-thin cyan laser emits from an emitter on the left, passing through an apparently empty center zone. Micro-grid lines on the platform floor pulse with electric blue ticks."
+    },
+    {
+      "text": "A straight light beam encounters a hidden pocket of high thermal density.",
+      "headline": "ENTER THE DENSITY GRADIENT",
+      "highlight_word": "DENSITY",
+      "tag": "02 // ENCOUNTER",
+      "metric_label": "THERMAL DELTA: +42K",
+      "custom_visual_brief": "Faint magenta heat shimmer concentric rings expand upward across the floating stage center. As the cyan laser intersects the shimmer zone, subtle chromatic aberration splits the beam edges into violet and yellow fringing."
+    },
+    {
+      "text": "Without touching solid matter, the optical path curves toward prevailing pressure.",
+      "headline": "TRAJECTORY CURVES OFF TARGET",
+      "highlight_word": "CURVES",
+      "tag": "03 // DEFLECTION",
+      "metric_label": "VECTOR DRIFT: -38MM",
+      "custom_visual_brief": "The previously straight cyan beam arches dramatically downward in a parabolic sweep, missing the target sensor collector completely. A dotted ghost-vector shows the intended straight trajectory fading into low-opacity gray."
+    },
+    {
+      "text": "Cognitive bias acts exactly like this transparent medium distorting your trajectory.",
+      "headline": "THE TRANSPARENT BIAS FILTER",
+      "highlight_word": "FILTER",
+      "tag": "04 // MECHANISM",
+      "metric_label": "BIAS DENSITY: 88%",
+      "custom_visual_brief": "The camera rotates to a high 45-degree angle. Wireframe density contours materialize above the stage, revealing a dense invisible vortex that pulls multiple parallel test lines into curved vortex spirals."
+    },
+    {
+      "text": "You believe you are walking forward while actually circling old beliefs.",
+      "headline": "ILLUSION OF STRAIGHT MOTION",
+      "highlight_word": "ILLUSION",
+      "tag": "05 // MIRAGE",
+      "metric_label": "CIRCULARITY: 0.94",
+      "custom_visual_brief": "A glowing navigational arrow icon drives along the curved beam path, projecting a forward-facing false laser cone that points into empty space while its actual physical path loops into an elliptical orbit."
+    },
+    {
+      "text": "A knife-edge filter suddenly slices across the focal point to expose distortion.",
+      "headline": "INSERT THE KNIFE EDGE",
+      "highlight_word": "KNIFE",
+      "tag": "06 // DISRUPTION",
+      "metric_label": "CUTOFF: 50.0%",
+      "custom_visual_brief": "A sharp vertical matte-black barrier with a neon-amber edge drops mechanically from the top frame at the focal plane, bisecting the refracted rays with crisp geometric precision."
+    },
+    {
+      "text": "Contrasting light and shadow reveal the hidden turbulent eddies surrounding you.",
+      "headline": "SHADOWS REVEAL TRUE TURBULENCE",
+      "highlight_word": "TURBULENCE",
+      "tag": "07 // REVELATION",
+      "metric_label": "CONTRAST: 1000:1",
+      "custom_visual_brief": "Full Schlieren optics transformation: the entire background snaps from dark navy to high-contrast monochrome shadowgraphy. Invisible thermal plumes and shockwaves burst into sharp, high-definition silhouetted turbulence waves."
+    },
+    {
+      "text": "Calibrate against cold reference markers before committing your next strategic move.",
+      "headline": "LOCK COLD REFERENCE DATUM",
+      "highlight_word": "DATUM",
+      "tag": "08 // RESOLUTION",
+      "metric_label": "ALIGNMENT: TRUE",
+      "custom_visual_brief": "Rigid neon green datum crosshairs lock onto the floating stage. The curved beam snaps flat into a pure horizontal zero-deviation line, securely anchored between two diamond-shaped calibration pylons as glowing telemetry confirms total lock."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  }
+}

@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Fluidic Deflecti...' siap!"
+      "bubble": "Konsep unik 'The Schlieren Refrac...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Fluidic Deflection Protocol",
+      "title": "The Schlieren Refraction Trap",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 695758,
-      "dub_type": "HUD_FRAME • 8 Custom Scenes"
+      "engagement_score": 608735,
+      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Fluidic Deflection Protocol",
-    "fb_url": "https://www.facebook.com/reel/1181625940927995"
+    "fb_title": "The Schlieren Refraction Trap",
+    "fb_url": "https://www.facebook.com/reel/1590850483065896"
   },
   "logs": [
+    "[01:14:05 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Schlieren Refraction Trap (https://www.facebook.com/reel/1590850483065896)",
+    "[01:14:03 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[01:14:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1590850483065896)...",
+    "[01:13:59 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 39.9s (8 scene).",
+    "[01:12:13 WIB] Tari merender 'The Schlieren Refraction Trap' (39.9s @ 30fps, mode=custom)...",
+    "[01:12:13 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[01:10:15 WIB] Raka menyerahkan storyboard 'The Schlieren Refraction Trap' (Neon Kinetic Stage, 8 scene) ke Tari.",
+    "[01:09:44 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[23:13:35 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Fluidic Deflection Protocol (https://www.facebook.com/reel/1181625940927995)",
     "[23:13:31 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[23:13:29 WIB] Maya membuka sesi unggah Graph API (Video ID: 1181625940927995)...",
@@ -76,22 +84,14 @@
     "[10:23:31 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[03:03:00 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Zero-Backlash Coupling (https://www.facebook.com/reel/1438462764778045)",
     "[03:02:55 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[03:02:52 WIB] Maya membuka sesi unggah Graph API (Video ID: 1438462764778045)...",
-    "[03:02:50 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 45.5s (8 scene).",
-    "[03:00:51 WIB] Tari merender 'The Zero-Backlash Coupling' (45.5s @ 30fps, mode=custom)...",
-    "[03:00:51 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[02:56:34 WIB] Raka menyerahkan storyboard 'The Zero-Backlash Coupling' (Minimalist Monochrome Pop, 8 scene) ke Tari.",
-    "[02:55:26 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[01:14:14 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Induced Drag Vortex (https://www.facebook.com/reel/3069107630097705)",
-    "[01:14:12 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[01:14:09 WIB] Maya membuka sesi unggah Graph API (Video ID: 3069107630097705)..."
+    "[03:02:52 WIB] Maya membuka sesi unggah Graph API (Video ID: 1438462764778045)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-20",
-    "reels_count": 5
+    "date": "2026-12-21",
+    "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-20 23:13:35 WIB"
+  "last_updated": "2026-12-21 01:14:06 WIB"
 }
