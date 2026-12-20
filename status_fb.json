@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Zero-Backlash Co...' siap!"
+      "bubble": "Konsep unik 'The Pelton Deflector...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Zero-Backlash Coupling",
+      "title": "The Pelton Deflector Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 656569,
-      "dub_type": "FULL_BLEED_MINIMAL • 8 Custom Scenes"
+      "engagement_score": 281812,
+      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Zero-Backlash Coupling",
-    "fb_url": "https://www.facebook.com/reel/1438462764778045"
+    "fb_title": "The Pelton Deflector Protocol",
+    "fb_url": "https://www.facebook.com/reel/1182808494302846"
   },
   "logs": [
+    "[10:28:15 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Pelton Deflector Protocol (https://www.facebook.com/reel/1182808494302846)",
+    "[10:28:12 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[10:28:10 WIB] Maya membuka sesi unggah Graph API (Video ID: 1182808494302846)...",
+    "[10:28:08 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 46.8s (8 scene).",
+    "[10:26:07 WIB] Tari merender 'The Pelton Deflector Protocol' (46.8s @ 30fps, mode=custom)...",
+    "[10:26:07 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[10:24:36 WIB] Raka menyerahkan storyboard 'The Pelton Deflector Protocol' (Neon Kinetic Stage, 8 scene) ke Tari.",
+    "[10:23:31 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[03:03:00 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Zero-Backlash Coupling (https://www.facebook.com/reel/1438462764778045)",
     "[03:02:55 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[03:02:52 WIB] Maya membuka sesi unggah Graph API (Video ID: 1438462764778045)...",
@@ -76,22 +84,14 @@
     "[22:48:12 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[15:53:54 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Deadbeat Damping Protocol (https://www.facebook.com/reel/1172973178712207)",
     "[15:53:50 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[15:53:46 WIB] Maya membuka sesi unggah Graph API (Video ID: 1172973178712207)...",
-    "[15:53:45 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 43.9s (7 scene).",
-    "[15:51:49 WIB] Tari merender 'The Deadbeat Damping Protocol' (43.9s @ 30fps, mode=custom)...",
-    "[15:51:49 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[15:48:48 WIB] Raka menyerahkan storyboard 'The Deadbeat Damping Protocol' (Swiss Editorial Split, 7 scene) ke Tari.",
-    "[15:47:10 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[10:53:26 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Bistable Detent Threshold (https://www.facebook.com/reel/1750179863332087)",
-    "[10:53:23 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[10:53:20 WIB] Maya membuka sesi unggah Graph API (Video ID: 1750179863332087)..."
+    "[15:53:46 WIB] Maya membuka sesi unggah Graph API (Video ID: 1172973178712207)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-20",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-20 03:03:00 WIB"
+  "last_updated": "2026-12-20 10:28:16 WIB"
 }
