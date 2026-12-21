@@ -1,0 +1,82 @@
+{
+  "topic": "The Bi-Metal Thermal Switch Protocol",
+  "angle": "Systems Thinking & Second-Order Consequences",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "Every decision we make today bends the structural metal of tomorrow in ways we never calculated. When you pull a quick fix lever, the ambient heat ripples outward to warp your entire framework.\n\nHow often do you map out the invisible third-order reactions before pressing start? Drop your thoughts below and share this reel with a strategic thinker.\n\n#MotionPulse #MentalModels #Psychology #SystemsThinking #StrategicDesign #FutureOfWork",
+  "segments": [
+    {
+      "text": "Immediate relief actions often warp the foundational framework of your entire system.",
+      "headline": "QUICK FIXES WARP REALITY",
+      "highlight_word": "WARP",
+      "tag": "01 // TRIGGER",
+      "metric_label": "STRESS: 12%",
+      "custom_visual_brief": "A glowing dual-layer metallic alloy bar floats centrally in 9:16 space, bowing downward instantly as a hot crimson laser beam strikes its upper edge."
+    },
+    {
+      "text": "Initial reactions solve the superficial symptom while quietly baking in future structural failure.",
+      "headline": "SYMPTOMS HIDE TRUE COSTS",
+      "highlight_word": "COSTS",
+      "tag": "02 // LATENCY",
+      "metric_label": "DRIFT: 34%",
+      "custom_visual_brief": "The bowed bar flashes amber warnings while miniature micro-fractures animate along its bonding seam, accompanied by a rising digital distortion grid."
+    },
+    {
+      "text": "Second-order ripples travel outward through interconnected pathways you forgot to account for.",
+      "headline": "RIPPLES REACH EVERY CORNER",
+      "highlight_word": "RIPPLES",
+      "tag": "03 // EXPANSION",
+      "metric_label": "RADIUS: 89%",
+      "custom_visual_brief": "Concentric cyan shockwaves pulse outward from the warped metal bar, impacting floating nodal circles that represent downstream departments."
+    },
+    {
+      "text": "Linear planning blinds operators to the recursive loops spinning beneath the polished surface.",
+      "headline": "LINEAR VISIONS MISS LOOPS",
+      "highlight_word": "LOOPS",
+      "tag": "04 // BLINDSPOT",
+      "metric_label": "ERROR: 61%",
+      "custom_visual_brief": "A straight white vector line shatters into chaotic overlapping feedback loops, spinning erratically across the vertical canvas in neon orange."
+    },
+    {
+      "text": "True systems awareness maps out the delayed boomerang before throwing any quick solutions.",
+      "headline": "MAP THE BOOMERANG RETURN",
+      "highlight_word": "BOOMERANG",
+      "tag": "05 // FORESIGHT",
+      "metric_label": "VECTOR: 99%",
+      "custom_visual_brief": "A glowing arc traces a complete 360-degree orbital trajectory, showing a projectile returning directly to strike its point of origin."
+    },
+    {
+      "text": "Isolate variables responsibly by simulating thermal expansion across all connected business domains first.",
+      "headline": "SIMULATE BEFORE YOU ACT",
+      "highlight_word": "SIMULATE",
+      "tag": "06 // MATRIX",
+      "metric_label": "GRID: 45%",
+      "custom_visual_brief": "A wireframe matrix unfolds into a multi-layered isometric cube grid, shifting colors from hot red to cool blue as nodes balance automatically."
+    },
+    {
+      "text": "Resilient architecture bends without breaking because it anticipates the inevitable thermal shift.",
+      "headline": "BUILD FOR TRUE RESILIENCE",
+      "highlight_word": "RESILIENCE",
+      "tag": "07 // ADAPTATION",
+      "metric_label": "FLEX: 92%",
+      "custom_visual_brief": "The central metallic bar redesigns itself into an articulated hinge assembly that smoothly absorbs thermal stress without any physical deformation."
+    },
+    {
+      "text": "Master second-order consequences to transform chaotic reactions into deliberate long term architectural mastery.",
+      "headline": "MASTER LONG TERM IMPACT",
+      "highlight_word": "MASTER",
+      "tag": "08 // MASTERY",
+      "metric_label": "SYNC: 100%",
+      "custom_visual_brief": "All chaotic particles lock into a harmonious, synchronized orbital alignment around a radiant central core, locking the neon stage into a stable cyan glow."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  }
+}

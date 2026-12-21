@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Acoustic Trappin...' siap!"
+      "bubble": "Konsep unik 'The Bi-Metal Thermal...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Acoustic Trapping Protocol",
+      "title": "The Bi-Metal Thermal Switch Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 762625,
-      "dub_type": "FULL_BLEED_MINIMAL • 7 Custom Scenes"
+      "engagement_score": 684681,
+      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Acoustic Trapping Protocol",
-    "fb_url": "https://www.facebook.com/reel/1157525586902404"
+    "fb_title": "The Bi-Metal Thermal Switch Protocol",
+    "fb_url": "https://www.facebook.com/reel/1208590794836167"
   },
   "logs": [
+    "[03:19:00 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Bi-Metal Thermal Switch Protocol (https://www.facebook.com/reel/1208590794836167)",
+    "[03:18:56 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[03:18:51 WIB] Maya membuka sesi unggah Graph API (Video ID: 1208590794836167)...",
+    "[03:18:50 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 51.4s (8 scene).",
+    "[03:16:36 WIB] Tari merender 'The Bi-Metal Thermal Switch Protocol' (51.4s @ 30fps, mode=custom)...",
+    "[03:16:36 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[03:14:11 WIB] Raka menyerahkan storyboard 'The Bi-Metal Thermal Switch Protocol' (Neon Kinetic Stage, 8 scene) ke Tari.",
+    "[03:10:21 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[17:02:28 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Acoustic Trapping Protocol (https://www.facebook.com/reel/1157525586902404)",
     "[17:02:24 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[17:02:19 WIB] Maya membuka sesi unggah Graph API (Video ID: 1157525586902404)...",
@@ -76,22 +84,14 @@
     "[03:14:15 WIB] Raka menyerahkan storyboard 'The Capillary Creep Dilemma' (Warm Studio Explainer, 7 scene) ke Tari.",
     "[03:13:31 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[01:14:05 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Schlieren Refraction Trap (https://www.facebook.com/reel/1590850483065896)",
-    "[01:14:03 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[01:14:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1590850483065896)...",
-    "[01:13:59 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 39.9s (8 scene).",
-    "[01:12:13 WIB] Tari merender 'The Schlieren Refraction Trap' (39.9s @ 30fps, mode=custom)...",
-    "[01:12:13 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[01:10:15 WIB] Raka menyerahkan storyboard 'The Schlieren Refraction Trap' (Neon Kinetic Stage, 8 scene) ke Tari.",
-    "[01:09:44 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[23:13:35 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Fluidic Deflection Protocol (https://www.facebook.com/reel/1181625940927995)",
-    "[23:13:31 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
+    "[01:14:03 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-21",
-    "reels_count": 4
+    "date": "2026-12-22",
+    "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-21 17:02:29 WIB"
+  "last_updated": "2026-12-22 03:19:00 WIB"
 }
