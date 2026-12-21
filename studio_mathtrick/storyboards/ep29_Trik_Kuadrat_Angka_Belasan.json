@@ -1,0 +1,86 @@
+{
+  "episode_number": 29,
+  "topic": "Trik Kuadrat Angka Belasan",
+  "challenge_question": "14 × 14 = ?",
+  "challenge_answer": "196",
+  "art_direction": "Royal Slate Abacus Grid",
+  "diagram_type": "digit_split",
+  "fb_caption": "Hitung kuadrat angka belasan ternyata bisa cuma 3 detik tanpa kalkulator! Nggak perlu lagi corat-coret perkalian susun yang makan waktu dan bikin pusing.\n\nCoba langsung buktikan triknya dengan menjawab soal tantangan ini: 14 × 14 = ? Tulis jawabanmu di kolom komentar ya! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikHitung #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH NGITUNG SUSUN?!",
+      "visual_main": "13 × 13 = ?",
+      "visual_sub": "Trik Hitung Kuadrat Belasan 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal tiga belas dikali tiga belas, jangan dihitung susun ke bawah lagi ya, ribet banget!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK CEPEAT ⚡",
+      "headline": "KUADRAT BELASAN",
+      "visual_main": "13 × 13 = ?",
+      "visual_sub": "Fokus Angka 13 dan Satuan 3",
+      "voice_text": "Oke, perhatiin ya. Kita mau hitung tiga belas kuadrat tanpa kalkulator sama sekali.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✏️",
+      "headline": "TAMBAHKAN SATUAN",
+      "visual_main": "13 + 3 = 16",
+      "visual_sub": "Simpan Angka Depan: 16",
+      "voice_text": "Langkah pertama, tambahkan angka tiga belas dengan angka satuannya yaitu tiga. Tiga belas ditambah tiga hasilnya enam belas.",
+      "rate": "+2%",
+      "pitch": "+1Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🎯",
+      "headline": "KUADRATKAN SATUAN",
+      "visual_main": "3² = 9  ➔  169",
+      "visual_sub": "Hasil Akhir: 169",
+      "voice_text": "Langkah kedua, kuadratkan angka satuannya. Tiga dikali tiga itu sembilan. Gabungin deh, hasilnya seratus enam puluh sembilan! Gampang banget, kan?",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 💡",
+      "headline": "COBA TEBAK SOAL INI!",
+      "visual_main": "14 × 14 = ?",
+      "visual_sub": "Tulis Jawabanmu di Kolom Komentar!",
+      "voice_text": "Sekarang giliran kamu! Kalau empat belas dikali empat belas, berapa jawabannya? Tulis di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW FOR MORE 🚀",
+      "headline": "MAU TRIK CEPAK LAINNYA?",
+      "visual_main": "Math Trick Ep 29",
+      "visual_sub": "Simpan & Bagikan Video Ini!",
+      "voice_text": "Biar makin jago matematika tanpa pusing, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Royal Slate Abacus Grid",
+    "bg_mode": "concentric_arcs",
+    "bg_dark": "#101226",
+    "bg_card": "#191D3A",
+    "accent": "#A78BFA",
+    "highlight": "#FACC15",
+    "success": "#34D399"
+  }
+}

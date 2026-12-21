@@ -1,34 +1,35 @@
 {
-  "last_episode": 28,
+  "last_episode": 29,
   "topics": [
     "Trik Kuadrat Angka Kepala 5 Puluhan Lain",
-    "Trik Perkalian 50 Cepat",
-    "Trik Persentase Cepat Coret Nol",
-    "Trik Perkalian Angka Berakhiran 1",
-    "Trik Kuadrat Angka Berakhiran 5",
-    "Trik Kuadrat Angka Kepala 5",
-    "Trik Kuadrat Angka Dekat 50",
-    "Trik Perkalian 101 Cepat",
-    "Trik Pengurangan dari 1000 Tanpa Pinjam",
     "Trik Perkalian 15 Cepat",
-    "Trik Perkalian Angka Kembar Puluhan",
-    "Trik Perkalian Angka 99 dalam 3 Detik",
-    "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
-    "Trik Perkalian Mendekati 100",
-    "Trik Perkalian 111 Cepat",
-    "Trik Pembagian 25 Cepat",
-    "Trik Kuadrat Angka Dekat 100",
     "Trik Perkalian Selisih Dua Angka",
-    "Trik Perkalian Angka 11 dalam 3 Detik",
+    "Trik Perkalian 50 Cepat",
+    "Trik Kuadrat Angka Dekat 50",
+    "Trik Perkalian Angka Kembar Puluhan",
     "Trik Hitung 15 Persen Cepat",
-    "Trik Perkalian 125 Cepat",
-    "Trik Perkalian 9 Cepat",
     "Trik Tukar Persen Cepat",
-    "Trik Pecahan Kupu-Kupu",
+    "Trik Perkalian Angka 11 dalam 3 Detik",
+    "Trik Perkalian 125 Cepat",
     "Trik Perkalian Belasan Cepat",
-    "Trik Perkalian 5 Cepat",
+    "Trik Pengurangan dari 1000 Tanpa Pinjam",
+    "Trik Perkalian Mendekati 100",
+    "Trik Kuadrat Angka Dekat 100",
     "Trik Pembagian 5 Tanpa Porogapit",
-    "Trik Perkalian 25 Cepat"
+    "Trik Perkalian Puluhan Sama Satuan Berjumlah 10",
+    "Trik Persentase Cepat Coret Nol",
+    "Trik Pembagian 25 Cepat",
+    "Trik Kuadrat Angka Kepala 5",
+    "Trik Perkalian Angka Berakhiran 1",
+    "Trik Perkalian 101 Cepat",
+    "Trik Perkalian 5 Cepat",
+    "Trik Kuadrat Angka Berakhiran 5",
+    "Trik Perkalian 25 Cepat",
+    "Trik Kuadrat Angka Belasan",
+    "Trik Perkalian Angka 99 dalam 3 Detik",
+    "Trik Pecahan Kupu-Kupu",
+    "Trik Perkalian 111 Cepat",
+    "Trik Perkalian 9 Cepat"
   ],
   "styles": [
     "Emerald Smart-Board Studio",
@@ -55,7 +56,8 @@
     "Emerald Smart-Board Studio",
     "Royal Slate Abacus Grid",
     "Obsidian Geometric Lab",
-    "Emerald Smart-Board Studio"
+    "Emerald Smart-Board Studio",
+    "Royal Slate Abacus Grid"
   ],
   "published_files": [
     "Ep4: Trik Pembagian 5 Tanpa Porogapit (ID:3105123779879564)",
@@ -82,7 +84,8 @@
     "Ep25: Trik Hitung 15 Persen Cepat (ID:2132100941006178)",
     "Ep26: Trik Perkalian Angka Kembar Puluhan (ID:2749214732201520)",
     "Ep27: Trik Kuadrat Angka Dekat 100 (ID:1707232737853064)",
-    "Ep28: Trik Perkalian 101 Cepat (ID:979331021777690)"
+    "Ep28: Trik Perkalian 101 Cepat (ID:979331021777690)",
+    "Ep29: Trik Kuadrat Angka Belasan (ID:1208694805016397)"
   ],
   "replied_comment_ids": []
 }
