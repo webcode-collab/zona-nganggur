@@ -1,0 +1,86 @@
+{
+  "episode_number": 30,
+  "topic": "Trik Perkalian Angka Berakhiran Lima Satuan Beda Sepuluh",
+  "challenge_question": "65 × 45 = ?",
+  "challenge_answer": "2925",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau hitung perkalian dua angka berakhiran lima yang puluhannya beda sepuluh tanpa pusing? Tonton video ini sampai habis ya!\n\nTulis jawaban tantangan di kolom komentar dan jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #MatematikaMudah #BelajarMatematika #TipsBelajar #Edukreasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG CARA LAMA?!",
+      "visual_main": "65 × 55 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu perkalian angka yang beda sepuluh dan berakhiran lima, jangan pakai cara susun ke bawah yang bikin pusing dong! Pakai trik ini aja, tiga detik langsung ketemu!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "PERHATIKAN CARANYA",
+      "visual_main": "65 × 55 = ?",
+      "visual_sub": "Enam puluh lima dikali lima puluh lima",
+      "voice_text": "Oke, perhatiin ya, kita mau hitung enam puluh lima dikali lima puluh lima.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH SATU 💡",
+      "headline": "TAMBAHKAN SATU KE PULUHAN",
+      "visual_main": "6 + 1 = 7",
+      "visual_sub": "Enam ditambah satu sama dengan tujuh",
+      "voice_text": "Langkah pertama, ambil angka puluhan yang lebih besar, yaitu enam, lalu tambahkan satu jadi tujuh. Setelah itu, kalikan dengan angka puluhan satunya, yaitu lima. Tujuh dikali lima sama dengan tiga puluh lima.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH DUA ✨",
+      "headline": "GABUNGKAN DENGAN LIMA PULUH",
+      "visual_main": "35 → Tambah 75",
+      "visual_sub": "Hasil akhir tiga ribu lima ratus tujuh puluh lima",
+      "voice_text": "Langkah kedua, karena selisih puluhannya sepuluh dan satu angka ganjil satu genap, selalu taruh angka tujuh puluh lima di bagian belakang. Jadi, hasil akhirnya adalah tiga ribu lima ratus tujuh puluh lima!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "COBA TEBAK DI KOMENTAR",
+      "visual_main": "65 × 45 = ?",
+      "visual_sub": "Enam puluh lima kali empat puluh lima",
+      "voice_text": "Nah, kalau kamu sudah paham, coba tebak berapa hasil dari enam puluh lima dikali empat puluh lima? Tulis jawaban kamu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 6,
+      "badge": "SELESAI ✅",
+      "headline": "JANGAN LUPA FOLLOW",
+      "visual_main": "Math Trick 🚀",
+      "visual_sub": "Follow untuk trik matematika harian",
+      "voice_text": "Gampang banget kan? Supaya kamu nggak ketinggalan trik matematika seru lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.2
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}
