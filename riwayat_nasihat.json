@@ -11,7 +11,8 @@
     "2026-12-19_shift2_1830",
     "2026-12-20_shift3_2130",
     "2026-12-20_shift2_1830",
-    "2026-12-21_shift3_2130"
+    "2026-12-21_shift3_2130",
+    "2026-12-21_shift2_1830"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -28,7 +29,8 @@
     "Gurat Lelah Punggung Kota",
     "Riuh Gerbong Sepi Batin",
     "Estafet Bekal di Ujung Malam",
-    "Bungkus Sisa di Tepi Pesta"
+    "Bungkus Sisa di Tepi Pesta",
+    "Kursi Cicilan Terakhir Kita"
   ],
   "logs": [
     {
@@ -176,6 +178,17 @@
       "durasi_detik": 89.1,
       "jumlah_scene": 8,
       "video_id": "2408845266532259"
+    },
+    {
+      "waktu_wib": "2026-12-21 19:25:50 WIB",
+      "slot": "2026-12-21_shift2_1830",
+      "tema": "rumah_tangga",
+      "judul": "Kursi Cicilan Terakhir Kita",
+      "topik_riset": "Fenomena 'Gengsi Ruang Tamu' pada pasangan muda urban Indonesia yang terjebak utang konsumtif demi estetika media sosial, namun kehilangan keintiman emosional di dalam rumah yang mewah tapi kosong.",
+      "pakaian": "Jaket Hoodie",
+      "durasi_detik": 86.1,
+      "jumlah_scene": 8,
+      "video_id": "1486152276269989"
     }
   ],
   "recent_worlds": [
@@ -189,7 +202,8 @@
     "halte_hujan",
     "interior_krl_temaram",
     "lahan_parkir_gelap",
-    "belakang_tenda_bambu"
+    "belakang_tenda_bambu",
+    "interior_modern_gelap"
   ],
   "recent_outfits": [
     "kemeja_pendek_harian",
@@ -201,11 +215,13 @@
     "kemeja_panjang_rapi",
     "kaos_pendek_kasual",
     "sweater_hangat",
-    "polo_kerah_santai"
+    "polo_kerah_santai",
+    "jaket_hoodie_malam"
   ],
   "recent_topics": [
     "Fenomena 'Lelah Kolektif' di transportasi umum Jakarta, di mana ribuan orang berdekatan secara fisik namun memanggul beban finansial dan ekspektasi keluarga masing-masing dalam kesunyian yang mencekam.",
     "Fenomena 'Pernikahan Logistik' di mana komunikasi pasangan hanya tersisa pada pertukaran kotak bekal karena perbedaan jam kerja yang ekstrem.",
-    "Beban psikologis 'gengsi sosial' di balik tradisi membungkus makanan sisa hajatan di pedesaan Indonesia yang sarat tekanan harga diri."
+    "Beban psikologis 'gengsi sosial' di balik tradisi membungkus makanan sisa hajatan di pedesaan Indonesia yang sarat tekanan harga diri.",
+    "Fenomena 'Gengsi Ruang Tamu' pada pasangan muda urban Indonesia yang terjebak utang konsumtif demi estetika media sosial, namun kehilangan keintiman emosional di dalam rumah yang mewah tapi kosong."
   ]
 }
