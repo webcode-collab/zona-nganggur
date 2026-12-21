@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Etalon Resonance...' siap!"
+      "bubble": "Konsep unik 'The Waveguide Cutoff...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Etalon Resonance Cavity",
+      "title": "The Waveguide Cutoff Threshold",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 621630,
-      "dub_type": "EDITORIAL_SPLIT • 7 Custom Scenes"
+      "engagement_score": 330323,
+      "dub_type": "HUD_FRAME • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Etalon Resonance Cavity",
-    "fb_url": "https://www.facebook.com/reel/1494931839495347"
+    "fb_title": "The Waveguide Cutoff Threshold",
+    "fb_url": "https://www.facebook.com/reel/1064570776676687"
   },
   "logs": [
+    "[06:19:52 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Waveguide Cutoff Threshold (https://www.facebook.com/reel/1064570776676687)",
+    "[06:19:49 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[06:19:42 WIB] Maya membuka sesi unggah Graph API (Video ID: 1064570776676687)...",
+    "[06:19:41 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 57.5s (9 scene).",
+    "[06:17:10 WIB] Tari merender 'The Waveguide Cutoff Threshold' (57.5s @ 30fps, mode=custom)...",
+    "[06:17:10 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[06:12:34 WIB] Raka menyerahkan storyboard 'The Waveguide Cutoff Threshold' (Cyber Telemetry Blueprint, 9 scene) ke Tari.",
+    "[06:10:49 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[05:05:47 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Etalon Resonance Cavity (https://www.facebook.com/reel/1494931839495347)",
     "[05:05:44 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[05:05:42 WIB] Maya membuka sesi unggah Graph API (Video ID: 1494931839495347)...",
@@ -76,22 +84,14 @@
     "[16:54:44 WIB] Raka mengulang penyusunan konsep (1/3): [gemini-3.5-flash] HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
     "[16:53:42 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[10:56:05 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Total Internal Reflection Model (https://www.facebook.com/reel/2664834863995215)",
-    "[10:56:02 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[10:55:57 WIB] Maya membuka sesi unggah Graph API (Video ID: 2664834863995215)...",
-    "[10:55:56 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 42.2s (8 scene).",
-    "[10:54:01 WIB] Tari merender 'The Total Internal Reflection Model' (42.2s @ 30fps, mode=custom)...",
-    "[10:54:01 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[10:50:05 WIB] Raka menyerahkan storyboard 'The Total Internal Reflection Model' (Cyber Telemetry Blueprint, 8 scene) ke Tari.",
-    "[10:44:13 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[03:18:50 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Capillary Creep Dilemma (https://www.facebook.com/reel/1839016237369924)",
-    "[03:18:47 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
+    "[10:56:02 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-22",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-22 05:05:47 WIB"
+  "last_updated": "2026-12-22 06:19:52 WIB"
 }
