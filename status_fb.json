@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Capillary Creep ...' siap!"
+      "bubble": "Konsep unik 'The Total Internal R...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Capillary Creep Dilemma",
+      "title": "The Total Internal Reflection Model",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 684565,
-      "dub_type": "CARD_STACK • 7 Custom Scenes"
+      "engagement_score": 736371,
+      "dub_type": "HUD_FRAME • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Capillary Creep Dilemma",
-    "fb_url": "https://www.facebook.com/reel/1839016237369924"
+    "fb_title": "The Total Internal Reflection Model",
+    "fb_url": "https://www.facebook.com/reel/2664834863995215"
   },
   "logs": [
+    "[10:56:05 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Total Internal Reflection Model (https://www.facebook.com/reel/2664834863995215)",
+    "[10:56:02 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[10:55:57 WIB] Maya membuka sesi unggah Graph API (Video ID: 2664834863995215)...",
+    "[10:55:56 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 42.2s (8 scene).",
+    "[10:54:01 WIB] Tari merender 'The Total Internal Reflection Model' (42.2s @ 30fps, mode=custom)...",
+    "[10:54:01 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[10:50:05 WIB] Raka menyerahkan storyboard 'The Total Internal Reflection Model' (Cyber Telemetry Blueprint, 8 scene) ke Tari.",
+    "[10:44:13 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[03:18:50 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Capillary Creep Dilemma (https://www.facebook.com/reel/1839016237369924)",
     "[03:18:47 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[03:18:43 WIB] Maya membuka sesi unggah Graph API (Video ID: 1839016237369924)...",
@@ -76,22 +84,14 @@
     "[23:02:40 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[16:02:22 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Framing Aperture Deflection (https://www.facebook.com/reel/1189391540222185)",
     "[16:02:18 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:02:15 WIB] Maya membuka sesi unggah Graph API (Video ID: 1189391540222185)...",
-    "[16:02:14 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 38.7s (7 scene).",
-    "[16:00:27 WIB] Tari merender 'The Framing Aperture Deflection' (38.7s @ 30fps, mode=custom)...",
-    "[16:00:27 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[15:52:32 WIB] Raka menyerahkan storyboard 'The Framing Aperture Deflection' (Swiss Editorial Split, 7 scene) ke Tari.",
-    "[15:51:43 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[10:28:15 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Pelton Deflector Protocol (https://www.facebook.com/reel/1182808494302846)",
-    "[10:28:12 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[10:28:10 WIB] Maya membuka sesi unggah Graph API (Video ID: 1182808494302846)..."
+    "[16:02:15 WIB] Maya membuka sesi unggah Graph API (Video ID: 1189391540222185)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-21",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-21 03:18:50 WIB"
+  "last_updated": "2026-12-21 10:56:06 WIB"
 }
