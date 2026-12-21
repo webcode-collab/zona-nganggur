@@ -1,0 +1,74 @@
+{
+  "topic": "The Etalon Resonance Cavity",
+  "angle": "Deep Work, Attention & Dopamine Mechanics",
+  "art_direction": "Swiss Editorial Split",
+  "fb_caption": "Most people assume deep focus comes from sheer willpower, fighting against every incoming ping and notification. In optical physics, a Fabry-Pérot cavity doesn't fight chaotic light waves—it sets two strict reflective boundaries so narrow that discordant frequencies naturally cancel themselves out through destructive interference. Only the exact harmonic frequency survives and amplifies.\n\nWhen you aggressively lock the physical boundaries of your workspace and schedule, cheap dopamine urges literally run out of phase and self-extinguish. What boundary will you lock today to force your best work into pure resonance?\n\n#MotionPulse #MentalModels #Psychology #DeepWork #FocusHacks #ProductivitySystems",
+  "segments": [
+    {
+      "text": "Unfocused minds welcome every erratic frequency, drowning deep momentum in restless white noise.",
+      "headline": "THE SCATTERED ATTENTION SPECTRUM",
+      "highlight_word": "SPECTRUM",
+      "tag": "01 // DISPERSION",
+      "metric_label": "ENTROPY: 94.2%",
+      "custom_visual_brief": "Horizontal split canvas at golden ratio. Top pane renders chaotic polychromatic waveforms traversing left-to-right across a charcoal field. Bottom pane features a crisp Swiss data grid with animated coordinate readouts [X: 104, Y: 882] and jittering telemetry bars in matte white."
+    },
+    {
+      "text": "Scattering cognitive bandwidth across minor interruptions degrades the intensity of your mental output.",
+      "headline": "DILUTED POWER LOSES VELOCITY",
+      "highlight_word": "DILUTED",
+      "tag": "02 // DISSIPATION",
+      "metric_label": "BEAM: 11.4%",
+      "custom_visual_brief": "Vertical split layout. Left panel renders a wide single ray splintering into twenty jagged, fading micro-filaments against hairline gridlines. Right panel animates a descending stepped metric chart tracking beam integrity falling sharply from 100% to 11.4%."
+    },
+    {
+      "text": "Deep focus demands building two immovable boundary walls that constrain your immediate environment.",
+      "headline": "CONSTRUCT PARALLEL REFLECTIVE PLATES",
+      "highlight_word": "PARALLEL",
+      "tag": "03 // ALIGNMENT",
+      "metric_label": "GAP: 500 NM",
+      "custom_visual_brief": "Dual charcoal rectangular slabs slide inward from left and right screen borders, locking into a precise central optical aperture. Fine hairline measurement ticks and International Orange alignment indices snap into place along the center axis."
+    },
+    {
+      "text": "Inside the narrowed boundary, shallow dopamine urges collide out of phase and extinguish.",
+      "headline": "CHAOTIC FREQUENCIES SELF DESTRUCT",
+      "highlight_word": "DESTRUCT",
+      "tag": "04 // INTERFERENCE",
+      "metric_label": "REJECTION: 98%",
+      "custom_visual_brief": "Inside the narrow central cavity, multiple irregular wave cycles reflect off the mirrored walls. Opposing wave crests collide directly with troughs, flatlining into faint horizontal zero-axis lines that dissolve into negative space."
+    },
+    {
+      "text": "Only the task perfectly tuned to your deliberate objective achieves pure constructive resonance.",
+      "headline": "HARMONIC WAVELENGTH BUILDS POWER",
+      "highlight_word": "HARMONIC",
+      "tag": "05 // AMPLIFICATION",
+      "metric_label": "RESONANCE: 8.4X",
+      "custom_visual_brief": "A single sinusoidal wave enters the cavity slot. With each internal reflection, the wave amplitude doubles vertically while its stroke weight thickens from 1px to 6px, shifting from muted stone grey into blazing International Orange."
+    },
+    {
+      "text": "The amplified frequency bursts forth as pure laser output, obliterating cognitive friction instantly.",
+      "headline": "UNBROKEN TRANSMISSION EMERGES IMMENSE",
+      "highlight_word": "IMMENSE",
+      "tag": "06 // EMISSION",
+      "metric_label": "FLUX: 99.9%",
+      "custom_visual_brief": "The right cavity boundary flashes transparent white. The high-energy standing wave fires through as an intense, razor-thin laser line across the screen, cleaving cleanly through an array of static grid points with sharp spark bursts."
+    },
+    {
+      "text": "Eliminate external drift, calibrate your daily aperture, and command unyielding creative flow.",
+      "headline": "LOCK YOUR RESONANT APERTURE",
+      "highlight_word": "APERTURE",
+      "tag": "07 // MASTERY",
+      "metric_label": "STATE: COHERENT",
+      "custom_visual_brief": "Full Swiss editorial poster layout: the screen resolves into a balanced geometric diagram of the locked optical cavity with clean hairline callouts, coordinate markers, and an expanding concentric circular pulse radiating in total stability."
+    }
+  ],
+  "visual_system": {
+    "name": "Swiss Editorial Split",
+    "layout_mode": "editorial_split",
+    "bg_mode": "paper_grid",
+    "font_heading": "Impact, 'Arial Black', sans-serif",
+    "bg_dark": "#090A0F",
+    "bg_mid": "#141824",
+    "accent": "#F97316",
+    "highlight": "#FACC15"
+  }
+}
