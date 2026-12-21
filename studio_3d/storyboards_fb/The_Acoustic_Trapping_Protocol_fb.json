@@ -1,0 +1,74 @@
+{
+  "topic": "The Acoustic Trapping Protocol",
+  "angle": "Deep Work, Attention & Dopamine Mechanics",
+  "art_direction": "Minimalist Monochrome Pop",
+  "fb_caption": "Most people fight distraction by relying on sheer willpower, but raw willpower quickly collapses against cheap dopamine loops. In acoustic levitation, fragile particles remain suspended mid-air not through physical force, but by colliding opposing soundwaves into a zero-velocity standing node.\n\nWhen you calibrate non-negotiable boundaries around your workspace, deep attention locks into equilibrium naturally without mental strain. What is the single loudest distraction currently shattering your focus node?\n\n#MotionPulse #MentalModels #Psychology #DeepWork #AttentionEconomy #FocusMechanics",
+  "segments": [
+    {
+      "text": "Scattered attention pulls modern minds across dozens of cheap, rapid dopamine triggers.",
+      "headline": "THE CHAOTIC SCATTER STATE",
+      "highlight_word": "SCATTER",
+      "tag": "01 // DISPERSION",
+      "metric_label": "DRIFT: 84%",
+      "custom_visual_brief": "Monochrome charcoal canvas. A central faint circle wireframe is bombarded by fifty high-velocity white micro-particles bouncing randomly across the screen, creating frantic motion blur lines and unstable perimeter distortion."
+    },
+    {
+      "text": "Every micro-distraction breaks cognitive momentum, forcing your working memory into constant resets.",
+      "headline": "FRICTIONLESS DRIFT DESTROYS FOCUS",
+      "highlight_word": "FRICTIONLESS",
+      "tag": "02 // COLLAPSE",
+      "metric_label": "STABILITY: 12%",
+      "custom_visual_brief": "The central wireframe shears horizontally into three misaligned segments. A downward stepped line graph drops sharply down the screen while telemetry text flickers red and collapses into fragmented numeric noise."
+    },
+    {
+      "text": "Acoustic levitation holds matter completely still using two colliding, perfectly synchronized frequencies.",
+      "headline": "OPPOSING SOUNDWAVES CREATE NODES",
+      "highlight_word": "NODES",
+      "tag": "03 // PRINCIPLE",
+      "metric_label": "HARMONIC: 440HZ",
+      "custom_visual_brief": "Two stark white sinusoidal wave curves enter symmetrically from left and right screen borders. As they intersect at the screen's midpoint, vertical interference lines generate a sharp, geometric standing-wave envelope."
+    },
+    {
+      "text": "Set fixed acoustic pressure nodes where non-negotiable boundaries cancel out external digital noise.",
+      "headline": "ESTABLISH RIGID COGNITIVE BOUNDARIES",
+      "highlight_word": "BOUNDARIES",
+      "tag": "04 // COMPRESSION",
+      "metric_label": "LOCK: ACTIVE",
+      "custom_visual_brief": "The standing wave curves solidify into crisp, razor-sharp vector lines. The chaotic micro-particles from scene one are repelled violently toward the outer edges, leaving a silent, pitch-black diamond chamber in the center."
+    },
+    {
+      "text": "Inside this quiet focal node, volatile dopamine cravings lose their gravitational pull entirely.",
+      "headline": "TRAP FOCUS IN EQUILIBRIUM",
+      "highlight_word": "EQUILIBRIUM",
+      "tag": "05 // STABILIZATION",
+      "metric_label": "JITTER: 0.02%",
+      "custom_visual_brief": "A single solid cadmium-yellow sphere snaps into dead center between four opposing pressure vectors. All micro-jitter halts instantly; subtle white concentric shockwaves softly pulse around the motionless yellow node."
+    },
+    {
+      "text": "Undivided presence builds immense internal pressure, accelerating execution speed without cognitive exhaustion.",
+      "headline": "MONOPOLIZE DEEP WORKING MEMORY",
+      "highlight_word": "MONOPOLIZE",
+      "tag": "06 // AMPLIFICATION",
+      "metric_label": "OUTPUT: 4.8X",
+      "custom_visual_brief": "The yellow sphere begins emitting rhythmic, expanding geometric circles outward through the acoustic grid, dissolving all remaining peripheral debris into clean vertical baseline grids with frictionless kinetic precision."
+    },
+    {
+      "text": "True deep focus requires engineering the standing waves that hold your mind steady.",
+      "headline": "SUSPEND YOUR ATTENTION INTENTIONALLY",
+      "highlight_word": "INTENTIONALLY",
+      "tag": "07 // MASTERY",
+      "metric_label": "EQUILIBRIUM: 100%",
+      "custom_visual_brief": "Camera slowly pulls back to reveal an immaculate, balanced acoustic array. The yellow core glows with perfect intensity at center, flanked by balanced telemetry meters locking simultaneously onto one hundred percent."
+    }
+  ],
+  "visual_system": {
+    "name": "Minimalist Monochrome Pop",
+    "layout_mode": "full_bleed_minimal",
+    "bg_mode": "clean_void",
+    "font_heading": "Inter, Helvetica, Arial, sans-serif",
+    "bg_dark": "#050505",
+    "bg_mid": "#141414",
+    "accent": "#E2E8F0",
+    "highlight": "#38BDF8"
+  }
+}

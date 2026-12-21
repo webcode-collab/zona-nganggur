@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Total Internal R...' siap!"
+      "bubble": "Konsep unik 'The Acoustic Trappin...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,26 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Total Internal Reflection Model",
+      "title": "The Acoustic Trapping Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 736371,
-      "dub_type": "HUD_FRAME • 8 Custom Scenes"
+      "engagement_score": 762625,
+      "dub_type": "FULL_BLEED_MINIMAL • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Total Internal Reflection Model",
-    "fb_url": "https://www.facebook.com/reel/2664834863995215"
+    "fb_title": "The Acoustic Trapping Protocol",
+    "fb_url": "https://www.facebook.com/reel/1157525586902404"
   },
   "logs": [
+    "[17:02:28 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Acoustic Trapping Protocol (https://www.facebook.com/reel/1157525586902404)",
+    "[17:02:24 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[17:02:19 WIB] Maya membuka sesi unggah Graph API (Video ID: 1157525586902404)...",
+    "[17:02:17 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 46.1s (7 scene).",
+    "[17:00:42 WIB] Tari merender 'The Acoustic Trapping Protocol' (46.1s @ 30fps, mode=custom)...",
+    "[17:00:42 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[16:56:23 WIB] Raka menyerahkan storyboard 'The Acoustic Trapping Protocol' (Minimalist Monochrome Pop, 7 scene) ke Tari.",
+    "[16:54:44 WIB] Raka mengulang penyusunan konsep (1/3): [gemini-3.5-flash] HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "[16:53:42 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[10:56:05 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Total Internal Reflection Model (https://www.facebook.com/reel/2664834863995215)",
     "[10:56:02 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[10:55:57 WIB] Maya membuka sesi unggah Graph API (Video ID: 2664834863995215)...",
@@ -75,23 +84,14 @@
     "[01:10:15 WIB] Raka menyerahkan storyboard 'The Schlieren Refraction Trap' (Neon Kinetic Stage, 8 scene) ke Tari.",
     "[01:09:44 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[23:13:35 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Fluidic Deflection Protocol (https://www.facebook.com/reel/1181625940927995)",
-    "[23:13:31 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[23:13:29 WIB] Maya membuka sesi unggah Graph API (Video ID: 1181625940927995)...",
-    "[23:13:27 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 48.9s (8 scene).",
-    "[23:11:14 WIB] Tari merender 'The Fluidic Deflection Protocol' (48.9s @ 30fps, mode=custom)...",
-    "[23:11:14 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[23:07:53 WIB] Raka menyerahkan storyboard 'The Fluidic Deflection Protocol' (Cyber Telemetry Blueprint, 8 scene) ke Tari.",
-    "[23:02:40 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
-    "[16:02:22 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Framing Aperture Deflection (https://www.facebook.com/reel/1189391540222185)",
-    "[16:02:18 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:02:15 WIB] Maya membuka sesi unggah Graph API (Video ID: 1189391540222185)..."
+    "[23:13:31 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-21",
-    "reels_count": 3
+    "reels_count": 4
   },
   "active_work": 0,
-  "last_updated": "2026-12-21 10:56:06 WIB"
+  "last_updated": "2026-12-21 17:02:29 WIB"
 }
