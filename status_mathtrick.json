@@ -82,9 +82,9 @@
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-21",
-    "reels_count": 2,
-    "last_post_epoch": 1797858738
+    "date": "2026-12-22",
+    "reels_count": 0,
+    "last_post_epoch": 0
   },
   "active_work": 0,
   "latest_post": {
@@ -92,5 +92,5 @@
     "title": "Trik Perkalian Angka Berakhiran Lima Satuan Beda Sepuluh",
     "fb_url": "https://www.facebook.com/reel/1952786189436374"
   },
-  "last_updated": "2026-12-21 20:12:33 WIB"
+  "last_updated": "2026-12-22 02:02:59 WIB"
 }
