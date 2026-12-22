@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Kinematic Invers...' siap!"
+      "bubble": "Konsep unik 'The Gyroscopic Prece...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Kinematic Inversion Array",
+      "title": "The Gyroscopic Precession Governor",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 615073,
-      "dub_type": "CARD_STACK • 7 Custom Scenes"
+      "engagement_score": 604207,
+      "dub_type": "FLOATING_STAGE • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Kinematic Inversion Array",
-    "fb_url": "https://www.facebook.com/reel/2188056951840119"
+    "fb_title": "The Gyroscopic Precession Governor",
+    "fb_url": "https://www.facebook.com/reel/1848233129776704"
   },
   "logs": [
+    "[03:18:38 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Gyroscopic Precession Governor (https://www.facebook.com/reel/1848233129776704)",
+    "[03:18:35 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[03:18:28 WIB] Maya membuka sesi unggah Graph API (Video ID: 1848233129776704)...",
+    "[03:18:26 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 41.7s (7 scene).",
+    "[03:16:36 WIB] Tari merender 'The Gyroscopic Precession Governor' (41.7s @ 30fps, mode=custom)...",
+    "[03:16:36 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[03:14:48 WIB] Raka menyerahkan storyboard 'The Gyroscopic Precession Governor' (Neon Kinetic Stage, 7 scene) ke Tari.",
+    "[03:14:01 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[01:05:23 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Kinematic Inversion Array (https://www.facebook.com/reel/2188056951840119)",
     "[01:05:19 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[01:05:16 WIB] Maya membuka sesi unggah Graph API (Video ID: 2188056951840119)...",
@@ -76,22 +84,14 @@
     "[12:25:33 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
     "[12:20:31 WIB] Raka menyerahkan storyboard 'The Harmonic Balancer Drift' (Neon Kinetic Stage, 8 scene) ke Tari.",
     "[12:17:37 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[06:19:52 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Waveguide Cutoff Threshold (https://www.facebook.com/reel/1064570776676687)",
-    "[06:19:49 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[06:19:42 WIB] Maya membuka sesi unggah Graph API (Video ID: 1064570776676687)...",
-    "[06:19:41 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 57.5s (9 scene).",
-    "[06:17:10 WIB] Tari merender 'The Waveguide Cutoff Threshold' (57.5s @ 30fps, mode=custom)...",
-    "[06:17:10 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[06:12:34 WIB] Raka menyerahkan storyboard 'The Waveguide Cutoff Threshold' (Cyber Telemetry Blueprint, 9 scene) ke Tari.",
-    "[06:10:49 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[05:05:47 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Etalon Resonance Cavity (https://www.facebook.com/reel/1494931839495347)"
+    "[06:19:52 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Waveguide Cutoff Threshold (https://www.facebook.com/reel/1064570776676687)"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-23",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-23 01:05:24 WIB"
+  "last_updated": "2026-12-23 03:18:38 WIB"
 }

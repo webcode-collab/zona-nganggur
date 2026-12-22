@@ -1,0 +1,74 @@
+{
+  "topic": "The Gyroscopic Precession Governor",
+  "angle": "Mental Clarity, Overthinking & Decision Velocity",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "Overthinking isn't just exhausting—it actively destroys your decision velocity. When you endlessly simulate every edge case, your mind builds internal drag that brings forward momentum to a complete halt.\n\nBy engaging a cognitive governor and shedding secondary variables, you restore direct alignment between thought and execution. Are you letting overanalysis hold back your execution speed?\n\n#MotionPulse #MentalModels #Psychology #DecisionMaking #Focus #Productivity",
+  "segments": [
+    {
+      "text": "When you overthink every scenario, your brain creates self-defeating frictional resistance.",
+      "headline": "OVERANALYSIS CREATES INTERNAL DRAG",
+      "highlight_word": "DRAG",
+      "tag": "01 // STALL",
+      "metric_label": "WOBBLE: 88%",
+      "custom_visual_brief": "Floating neon ring spinning on central vertical axis. Small red vector nodes sprout endlessly around the ring, destabilizing its orbit into erratic elliptical wobbles with neon particle clutter."
+    },
+    {
+      "text": "Adding more variables forces your focus away from forward motion into precession.",
+      "headline": "EVERY OPTION ADDS WOBBLE",
+      "highlight_word": "WOBBLE",
+      "tag": "02 // FRICTION",
+      "metric_label": "PRECESSION: HIGH",
+      "custom_visual_brief": "Split-screen HUD showing vector arrows branching sideways from a central gyro beam. As branches multiply, the central angular momentum vector drops to near zero."
+    },
+    {
+      "text": "The mechanism locks up entirely when endless evaluation overpowers rotational torque.",
+      "headline": "DECISION VELOCITY PLUMMETS TO ZERO",
+      "highlight_word": "ZERO",
+      "tag": "03 // PARALYSIS",
+      "metric_label": "VELOCITY: 02 RPM",
+      "custom_visual_brief": "A neon kinetic flywheel glowing deep magenta, slowing to a complete standstill as heavy interlocking grid lines clamp down from top and bottom."
+    },
+    {
+      "text": "To break free, you must clamp down on extraneous feedback loops immediately.",
+      "headline": "ACTIVATE THE GOVERNOR LATCH",
+      "highlight_word": "GOVERNOR",
+      "tag": "04 // ENGAGE",
+      "metric_label": "SHIFT: 100%",
+      "custom_visual_brief": "Neon cyan ring clamps inward, shearing away the off-axis red vector nodes. A sharp central axis line lights up in bright electric cyan."
+    },
+    {
+      "text": "Strip away hypothetical branch points until only the primary vector remains active.",
+      "headline": "FILTER THE SECONDARY VECTORS",
+      "highlight_word": "VECTORS",
+      "tag": "05 // ALIGNMENT",
+      "metric_label": "AXIS: LOCKED",
+      "custom_visual_brief": "Clean geometric filter cone sliding down the axis, swallowing secondary floating dots and converting them into a single bright straight arrow firing upward."
+    },
+    {
+      "text": "Clean alignment turns indecision into raw momentum, boosting your decision velocity exponentially.",
+      "headline": "SPEED RECLAIMS COMPLETE CLARITY",
+      "highlight_word": "CLARITY",
+      "tag": "06 // ACCELERATION",
+      "metric_label": "THRUST: 99%",
+      "custom_visual_brief": "The cyan flywheel spins hyper-fast on its stage, surrounded by concentric glowing shockwaves expanding downward in perfect rhythm. Digital RPM counter spikes to max."
+    },
+    {
+      "text": "Imperfect action taken quickly beats perfect analysis delayed by overthinking forever.",
+      "headline": "DECIDE FAST TO WIN",
+      "highlight_word": "WIN",
+      "tag": "07 // MASTERY",
+      "metric_label": "FLOW: OPTIMAL",
+      "custom_visual_brief": "High-contrast finale showing a sleek vector arrow slicing cleanly through a glowing target ring. Text overlay pulses neon green with minimalist geometric HUD borders."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  }
+}
