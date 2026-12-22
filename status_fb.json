@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Harmonic Balance...' siap!"
+      "bubble": "Konsep unik 'The Acoustic Damping...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Harmonic Balancer Drift",
+      "title": "The Acoustic Damping Plate",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 350845,
-      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
+      "engagement_score": 486573,
+      "dub_type": "EDITORIAL_SPLIT • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Harmonic Balancer Drift",
-    "fb_url": "https://www.facebook.com/reel/4787373648164641"
+    "fb_title": "The Acoustic Damping Plate",
+    "fb_url": "https://www.facebook.com/reel/1190334350267593"
   },
   "logs": [
+    "[16:54:37 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Acoustic Damping Plate (https://www.facebook.com/reel/1190334350267593)",
+    "[16:54:33 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[16:54:30 WIB] Maya membuka sesi unggah Graph API (Video ID: 1190334350267593)...",
+    "[16:54:29 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 41.4s (7 scene).",
+    "[16:52:58 WIB] Tari merender 'The Acoustic Damping Plate' (41.4s @ 30fps, mode=custom)...",
+    "[16:52:58 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[16:47:52 WIB] Raka menyerahkan storyboard 'The Acoustic Damping Plate' (Swiss Editorial Split, 7 scene) ke Tari.",
+    "[16:41:45 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[12:28:58 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Harmonic Balancer Drift (https://www.facebook.com/reel/4787373648164641)",
     "[12:28:56 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[12:28:53 WIB] Maya membuka sesi unggah Graph API (Video ID: 4787373648164641)...",
@@ -76,22 +84,14 @@
     "[05:03:36 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
     "[04:58:47 WIB] Raka menyerahkan storyboard 'The Etalon Resonance Cavity' (Swiss Editorial Split, 7 scene) ke Tari.",
     "[04:57:13 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[03:19:00 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Bi-Metal Thermal Switch Protocol (https://www.facebook.com/reel/1208590794836167)",
-    "[03:18:56 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[03:18:51 WIB] Maya membuka sesi unggah Graph API (Video ID: 1208590794836167)...",
-    "[03:18:50 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 51.4s (8 scene).",
-    "[03:16:36 WIB] Tari merender 'The Bi-Metal Thermal Switch Protocol' (51.4s @ 30fps, mode=custom)...",
-    "[03:16:36 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[03:14:11 WIB] Raka menyerahkan storyboard 'The Bi-Metal Thermal Switch Protocol' (Neon Kinetic Stage, 8 scene) ke Tari.",
-    "[03:10:21 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[17:02:28 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Acoustic Trapping Protocol (https://www.facebook.com/reel/1157525586902404)"
+    "[03:19:00 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Bi-Metal Thermal Switch Protocol (https://www.facebook.com/reel/1208590794836167)"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-22",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-22 12:28:59 WIB"
+  "last_updated": "2026-12-22 16:54:37 WIB"
 }
