@@ -1,0 +1,86 @@
+{
+  "episode_number": 31,
+  "topic": "Trik Pembagian 9 Cepat",
+  "challenge_question": "45 ÷ 9 = ?",
+  "challenge_answer": "5",
+  "art_direction": "Emerald Smart-Board Studio",
+  "diagram_type": "digit_split",
+  "fb_caption": "Pernah pusing kalau harus membagi angka puluhan dengan angka sembilan? Jangan pakai cara porogapit yang lama dan bikin ngantuk ya! Cukup pakai trik penjumlahan angka depannya saja, langsung ketemu jawabannya dalam tiga detik.\n\nBuktikan sendiri gampangnya dengan mencoba soal tantangan di video ini. Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #MatematikaMudah #BelajarMatematika #TipsMatematika #SmartBoard",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH PAKAI POROGAPIT?!",
+      "visual_main": "63 ÷ 9 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal pembagian sembilan, masih pakai cara porogapit yang bikin pusing? Kelamaan tahu! Nih, aku kasih tahu trik cepatnya.",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "PERHATIKAN ANGKA DEPANNYA",
+      "visual_main": "63 ÷ 9 = ?",
+      "visual_sub": "Angka Depan: 6",
+      "voice_text": "Oke, perhatiin ya! Contohnya enam puluh tiga dibagi sembilan. Fokus ke angka depannya saja, yaitu angka enam.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✍️",
+      "headline": "AMBIL ANGKA DEPAN",
+      "visual_main": "6",
+      "visual_sub": "Ambil digit pertama dari puluhan",
+      "voice_text": "Langkah pertama, cukup ambil angka depannya saja, yaitu enam.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR ✨",
+      "headline": "KETEMU JAWABANNYA!",
+      "visual_main": "63 ÷ 9 = 7",
+      "visual_sub": "Selesai dalam 3 detik!",
+      "voice_text": "Selesai deh! Enam puluh tiga dibagi sembilan hasilnya adalah tujuh. Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+4Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "COBA TEBAK DI KOMENTAR!",
+      "visual_main": "81 ÷ 9 = ?",
+      "visual_sub": "Tulis jawabanmu di bawah ya",
+      "voice_text": "Sekarang giliran kamu coba tes sendiri deh. Kalau delapan puluh satu dibagi sembilan, berapa ya hasilnya? Tulis jawabanmu di kolom komentar!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 👋",
+      "headline": "JANGAN LUPA FOLLOW",
+      "visual_main": "Follow for More Math Tricks!",
+      "visual_sub": "Tips & Trik Matematika Setiap Hari",
+      "voice_text": "Mau trik matematika cepat lainnya yang bikin kamu jago hitung tanpa kalkulator? Jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.2
+    }
+  ],
+  "visual_system": {
+    "name": "Emerald Smart-Board Studio",
+    "bg_mode": "diagonal_rulers",
+    "bg_dark": "#071A17",
+    "bg_card": "#0E2924",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#38BDF8"
+  }
+}
