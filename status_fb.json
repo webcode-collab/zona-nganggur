@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Waveguide Cutoff...' siap!"
+      "bubble": "Konsep unik 'The Harmonic Balance...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,27 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Waveguide Cutoff Threshold",
+      "title": "The Harmonic Balancer Drift",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 330323,
-      "dub_type": "HUD_FRAME • 9 Custom Scenes"
+      "engagement_score": 350845,
+      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Waveguide Cutoff Threshold",
-    "fb_url": "https://www.facebook.com/reel/1064570776676687"
+    "fb_title": "The Harmonic Balancer Drift",
+    "fb_url": "https://www.facebook.com/reel/4787373648164641"
   },
   "logs": [
+    "[12:28:58 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Harmonic Balancer Drift (https://www.facebook.com/reel/4787373648164641)",
+    "[12:28:56 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[12:28:53 WIB] Maya membuka sesi unggah Graph API (Video ID: 4787373648164641)...",
+    "[12:28:52 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 50.7s (8 scene).",
+    "[12:26:42 WIB] Tari merender 'The Harmonic Balancer Drift' (50.7s @ 30fps, mode=fallback)...",
+    "[12:26:42 WIB] Animasi custom ditolak saat pre-check browser, beralih ke mesin prosedural parametrik...",
+    "[12:25:33 WIB] Tari merender 'The Harmonic Balancer Drift' (50.7s @ 30fps, mode=custom)...",
+    "[12:25:33 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[12:20:31 WIB] Raka menyerahkan storyboard 'The Harmonic Balancer Drift' (Neon Kinetic Stage, 8 scene) ke Tari.",
+    "[12:17:37 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[06:19:52 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Waveguide Cutoff Threshold (https://www.facebook.com/reel/1064570776676687)",
     "[06:19:49 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[06:19:42 WIB] Maya membuka sesi unggah Graph API (Video ID: 1064570776676687)...",
@@ -74,24 +84,14 @@
     "[03:16:36 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
     "[03:14:11 WIB] Raka menyerahkan storyboard 'The Bi-Metal Thermal Switch Protocol' (Neon Kinetic Stage, 8 scene) ke Tari.",
     "[03:10:21 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[17:02:28 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Acoustic Trapping Protocol (https://www.facebook.com/reel/1157525586902404)",
-    "[17:02:24 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[17:02:19 WIB] Maya membuka sesi unggah Graph API (Video ID: 1157525586902404)...",
-    "[17:02:17 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 46.1s (7 scene).",
-    "[17:00:42 WIB] Tari merender 'The Acoustic Trapping Protocol' (46.1s @ 30fps, mode=custom)...",
-    "[17:00:42 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[16:56:23 WIB] Raka menyerahkan storyboard 'The Acoustic Trapping Protocol' (Minimalist Monochrome Pop, 7 scene) ke Tari.",
-    "[16:54:44 WIB] Raka mengulang penyusunan konsep (1/3): [gemini-3.5-flash] HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "[16:53:42 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[10:56:05 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Total Internal Reflection Model (https://www.facebook.com/reel/2664834863995215)",
-    "[10:56:02 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
+    "[17:02:28 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Acoustic Trapping Protocol (https://www.facebook.com/reel/1157525586902404)"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-22",
-    "reels_count": 3
+    "reels_count": 4
   },
   "active_work": 0,
-  "last_updated": "2026-12-22 06:19:52 WIB"
+  "last_updated": "2026-12-22 12:28:59 WIB"
 }
