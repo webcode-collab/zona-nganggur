@@ -1,0 +1,86 @@
+{
+  "episode_number": 32,
+  "topic": "Trik Pembagian 4 Cepat",
+  "challenge_question": "248 ÷ 4 = ?",
+  "challenge_answer": "62",
+  "art_direction": "Navy Blueprint Chalkboard",
+  "diagram_type": "digit_split",
+  "fb_caption": "Capek bagi angka pakai cara susun ke bawah yang bikin pusing? Nih, ada trik kilat bagi empat cuma dalam tiga detik tanpa kalkulator! Dijamin setelah nonton ini kamu bakal jadi jago hitung cepat di kelas.\n\nCoba tebak berapa hasil dari dua ratus empat puluh delapan dibagi empat di kolom komentar ya! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #MatematikaMudah #BelajarMatematika #TipsBelajar #Edukreasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH PAKAI POROGAPIT?!",
+      "visual_main": "248 ÷ 4 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau kamu masih nulis cara susun panjang buat bagi empat, udah deh, tinggalkan! Ada cara tiga detik yang jauh lebih cepat.",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "BIMBINGAN KILAT",
+      "visual_main": "248 ÷ 4",
+      "visual_sub": "Oke, perhatiin ya...",
+      "voice_text": "Oke, perhatiin ya. Kita mau cari hasil dari dua ratus empat puluh delapan dibagi empat.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✍️",
+      "headline": "BAGI DUA DUA KALI!",
+      "visual_main": "248 ÷ 2 = 124",
+      "visual_sub": "Langkah pertama: Bagi dua!",
+      "voice_text": "Langkah pertama, gampang banget. Cukup bagi angka itu dengan dua terlebih dahulu. Dua ratus empat puluh delapan dibagi dua hasilnya seratus dua puluh empat.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🚀",
+      "headline": "ULANGI SEKALI LAGI",
+      "visual_main": "124 ÷ 2 = 62",
+      "visual_sub": "Hasil akhir: Enam puluh dua!",
+      "voice_text": "Langkah kedua, tinggal bagi dua lagi hasil tadi! Seratus dua puluh empat dibagi dua, hasilnya enam puluh dua. Selesai!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "COBA TEBAK!",
+      "visual_main": "364 ÷ 4 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar!",
+      "voice_text": "Sekarang giliran kamu nih! Coba tebak berapa hasil dari tiga ratus enam puluh empat dibagi empat? Tulis jawabanmu di kolom komentar ya.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO ✨",
+      "headline": "JANGAN KETINGGALAN",
+      "visual_main": "Follow for More Math Hacks!",
+      "visual_sub": "Jangan lupa follow akun ini ya!",
+      "voice_text": "Mau tau trik matematika seru lainnya yang bikin kamu pintar tanpa pusing? Jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    }
+  ],
+  "visual_system": {
+    "name": "Navy Blueprint Chalkboard",
+    "bg_mode": "math_grid",
+    "bg_dark": "#0D192B",
+    "bg_card": "#13233A",
+    "accent": "#38BDF8",
+    "highlight": "#FFB800",
+    "success": "#22C55E"
+  }
+}

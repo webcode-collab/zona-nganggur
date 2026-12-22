@@ -5,14 +5,14 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Ep 31: 'Trik Pembagian 9 Cepat...' siap!"
+      "bubble": "Ep 32: 'Trik Pembagian 4 Cepat...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Motion Graphic & Voice Coder",
       "division": "Animasi 9:16 & Suara Natural Wanita",
       "status": "Standby",
-      "bubble": "Video Ep 31 siap tayang!"
+      "bubble": "Video Ep 32 siap tayang!"
     },
     "maya": {
       "name": "Maya",
@@ -38,6 +38,12 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[19:55:55 WIB] SUKSES TAYANG [Math Trick Ep 32 | #2/5]: Trik Pembagian 4 Cepat (https://www.facebook.com/reel/1713806023807810)",
+    "[19:55:47 WIB] Maya membuka sesi unggah Graph API (Video ID: 1713806023807810)...",
+    "[19:55:45 WIB] BERHASIL! Video Episode 32 selesai dirender (64.8 detik).",
+    "[19:52:57 WIB] Tari merender Episode 32 ('Trik Pembagian 4 Cepat', 64.8s @ 30fps)...",
+    "[19:52:22 WIB] Raka menyerahkan naskah Episode 32 ('Trik Pembagian 4 Cepat') ke Tari.",
+    "[19:46:00 WIB] Bos Jem memulai produksi terjadwal Reel #2/5 (Episode 32)...",
     "[13:43:36 WIB] SUKSES TAYANG [Math Trick Ep 31 | #1/5]: Trik Pembagian 9 Cepat (https://www.facebook.com/reel/4191989037767607)",
     "[13:43:28 WIB] Maya membuka sesi unggah Graph API (Video ID: 4191989037767607)...",
     "[13:43:26 WIB] BERHASIL! Video Episode 31 selesai dirender (61.3 detik).",
@@ -71,26 +77,20 @@
     "[11:56:21 WIB] SUKSES TAYANG [Math Trick Ep 26 | #1/5]: Trik Perkalian Angka Kembar Puluhan (https://www.facebook.com/reel/2749214732201520)",
     "[11:56:14 WIB] Maya membuka sesi unggah Graph API (Video ID: 2749214732201520)...",
     "[11:56:13 WIB] BERHASIL! Video Episode 26 selesai dirender (68.8 detik).",
-    "[11:53:51 WIB] Tari merender Episode 26 ('Trik Perkalian Angka Kembar Puluhan', 68.8s @ 30fps)...",
-    "[11:53:19 WIB] Raka menyerahkan naskah Episode 26 ('Trik Perkalian Angka Kembar Puluhan') ke Tari.",
-    "[11:52:42 WIB] Bos Jem memulai produksi terjadwal Reel #1/5 (Episode 26)...",
-    "[22:07:36 WIB] SUKSES TAYANG [Math Trick Ep 25 | #3/5]: Trik Hitung 15 Persen Cepat (https://www.facebook.com/reel/2132100941006178)",
-    "[22:07:31 WIB] Maya membuka sesi unggah Graph API (Video ID: 2132100941006178)...",
-    "[22:07:30 WIB] BERHASIL! Video Episode 25 selesai dirender (76.8 detik).",
-    "[22:04:38 WIB] Tari merender Episode 25 ('Trik Hitung 15 Persen Cepat', 76.8s @ 30fps)..."
+    "[11:53:51 WIB] Tari merender Episode 26 ('Trik Perkalian Angka Kembar Puluhan', 68.8s @ 30fps)..."
   ],
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-22",
-    "reels_count": 1,
-    "last_post_epoch": 1797921816
+    "reels_count": 2,
+    "last_post_epoch": 1797944155
   },
   "active_work": 0,
   "latest_post": {
-    "episode": 31,
-    "title": "Trik Pembagian 9 Cepat",
-    "fb_url": "https://www.facebook.com/reel/4191989037767607"
+    "episode": 32,
+    "title": "Trik Pembagian 4 Cepat",
+    "fb_url": "https://www.facebook.com/reel/1713806023807810"
   },
-  "last_updated": "2026-12-22 13:43:36 WIB"
+  "last_updated": "2026-12-22 19:55:55 WIB"
 }
