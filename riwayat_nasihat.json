@@ -14,7 +14,8 @@
     "2026-12-21_shift3_2130",
     "2026-12-21_shift2_1830",
     "2026-12-22_shift3_2130",
-    "2026-12-22_shift2_1830"
+    "2026-12-22_shift2_1830",
+    "2026-12-23_shift3_2130"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -34,7 +35,8 @@
     "Bungkus Sisa di Tepi Pesta",
     "Kursi Cicilan Terakhir Kita",
     "Bilas Debu Martabat Kita",
-    "Sujud Panjang Dapur Kosong"
+    "Sujud Panjang Dapur Kosong",
+    "Harga Sebuah Kebanggaan Ibu"
   ],
   "logs": [
     {
@@ -215,6 +217,17 @@
       "durasi_detik": 79.6,
       "jumlah_scene": 9,
       "video_id": "950277621407948"
+    },
+    {
+      "waktu_wib": "2026-12-23 01:01:11 WIB",
+      "slot": "2026-12-23_shift3_2130",
+      "tema": "beban_hidup",
+      "judul": "Harga Sebuah Kebanggaan Ibu",
+      "topik_riset": "Fenomena 'Subsidi Kebanggaan' di mana perantau memaksakan gaya hidup mewah bagi orang tua di kampung demi menutupi kegagalan finansial pribadi.",
+      "pakaian": "Sweater Rajut",
+      "durasi_detik": 86.0,
+      "jumlah_scene": 8,
+      "video_id": "2041829120111481"
     }
   ],
   "recent_worlds": [
@@ -231,10 +244,10 @@
     "belakang_tenda_bambu",
     "interior_modern_gelap",
     "teras_kontrakan_redup",
-    "ruang_sholat_hening"
+    "ruang_sholat_hening",
+    "kamar_kos_remang"
   ],
   "recent_outfits": [
-    "kemeja_panjang_rapi",
     "kaos_pendek_kasual",
     "polo_kerah_santai",
     "jaket_hoodie_malam",
@@ -245,7 +258,8 @@
     "polo_kerah_santai",
     "jaket_hoodie_malam",
     "kemeja_pendek_harian",
-    "kaos_pendek_kasual"
+    "kaos_pendek_kasual",
+    "sweater_hangat"
   ],
   "recent_topics": [
     "Fenomena 'Lelah Kolektif' di transportasi umum Jakarta, di mana ribuan orang berdekatan secara fisik namun memanggul beban finansial dan ekspektasi keluarga masing-masing dalam kesunyian yang mencekam.",
@@ -253,6 +267,7 @@
     "Beban psikologis 'gengsi sosial' di balik tradisi membungkus makanan sisa hajatan di pedesaan Indonesia yang sarat tekanan harga diri.",
     "Fenomena 'Gengsi Ruang Tamu' pada pasangan muda urban Indonesia yang terjebak utang konsumtif demi estetika media sosial, namun kehilangan keintiman emosional di dalam rumah yang mewah tapi kosong.",
     "Fenomena ritual membersihkan kendaraan di teras kontrakan saat tengah malam sebagai mekanisme pertahanan ego untuk merasa memiliki kendali atas hidup sebelum menghadapi realita domestik.",
-    "Fenomena 'Lapar yang Tersembunyi' di mana orang tua sengaja memperpanjang ritual ibadah atau kesibukan demi menyembunyikan porsi makan yang tidak mencukupi bagi mereka sendiri."
+    "Fenomena 'Lapar yang Tersembunyi' di mana orang tua sengaja memperpanjang ritual ibadah atau kesibukan demi menyembunyikan porsi makan yang tidak mencukupi bagi mereka sendiri.",
+    "Fenomena 'Subsidi Kebanggaan' di mana perantau memaksakan gaya hidup mewah bagi orang tua di kampung demi menutupi kegagalan finansial pribadi."
   ]
 }
