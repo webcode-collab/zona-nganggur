@@ -1,0 +1,86 @@
+{
+  "episode_number": 33,
+  "topic": "Trik Perkalian 11 Angka 3 Digit",
+  "challenge_question": "342 × 11 = ?",
+  "challenge_answer": "3762",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau hitung perkalian angka ratusan dengan 11 tanpa perlu nulis perkalian susun ke bawah? Ada trik super cepat yang cuma butuh waktu 3 detik aja lho!\n\nYuk buktikan sendiri kemudahannya! Coba jawab soal tantangan ini di kolom komentar ya:\n342 × 11 = ?\n\nJangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikPerkalian #EdukasiMatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "HITUNG RATUSAN × 11 MASIH NULIS SUSUN?",
+      "visual_main": "234 × 11 = ?",
+      "visual_sub": "Trik Cepat 3 Detik Tanpa Porogapit!",
+      "voice_text": "Eh, kalau ketemu soal dua ratus tiga puluh empat dikali sebelas, masa masih dihitung susun ke bawah sih? Lama banget! Pakai trik tiga detik ini yuk!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL UTAMA ✏️",
+      "headline": "PERHATIKAN ANGKA DEPAN & BELAKANG",
+      "visual_main": "234 × 11",
+      "visual_sub": "Fokus pada angka 234",
+      "voice_text": "Oke, perhatiin ya. Soalnya adalah dua ratus tiga puluh empat dikali sebelas. Kita cuma fokus sama angka dua ratus tiga puluh empatnya aja nih.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "PISAHKAN ANGKA UJUNG",
+      "visual_main": "2 _ _ 4",
+      "visual_sub": "Tulis 2 di depan & 4 di belakang",
+      "voice_text": "Langkah pertama, tulis angka paling depan yaitu dua, dan angka paling belakang yaitu empat. Kasih jarak di tengahnya ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🎯",
+      "headline": "JUMLAHKAN ANGKA BERDAMPINGAN",
+      "visual_main": "2 + 3 = 5  |  3 + 4 = 7 → 2574",
+      "visual_sub": "Hasil Akhir: 2574",
+      "voice_text": "Langkah kedua, jumlahin angka yang berdampingan! Dua ditambah tiga sama dengan lima, tulis di tengah. Lalu tiga ditambah empat sama dengan tujuh, tulis sebelahnya. Hasilnya, dua ribu lima ratus tujuh puluh empat! Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KUIS 🔥",
+      "headline": "COBA TES KEMAMPUANMU!",
+      "visual_main": "342 × 11 = ?",
+      "visual_sub": "Tulis jawabanmu di kolom komentar!",
+      "voice_text": "Nah, sekarang coba tes sendiri deh! Berapa hasil dari tiga ratus empat puluh dua dikali sebelas? Tulis jawaban kamu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 🚀",
+      "headline": "LIKE & SHARE REELS INI!",
+      "visual_main": "Follow @MathTrick",
+      "visual_sub": "Dapatkan trik matematika seru lainnya setiap hari!",
+      "voice_text": "Kalau kamu suka trik matematika seru kayak gini, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}
