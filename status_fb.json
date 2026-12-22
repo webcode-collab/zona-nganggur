@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Gyroscopic Prece...' siap!"
+      "bubble": "Konsep unik 'The Differential Fri...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Gyroscopic Precession Governor",
+      "title": "The Differential Friction Lock",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 604207,
-      "dub_type": "FLOATING_STAGE • 7 Custom Scenes"
+      "engagement_score": 296627,
+      "dub_type": "FULL_BLEED_MINIMAL • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Gyroscopic Precession Governor",
-    "fb_url": "https://www.facebook.com/reel/1848233129776704"
+    "fb_title": "The Differential Friction Lock",
+    "fb_url": "https://www.facebook.com/reel/1086849877756586"
   },
   "logs": [
+    "[04:45:51 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Differential Friction Lock (https://www.facebook.com/reel/1086849877756586)",
+    "[04:45:48 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[04:45:45 WIB] Maya membuka sesi unggah Graph API (Video ID: 1086849877756586)...",
+    "[04:45:44 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 51.0s (9 scene).",
+    "[04:43:31 WIB] Tari merender 'The Differential Friction Lock' (51.0s @ 30fps, mode=custom)...",
+    "[04:43:31 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[04:39:20 WIB] Raka menyerahkan storyboard 'The Differential Friction Lock' (Minimalist Monochrome Pop, 9 scene) ke Tari.",
+    "[04:37:23 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[03:18:38 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Gyroscopic Precession Governor (https://www.facebook.com/reel/1848233129776704)",
     "[03:18:35 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[03:18:28 WIB] Maya membuka sesi unggah Graph API (Video ID: 1848233129776704)...",
@@ -76,22 +84,14 @@
     "[16:41:45 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[12:28:58 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Harmonic Balancer Drift (https://www.facebook.com/reel/4787373648164641)",
     "[12:28:56 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[12:28:53 WIB] Maya membuka sesi unggah Graph API (Video ID: 4787373648164641)...",
-    "[12:28:52 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 50.7s (8 scene).",
-    "[12:26:42 WIB] Tari merender 'The Harmonic Balancer Drift' (50.7s @ 30fps, mode=fallback)...",
-    "[12:26:42 WIB] Animasi custom ditolak saat pre-check browser, beralih ke mesin prosedural parametrik...",
-    "[12:25:33 WIB] Tari merender 'The Harmonic Balancer Drift' (50.7s @ 30fps, mode=custom)...",
-    "[12:25:33 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[12:20:31 WIB] Raka menyerahkan storyboard 'The Harmonic Balancer Drift' (Neon Kinetic Stage, 8 scene) ke Tari.",
-    "[12:17:37 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[06:19:52 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Waveguide Cutoff Threshold (https://www.facebook.com/reel/1064570776676687)"
+    "[12:28:53 WIB] Maya membuka sesi unggah Graph API (Video ID: 4787373648164641)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-23",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-23 03:18:38 WIB"
+  "last_updated": "2026-12-23 04:45:52 WIB"
 }
