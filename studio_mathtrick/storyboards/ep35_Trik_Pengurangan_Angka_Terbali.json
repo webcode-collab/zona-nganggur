@@ -1,0 +1,86 @@
+{
+  "episode_number": 35,
+  "topic": "Trik Pengurangan Angka Terbalik",
+  "challenge_question": "74 - 47 = ?",
+  "challenge_answer": "27",
+  "art_direction": "Royal Slate Abacus Grid",
+  "diagram_type": "digit_split",
+  "fb_caption": "Sering ketemu soal pengurangan dua digit angka terbalik kayak 82 - 28? Stop hitung pakai cara susun ke bawah yang makan waktu! Ada trik kilat 3 detik tanpa kalkulator yang bikin kamu bisa langsung jawab instan.\n\nCaranya super simpel: cukup cari selisih angka depan dan belakangnya, lalu kalikan hasilnya dengan 9. Coba tes kemampuanmu untuk soal ini: 74 - 47 = ? Tulis jawabanmu di kolom komentar ya! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #TrikPengurangan #MatematikaMudah #EdukasiReels",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG SUSUN?!",
+      "visual_main": "82 - 28 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal pengurangan dua digit terbalik kayak delapan puluh dua dikurangi dua puluh delapan, masih dihitung susun ke bawah? Lama banget! Pakai trik tiga detik ini aja!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 💡",
+      "headline": "TRIK ANGKA TERBALIK",
+      "visual_main": "82 - 28 = ?",
+      "visual_sub": "Perhatikan selisih angkanya!",
+      "voice_text": "Oke, perhatiin ya! Soalnya delapan puluh dua dikurangi dua puluh delapan. Caranya gampang banget!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✏️",
+      "headline": "SELISIKAN ANGKA DEPAN & BELAKANG",
+      "visual_main": "8 - 2 = 6",
+      "visual_sub": "Selisih digit = 6",
+      "voice_text": "Langkah pertama, kamu kurangi angka depan dengan angka belakangnya. Delapan dikurangi dua, hasilnya adalah enam.",
+      "rate": "+5%",
+      "pitch": "+1Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 🎯",
+      "headline": "KALIKAN HASILNYA DENGAN 9",
+      "visual_main": "6 × 9 = 54",
+      "visual_sub": "Hasil Akhir: 82 - 28 = 54",
+      "voice_text": "Langkah kedua, tinggal kalikan hasilnya dengan sembilan. Enam dikali sembilan sama dengan lima puluh empat. Jadi, delapan puluh dua dikurangi dua puluh delapan adalah lima puluh empat!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN PENONTON 🔥",
+      "headline": "COBA TEBAK INI!",
+      "visual_main": "74 - 47 = ?",
+      "visual_sub": "Ketik jawabanmu di komentar!",
+      "voice_text": "Gampang banget, kan? Sekarang giliran kamu! Berapa hasil dari tujuh puluh empat dikurangi empat puluh tujuh? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW US 🚀",
+      "headline": "JAGO MATEMATIKA NGGAK PAKAI RIBET",
+      "visual_main": "Math Trick Ep 35",
+      "visual_sub": "Klik tombol Follow sekarang!",
+      "voice_text": "Biar kamu makin jago matematika tanpa kalkulator setiap hari, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    }
+  ],
+  "visual_system": {
+    "name": "Royal Slate Abacus Grid",
+    "bg_mode": "concentric_arcs",
+    "bg_dark": "#101226",
+    "bg_card": "#191D3A",
+    "accent": "#A78BFA",
+    "highlight": "#FACC15",
+    "success": "#34D399"
+  }
+}
