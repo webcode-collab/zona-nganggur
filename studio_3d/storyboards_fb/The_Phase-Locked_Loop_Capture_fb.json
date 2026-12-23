@@ -1,0 +1,74 @@
+{
+  "topic": "The Phase-Locked Loop Capture",
+  "angle": "Deep Work, Attention & Dopamine Mechanics",
+  "art_direction": "Minimalist Monochrome Pop",
+  "fb_caption": "Most people struggle with deep work because their attention acts like an unlocked phase loop, constantly pulled off frequency by cheap dopamine spikes and digital interruptions. Every ping resets your mental alignment, forcing your brain to expend massive energy just trying to re-center baseline focus.\n\nBy building a deliberate filter loop around your core priority, you lock your cognitive frequency onto high-value tasks while attenuating trivial noise. How do you protect your phase lock when incoming distractions peak?\n\n#MotionPulse #MentalModels #Psychology #DeepWork #Focus #DopamineMechanics",
+  "segments": [
+    {
+      "text": "Distractions force your internal oscillator to constantly drift away from baseline focus.",
+      "headline": "CONSTANT SIGNAL DRIFT DETECTED",
+      "highlight_word": "DRIFT",
+      "tag": "01 // DRIFT",
+      "metric_label": "FREQ: 42.4 HZ",
+      "custom_visual_brief": "Stark black canvas. Two thin white horizontal wireframe sine waves drift erratically out of phase with jittering telemetry ticks along a central horizontal grid axis."
+    },
+    {
+      "text": "Quick dopamine hits inject random voltage spikes, destabilizing your mental phase lock.",
+      "headline": "NOISE CORRUPTS FREQUENCY ALIGNMENT",
+      "highlight_word": "CORRUPTS",
+      "tag": "02 // NOISE",
+      "metric_label": "NOISE: +18 DB",
+      "custom_visual_brief": "A central white geometric circle pulses violently as sharp vertical vector lines strike its perimeter at random intervals, shattering the smooth outline into fragmenting white pixels."
+    },
+    {
+      "text": "Deep work requires comparing your current state directly against your target objective.",
+      "headline": "ENGAGE THE PHASE DETECTOR",
+      "highlight_word": "DETECTOR",
+      "tag": "03 // ALIGN",
+      "metric_label": "PHASE: -45 DEG",
+      "custom_visual_brief": "Monochrome split screen. A solid white vertical cursor sweeps smoothly from left to right, pulling two chaotic oscillating waveforms toward a shared central alignment line."
+    },
+    {
+      "text": "A low-pass attention filter strips away high-frequency notifications and instant gratification impulses.",
+      "headline": "FILTER OUT TRIVIAL IMPULSES",
+      "highlight_word": "FILTER",
+      "tag": "04 // FILTER",
+      "metric_label": "DAMPING: 88%",
+      "custom_visual_brief": "Erratic high-frequency white noise spikes pass through a thick horizontal white barrier, emerging on the far side transformed into smooth, clean low-frequency vector curves."
+    },
+    {
+      "text": "Once inside the capture range, your cognitive rhythm locks seamlessly onto target output.",
+      "headline": "ACHIEVE PERFECT PHASE LOCK",
+      "highlight_word": "LOCK",
+      "tag": "05 // CAPTURE",
+      "metric_label": "LOCK: ACTIVE",
+      "custom_visual_brief": "Two separate wave trajectories snap together into a single glowing white concentric ring system that rotates with perfect, unshakeable geometric precision."
+    },
+    {
+      "text": "Locked focus eliminates cognitive friction, creating effortless momentum with minimal dopamine expenditure.",
+      "headline": "BASELINE DOPAMINE CONSERVATION BEGINS",
+      "highlight_word": "CONSERVATION",
+      "tag": "06 // SUSTAIN",
+      "metric_label": "EFFICIENCY: 96%",
+      "custom_visual_brief": "A solid white sphere glides down a stark black perspective corridor, effortlessly deflecting incoming chaotic grey arrow vectors without dropping velocity or changing direction."
+    },
+    {
+      "text": "Protect your reference signal to maintain deep work capacity regardless of external noise.",
+      "headline": "MASTER YOUR ATTENTION LOCK",
+      "highlight_word": "MASTER",
+      "tag": "07 // RESONANCE",
+      "metric_label": "HARMONIC: 100%",
+      "custom_visual_brief": "Full canvas visual summary: A minimalist phase-locked loop diagram pulses expanding white circular shockwaves outward across a high-contrast geometric grid."
+    }
+  ],
+  "visual_system": {
+    "name": "Minimalist Monochrome Pop",
+    "layout_mode": "full_bleed_minimal",
+    "bg_mode": "clean_void",
+    "font_heading": "Inter, Helvetica, Arial, sans-serif",
+    "bg_dark": "#050505",
+    "bg_mid": "#141414",
+    "accent": "#E2E8F0",
+    "highlight": "#38BDF8"
+  }
+}
