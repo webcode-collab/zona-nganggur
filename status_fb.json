@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Phase-Locked Loo...' siap!"
+      "bubble": "Konsep unik 'The Sintered Lattice...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Phase-Locked Loop Capture",
+      "title": "The Sintered Lattice Blueprint",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 360848,
-      "dub_type": "FULL_BLEED_MINIMAL • 7 Custom Scenes"
+      "engagement_score": 407032,
+      "dub_type": "HUD_FRAME • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Phase-Locked Loop Capture",
-    "fb_url": "https://www.facebook.com/reel/4740630062881946"
+    "fb_title": "The Sintered Lattice Blueprint",
+    "fb_url": "https://www.facebook.com/reel/1199409445920262"
   },
   "logs": [
+    "[02:56:45 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Sintered Lattice Blueprint (https://www.facebook.com/reel/1199409445920262)",
+    "[02:56:42 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[02:56:40 WIB] Maya membuka sesi unggah Graph API (Video ID: 1199409445920262)...",
+    "[02:56:39 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 53.4s (8 scene).",
+    "[02:54:35 WIB] Tari merender 'The Sintered Lattice Blueprint' (53.4s @ 30fps, mode=custom)...",
+    "[02:54:35 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[02:49:31 WIB] Raka menyerahkan storyboard 'The Sintered Lattice Blueprint' (Cyber Telemetry Blueprint, 8 scene) ke Tari.",
+    "[02:48:07 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[00:58:13 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Phase-Locked Loop Capture (https://www.facebook.com/reel/4740630062881946)",
     "[00:58:10 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[00:58:07 WIB] Maya membuka sesi unggah Graph API (Video ID: 4740630062881946)...",
@@ -76,22 +84,14 @@
     "[11:34:10 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[04:45:51 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Differential Friction Lock (https://www.facebook.com/reel/1086849877756586)",
     "[04:45:48 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[04:45:45 WIB] Maya membuka sesi unggah Graph API (Video ID: 1086849877756586)...",
-    "[04:45:44 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 51.0s (9 scene).",
-    "[04:43:31 WIB] Tari merender 'The Differential Friction Lock' (51.0s @ 30fps, mode=custom)...",
-    "[04:43:31 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[04:39:20 WIB] Raka menyerahkan storyboard 'The Differential Friction Lock' (Minimalist Monochrome Pop, 9 scene) ke Tari.",
-    "[04:37:23 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[03:18:38 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Gyroscopic Precession Governor (https://www.facebook.com/reel/1848233129776704)",
-    "[03:18:35 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[03:18:28 WIB] Maya membuka sesi unggah Graph API (Video ID: 1848233129776704)..."
+    "[04:45:45 WIB] Maya membuka sesi unggah Graph API (Video ID: 1086849877756586)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-24",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-24 00:58:14 WIB"
+  "last_updated": "2026-12-24 02:56:45 WIB"
 }
