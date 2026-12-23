@@ -5,14 +5,14 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Ep 35: 'Trik Pengurangan Angka...' siap!"
+      "bubble": "Ep 36: 'Trik Perkalian 999 Cep...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Motion Graphic & Voice Coder",
       "division": "Animasi 9:16 & Suara Natural Wanita",
       "status": "Standby",
-      "bubble": "Video Ep 35 siap tayang!"
+      "bubble": "Video Ep 36 siap tayang!"
     },
     "maya": {
       "name": "Maya",
@@ -38,6 +38,12 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[23:44:57 WIB] SUKSES TAYANG [Math Trick Ep 36 | #3/5]: Trik Perkalian 999 Cepat (https://www.facebook.com/reel/3753328044816614)",
+    "[23:44:48 WIB] Maya membuka sesi unggah Graph API (Video ID: 3753328044816614)...",
+    "[23:44:47 WIB] BERHASIL! Video Episode 36 selesai dirender (73.4 detik).",
+    "[23:42:17 WIB] Tari merender Episode 36 ('Trik Perkalian 999 Cepat', 73.4s @ 30fps)...",
+    "[23:41:48 WIB] Raka menyerahkan naskah Episode 36 ('Trik Perkalian 999 Cepat') ke Tari.",
+    "[23:40:52 WIB] Bos Jem memulai produksi terjadwal Reel #3/5 (Episode 36)...",
     "[19:32:51 WIB] SUKSES TAYANG [Math Trick Ep 35 | #2/5]: Trik Pengurangan Angka Terbalik (https://www.facebook.com/reel/3507079982787136)",
     "[19:32:45 WIB] Maya membuka sesi unggah Graph API (Video ID: 3507079982787136)...",
     "[19:32:44 WIB] BERHASIL! Video Episode 35 selesai dirender (70.8 detik).",
@@ -71,26 +77,20 @@
     "[20:12:18 WIB] SUKSES TAYANG [Math Trick Ep 30 | #2/5]: Trik Perkalian Angka Berakhiran Lima Satuan Beda Sepuluh (https://www.facebook.com/reel/1952786189436374)",
     "[20:12:12 WIB] Maya membuka sesi unggah Graph API (Video ID: 1952786189436374)...",
     "[20:12:11 WIB] BERHASIL! Video Episode 30 selesai dirender (75.1 detik).",
-    "[20:09:30 WIB] Tari merender Episode 30 ('Trik Perkalian Angka Berakhiran Lima Satuan Beda Sepuluh', 75.1s @ 30fps)...",
-    "[20:09:00 WIB] Raka menyerahkan naskah Episode 30 ('Trik Perkalian Angka Berakhiran Lima Satuan Beda Sepuluh') ke Tari.",
-    "[20:05:20 WIB] Bos Jem memulai produksi terjadwal Reel #2/5 (Episode 30)...",
-    "[12:31:29 WIB] SUKSES TAYANG [Math Trick Ep 29 | #1/5]: Trik Kuadrat Angka Belasan (https://www.facebook.com/reel/1208694805016397)",
-    "[12:31:25 WIB] Maya membuka sesi unggah Graph API (Video ID: 1208694805016397)...",
-    "[12:31:24 WIB] BERHASIL! Video Episode 29 selesai dirender (59.4 detik).",
-    "[12:28:50 WIB] Tari merender Episode 29 ('Trik Kuadrat Angka Belasan', 59.4s @ 30fps)..."
+    "[20:09:30 WIB] Tari merender Episode 30 ('Trik Perkalian Angka Berakhiran Lima Satuan Beda Sepuluh', 75.1s @ 30fps)..."
   ],
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-23",
-    "reels_count": 2,
-    "last_post_epoch": 1798029171
+    "reels_count": 3,
+    "last_post_epoch": 1798044297
   },
   "active_work": 0,
   "latest_post": {
-    "episode": 35,
-    "title": "Trik Pengurangan Angka Terbalik",
-    "fb_url": "https://www.facebook.com/reel/3507079982787136"
+    "episode": 36,
+    "title": "Trik Perkalian 999 Cepat",
+    "fb_url": "https://www.facebook.com/reel/3753328044816614"
   },
-  "last_updated": "2026-12-23 19:32:52 WIB"
+  "last_updated": "2026-12-23 23:44:58 WIB"
 }

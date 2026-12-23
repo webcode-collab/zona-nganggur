@@ -1,0 +1,86 @@
+{
+  "episode_number": 36,
+  "topic": "Trik Perkalian 999 Cepat",
+  "challenge_question": "582 × 999 = ?",
+  "challenge_answer": "581418",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Masih ngitung perkalian 3 digit angka sembilan pakai perkalian susun yang panjang? Duh, buang-buang waktu banget! Ada cara kilat cuma 3 detik tanpa kalkulator yang bikin kamu kelihatan jenius.\n\nCoba deh terapin triknya buat jawab soal tantangan ini. Ketik jawabanmu di kolom komentar dan buktikan seberapa cepat kamu bisa hitung!\n\nSoal Tantangan: 582 × 999 = ?\n\nJangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #EdukasiMatematika #TrikBerhitung #MatematikaMudah #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG SUSUN RIBET?!",
+      "visual_main": "347 × 999 = ?",
+      "visual_sub": "Trik Perkalian 999 Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal perkalian tiga digit dengan sembilan ratus sembilan puluh sembilan, masih hitung susun ke bawah yang ribet? Stop! Ada trik tiga detik tanpa kalkulator!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "PERHATIKAN ANGKA DEPAN",
+      "visual_main": "347 × 999",
+      "visual_sub": "Fokus pada angka 347",
+      "voice_text": "Oke, perhatiin ya! Contohnya tiga ratus empat puluh tujuh dikali sembilan ratus sembilan puluh sembilan.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✏️",
+      "headline": "KURANGI ANGKA DEPAN DENGAN 1",
+      "visual_main": "347 - 1 = 346",
+      "visual_sub": "Tulis 346 sebagai bagian depan jawaban",
+      "voice_text": "Langkah pertama, kurangi angka tiga ratus empat puluh tujuh dengan satu. Hasilnya tiga ratus empat puluh enam. Tulis di depan!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 💡",
+      "headline": "SISA PASANGAN KE 999",
+      "visual_main": "999 - 346 = 653 ➡️ 346.653",
+      "visual_sub": "Gabungkan: 346 + 653 = 346.653",
+      "voice_text": "Langkah kedua, kurangkan sembilan ratus sembilan puluh sembilan dengan tiga ratus empat puluh enam, dapat enam ratus lima puluh tiga. Gabungin deh, hasilnya tiga ratus empat puluh enam ribu enam ratus lima puluh tiga! Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "COBA TES SENDIRI!",
+      "visual_main": "582 × 999 = ?",
+      "visual_sub": "Tulis jawabanmu di kolom komentar!",
+      "voice_text": "Sekarang giliran kamu! Coba hitung berapa lima ratus delapan puluh dua dikali sembilan ratus sembilan puluh sembilan? Tulis jawaban kamu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 🚀",
+      "headline": "LIKE & FOLLOW FOR MORE",
+      "visual_main": "Math Trick Ep 36",
+      "visual_sub": "Trik Matematika Cepat Setiap Hari!",
+      "voice_text": "Kalau kamu suka trik matematika cepat kayak gini, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}
