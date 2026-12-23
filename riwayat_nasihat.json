@@ -16,7 +16,8 @@
     "2026-12-22_shift3_2130",
     "2026-12-22_shift2_1830",
     "2026-12-23_shift3_2130",
-    "2026-12-23_shift2_1830"
+    "2026-12-23_shift2_1830",
+    "2026-12-24_shift3_2130"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -38,7 +39,8 @@
     "Bilas Debu Martabat Kita",
     "Sujud Panjang Dapur Kosong",
     "Harga Sebuah Kebanggaan Ibu",
-    "Tahta Plastik Ruang Depan"
+    "Tahta Plastik Ruang Depan",
+    "Jeda di Ambang Pintu"
   ],
   "logs": [
     {
@@ -241,10 +243,20 @@
       "durasi_detik": 78.5,
       "jumlah_scene": 8,
       "video_id": "1700660361606866"
+    },
+    {
+      "waktu_wib": "2026-12-24 00:56:56 WIB",
+      "slot": "2026-12-24_shift3_2130",
+      "tema": "beban_hidup",
+      "judul": "Jeda di Ambang Pintu",
+      "topik_riset": "Fenomena 'Transisi Ambang Pintu', yaitu ruang jeda psikologis di mana seseorang sengaja menunda masuk ke rumah demi melepas beban sebelum menghadapi keluarga.",
+      "pakaian": "Jaket Hoodie",
+      "durasi_detik": 89.0,
+      "jumlah_scene": 8,
+      "video_id": "1182712887461332"
     }
   ],
   "recent_worlds": [
-    "kamar_tengah_malam",
     "meja_makan",
     "teras_malam",
     "depan_cermin",
@@ -258,10 +270,10 @@
     "teras_kontrakan_redup",
     "ruang_sholat_hening",
     "kamar_kos_remang",
-    "ruang_tamu_pajangan"
+    "ruang_tamu_pajangan",
+    "dalam_kendaraan_gelap"
   ],
   "recent_outfits": [
-    "polo_kerah_santai",
     "jaket_hoodie_malam",
     "kemeja_pendek_harian",
     "kemeja_panjang_rapi",
@@ -272,7 +284,8 @@
     "kemeja_pendek_harian",
     "kaos_pendek_kasual",
     "sweater_hangat",
-    "kemeja_panjang_rapi"
+    "kemeja_panjang_rapi",
+    "jaket_hoodie_malam"
   ],
   "recent_topics": [
     "Fenomena 'Lelah Kolektif' di transportasi umum Jakarta, di mana ribuan orang berdekatan secara fisik namun memanggul beban finansial dan ekspektasi keluarga masing-masing dalam kesunyian yang mencekam.",
@@ -282,6 +295,7 @@
     "Fenomena ritual membersihkan kendaraan di teras kontrakan saat tengah malam sebagai mekanisme pertahanan ego untuk merasa memiliki kendali atas hidup sebelum menghadapi realita domestik.",
     "Fenomena 'Lapar yang Tersembunyi' di mana orang tua sengaja memperpanjang ritual ibadah atau kesibukan demi menyembunyikan porsi makan yang tidak mencukupi bagi mereka sendiri.",
     "Fenomena 'Subsidi Kebanggaan' di mana perantau memaksakan gaya hidup mewah bagi orang tua di kampung demi menutupi kegagalan finansial pribadi.",
-    "Fenomena 'Gengsi Ruang Tamu' di mana keluarga Indonesia memprioritaskan kemewahan area publik rumah demi status sosial, meski mengorbankan kenyamanan privat dan kesehatan finansial."
+    "Fenomena 'Gengsi Ruang Tamu' di mana keluarga Indonesia memprioritaskan kemewahan area publik rumah demi status sosial, meski mengorbankan kenyamanan privat dan kesehatan finansial.",
+    "Fenomena 'Transisi Ambang Pintu', yaitu ruang jeda psikologis di mana seseorang sengaja menunda masuk ke rumah demi melepas beban sebelum menghadapi keluarga."
   ]
 }
