@@ -1,0 +1,90 @@
+{
+  "topic": "The Magnetic Phase Modulator",
+  "angle": "Deep Work, Attention & Dopamine Mechanics",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "Modern distractions constantly pull your focus into chaotic, shallow loops of micro-rewards. It is time to realign your inner frequency and protect your cognitive bandwidth.\n\nHow do you shield your attention from the daily noise? Drop your best routine below! #MotionPulse #MentalModels #Psychology #DeepWork #Focus #Productivity",
+  "segments": [
+    {
+      "text": "Every notification triggers a turbulent cascade of cheap and fleeting dopamine hits.",
+      "headline": "THE DOPAMINE SURGE TRAP",
+      "highlight_word": "TRAP",
+      "tag": "01 // TRIGGER",
+      "metric_label": "NOISE: 94%",
+      "custom_visual_brief": "A neon magenta particle field pulses erratically against a midnight grid, with jagged vectors snapping randomly toward the screen center."
+    },
+    {
+      "text": "Scattered attention shatters our deep cognitive capacity into useless and fragmented pieces.",
+      "headline": "FRAGMENTED FOCUS STATE",
+      "highlight_word": "FOCUS",
+      "tag": "02 // SHATTER",
+      "metric_label": "COGNITION: 12%",
+      "custom_visual_brief": "Cyan geometric rings fracture into dozens of smaller floating shards that drift away from a central axis along curved paths."
+    },
+    {
+      "text": "Shallow tasks offer immediate comfort while starving your brain of true creative depth.",
+      "headline": "THE COMFORT ILLUSION",
+      "highlight_word": "ILLUSION",
+      "tag": "03 // WARNING",
+      "metric_label": "DEPTH: 04%",
+      "custom_visual_brief": "A glowing amber wave oscillates lazily, creating a false plateau of safety while a background depth meter steadily drops into red."
+    },
+    {
+      "text": "We need a precision instrument to filter out cheap distractions and anchor awareness.",
+      "headline": "SEEKING THE FILTER",
+      "highlight_word": "FILTER",
+      "tag": "04 // SEARCH",
+      "metric_label": "SIGNAL: 31%",
+      "custom_visual_brief": "A series of nested neon concentric circles sweep inward, acting as an optical aperture that shrinks the chaotic particle field."
+    },
+    {
+      "text": "The magnetic phase modulator locks onto your singular goal with absolute unyielding friction.",
+      "headline": "PHASE MODULATOR ENGAGED",
+      "highlight_word": "ENGAGED",
+      "tag": "05 // LOCK",
+      "metric_label": "LOCKED: 88%",
+      "custom_visual_brief": "Two rotating metallic arcs clamp together horizontally, emitting a sharp blue pulse that instantly stabilizes all surrounding floating geometry."
+    },
+    {
+      "text": "Random impulses bounce harmlessly off the perimeter while pure signal passes straight through.",
+      "headline": "DEFLECTING THE NOISE",
+      "highlight_word": "DEFLECTING",
+      "tag": "06 // SHIELD",
+      "metric_label": "BLOCK: 99%",
+      "custom_visual_brief": "Incoming red vector darts strike a transparent electric boundary, ricocheting away at precise angles while white core beams remain untouched."
+    },
+    {
+      "text": "Deep work requires a protected chamber where unbroken concentration transforms raw thought into power.",
+      "headline": "CHAMBER OF DEEP WORK",
+      "highlight_word": "CHAMBER",
+      "tag": "07 // SANCTUM",
+      "metric_label": "FLOW: 92%",
+      "custom_visual_brief": "An illuminated hexagonal tunnel expands forward in smooth perspective motion, housing a pulsing electric core that glows pure emerald green."
+    },
+    {
+      "text": "Controlled mental momentum compounds exponentially when protected from constant digital interruption and task-switching.",
+      "headline": "COMPOUNDING MENTAL MOMENTUM",
+      "highlight_word": "MOMENTUM",
+      "tag": "08 // ACCEL",
+      "metric_label": "VELOCITY: 5X",
+      "custom_visual_brief": "Vertical neon frequency bars rise in rhythm, merging into a single solid pillar of light that ascends rapidly past maximum threshold markers."
+    },
+    {
+      "text": "Master your internal phase and unlock limitless flow whenever you step up to work.",
+      "headline": "MASTER YOUR PHASE",
+      "highlight_word": "MASTER",
+      "tag": "09 // MASTERY",
+      "metric_label": "STATE: FLOW",
+      "custom_visual_brief": "The entire neon stage stabilizes into a minimalist glowing grid with a bright central focal point that slowly pulses, fading out to a clean logo."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  }
+}

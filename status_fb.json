@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Dynamic Surge Ch...' siap!"
+      "bubble": "Konsep unik 'The Magnetic Phase M...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Dynamic Surge Chamber Protocol",
+      "title": "The Magnetic Phase Modulator",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 353165,
-      "dub_type": "CARD_STACK • 7 Custom Scenes"
+      "engagement_score": 713025,
+      "dub_type": "FLOATING_STAGE • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Dynamic Surge Chamber Protocol",
-    "fb_url": "https://www.facebook.com/reel/1827297718523717"
+    "fb_title": "The Magnetic Phase Modulator",
+    "fb_url": "https://www.facebook.com/reel/1538281294881987"
   },
   "logs": [
+    "[16:32:40 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Magnetic Phase Modulator (https://www.facebook.com/reel/1538281294881987)",
+    "[16:32:36 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[16:32:34 WIB] Maya membuka sesi unggah Graph API (Video ID: 1538281294881987)...",
+    "[16:32:32 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 55.0s (9 scene).",
+    "[16:30:07 WIB] Tari merender 'The Magnetic Phase Modulator' (55.0s @ 30fps, mode=custom)...",
+    "[16:30:07 WIB] Tari memakai mesin prosedural parametrik ([gemini-3.5-flash] HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n).",
+    "[16:27:57 WIB] Raka menyerahkan storyboard 'The Magnetic Phase Modulator' (Neon Kinetic Stage, 9 scene) ke Tari.",
+    "[16:21:38 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[11:47:06 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Dynamic Surge Chamber Protocol (https://www.facebook.com/reel/1827297718523717)",
     "[11:47:03 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[11:47:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1827297718523717)...",
@@ -76,22 +84,14 @@
     "[03:14:01 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[01:05:23 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Kinematic Inversion Array (https://www.facebook.com/reel/2188056951840119)",
     "[01:05:19 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[01:05:16 WIB] Maya membuka sesi unggah Graph API (Video ID: 2188056951840119)...",
-    "[01:05:14 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 41.8s (7 scene).",
-    "[01:03:16 WIB] Tari merender 'The Kinematic Inversion Array' (41.8s @ 30fps, mode=custom)...",
-    "[01:03:16 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[00:58:40 WIB] Raka menyerahkan storyboard 'The Kinematic Inversion Array' (Warm Studio Explainer, 7 scene) ke Tari.",
-    "[00:56:02 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[16:54:37 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Acoustic Damping Plate (https://www.facebook.com/reel/1190334350267593)",
-    "[16:54:33 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:54:30 WIB] Maya membuka sesi unggah Graph API (Video ID: 1190334350267593)..."
+    "[01:05:16 WIB] Maya membuka sesi unggah Graph API (Video ID: 2188056951840119)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-23",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-23 11:47:07 WIB"
+  "last_updated": "2026-12-23 16:32:41 WIB"
 }
