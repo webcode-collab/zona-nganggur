@@ -1,0 +1,74 @@
+{
+  "topic": "The Dynamic Surge Chamber Protocol",
+  "angle": "Stoic & Tactical Emotional Control Under Pressure",
+  "art_direction": "Warm Studio Explainer",
+  "fb_caption": "When a high-stakes emotional trigger strikes, your immediate instinct is often to erect a rigid barrier. But in mechanical engineering, rigid walls turn fluid shockwaves into catastrophic structural ruptures. True tactical control relies on the surge chamber model—creating immediate vertical space to absorb pressure before it reaches your core decision pipeline.\n\nBy building psychological headroom into your daily routine, sudden spikes are contained and bled off with zero structural damage. How do you create immediate buffer space when high-pressure moments hit your team?\n\n#MotionPulse #MentalModels #Psychology #EmotionalIntelligence #Stoicism #TacticalLeadership",
+  "segments": [
+    {
+      "text": "A sudden high-pressure insult hits your system like an unexpected fluid surge.",
+      "headline": "SUDDEN PRESSURE STRIKES HARD",
+      "highlight_word": "PRESSURE",
+      "tag": "01 // IMPACT",
+      "metric_label": "SURGE: +420 PSI",
+      "custom_visual_brief": "Canvas background rendered in warm matte cream (#F5F2EB) with dark charcoal card frame. Horizontal pipeline displayed across lower third. High-velocity crimson wave pulse enters from left margin, sending vector ripple rings along the pipe walls."
+    },
+    {
+      "text": "Rigid walls create catastrophic shockwaves when forced to absorb direct mechanical impact.",
+      "headline": "RIGIDITY BRINGS SYSTEM FAILURE",
+      "highlight_word": "RIGIDITY",
+      "tag": "02 // FAILURE",
+      "metric_label": "STRESS: 94%",
+      "custom_visual_brief": "Fluid pulse strikes a rigid closed vertical wall inside the pipe. Sharp red stress vectors radiate outward. Geometric fracture lines bloom across the junction while a telemetry graph on the upper card spikes into red alarm zone."
+    },
+    {
+      "text": "Tactical control opens a vertical surge chamber to absorb initial liquid kinetic momentum.",
+      "headline": "OPEN THE EXPANSION CHAMBER",
+      "highlight_word": "EXPANSION",
+      "tag": "03 // DIVERSIFICATION",
+      "metric_label": "FLOW: DIVERTED",
+      "custom_visual_brief": "The top pipe wall morphs upward to reveal a translucent vertical surge column. The red fluid surge arcs 90 degrees upward into the open chamber, instantly dropping horizontal pipe tension. Card stack animates a secondary layer behind main view."
+    },
+    {
+      "text": "Viscous fluid friction inside the reservoir flattens violent spikes into harmless waves.",
+      "headline": "DISSIPATE SHOCK KINETIC ENERGY",
+      "highlight_word": "DISSIPATE",
+      "tag": "04 // DAMPING",
+      "metric_label": "PEAK: -68%",
+      "custom_visual_brief": "Inside the vertical column, warm gold grid baffles deploy horizontally. As fluid passes through the mesh, jagged turbulent wave vector lines smooth out into gentle sinusoidal ripples while concentric dissipation rings expand."
+    },
+    {
+      "text": "Raw emotional energy occupies temporary containment without ever breaching your core pipeline.",
+      "headline": "ISOLATE THE REACTIVE SHOCK",
+      "highlight_word": "ISOLATE",
+      "tag": "05 // CONTAINER",
+      "metric_label": "CORE: PROTECTED",
+      "custom_visual_brief": "Split visual stack. Top card shows fluid safely held in vertical column; bottom card shows main horizontal line maintaining a smooth, uninterrupted cyan flow. Technical dotted guidelines connect the two independent systems."
+    },
+    {
+      "text": "Gravity bleeds the stored liquid safely back into calculated and deliberate action.",
+      "headline": "CONTROLLED VOLUMETRIC BLEED RETURN",
+      "highlight_word": "BLEED",
+      "tag": "06 // RECOVERY",
+      "metric_label": "DRAIN: 14 L/M",
+      "custom_visual_brief": "A micro metering valve opens at column base. Warm gold liquid slowly drains downwards in a steady vertical stream, re-entering the main line. Liquid level counter smoothly decrements from 100% to 0%."
+    },
+    {
+      "text": "Mastery is not resisting pressure, but engineering internal space to absorb it.",
+      "headline": "ENGINEER YOUR INTERNAL SPACE",
+      "highlight_word": "ENGINEER",
+      "tag": "07 // MASTERY",
+      "metric_label": "STABILITY: 100%",
+      "custom_visual_brief": "Full technical blueprint overview showing the complete dynamic surge system in glowing warm amber vector lines. Soft glowing pulse radiates from center as HUD status switches to balanced state. Clean geometry settles into calm focus."
+    }
+  ],
+  "visual_system": {
+    "name": "Warm Studio Explainer",
+    "layout_mode": "card_stack",
+    "bg_mode": "diagonal_lines",
+    "font_heading": "Georgia, serif",
+    "bg_dark": "#110E0C",
+    "bg_mid": "#211A15",
+    "accent": "#34D399",
+    "highlight": "#FBBF24"
+  }
+}

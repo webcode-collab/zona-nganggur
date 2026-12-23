@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Differential Fri...' siap!"
+      "bubble": "Konsep unik 'The Dynamic Surge Ch...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Differential Friction Lock",
+      "title": "The Dynamic Surge Chamber Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 296627,
-      "dub_type": "FULL_BLEED_MINIMAL • 9 Custom Scenes"
+      "engagement_score": 353165,
+      "dub_type": "CARD_STACK • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Differential Friction Lock",
-    "fb_url": "https://www.facebook.com/reel/1086849877756586"
+    "fb_title": "The Dynamic Surge Chamber Protocol",
+    "fb_url": "https://www.facebook.com/reel/1827297718523717"
   },
   "logs": [
+    "[11:47:06 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Dynamic Surge Chamber Protocol (https://www.facebook.com/reel/1827297718523717)",
+    "[11:47:03 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[11:47:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1827297718523717)...",
+    "[11:46:58 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 41.1s (7 scene).",
+    "[11:45:11 WIB] Tari merender 'The Dynamic Surge Chamber Protocol' (41.1s @ 30fps, mode=custom)...",
+    "[11:45:11 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js.).",
+    "[11:35:27 WIB] Raka menyerahkan storyboard 'The Dynamic Surge Chamber Protocol' (Warm Studio Explainer, 7 scene) ke Tari.",
+    "[11:34:10 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[04:45:51 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Differential Friction Lock (https://www.facebook.com/reel/1086849877756586)",
     "[04:45:48 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[04:45:45 WIB] Maya membuka sesi unggah Graph API (Video ID: 1086849877756586)...",
@@ -76,22 +84,14 @@
     "[00:56:02 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[16:54:37 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Acoustic Damping Plate (https://www.facebook.com/reel/1190334350267593)",
     "[16:54:33 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:54:30 WIB] Maya membuka sesi unggah Graph API (Video ID: 1190334350267593)...",
-    "[16:54:29 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 41.4s (7 scene).",
-    "[16:52:58 WIB] Tari merender 'The Acoustic Damping Plate' (41.4s @ 30fps, mode=custom)...",
-    "[16:52:58 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[16:47:52 WIB] Raka menyerahkan storyboard 'The Acoustic Damping Plate' (Swiss Editorial Split, 7 scene) ke Tari.",
-    "[16:41:45 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
-    "[12:28:58 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Harmonic Balancer Drift (https://www.facebook.com/reel/4787373648164641)",
-    "[12:28:56 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[12:28:53 WIB] Maya membuka sesi unggah Graph API (Video ID: 4787373648164641)..."
+    "[16:54:30 WIB] Maya membuka sesi unggah Graph API (Video ID: 1190334350267593)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-23",
-    "reels_count": 3
+    "reels_count": 4
   },
   "active_work": 0,
-  "last_updated": "2026-12-23 04:45:52 WIB"
+  "last_updated": "2026-12-23 11:47:07 WIB"
 }
