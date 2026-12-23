@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Sintered Lattice...' siap!"
+      "bubble": "Konsep unik 'The Variable Fulcrum...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Sintered Lattice Blueprint",
+      "title": "The Variable Fulcrum Strategy",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 407032,
-      "dub_type": "HUD_FRAME • 8 Custom Scenes"
+      "engagement_score": 424237,
+      "dub_type": "FLOATING_STAGE • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Sintered Lattice Blueprint",
-    "fb_url": "https://www.facebook.com/reel/1199409445920262"
+    "fb_title": "The Variable Fulcrum Strategy",
+    "fb_url": "https://www.facebook.com/reel/2734904330348725"
   },
   "logs": [
+    "[04:34:09 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Variable Fulcrum Strategy (https://www.facebook.com/reel/2734904330348725)",
+    "[04:34:06 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[04:34:03 WIB] Maya membuka sesi unggah Graph API (Video ID: 2734904330348725)...",
+    "[04:34:02 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 48.0s (9 scene).",
+    "[04:31:55 WIB] Tari merender 'The Variable Fulcrum Strategy' (48.0s @ 30fps, mode=custom)...",
+    "[04:31:55 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[04:28:22 WIB] Raka menyerahkan storyboard 'The Variable Fulcrum Strategy' (Neon Kinetic Stage, 9 scene) ke Tari.",
+    "[04:26:49 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[02:56:45 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Sintered Lattice Blueprint (https://www.facebook.com/reel/1199409445920262)",
     "[02:56:42 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[02:56:40 WIB] Maya membuka sesi unggah Graph API (Video ID: 1199409445920262)...",
@@ -76,22 +84,14 @@
     "[16:21:38 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[11:47:06 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Dynamic Surge Chamber Protocol (https://www.facebook.com/reel/1827297718523717)",
     "[11:47:03 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[11:47:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1827297718523717)...",
-    "[11:46:58 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 41.1s (7 scene).",
-    "[11:45:11 WIB] Tari merender 'The Dynamic Surge Chamber Protocol' (41.1s @ 30fps, mode=custom)...",
-    "[11:45:11 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js.).",
-    "[11:35:27 WIB] Raka menyerahkan storyboard 'The Dynamic Surge Chamber Protocol' (Warm Studio Explainer, 7 scene) ke Tari.",
-    "[11:34:10 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[04:45:51 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Differential Friction Lock (https://www.facebook.com/reel/1086849877756586)",
-    "[04:45:48 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[04:45:45 WIB] Maya membuka sesi unggah Graph API (Video ID: 1086849877756586)..."
+    "[11:47:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1827297718523717)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-24",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-24 02:56:45 WIB"
+  "last_updated": "2026-12-24 04:34:10 WIB"
 }
