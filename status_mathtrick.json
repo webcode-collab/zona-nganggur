@@ -82,9 +82,9 @@
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-23",
-    "reels_count": 3,
-    "last_post_epoch": 1798044297
+    "date": "2026-12-24",
+    "reels_count": 0,
+    "last_post_epoch": 0
   },
   "active_work": 0,
   "latest_post": {
@@ -92,5 +92,5 @@
     "title": "Trik Perkalian 999 Cepat",
     "fb_url": "https://www.facebook.com/reel/3753328044816614"
   },
-  "last_updated": "2026-12-23 23:44:58 WIB"
+  "last_updated": "2026-12-24 02:00:30 WIB"
 }
