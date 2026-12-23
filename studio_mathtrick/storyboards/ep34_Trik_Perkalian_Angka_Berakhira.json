@@ -1,0 +1,86 @@
+{
+  "episode_number": 34,
+  "topic": "Trik Perkalian Angka Berakhiran Lima Satuan Beda Sepuluh",
+  "challenge_question": "45 × 55 = ?",
+  "challenge_answer": "2475",
+  "art_direction": "Emerald Smart-Board Studio",
+  "diagram_type": "digit_split",
+  "fb_caption": "Ngapain hitung pakai cara susun ke bawah yang bikin pusing kalau ada trik kilat cuma tiga detik? Tonton video ini sampai habis buat tahu trik rahasia perkalian angka berakhiran lima yang selisih puluhannya sepuluh!\n\nCoba jawab soal tantangan di video: berapa hasil dari empat puluh lima dikali lima puluh lima? Tulis jawabanmu di kolom komentar dan jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TipsBelajar #Edukreasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG CARA LAMA?!",
+      "visual_main": "35 × 45 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau kamu masih ngitung tiga puluh lima kali empat puluh lima pakai cara susun ke bawah yang ribet, berhenti deh! Nih, aku kasih tahu trik tiga detik tanpa kalkulator.",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL 🎯",
+      "headline": "PERHATIIN POLANYA!",
+      "visual_main": "35 × 45 = ?",
+      "visual_sub": "Sama-sama belakang lima, selisih sepuluh!",
+      "voice_text": "Oke, perhatiin ya. Ini ada perkalian tiga puluh lima dikali empat puluh lis... eh, empat puluh lima. Dua-duanya berakhiran lima dan selisih puluhannya cuma sepuluh.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "SELALU TULIS INI!",
+      "visual_main": "Belakang: 75",
+      "visual_sub": "Selalu tulis angka tujuh puluh lima di belakang!",
+      "voice_text": "Langkah pertama, bagian belakangnya pasti selalu kita tulis angka tujuh puluh lima. Gampang kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 ✨",
+      "headline": "KUNCI UTAMA",
+      "visual_main": "4 (Angka besar) + 1 = 5\n4 × 3 = 12 → 1275",
+      "visual_sub": "Kepala terbesar ditambah satu, lalu kali kepala satunya!",
+      "voice_text": "Langkah kedua, ambil angka puluhan yang paling besar, yaitu empat. Tambahkan satu jadi lima. Terus kali dengan angka puluhan satunya, yaitu tiga. Empat kali tiga sama dengan dua belas. Gabungin jadi seribu dua ratus tujuh puluh lima!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🚀",
+      "headline": "GILIRAN KAMU!",
+      "visual_main": "45 × 55 = ?",
+      "visual_sub": "Tulis jawaban di kolom komentar!",
+      "voice_text": "Nah, kalau kamu sudah paham, coba tebak berapa hasil dari empat puluh lima dikali lima puluh lima? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 6,
+      "badge": "SELESAI ✅",
+      "headline": "JANGAN KETINGGALAN!",
+      "visual_main": "Like & Follow!",
+      "visual_sub": "Trik Matematika Setiap Hari",
+      "voice_text": "Biar kamu makin jago matematika tanpa pusing, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.2
+    }
+  ],
+  "visual_system": {
+    "name": "Emerald Smart-Board Studio",
+    "bg_mode": "diagonal_rulers",
+    "bg_dark": "#071A17",
+    "bg_card": "#0E2924",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#38BDF8"
+  }
+}
