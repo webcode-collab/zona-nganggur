@@ -1,0 +1,82 @@
+{
+  "topic": "The Acoustic Impedance Matching Protocol",
+  "angle": "Negotiation, Leverage & Social Dynamics",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "Most negotiations fail because your communication frequency simply bounces off the listener's dense psychological barrier instead of penetrating it. By perfectly aligning your vocal impedance with their internal state, every single argument glides through frictionless. How do you usually handle sudden resistance during high-stakes talks? Drop your strategy below!\n\n#MotionPulse #MentalModels #Psychology #NegotiationTactics #SocialDynamics #CommunicationSkills",
+  "segments": [
+    {
+      "text": "Raw demands crash uselessly against an unyielding wall of social resistance.",
+      "headline": "THE BLUNT FORCE FAILURE",
+      "highlight_word": "FAILURE",
+      "tag": "01 // IMPACT",
+      "metric_label": "VELOCITY: 12%",
+      "custom_visual_brief": "An HTML5 Canvas simulation showing a jagged neon red polygon projectile repeatedly slamming against a thick vertical white soundwave barrier, shattering into small sparks with a diminishing rebound counter."
+    },
+    {
+      "text": "Mismatched frequencies create destructive interference that completely stalls any progressive dialogue.",
+      "headline": "MISMATCHED FREQUENCIES CAUSE STALLS",
+      "highlight_word": "STALLS",
+      "tag": "02 // FRICTION",
+      "metric_label": "AMPLITUDE: 44%",
+      "custom_visual_brief": "Two overlapping sine waves in conflicting cyan and magenta hues moving out of phase on a dark grid, generating turbulent vertical spikes and a glowing red warning telemetry HUD reading 'PHASE ERROR'."
+    },
+    {
+      "text": "Real leverage begins by carefully listening to match their exact acoustic impedance.",
+      "headline": "MATCHING ACOUSTIC IMPEDANCE",
+      "highlight_word": "IMPEDANCE",
+      "tag": "03 // ALIGN",
+      "metric_label": "SYNC: 51%",
+      "custom_visual_brief": "A minimalist wireframe oscilloscope needle oscillating erratically before locking smoothly onto a steady, pulsing green sine wave representing harmonious behavioral calibration."
+    },
+    {
+      "text": "Adjusting your pacing dissolves their internal barriers without forcing direct confrontation.",
+      "headline": "DISSOLVING THE BARRIERS",
+      "highlight_word": "BARRIERS",
+      "tag": "04 // SHIFT",
+      "metric_label": "DENSITY: 30%",
+      "custom_visual_brief": "A solid translucent amber rectangle in the center of the canvas slowly thinning out into concentric ripples of golden light as a delicate laser beam passes effortlessly through it."
+    },
+    {
+      "text": "When resistance drops, your core message flows smoothly into their decision space.",
+      "headline": "FLOW INTO DECISION SPACE",
+      "highlight_word": "SPACE",
+      "tag": "05 // FLOW",
+      "metric_label": "TRANSFER: 89%",
+      "custom_visual_brief": "Fluid dynamics particle simulation where glowing indigo dots stream seamlessly through a narrow neon funnel, accumulating neatly into a glowing matrix node on the right side."
+    },
+    {
+      "text": "Calibrated questions act as tuning forks that calibrate the entire room's tension.",
+      "headline": "TUNING FORK QUESTIONS",
+      "highlight_word": "QUESTIONS",
+      "tag": "06 // CALIBRATE",
+      "metric_label": "RESONANCE: 94%",
+      "custom_visual_brief": "A stylized metallic tuning fork graphic vibrating in slow motion, emitting expanding emerald rings that smooth out chaotic jagged lines on a background telemetry graph."
+    },
+    {
+      "text": "Total harmonic alignment makes your counterproposal feel entirely like their own idea.",
+      "headline": "HARMONIC ALIGNMENT ACHIEVED",
+      "highlight_word": "ACHIEVED",
+      "tag": "07 // UNITY",
+      "metric_label": "HARMONY: 99%",
+      "custom_visual_brief": "Three distinct orbital rings snapping into a unified concentric glowing focal point, generating a bright expanding flash and a digital counter reading '100% MATCH'."
+    },
+    {
+      "text": "Master the wave dynamics of human leverage to effortlessly steer any outcome.",
+      "headline": "MASTER HUMAN WAVE DYNAMICS",
+      "highlight_word": "DYNAMICS",
+      "tag": "08 // MASTERY",
+      "metric_label": "POWER: MAX",
+      "custom_visual_brief": "A seamless loop of a 3D isometric neon staircase ascending towards an infinite glowing horizon, with clean typography fading in displaying 'MOTION PULSE'."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  }
+}

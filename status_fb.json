@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Induction Drag P...' siap!"
+      "bubble": "Konsep unik 'The Acoustic Impedan...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Induction Drag Paradox",
+      "title": "The Acoustic Impedance Matching Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 426167,
-      "dub_type": "HUD_FRAME • 9 Custom Scenes"
+      "engagement_score": 296938,
+      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Induction Drag Paradox",
-    "fb_url": "https://www.facebook.com/reel/1712146793976640"
+    "fb_title": "The Acoustic Impedance Matching Protocol",
+    "fb_url": "https://www.facebook.com/reel/1746363213492587"
   },
   "logs": [
+    "[02:54:54 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Acoustic Impedance Matching Protocol (https://www.facebook.com/reel/1746363213492587)",
+    "[02:54:52 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[02:54:49 WIB] Maya membuka sesi unggah Graph API (Video ID: 1746363213492587)...",
+    "[02:54:48 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 43.8s (8 scene).",
+    "[02:53:04 WIB] Tari merender 'The Acoustic Impedance Matching Protocol' (43.8s @ 30fps, mode=custom)...",
+    "[02:53:04 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[02:49:34 WIB] Raka menyerahkan storyboard 'The Acoustic Impedance Matching Protocol' (Neon Kinetic Stage, 8 scene) ke Tari.",
+    "[02:47:26 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[00:48:06 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Induction Drag Paradox (https://www.facebook.com/reel/1712146793976640)",
     "[00:48:04 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[00:48:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1712146793976640)...",
@@ -76,22 +84,14 @@
     "[11:40:40 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[04:34:09 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Variable Fulcrum Strategy (https://www.facebook.com/reel/2734904330348725)",
     "[04:34:06 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[04:34:03 WIB] Maya membuka sesi unggah Graph API (Video ID: 2734904330348725)...",
-    "[04:34:02 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 48.0s (9 scene).",
-    "[04:31:55 WIB] Tari merender 'The Variable Fulcrum Strategy' (48.0s @ 30fps, mode=custom)...",
-    "[04:31:55 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[04:28:22 WIB] Raka menyerahkan storyboard 'The Variable Fulcrum Strategy' (Neon Kinetic Stage, 9 scene) ke Tari.",
-    "[04:26:49 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[02:56:45 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Sintered Lattice Blueprint (https://www.facebook.com/reel/1199409445920262)",
-    "[02:56:42 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[02:56:40 WIB] Maya membuka sesi unggah Graph API (Video ID: 1199409445920262)..."
+    "[04:34:03 WIB] Maya membuka sesi unggah Graph API (Video ID: 2734904330348725)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-25",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-25 00:48:07 WIB"
+  "last_updated": "2026-12-25 02:54:55 WIB"
 }
