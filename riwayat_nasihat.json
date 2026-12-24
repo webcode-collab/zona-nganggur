@@ -18,7 +18,8 @@
     "2026-12-23_shift3_2130",
     "2026-12-23_shift2_1830",
     "2026-12-24_shift3_2130",
-    "2026-12-24_shift2_1830"
+    "2026-12-24_shift2_1830",
+    "2026-12-25_shift3_2130"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -42,7 +43,8 @@
     "Harga Sebuah Kebanggaan Ibu",
     "Tahta Plastik Ruang Depan",
     "Jeda di Ambang Pintu",
-    "Pesta Buah di Meja Sempit"
+    "Pesta Buah di Meja Sempit",
+    "Ruang Kedap di Balik Helm"
   ],
   "logs": [
     {
@@ -267,10 +269,20 @@
       "durasi_detik": 79.4,
       "jumlah_scene": 8,
       "video_id": "1655832513229224"
+    },
+    {
+      "waktu_wib": "2026-12-25 00:45:48 WIB",
+      "slot": "2026-12-25_shift3_2130",
+      "tema": "beban_hidup",
+      "judul": "Ruang Kedap di Balik Helm",
+      "topik_riset": "Fenomena 'Katarsis Kaca Helm', di mana pengendara motor Indonesia menjadikan ruang sempit di dalam helm sebagai satu-satunya tempat untuk menangis atau berteriak tanpa penghakiman di tengah kebisingan jalanan.",
+      "pakaian": "Kemeja Lengan Pendek",
+      "durasi_detik": 81.5,
+      "jumlah_scene": 10,
+      "video_id": "1915247993246339"
     }
   ],
   "recent_worlds": [
-    "teras_malam",
     "depan_cermin",
     "kamar_tengah_malam",
     "meja_makan",
@@ -284,10 +296,10 @@
     "kamar_kos_remang",
     "ruang_tamu_pajangan",
     "dalam_kendaraan_gelap",
-    "meja_makan_gelap"
+    "meja_makan_gelap",
+    "pinggir_jalan_remang"
   ],
   "recent_outfits": [
-    "kemeja_pendek_harian",
     "kemeja_panjang_rapi",
     "kaos_pendek_kasual",
     "sweater_hangat",
@@ -298,7 +310,8 @@
     "sweater_hangat",
     "kemeja_panjang_rapi",
     "jaket_hoodie_malam",
-    "polo_kerah_santai"
+    "polo_kerah_santai",
+    "kemeja_pendek_harian"
   ],
   "recent_topics": [
     "Fenomena 'Lelah Kolektif' di transportasi umum Jakarta, di mana ribuan orang berdekatan secara fisik namun memanggul beban finansial dan ekspektasi keluarga masing-masing dalam kesunyian yang mencekam.",
@@ -310,6 +323,7 @@
     "Fenomena 'Subsidi Kebanggaan' di mana perantau memaksakan gaya hidup mewah bagi orang tua di kampung demi menutupi kegagalan finansial pribadi.",
     "Fenomena 'Gengsi Ruang Tamu' di mana keluarga Indonesia memprioritaskan kemewahan area publik rumah demi status sosial, meski mengorbankan kenyamanan privat dan kesehatan finansial.",
     "Fenomena 'Transisi Ambang Pintu', yaitu ruang jeda psikologis di mana seseorang sengaja menunda masuk ke rumah demi melepas beban sebelum menghadapi keluarga.",
-    "Fenomena 'Kamuflase Meja Makan' di mana pasangan suami istri sengaja memajang buah-buahan mahal sebagai benteng psikologis untuk menjaga martabat keluarga di depan anak, meski kondisi finansial sedang di ambang krisis."
+    "Fenomena 'Kamuflase Meja Makan' di mana pasangan suami istri sengaja memajang buah-buahan mahal sebagai benteng psikologis untuk menjaga martabat keluarga di depan anak, meski kondisi finansial sedang di ambang krisis.",
+    "Fenomena 'Katarsis Kaca Helm', di mana pengendara motor Indonesia menjadikan ruang sempit di dalam helm sebagai satu-satunya tempat untuk menangis atau berteriak tanpa penghakiman di tengah kebisingan jalanan."
   ]
 }
