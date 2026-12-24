@@ -1,0 +1,86 @@
+{
+  "episode_number": 38,
+  "topic": "Trik Akar Kuadrat Angka Berakhiran 25",
+  "challenge_question": "√3025 = ?",
+  "challenge_answer": "55",
+  "art_direction": "Emerald Smart-Board Studio",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau hitung akar kuadrat empat digit tanpa kalkulator cuma dalam 3 detik? Trik kilat khusus angka berakhiran 25 ini bakal bikin kamu auto paham!\n\nCoba buktikan pemahamanmu dengan menjawab soal tantangan ini: √3025 berapa ya? Tulis jawabanmu di kolom komentar! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #AkarKuadrat #MatematikaMudah #BelajarMatematika #EdukasiReels",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH TEBAK AKAR KUADRAT?!",
+      "visual_main": "√2025 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal akar kuadrat dari dua ribu dua puluh lima, masih sibuk ngitung tebak-tebakan? Duh, kelamaan banget!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK AKURAT ⚡",
+      "headline": "PERHATIKAN ANGKA DEPAN & BELAKANG",
+      "visual_main": "√ 20 | 25",
+      "visual_sub": "Pisahkan 2 Digit Depan & Belakang",
+      "voice_text": "Oke, perhatiin ya! Trik ini khusus buat akar kuadrat angka yang ujungnya dua puluh lima.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "HITUNG DIGIT BELAKANG",
+      "visual_main": "√25 = 5",
+      "visual_sub": "Digit Belakang Jawaban = 5",
+      "voice_text": "Langkah pertama, lihat dua angka paling belakang yaitu dua puluh lima. Akar dari dua puluh lima adalah lima, jadi angka belakang jawaban pasti lima.",
+      "rate": "+3%",
+      "pitch": "+1Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🎯",
+      "headline": "CARI PERKALIAN BERURUTAN",
+      "visual_main": "4 × 5 = 20 ➔ Ambil 4",
+      "visual_sub": "√2025 = 45",
+      "voice_text": "Langkah kedua, lihat dua angka depan yaitu dua puluh. Cari dua angka berurutan yang kalau dikalikan hasilnya dua puluh, yaitu empat dikali lima. Ambil angka terkecilnya yaitu empat. Gabungkan dengan lima, hasilnya empat puluh lima! Gampang banget, kan?",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🧠",
+      "headline": "TES KEMAMPUANMU!",
+      "visual_main": "√3025 = ?",
+      "visual_sub": "Tulis Jawabanmu di Komentar!",
+      "voice_text": "Coba tes sendiri deh! Berapa akar kuadrat dari tiga ribu dua puluh lima? Tulis jawaban kamu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO 🚀",
+      "headline": "LIKE & SHARE REELS INI!",
+      "visual_main": "√3025 = 55",
+      "visual_sub": "Simpan & Bagikan Trik Ini!",
+      "voice_text": "Gampang dan super cepat, kan? Kalau kamu mau makin jago matematika, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Emerald Smart-Board Studio",
+    "bg_mode": "diagonal_rulers",
+    "bg_dark": "#071A17",
+    "bg_card": "#0E2924",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#38BDF8"
+  }
+}
