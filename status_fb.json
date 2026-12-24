@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Acoustic Impedan...' siap!"
+      "bubble": "Konsep unik 'The Hyperbolic Atten...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Acoustic Impedance Matching Protocol",
+      "title": "The Hyperbolic Attenuation Trap",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 296938,
-      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
+      "engagement_score": 406386,
+      "dub_type": "FULL_BLEED_MINIMAL • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Acoustic Impedance Matching Protocol",
-    "fb_url": "https://www.facebook.com/reel/1746363213492587"
+    "fb_title": "The Hyperbolic Attenuation Trap",
+    "fb_url": "https://www.facebook.com/reel/1063427433458021"
   },
   "logs": [
+    "[04:29:00 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Hyperbolic Attenuation Trap (https://www.facebook.com/reel/1063427433458021)",
+    "[04:28:58 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[04:28:55 WIB] Maya membuka sesi unggah Graph API (Video ID: 1063427433458021)...",
+    "[04:28:54 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 53.1s (9 scene).",
+    "[04:26:46 WIB] Tari merender 'The Hyperbolic Attenuation Trap' (53.1s @ 30fps, mode=custom)...",
+    "[04:26:46 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[04:25:09 WIB] Raka menyerahkan storyboard 'The Hyperbolic Attenuation Trap' (Minimalist Monochrome Pop, 9 scene) ke Tari.",
+    "[04:23:29 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[02:54:54 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Acoustic Impedance Matching Protocol (https://www.facebook.com/reel/1746363213492587)",
     "[02:54:52 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[02:54:49 WIB] Maya membuka sesi unggah Graph API (Video ID: 1746363213492587)...",
@@ -76,22 +84,14 @@
     "[16:38:09 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[11:44:42 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Pelton Deflector Protocol (https://www.facebook.com/reel/1443443627870334)",
     "[11:44:39 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[11:44:36 WIB] Maya membuka sesi unggah Graph API (Video ID: 1443443627870334)...",
-    "[11:44:34 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 52.8s (9 scene).",
-    "[11:42:45 WIB] Tari merender 'The Pelton Deflector Protocol' (52.8s @ 30fps, mode=custom)...",
-    "[11:42:45 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[11:41:30 WIB] Raka menyerahkan storyboard 'The Pelton Deflector Protocol' (Swiss Editorial Split, 9 scene) ke Tari.",
-    "[11:40:40 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[04:34:09 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Variable Fulcrum Strategy (https://www.facebook.com/reel/2734904330348725)",
-    "[04:34:06 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[04:34:03 WIB] Maya membuka sesi unggah Graph API (Video ID: 2734904330348725)..."
+    "[11:44:36 WIB] Maya membuka sesi unggah Graph API (Video ID: 1443443627870334)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-25",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-25 02:54:55 WIB"
+  "last_updated": "2026-12-25 04:29:01 WIB"
 }
