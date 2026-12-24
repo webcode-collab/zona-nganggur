@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Labyrinth Pressu...' siap!"
+      "bubble": "Konsep unik 'The Induction Drag P...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Labyrinth Pressure Attenuator",
+      "title": "The Induction Drag Paradox",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 443049,
-      "dub_type": "FULL_BLEED_MINIMAL • 7 Custom Scenes"
+      "engagement_score": 426167,
+      "dub_type": "HUD_FRAME • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Labyrinth Pressure Attenuator",
-    "fb_url": "https://www.facebook.com/reel/1188003257324844"
+    "fb_title": "The Induction Drag Paradox",
+    "fb_url": "https://www.facebook.com/reel/1712146793976640"
   },
   "logs": [
+    "[00:48:06 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Induction Drag Paradox (https://www.facebook.com/reel/1712146793976640)",
+    "[00:48:04 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[00:48:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1712146793976640)...",
+    "[00:47:59 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 54.0s (9 scene).",
+    "[00:45:34 WIB] Tari merender 'The Induction Drag Paradox' (54.0s @ 30fps, mode=custom)...",
+    "[00:45:34 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[00:39:08 WIB] Raka menyerahkan storyboard 'The Induction Drag Paradox' (Cyber Telemetry Blueprint, 9 scene) ke Tari.",
+    "[00:38:31 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[16:48:40 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Labyrinth Pressure Attenuator (https://www.facebook.com/reel/1188003257324844)",
     "[16:48:38 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[16:48:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1188003257324844)...",
@@ -76,22 +84,14 @@
     "[04:26:49 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[02:56:45 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Sintered Lattice Blueprint (https://www.facebook.com/reel/1199409445920262)",
     "[02:56:42 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[02:56:40 WIB] Maya membuka sesi unggah Graph API (Video ID: 1199409445920262)...",
-    "[02:56:39 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 53.4s (8 scene).",
-    "[02:54:35 WIB] Tari merender 'The Sintered Lattice Blueprint' (53.4s @ 30fps, mode=custom)...",
-    "[02:54:35 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[02:49:31 WIB] Raka menyerahkan storyboard 'The Sintered Lattice Blueprint' (Cyber Telemetry Blueprint, 8 scene) ke Tari.",
-    "[02:48:07 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[00:58:13 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Phase-Locked Loop Capture (https://www.facebook.com/reel/4740630062881946)",
-    "[00:58:10 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[00:58:07 WIB] Maya membuka sesi unggah Graph API (Video ID: 4740630062881946)..."
+    "[02:56:40 WIB] Maya membuka sesi unggah Graph API (Video ID: 1199409445920262)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-24",
-    "reels_count": 5
+    "date": "2026-12-25",
+    "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-24 16:48:41 WIB"
+  "last_updated": "2026-12-25 00:48:07 WIB"
 }
