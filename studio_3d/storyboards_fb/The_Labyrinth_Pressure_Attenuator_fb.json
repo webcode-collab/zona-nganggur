@@ -1,0 +1,74 @@
+{
+  "topic": "The Labyrinth Pressure Attenuator",
+  "angle": "Stoic & Tactical Emotional Control Under Pressure",
+  "art_direction": "Minimalist Monochrome Pop",
+  "fb_caption": "High-stress environments demand more than mere endurance; they require tactical psychological routing. Absorbing emotional shocks head-on leads to inevitable burnout and compromised decision-making under high stakes.\n\nBy constructing a mental labyrinth attenuator, you divert chaotic external inputs through controlled internal channels, draining their disruptive energy before they ever touch your core clarity. How do you protect your operational core during high-pressure situations?\n\n#MotionPulse #MentalModels #Psychology #Stoicism #EmotionalControl #TacticalMindset",
+  "segments": [
+    {
+      "text": "Rigid walls shatter when external panic strikes with sudden uncontrolled velocity.",
+      "headline": "REACTION CREATES IMMEDIATE STRUCTURAL FAILURE",
+      "highlight_word": "FAILURE",
+      "tag": "01 // OVERLOAD",
+      "metric_label": "IMPULSE: 950 PSI",
+      "custom_visual_brief": "A single thick white vertical bar centered on a black screen. A high-speed white vector triangle impacts the bar center; the bar instantly fractures into sharp geometric shards, collapsing downward under gravity physics."
+    },
+    {
+      "text": "Tactical minds do not absorb shock directly; they reroute aggressive energy.",
+      "headline": "CONSTRUCT A CALIBRATED LABYRINTH PATHWAY",
+      "highlight_word": "LABYRINTH",
+      "tag": "02 // ARCHITECTURE",
+      "metric_label": "PATHWAY: ACTIVE",
+      "custom_visual_brief": "Concentric square maze channels render rapidly outward from the screen center using crisp 2px white lines on pure black canvas. A pulsing white particle enters the top outer corner."
+    },
+    {
+      "text": "Each right-angle bend absorbs emotional momentum before reaching your internal core.",
+      "headline": "FORCE LOSES MOMENTUM THROUGH TURBULENCE",
+      "highlight_word": "MOMENTUM",
+      "tag": "03 // DISSIPATION",
+      "metric_label": "VELOCITY: -65%",
+      "custom_visual_brief": "Camera zooms 200% into a serpentine turn of the geometric maze. As the fast vector particle collides with a 90-degree corner, expanding circular shockwaves emanate, shrinking the particle size and speed."
+    },
+    {
+      "text": "Your central calm remains untouched while chaos exhausts itself in outer channels.",
+      "headline": "PROTECT THE INNER SANCTUM CORE",
+      "highlight_word": "SANCTUM",
+      "tag": "04 // ISOLATION",
+      "metric_label": "CORE: SECURE",
+      "custom_visual_brief": "Full view of the labyrinth. The outer square perimeters flicker with high-frequency white noise, but the central circular target remains perfectly still and solid white."
+    },
+    {
+      "text": "Observe incoming hostility as neutral data points rather than personal emergency signals.",
+      "headline": "CONVERT DESTRUCTIVE ENERGY TO TELEMETRY",
+      "highlight_word": "TELEMETRY",
+      "tag": "05 // CONTROL",
+      "metric_label": "DATA: CONVERTED",
+      "custom_visual_brief": "Turbulent motion within maze channels transforms into clean vertical equalizer bar graphs on the left and right sides, displaying precise decimal telemetry readouts in white monospace font."
+    },
+    {
+      "text": "Draining kinetic emotional force lets clear logic dictate your calculated next response.",
+      "headline": "MAINTAIN UNWAVERING DECISION CLARITY ALWAYS",
+      "highlight_word": "CLARITY",
+      "tag": "06 // STABILIZATION",
+      "metric_label": "EQUILIBRIUM: 100%",
+      "custom_visual_brief": "Outer maze lines fade to subtle 10% opacity grid dots. The steady center circle transforms into a crisp crosshair reticle that locks into perfect mathematical alignment."
+    },
+    {
+      "text": "Mastering emotional attenuation turns overwhelming external chaos into pure strategic advantage.",
+      "headline": "RESPOND ONLY WHEN FULLY PREPARED",
+      "highlight_word": "PREPARED",
+      "tag": "07 // EXECUTION",
+      "metric_label": "SYSTEM: READY",
+      "custom_visual_brief": "The aligned crosshair emits a single, high-velocity vertical white ray straight through the top of the frame, wiping all remaining background elements into pristine minimal balance."
+    }
+  ],
+  "visual_system": {
+    "name": "Minimalist Monochrome Pop",
+    "layout_mode": "full_bleed_minimal",
+    "bg_mode": "clean_void",
+    "font_heading": "Inter, Helvetica, Arial, sans-serif",
+    "bg_dark": "#050505",
+    "bg_mid": "#141414",
+    "accent": "#E2E8F0",
+    "highlight": "#38BDF8"
+  }
+}

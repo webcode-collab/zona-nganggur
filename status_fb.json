@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Pelton Deflector...' siap!"
+      "bubble": "Konsep unik 'The Labyrinth Pressu...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Pelton Deflector Protocol",
+      "title": "The Labyrinth Pressure Attenuator",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 512905,
-      "dub_type": "EDITORIAL_SPLIT • 9 Custom Scenes"
+      "engagement_score": 443049,
+      "dub_type": "FULL_BLEED_MINIMAL • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Pelton Deflector Protocol",
-    "fb_url": "https://www.facebook.com/reel/1443443627870334"
+    "fb_title": "The Labyrinth Pressure Attenuator",
+    "fb_url": "https://www.facebook.com/reel/1188003257324844"
   },
   "logs": [
+    "[16:48:40 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Labyrinth Pressure Attenuator (https://www.facebook.com/reel/1188003257324844)",
+    "[16:48:38 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[16:48:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1188003257324844)...",
+    "[16:48:33 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 38.9s (7 scene).",
+    "[16:46:59 WIB] Tari merender 'The Labyrinth Pressure Attenuator' (38.9s @ 30fps, mode=custom)...",
+    "[16:46:59 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[16:43:57 WIB] Raka menyerahkan storyboard 'The Labyrinth Pressure Attenuator' (Minimalist Monochrome Pop, 7 scene) ke Tari.",
+    "[16:38:09 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[11:44:42 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Pelton Deflector Protocol (https://www.facebook.com/reel/1443443627870334)",
     "[11:44:39 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[11:44:36 WIB] Maya membuka sesi unggah Graph API (Video ID: 1443443627870334)...",
@@ -76,22 +84,14 @@
     "[02:48:07 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[00:58:13 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Phase-Locked Loop Capture (https://www.facebook.com/reel/4740630062881946)",
     "[00:58:10 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[00:58:07 WIB] Maya membuka sesi unggah Graph API (Video ID: 4740630062881946)...",
-    "[00:58:05 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 43.1s (7 scene).",
-    "[00:56:13 WIB] Tari merender 'The Phase-Locked Loop Capture' (43.1s @ 30fps, mode=custom)...",
-    "[00:56:13 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[00:52:09 WIB] Raka menyerahkan storyboard 'The Phase-Locked Loop Capture' (Minimalist Monochrome Pop, 7 scene) ke Tari.",
-    "[00:49:42 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[16:32:40 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Magnetic Phase Modulator (https://www.facebook.com/reel/1538281294881987)",
-    "[16:32:36 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:32:34 WIB] Maya membuka sesi unggah Graph API (Video ID: 1538281294881987)..."
+    "[00:58:07 WIB] Maya membuka sesi unggah Graph API (Video ID: 4740630062881946)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-24",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-24 11:44:43 WIB"
+  "last_updated": "2026-12-24 16:48:41 WIB"
 }
