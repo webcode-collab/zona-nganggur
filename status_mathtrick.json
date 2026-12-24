@@ -5,14 +5,14 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Ep 38: 'Trik Akar Kuadrat Angk...' siap!"
+      "bubble": "Ep 39: 'Trik Perkalian Puluhan...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Motion Graphic & Voice Coder",
       "division": "Animasi 9:16 & Suara Natural Wanita",
       "status": "Standby",
-      "bubble": "Video Ep 38 siap tayang!"
+      "bubble": "Video Ep 39 siap tayang!"
     },
     "maya": {
       "name": "Maya",
@@ -38,6 +38,12 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[23:41:32 WIB] SUKSES TAYANG [Math Trick Ep 39 | #3/5]: Trik Perkalian Puluhan Berjumlah 10 Satuan Sama (https://www.facebook.com/reel/1529853639357792)",
+    "[23:41:26 WIB] Maya membuka sesi unggah Graph API (Video ID: 1529853639357792)...",
+    "[23:41:25 WIB] BERHASIL! Video Episode 39 selesai dirender (86.7 detik).",
+    "[23:38:26 WIB] Tari merender Episode 39 ('Trik Perkalian Puluhan Berjumlah 10 Satuan Sama', 86.7s @ 30fps)...",
+    "[23:37:37 WIB] Raka menyerahkan naskah Episode 39 ('Trik Perkalian Puluhan Berjumlah 10 Satuan Sama') ke Tari.",
+    "[23:33:27 WIB] Bos Jem memulai produksi terjadwal Reel #3/5 (Episode 39)...",
     "[19:41:28 WIB] SUKSES TAYANG [Math Trick Ep 38 | #2/5]: Trik Akar Kuadrat Angka Berakhiran 25 (https://www.facebook.com/reel/1197492626418090)",
     "[19:41:21 WIB] Maya membuka sesi unggah Graph API (Video ID: 1197492626418090)...",
     "[19:41:20 WIB] BERHASIL! Video Episode 38 selesai dirender (73.5 detik).",
@@ -71,26 +77,20 @@
     "[00:04:55 WIB] SUKSES TAYANG [Math Trick Ep 33 | #3/5]: Trik Perkalian 11 Angka 3 Digit (https://www.facebook.com/reel/2421606008577185)",
     "[00:04:49 WIB] Maya membuka sesi unggah Graph API (Video ID: 2421606008577185)...",
     "[00:04:47 WIB] BERHASIL! Video Episode 33 selesai dirender (76.4 detik).",
-    "[00:01:31 WIB] Tari merender Episode 33 ('Trik Perkalian 11 Angka 3 Digit', 76.4s @ 30fps)...",
-    "[00:00:59 WIB] Raka menyerahkan naskah Episode 33 ('Trik Perkalian 11 Angka 3 Digit') ke Tari.",
-    "[23:54:18 WIB] Bos Jem memulai produksi terjadwal Reel #3/5 (Episode 33)...",
-    "[19:55:55 WIB] SUKSES TAYANG [Math Trick Ep 32 | #2/5]: Trik Pembagian 4 Cepat (https://www.facebook.com/reel/1713806023807810)",
-    "[19:55:47 WIB] Maya membuka sesi unggah Graph API (Video ID: 1713806023807810)...",
-    "[19:55:45 WIB] BERHASIL! Video Episode 32 selesai dirender (64.8 detik).",
-    "[19:52:57 WIB] Tari merender Episode 32 ('Trik Pembagian 4 Cepat', 64.8s @ 30fps)..."
+    "[00:01:31 WIB] Tari merender Episode 33 ('Trik Perkalian 11 Angka 3 Digit', 76.4s @ 30fps)..."
   ],
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-24",
-    "reels_count": 2,
-    "last_post_epoch": 1798116088
+    "reels_count": 3,
+    "last_post_epoch": 1798130492
   },
   "active_work": 0,
   "latest_post": {
-    "episode": 38,
-    "title": "Trik Akar Kuadrat Angka Berakhiran 25",
-    "fb_url": "https://www.facebook.com/reel/1197492626418090"
+    "episode": 39,
+    "title": "Trik Perkalian Puluhan Berjumlah 10 Satuan Sama",
+    "fb_url": "https://www.facebook.com/reel/1529853639357792"
   },
-  "last_updated": "2026-12-24 19:41:29 WIB"
+  "last_updated": "2026-12-24 23:41:32 WIB"
 }

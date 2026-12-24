@@ -1,0 +1,86 @@
+{
+  "episode_number": 39,
+  "topic": "Trik Perkalian Puluhan Berjumlah 10 Satuan Sama",
+  "challenge_question": "37 × 77 = ?",
+  "challenge_answer": "2849",
+  "art_direction": "Obsidian Geometric Lab",
+  "diagram_type": "digit_split",
+  "fb_caption": "Ketemu perkalian dua digit angka besar kayak 46 × 66 suka bikin malas menghitung cara susun? Tenang, kalau jumlah puluhannya 10 dan satuannya sama, ada trik kilat 3 detik yang bikin kamu langsung tahu jawabannya di luar kepala!\n\nCukup kalikan puluhan lalu tambah satuan untuk bagian depan, dan kalikan satuan untuk bagian belakang. Simpel dan super akurat!\n\nCoba buktikan sendiri dengan soal ini:\n37 × 77 = ?\nTulis tebakanmu di kolom komentar dan jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #TrikHitungCepat #TipsMatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH HITUNG SUSUN KE BAWAH?!",
+      "visual_main": "46 × 66 = ?",
+      "visual_sub": "Trik Cepat 3 Detik Tanpa Cakar-Cakaran!",
+      "voice_text": "Eh, kalau ketemu perkalian empat puluh enam dikali enam puluh enam, masih ngitung pakai cara susun ke bawah yang bikin pusing? Kelamaan! Pakai trik tiga detik ini, langsung ketemu jawabannya tanpa kalkulator!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "SYARAT TRIK 💡",
+      "headline": "CEK POLA ANGKA!",
+      "visual_main": "(4 + 6 = 10) & (6 = 6)",
+      "visual_sub": "Puluhan Jumlah 10 & Satuan Kembar",
+      "voice_text": "Oke, perhatiin ya! Syarat trik ini gampang banget: angka puluhannya kalau dijumlahin hasilnya sepuluh, yaitu empat ditambah enam, dan angka satuannya sama-sama enam!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ⚡",
+      "headline": "CARI BAGIAN DEPAN",
+      "visual_main": "(4 × 6) + 6 = 30",
+      "visual_sub": "(Puluhan × Puluhan) + Satuan",
+      "voice_text": "Langkah pertama, kalikan kedua angka puluhannya, lalu tambahkan dengan angka satuan. Empat dikali enam hasilnya dua puluh empat, ditambah enam jadi tiga puluh. Simpan tiga puluh di bagian depan!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL ✨",
+      "headline": "GABUNGKAN JAWABAN",
+      "visual_main": "6 × 6 = 36 ➔ 3036",
+      "visual_sub": "Hasil Akhir: 46 × 66 = 3036",
+      "voice_text": "Langkah kedua, tinggal kalikan angka satuannya! Enam dikali enam hasilnya tiga puluh enam. Gabungin tiga puluh dan tiga puluh enam, hasilnya tiga ribu tiga puluh enam! Cepat banget, kan?",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🎯",
+      "headline": "COBA TEBAK DALAM 3 DETIK!",
+      "visual_main": "37 × 77 = ?",
+      "visual_sub": "(3 × 7) + 7 = ? | 7 × 7 = ?",
+      "voice_text": "Nah, sekarang giliran kamu yang tes trik sakti ini! Berapa hasil dari tiga puluh tujuh dikali tujuh puluh tujuh? Coba hitung di kepala dan tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW US 🔥",
+      "headline": "MAKIN PINTAR TIAP HARI!",
+      "visual_main": "Like & Bagikan!",
+      "visual_sub": "Trik Hitung Cepat Setiap Hari",
+      "voice_text": "Biar makin jago matematika dan tahu trik hitung cepat lainnya setiap hari, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.25
+    }
+  ],
+  "visual_system": {
+    "name": "Obsidian Geometric Lab",
+    "bg_mode": "dot_matrix",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#60A5FA",
+    "highlight": "#F97316",
+    "success": "#22C55E"
+  }
+}
