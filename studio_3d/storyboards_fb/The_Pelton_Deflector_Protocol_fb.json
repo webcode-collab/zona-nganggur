@@ -1,82 +1,90 @@
 {
   "topic": "The Pelton Deflector Protocol",
   "angle": "Stoic & Tactical Emotional Control Under Pressure",
-  "art_direction": "Neon Kinetic Stage",
-  "fb_caption": "When a high-pressure crisis strikes, instinct screams at you to push back with equal force. But fighting incoming turbulence head-on produces friction that burns out your own circuitry. In industrial hydropower, engineers never slam closed against a hyper-pressurized jet; they slide a hardened deflector into the stream, channeling destructive kinetic velocity safely into the void.\n\nTactical stoicism is not cold numbness or stubborn resistance—it is kinetic deflection. By redirecting hostility and adrenaline around your internal machinery, your operational cadence remains utterly unshaken.\n\nWhen chaos attacks, do you try to block the blast, or do you let it pass harmlessly around you?\n\n#MotionPulse #MentalModels #Psychology #Stoicism #EmotionalIntelligence #TacticalMindset",
+  "art_direction": "Swiss Editorial Split",
+  "fb_caption": "When hostile pressure hits, resisting head-on will shatter your focus. High-pressure hydro turbines never fight the raw torrent—they slide a precision deflector blade into the stream, redirecting violent energy away while keeping the core rotor spinning at peak velocity.\n\nTactical emotional control is not about stone-faced resistance; it is about fluid mechanics. How do you redirect toxic verbal spikes in high-stakes negotiations?\n\n#MotionPulse #MentalModels #Psychology #Stoicism #EmotionalControl #HighPerformance",
   "segments": [
     {
-      "text": "Sudden pressure spikes shatter reactive minds before logical reasoning can even engage.",
-      "headline": "SUDDEN IMPACT VULNERABILITY",
-      "highlight_word": "VULNERABILITY",
+      "text": "Sudden panic strikes your nervous system like a hyper-pressurized hydraulic jet stream.",
+      "headline": "RAW PRESSURE STRIKES FAST",
+      "highlight_word": "PRESSURE",
       "tag": "01 // IMPACT",
-      "metric_label": "LINE PRESSURE: 940 PSI",
-      "custom_visual_brief": "Isometric floating neon platform in deep navy void. A high-velocity crimson beam blasts from the top-left corner directly toward a pulsing cyan polygonal core mounted on the central stage. Grid lines ripple violently as crimson impact sparks shower downward."
+      "metric_label": "SURGE: 840 PSI",
+      "custom_visual_brief": "Vertical 9:16 layout split horizontally at 45% with a razor-thin grid line. Top pane shows Swiss modernist typography with HUD telemetry ticking upward. Bottom pane renders a high-velocity crimson particle beam firing horizontally from x: -20 to x: 500 at 60fps, generating shockwave concentric arcs upon an immovable barrier."
     },
     {
-      "text": "Directly blocking an incoming surge generates destructive thermal friction across your circuitry.",
-      "headline": "FRICTION DESTROYS STABILITY",
-      "highlight_word": "FRICTION",
-      "tag": "02 // OVERHEAT",
-      "metric_label": "THERMAL CORE: 820K",
-      "custom_visual_brief": "The central cyan core expands a rigid neon planar shield directly opposing the red jet. Intense amber thermal heat-glow blooms at the collision boundary; stress fracture lines branch across the shield face while digital telemetry displays thermal overload warnings."
+      "text": "Bracing your mind directly against incoming chaos fractures your executive emotional control.",
+      "headline": "RIGID WALLS ALWAYS SHATTER",
+      "highlight_word": "SHATTER",
+      "tag": "02 // ERROR",
+      "metric_label": "STRAIN: CRITICAL",
+      "custom_visual_brief": "Split view shifts to a 60/40 vertical split. On the right, a solid black rectangular block attempts to absorb the incoming crimson beam. Red stress fracture vectors spiderweb outward across the block's surface, triggering visual glitch displacement and flashing warning coordinate crosshairs in International Red."
     },
     {
-      "text": "High-pressure Pelton systems never stop a raging kinetic jet with blunt force.",
-      "headline": "BYPASS THE FORCE",
-      "highlight_word": "BYPASS",
-      "tag": "03 // PRINCIPLE",
-      "metric_label": "VELOCITY: 180 M/S",
-      "custom_visual_brief": "Camera rotates 45 degrees around the floating stage. The colliding shield dissolves. A sleek vector blueprint overlay illuminates a precision curved hydrodynamic bucket turbine rotating smoothly on frictionless bearings under soft ambient cyan illumination."
+      "text": "Industrial Pelton turbines never halt roaring torrents; they deploy an angled deflector.",
+      "headline": "INTRODUCING THE DEFLECTOR BLADE",
+      "highlight_word": "DEFLECTOR",
+      "tag": "03 // CONCEPT",
+      "metric_label": "SYSTEM: ARMED",
+      "custom_visual_brief": "Top half displays stark tabular telemetry in monospaced typography. Bottom half renders a technical CAD blueprint of a Pelton curved turbine bucket wheel, with a sharp, matte-white hydrodynamic knife-edge blade pivoting down toward the trajectory line on a circular dashed track."
     },
     {
-      "text": "Engineers deploy a hardened deflector wedge directly between the stream and turbine.",
-      "headline": "DEPLOY THE WEDGE",
-      "highlight_word": "WEDGE",
-      "tag": "04 // MECHANISM",
-      "metric_label": "DEFLECTOR: ENGAGED",
-      "custom_visual_brief": "A sharp, angled chrome-and-neon-teal deflector blade slides smoothly along an illuminated horizontal rail, cutting precisely into the trajectory path directly in front of the turbine buckets with micro-millimeter alignment markers."
+      "text": "When disrespect or crisis attacks, slip a cognitive wedge across the vector.",
+      "headline": "SLIDE BETWEEN THE FORCES",
+      "highlight_word": "FORCES",
+      "tag": "04 // ENGAGE",
+      "metric_label": "ANGLE: 42 DEG",
+      "custom_visual_brief": "The deflector wedge translates smoothly downward along the vertical split boundary, intersecting the crimson particle stream at an exact 42-degree incident angle. Telemetry in the top quadrant plots real-time vector angles, angular velocity, and shear stress equations in crisp Swiss gray."
     },
     {
-      "text": "Hostile provocations and chaotic emergencies carry massive kinetic energy seeking target resistance.",
-      "headline": "CHAOS SEEKS CONFLICT",
-      "highlight_word": "CHAOS",
-      "tag": "05 // DYNAMICS",
-      "metric_label": "INERTIA: 4200 NM",
-      "custom_visual_brief": "Macro camera zoom focusing on the incoming stream. Fast-moving luminous particles cluster tightly into a dense, turbulent kinetic vector array striking forward, radiating pulsing magenta rings of sheer directional force."
+      "text": "The blade cleaves the turbulent surge, routing aggressive energy harmlessly around you.",
+      "headline": "SPLIT THE TOXIC MOMENTUM",
+      "highlight_word": "MOMENTUM",
+      "tag": "05 // DIVERSION",
+      "metric_label": "BYPASS: 78%",
+      "custom_visual_brief": "Fluid dynamics visualization: the single violent crimson jet bifurcates along the curved parabolic contours of the wedge into two laminar curved arcs that sweep cleanly out of frame, leaving the central vertical core zone completely empty and dark."
     },
     {
-      "text": "Instead of absorbing insults, tactical stoicism silently guides the fury safely past.",
-      "headline": "REDIRECT THE BLAST",
-      "highlight_word": "REDIRECT",
-      "tag": "06 // CONTROL",
-      "metric_label": "CORE SHIELD: 100%",
-      "custom_visual_brief": "The angled wedge meets the hyper-pressurized beam without budging. The raging stream splits into two parabolic glowing arcs that curve gracefully off the edges of the floating stage into the void below, zero energy penetrating the core."
+      "text": "Your interior decision wheel sustains smooth momentum without absorbing the toxic impact.",
+      "headline": "KEEP THE CORE ROTATING",
+      "highlight_word": "ROTATING",
+      "tag": "06 // ISOLATION",
+      "metric_label": "CORE: 3000 RPM",
+      "custom_visual_brief": "Directly behind the deflector wedge, a precision circular rotor with eight bucket teeth spins at a flawless, constant 3000 RPM rhythm. A circular HUD dial with concentric tick marks and an offset neon white speed indicator confirms zero deceleration despite the violent external spray."
     },
     {
-      "text": "Your internal turbine maintains steady rotational rhythm while ambient chaos vents harmlessly.",
-      "headline": "MAINTAIN INTERNAL CADENCE",
-      "highlight_word": "CADENCE",
-      "tag": "07 // BALANCE",
-      "metric_label": "STABILITY: 99.4%",
-      "custom_visual_brief": "Behind the deflector, the central circular turbine wheel spins with pristine mathematical perfection at constant RPM. Smooth cyan concentric rings pulse outward, isolated completely from the expelled energetic wash cascading beneath the stage."
+      "text": "Tactical stoics never personalize friction; they treat hostile outbursts as diverted kinetic flow.",
+      "headline": "DETACH EGO FROM OUTCOMES",
+      "highlight_word": "DETACH",
+      "tag": "07 // DECOUPLING",
+      "metric_label": "STRESS: 0.02 G",
+      "custom_visual_brief": "The layout switches to an asymmetrical editorial multi-grid. Upper coordinates show decoupled input versus core output waveforms. The incoming line oscillates wildly with spikes and noise, while the core rotor line displays a flat, harmonic sine wave in stark white."
     },
     {
-      "text": "True emotional control never fights the storm; it simply deflects the current.",
-      "headline": "MASTER THE DEFLECTION",
-      "highlight_word": "MASTER",
-      "tag": "08 // MASTERY",
-      "metric_label": "OUTPUT: OPTIMAL",
-      "custom_visual_brief": "Full wide shot of the floating kinetic stage. The crimson stream exhausts into empty space while the central cyan architecture locks into an ultra-stable diamond lattice, glowing with steady, authoritative neon light."
+      "text": "As the outside tempest discharges harmlessly, your mental clarity operates completely undisturbed.",
+      "headline": "CALM COMMAND REMAINS UNBROKEN",
+      "highlight_word": "COMMAND",
+      "tag": "08 // EXECUTION",
+      "metric_label": "FLOW: LAMINAR",
+      "custom_visual_brief": "Particles transitioning from chaotic crimson to smooth, transparent ghost trails as they exit screen boundaries. The central axis glows with a steady, clinical white circle and minimalist reticle crosshair, completely immune to the surrounding kinetic displacement."
+    },
+    {
+      "text": "True composure does not fight the blast; it simply steps aside gracefully.",
+      "headline": "MASTER THE TACTICAL DEFLECTION",
+      "highlight_word": "DEFLECTION",
+      "tag": "09 // MASTERY",
+      "metric_label": "STATUS: OPTIMAL",
+      "custom_visual_brief": "Cinematic wide overview of the Swiss editorial canvas. The deflector blade stands centered with absolute architectural precision, smoothly slicing all inbound vectors into harmless ambient lines. The central rotor pulses once with a pure white circular shockwave that locks the HUD telemetry into a stable state."
     }
   ],
   "visual_system": {
-    "name": "Neon Kinetic Stage",
-    "layout_mode": "floating_stage",
-    "bg_mode": "starfield_drift",
-    "font_heading": "Inter, Arial, sans-serif",
-    "bg_dark": "#080514",
-    "bg_mid": "#160D33",
-    "accent": "#C084FC",
-    "highlight": "#22D3EE"
+    "name": "Swiss Editorial Split",
+    "layout_mode": "editorial_split",
+    "bg_mode": "paper_grid",
+    "font_heading": "Impact, 'Arial Black', sans-serif",
+    "bg_dark": "#090A0F",
+    "bg_mid": "#141824",
+    "accent": "#F97316",
+    "highlight": "#FACC15"
   }
 }

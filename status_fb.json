@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Variable Fulcrum...' siap!"
+      "bubble": "Konsep unik 'The Pelton Deflector...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Variable Fulcrum Strategy",
+      "title": "The Pelton Deflector Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 424237,
-      "dub_type": "FLOATING_STAGE • 9 Custom Scenes"
+      "engagement_score": 512905,
+      "dub_type": "EDITORIAL_SPLIT • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Variable Fulcrum Strategy",
-    "fb_url": "https://www.facebook.com/reel/2734904330348725"
+    "fb_title": "The Pelton Deflector Protocol",
+    "fb_url": "https://www.facebook.com/reel/1443443627870334"
   },
   "logs": [
+    "[11:44:42 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Pelton Deflector Protocol (https://www.facebook.com/reel/1443443627870334)",
+    "[11:44:39 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[11:44:36 WIB] Maya membuka sesi unggah Graph API (Video ID: 1443443627870334)...",
+    "[11:44:34 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 52.8s (9 scene).",
+    "[11:42:45 WIB] Tari merender 'The Pelton Deflector Protocol' (52.8s @ 30fps, mode=custom)...",
+    "[11:42:45 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[11:41:30 WIB] Raka menyerahkan storyboard 'The Pelton Deflector Protocol' (Swiss Editorial Split, 9 scene) ke Tari.",
+    "[11:40:40 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[04:34:09 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Variable Fulcrum Strategy (https://www.facebook.com/reel/2734904330348725)",
     "[04:34:06 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[04:34:03 WIB] Maya membuka sesi unggah Graph API (Video ID: 2734904330348725)...",
@@ -76,22 +84,14 @@
     "[00:49:42 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
     "[16:32:40 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Magnetic Phase Modulator (https://www.facebook.com/reel/1538281294881987)",
     "[16:32:36 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:32:34 WIB] Maya membuka sesi unggah Graph API (Video ID: 1538281294881987)...",
-    "[16:32:32 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 55.0s (9 scene).",
-    "[16:30:07 WIB] Tari merender 'The Magnetic Phase Modulator' (55.0s @ 30fps, mode=custom)...",
-    "[16:30:07 WIB] Tari memakai mesin prosedural parametrik ([gemini-3.5-flash] HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n).",
-    "[16:27:57 WIB] Raka menyerahkan storyboard 'The Magnetic Phase Modulator' (Neon Kinetic Stage, 9 scene) ke Tari.",
-    "[16:21:38 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
-    "[11:47:06 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Dynamic Surge Chamber Protocol (https://www.facebook.com/reel/1827297718523717)",
-    "[11:47:03 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[11:47:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1827297718523717)..."
+    "[16:32:34 WIB] Maya membuka sesi unggah Graph API (Video ID: 1538281294881987)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-24",
-    "reels_count": 3
+    "reels_count": 4
   },
   "active_work": 0,
-  "last_updated": "2026-12-24 04:34:10 WIB"
+  "last_updated": "2026-12-24 11:44:43 WIB"
 }
