@@ -1,0 +1,86 @@
+{
+  "episode_number": 37,
+  "topic": "Trik Penjumlahan 5 Angka Berurutan",
+  "challenge_question": "24 + 25 + 26 + 27 + 28 = ?",
+  "challenge_answer": "130",
+  "art_direction": "Navy Blueprint Chalkboard",
+  "diagram_type": "number_line",
+  "fb_caption": "Mau hitung penjumlahan 5 angka berurutan tanpa kalkulator cuma dalam 3 detik? Rahasianya cukup ambil angka paling tengah lalu kalikan dengan 5! Simpel banget dan bikin hitung-hitungan jadi super cepat.\n\nCoba tes kemampuan kamu sekarang: Berapa hasil dari 24 + 25 + 26 + 27 + 28 = ? Tulis jawabanmu di kolom komentar! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #MatematikaMudah #EdukasiFacebook #TrikHitung",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "HITUNG PENJUMLAHAN PANJANG RIBET?",
+      "visual_main": "14 + 15 + 16 + 17 + 18 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal penjumlahan lima angka berurutan kayak gini, masih dihitung satu per satu? Lama banget! Pakai trik tiga detik ini aja!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK 3 DETIK ⚡",
+      "headline": "FOKUS KE ANGKA TENGAH!",
+      "visual_main": "14 + 15 + [16] + 17 + 18",
+      "visual_sub": "Oke, perhatiin ya...",
+      "voice_text": "Oke, perhatiin ya. Kalau ada lima angka berurutan, kamu cukup fokus sama angka yang ada di posisi paling tengah.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "AMBIL ANGKA TENGAH",
+      "visual_main": "Angka Tengah = 16",
+      "visual_sub": "Posisi ke-3 dari deret angka",
+      "voice_text": "Langkah pertama, ambil angka tengahnya. Dari deret empat belas sampai delapan belas, angka tengahnya adalah enam belas.",
+      "rate": "+3%",
+      "pitch": "+1Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL 🔥",
+      "headline": "KALIKAN DENGAN 5",
+      "visual_main": "16 × 5 = 80",
+      "visual_sub": "Hasil Akhir = 80",
+      "voice_text": "Langkah kedua, tinggal kalikan angka tengah itu dengan lima. Enam belas dikali lima hasilnya delapan puluh. Gampang banget, kan?",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN 🎯",
+      "headline": "GILIRAN KAMU COBA!",
+      "visual_main": "24 + 25 + 26 + 27 + 28 = ?",
+      "visual_sub": "Tulis jawabanmu di kolom komentar!",
+      "voice_text": "Sekarang giliran kamu! Coba hitung dua puluh empat ditambah dua puluh lima ditambah dua puluh enam ditambah dua puluh tujuh ditambah dua puluh delapan. Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW UNTUK TRIK LAIN 🚀",
+      "headline": "MAU TRIK MATEMATIKA LAINNYA?",
+      "visual_main": "Math Trick Episode 37",
+      "visual_sub": "Simpan & Bagikan Video Ini!",
+      "voice_text": "Kalau kamu suka trik matematika seru kayak gini, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    }
+  ],
+  "visual_system": {
+    "name": "Navy Blueprint Chalkboard",
+    "bg_mode": "math_grid",
+    "bg_dark": "#0D192B",
+    "bg_card": "#13233A",
+    "accent": "#38BDF8",
+    "highlight": "#FFB800",
+    "success": "#22C55E"
+  }
+}
