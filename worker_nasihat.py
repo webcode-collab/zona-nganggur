@@ -11,7 +11,7 @@ from datetime import datetime, timezone, timedelta
 from playwright.async_api import async_playwright
 
 # ==============================================================================
-# KONFIGURASI UTAMA (720x1280 @ 30fps - Pure Visual Minimalist Storytelling)
+# KONFIGURASI UTAMA (720x1280 @ 30fps - Continuous One-Stage Storytelling Engine)
 # ==============================================================================
 WIDTH = 720
 HEIGHT = 1280
@@ -114,7 +114,7 @@ def deteksi_model_terupdate():
     return ditemukan
 
 
-def call_gemini(prompt, temperature=0.98):
+def call_gemini(prompt, temperature=0.95):
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY belum diset di GitHub Secrets!")
 
@@ -142,7 +142,7 @@ def call_gemini(prompt, temperature=0.98):
         req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
 
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=90) as resp:
                 res = json.loads(resp.read().decode("utf-8"))
                 log(f"[Gemini Brain] Menggunakan model: {api_ver}/{model}")
                 return res["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -163,110 +163,95 @@ def call_gemini(prompt, temperature=0.98):
 
 
 # ==============================================================================
-# 2. SELF-RISET FYP (ZERO TEMPLATE) + FULL SELF-CODING ANIMASI SMOOTH
+# 2. SELF-RISET FYP + CONTINUOUS ONE-STAGE WORLD (5 TRIK REFERENSI)
 # ==============================================================================
-def riset_ide_dan_storyboard(slot_tema, history):
+def riset_dan_rancang_dunia(slot_tema, history):
     riwayat_judul = history.get("used_titles", [])[-60:]
     riwayat_topik = history.get("recent_topics", [])[-30:]
     riwayat_metafora = history.get("recent_metaphors", [])[-25:]
 
     konteks_waktu = {
-        "pagi_aktivitas": "audiens Indonesia yang baru bangun atau sedang bersiap berangkat kerja/kuliah di pagi hari",
-        "siang_istirahat": "audiens Indonesia yang sedang istirahat siang dan butuh jeda refleksi singkat",
-        "sore_pulang": "audiens Indonesia yang baru selesai bekerja/kuliah di sore hari dan sedang lelah atau merenung"
+        "pagi_aktivitas": "audiens Indonesia di pagi hari sebelum berangkat kerja/kuliah",
+        "siang_istirahat": "audiens Indonesia di jam istirahat siang yang butuh jeda refleksi",
+        "sore_pulang": "audiens Indonesia sepulang kerja/aktivitas sore yang sedang lelah dan merenung"
     }[slot_tema]
 
-    prompt = f"""Kamu adalah Penulis Storytelling Viral (FYP) sekaligus Senior Creative Coder HTML5 Canvas 2D Indonesia.
+    prompt = f"""Kamu adalah Sutradara Animasi Storytelling Viral (FYP) sekaligus Senior Creative Coder HTML5 Canvas 2D Indonesia.
 
-KONSEP VIDEO:
-- Video **TANPA SUARA MANUSIA** (hanya musik piano/ambient pelan). Visual, teks singkat di layar, dan gerakan animasi yang bercerita.
-- Durasi total ideal: **36 sampai 46 detik**, *slow-paced*, emosional, menenangkan, dan bikin orang berhenti scroll / merasa relate / ingin share.
-- Gaya visual: Minimalist 2D Storytelling di kanvas vertikal 720x1280. Karakter cukup **stick-figure putih/bersih** dengan gerakan smooth.
+MISI UTAMA:
+Buatkan 1 video **Continuous One-Stage Minimalist 2D Storytelling** berdurasi **40 sampai 44 detik** TANPA suara manusia (hanya musik ambient lembut).
+Kunci viralnya adalah **5 TRIK**:
+1. **SATU DUNIA KONTINU (NO CROSSFADE):** Semua terjadi di 1 panggung/dunia utuh dari detik 0 sampai akhir. Tidak ada pergantian layar putus-putus! Gunakan pergerakan **kamera (`camX`, `camY`, `camZoom`)** untuk memandu mata penonton.
+2. **4 BABAK ESKALASI:**
+   - **Babak 1 (`p = 0.00 - 0.24`):** *Misunderstanding Hook.* Mulai dari *wide shot* sebentar lalu *zoom in* ke satu sisi sehingga penonton mengira Karakter A berjuang sendirian. Tampilkan 1 balon dialog keluhan singkat dari Karakter A.
+   - **Babak 2 (`p = 0.24 - 0.58`):** *The Reveal & Escalation.* Kamera *pan / zoom out* membuka kebenaran di sisi lain (Karakter B ternyata diam-diam menahan beban besar!). **Label masalah (misal: TAGIHAN, LELAH, RAGU, EKSPEKTASI, dll.) muncul SATU PER SATU secara bertahap**, cuaca/suasana makin berat (misal hujan makin deras/awan gelap/benda makin miring). Tampilkan 1 balon dialog pertanyaan/salah paham lagi.
+   - **Babak 3 (`p = 0.58 - 0.82`):** *Turning Point & Teamwork.* Karakter A sadar, berhenti mengeluh, bergerak mendekat ke Karakter B + 1 balon dialog empati singkat. Mereka bekerja sama mengatasi masalah. **Label masalah satu per satu memudar/hilang**, hujan mulai reda!
+   - **Babak 4 (`p = 0.82 - 1.00`):** *Warm Resolution & Loop.* Cuaca kembali cerah/hangat, muncul efek hati/cahaya kecil beterbangan, kamera pelan-pelan *zoom out* ke *framing* hangat & tenang.
+3. **LABEL & BALON DIALOG:** Selalu beri label nama kecil di atas karakter & tujuan (sesuai cerita) agar penonton paham dalam 1 detik.
+4. **RISET BARU (ZERO TEMPLATE):**
+   - Target: {konteks_waktu}.
+   - Riset mandiri 1 dinamika kehidupan nyata (pasangan, orang tua & anak, kakak & adik, teman, pekerja & keluarga, dll.) yang sunyi dan sangat menampar hati.
+   - **DILARANG** memakai metafora perahu bocor kecuali benar-benar berbeda, dan **DILARANG** mengulang:
+     - Judul: {json.dumps(riwayat_judul, ensure_ascii=False)}
+     - Topik: {json.dumps(riwayat_topik, ensure_ascii=False)}
+     - Metafora: {json.dumps(riwayat_metafora, ensure_ascii=False)}
+5. **SMOOTH & HIDUP:** Wajib pakai `lerp`, `easeInOut`, `Math.sin(t * ...)` untuk setiap gerak, napas, miring/goyang, partikel, dan perubahan warna.
 
-TUGAS 1 — RISET MANDIRI (ZERO TEMPLATE, CARI YANG PALING FYP):
-Target penonton saat ini: {konteks_waktu}.
-Lakukan riset mandiri di dalam pikiranmu untuk menemukan **1 insight/fenomena kehidupan nyata yang sunyi, jarang dibahas, tapi sangat menampar hati dan berpotensi FYP**.
-Bebas pilih sudut pandang apa saja (hubungan, keluarga, orang tua, pertemanan, uang, lelah bekerja, ekspektasi diri, waktu, dll.).
-- DILARANG mengulang atau memparafrase judul ini: {json.dumps(riwayat_judul, ensure_ascii=False)}.
-- DILARANG mengulang topik ini: {json.dumps(riwayat_topik, ensure_ascii=False)}.
-- DILARANG mengulang metafora visual ini: {json.dumps(riwayat_metafora, ensure_ascii=False)}.
-
-TUGAS 2 — STRUKTUR ADEGAN (5 sampai 7 scene, durasi per scene 5.5 - 8.0 detik):
-- Tiap scene punya `teks_atas`: **1 kalimat pendek yang tajam & mudah dibaca** (maksimal 8-12 kata).
-- Gunakan `highlight_words` (1-2 kata kunci) untuk diwarnai aksen hangat.
-- Adegan terakhir harus meninggalkan kesan mendalam + ajakan halus di `cta_bawah` (misal: "Kirim ke orang yang sedang kamu ingat." atau kosongkan jika lebih cocok diam).
-
-TUGAS 3 — FULL SELF-CODING `scene_js` (WAJIB SMOOTH & BEDA SETIAP VIDEO):
-- Ukuran kanvas: `W = 720`, `H = 1280`.
-- Area aman teks atas: `y < 330` (biarkan relatif gelap/bersih).
-- Area utama animasi: `y = 350` sampai `y = 1120`.
-- Untuk SETIAP scene, tulis **18 - 40 baris JavaScript Canvas 2D murni** yang melukis seluruh latar, metafora visual, perubahan atmosfer, dan karakter stick-figure.
-- **WAJIB SMOOTH & TIDAK KAKU**:
-  - Gunakan `easeInOut(localP)` atau `lerp(a, b, easeInOut(localP))` untuk perpindahan posisi/skala.
-  - Gunakan `Math.sin(t * ...)` dan `Math.cos(t * ...)` untuk gerakan organik (mengambang, bernapas, angin, awan, ombak, cahaya berdenyut).
-- Variabel tersedia: `ctx`, `W`, `H`, `t` (detik global), `localP` (0.0 sampai 1.0), `ACCENT` (hex warna).
-- Helper bawaan yang siap kamu panggil di dalam `scene_js`:
-  - `lerp(a, b, p)`, `easeInOut(p)`
-  - `drawStickFigure(ctx, x, y, scale, pose, color, t, label)` -> pose: `'stand' | 'walk' | 'sit' | 'hold' | 'tired' | 'wave' | 'reach'` (gerakan tangan, kepala, dan langkah sudah otomatis smooth pakai `t`)
-  - `drawSpeechBubble(ctx, x, y, text, align, alpha)` -> align: `'left' | 'right' | 'center'`
-  - `drawLabelTag(ctx, x, y, text, bgColor, textColor, alpha)` -> tag beban/objek (contoh: `'TAGIHAN'`, `'LELAH'`, `'MIMPI'`)
-  - `drawRain(ctx, t, count, color)`
-  - `drawStars(ctx, t, count)`
+TUGAS CODING (`world_js`):
+Tulis **60 sampai 120 baris JavaScript Canvas 2D murni** untuk menggambar **SELURUH 4 BABAK** di kanvas vertikal `W = 720`, `H = 1280`.
+- Area aman teks atas: `y < 320` (biarkan langit/ruang atas relatif tenang).
+- Area aksi utama panggung: `x` sekitar `0` sampai `720` (boleh lebih lebar kalau kamera pan), `y` sekitar `420` sampai `1050`.
+- Variabel tersedia: `ctx`, `W`, `H`, `t` (detik global), `p` (0.0 sampai 1.0 progres total video), `DURATION`, `ACCENT`.
+- Helper siap pakai di dalam `world_js`:
+  - `lerp(a, b, k)` dan `easeInOut(k)` dan `clamp01(k)`
+  - `rangeP(p, start, end)` -> mengembalikan progres `0.0` sampai `1.0` di antara rentang babak tertentu (sangat berguna untuk mengontrol transisi halus!).
+  - `drawStickFigure(ctx, x, y, scale, pose, color, t, label)` -> pose: `'stand' | 'walk' | 'sit' | 'hold' | 'tired' | 'wave' | 'reach'`
+  - `drawPopBubble(ctx, x, y, text, align, showP)` -> balon dialog muncul memantul (*pop-in*) saat `showP` dari `0` ke `1`.
+  - `drawEscalatingTag(ctx, x, y, text, bgColor, textColor, showP)` -> tag label beban muncul halus.
+  - `drawRain(ctx, t, intensity, color)` -> `intensity` dari `0.0` (cerah) sampai `1.0` (deras).
+  - `drawStars(ctx, t, count, alpha)`
   - `drawSoftGlow(ctx, x, y, radius, rgbaColor)`
-- DILARANG menulis tag HTML, markdown, atau deklarasi `function`. Tulis perintah gambar langsung saja.
+  - `drawFloatingHearts(ctx, x, y, t, alpha)` -> partikel hati kecil hangat untuk resolusi.
+- DILARANG menulis tag HTML, markdown, atau deklarasi `function`. Tulis perintah gambar langsung saja (tapi boleh pakai `const`/`let`, `if`, `for`, `ctx.save()`, `ctx.translate()`, `ctx.scale()`, dll.).
 
 Balas HANYA JSON valid (tanpa ```json):
 {{
   "judul": "Judul puitis 3-5 kata",
-  "topik_riset": "Ringkasan 1 kalimat insight kehidupan nyata yang ditemukan",
+  "topik_riset": "1 kalimat insight kehidupan nyata yang ditemukan",
   "metafora_utama": "nama singkat metafora visual unik (2-4 kata)",
+  "durasi": 42,
   "accent_color": "#F4C95D",
-  "cta_bawah": "Ajakan share singkat di akhir atau string kosong",
+  "cta_bawah": "Ajakan share singkat (contoh: Kirim ke orang yang kamu sayang.)",
   "caption_fb": "Caption Facebook Reels 2 baris yang hangat + 4 hashtag relevan",
-  "scenes": [
-    {{
-      "durasi": 6.5,
-      "teks_atas": "1 kalimat pendek yang tajam dan emosional.",
-      "highlight_words": ["kata kunci"],
-      "scene_js": "18-40 baris JS Canvas 2D murni yang smooth"
-    }}
-  ]
+  "captions": [
+    {{ "start_p": 0.00, "end_p": 0.24, "teks": "Hook pembuka singkat maksimal 9 kata.", "highlights": ["kata kunci"] }},
+    {{ "start_p": 0.24, "end_p": 0.44, "teks": "Kalimat pengungkap sisi lain.", "highlights": ["kata kunci"] }},
+    {{ "start_p": 0.44, "end_p": 0.62, "teks": "Puncak beban yang tak terlihat.", "highlights": ["kata kunci"] }},
+    {{ "start_p": 0.62, "end_p": 0.80, "teks": "Momen sadar dan saling membantu.", "highlights": ["kata kunci"] }},
+    {{ "start_p": 0.80, "end_p": 1.00, "teks": "Pesan penutup yang membekas.", "highlights": ["kata kunci"] }}
+  ],
+  "world_js": "60-120 baris kode JS Canvas 2D kontinu untuk seluruh 4 babak di sini"
 }}"""
 
-    raw = call_gemini(prompt, temperature=0.98)
+    raw = call_gemini(prompt, temperature=0.95)
     raw = raw.replace("```json", "").replace("```", "").strip()
     s_idx, e_idx = raw.find("{"), raw.rfind("}")
     if s_idx != -1 and e_idx != -1:
         raw = raw[s_idx:e_idx + 1]
     data = json.loads(raw)
+
     data.setdefault("topik_riset", data.get("judul", ""))
-    data.setdefault("metafora_utama", "metafora_bebas")
+    data.setdefault("metafora_utama", "dunia_kontinu")
     data.setdefault("accent_color", "#F4C95D")
     data.setdefault("cta_bawah", "")
+    data.setdefault("captions", [])
+    data.setdefault("world_js", "")
+    durasi = float(data.get("durasi", 42))
+    durasi = max(36.0, min(48.0, durasi))
+    data["durasi"] = durasi
 
-    scenes = data.get("scenes", [])
-    if len(scenes) < 4:
-        raise RuntimeError("Jumlah scene dari Gemini terlalu sedikit.")
-
-    # Hitung timeline otomatis dari durasi tiap scene
-    cur_t = 0.0
-    scene_timings = []
-    for idx, sc in enumerate(scenes):
-        dur = float(sc.get("durasi", 6.5))
-        dur = max(4.5, min(9.5, dur))
-        scene_timings.append({
-            "index": idx,
-            "start": cur_t,
-            "end": cur_t + dur,
-            "durasi": dur,
-            "teks_atas": str(sc.get("teks_atas", "")).strip(),
-            "highlights": [h.lower() for h in sc.get("highlight_words", []) if h],
-            "scene_js": str(sc.get("scene_js", "") or "")
-        })
-        cur_t += dur
-
-    log(f"[Self-Riset AI] '{data['judul']}' | Metafora: {data['metafora_utama']} | {len(scene_timings)} scenes | {cur_t:.1f} dtk")
-    return data, cur_t, scene_timings
+    log(f"[Self-Riset AI] '{data['judul']}' | Metafora: {data['metafora_utama']} | {durasi:.1f} dtk")
+    return data, durasi
 
 
 # ==============================================================================
@@ -298,12 +283,13 @@ def buat_musik_ambient(durasi, out_wav="bgm.wav"):
 
 
 # ==============================================================================
-# 4. MESIN LUKIS HTML5: SMOOTH HELPER + FULL SELF-CODING SCENE
+# 4. MESIN LUKIS HTML5: CONTINUOUS ONE-STAGE ENGINE
 # ==============================================================================
-def build_html(storyboard, durasi, scene_timings):
-    scenes_json = json.dumps(scene_timings, ensure_ascii=False)
+def build_html(storyboard, durasi):
+    captions_json = json.dumps(storyboard.get("captions", []), ensure_ascii=False)
     accent_json = json.dumps(storyboard.get("accent_color", "#F4C95D"), ensure_ascii=False)
     cta_json = json.dumps(storyboard.get("cta_bawah", ""), ensure_ascii=False)
+    world_js_json = json.dumps(storyboard.get("world_js", ""), ensure_ascii=False)
 
     html = f"""<!DOCTYPE html>
 <html lang="id">
@@ -311,7 +297,7 @@ def build_html(storyboard, durasi, scene_timings):
 <meta charset="UTF-8">
 <style>
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-body {{ width: {WIDTH}px; height: {HEIGHT}px; overflow: hidden; background: #0b111a; }}
+body {{ width: {WIDTH}px; height: {HEIGHT}px; overflow: hidden; background: #080d16; }}
 canvas {{ display: block; width: {WIDTH}px; height: {HEIGHT}px; }}
 </style>
 </head>
@@ -320,39 +306,43 @@ canvas {{ display: block; width: {WIDTH}px; height: {HEIGHT}px; }}
 <script>
 const W = {WIDTH}, H = {HEIGHT};
 const DURATION = {durasi:.3f};
-const SCENES = {scenes_json};
+const CAPTIONS = {captions_json};
 const ACCENT = {accent_json};
 const CTA_BAWAH = {cta_json};
+const WORLD_JS_CODE = {world_js_json};
 
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
 
-function lerp(a, b, p) {{
-  p = Math.max(0, Math.min(1, p));
-  return a + (b - a) * p;
+function clamp01(v) {{ return Math.max(0, Math.min(1, v)); }}
+function lerp(a, b, k) {{ return a + (b - a) * clamp01(k); }}
+function easeInOut(k) {{
+  k = clamp01(k);
+  return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 }}
-
-function easeInOut(p) {{
-  p = Math.max(0, Math.min(1, p));
-  return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+function rangeP(p, start, end) {{
+  if (end <= start) return 0;
+  return clamp01((p - start) / (end - start));
 }}
 
 function drawSoftGlow(ctx, x, y, radius, rgbaColor) {{
-  const g = ctx.createRadialGradient(x, y, 4, x, y, Math.max(10, radius));
+  const r = Math.max(10, radius);
+  const g = ctx.createRadialGradient(x, y, 4, x, y, r);
   g.addColorStop(0, rgbaColor || 'rgba(244, 201, 93, 0.35)');
   g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g;
   ctx.beginPath();
-  ctx.arc(x, y, Math.max(10, radius), 0, Math.PI * 2);
+  ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.fill();
 }}
 
-function drawStars(ctx, t, count = 36) {{
+function drawStars(ctx, t, count = 40, alpha = 1.0) {{
+  if (alpha <= 0.01) return;
   ctx.save();
   for (let i = 0; i < count; i++) {{
     const sx = ((i * 173) % (W - 40)) + 20;
-    const sy = ((i * 97) % 520) + 30;
-    const a = 0.20 + 0.52 * (0.5 + 0.5 * Math.sin(t * 1.1 + i * 1.7));
+    const sy = ((i * 97) % 540) + 25;
+    const a = alpha * (0.22 + 0.52 * (0.5 + 0.5 * Math.sin(t * 1.15 + i * 1.7)));
     const r = (i % 3 === 0) ? 2.2 : 1.3;
     ctx.fillStyle = `rgba(255, 248, 225, ${{a}})`;
     ctx.beginPath();
@@ -362,79 +352,116 @@ function drawStars(ctx, t, count = 36) {{
   ctx.restore();
 }}
 
-function drawRain(ctx, t, count = 48, color = 'rgba(185, 215, 245, 0.30)') {{
+function drawRain(ctx, t, intensity = 0.5, color = 'rgba(185, 215, 245, 0.38)') {{
+  const k = clamp01(intensity);
+  if (k <= 0.02) return;
+  const count = Math.floor(k * 95);
+  const spd = 340 + k * 280;
   ctx.save();
+  ctx.globalAlpha *= (0.35 + k * 0.65);
   ctx.strokeStyle = color;
-  ctx.lineWidth = 1.6;
+  ctx.lineWidth = 1.4 + k * 0.6;
   ctx.lineCap = 'round';
   for (let i = 0; i < count; i++) {{
-    const rx = ((i * 97 + t * 48) % (W + 100)) - 50;
-    const ry = ((i * 131 + t * 380) % (H + 120)) - 60;
+    const rx = ((i * 89 + t * 55) % (W + 140)) - 70;
+    const ry = ((i * 127 + t * spd) % (H + 140)) - 70;
     ctx.beginPath();
     ctx.moveTo(rx, ry);
-    ctx.lineTo(rx - 9, ry + 28);
+    ctx.lineTo(rx - (8 + k * 6), ry + (22 + k * 16));
     ctx.stroke();
   }}
   ctx.restore();
 }}
 
-function drawLabelTag(ctx, x, y, text, bgColor = 'rgba(18,24,34,0.86)', textColor = '#F8FAFC', alpha = 1.0) {{
-  if (!text || alpha <= 0.01) return;
+function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.90)', textColor = '#FFFFFF', showP = 1.0) {{
+  const s = clamp01(showP);
+  if (!text || s <= 0.01) return;
+  // Efek pop-in lembut
+  const scale = s < 0.7 ? lerp(0.6, 1.08, s / 0.7) : lerp(1.08, 1.0, (s - 0.7) / 0.3);
   ctx.save();
-  ctx.globalAlpha *= Math.max(0, Math.min(1, alpha));
-  ctx.font = 'bold 18px sans-serif';
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.globalAlpha *= s;
+  ctx.font = 'bold 17px sans-serif';
   const tw = ctx.measureText(text).width;
-  const pw = tw + 24, ph = 34;
+  const pw = tw + 22, ph = 30;
   ctx.fillStyle = bgColor;
-  ctx.strokeStyle = 'rgba(255,255,255,0.24)';
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+  ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 9);
+  ctx.roundRect(-pw / 2, -ph / 2, pw, ph, 8);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = textColor;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, x, y + 1);
+  ctx.fillText(text, 0, 1);
   ctx.restore();
 }}
 
-function drawSpeechBubble(ctx, x, y, text, align = 'center', alpha = 1.0) {{
-  if (!text || alpha <= 0.01) return;
+function drawPopBubble(ctx, x, y, text, align = 'center', showP = 1.0) {{
+  const s = clamp01(showP);
+  if (!text || s <= 0.01) return;
+  const scale = s < 0.65 ? lerp(0.5, 1.06, s / 0.65) : lerp(1.06, 1.0, (s - 0.65) / 0.35);
   ctx.save();
-  ctx.globalAlpha *= Math.max(0, Math.min(1, alpha));
-  ctx.font = '600 20px sans-serif';
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.globalAlpha *= s;
+  ctx.font = '600 19px sans-serif';
   const tw = ctx.measureText(text).width;
-  const pw = Math.min(380, tw + 36), ph = 48;
-  let bx = x - pw / 2;
-  if (align === 'left') bx = x;
-  if (align === 'right') bx = x - pw;
-  const by = y - ph;
+  const pw = Math.min(360, tw + 34), ph = 46;
+  let bx = -pw / 2;
+  if (align === 'left') bx = -20;
+  if (align === 'right') bx = -pw + 20;
+  const by = -ph - 10;
 
-  ctx.fillStyle = 'rgba(250, 248, 242, 0.94)';
-  ctx.strokeStyle = 'rgba(28, 34, 44, 0.22)';
+  ctx.fillStyle = 'rgba(252, 250, 245, 0.96)';
+  ctx.strokeStyle = 'rgba(28, 34, 44, 0.25)';
   ctx.lineWidth = 1.8;
   ctx.beginPath();
   ctx.roundRect(bx, by, pw, ph, 14);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = 'rgba(250, 248, 242, 0.94)';
+  ctx.fillStyle = 'rgba(252, 250, 245, 0.96)';
   ctx.beginPath();
-  ctx.moveTo(x - 8, by + ph);
-  ctx.lineTo(x + 8, by + ph);
-  ctx.lineTo(x, by + ph + 10);
+  ctx.moveTo(-8, by + ph);
+  ctx.lineTo(8, by + ph);
+  ctx.lineTo(0, by + ph + 11);
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = '#1d2430';
+  ctx.fillStyle = '#1a202c';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, bx + pw / 2, by + ph / 2 + 1);
   ctx.restore();
 }}
 
-// Stick-figure smooth & organik menggunakan waktu t
+function drawFloatingHearts(ctx, x, y, t, alpha = 1.0) {{
+  if (alpha <= 0.01) return;
+  ctx.save();
+  for (let i = 0; i < 6; i++) {{
+    const cycle = ((t * 0.45 + i * 0.17) % 1.0);
+    const hx = x + Math.sin(t * 2.0 + i * 1.9) * (28 + i * 8);
+    const hy = y - cycle * 110;
+    const ha = alpha * (1 - cycle);
+    const s = 0.55 + (i % 3) * 0.2;
+    ctx.save();
+    ctx.translate(hx, hy);
+    ctx.scale(s, s);
+    ctx.globalAlpha *= ha;
+    ctx.fillStyle = '#ff758f';
+    ctx.beginPath();
+    ctx.moveTo(0, 8);
+    ctx.bezierCurveTo(-14, -4, -14, -16, 0, -6);
+    ctx.bezierCurveTo(14, -16, 14, -4, 0, 8);
+    ctx.fill();
+    ctx.restore();
+  }}
+  ctx.restore();
+}}
+
 function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9', t = 0, label = '') {{
   ctx.save();
   ctx.translate(x, y);
@@ -445,19 +472,17 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
-  const breath = Math.sin(t * 2.2) * 2.2;
-  const sway = Math.sin(t * 1.4) * 3.0;
-  const walk = Math.sin(t * 4.6);
+  const breath = Math.sin(t * 2.2) * 2.0;
+  const sway = Math.sin(t * 1.4) * 2.6;
+  const walk = Math.sin(t * 4.8);
 
-  // kepala dengan napas halus
-  const headX = pose === 'tired' ? 8 + sway * 0.4 : sway * 0.5;
-  const headY = (pose === 'tired' ? -102 : -110) + breath * 0.7;
+  const headX = pose === 'tired' ? 8 + sway * 0.4 : sway * 0.45;
+  const headY = (pose === 'tired' ? -102 : -110) + breath * 0.6;
   ctx.beginPath();
-  ctx.arc(headX, headY, 18, 0, Math.PI * 2);
+  ctx.arc(headX, headY, 17, 0, Math.PI * 2);
   ctx.stroke();
 
-  // badan
-  const neckY = headY + 18;
+  const neckY = headY + 17;
   const hipY = -40 + breath * 0.3;
   ctx.beginPath();
   if (pose === 'tired' || pose === 'sit') {{
@@ -469,43 +494,41 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
   }}
   ctx.stroke();
 
-  // kaki
   ctx.beginPath();
   if (pose === 'sit') {{
-    ctx.moveTo(2, hipY); ctx.lineTo(28, hipY + 10); ctx.lineTo(28 + Math.sin(t * 1.8) * 3, 0);
-    ctx.moveTo(2, hipY); ctx.lineTo(15, hipY + 16); ctx.lineTo(15 - Math.sin(t * 1.8) * 2, 0);
+    ctx.moveTo(2, hipY); ctx.lineTo(26, hipY + 10); ctx.lineTo(26 + Math.sin(t * 1.8) * 3, 0);
+    ctx.moveTo(2, hipY); ctx.lineTo(14, hipY + 16); ctx.lineTo(14 - Math.sin(t * 1.8) * 2, 0);
   }} else if (pose === 'walk') {{
     ctx.moveTo(0, hipY); ctx.lineTo(-walk * 18, -18); ctx.lineTo(-walk * 24, 0);
     ctx.moveTo(0, hipY); ctx.lineTo(walk * 18, -18); ctx.lineTo(walk * 24, 0);
   }} else {{
-    ctx.moveTo(0, hipY); ctx.lineTo(-15, 0);
-    ctx.moveTo(0, hipY); ctx.lineTo(15, 0);
+    ctx.moveTo(0, hipY); ctx.lineTo(-14, 0);
+    ctx.moveTo(0, hipY); ctx.lineTo(14, 0);
   }}
   ctx.stroke();
 
-  // tangan
   const shY = neckY + 12;
   ctx.beginPath();
   if (pose === 'hold') {{
-    const bob = Math.sin(t * 2.5) * 3;
-    ctx.moveTo(0, shY); ctx.lineTo(24, shY + 14 + bob); ctx.lineTo(38, shY + bob);
-    ctx.moveTo(0, shY); ctx.lineTo(-18, shY + 26 + bob * 0.5);
+    const bob = Math.sin(t * 2.8) * 3;
+    ctx.moveTo(0, shY); ctx.lineTo(22, shY + 14 + bob); ctx.lineTo(36, shY + bob);
+    ctx.moveTo(0, shY); ctx.lineTo(-16, shY + 24 + bob * 0.5);
   }} else if (pose === 'reach') {{
     const reachY = shY - 22 + Math.sin(t * 2.0) * 5;
     ctx.moveTo(0, shY); ctx.lineTo(34, reachY);
-    ctx.moveTo(0, shY); ctx.lineTo(-20, shY + 26);
+    ctx.moveTo(0, shY); ctx.lineTo(-18, shY + 26);
   }} else if (pose === 'tired') {{
-    ctx.moveTo(4, shY); ctx.lineTo(18, shY + 32 + breath);
-    ctx.moveTo(4, shY); ctx.lineTo(-10, shY + 30 + breath);
+    ctx.moveTo(4, shY); ctx.lineTo(18, shY + 30 + breath);
+    ctx.moveTo(4, shY); ctx.lineTo(-10, shY + 28 + breath);
   }} else if (pose === 'wave') {{
     ctx.moveTo(0, shY); ctx.lineTo(24, shY - 22); ctx.lineTo(30 + Math.sin(t * 6.5) * 9, shY - 40);
-    ctx.moveTo(0, shY); ctx.lineTo(-20, shY + 28);
+    ctx.moveTo(0, shY); ctx.lineTo(-18, shY + 26);
   }} else if (pose === 'walk') {{
-    ctx.moveTo(0, shY); ctx.lineTo(walk * 20, shY + 28);
-    ctx.moveTo(0, shY); ctx.lineTo(-walk * 20, shY + 28);
+    ctx.moveTo(0, shY); ctx.lineTo(walk * 20, shY + 26);
+    ctx.moveTo(0, shY); ctx.lineTo(-walk * 20, shY + 26);
   }} else {{
-    ctx.moveTo(0, shY); ctx.lineTo(-20 - sway * 0.5, shY + 28);
-    ctx.moveTo(0, shY); ctx.lineTo(20 + sway * 0.5, shY + 28);
+    ctx.moveTo(0, shY); ctx.lineTo(-18 - sway * 0.5, shY + 26);
+    ctx.moveTo(0, shY); ctx.lineTo(18 + sway * 0.5, shY + 26);
   }}
   ctx.stroke();
 
@@ -513,92 +536,64 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
     ctx.font = 'bold 16px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = color;
-    ctx.fillText(label, headX, headY - 30);
+    ctx.fillText(label, headX, headY - 28);
   }}
   ctx.restore();
 }}
 
-// Kompilasi aman untuk scene_js unik buatan Gemini
-const sceneRenderers = SCENES.map(sc => {{
-  const code = (sc.scene_js || '').trim();
-  if (!code) return null;
-  try {{
-    return new Function(
-      'ctx', 'W', 'H', 't', 'localP', 'ACCENT', 'lerp', 'easeInOut',
-      'drawStickFigure', 'drawSpeechBubble', 'drawLabelTag', 'drawRain', 'drawStars', 'drawSoftGlow',
-      code
-    );
-  }} catch (e) {{
-    return null;
-  }}
-}});
+// Kompilasi aman fungsi dunia kontinu buatan Gemini
+let worldFn = null;
+try {{
+  worldFn = new Function(
+    'ctx', 'W', 'H', 't', 'p', 'DURATION', 'ACCENT',
+    'clamp01', 'lerp', 'easeInOut', 'rangeP',
+    'drawStickFigure', 'drawPopBubble', 'drawEscalatingTag',
+    'drawRain', 'drawStars', 'drawSoftGlow', 'drawFloatingHearts',
+    WORLD_JS_CODE
+  );
+}} catch (e) {{
+  worldFn = null;
+}}
 
-function drawFallbackScene(ctx, t, localP) {{
-  const grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, '#0a121f');
-  grad.addColorStop(0.65, '#18283c');
-  grad.addColorStop(1, '#0b131e');
-  ctx.fillStyle = grad;
+function drawFallbackWorld(ctx, t, p) {{
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0a1220');
+  g.addColorStop(0.65, '#19293f');
+  g.addColorStop(1, '#0c131d');
+  ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  drawStars(ctx, t, 30);
-  drawSoftGlow(ctx, W / 2, 740, 220 + Math.sin(t * 1.6) * 18, 'rgba(244, 201, 93, 0.24)');
-  ctx.strokeStyle = 'rgba(241, 245, 249, 0.40)';
+  drawStars(ctx, t, 36, 0.85);
+  drawSoftGlow(ctx, W / 2, 740, 240, 'rgba(244, 201, 93, 0.22)');
+  ctx.strokeStyle = 'rgba(241, 245, 249, 0.35)';
   ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(60, 930); ctx.lineTo(W - 60, 930); ctx.stroke();
-  drawStickFigure(ctx, lerp(250, 420, easeInOut(localP)), 930, 1.35, 'walk', '#F1F5F9', t, '');
+  drawStickFigure(ctx, lerp(220, 320, easeInOut(p)), 930, 1.35, 'walk', '#F1F5F9', t, 'Dia');
+  drawStickFigure(ctx, 470, 930, 1.35, p > 0.6 ? 'wave' : 'tired', '#CBD5E1', t, 'Kamu');
+  if (p > 0.8) drawFloatingHearts(ctx, 395, 760, t, rangeP(p, 0.8, 0.95));
 }}
 
-function drawSingleScene(ctx, scene, t) {{
-  const localP = Math.max(0, Math.min(1, (t - scene.start) / Math.max(0.1, scene.durasi)));
-  const fn = sceneRenderers[scene.index];
-
-  ctx.save();
-  // Slow breathing camera zoom agar terasa hidup & sinematik
-  const camScale = lerp(1.0, 1.045, easeInOut(localP));
-  ctx.translate(W / 2, H / 2);
-  ctx.scale(camScale, camScale);
-  ctx.translate(-W / 2, -H / 2);
-
-  let ok = false;
-  if (fn) {{
-    try {{
-      fn(
-        ctx, W, H, t, localP, ACCENT, lerp, easeInOut,
-        drawStickFigure, drawSpeechBubble, drawLabelTag, drawRain, drawStars, drawSoftGlow
-      );
-      ok = true;
-    }} catch (e) {{
-      ok = false;
-    }}
-  }}
-  if (!ok) {{
-    drawFallbackScene(ctx, t, localP);
-  }}
-  ctx.restore();
-}}
-
-function drawTopTypography(ctx, scene, t, activeIdx) {{
-  const timeIn = t - scene.start;
-  const timeOut = scene.end - t;
-  const alphaIn = Math.min(1, timeIn / 0.75);
-  const alphaOut = Math.min(1, timeOut / 0.65);
-  const alpha = Math.max(0, Math.min(1, Math.min(alphaIn, alphaOut)));
-
-  const topGrad = ctx.createLinearGradient(0, 0, 0, 340);
-  topGrad.addColorStop(0, 'rgba(6, 10, 16, 0.88)');
-  topGrad.addColorStop(0.65, 'rgba(6, 10, 16, 0.50)');
-  topGrad.addColorStop(1, 'rgba(6, 10, 16, 0)');
+function drawTopCaptions(ctx, p) {{
+  const topGrad = ctx.createLinearGradient(0, 0, 0, 320);
+  topGrad.addColorStop(0, 'rgba(5, 9, 15, 0.88)');
+  topGrad.addColorStop(0.65, 'rgba(5, 9, 15, 0.45)');
+  topGrad.addColorStop(1, 'rgba(5, 9, 15, 0)');
   ctx.fillStyle = topGrad;
-  ctx.fillRect(0, 0, W, 340);
+  ctx.fillRect(0, 0, W, 320);
 
-  if (!scene.teks_atas) return;
+  const active = CAPTIONS.find(c => p >= c.start_p && p <= c.end_p);
+  if (!active || !active.teks) return;
+
+  const localIn = rangeP(p, active.start_p, active.start_p + 0.045);
+  const localOut = 1.0 - rangeP(p, active.end_p - 0.04, active.end_p);
+  const alpha = Math.min(localIn, localOut);
+
   ctx.save();
   ctx.globalAlpha = alpha;
-  const yOffset = (1 - easeInOut(alphaIn)) * 14;
-  ctx.font = 'bold 40px sans-serif';
+  const yShift = (1 - easeInOut(localIn)) * 12;
+  ctx.font = 'bold 39px sans-serif';
   const maxLineW = W - 110;
   const spaceW = ctx.measureText(' ').width;
-  const words = scene.teks_atas.split(' ');
+  const words = active.teks.split(' ');
   const lines = [];
   let curLine = [], curW = 0;
 
@@ -612,8 +607,8 @@ function drawTopTypography(ctx, scene, t, activeIdx) {{
   }}
   if (curLine.length > 0) lines.push(curLine);
 
-  const highlights = scene.highlights || [];
-  let startY = 148 + yOffset;
+  const highlights = (active.highlights || []).map(h => h.toLowerCase());
+  let startY = 142 + yShift;
   lines.forEach(lineWords => {{
     const totalW = lineWords.reduce((acc, w, i) => acc + ctx.measureText(w).width + (i > 0 ? spaceW : 0), 0);
     let dx = (W - totalW) / 2;
@@ -621,24 +616,23 @@ function drawTopTypography(ctx, scene, t, activeIdx) {{
     lineWords.forEach(w => {{
       const cleanW = w.toLowerCase().replace(/[.,!?…]/g, '');
       const isHi = highlights.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
-      ctx.fillStyle = 'rgba(0,0,0,0.75)';
+      ctx.fillStyle = 'rgba(0,0,0,0.78)';
       ctx.fillText(w, dx + 2, startY + 2);
       ctx.fillStyle = isHi ? ACCENT : '#F8FAFC';
       ctx.fillText(w, dx, startY);
       dx += ctx.measureText(w).width + spaceW;
     }});
-    startY += 54;
+    startY += 52;
   }});
   ctx.restore();
 
-  // CTA lembut di scene terakhir
-  if (activeIdx === SCENES.length - 1 && CTA_BAWAH && timeIn > 1.2) {{
-    const ctaAlpha = Math.min(1, (timeIn - 1.2) / 0.9);
+  if (CTA_BAWAH && p > 0.84) {{
+    const ctaAlpha = rangeP(p, 0.84, 0.90) * (1 - rangeP(p, 0.97, 1.0));
     ctx.save();
-    ctx.globalAlpha = ctaAlpha * alphaOut;
+    ctx.globalAlpha = ctaAlpha;
     ctx.font = '600 26px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(0,0,0,0.75)';
+    ctx.fillStyle = 'rgba(0,0,0,0.78)';
     ctx.fillText(CTA_BAWAH, W / 2 + 1, H - 118);
     ctx.fillStyle = ACCENT;
     ctx.fillText(CTA_BAWAH, W / 2, H - 120);
@@ -647,36 +641,42 @@ function drawTopTypography(ctx, scene, t, activeIdx) {{
 }}
 
 window.renderFrame = function(t) {{
-  let activeIdx = SCENES.findIndex(s => t >= s.start && t <= s.end);
-  if (activeIdx === -1) activeIdx = SCENES.length - 1;
-  const activeScene = SCENES[activeIdx];
+  const p = clamp01(t / DURATION);
+  ctx.clearRect(0, 0, W, H);
 
-  drawSingleScene(ctx, activeScene, t);
-
-  // Crossfade super halus 0.75 detik antar scene
-  const timeIn = t - activeScene.start;
-  if (activeIdx > 0 && timeIn < 0.75) {{
+  let ok = false;
+  if (worldFn) {{
     ctx.save();
-    ctx.globalAlpha = 1.0 - easeInOut(timeIn / 0.75);
-    drawSingleScene(ctx, SCENES[activeIdx - 1], t);
+    try {{
+      worldFn(
+        ctx, W, H, t, p, DURATION, ACCENT,
+        clamp01, lerp, easeInOut, rangeP,
+        drawStickFigure, drawPopBubble, drawEscalatingTag,
+        drawRain, drawStars, drawSoftGlow, drawFloatingHearts
+      );
+      ok = true;
+    }} catch (e) {{
+      ok = false;
+    }}
     ctx.restore();
   }}
+  if (!ok) {{
+    drawFallbackWorld(ctx, t, p);
+  }}
 
-  // Vignette sinematik tipis
-  const vig = ctx.createRadialGradient(W/2, H/2, 260, W/2, H/2, 780);
+  const vig = ctx.createRadialGradient(W/2, H/2, 270, W/2, H/2, 780);
   vig.addColorStop(0, 'rgba(0,0,0,0)');
-  vig.addColorStop(1, 'rgba(4,7,12,0.48)');
+  vig.addColorStop(1, 'rgba(4,7,12,0.42)');
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, W, H);
 
-  drawTopTypography(ctx, activeScene, t, activeIdx);
+  drawTopCaptions(ctx, p);
 
-  // Garis progres tipis di paling atas
-  const prog = Math.max(0, Math.min(1, t / DURATION));
+  // Garis progres tipis di atas
   ctx.fillStyle = 'rgba(255,255,255,0.14)';
-  ctx.fillRect(48, 52, W - 96, 3);
+  ctx.fillRect(48, 50, W - 96, 3);
   ctx.fillStyle = ACCENT;
-  ctx.fillRect(48, 52, (W - 96) * prog, 3);
+  ctx.fillRect(48, 50, (W - 96) * p, 3);
 }};
 
 window.renderFrame(0);
@@ -686,14 +686,14 @@ window.renderFrame(0);
 
     with open("scene_dinamis.html", "w", encoding="utf-8") as f:
         f.write(html)
-    log(f"[Studio Visual] HTML animasi ({len(scene_timings)} scenes) selesai dirakit.")
+    log("[Studio Visual] Continuous One-Stage HTML selesai dirakit.")
 
 
 # ==============================================================================
-# 5. RENDERER PLAYWRIGHT -> FFMPEG (CEPAT & RINGAN)
+# 5. RENDERER PLAYWRIGHT -> FFMPEG
 # ==============================================================================
-async def render_video(storyboard, durasi, scene_timings, out_mp4="output_reels.mp4"):
-    build_html(storyboard, durasi, scene_timings)
+async def render_video(storyboard, durasi, out_mp4="output_reels.mp4"):
+    build_html(storyboard, durasi)
     total_frames = int(math.ceil(durasi * FPS))
     html_path = "file://" + os.path.abspath("scene_dinamis.html")
 
@@ -819,9 +819,9 @@ async def main():
 
     log(f"=== SHIFT LANTAI 4: {slot_id} | Target Prime Time: {label_jam} ===")
 
-    storyboard, durasi, scene_timings = riset_ide_dan_storyboard(slot_tema, history)
+    storyboard, durasi = riset_dan_rancang_dunia(slot_tema, history)
     buat_musik_ambient(durasi, "bgm.wav")
-    await render_video(storyboard, durasi, scene_timings, "output_reels.mp4")
+    await render_video(storyboard, durasi, "output_reels.mp4")
 
     caption = f"{storyboard['judul']}\n\n{storyboard['caption_fb']}"
     video_id = upload_facebook_reels("output_reels.mp4", caption)
@@ -838,7 +838,6 @@ async def main():
         "topik_riset": storyboard.get("topik_riset", ""),
         "metafora_utama": storyboard.get("metafora_utama", ""),
         "durasi_detik": round(durasi, 1),
-        "jumlah_scene": len(scene_timings),
         "video_id": video_id
     })
 
@@ -856,7 +855,6 @@ async def main():
         "topik_riset": storyboard.get("topik_riset", ""),
         "metafora_utama": storyboard.get("metafora_utama", ""),
         "durasi_detik": round(durasi, 1),
-        "jumlah_scene": len(scene_timings),
         "status": "SUCCESS"
     })
 
