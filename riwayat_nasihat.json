@@ -20,7 +20,8 @@
     "2026-12-24_shift3_2130",
     "2026-12-24_shift2_1830",
     "2026-12-25_shift3_2130",
-    "2026-12-25_shift3_1800"
+    "2026-12-25_shift3_1800",
+    "2026-12-26_shift3_1800"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -49,7 +50,8 @@
     "Monumen Kecil di Sudut Meja",
     "Sebutir Sabar di Ambang Pintu",
     "Penjaga Waras yang Tersembunyi",
-    "Baju Putih yang Tak Pernah Kotor"
+    "Baju Putih yang Tak Pernah Kotor",
+    "Sketsa di Balik Debu Semen"
   ],
   "logs": [
     {
@@ -323,6 +325,16 @@
       "pesan_akhir": "Lelahmu adalah ibadah yang tak perlu kau pamerkan.",
       "durasi_detik": 90.0,
       "video_id": "1340371228234851"
+    },
+    {
+      "waktu_wib": "2026-12-26 00:24:25 WIB",
+      "slot": "2026-12-26_shift3_1800",
+      "judul": "Sketsa di Balik Debu Semen",
+      "topik_riset": "Fenomena buruh bangunan yang diam-diam mempelajari sisa cetak biru (blueprint) demi membangun rumah impian sederhana di kampung halaman, mengubah kelelahan fisik menjadi rancangan harapan.",
+      "metafora_utama": "Arsitek Harapan Keluarga",
+      "pesan_akhir": "Tubuh boleh di proyek, namun mimpi sudah di rumah.",
+      "durasi_detik": 90.0,
+      "video_id": "3368831069994036"
     }
   ],
   "recent_worlds": [
@@ -371,12 +383,14 @@
     "Fenomena menyimpan sampah sisa 'self-reward' (seperti cup kopi atau struk) bukan karena malas, melainkan sebagai bukti fisik bahwa kita pernah merasa bahagia di tengah hari yang menyesakkan.",
     "Fenomena 'Transisi Ambang Pintu' di mana kepala keluarga sengaja berhenti di depan rumah untuk membuang napas lelah agar anak istri tidak melihat sisa beban kantor.",
     "Fenomena 'Laci Cadangan Kebahagiaan' di mana seseorang menyimpan benda kecil tak berharga di ruang kerja sebagai satu-satunya penahan kewarasan dari tuntutan hidup.",
-    "Perjuangan seorang ayah yang menyembunyikan realita pekerjaan kasarnya dengan tetap memakai kemeja rapi demi menjaga ketenangan hati keluarganya."
+    "Perjuangan seorang ayah yang menyembunyikan realita pekerjaan kasarnya dengan tetap memakai kemeja rapi demi menjaga ketenangan hati keluarganya.",
+    "Fenomena buruh bangunan yang diam-diam mempelajari sisa cetak biru (blueprint) demi membangun rumah impian sederhana di kampung halaman, mengubah kelelahan fisik menjadi rancangan harapan."
   ],
   "recent_metaphors": [
     "Sampah yang Menjadi Trofi",
     "Gerbang Penahan Badai",
     "Benteng Kecil di Meja",
-    "Benteng Kerah Putih"
+    "Benteng Kerah Putih",
+    "Arsitek Harapan Keluarga"
   ]
 }
