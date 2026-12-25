@@ -1,13 +1,13 @@
-name: Lantai 4 - Halaman Nasihat Kehidupan (3x Sehari WIB)
+name: Lantai 4 - Halaman Nasihat Kehidupan (3x Prime Time WIB)
 
 on:
   schedule:
-    # Target tayang 12:00 WIB (mulai 11:45 WIB / 04:45 UTC) -> Ekonomi
+    # Target tayang ~07:00 WIB (mulai 06:45 WIB / 23:45 UTC)
+    - cron: '45 23 * * *'
+    # Target tayang ~12:00 WIB (mulai 11:45 WIB / 04:45 UTC)
     - cron: '45 4 * * *'
-    # Target tayang 18:30 WIB (mulai 18:15 WIB / 11:15 UTC) -> Rumah Tangga
-    - cron: '15 11 * * *'
-    # Target tayang 21:30 WIB (mulai 21:15 WIB / 14:15 UTC) -> Beban Hidup
-    - cron: '15 14 * * *'
+    # Target tayang ~18:00 WIB (mulai 17:45 WIB / 10:45 UTC)
+    - cron: '45 10 * * *'
   workflow_dispatch:
     inputs:
       force_run:
@@ -30,25 +30,15 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Install FFmpeg & Dependensi (Termasuk RVC Suara)
+      - name: Install FFmpeg & Playwright
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg build-essential
-          pip install --upgrade pip "setuptools<65" wheel cython
-          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install "numpy<2.0" "omegaconf>=2.3.0" hydra-core bitarray sacrebleu regex tqdm
-          pip install --no-build-isolation git+https://github.com/One-sixth/fairseq.git
-          pip install edge-tts playwright faiss-cpu praat-parselmouth pyworld scipy soundfile "librosa==0.9.1" av
-          pip install --no-deps rvc-python
+          sudo apt-get install -y ffmpeg
+          pip install --upgrade pip
+          pip install playwright
           playwright install chromium
 
-      - name: Siapkan Model Suara Kloning (suaraku.pth)
-        run: |
-          if [ ! -f "suaraku.pth" ]; then
-            curl -fL -o suaraku.pth https://github.com/webcode-collab/zona-nganggur/releases/download/v1.0/suaraku.pth || true
-          fi
-
-      - name: Jalankan Karyawan AI Lantai 4 (Self-Coding & Upload Reels)
+      - name: Jalankan Karyawan AI Lantai 4 (Self-Riset & Self-Coding Visual)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID_NASIHAT }}
