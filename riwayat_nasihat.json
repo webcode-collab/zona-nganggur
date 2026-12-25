@@ -47,7 +47,8 @@
     "Pesta Buah di Meja Sempit",
     "Ruang Kedap di Balik Helm",
     "Monumen Kecil di Sudut Meja",
-    "Sebutir Sabar di Ambang Pintu"
+    "Sebutir Sabar di Ambang Pintu",
+    "Penjaga Waras yang Tersembunyi"
   ],
   "logs": [
     {
@@ -302,6 +303,15 @@
       "metafora_utama": "Gerbang Penahan Badai",
       "durasi_detik": 42.0,
       "video_id": "2057834728507083"
+    },
+    {
+      "waktu_wib": "2026-12-25 17:11:26 WIB",
+      "slot": "2026-12-25_shift3_1800",
+      "judul": "Penjaga Waras yang Tersembunyi",
+      "topik_riset": "Fenomena 'Laci Cadangan Kebahagiaan' di mana seseorang menyimpan benda kecil tak berharga di ruang kerja sebagai satu-satunya penahan kewarasan dari tuntutan hidup.",
+      "metafora_utama": "Benteng Kecil di Meja",
+      "durasi_detik": 40.0,
+      "video_id": "2348191912410511"
     }
   ],
   "recent_worlds": [
@@ -348,10 +358,12 @@
     "Fenomena 'Kamuflase Meja Makan' di mana pasangan suami istri sengaja memajang buah-buahan mahal sebagai benteng psikologis untuk menjaga martabat keluarga di depan anak, meski kondisi finansial sedang di ambang krisis.",
     "Fenomena 'Katarsis Kaca Helm', di mana pengendara motor Indonesia menjadikan ruang sempit di dalam helm sebagai satu-satunya tempat untuk menangis atau berteriak tanpa penghakiman di tengah kebisingan jalanan.",
     "Fenomena menyimpan sampah sisa 'self-reward' (seperti cup kopi atau struk) bukan karena malas, melainkan sebagai bukti fisik bahwa kita pernah merasa bahagia di tengah hari yang menyesakkan.",
-    "Fenomena 'Transisi Ambang Pintu' di mana kepala keluarga sengaja berhenti di depan rumah untuk membuang napas lelah agar anak istri tidak melihat sisa beban kantor."
+    "Fenomena 'Transisi Ambang Pintu' di mana kepala keluarga sengaja berhenti di depan rumah untuk membuang napas lelah agar anak istri tidak melihat sisa beban kantor.",
+    "Fenomena 'Laci Cadangan Kebahagiaan' di mana seseorang menyimpan benda kecil tak berharga di ruang kerja sebagai satu-satunya penahan kewarasan dari tuntutan hidup."
   ],
   "recent_metaphors": [
     "Sampah yang Menjadi Trofi",
-    "Gerbang Penahan Badai"
+    "Gerbang Penahan Badai",
+    "Benteng Kecil di Meja"
   ]
 }
