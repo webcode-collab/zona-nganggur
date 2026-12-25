@@ -19,7 +19,8 @@
     "2026-12-23_shift2_1830",
     "2026-12-24_shift3_2130",
     "2026-12-24_shift2_1830",
-    "2026-12-25_shift3_2130"
+    "2026-12-25_shift3_2130",
+    "2026-12-25_shift3_1800"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -44,7 +45,8 @@
     "Tahta Plastik Ruang Depan",
     "Jeda di Ambang Pintu",
     "Pesta Buah di Meja Sempit",
-    "Ruang Kedap di Balik Helm"
+    "Ruang Kedap di Balik Helm",
+    "Monumen Kecil di Sudut Meja"
   ],
   "logs": [
     {
@@ -280,6 +282,16 @@
       "durasi_detik": 81.5,
       "jumlah_scene": 10,
       "video_id": "1915247993246339"
+    },
+    {
+      "waktu_wib": "2026-12-25 16:43:25 WIB",
+      "slot": "2026-12-25_shift3_1800",
+      "judul": "Monumen Kecil di Sudut Meja",
+      "topik_riset": "Fenomena menyimpan sampah sisa 'self-reward' (seperti cup kopi atau struk) bukan karena malas, melainkan sebagai bukti fisik bahwa kita pernah merasa bahagia di tengah hari yang menyesakkan.",
+      "metafora_utama": "Sampah yang Menjadi Trofi",
+      "durasi_detik": 36.0,
+      "jumlah_scene": 5,
+      "video_id": "1196279753203371"
     }
   ],
   "recent_worlds": [
@@ -324,6 +336,10 @@
     "Fenomena 'Gengsi Ruang Tamu' di mana keluarga Indonesia memprioritaskan kemewahan area publik rumah demi status sosial, meski mengorbankan kenyamanan privat dan kesehatan finansial.",
     "Fenomena 'Transisi Ambang Pintu', yaitu ruang jeda psikologis di mana seseorang sengaja menunda masuk ke rumah demi melepas beban sebelum menghadapi keluarga.",
     "Fenomena 'Kamuflase Meja Makan' di mana pasangan suami istri sengaja memajang buah-buahan mahal sebagai benteng psikologis untuk menjaga martabat keluarga di depan anak, meski kondisi finansial sedang di ambang krisis.",
-    "Fenomena 'Katarsis Kaca Helm', di mana pengendara motor Indonesia menjadikan ruang sempit di dalam helm sebagai satu-satunya tempat untuk menangis atau berteriak tanpa penghakiman di tengah kebisingan jalanan."
+    "Fenomena 'Katarsis Kaca Helm', di mana pengendara motor Indonesia menjadikan ruang sempit di dalam helm sebagai satu-satunya tempat untuk menangis atau berteriak tanpa penghakiman di tengah kebisingan jalanan.",
+    "Fenomena menyimpan sampah sisa 'self-reward' (seperti cup kopi atau struk) bukan karena malas, melainkan sebagai bukti fisik bahwa kita pernah merasa bahagia di tengah hari yang menyesakkan."
+  ],
+  "recent_metaphors": [
+    "Sampah yang Menjadi Trofi"
   ]
 }
