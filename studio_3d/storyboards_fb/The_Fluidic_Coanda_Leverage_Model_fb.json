@@ -1,0 +1,90 @@
+{
+  "topic": "The Fluidic Coanda Leverage Model",
+  "angle": "Negotiation, Leverage & Social Dynamics",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "When facing intense pressure during high-stakes negotiations, direct confrontation is often a costly trap. By absorbing friction head-on, both sides exhaust their emotional energy and build rigid resistance. Mastering social dynamics requires a different approach: shaping the conversation's contour so aggressive demands naturally redirect toward your preferred outcome without burning valuable bridge capital.\n\nThis principle leverages the physics of surface adhesion—guiding opposing momentum around a smooth strategic boundary instead of blocking it. How do you shift your stance when a counterparty pushes hard on terms?\n\n#MotionPulse #MentalModels #Psychology #NegotiationStrategy #SocialDynamics #LeadershipSkills",
+  "segments": [
+    {
+      "text": "Direct resistance in high-stakes negotiations always consumes maximum emotional energy from both parties.",
+      "headline": "DIRECT RESISTANCE DRAINS LEVERAGE",
+      "highlight_word": "DRAINS",
+      "tag": "01 // RESISTANCE",
+      "metric_label": "FORCE: 880 N",
+      "custom_visual_brief": "A bright cyan vector stream fires downward onto a rigid square red barrier on a central floating neon platform. The stream splatters violently with red stress ripples and particle fragmentation, showing energy waste."
+    },
+    {
+      "text": "Introducing a smooth convex boundary alters how opposing pressure flows across the table.",
+      "headline": "INTRODUCE SMOOTH CONVEX BOUNDARIES",
+      "highlight_word": "BOUNDARIES",
+      "tag": "02 // BOUNDARY",
+      "metric_label": "RADIUS: 45 MM",
+      "custom_visual_brief": "The rigid square morphs into a sleek neon-purple convex teardrop curve floating on an elevated glass stage. The cyan stream hits the leading curve smoothly without shattering."
+    },
+    {
+      "text": "Fluid momentum naturally hugs the curved path rather than exploding into open conflict.",
+      "headline": "MOMENTUM HUGS THE CURVE",
+      "highlight_word": "MOMENTUM",
+      "tag": "03 // ATTACHMENT",
+      "metric_label": "FLOW: 94.2%",
+      "custom_visual_brief": "The downward cyan stream wraps tightly along the curved outer contour of the purple teardrop, following its exact arc via glowing trail vectors and directional velocity arrows."
+    },
+    {
+      "text": "By redirecting incoming demands along your boundary, you preserve your strategic structural stability.",
+      "headline": "REDIRECT OPPOSING PRESSURE EFFORTLESSLY",
+      "highlight_word": "REDIRECT",
+      "tag": "04 // REDIRECTION",
+      "metric_label": "STABILITY: 99%",
+      "custom_visual_brief": "The vector stream exits the bottom of the curve turned 180 degrees upward into an illuminated target container, while the core floating platform remains perfectly still with zero vibration."
+    },
+    {
+      "text": "Curved flow creates a localized vacuum that pulls their position toward your objective.",
+      "headline": "VACUUM PULLS OPPOSING POSITION",
+      "highlight_word": "VACUUM",
+      "tag": "05 // VACUUM",
+      "metric_label": "VACUUM: -0.8 BAR",
+      "custom_visual_brief": "A glowing magenta low-pressure zone highlights between the curve and stream, generating suction vectors that pull a secondary yellow node into direct alignment with the central stage."
+    },
+    {
+      "text": "Small adjustments to your curve angle dramatically shift where their velocity terminates.",
+      "headline": "MINOR ANGLES SHIFT TERMINATION",
+      "highlight_word": "ANGLES",
+      "tag": "06 // CALIBRATION",
+      "metric_label": "THETA: 12.5 DEG",
+      "custom_visual_brief": "The neon teardrop rotates by 12.5 degrees on its central pivot. The exiting fluid trajectory sweeps smoothly across a HUD grid arc, changing target zones seamlessly."
+    },
+    {
+      "text": "You absorb zero direct impact while steering their high-energy demands into constructive outlets.",
+      "headline": "ABSORB ZERO DIRECT IMPACT",
+      "highlight_word": "IMPACT",
+      "tag": "07 // EFFICIENCY",
+      "metric_label": "ABSORB: 0.0%",
+      "custom_visual_brief": "Split HUD display showing zero strain gauge reading on the stage support struts, while the deflected stream spins a kinetic power turbine above."
+    },
+    {
+      "text": "The opponent feels completely heard while willingly moving into your predetermined deal structure.",
+      "headline": "ALIGN DEAL STRUCTURE SEAMLESSLY",
+      "highlight_word": "ALIGN",
+      "tag": "08 // CONVERGENCE",
+      "metric_label": "AGREE: 100%",
+      "custom_visual_brief": "The deflected stream locks perfectly into a glowing golden circular port at the base of the platform. A bright radial neon ring expands outward to signal complete system lock."
+    },
+    {
+      "text": "Never block high-velocity pressure head-on when you can redirect it with curvature.",
+      "headline": "CURVE PRESSURE TO CONTROL",
+      "highlight_word": "CONTROL",
+      "tag": "09 // MASTERY",
+      "metric_label": "LEVERAGE: MAX",
+      "custom_visual_brief": "Wide shot of the floating stage glowing brightly. The streamlined curvature mechanism emits pulsing golden HUD rings, displaying a final telemetry summary overlay with smooth wireframe particles."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  }
+}
