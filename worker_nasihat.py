@@ -13,7 +13,7 @@ from datetime import datetime, timezone, timedelta
 from playwright.async_api import async_playwright
 
 # ==============================================================================
-# KONFIGURASI UTAMA (720x1280 @ 30fps - Pro Continuous One-Stage Engine)
+# KONFIGURASI UTAMA (720x1280 @ 30fps - Silent Visual Storytelling 90 Detik)
 # ==============================================================================
 WIDTH = 720
 HEIGHT = 1280
@@ -144,7 +144,7 @@ def call_gemini(prompt, temperature=0.92):
         req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
 
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=120) as resp:
                 res = json.loads(resp.read().decode("utf-8"))
                 log(f"[Gemini Brain] Menggunakan model: {api_ver}/{model}")
                 return res["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -165,7 +165,7 @@ def call_gemini(prompt, temperature=0.92):
 
 
 # ==============================================================================
-# 2. SELF-RISET FYP + CONTINUOUS ONE-STAGE WORLD (SAFE ZONE & CINEMATIC)
+# 2. SELF-RISET FILM PENDEK BISU 90 DETIK (ZERO TEMPLATE, 8-10 ADEGAN)
 # ==============================================================================
 def riset_dan_rancang_dunia(slot_tema, history):
     riwayat_judul = history.get("used_titles", [])[-60:]
@@ -173,33 +173,36 @@ def riset_dan_rancang_dunia(slot_tema, history):
     riwayat_metafora = history.get("recent_metaphors", [])[-25:]
 
     konteks_waktu = {
-        "pagi_aktivitas": "audiens Indonesia di pagi hari sebelum berangkat kerja/kuliah",
-        "siang_istirahat": "audiens Indonesia di jam istirahat siang yang butuh jeda refleksi",
-        "sore_pulang": "audiens Indonesia sepulang kerja/aktivitas sore yang sedang lelah dan merenung"
+        "pagi_aktivitas": "audiens Indonesia di pagi hari sebelum beraktivitas",
+        "siang_istirahat": "audiens Indonesia di jam istirahat siang",
+        "sore_pulang": "audiens Indonesia sepulang kerja/aktivitas sore"
     }[slot_tema]
 
-    prompt = f"""Kamu adalah Art Director & Senior Creative Coder HTML5 Canvas 2D spesialis video Reels Viral (FYP).
+    prompt = f"""Kamu adalah Sutradara Film Pendek Bisu (Silent Animation) & Senior Creative Coder HTML5 Canvas 2D.
 
 MISI UTAMA:
-Buatkan 1 video **Continuous One-Stage Minimalist 2D Storytelling** berdurasi **38 sampai 42 detik** TANPA suara manusia (hanya musik piano/ambient lembut).
+Buatkan 1 **Film Pendek Storytelling Tanpa Narasi** berdurasi **90 detik (1 menit 30 detik)** untuk Reels/Shorts vertikal (`W=720`, `H=1280`).
 
-STANDAR DESAIN PROFESIONAL (WAJIB DIPATUHI):
-1. **SAFE ZONE (TIDAK BOLEH TERPOTONG):**
-   - Kanvas `W = 720`, `H = 1280`.
-   - Area teks narasi atas: `y = 80` sampai `y = 260`.
-   - Area aksi utama panggung & karakter: **`x = 120` sampai `x = 600`**, **`y = 460` sampai `y = 900`**.
-   - **JANGAN** taruh karakter, balon dialog, atau tag beban terlalu dekat pinggir layar (`x < 110` atau `x > 610`).
-   - Area bawah `y > 960` adalah area caption/UI Facebook Reels — **JANGAN** taruh elemen penting di bawah `y = 960`.
-2. **ATMOSFER & KONTRAS EMOSI (DILARANG LATAR POLOS):**
-   - Wajib gambar langit bergradien kaya, bulan/cahaya hangat (`drawMoon` / `drawSoftGlow`), awan bergerak (`drawCloud`), lantai berperspektif (`drawGroundFloor`), dan kontras warna antara sisi **dingin/sepi/beban** vs sisi **hangat/peduli/pulih**.
-3. **SATU DUNIA KONTINU + 4 BABAK ESKALASI:**
-   - **Babak 1 (`p = 0.00 - 0.22`):** *Hook 3 Detik.* Langsung terlihat visual kontras yang memancing penasaran. Karakter A salah paham / merasa sendirian + 1 balon dialog singkat.
-   - **Babak 2 (`p = 0.22 - 0.56`):** *Reveal & Eskalasi.* Buka sisi Karakter B yang diam-diam menanggung beban. **Label masalah (`TAGIHAN`, `LELAH`, `TARGET`, dll.) muncul satu per satu**. Hujan/awan/beban makin berat.
-   - **Babak 3 (`p = 0.56 - 0.80`):** *Turning Point & Gerak Mendekat.* Karakter A sadar, **BERJALAN MENDEKAT** ke Karakter B (posisi `x` wajib berpindah pakai `lerp`!), memberi dukungan/berbagi beban. Label masalah satu per satu memudar & hujan reda.
-   - **Babak 4 (`p = 0.80 - 1.00`):** *Resolusi Hangat.* Suasana cerah/hangat kembali, muncul `drawFloatingHearts` di antara mereka berdua, kamera kembali tenang.
+ATURAN EMAS (WAJIB DIPATUHI):
+1. **TANPA TEKS PENJELASAN SELAMA CERITA (`0%` Narasi):**
+   - Dari detik `0` sampai `77` (`p = 0.00 - 0.86`), **TIDAK ADA teks narasi di layar atas**.
+   - Cerita **HARUS** bisa dipahami 100% hanya dari **aksi, ekspresi, gestur, perpindahan tempat, dan interaksi karakter** (*pure show, don't tell*).
+   - Boleh sesekali memakai **label benda pendek (1 kata, misal `GAGAL`, `LEMBUR`, `TAGIHAN`, `PULANG`)** atau **balon kata super singkat (maks 2 kata)** jika benar-benar memperjelas adegan.
+2. **BANYAK ADEGAN KARAKTER (8 sampai 10 ADEGAN BERURUTAN):**
+   - Rancang 1 alur cerita utuh yang berkembang di **8–10 adegan berbeda** (masing-masing sekitar 8–10 detik) di dalam `world_js`:
+     - Adegan 1–2: Pembukaan situasi & rutinitas awal karakter.
+     - Adegan 3–5: Konflik, rintangan, kegagalan, atau pengorbanan yang dilakukan karakter dalam diam.
+     - Adegan 6–7: Titik terendah / salah paham / momen hampir menyerah.
+     - Adegan 8–9: Titik balik nyata (aksi kecil yang mengubah segalanya / bantuan / keberhasilan pelan).
+     - Adegan 10 (`p = 0.86 - 1.00`): Adegan akhir tenang & hangat — baru di sini sistem akan menampilkan `pesan_akhir`.
+   - Gunakan `if / else if` berdasarkan `p` (progres `0.0 - 1.0`) dengan transisi *fade* halus antar adegan (`alpha` masuk/keluar).
+3. **SAFE ZONE & VISUAL KAYA:**
+   - Area aksi karakter: `x = 110..610`, `y = 400..900`. Jangan taruh elemen penting di bawah `y = 950`.
+   - Setiap adegan wajib punya latar atmosfer yang hidup (langit/dinding bergradien, cahaya, bulan/matahari, awan, lantai, hujan, atau properti ruangan).
+   - Karakter wajib **bergerak, berjalan, duduk, menunduk, bangkit, berinteraksi** (gunakan `lerp`, `easeInOut`, `Math.sin(t)`).
 4. **RISET BARU (ZERO TEMPLATE):**
-   - Target penonton: {konteks_waktu}.
-   - Cari 1 insight kehidupan nyata Indonesia yang sunyi dan menampar hati.
+   - Target: {konteks_waktu}.
+   - Cari 1 cerita kehidupan nyata yang menyentuh, jujur, dan bukan curhat cengeng.
    - **DILARANG** mengulang:
      - Judul: {json.dumps(riwayat_judul, ensure_ascii=False)}
      - Topik: {json.dumps(riwayat_topik, ensure_ascii=False)}
@@ -207,40 +210,35 @@ STANDAR DESAIN PROFESIONAL (WAJIB DIPATUHI):
 
 HELPER SIAP PAKAI DI DALAM `world_js`:
 - Variabel: `ctx, W, H, t, p, DURATION, ACCENT`
-- Matematika: `clamp01(v), lerp(a, b, k), easeInOut(k), rangeP(p, start, end)`
+- Matematika: `clamp01(v), clamp(v, lo, hi), lerp(a, b, k), easeInOut(k), rangeP(p, start, end)`
 - Lingkungan:
   - `drawMoon(ctx, x, y, radius, alpha)`
   - `drawCloud(ctx, x, y, scale, alpha, color)`
   - `drawStars(ctx, t, count, alpha)`
   - `drawSoftGlow(ctx, x, y, radius, rgbaColor)`
   - `drawGroundFloor(ctx, floorY, topColor, bottomColor, glowX, glowColor)`
-  - `drawRain(ctx, t, intensity, color)` (`intensity` 0.0 - 1.0)
+  - `drawRain(ctx, t, intensity, color)`
   - `drawFloatingHearts(ctx, x, y, t, alpha)`
-- Karakter & UI (semua sudah *auto-clamp* anti terpotong!):
+- Karakter & UI (auto-clamp safe zone!):
   - `drawStickFigure(ctx, x, y, scale, pose, color, t, label)` -> pose: `'stand' | 'walk' | 'sit' | 'hold' | 'tired' | 'wave' | 'reach'`
-  - `drawPopBubble(ctx, x, y, text, align, showP)`
+  - `drawPopBubble(ctx, x, y, text, align, showP)` (maks 2 kata saja!)
   - `drawEscalatingTag(ctx, x, y, text, bgColor, textColor, showP)`
 
 TUGAS:
-Tulis **55 sampai 100 baris JavaScript Canvas 2D murni** untuk `world_js`. DILARANG menulis tag HTML, markdown, atau deklarasi `function`.
+Tulis **90 sampai 150 baris JavaScript Canvas 2D murni** untuk `world_js` yang memuat 8–10 adegan karakter berurutan dengan transisi halus. DILARANG menulis tag HTML, markdown, atau deklarasi `function`.
 
 Balas HANYA JSON valid (tanpa ```json):
 {{
-  "judul": "Judul puitis 3-5 kata",
-  "topik_riset": "1 kalimat insight kehidupan nyata",
-  "metafora_utama": "nama singkat metafora visual (2-4 kata)",
-  "durasi": 40,
+  "judul": "Judul film pendek 3-5 kata",
+  "topik_riset": "1 kalimat ringkasan alur cerita yang diriset",
+  "metafora_utama": "nama singkat konsep cerita (2-4 kata)",
+  "durasi": 90,
   "accent_color": "#F4C95D",
-  "cta_bawah": "Ajakan share singkat maksimal 6 kata",
-  "caption_fb": "Caption Facebook Reels 2 baris yang hangat + 4 hashtag relevan",
-  "captions": [
-    {{ "start_p": 0.00, "end_p": 0.22, "teks": "Hook pembuka tajam maksimal 8 kata.", "highlights": ["kata kunci"] }},
-    {{ "start_p": 0.22, "end_p": 0.42, "teks": "Kalimat pengungkap sisi lain.", "highlights": ["kata kunci"] }},
-    {{ "start_p": 0.42, "end_p": 0.60, "teks": "Puncak beban yang tak terlihat.", "highlights": ["kata kunci"] }},
-    {{ "start_p": 0.60, "end_p": 0.80, "teks": "Momen sadar dan saling mendekat.", "highlights": ["kata kunci"] }},
-    {{ "start_p": 0.80, "end_p": 1.00, "teks": "Pesan penutup yang membekas.", "highlights": ["kata kunci"] }}
-  ],
-  "world_js": "kode JS Canvas 2D kontinu di sini"
+  "pesan_akhir": "1 kalimat motivasi penutup yang dalam (maksimal 10 kata).",
+  "pesan_highlights": ["1-2 kata kunci"],
+  "cta_bawah": "Kirim ke yang lagi berjuang.",
+  "caption_fb": "Caption singkat 1 baris tajam + 4 hashtag relevan",
+  "world_js": "kode JS Canvas 2D 8-10 adegan berurutan di sini"
 }}"""
 
     raw = call_gemini(prompt, temperature=0.92)
@@ -251,15 +249,16 @@ Balas HANYA JSON valid (tanpa ```json):
     data = json.loads(raw)
 
     data.setdefault("topik_riset", data.get("judul", ""))
-    data.setdefault("metafora_utama", "dunia_kontinu")
+    data.setdefault("metafora_utama", "film_bisu")
     data.setdefault("accent_color", "#F4C95D")
+    data.setdefault("pesan_akhir", "Terus melangkah, pelan juga tetap sampai.")
+    data.setdefault("pesan_highlights", [])
     data.setdefault("cta_bawah", "")
-    data.setdefault("captions", [])
     data.setdefault("world_js", "")
-    durasi = max(36.0, min(46.0, float(data.get("durasi", 40))))
+    durasi = 90.0
     data["durasi"] = durasi
 
-    log(f"[Self-Riset AI] '{data['judul']}' | Metafora: {data['metafora_utama']} | {durasi:.1f} dtk")
+    log(f"[Self-Riset AI] Film Bisu '{data['judul']}' | Konsep: {data['metafora_utama']} | {durasi:.0f} dtk")
     return data, durasi
 
 
@@ -334,8 +333,8 @@ def buat_musik_ambient(durasi, out_wav="bgm.wav"):
                 "-t", str(durasi + 0.5),
                 "-af", (
                     f"loudnorm=I=-18:TP=-2.0:LRA=11,"
-                    f"afade=t=in:st=0:d=2.0,"
-                    f"afade=t=out:st={max(0.5, durasi - 3.0)}:d=3.0"
+                    f"afade=t=in:st=0:d=2.2,"
+                    f"afade=t=out:st={max(0.5, durasi - 3.5)}:d=3.5"
                 ),
                 "-ar", "44100", "-ac", "2",
                 out_wav
@@ -356,19 +355,20 @@ def buat_musik_ambient(durasi, out_wav="bgm.wav"):
     cmd = [
         "ffmpeg", "-y", "-f", "lavfi",
         "-i", f"aevalsrc='{expr}':s=44100:d={d}",
-        "-af", f"lowpass=f=1800,aecho=0.8:0.85:70:0.35,afade=t=in:st=0:d=2.0,afade=t=out:st={max(0.5, d-3.0)}:d=3.0,volume=0.72",
+        "-af", f"lowpass=f=1800,aecho=0.8:0.85:70:0.35,afade=t=in:st=0:d=2.2,afade=t=out:st={max(0.5, d-3.5)}:d=3.5,volume=0.72",
         out_wav
     ]
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
 
 
 # ==============================================================================
-# 4. MESIN LUKIS HTML5: PRO HELPER + AUTO-CLAMP SAFE ZONE
+# 4. MESIN LUKIS HTML5: SILENT VISUAL FILM (PESAN HANYA DI UJUNG)
 # ==============================================================================
 def build_html(storyboard, durasi):
-    captions_json = json.dumps(storyboard.get("captions", []), ensure_ascii=False)
     accent_json = json.dumps(storyboard.get("accent_color", "#F4C95D"), ensure_ascii=False)
     cta_json = json.dumps(storyboard.get("cta_bawah", ""), ensure_ascii=False)
+    pesan_json = json.dumps(storyboard.get("pesan_akhir", ""), ensure_ascii=False)
+    pesan_hi_json = json.dumps([h.lower() for h in storyboard.get("pesan_highlights", [])], ensure_ascii=False)
     world_js_json = json.dumps(storyboard.get("world_js", ""), ensure_ascii=False)
 
     html = f"""<!DOCTYPE html>
@@ -386,9 +386,10 @@ canvas {{ display: block; width: {WIDTH}px; height: {HEIGHT}px; }}
 <script>
 const W = {WIDTH}, H = {HEIGHT};
 const DURATION = {durasi:.3f};
-const CAPTIONS = {captions_json};
 const ACCENT = {accent_json};
 const CTA_BAWAH = {cta_json};
+const PESAN_AKHIR = {pesan_json};
+const PESAN_HIGHLIGHTS = {pesan_hi_json};
 const WORLD_JS_CODE = {world_js_json};
 
 const canvas = document.getElementById('stage');
@@ -497,7 +498,6 @@ function drawRain(ctx, t, intensity = 0.5, color = 'rgba(185, 215, 245, 0.38)') 
   ctx.restore();
 }}
 
-// Auto-Clamp Safe Zone: Tag beban tidak akan pernah terpotong pinggir layar!
 function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.92)', textColor = '#FFFFFF', showP = 1.0) {{
   const s = clamp01(showP);
   if (!text || s <= 0.01) return;
@@ -506,7 +506,7 @@ function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.92)',
   const tw = ctx.measureText(text).width;
   const pw = tw + 22, ph = 30;
   const safeX = clamp(x, pw / 2 + 28, W - pw / 2 - 28);
-  const safeY = clamp(y, 260, H - 250);
+  const safeY = clamp(y, 180, H - 250);
   const scale = s < 0.7 ? lerp(0.6, 1.06, s / 0.7) : lerp(1.06, 1.0, (s - 0.7) / 0.3);
 
   ctx.translate(safeX, safeY);
@@ -526,7 +526,6 @@ function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.92)',
   ctx.restore();
 }}
 
-// Auto-Clamp Safe Zone: Balon dialog tidak akan pernah terpotong pinggir layar!
 function drawPopBubble(ctx, x, y, text, align = 'center', showP = 1.0) {{
   const s = clamp01(showP);
   if (!text || s <= 0.01) return;
@@ -539,7 +538,7 @@ function drawPopBubble(ctx, x, y, text, align = 'center', showP = 1.0) {{
   if (align === 'right') boxLeft = x - pw + 18;
   boxLeft = clamp(boxLeft, 24, W - pw - 24);
   const safeCenterX = boxLeft + pw / 2;
-  const safeY = clamp(y, 275, H - 260);
+  const safeY = clamp(y, 190, H - 260);
   const by = safeY - ph - 10;
   const scale = s < 0.65 ? lerp(0.55, 1.05, s / 0.65) : lerp(1.05, 1.0, (s - 0.65) / 0.35);
 
@@ -673,7 +672,7 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
   ctx.restore();
 }}
 
-// Kompilasi aman fungsi dunia kontinu buatan Gemini
+// Kompilasi aman fungsi dunia multi-adegan buatan Gemini
 let worldFn = null;
 try {{
   worldFn = new Function(
@@ -704,26 +703,28 @@ function drawFallbackWorld(ctx, t, p) {{
 }}
 
 function drawTopCaptions(ctx, p) {{
-  const topGrad = ctx.createLinearGradient(0, 0, 0, 300);
-  topGrad.addColorStop(0, 'rgba(5, 9, 15, 0.88)');
-  topGrad.addColorStop(0.65, 'rgba(5, 9, 15, 0.45)');
-  topGrad.addColorStop(1, 'rgba(5, 9, 15, 0)');
-  ctx.fillStyle = topGrad;
-  ctx.fillRect(0, 0, W, 300);
+  // Bersih 100% dari teks penjelasan selama cerita berjalan (p < 0.86)
+  if (p < 0.86) return;
 
-  const active = CAPTIONS.find(c => p >= c.start_p && p <= c.end_p);
-  if (active && active.teks) {{
-    const localIn = rangeP(p, active.start_p, active.start_p + 0.045);
-    const localOut = 1.0 - rangeP(p, active.end_p - 0.04, active.end_p);
-    const alpha = Math.min(localIn, localOut);
+  // Gelapkan layar perlahan agar pesan penutup di ujung terasa dalam
+  const endP = rangeP(p, 0.86, 0.91);
+  const fadeOut = 1.0 - rangeP(p, 0.985, 1.0);
+  const alpha = endP * fadeOut;
 
+  ctx.save();
+  ctx.globalAlpha = alpha * 0.65;
+  ctx.fillStyle = '#05080f';
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+
+  if (PESAN_AKHIR) {{
     ctx.save();
     ctx.globalAlpha = alpha;
-    const yShift = (1 - easeInOut(localIn)) * 12;
-    ctx.font = 'bold 38px sans-serif';
-    const maxLineW = W - 110;
+    const yShift = (1 - easeInOut(endP)) * 18;
+    ctx.font = 'bold 42px sans-serif';
+    const maxLineW = W - 120;
     const spaceW = ctx.measureText(' ').width;
-    const words = active.teks.split(' ');
+    const words = PESAN_AKHIR.split(' ');
     const lines = [];
     let curLine = [], curW = 0;
 
@@ -737,35 +738,32 @@ function drawTopCaptions(ctx, p) {{
     }}
     if (curLine.length > 0) lines.push(curLine);
 
-    const highlights = (active.highlights || []).map(h => h.toLowerCase());
-    let startY = 136 + yShift;
+    let startY = H / 2 - ((lines.length - 1) * 28) + yShift;
     lines.forEach(lineWords => {{
       const totalW = lineWords.reduce((acc, w, i) => acc + ctx.measureText(w).width + (i > 0 ? spaceW : 0), 0);
       let dx = (W - totalW) / 2;
       ctx.textAlign = 'left';
       lineWords.forEach(w => {{
         const cleanW = w.toLowerCase().replace(/[.,!?…]/g, '');
-        const isHi = highlights.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
-        ctx.fillStyle = 'rgba(0,0,0,0.82)';
+        const isHi = PESAN_HIGHLIGHTS.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.85)';
         ctx.fillText(w, dx + 2, startY + 2);
         ctx.fillStyle = isHi ? ACCENT : '#F8FAFC';
         ctx.fillText(w, dx, startY);
         dx += ctx.measureText(w).width + spaceW;
       }});
-      startY += 50;
+      startY += 56;
     }});
     ctx.restore();
   }}
 
-  // Safe Zone Facebook Reels: CTA dinaikkan ke H - 270 (tidak pernah tertimpa caption Reels!)
-  if (CTA_BAWAH && p > 0.82) {{
-    const ctaAlpha = rangeP(p, 0.82, 0.89) * (1 - rangeP(p, 0.98, 1.0));
+  // CTA tipis di area aman Reels (H - 270)
+  if (CTA_BAWAH && p > 0.90) {{
+    const ctaAlpha = rangeP(p, 0.90, 0.94) * fadeOut;
     ctx.save();
     ctx.globalAlpha = ctaAlpha;
-    ctx.font = 'bold 26px sans-serif';
+    ctx.font = '600 24px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(0,0,0,0.82)';
-    ctx.fillText(CTA_BAWAH, W / 2 + 1, H - 268);
     ctx.fillStyle = ACCENT;
     ctx.fillText(CTA_BAWAH, W / 2, H - 270);
     ctx.restore();
@@ -819,7 +817,7 @@ window.renderFrame(0);
 
     with open("scene_dinamis.html", "w", encoding="utf-8") as f:
         f.write(html)
-    log("[Studio Visual] Pro Continuous HTML selesai dirakit.")
+    log("[Studio Visual] Silent Visual Film 90s HTML selesai dirakit.")
 
 
 # ==============================================================================
@@ -970,6 +968,7 @@ async def main():
         "judul": storyboard["judul"],
         "topik_riset": storyboard.get("topik_riset", ""),
         "metafora_utama": storyboard.get("metafora_utama", ""),
+        "pesan_akhir": storyboard.get("pesan_akhir", ""),
         "durasi_detik": round(durasi, 1),
         "video_id": video_id
     })
@@ -987,6 +986,7 @@ async def main():
         "last_title": storyboard["judul"],
         "topik_riset": storyboard.get("topik_riset", ""),
         "metafora_utama": storyboard.get("metafora_utama", ""),
+        "pesan_akhir": storyboard.get("pesan_akhir", ""),
         "durasi_detik": round(durasi, 1),
         "status": "SUCCESS"
     })
