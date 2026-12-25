@@ -1,0 +1,86 @@
+{
+  "episode_number": 40,
+  "topic": "Trik Pembagian 50 Cepat",
+  "challenge_question": "850 ÷ 50 = ?",
+  "challenge_answer": "17",
+  "art_direction": "Royal Slate Abacus Grid",
+  "diagram_type": "digit_split",
+  "fb_caption": "Mau bagi angka berapapun dengan 50 tanpa pakai porogapit atau kalkulator? Trik ini bakalan bikin kamu hitung secepat kilat cuma dalam 3 detik!\n\nKuncinya simpel banget: cukup kalikan angkanya dengan 2, lalu bagi dengan 100 (atau coret dua angka nol di belakang). Yuk coba buktikan sendiri!\n\nBerapa hasil dari 850 ÷ 50?\nTulis jawaban kamu di kolom komentar ya! Jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #BelajarMatematika #TrikPembagian #MatematikaMudah #EdukasiFacebook",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "MASIH BAGI POROGAPIT?!",
+      "visual_main": "650 ÷ 50 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal enam ratus lima puluh dibagi lima puluh, masih pakai porogapit yang ribet?",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK KANAN 💡",
+      "headline": "KALI 2 LALU BAGI 100!",
+      "visual_main": "650 ÷ 50",
+      "visual_sub": "Oke, perhatiin ya...",
+      "voice_text": "Oke, perhatiin ya! Triknya simpel banget, tinggal dikali dua terus dibagi seratus!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 ✏️",
+      "headline": "KALIKAN 2 DULU",
+      "visual_main": "650 × 2 = 1300",
+      "visual_sub": "Langkah Pertama",
+      "voice_text": "Pertama, kalikan angka enam ratus lima puluh dengan dua. Hasilnya seribu tiga ratus.",
+      "rate": "+4%",
+      "pitch": "+1Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 🎯",
+      "headline": "BAGI 100 (CORET 2 NOL)",
+      "visual_main": "1300 ÷ 100 = 13",
+      "visual_sub": "Hasil Akhir: 13",
+      "voice_text": "Kedua, tinggal bagi seratus atau coret dua nol di belakang. Jadi deh, jawabannya tiga belas. Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "KUIS 🧠",
+      "headline": "BERANI COBA SOAL INI?",
+      "visual_main": "850 ÷ 50 = ?",
+      "visual_sub": "Tulis di Kolom Komentar!",
+      "voice_text": "Sekarang coba tes sendiri deh! Berapa hasil dari delapan ratus lima puluh dibagi lima puluh? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW DULU 🔔",
+      "headline": "BELAJAR MATEMATIKA JADI SERU!",
+      "visual_main": "Trik Matematika 3 Detik",
+      "visual_sub": "Follow untuk trik harian lainnya!",
+      "voice_text": "Biar kamu makin jago dan cepat berhitung tanpa kalkulator, jangan lupa follow akun ini ya!",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    }
+  ],
+  "visual_system": {
+    "name": "Royal Slate Abacus Grid",
+    "bg_mode": "concentric_arcs",
+    "bg_dark": "#101226",
+    "bg_card": "#191D3A",
+    "accent": "#A78BFA",
+    "highlight": "#FACC15",
+    "success": "#34D399"
+  }
+}
