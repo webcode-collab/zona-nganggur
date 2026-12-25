@@ -1,25 +1,21 @@
 import os
-import re
 import json
 import time
 import math
 import base64
-import random
 import asyncio
 import subprocess
 import urllib.request
 import urllib.error
 from datetime import datetime, timezone, timedelta
-import edge_tts
 from playwright.async_api import async_playwright
 
 # ==============================================================================
-# KONFIGURASI UTAMA (720x1280 @ 30fps - Self-Riset + Full Self-Coding Engine)
+# KONFIGURASI UTAMA (720x1280 @ 30fps - Pure Visual Minimalist Storytelling)
 # ==============================================================================
 WIDTH = 720
 HEIGHT = 1280
 FPS = 30
-MIN_DURATION_SEC = 64.0
 WIB = timezone(timedelta(hours=7))
 
 FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
@@ -28,7 +24,6 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 HISTORY_FILE = "riwayat_nasihat.json"
 STATUS_FILE = "status_nasihat.json"
-RVC_MODEL_PATH = "suaraku.pth"
 
 
 def log(msg):
@@ -40,66 +35,7 @@ def build_url(*parts):
 
 
 # ==============================================================================
-# 0. KOLEKSI GAYA PAKAIAN HARIAN (PEMERAN UTAMA TETAP, PAKAIAN BERBEDA TIAP VIDEO)
-# ==============================================================================
-DAFTAR_GAYA_PAKAIAN = [
-    {
-        "id": "kaos_pendek_kasual",
-        "jenis": "kaos_pendek",
-        "label": "Kaos Pendek Kasual",
-        "pria": {"baju": "#2d6a8a", "celana": "#2b303a", "sepatu": "#1f2329", "aksesori": "jam"},
-        "wanita": {"baju": "#b56576", "celana": "#353945", "sepatu": "#2c2226", "aksesori": "tas_selempang"}
-    },
-    {
-        "id": "kemeja_panjang_rapi",
-        "jenis": "kemeja_panjang",
-        "label": "Kemeja Lengan Panjang",
-        "pria": {"baju": "#d8dee9", "celana": "#2e3440", "sepatu": "#3b2a22", "aksesori": "dasi_kendor"},
-        "wanita": {"baju": "#6d8a96", "celana": "#2e3440", "sepatu": "#3b2a22", "aksesori": "hijab_krem"}
-    },
-    {
-        "id": "jaket_hoodie_malam",
-        "jenis": "jaket_hoodie",
-        "label": "Jaket Hoodie",
-        "pria": {"baju": "#435058", "celana": "#1f242c", "sepatu": "#4a4e57", "aksesori": "tas_ransel"},
-        "wanita": {"baju": "#7b5e7b", "celana": "#252932", "sepatu": "#3d3f47", "aksesori": "hijab_abu"}
-    },
-    {
-        "id": "sweater_hangat",
-        "jenis": "sweater",
-        "label": "Sweater Rajut",
-        "pria": {"baju": "#8d5b4c", "celana": "#2c313c", "sepatu": "#231e1c", "aksesori": "jam"},
-        "wanita": {"baju": "#c9a66b", "celana": "#34302d", "sepatu": "#3a2e28", "aksesori": "syal"}
-    },
-    {
-        "id": "kemeja_pendek_harian",
-        "jenis": "kemeja_pendek",
-        "label": "Kemeja Lengan Pendek",
-        "pria": {"baju": "#4f775d", "celana": "#3a352f", "sepatu": "#2c2623", "aksesori": "none"},
-        "wanita": {"baju": "#5a6b8c", "celana": "#2c303a", "sepatu": "#262830", "aksesori": "tas_selempang"}
-    },
-    {
-        "id": "polo_kerah_santai",
-        "jenis": "polo",
-        "label": "Baju Polo Kerah",
-        "pria": {"baju": "#a44a3f", "celana": "#2b2f38", "sepatu": "#d8d8d8", "aksesori": "jam"},
-        "wanita": {"baju": "#4a8b7c", "celana": "#333842", "sepatu": "#e0ddd5", "aksesori": "none"}
-    }
-]
-
-
-def pilih_pakaian_hari_ini(history):
-    recent = history.get("recent_outfits", [])[-4:]
-    kandidat = [g for g in DAFTAR_GAYA_PAKAIAN if g["id"] not in recent]
-    if not kandidat:
-        kandidat = DAFTAR_GAYA_PAKAIAN
-    pilihan = random.choice(kandidat)
-    log(f"[Wardrobe] Gaya pakaian video ini: {pilihan['label']} ({pilihan['id']})")
-    return pilihan
-
-
-# ==============================================================================
-# 1. MANAJEMEN JADWAL WIB & ANTI-DUPLIKAT
+# 1. MANAJEMEN JADWAL PRIME TIME WIB & ANTI-DUPLIKAT
 # ==============================================================================
 def load_json(path, default):
     if os.path.exists(path):
@@ -120,12 +56,12 @@ def cek_jadwal_wib(now_wib):
     jam = now_wib.hour
     tgl = now_wib.strftime("%Y-%m-%d")
 
-    if 10 <= jam < 16:
-        return f"{tgl}_shift1_1200", "ekonomi", "12:00 WIB"
-    elif 16 <= jam < 20:
-        return f"{tgl}_shift2_1830", "rumah_tangga", "18:30 WIB"
+    if 5 <= jam < 10:
+        return f"{tgl}_shift1_0700", "pagi_aktivitas", "07:00 WIB"
+    elif 10 <= jam < 16:
+        return f"{tgl}_shift2_1200", "siang_istirahat", "12:00 WIB"
     else:
-        return f"{tgl}_shift3_2130", "beban_hidup", "21:30 WIB"
+        return f"{tgl}_shift3_1800", "sore_pulang", "18:00 WIB"
 
 
 def deteksi_model_terupdate():
@@ -178,7 +114,7 @@ def deteksi_model_terupdate():
     return ditemukan
 
 
-def call_gemini(prompt, temperature=0.95):
+def call_gemini(prompt, temperature=0.98):
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY belum diset di GitHub Secrets!")
 
@@ -208,7 +144,7 @@ def call_gemini(prompt, temperature=0.95):
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 res = json.loads(resp.read().decode("utf-8"))
-                log(f"[Gemini Brain] Menggunakan model terupdate: {api_ver}/{model}")
+                log(f"[Gemini Brain] Menggunakan model: {api_ver}/{model}")
                 return res["candidates"][0]["content"]["parts"][0]["text"].strip()
         except urllib.error.HTTPError as e:
             last_err = f"HTTP {e.code} ({api_ver}/{model})"
@@ -227,67 +163,72 @@ def call_gemini(prompt, temperature=0.95):
 
 
 # ==============================================================================
-# 2. SUTRADARA & PROGRAMMER AI: SELF-RISET TOPIK + FULL SELF-CODING
+# 2. SELF-RISET FYP (ZERO TEMPLATE) + FULL SELF-CODING ANIMASI SMOOTH
 # ==============================================================================
-def riset_ide_dan_storyboard(tema, history):
-    riwayat_judul = history.get("used_titles", [])[-45:]
-    riwayat_topik = history.get("recent_topics", [])[-20:]
-    riwayat_latar = history.get("recent_worlds", [])[-6:]
+def riset_ide_dan_storyboard(slot_tema, history):
+    riwayat_judul = history.get("used_titles", [])[-60:]
+    riwayat_topik = history.get("recent_topics", [])[-30:]
+    riwayat_metafora = history.get("recent_metaphors", [])[-25:]
 
-    # Hanya nama payung besarnya saja — tanpa contoh template!
-    nama_pilar = {
-        "ekonomi": "EKONOMI (keuangan, kerja, rezeki, atau realita biaya hidup)",
-        "rumah_tangga": "RUMAH TANGGA (dinamika pasangan, keluarga, orang tua, atau anak)",
-        "beban_hidup": "BEBAN HIDUP (psikologi, batin, tekanan sosial, waktu, atau proses pulih)"
-    }[tema]
+    konteks_waktu = {
+        "pagi_aktivitas": "audiens Indonesia yang baru bangun atau sedang bersiap berangkat kerja/kuliah di pagi hari",
+        "siang_istirahat": "audiens Indonesia yang sedang istirahat siang dan butuh jeda refleksi singkat",
+        "sore_pulang": "audiens Indonesia yang baru selesai bekerja/kuliah di sore hari dan sedang lelah atau merenung"
+    }[slot_tema]
 
-    prompt = f"""Kamu adalah Peneliti Perilaku Manusia, Sutradara Animasi Refleksi Kehidupan, sekaligus Senior Creative Coder HTML5 Canvas 2D Indonesia.
+    prompt = f"""Kamu adalah Penulis Storytelling Viral (FYP) sekaligus Senior Creative Coder HTML5 Canvas 2D Indonesia.
 
-TUGAS 1 — SELF-RISET TOPIK SEGAR (TANPA TEMPLATE):
-Payung tema shift ini: {nama_pilar}.
-Lakukan riset mandiri di dalam pikiranmu untuk menemukan 1 **sudut pandang/fenomena kehidupan nyata di Indonesia yang tajam, jarang dibahas, tapi sangat relate** di bawah payung tema tersebut.
-- DILARANG memakai klise/topik umum yang berulang.
+KONSEP VIDEO:
+- Video **TANPA SUARA MANUSIA** (hanya musik piano/ambient pelan). Visual, teks singkat di layar, dan gerakan animasi yang bercerita.
+- Durasi total ideal: **36 sampai 46 detik**, *slow-paced*, emosional, menenangkan, dan bikin orang berhenti scroll / merasa relate / ingin share.
+- Gaya visual: Minimalist 2D Storytelling di kanvas vertikal 720x1280. Karakter cukup **stick-figure putih/bersih** dengan gerakan smooth.
+
+TUGAS 1 — RISET MANDIRI (ZERO TEMPLATE, CARI YANG PALING FYP):
+Target penonton saat ini: {konteks_waktu}.
+Lakukan riset mandiri di dalam pikiranmu untuk menemukan **1 insight/fenomena kehidupan nyata yang sunyi, jarang dibahas, tapi sangat menampar hati dan berpotensi FYP**.
+Bebas pilih sudut pandang apa saja (hubungan, keluarga, orang tua, pertemanan, uang, lelah bekerja, ekspektasi diri, waktu, dll.).
 - DILARANG mengulang atau memparafrase judul ini: {json.dumps(riwayat_judul, ensure_ascii=False)}.
-- DILARANG mengulang topik/sudut pandang ini: {json.dumps(riwayat_topik, ensure_ascii=False)}.
-- DILARANG mengulang setting tempat pembuka ini: {json.dumps(riwayat_latar, ensure_ascii=False)}.
+- DILARANG mengulang topik ini: {json.dumps(riwayat_topik, ensure_ascii=False)}.
+- DILARANG mengulang metafora visual ini: {json.dumps(riwayat_metafora, ensure_ascii=False)}.
 
-TUGAS 2 — NASKAH & STRUKTUR BEBAS:
-Buatkan 1 konsep video Reels vertikal berdurasi 68 - 80 detik (total 125 - 145 kata).
-- Ending bebas dan organik sesuai cerita yang kamu riset (tidak harus di bukit/fajar).
-- Variasikan `badge` agar terasa manusiawi dan sesuai emosi.
-- Variasikan `accent_color` (hex warna sinematik yang cocok dengan suasana video).
+TUGAS 2 — STRUKTUR ADEGAN (5 sampai 7 scene, durasi per scene 5.5 - 8.0 detik):
+- Tiap scene punya `teks_atas`: **1 kalimat pendek yang tajam & mudah dibaca** (maksimal 8-12 kata).
+- Gunakan `highlight_words` (1-2 kata kunci) untuk diwarnai aksen hangat.
+- Adegan terakhir harus meninggalkan kesan mendalam + ajakan halus di `cta_bawah` (misal: "Kirim ke orang yang sedang kamu ingat." atau kosongkan jika lebih cocok diam).
 
-TUGAS 3 — FULL SELF-CODING `latar_koding_js` (WAJIB UNIK SETIAP SCENE):
-- Ukuran kanvas: W = 720, H = 1280.
-- Pemeran utama digambar otomatis di y=985 (kaki), tinggi ~330-380px, x sekitar 360 (atau 270/450 jika pasangan).
-- Untuk SETIAP scene, tulis 10 - 25 baris JavaScript Canvas 2D murni untuk melukis **seluruh dunia** (langit/dinding bergradien, arsitektur nyata, pencahayaan sinematik, atmosfer bergerak pakai variabel `t`, dan properti cerita).
-- Variabel tersedia: `ctx`, `W`, `H`, `t` (detik global), `localP` (0.0 sampai 1.0).
-- DILARANG menulis tag HTML, markdown, atau deklarasi fungsi baru. Tulis baris perintah `ctx...` saja.
-- Pastikan bagian atas (y < 390) relatif gelap/tenang agar teks narasi terbaca jelas.
+TUGAS 3 — FULL SELF-CODING `scene_js` (WAJIB SMOOTH & BEDA SETIAP VIDEO):
+- Ukuran kanvas: `W = 720`, `H = 1280`.
+- Area aman teks atas: `y < 330` (biarkan relatif gelap/bersih).
+- Area utama animasi: `y = 350` sampai `y = 1120`.
+- Untuk SETIAP scene, tulis **18 - 40 baris JavaScript Canvas 2D murni** yang melukis seluruh latar, metafora visual, perubahan atmosfer, dan karakter stick-figure.
+- **WAJIB SMOOTH & TIDAK KAKU**:
+  - Gunakan `easeInOut(localP)` atau `lerp(a, b, easeInOut(localP))` untuk perpindahan posisi/skala.
+  - Gunakan `Math.sin(t * ...)` dan `Math.cos(t * ...)` untuk gerakan organik (mengambang, bernapas, angin, awan, ombak, cahaya berdenyut).
+- Variabel tersedia: `ctx`, `W`, `H`, `t` (detik global), `localP` (0.0 sampai 1.0), `ACCENT` (hex warna).
+- Helper bawaan yang siap kamu panggil di dalam `scene_js`:
+  - `lerp(a, b, p)`, `easeInOut(p)`
+  - `drawStickFigure(ctx, x, y, scale, pose, color, t, label)` -> pose: `'stand' | 'walk' | 'sit' | 'hold' | 'tired' | 'wave' | 'reach'` (gerakan tangan, kepala, dan langkah sudah otomatis smooth pakai `t`)
+  - `drawSpeechBubble(ctx, x, y, text, align, alpha)` -> align: `'left' | 'right' | 'center'`
+  - `drawLabelTag(ctx, x, y, text, bgColor, textColor, alpha)` -> tag beban/objek (contoh: `'TAGIHAN'`, `'LELAH'`, `'MIMPI'`)
+  - `drawRain(ctx, t, count, color)`
+  - `drawStars(ctx, t, count)`
+  - `drawSoftGlow(ctx, x, y, radius, rgbaColor)`
+- DILARANG menulis tag HTML, markdown, atau deklarasi `function`. Tulis perintah gambar langsung saja.
 
-Balas HANYA JSON valid (tanpa ```json) dengan struktur:
+Balas HANYA JSON valid (tanpa ```json):
 {{
   "judul": "Judul puitis 3-5 kata",
-  "topik_riset": "Ringkasan 1 kalimat sudut pandang unik yang kamu temukan dari self-riset",
-  "accent_color": "#FFD166",
-  "suara": "id-ID-ArdiNeural",
+  "topik_riset": "Ringkasan 1 kalimat insight kehidupan nyata yang ditemukan",
+  "metafora_utama": "nama singkat metafora visual unik (2-4 kata)",
+  "accent_color": "#F4C95D",
+  "cta_bawah": "Ajakan share singkat di akhir atau string kosong",
   "caption_fb": "Caption Facebook Reels 2 baris yang hangat + 4 hashtag relevan",
-  "setting_utama": "nama singkat setting tempat utama (2-3 kata)",
   "scenes": [
     {{
-      "hook_layer": "hook_1 | story | hook_2 | hook_3 | closing",
-      "badge": "1-2 kata organik",
-      "akting": "bisik_lelah | tertahan_haru | renung_dalam | hangat_menguatkan | penuh_harap",
-      "narasi": "1 kalimat tutur percakapan 11-14 kata dengan koma (,) atau elipsis (...).",
-      "highlight_words": ["1 atau 2 kata kunci dari narasi"],
-      "latar": "nama_lokasi_bebas_snake_case",
-      "kamera": "wide_shot | medium_shot | closeup_wajah | over_shoulder | pan_geser | zoom_out_lega",
-      "pose": "menunduk_lelah | pijat_kening | tatap_jauh | peluk_lutut | pasangan_renggang | pasangan_menoleh | pasangan_mendekat | tarik_napas_lega | angkat_wajah_tenang",
-      "simbol": "benang_beban | struk_melayang | hati_retak | pikiran_kusut | perisai_cahaya | hati_pulih | cahaya_hangat | none",
-      "gender": "pria atau wanita",
-      "keramaian": 0,
-      "latar_koding_js": "kode JS Canvas 2D lengkap 10-25 baris di sini",
-      "objek_depan_js": "opsional 1-5 baris JS untuk elemen foreground di depan kaki karakter"
+      "durasi": 6.5,
+      "teks_atas": "1 kalimat pendek yang tajam dan emosional.",
+      "highlight_words": ["kata kunci"],
+      "scene_js": "18-40 baris JS Canvas 2D murni yang smooth"
     }}
   ]
 }}"""
@@ -298,295 +239,71 @@ Balas HANYA JSON valid (tanpa ```json) dengan struktur:
     if s_idx != -1 and e_idx != -1:
         raw = raw[s_idx:e_idx + 1]
     data = json.loads(raw)
-    data["tema"] = tema
-    data.setdefault("topik_riset", data["judul"])
-    data.setdefault("accent_color", "#FFD166")
-    data.setdefault("setting_utama", data["scenes"][0].get("latar", "malam_kota"))
+    data.setdefault("topik_riset", data.get("judul", ""))
+    data.setdefault("metafora_utama", "metafora_bebas")
+    data.setdefault("accent_color", "#F4C95D")
+    data.setdefault("cta_bawah", "")
 
-    while len(data["scenes"]) < 9:
-        sc_last = data["scenes"][-1]
-        data["scenes"].append({
-            "hook_layer": "closing",
-            "badge": "UNTUKMU",
-            "akting": "penuh_harap",
-            "narasi": "Tarik napas pelan malam ini... langkah kecilmu hari ini tetap sangat berarti.",
-            "highlight_words": ["sangat berarti"],
-            "latar": sc_last.get("latar", "malam_tenang") + "_akhir",
-            "kamera": "zoom_out_lega",
-            "pose": "angkat_wajah_tenang",
-            "simbol": "cahaya_hangat",
-            "gender": sc_last.get("gender", "pria"),
-            "keramaian": 0,
-            "latar_koding_js": sc_last.get("latar_koding_js", ""),
-            "objek_depan_js": ""
-        })
+    scenes = data.get("scenes", [])
+    if len(scenes) < 4:
+        raise RuntimeError("Jumlah scene dari Gemini terlalu sedikit.")
 
-    log(f"[Self-Riset AI] '{data['judul']}' | Riset: {data['topik_riset']}")
-    return data
-
-
-# ==============================================================================
-# 3. STUDIO VOKAL MIKRO-FRASA PENUH EMOSI + DUKUNGAN RVC (suaraku.pth)
-# ==============================================================================
-def bersihkan_teks_tts(teks):
-    t = re.sub(r'\.{2,}', ', ', teks)
-    t = re.sub(r'[—–]+', ', ', t)
-    t = re.sub(r'[^\w\s,\.\?\!\-\'"]', ' ', t)
-    t = re.sub(r'\s+', ' ', t).strip(' ,.-')
-    return t
-
-
-def pecah_mikro_frasa(kalimat, akting):
-    raw_potongan = re.split(r'(?<=[,…—])\s*|\.{2,}\s*', kalimat)
-    potongan = []
-    for p in raw_potongan:
-        bersih = bersihkan_teks_tts(p)
-        if re.search(r'[a-zA-Z0-9]', bersih):
-            potongan.append(bersih)
-
-    if not potongan:
-        fallback = bersihkan_teks_tts(kalimat) or "Tarik napas pelan sejenak"
-        return [(fallback, "-8%", "-2Hz", 0.0)]
-
-    hasil = []
-    for i, frasa in enumerate(potongan):
-        if akting in ("bisik_lelah", "tertahan_haru"):
-            rate = "-10%" if i == 0 else "-17%"
-            pitch = "-3Hz" if i == 0 else "-5Hz"
-            jeda_mikro = 0.0 if i == 0 else 0.34
-        elif akting == "renung_dalam":
-            rate = "-7%" if i == 0 else "-13%"
-            pitch = "-1Hz" if i == 0 else "-4Hz"
-            jeda_mikro = 0.0 if i == 0 else 0.28
-        else:
-            rate = "-5%" if i == 0 else "-8%"
-            pitch = "+0Hz" if i == 0 else "+2Hz"
-            jeda_mikro = 0.0 if i == 0 else 0.22
-        hasil.append((frasa, rate, pitch, jeda_mikro))
-    return hasil
-
-
-def konversi_ke_suaraku_rvc(in_mp3, out_mp3):
-    if not os.path.exists(RVC_MODEL_PATH):
-        return False
-    try:
-        log(f"[RVC Voice Clone] Mengubah karakter vokal ke {RVC_MODEL_PATH}...")
-        from rvc_python.infer import RVCInference
-        rvc_wav = "_rvc_raw.wav"
-        rvc = RVCInference(device="cpu")
-        rvc.load_model(RVC_MODEL_PATH)
-        rvc.set_params(f0method="rmvpe", f0up_key=0, index_rate=0.75, protect=0.33)
-        rvc.infer_file(in_mp3, rvc_wav)
-        if os.path.exists(rvc_wav) and os.path.getsize(rvc_wav) > 1000:
-            subprocess.run([
-                "ffmpeg", "-y", "-i", rvc_wav,
-                "-af", "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11",
-                "-c:a", "libmp3lame", "-b:a", "192k", out_mp3
-            ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-            log("[RVC Voice Clone] Berhasil mengkloning warna suaramu!")
-            return True
-    except Exception as e:
-        log(f"[RVC Voice Clone] Lewati RVC ({e}), gunakan vokal mikro-frasa.")
-    return False
-
-
-async def rekam_studio_vokal(storyboard, out_mp3="voice.mp3"):
-    suara_utama = "id-ID-ArdiNeural"
-    suara_cadangan = "id-ID-GadisNeural"
-
-    jeda_akhir_scene = {
-        "bisik_lelah": 0.72,
-        "tertahan_haru": 0.68,
-        "renung_dalam": 0.58,
-        "hangat_menguatkan": 0.52,
-        "penuh_harap": 0.75
-    }
-
-    concat_list = []
+    # Hitung timeline otomatis dari durasi tiap scene
+    cur_t = 0.0
     scene_timings = []
-    current_time = 0.0
-    sub_counter = 0
-
-    scenes = storyboard["scenes"]
-    idx = 0
-    while idx < len(scenes):
-        if current_time >= 76.0 and idx >= 8:
-            break
-
-        sc = scenes[idx]
-        akting = sc.get("akting", "renung_dalam")
-        teks = sc["narasi"].strip()
-        mikro_list = pecah_mikro_frasa(teks, akting)
-
-        scene_start = current_time
-        for _, (frasa, rate, pitch, jeda_mikro) in enumerate(mikro_list):
-            if jeda_mikro > 0:
-                jm_wav = f"_jm_{sub_counter}.wav"
-                subprocess.run([
-                    "ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
-                    "-t", str(jeda_mikro), jm_wav
-                ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-                concat_list.append(jm_wav)
-                current_time += jeda_mikro
-
-            seg_mp3 = f"_seg_{sub_counter}.mp3"
-            seg_wav = f"_seg_{sub_counter}.wav"
-            sub_counter += 1
-
-            await asyncio.sleep(0.35)
-            sukses = False
-            for attempt in range(1, 5):
-                voice_use = suara_utama if attempt <= 2 else suara_cadangan
-                rate_use = rate if attempt <= 2 else "-5%"
-                pitch_use = pitch if attempt <= 2 else "+0Hz"
-                try:
-                    comm = edge_tts.Communicate(
-                        text=frasa,
-                        voice=voice_use,
-                        rate=rate_use,
-                        pitch=pitch_use
-                    )
-                    with open(seg_mp3, "wb") as f:
-                        async for chunk in comm.stream():
-                            if chunk["type"] == "audio":
-                                f.write(chunk["data"])
-                    if os.path.exists(seg_mp3) and os.path.getsize(seg_mp3) > 600:
-                        sukses = True
-                        break
-                except Exception as e:
-                    log(f"[Studio Vokal] Retry mikro-frasa {sub_counter} ('{frasa}') percobaan {attempt}: {e}")
-                    await asyncio.sleep(1.5 * attempt)
-
-            if not sukses:
-                log(f"[Studio Vokal] Melewati mikro-frasa '{frasa}' dengan jeda hening 0.3 dtk.")
-                subprocess.run([
-                    "ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
-                    "-t", "0.3", seg_wav
-                ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-            else:
-                subprocess.run([
-                    "ffmpeg", "-y", "-i", seg_mp3, "-ar", "44100", "-ac", "2", seg_wav
-                ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-
-            seg_dur = float(subprocess.check_output([
-                "ffprobe", "-v", "error", "-show_entries", "format=duration",
-                "-of", "default=noprint_wrappers=1:nokey=1", seg_wav
-            ]).decode().strip())
-
-            concat_list.append(seg_wav)
-            current_time += seg_dur
-
-        speak_end = current_time
-        jeda_dur = jeda_akhir_scene.get(akting, 0.58)
-        jeda_wav = f"_jeda_{idx}.wav"
-        subprocess.run([
-            "ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
-            "-t", str(jeda_dur), jeda_wav
-        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-
-        concat_list.append(jeda_wav)
-        current_time += jeda_dur
-
+    for idx, sc in enumerate(scenes):
+        dur = float(sc.get("durasi", 6.5))
+        dur = max(4.5, min(9.5, dur))
         scene_timings.append({
             "index": idx,
-            "start": scene_start,
-            "end": current_time,
-            "speak_end": speak_end,
-            "hook_layer": sc.get("hook_layer", "story"),
-            "badge": sc.get("badge", "RENUNGKAN").upper(),
-            "narasi": teks,
-            "highlights": [h.lower() for h in sc.get("highlight_words", [])],
-            "latar": sc.get("latar", "malam_kota"),
-            "kamera": sc.get("kamera", "wide_shot"),
-            "pose": sc.get("pose", "menunduk_lelah"),
-            "simbol": sc.get("simbol", "none"),
-            "gender": sc.get("gender", "pria"),
-            "keramaian": int(sc.get("keramaian", 0) or 0),
-            "latar_koding_js": str(sc.get("latar_koding_js", "") or ""),
-            "objek_depan_js": str(sc.get("objek_depan_js", "") or ""),
-            "akting": akting
+            "start": cur_t,
+            "end": cur_t + dur,
+            "durasi": dur,
+            "teks_atas": str(sc.get("teks_atas", "")).strip(),
+            "highlights": [h.lower() for h in sc.get("highlight_words", []) if h],
+            "scene_js": str(sc.get("scene_js", "") or "")
         })
+        cur_t += dur
 
-        idx += 1
-        if idx == len(scenes) and current_time < MIN_DURATION_SEC and len(scenes) < 15:
-            scenes.append({
-                "hook_layer": "closing",
-                "badge": "INGAT YA",
-                "akting": "penuh_harap",
-                "narasi": "Kamu enggak pernah benar-benar sendirian... pelan-pelan semua badai ini pasti lewat.",
-                "highlight_words": ["pasti lewat"],
-                "latar": sc.get("latar", "malam_tenang") + "_lanjut",
-                "kamera": "zoom_out_lega",
-                "pose": "angkat_wajah_tenang",
-                "simbol": "cahaya_hangat",
-                "gender": sc.get("gender", "pria"),
-                "keramaian": 0,
-                "latar_koding_js": sc.get("latar_koding_js", ""),
-                "objek_depan_js": ""
-            })
-
-    with open("_concat.txt", "w", encoding="utf-8") as cf:
-        for fn in concat_list:
-            cf.write(f"file '{os.path.abspath(fn)}'\n")
-
-    vocal_master_filter = (
-        "highpass=f=85,"
-        "equalizer=f=195:width_type=o:width=1.4:g=4.2,"
-        "equalizer=f=4800:width_type=o:width=1.2:g=-4.5,"
-        "equalizer=f=7600:width_type=o:width=1.5:g=-3.0,"
-        "acompressor=threshold=-18dB:ratio=2.4:attack=15:release=180,"
-        "aecho=0.85:0.88:28:0.14"
-    )
-
-    subprocess.run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "_concat.txt",
-        "-af", vocal_master_filter,
-        "-c:a", "libmp3lame", "-b:a", "192k", "_guide_voice.mp3"
-    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-
-    if not konversi_ke_suaraku_rvc("_guide_voice.mp3", out_mp3):
-        os.replace("_guide_voice.mp3", out_mp3)
-
-    log(f"[Studio Vokal Emosional] Selesai! Total durasi {current_time:.1f} detik ({len(scene_timings)} scenes).")
-    return current_time, scene_timings
+    log(f"[Self-Riset AI] '{data['judul']}' | Metafora: {data['metafora_utama']} | {len(scene_timings)} scenes | {cur_t:.1f} dtk")
+    return data, cur_t, scene_timings
 
 
 # ==============================================================================
-# 4. MUSIK STUDIO: 3 LAPIS INSTRUMEN KONTINU PENUH DARI AWAL SAMPAI AKHIR
+# 3. MUSIK STUDIO: AMBIENT PIANO & PAD LEMBUT (TANPA SUARA MANUSIA)
 # ==============================================================================
-def buat_musik_piano_dan_string(durasi, out_wav="bgm.wav"):
-    d = durasi + 1.5
+def buat_musik_ambient(durasi, out_wav="bgm.wav"):
+    d = durasi + 1.0
     pad = (
-        "0.14*sin(2*PI*t*(if(lt(mod(t,16),4),220.00,if(lt(mod(t,16),8),174.61,if(lt(mod(t,16),12),261.63,196.00))))) + "
-        "0.11*sin(2*PI*t*(if(lt(mod(t,16),4),261.63,if(lt(mod(t,16),8),220.00,if(lt(mod(t,16),12),329.63,246.94))))) + "
-        "0.09*sin(2*PI*t*(if(lt(mod(t,16),4),329.63,if(lt(mod(t,16),8),261.63,if(lt(mod(t,16),12),392.00,293.66)))))"
+        "0.16*sin(2*PI*t*(if(lt(mod(t,20),5),220.00,if(lt(mod(t,20),10),174.61,if(lt(mod(t,20),15),261.63,196.00))))) + "
+        "0.12*sin(2*PI*t*(if(lt(mod(t,20),5),261.63,if(lt(mod(t,20),10),220.00,if(lt(mod(t,20),15),329.63,246.94))))) + "
+        "0.08*sin(2*PI*t*(if(lt(mod(t,20),5),329.63,if(lt(mod(t,20),10),261.63,if(lt(mod(t,20),15),392.00,293.66)))))"
     )
     arp = (
-        "0.18*sin(2*PI*t*(if(lt(mod(t,4),1),440.00,if(lt(mod(t,4),2),523.25,if(lt(mod(t,4),3),659.25,523.25)))))*"
-        "exp(-1.35*mod(t,1))"
+        "0.18*sin(2*PI*t*(if(lt(mod(t,5),1.25),440.00,if(lt(mod(t,5),2.5),523.25,if(lt(mod(t,5),3.75),659.25,523.25)))))*"
+        "exp(-1.15*mod(t,1.25))"
     )
     bass = (
-        "0.16*sin(2*PI*t*(if(lt(mod(t,16),4),110.00,if(lt(mod(t,16),8),87.31,if(lt(mod(t,16),12),130.81,98.00)))))"
+        "0.15*sin(2*PI*t*(if(lt(mod(t,20),5),110.00,if(lt(mod(t,20),10),87.31,if(lt(mod(t,20),15),130.81,98.00)))))"
     )
     expr = f"({pad}) + ({arp}) + ({bass})"
     cmd = [
         "ffmpeg", "-y", "-f", "lavfi",
         "-i", f"aevalsrc='{expr}':s=44100:d={d}",
-        "-af", f"lowpass=f=880,aecho=0.82:0.88:85:0.42,afade=t=in:st=0:d=1.8,afade=t=out:st={max(0.5, d-2.5)}:d=2.5,volume=0.58",
+        "-af", f"lowpass=f=820,aecho=0.82:0.88:95:0.46,afade=t=in:st=0:d=2.0,afade=t=out:st={max(0.5, d-3.0)}:d=3.0,volume=0.68",
         out_wav
     ]
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    log("[Musik Studio] Aransemen 3-lapis kontinu (Pad + Piano Arpeggio + Sub-Bass) selesai.")
+    log("[Musik Studio] Ambient piano & pad lembut selesai dibuat.")
 
 
 # ==============================================================================
-# 5. MESIN LUKIS PROSEDURAL: PEMERAN UTAMA TETAP + FULL SELF-CODING WORLD
+# 4. MESIN LUKIS HTML5: SMOOTH HELPER + FULL SELF-CODING SCENE
 # ==============================================================================
-def build_multiscene_html(storyboard, durasi, scene_timings, outfit_hari_ini):
+def build_html(storyboard, durasi, scene_timings):
     scenes_json = json.dumps(scene_timings, ensure_ascii=False)
-    judul_json = json.dumps(storyboard["judul"], ensure_ascii=False)
-    outfit_json = json.dumps(outfit_hari_ini, ensure_ascii=False)
-    accent_json = json.dumps(storyboard.get("accent_color", "#FFD166"), ensure_ascii=False)
+    accent_json = json.dumps(storyboard.get("accent_color", "#F4C95D"), ensure_ascii=False)
+    cta_json = json.dumps(storyboard.get("cta_bawah", ""), ensure_ascii=False)
 
     html = f"""<!DOCTYPE html>
 <html lang="id">
@@ -594,7 +311,7 @@ def build_multiscene_html(storyboard, durasi, scene_timings, outfit_hari_ini):
 <meta charset="UTF-8">
 <style>
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-body {{ width: {WIDTH}px; height: {HEIGHT}px; overflow: hidden; background: #080b10; }}
+body {{ width: {WIDTH}px; height: {HEIGHT}px; overflow: hidden; background: #0b111a; }}
 canvas {{ display: block; width: {WIDTH}px; height: {HEIGHT}px; }}
 </style>
 </head>
@@ -603,518 +320,289 @@ canvas {{ display: block; width: {WIDTH}px; height: {HEIGHT}px; }}
 <script>
 const W = {WIDTH}, H = {HEIGHT};
 const DURATION = {durasi:.3f};
-const JUDUL = {judul_json};
 const SCENES = {scenes_json};
-const OUTFIT = {outfit_json};
 const ACCENT = {accent_json};
+const CTA_BAWAH = {cta_json};
 
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
 
-const crowdPool = Array.from({{length: 10}}, (_, i) => ({{
-  baseX: 60 + ((i * 145) % 680),
-  dir: i % 2 === 0 ? 1 : -1,
-  spd: 18 + (i % 4) * 12,
-  scale: 0.42 + (i % 3) * 0.11,
-  shirt: ['#394961', '#5a4450', '#41574c', '#6b5342', '#3a4254'][i % 5],
-  pants: ['#1c212b', '#262328', '#1e2422'][i % 3],
-  gender: i % 2 === 0 ? 'pria' : 'wanita',
-  jenis: ['kaos_pendek', 'kemeja_panjang', 'jaket_hoodie', 'sweater'][i % 4],
-  hasUmbrella: (i % 3 === 0)
-}}));
-
-function lerp(a, b, t) {{ return a + (b - a) * Math.max(0, Math.min(1, t)); }}
-function easeInOut(t) {{ t = Math.max(0, Math.min(1, t)); return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }}
-
-// Kompilasi aman untuk latar_koding_js & objek_depan_js yang ditulis Gemini per scene
-const bgRenderers = SCENES.map(sc => {{
-  const code = (sc.latar_koding_js || '').trim();
-  if (!code) return null;
-  try {{
-    return new Function('ctx', 'W', 'H', 't', 'localP', code);
-  }} catch (e) {{
-    return null;
-  }}
-}});
-
-const fgRenderers = SCENES.map(sc => {{
-  const code = (sc.objek_depan_js || '').trim();
-  if (!code) return null;
-  try {{
-    return new Function('ctx', 'W', 'H', 't', 'localP', code);
-  }} catch (e) {{
-    return null;
-  }}
-}});
-
-function drawFallbackAtmosphere(ctx, t, localP, sceneIndex) {{
-  const hue = (210 + sceneIndex * 27) % 360;
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, `hsl(${{hue}}, 28%, 8%)`);
-  bg.addColorStop(0.65, `hsl(${{(hue + 18) % 360}}, 26%, 16%)`);
-  bg.addColorStop(1, '#090c12');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
-  const glow = ctx.createRadialGradient(W / 2, 620, 20, W / 2, 620, 380);
-  glow.addColorStop(0, 'rgba(255, 205, 130, 0.20)');
-  glow.addColorStop(1, 'rgba(255, 205, 130, 0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 260, W, 760);
-  ctx.fillStyle = '#0d1119';
-  ctx.fillRect(0, 935, W, 345);
+function lerp(a, b, p) {{
+  p = Math.max(0, Math.min(1, p));
+  return a + (b - a) * p;
 }}
 
-function drawWorldArchitecture(ctx, latar, t, localP, extraCrowd = 0, sceneIndex = 0) {{
-  const fn = bgRenderers[sceneIndex];
+function easeInOut(p) {{
+  p = Math.max(0, Math.min(1, p));
+  return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+}}
+
+function drawSoftGlow(ctx, x, y, radius, rgbaColor) {{
+  const g = ctx.createRadialGradient(x, y, 4, x, y, Math.max(10, radius));
+  g.addColorStop(0, rgbaColor || 'rgba(244, 201, 93, 0.35)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(x, y, Math.max(10, radius), 0, Math.PI * 2);
+  ctx.fill();
+}}
+
+function drawStars(ctx, t, count = 36) {{
+  ctx.save();
+  for (let i = 0; i < count; i++) {{
+    const sx = ((i * 173) % (W - 40)) + 20;
+    const sy = ((i * 97) % 520) + 30;
+    const a = 0.20 + 0.52 * (0.5 + 0.5 * Math.sin(t * 1.1 + i * 1.7));
+    const r = (i % 3 === 0) ? 2.2 : 1.3;
+    ctx.fillStyle = `rgba(255, 248, 225, ${{a}})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy, r, 0, Math.PI * 2);
+    ctx.fill();
+  }}
+  ctx.restore();
+}}
+
+function drawRain(ctx, t, count = 48, color = 'rgba(185, 215, 245, 0.30)') {{
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.6;
+  ctx.lineCap = 'round';
+  for (let i = 0; i < count; i++) {{
+    const rx = ((i * 97 + t * 48) % (W + 100)) - 50;
+    const ry = ((i * 131 + t * 380) % (H + 120)) - 60;
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(rx - 9, ry + 28);
+    ctx.stroke();
+  }}
+  ctx.restore();
+}}
+
+function drawLabelTag(ctx, x, y, text, bgColor = 'rgba(18,24,34,0.86)', textColor = '#F8FAFC', alpha = 1.0) {{
+  if (!text || alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha *= Math.max(0, Math.min(1, alpha));
+  ctx.font = 'bold 18px sans-serif';
+  const tw = ctx.measureText(text).width;
+  const pw = tw + 24, ph = 34;
+  ctx.fillStyle = bgColor;
+  ctx.strokeStyle = 'rgba(255,255,255,0.24)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 9);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = textColor;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, x, y + 1);
+  ctx.restore();
+}}
+
+function drawSpeechBubble(ctx, x, y, text, align = 'center', alpha = 1.0) {{
+  if (!text || alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha *= Math.max(0, Math.min(1, alpha));
+  ctx.font = '600 20px sans-serif';
+  const tw = ctx.measureText(text).width;
+  const pw = Math.min(380, tw + 36), ph = 48;
+  let bx = x - pw / 2;
+  if (align === 'left') bx = x;
+  if (align === 'right') bx = x - pw;
+  const by = y - ph;
+
+  ctx.fillStyle = 'rgba(250, 248, 242, 0.94)';
+  ctx.strokeStyle = 'rgba(28, 34, 44, 0.22)';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.roundRect(bx, by, pw, ph, 14);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = 'rgba(250, 248, 242, 0.94)';
+  ctx.beginPath();
+  ctx.moveTo(x - 8, by + ph);
+  ctx.lineTo(x + 8, by + ph);
+  ctx.lineTo(x, by + ph + 10);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#1d2430';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, bx + pw / 2, by + ph / 2 + 1);
+  ctx.restore();
+}}
+
+// Stick-figure smooth & organik menggunakan waktu t
+function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9', t = 0, label = '') {{
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 5.2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const breath = Math.sin(t * 2.2) * 2.2;
+  const sway = Math.sin(t * 1.4) * 3.0;
+  const walk = Math.sin(t * 4.6);
+
+  // kepala dengan napas halus
+  const headX = pose === 'tired' ? 8 + sway * 0.4 : sway * 0.5;
+  const headY = (pose === 'tired' ? -102 : -110) + breath * 0.7;
+  ctx.beginPath();
+  ctx.arc(headX, headY, 18, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // badan
+  const neckY = headY + 18;
+  const hipY = -40 + breath * 0.3;
+  ctx.beginPath();
+  if (pose === 'tired' || pose === 'sit') {{
+    ctx.moveTo(headX - 2, neckY);
+    ctx.quadraticCurveTo(10 + sway * 0.4, (neckY + hipY) / 2, 2, hipY);
+  }} else {{
+    ctx.moveTo(headX * 0.5, neckY);
+    ctx.lineTo(0, hipY);
+  }}
+  ctx.stroke();
+
+  // kaki
+  ctx.beginPath();
+  if (pose === 'sit') {{
+    ctx.moveTo(2, hipY); ctx.lineTo(28, hipY + 10); ctx.lineTo(28 + Math.sin(t * 1.8) * 3, 0);
+    ctx.moveTo(2, hipY); ctx.lineTo(15, hipY + 16); ctx.lineTo(15 - Math.sin(t * 1.8) * 2, 0);
+  }} else if (pose === 'walk') {{
+    ctx.moveTo(0, hipY); ctx.lineTo(-walk * 18, -18); ctx.lineTo(-walk * 24, 0);
+    ctx.moveTo(0, hipY); ctx.lineTo(walk * 18, -18); ctx.lineTo(walk * 24, 0);
+  }} else {{
+    ctx.moveTo(0, hipY); ctx.lineTo(-15, 0);
+    ctx.moveTo(0, hipY); ctx.lineTo(15, 0);
+  }}
+  ctx.stroke();
+
+  // tangan
+  const shY = neckY + 12;
+  ctx.beginPath();
+  if (pose === 'hold') {{
+    const bob = Math.sin(t * 2.5) * 3;
+    ctx.moveTo(0, shY); ctx.lineTo(24, shY + 14 + bob); ctx.lineTo(38, shY + bob);
+    ctx.moveTo(0, shY); ctx.lineTo(-18, shY + 26 + bob * 0.5);
+  }} else if (pose === 'reach') {{
+    const reachY = shY - 22 + Math.sin(t * 2.0) * 5;
+    ctx.moveTo(0, shY); ctx.lineTo(34, reachY);
+    ctx.moveTo(0, shY); ctx.lineTo(-20, shY + 26);
+  }} else if (pose === 'tired') {{
+    ctx.moveTo(4, shY); ctx.lineTo(18, shY + 32 + breath);
+    ctx.moveTo(4, shY); ctx.lineTo(-10, shY + 30 + breath);
+  }} else if (pose === 'wave') {{
+    ctx.moveTo(0, shY); ctx.lineTo(24, shY - 22); ctx.lineTo(30 + Math.sin(t * 6.5) * 9, shY - 40);
+    ctx.moveTo(0, shY); ctx.lineTo(-20, shY + 28);
+  }} else if (pose === 'walk') {{
+    ctx.moveTo(0, shY); ctx.lineTo(walk * 20, shY + 28);
+    ctx.moveTo(0, shY); ctx.lineTo(-walk * 20, shY + 28);
+  }} else {{
+    ctx.moveTo(0, shY); ctx.lineTo(-20 - sway * 0.5, shY + 28);
+    ctx.moveTo(0, shY); ctx.lineTo(20 + sway * 0.5, shY + 28);
+  }}
+  ctx.stroke();
+
+  if (label) {{
+    ctx.font = 'bold 16px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = color;
+    ctx.fillText(label, headX, headY - 30);
+  }}
+  ctx.restore();
+}}
+
+// Kompilasi aman untuk scene_js unik buatan Gemini
+const sceneRenderers = SCENES.map(sc => {{
+  const code = (sc.scene_js || '').trim();
+  if (!code) return null;
+  try {{
+    return new Function(
+      'ctx', 'W', 'H', 't', 'localP', 'ACCENT', 'lerp', 'easeInOut',
+      'drawStickFigure', 'drawSpeechBubble', 'drawLabelTag', 'drawRain', 'drawStars', 'drawSoftGlow',
+      code
+    );
+  }} catch (e) {{
+    return null;
+  }}
+}});
+
+function drawFallbackScene(ctx, t, localP) {{
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, '#0a121f');
+  grad.addColorStop(0.65, '#18283c');
+  grad.addColorStop(1, '#0b131e');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+  drawStars(ctx, t, 30);
+  drawSoftGlow(ctx, W / 2, 740, 220 + Math.sin(t * 1.6) * 18, 'rgba(244, 201, 93, 0.24)');
+  ctx.strokeStyle = 'rgba(241, 245, 249, 0.40)';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(60, 930); ctx.lineTo(W - 60, 930); ctx.stroke();
+  drawStickFigure(ctx, lerp(250, 420, easeInOut(localP)), 930, 1.35, 'walk', '#F1F5F9', t, '');
+}}
+
+function drawSingleScene(ctx, scene, t) {{
+  const localP = Math.max(0, Math.min(1, (t - scene.start) / Math.max(0.1, scene.durasi)));
+  const fn = sceneRenderers[scene.index];
+
+  ctx.save();
+  // Slow breathing camera zoom agar terasa hidup & sinematik
+  const camScale = lerp(1.0, 1.045, easeInOut(localP));
+  ctx.translate(W / 2, H / 2);
+  ctx.scale(camScale, camScale);
+  ctx.translate(-W / 2, -H / 2);
+
   let ok = false;
   if (fn) {{
-    ctx.save();
     try {{
-      fn(ctx, W, H, t, localP);
+      fn(
+        ctx, W, H, t, localP, ACCENT, lerp, easeInOut,
+        drawStickFigure, drawSpeechBubble, drawLabelTag, drawRain, drawStars, drawSoftGlow
+      );
       ok = true;
     }} catch (e) {{
       ok = false;
     }}
-    ctx.restore();
   }}
   if (!ok) {{
-    drawFallbackAtmosphere(ctx, t, localP, sceneIndex);
-  }}
-  if (extraCrowd > 0) {{
-    drawBackgroundCrowd(ctx, latar, t, extraCrowd);
-  }}
-}}
-
-function drawForegroundAIObjects(ctx, sceneIndex, t, localP) {{
-  const fn = fgRenderers[sceneIndex];
-  if (!fn) return;
-  ctx.save();
-  try {{
-    fn(ctx, W, H, t, localP);
-  }} catch (e) {{}}
-  ctx.restore();
-}}
-
-// --- LUKIS SIMBOL EMOSI ---
-function drawSymbolicEffect(ctx, simbol, cx, cy, t, localP) {{
-  if (!simbol || simbol === 'none') return;
-  ctx.save();
-
-  if (simbol === 'benang_beban') {{
-    const alpha = lerp(0.58, 0.14, localP);
-    ctx.strokeStyle = `rgba(145, 185, 240, ${{alpha}})`;
-    ctx.lineWidth = 2.4;
-    for (let i = -2; i <= 2; i++) {{
-      if (i === 0) continue;
-      const side = i < 0 ? -1 : 1;
-      const startX = cx + side * 62;
-      const startY = cy - 45 + Math.abs(i) * 18;
-      const endX = side < 0 ? 35 : W - 35;
-      const endY = startY - 40 + Math.sin(t * 3 + i) * 15;
-      ctx.beginPath();
-      ctx.moveTo(startX, startY);
-      ctx.quadraticCurveTo((startX + endX)/2, startY + Math.cos(t * 2.5 + i) * 26, endX, endY);
-      ctx.stroke();
-    }}
-  }} else if (simbol === 'struk_melayang') {{
-    const items = [
-      {{ dx: -165, dy: -160, rot: -0.18 }},
-      {{ dx: 160, dy: -135, rot: 0.22 }},
-      {{ dx: -140, dy: -45, rot: -0.10 }}
-    ];
-    items.forEach((it, idx) => {{
-      const floatY = Math.sin(t * 2.2 + idx) * 10;
-      ctx.save();
-      ctx.translate(cx + it.dx, cy + it.dy + floatY);
-      ctx.rotate(it.rot + Math.sin(t + idx) * 0.05);
-      ctx.fillStyle = 'rgba(238, 232, 220, 0.78)';
-      ctx.fillRect(-24, -30, 48, 60);
-      ctx.strokeStyle = 'rgba(110, 100, 90, 0.65)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(-14, -14); ctx.lineTo(14, -14);
-      ctx.moveTo(-14, -2); ctx.lineTo(10, -2);
-      ctx.moveTo(-14, 10); ctx.lineTo(14, 10);
-      ctx.stroke();
-      ctx.restore();
-    }});
-  }} else if (simbol === 'hati_retak' || simbol === 'hati_pulih') {{
-    const hy = cy - 235 + Math.sin(t * 2.5) * 6;
-    const isHealed = (simbol === 'hati_pulih');
-    ctx.save();
-    ctx.translate(cx, hy);
-    const s = 1.05 + Math.sin(t * 4) * 0.04;
-    ctx.scale(s, s);
-    ctx.fillStyle = isHealed ? 'rgba(255, 200, 115, 0.88)' : 'rgba(230, 105, 115, 0.82)';
-    ctx.beginPath();
-    ctx.moveTo(0, 14);
-    ctx.bezierCurveTo(-24, -6, -24, -24, 0, -10);
-    ctx.bezierCurveTo(24, -24, 24, -6, 0, 14);
-    ctx.fill();
-    if (!isHealed) {{
-      ctx.strokeStyle = '#12151e';
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(0, -10); ctx.lineTo(-4, -1); ctx.lineTo(4, 5); ctx.lineTo(-1, 13);
-      ctx.stroke();
-    }}
-    ctx.restore();
-  }} else if (simbol === 'pikiran_kusut') {{
-    const alpha = lerp(0.68, 0.20, localP);
-    ctx.strokeStyle = `rgba(195, 210, 235, ${{alpha}})`;
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    for (let a = 0; a < Math.PI * 6; a += 0.25) {{
-      const rad = 18 + Math.sin(a * 2.3 + t * 2) * 14;
-      const px = cx + Math.cos(a) * rad * 1.4;
-      const py = cy - 235 + Math.sin(a) * rad * 0.7;
-      if (a === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }}
-    ctx.stroke();
-  }} else if (simbol === 'perisai_cahaya' || simbol === 'cahaya_hangat') {{
-    const rad = lerp(145, 210, easeInOut(localP)) + Math.sin(t * 2) * 6;
-    const aura = ctx.createRadialGradient(cx, cy - 40, 30, cx, cy - 40, rad);
-    aura.addColorStop(0, 'rgba(255, 212, 135, 0.30)');
-    aura.addColorStop(0.75, 'rgba(255, 195, 110, 0.12)');
-    aura.addColorStop(1, 'rgba(255, 195, 110, 0)');
-    ctx.fillStyle = aura;
-    ctx.beginPath();
-    ctx.arc(cx, cy - 40, rad, 0, Math.PI * 2);
-    ctx.fill();
+    drawFallbackScene(ctx, t, localP);
   }}
   ctx.restore();
 }}
 
-// --- KARAKTER MANUSIA TUBUH LENGKAP (PEMERAN UTAMA KONSISTEN) ---
-function drawFullBodyHuman(ctx, cfg) {{
-  const {{
-    x, y, scale = 1, facing = 1, backView = false,
-    t = 0, localProgress = 0,
-    pose = 'menunduk_lelah',
-    gender = 'pria',
-    jenisBaju = 'kaos_pendek',
-    shirtColor = '#2d6a8a',
-    pantsColor = '#2b303a',
-    shoeColor = '#1f2329',
-    aksesori = 'none',
-    isWalking = false,
-    hasUmbrella = false,
-    alpha = 1.0,
-    rimLight = 'rgba(255, 205, 135, 0.38)'
-  }} = cfg;
+function drawTopTypography(ctx, scene, t, activeIdx) {{
+  const timeIn = t - scene.start;
+  const timeOut = scene.end - t;
+  const alphaIn = Math.min(1, timeIn / 0.75);
+  const alphaOut = Math.min(1, timeOut / 0.65);
+  const alpha = Math.max(0, Math.min(1, Math.min(alphaIn, alphaOut)));
 
-  const isFemale = (gender === 'wanita');
-  const isShortSleeve = (jenisBaju === 'kaos_pendek' || jenisBaju === 'kemeja_pendek' || jenisBaju === 'polo');
-  const skinColor = '#eab694';
-  const skinDark = '#cf9674';
-  const breath = Math.sin(t * 2.1);
-  const walkSwing = isWalking ? Math.sin(t * 5.2) : 0;
-  const blinkCycle = (t + (facing > 0 ? 0 : 1.7)) % 4.1;
-  const isBlinking = (blinkCycle > 3.85 && blinkCycle < 4.02);
-  const relief = easeInOut(localProgress);
+  const topGrad = ctx.createLinearGradient(0, 0, 0, 340);
+  topGrad.addColorStop(0, 'rgba(6, 10, 16, 0.88)');
+  topGrad.addColorStop(0.65, 'rgba(6, 10, 16, 0.50)');
+  topGrad.addColorStop(1, 'rgba(6, 10, 16, 0)');
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, 0, W, 340);
 
-  let headAngle = 0.08, shoulderY = 0, browTilt = -0.15, mouthCurve = -1;
-  if (pose === 'menunduk_lelah' || pose === 'pijat_kening' || pose === 'peluk_lutut') {{
-    headAngle = lerp(0.26, 0.10, relief);
-    shoulderY = lerp(8, 2, relief);
-    browTilt = lerp(-0.28, -0.12, relief);
-    mouthCurve = lerp(-4, -1, relief);
-  }} else if (pose === 'tatap_jauh' || pose === 'pasangan_renggang') {{
-    headAngle = lerp(0.08, -0.02, relief);
-    shoulderY = lerp(4, 0, relief);
-    browTilt = lerp(-0.14, 0.02, relief);
-    mouthCurve = lerp(-2, 2, relief);
-  }} else {{
-    headAngle = lerp(0.04, -0.06, relief);
-    shoulderY = lerp(2, -3, relief);
-    browTilt = lerp(-0.06, 0.08, relief);
-    mouthCurve = lerp(0, 6, relief);
-  }}
-
+  if (!scene.teks_atas) return;
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.translate(x, y);
-  ctx.scale(scale * facing, scale);
-
-  ctx.fillStyle = 'rgba(0,0,0,0.40)';
-  ctx.beginPath();
-  ctx.ellipse(0, 4, 46, 11, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  const legLeftOffset = isWalking ? walkSwing * 18 : -11;
-  const legRightOffset = isWalking ? -walkSwing * 18 : 13;
-
-  ctx.strokeStyle = pantsColor;
-  ctx.lineWidth = 22;
-  ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(-8, -125); ctx.lineTo(legLeftOffset, -14); ctx.stroke();
-  ctx.fillStyle = shoeColor;
-  ctx.beginPath(); ctx.ellipse(legLeftOffset + 7, -6, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
-
-  ctx.strokeStyle = pantsColor;
-  ctx.lineWidth = 24;
-  ctx.beginPath(); ctx.moveTo(8, -125); ctx.lineTo(legRightOffset, -14); ctx.stroke();
-  ctx.fillStyle = shoeColor;
-  ctx.beginPath(); ctx.ellipse(legRightOffset + 8, -6, 20, 9, 0, 0, Math.PI * 2); ctx.fill();
-
-  ctx.fillStyle = '#1b1d24';
-  ctx.beginPath(); ctx.roundRect(-29, -138, 58, 16, 6); ctx.fill();
-
-  ctx.save();
-  ctx.translate(0, -130 + breath * 2.5);
-
-  if (aksesori === 'tas_ransel') {{
-    ctx.fillStyle = '#252a33';
-    ctx.beginPath(); ctx.roundRect(-48, -108 + shoulderY, 26, 78, 10); ctx.fill();
-  }}
-
-  ctx.strokeStyle = isShortSleeve ? skinDark : shirtColor;
-  ctx.lineWidth = 17;
-  ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(-22, -98 + shoulderY); ctx.lineTo(-34 - walkSwing * 14, -22 + shoulderY); ctx.stroke();
-  if (isShortSleeve) {{
-    ctx.strokeStyle = shirtColor; ctx.lineWidth = 20;
-    ctx.beginPath(); ctx.moveTo(-22, -98 + shoulderY); ctx.lineTo(-27 - walkSwing * 5, -62 + shoulderY); ctx.stroke();
-  }}
-
-  ctx.fillStyle = shirtColor;
-  ctx.beginPath();
-  ctx.moveTo(-32, 6);
-  ctx.quadraticCurveTo(-38, -58 + shoulderY, -28, -108 + shoulderY);
-  ctx.quadraticCurveTo(0, -120 + shoulderY, 28, -108 + shoulderY);
-  ctx.quadraticCurveTo(38, -58 + shoulderY, 32, 6);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = rimLight; ctx.lineWidth = 2.5; ctx.stroke();
-
-  if (jenisBaju === 'kemeja_panjang' || jenisBaju === 'kemeja_pendek') {{
-    ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(4, -106 + shoulderY); ctx.lineTo(4, 2); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.65)';
-    for (let k = -88; k <= -10; k += 22) {{
-      ctx.beginPath(); ctx.arc(4, k + shoulderY, 2.3, 0, Math.PI * 2); ctx.fill();
-    }}
-    ctx.fillStyle = shirtColor;
-    ctx.beginPath();
-    ctx.moveTo(-14, -110 + shoulderY); ctx.lineTo(0, -96 + shoulderY); ctx.lineTo(14, -110 + shoulderY);
-    ctx.closePath(); ctx.fill();
-  }} else if (jenisBaju === 'jaket_hoodie') {{
-    ctx.fillStyle = 'rgba(0,0,0,0.18)';
-    ctx.beginPath(); ctx.roundRect(-20, -40, 40, 32, 8); ctx.fill();
-    ctx.strokeStyle = '#e5e9f0'; ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(-6, -106 + shoulderY); ctx.lineTo(-8, -74 + shoulderY);
-    ctx.moveTo(6, -106 + shoulderY); ctx.lineTo(8, -74 + shoulderY);
-    ctx.stroke();
-  }} else if (jenisBaju === 'polo') {{
-    ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(4, -108 + shoulderY); ctx.lineTo(4, -80 + shoulderY); ctx.stroke();
-  }} else if (jenisBaju === 'sweater') {{
-    ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.fillRect(-32, -8, 64, 14);
-  }}
-
-  if (aksesori === 'tas_selempang') {{
-    ctx.strokeStyle = '#241b18'; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(-22, -108 + shoulderY); ctx.lineTo(28, -4); ctx.stroke();
-  }} else if (aksesori === 'dasi_kendor') {{
-    ctx.fillStyle = '#3d2228';
-    ctx.beginPath();
-    ctx.moveTo(2, -100 + shoulderY); ctx.lineTo(10, -44 + shoulderY);
-    ctx.lineTo(4, -34 + shoulderY); ctx.lineTo(-3, -44 + shoulderY);
-    ctx.closePath(); ctx.fill();
-  }}
-
-  ctx.fillStyle = skinDark;
-  ctx.beginPath(); ctx.roundRect(-9, -128 + shoulderY, 18, 22, 7); ctx.fill();
-
-  ctx.save();
-  ctx.translate(backView ? 0 : 2, -142 + shoulderY);
-  ctx.rotate((backView ? headAngle * 0.35 : headAngle) + breath * 0.015);
-
-  if (backView) {{
-    ctx.fillStyle = (aksesori === 'hijab_krem') ? '#d8c3a5' : (aksesori === 'hijab_abu' ? '#5c6370' : '#181a22');
-    ctx.beginPath(); ctx.ellipse(0, -18, isFemale ? 30 : 26, isFemale ? 36 : 30, 0, 0, Math.PI * 2); ctx.fill();
-  }} else {{
-    if (isFemale && (aksesori === 'hijab_krem' || aksesori === 'hijab_abu')) {{
-      ctx.fillStyle = aksesori === 'hijab_krem' ? '#d8c3a5' : '#5c6370';
-      ctx.beginPath(); ctx.ellipse(-2, -14, 34, 40, -0.05, 0, Math.PI * 2); ctx.fill();
-    }} else if (isFemale) {{
-      ctx.fillStyle = '#181a22';
-      ctx.beginPath(); ctx.ellipse(-8, -8, 32, 42, -0.08, 0, Math.PI * 2); ctx.fill();
-    }}
-    ctx.fillStyle = skinColor;
-    ctx.beginPath(); ctx.ellipse(2, -18, 24, 29, 0, 0, Math.PI * 2); ctx.fill();
-
-    if (!(aksesori === 'hijab_krem' || aksesori === 'hijab_abu')) {{
-      const wind = Math.sin(t * 1.6) * 2.5;
-      ctx.fillStyle = '#181a22';
-      ctx.beginPath();
-      ctx.moveTo(-24, -18);
-      ctx.quadraticCurveTo(-25, -52, 6, -50);
-      ctx.quadraticCurveTo(30, -47, 26, -22 + wind * 0.4);
-      ctx.quadraticCurveTo(14, -34, 3, -28 + wind);
-      ctx.quadraticCurveTo(-10, -32, -18, -12);
-      ctx.closePath(); ctx.fill();
-    }}
-
-    ctx.save();
-    ctx.translate(13, -24); ctx.rotate(browTilt);
-    ctx.strokeStyle = '#181a22'; ctx.lineWidth = 2.8; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(6, 0); ctx.stroke();
-    ctx.restore();
-
-    ctx.strokeStyle = '#1f1c24'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
-    ctx.beginPath();
-    if (isBlinking || pose === 'menunduk_lelah' || pose === 'pijat_kening') {{
-      ctx.moveTo(7, -15); ctx.quadraticCurveTo(13, -11, 19, -15);
-    }} else {{
-      ctx.moveTo(7, -15); ctx.quadraticCurveTo(13, -19, 19, -15);
-    }}
-    ctx.stroke();
-
-    ctx.strokeStyle = '#99554a'; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.moveTo(8, -2); ctx.quadraticCurveTo(14, -2 + mouthCurve, 19, -3); ctx.stroke();
-  }}
-  ctx.restore();
-
-  if (!backView) {{
-    let handX = 16 + walkSwing * 14, handY = -20 + shoulderY;
-    if (pose === 'pijat_kening') {{ handX = lerp(22, 26, relief); handY = lerp(-152, -138, relief); }}
-    else if (pose === 'tatap_jauh' || pose === 'peluk_lutut') {{ handX = 24; handY = -44; }}
-    else if (hasUmbrella) {{ handX = 26; handY = -92; }}
-
-    ctx.strokeStyle = isShortSleeve ? skinColor : shirtColor;
-    ctx.lineWidth = 17; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(14, -96 + shoulderY); ctx.quadraticCurveTo(34, -56 + shoulderY, handX, handY); ctx.stroke();
-    if (isShortSleeve) {{
-      ctx.strokeStyle = shirtColor; ctx.lineWidth = 21;
-      ctx.beginPath(); ctx.moveTo(14, -96 + shoulderY); ctx.lineTo(24, -64 + shoulderY); ctx.stroke();
-    }}
-    ctx.fillStyle = skinColor;
-    ctx.beginPath(); ctx.arc(handX, handY, 8.5, 0, Math.PI * 2); ctx.fill();
-    if (aksesori === 'jam') {{ ctx.fillStyle = '#d4af37'; ctx.fillRect(handX - 5, handY - 9, 10, 4); }}
-    if (hasUmbrella) {{
-      ctx.strokeStyle = '#d8dee9'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(handX + 2, handY - 125); ctx.stroke();
-      ctx.fillStyle = '#2c3e50';
-      ctx.beginPath(); ctx.arc(handX + 2, handY - 115, 62, Math.PI, 0, false); ctx.closePath(); ctx.fill();
-    }}
-  }}
-
-  ctx.restore();
-  ctx.restore();
-}}
-
-function drawBackgroundCrowd(ctx, latar, t, extraCount = 0) {{
-  const jumlah = Math.min(crowdPool.length, Math.max(0, extraCount));
-  const groundY = 920;
-
-  for (let i = 0; i < jumlah; i++) {{
-    const p = crowdPool[i];
-    const px = ((p.baseX + p.dir * t * p.spd) % (W + 160) + (W + 160)) % (W + 160) - 80;
-    drawFullBodyHuman(ctx, {{
-      x: px, y: groundY + (i % 2) * 14, scale: p.scale, facing: p.dir, backView: false,
-      t: t + i * 0.6, localProgress: 0.5, pose: 'tatap_jauh', gender: p.gender,
-      jenisBaju: p.jenis, shirtColor: p.shirt, pantsColor: p.pants, shoeColor: '#171a21',
-      isWalking: true, hasUmbrella: false, alpha: 0.42
-    }});
-  }}
-}}
-
-function drawSingleScene(ctx, scene, t) {{
-  const dur = Math.max(0.1, scene.end - scene.start);
-  const localP = Math.max(0, Math.min(1, (t - scene.start) / dur));
-
-  ctx.save();
-  let camScale = 1.0, camX = 0, camY = 0;
-  if (scene.kamera === 'wide_shot') camScale = lerp(1.0, 1.06, localP);
-  else if (scene.kamera === 'closeup_wajah') {{ camScale = lerp(1.18, 1.24, localP); camY = 30; }}
-  else if (scene.kamera === 'over_shoulder') camScale = lerp(1.10, 1.15, localP);
-  else if (scene.kamera === 'pan_geser') {{ camScale = 1.07; camX = lerp(-28, 28, localP); }}
-  else if (scene.kamera === 'medium_shot') camScale = lerp(1.06, 1.12, localP);
-  else camScale = lerp(1.12, 1.0, localP);
-
-  ctx.translate(W / 2 + camX, H / 2 + camY);
-  ctx.scale(camScale, camScale);
-  ctx.translate(-W / 2, -H / 2);
-
-  drawWorldArchitecture(ctx, scene.latar, t, localP, scene.keramaian || 0, scene.index);
-
-  const isCouple = scene.pose.startsWith('pasangan');
-  const isBackView = (scene.kamera === 'over_shoulder');
-  const groundY = 985;
-  drawSymbolicEffect(ctx, scene.simbol, 360, groundY - 85, t, localP);
-
-  const outfitPria = OUTFIT.pria;
-  const outfitWanita = OUTFIT.wanita;
-
-  if (isCouple) {{
-    const gap = scene.pose === 'pasangan_mendekat' ? lerp(28, 4, localP) : (scene.pose === 'pasangan_menoleh' ? 24 : 46);
-    drawFullBodyHuman(ctx, {{
-      x: 270 - gap, y: groundY, scale: 1.38, facing: 1, backView: false,
-      t, localProgress: localP, pose: scene.pose, gender: 'pria',
-      jenisBaju: OUTFIT.jenis, shirtColor: outfitPria.baju,
-      pantsColor: outfitPria.celana, shoeColor: outfitPria.sepatu, aksesori: outfitPria.aksesori
-    }});
-    drawFullBodyHuman(ctx, {{
-      x: 450 + gap, y: groundY, scale: 1.32, facing: -1, backView: false,
-      t, localProgress: localP, pose: scene.pose, gender: 'wanita',
-      jenisBaju: OUTFIT.jenis, shirtColor: outfitWanita.baju,
-      pantsColor: outfitWanita.celana, shoeColor: outfitWanita.sepatu, aksesori: outfitWanita.aksesori
-    }});
-  }} else {{
-    const isFemale = (scene.gender === 'wanita');
-    const chosen = isFemale ? outfitWanita : outfitPria;
-    const posX = (scene.index % 3 === 1) ? 305 : ((scene.index % 3 === 2) ? 415 : 360);
-    const facingDir = (scene.index % 3 === 2) ? -1 : 1;
-
-    drawFullBodyHuman(ctx, {{
-      x: posX, y: groundY, scale: 1.48, facing: facingDir, backView: isBackView,
-      t, localProgress: localP, pose: scene.pose, gender: scene.gender,
-      jenisBaju: OUTFIT.jenis, shirtColor: chosen.baju,
-      pantsColor: chosen.celana, shoeColor: chosen.sepatu, aksesori: chosen.aksesori,
-      isWalking: (scene.latar || '').includes('jalan') || (scene.latar || '').includes('pulang')
-    }});
-  }}
-
-  drawForegroundAIObjects(ctx, scene.index, t, localP);
-  ctx.restore();
-}}
-
-function drawTopStoryTypography(ctx, scene, t) {{
-  const topGrad = ctx.createLinearGradient(0, 0, 0, 395);
-  topGrad.addColorStop(0, 'rgba(6, 9, 14, 0.96)');
-  topGrad.addColorStop(0.68, 'rgba(6, 9, 14, 0.82)');
-  topGrad.addColorStop(1, 'rgba(6, 9, 14, 0)');
-  ctx.fillStyle = topGrad; ctx.fillRect(0, 0, W, 395);
-
-  const isHook = (scene.hook_layer && scene.hook_layer.startsWith('hook'));
-  const badgeText = scene.badge || 'RENUNGKAN';
-  ctx.font = 'bold 18px sans-serif';
-  const bw = ctx.measureText(badgeText).width + 34;
-  const bx = (W - bw) / 2, by = 86;
-
-  ctx.fillStyle = isHook ? 'rgba(255, 107, 107, 0.22)' : 'rgba(255, 255, 255, 0.12)';
-  ctx.strokeStyle = isHook ? 'rgba(255, 120, 120, 0.85)' : ACCENT;
-  ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.roundRect(bx, by, bw, 32, 16); ctx.fill(); ctx.stroke();
-
-  ctx.fillStyle = isHook ? '#FF9F9F' : ACCENT;
-  ctx.textAlign = 'center'; ctx.fillText(badgeText, W / 2, by + 22);
-
-  const speakDur = Math.max(0.5, scene.speak_end - scene.start);
-  const revealRatio = Math.min(1.0, (t - scene.start + 0.35) / speakDur);
-  const allWords = scene.narasi.split(' ');
-  const visibleCount = Math.max(1, Math.ceil(allWords.length * revealRatio));
-  const shownWords = allWords.slice(0, visibleCount);
-
-  ctx.font = 'bold 38px sans-serif';
-  const maxLineW = W - 100, lines = [];
-  let curLine = [], curW = 0;
+  const yOffset = (1 - easeInOut(alphaIn)) * 14;
+  ctx.font = 'bold 40px sans-serif';
+  const maxLineW = W - 110;
   const spaceW = ctx.measureText(' ').width;
+  const words = scene.teks_atas.split(' ');
+  const lines = [];
+  let curLine = [], curW = 0;
 
-  for (const w of shownWords) {{
+  for (const w of words) {{
     const ww = ctx.measureText(w).width;
     if (curLine.length > 0 && curW + spaceW + ww > maxLineW) {{
       lines.push(curLine); curLine = [w]; curW = ww;
@@ -1125,20 +613,37 @@ function drawTopStoryTypography(ctx, scene, t) {{
   if (curLine.length > 0) lines.push(curLine);
 
   const highlights = scene.highlights || [];
-  let startY = 172;
-  lines.forEach((lineWords) => {{
-    const totalLineW = lineWords.reduce((acc, w, i) => acc + ctx.measureText(w).width + (i > 0 ? spaceW : 0), 0);
-    let drawX = (W - totalLineW) / 2;
+  let startY = 148 + yOffset;
+  lines.forEach(lineWords => {{
+    const totalW = lineWords.reduce((acc, w, i) => acc + ctx.measureText(w).width + (i > 0 ? spaceW : 0), 0);
+    let dx = (W - totalW) / 2;
     ctx.textAlign = 'left';
-    lineWords.forEach((w) => {{
+    lineWords.forEach(w => {{
       const cleanW = w.toLowerCase().replace(/[.,!?…]/g, '');
-      const isHighlight = highlights.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
-      ctx.fillStyle = 'rgba(0,0,0,0.85)'; ctx.fillText(w, drawX + 2, startY + 2);
-      ctx.fillStyle = isHighlight ? ACCENT : '#F8FAFC'; ctx.fillText(w, drawX, startY);
-      drawX += ctx.measureText(w).width + spaceW;
+      const isHi = highlights.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.75)';
+      ctx.fillText(w, dx + 2, startY + 2);
+      ctx.fillStyle = isHi ? ACCENT : '#F8FAFC';
+      ctx.fillText(w, dx, startY);
+      dx += ctx.measureText(w).width + spaceW;
     }});
-    startY += 50;
+    startY += 54;
   }});
+  ctx.restore();
+
+  // CTA lembut di scene terakhir
+  if (activeIdx === SCENES.length - 1 && CTA_BAWAH && timeIn > 1.2) {{
+    const ctaAlpha = Math.min(1, (timeIn - 1.2) / 0.9);
+    ctx.save();
+    ctx.globalAlpha = ctaAlpha * alphaOut;
+    ctx.font = '600 26px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(0,0,0,0.75)';
+    ctx.fillText(CTA_BAWAH, W / 2 + 1, H - 118);
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(CTA_BAWAH, W / 2, H - 120);
+    ctx.restore();
+  }}
 }}
 
 window.renderFrame = function(t) {{
@@ -1148,27 +653,30 @@ window.renderFrame = function(t) {{
 
   drawSingleScene(ctx, activeScene, t);
 
-  const timeInScene = t - activeScene.start;
-  if (activeIdx > 0 && timeInScene < 0.45) {{
+  // Crossfade super halus 0.75 detik antar scene
+  const timeIn = t - activeScene.start;
+  if (activeIdx > 0 && timeIn < 0.75) {{
     ctx.save();
-    ctx.globalAlpha = 1.0 - (timeInScene / 0.45);
+    ctx.globalAlpha = 1.0 - easeInOut(timeIn / 0.75);
     drawSingleScene(ctx, SCENES[activeIdx - 1], t);
     ctx.restore();
   }}
 
-  const vig = ctx.createRadialGradient(W/2, H/2, 260, W/2, H/2, 760);
-  vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(5,7,12,0.55)');
-  ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
+  // Vignette sinematik tipis
+  const vig = ctx.createRadialGradient(W/2, H/2, 260, W/2, H/2, 780);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, 'rgba(4,7,12,0.48)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
 
-  drawTopStoryTypography(ctx, activeScene, t);
+  drawTopTypography(ctx, activeScene, t, activeIdx);
 
-  const count = SCENES.length, gapB = 5;
-  const barW = Math.min(40, Math.floor((W - 160 - (count - 1) * gapB) / count));
-  const totalW = count * barW + (count - 1) * gapB, startBX = (W - totalW) / 2;
-  SCENES.forEach((_, i) => {{
-    ctx.fillStyle = i <= activeIdx ? ACCENT : 'rgba(255, 255, 255, 0.18)';
-    ctx.beginPath(); ctx.roundRect(startBX + i * (barW + gapB), 56, barW, 4, 2); ctx.fill();
-  }});
+  // Garis progres tipis di paling atas
+  const prog = Math.max(0, Math.min(1, t / DURATION));
+  ctx.fillStyle = 'rgba(255,255,255,0.14)';
+  ctx.fillRect(48, 52, W - 96, 3);
+  ctx.fillStyle = ACCENT;
+  ctx.fillRect(48, 52, (W - 96) * prog, 3);
 }};
 
 window.renderFrame(0);
@@ -1178,30 +686,23 @@ window.renderFrame(0);
 
     with open("scene_dinamis.html", "w", encoding="utf-8") as f:
         f.write(html)
-    log(f"[Studio Visual] Full Self-Coding World ({len(scene_timings)} scene) selesai dirakit.")
+    log(f"[Studio Visual] HTML animasi ({len(scene_timings)} scenes) selesai dirakit.")
 
 
 # ==============================================================================
-# 6. RENDERER KILAT + SOFT-DUCKING AUDIO MIXER
+# 5. RENDERER PLAYWRIGHT -> FFMPEG (CEPAT & RINGAN)
 # ==============================================================================
-async def render_video_kilat(storyboard, durasi, scene_timings, outfit_hari_ini, out_mp4="output_reels.mp4"):
-    build_multiscene_html(storyboard, durasi, scene_timings, outfit_hari_ini)
+async def render_video(storyboard, durasi, scene_timings, out_mp4="output_reels.mp4"):
+    build_html(storyboard, durasi, scene_timings)
     total_frames = int(math.ceil(durasi * FPS))
     html_path = "file://" + os.path.abspath("scene_dinamis.html")
-
-    audio_mix = (
-        "[1:a]volume=1.22,asplit=2[voice][sc];"
-        "[2:a][sc]sidechaincompress=threshold=0.05:ratio=2.4:attack=160:release=700[bgm_ducked];"
-        "[voice][bgm_ducked]amix=inputs=2:duration=first:normalize=0[aout]"
-    )
 
     ffmpeg_cmd = [
         "ffmpeg", "-y",
         "-f", "image2pipe", "-vcodec", "mjpeg",
         "-r", str(FPS), "-i", "-",
-        "-i", "voice.mp3", "-i", "bgm.wav",
-        "-filter_complex", audio_mix,
-        "-map", "0:v", "-map", "[aout]",
+        "-i", "bgm.wav",
+        "-map", "0:v", "-map", "1:a",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "128k", "-shortest", out_mp4
     ]
@@ -1222,11 +723,11 @@ async def render_video_kilat(storyboard, durasi, scene_timings, outfit_hari_ini,
             t = frame_idx / float(FPS)
             data_url = await page.evaluate(f"""() => {{
                 window.renderFrame({t:.4f});
-                return document.getElementById('stage').toDataURL('image/jpeg', 0.93);
+                return document.getElementById('stage').toDataURL('image/jpeg', 0.92);
             }}""")
             proc.stdin.write(base64.b64decode(data_url.split(",", 1)[1]))
 
-            if (frame_idx + 1) % 450 == 0 or frame_idx + 1 == total_frames:
+            if (frame_idx + 1) % 300 == 0 or frame_idx + 1 == total_frames:
                 log(f"[Render Studio] Progres: {frame_idx + 1}/{total_frames} frame ({time.time() - t_start:.1f} dtk)")
 
         await browser.close()
@@ -1235,27 +736,22 @@ async def render_video_kilat(storyboard, durasi, scene_timings, outfit_hari_ini,
     proc.wait()
     if proc.returncode != 0:
         raise RuntimeError(f"FFmpeg gagal dengan kode {proc.returncode}")
-    log(f"[Render Studio] Video selesai ({durasi:.1f} dtk) dalam {time.time() - t_start:.1f} detik!")
+    log(f"[Render Studio] Selesai! ({durasi:.1f} dtk) dalam {time.time() - t_start:.1f} detik.")
 
 
 # ==============================================================================
-# 7. UPLOAD OTOMATIS KE FACEBOOK REELS
+# 6. UPLOAD OTOMATIS KE FACEBOOK REELS
 # ==============================================================================
 def upload_facebook_reels(video_path, caption):
     if not FB_PAGE_ID or not FB_ACCESS_TOKEN:
         log("[Admin FB] FB_PAGE_ID atau FB_ACCESS_TOKEN kosong.")
         return "SIMULATED_VIDEO_ID"
 
-    dur_vid = float(subprocess.check_output([
-        "ffprobe", "-v", "error", "-show_entries", "format=duration",
-        "-of", "default=noprint_wrappers=1:nokey=1", video_path
-    ]).decode().strip())
-
     file_size = os.path.getsize(video_path)
     with open(video_path, "rb") as vf:
         video_bytes = vf.read()
 
-    log(f"[Admin FB] Mengunggah ke Facebook Reels ({dur_vid:.1f} dtk, {file_size // 1024} KB)...")
+    log(f"[Admin FB] Mengunggah ke Facebook Reels ({file_size // 1024} KB)...")
     fb_host = "https:" + chr(47) + chr(47) + "graph.facebook.com"
     init_url = build_url(fb_host, "v21.0", FB_PAGE_ID, "video_reels")
 
@@ -1292,7 +788,7 @@ def upload_facebook_reels(video_path, caption):
         )
         with urllib.request.urlopen(req3, timeout=30) as r3:
             res3 = json.loads(r3.read().decode("utf-8"))
-            log(f"[Admin FB] Sukses tayang di Facebook Reels! Video ID: {video_id} | Response: {res3}")
+            log(f"[Admin FB] Sukses tayang! Video ID: {video_id} | Response: {res3}")
             return video_id
     except urllib.error.HTTPError as e:
         err_detail = e.read().decode("utf-8", errors="ignore")
@@ -1304,32 +800,28 @@ def upload_facebook_reels(video_path, caption):
 # ==============================================================================
 async def main():
     now_wib = datetime.now(WIB)
-    slot_id, tema, label_jam = cek_jadwal_wib(now_wib)
+    slot_id, slot_tema, label_jam = cek_jadwal_wib(now_wib)
     force_run = os.environ.get("FORCE_RUN", "false").lower() == "true"
 
     history = load_json(HISTORY_FILE, {
         "posted_slots": [],
         "used_titles": [],
         "recent_topics": [],
-        "recent_worlds": [],
-        "recent_outfits": [],
+        "recent_metaphors": [],
         "logs": []
     })
     history.setdefault("recent_topics", [])
-    history.setdefault("recent_worlds", [])
-    history.setdefault("recent_outfits", [])
+    history.setdefault("recent_metaphors", [])
 
     if slot_id in history["posted_slots"] and not force_run:
         log(f"[Info] Slot {slot_id} ({label_jam}) sudah tayang hari ini. Melewati.")
         return
 
-    log(f"=== SHIFT PRODUKSI LANTAI 4: {slot_id} | Target: {label_jam} | Tema: {tema.upper()} ===")
+    log(f"=== SHIFT LANTAI 4: {slot_id} | Target Prime Time: {label_jam} ===")
 
-    outfit_hari_ini = pilih_pakaian_hari_ini(history)
-    storyboard = riset_ide_dan_storyboard(tema, history)
-    durasi, scene_timings = await rekam_studio_vokal(storyboard, "voice.mp3")
-    buat_musik_piano_dan_string(durasi, "bgm.wav")
-    await render_video_kilat(storyboard, durasi, scene_timings, outfit_hari_ini, "output_reels.mp4")
+    storyboard, durasi, scene_timings = riset_ide_dan_storyboard(slot_tema, history)
+    buat_musik_ambient(durasi, "bgm.wav")
+    await render_video(storyboard, durasi, scene_timings, "output_reels.mp4")
 
     caption = f"{storyboard['judul']}\n\n{storyboard['caption_fb']}"
     video_id = upload_facebook_reels("output_reels.mp4", caption)
@@ -1338,25 +830,22 @@ async def main():
         history["posted_slots"].append(slot_id)
     history["used_titles"].append(storyboard["judul"])
     history["recent_topics"].append(storyboard.get("topik_riset", storyboard["judul"]))
-    history["recent_outfits"].append(outfit_hari_ini["id"])
-    if scene_timings:
-        history["recent_worlds"].append(scene_timings[0]["latar"])
+    history["recent_metaphors"].append(storyboard.get("metafora_utama", ""))
     history["logs"].append({
         "waktu_wib": now_wib.strftime("%Y-%m-%d %H:%M:%S WIB"),
         "slot": slot_id,
-        "tema": tema,
         "judul": storyboard["judul"],
         "topik_riset": storyboard.get("topik_riset", ""),
-        "pakaian": outfit_hari_ini["label"],
+        "metafora_utama": storyboard.get("metafora_utama", ""),
         "durasi_detik": round(durasi, 1),
         "jumlah_scene": len(scene_timings),
         "video_id": video_id
     })
+
     history["posted_slots"] = history["posted_slots"][-90:]
     history["used_titles"] = history["used_titles"][-150:]
-    history["recent_topics"] = history["recent_topics"][-40:]
-    history["recent_worlds"] = history["recent_worlds"][-15:]
-    history["recent_outfits"] = history["recent_outfits"][-12:]
+    history["recent_topics"] = history["recent_topics"][-50:]
+    history["recent_metaphors"] = history["recent_metaphors"][-50:]
     history["logs"] = history["logs"][-100:]
     save_json(HISTORY_FILE, history)
 
@@ -1365,7 +854,7 @@ async def main():
         "last_slot": slot_id,
         "last_title": storyboard["judul"],
         "topik_riset": storyboard.get("topik_riset", ""),
-        "pakaian": outfit_hari_ini["label"],
+        "metafora_utama": storyboard.get("metafora_utama", ""),
         "durasi_detik": round(durasi, 1),
         "jumlah_scene": len(scene_timings),
         "status": "SUCCESS"
