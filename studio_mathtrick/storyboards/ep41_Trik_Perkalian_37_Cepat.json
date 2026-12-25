@@ -1,0 +1,86 @@
+{
+  "episode_number": 41,
+  "topic": "Trik Perkalian 37 Cepat",
+  "challenge_question": "37 × 24 = ?",
+  "challenge_answer": "888",
+  "art_direction": "Emerald Smart-Board Studio",
+  "diagram_type": "digit_split",
+  "fb_caption": "Siapa bilang menghitung perkalian angka 37 itu rumit? Ada trik rahasia 3 detik yang bikin kamu bisa menyelesaikan perkalian angka 37 dengan kelipatan 3 tanpa kalkulator sama sekali!\n\nCukup bagi angka pasangannya dengan angka tiga, lalu tulis hasilnya tiga kali secara berurutan. Praktis dan super cepat!\n\nSoal tantangan hari ini: 37 × 24 = ? Tulis jawabanmu di kolom komentar ya!\n\nJangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #TrikPerkalian #MatematikaMudah #EdukasiMatematika #ReelsEdukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "CARA LAMA ❌",
+      "headline": "HITUNG 37 KALI 18 MASIH SUSUN?",
+      "visual_main": "37 × 18 = ?",
+      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
+      "voice_text": "Eh, kalau ketemu soal tiga puluh tujuh dikali delapan belas, masih dihitung pakai perkalian susun yang bikin pusing?",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK 3 DETIK ⚡",
+      "headline": "PERHATIKAN SOAL INI",
+      "visual_main": "37 × 18 = ?",
+      "visual_sub": "Bisa selesai dalam 3 detik!",
+      "voice_text": "Oke, perhatiin ya... Tiga puluh tujuh dikali delapan belas itu gampang banget tanpa kalkulator!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 💡",
+      "headline": "BAGI ANGKA DENGAN 3",
+      "visual_main": "18 ÷ 3 = 6",
+      "visual_sub": "Bagi angka pengali dengan 3",
+      "voice_text": "Langkah pertama, ambil angka delapan belas, lalu bagi dengan tiga. Hasilnya adalah enam.",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2 & HASIL ✨",
+      "headline": "ULANG ANGKA 3 KALI",
+      "visual_main": "6 → 666",
+      "visual_sub": "37 × 18 = 666",
+      "voice_text": "Langkah kedua, tinggal tulis angka enam sebanyak tiga kali. Jadi jawabannya enam ratus enam puluh enam! Gampang banget, kan?",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN PENONTON 🔥",
+      "headline": "COBA JAWAB SOAL INI!",
+      "visual_main": "37 × 24 = ?",
+      "visual_sub": "Tulis jawabanmu di kolom komentar!",
+      "voice_text": "Sekarang giliran kamu! Coba hitung tiga puluh tujuh dikali dua puluh empat. Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "pause_after": 0.35
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW SEKARANG 👍",
+      "headline": "BELAJAR MATEMATIKA SERU",
+      "visual_main": "Math Trick Ep 41",
+      "visual_sub": "Sampai jumpa di episode berikutnya!",
+      "voice_text": "Kalau suka trik cepat matematika seperti ini, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ],
+  "visual_system": {
+    "name": "Emerald Smart-Board Studio",
+    "bg_mode": "diagonal_rulers",
+    "bg_dark": "#071A17",
+    "bg_card": "#0E2924",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#38BDF8"
+  }
+}
