@@ -1,0 +1,82 @@
+{
+  "topic": "The Magnetostrictive Remanence Model",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Cyber Telemetry Blueprint",
+  "fb_caption": "Ever wonder why past commitments distort your current judgment even after the original reason for making them is gone? In physics, magnetostriction occurs when intense magnetic fields permanently alter the molecular alignment of a material, leaving a residual distortion known as remanence. In human psychology, heavy emotional or financial investments warp our thinking long after the initial impulse has vanished.\n\nTo break free from this cognitive inertia, you must actively 'degauss' your mindset by challenging locked assumptions with systematic counter-arguments. Resetting your baseline allows you to evaluate opportunities as they truly exist today, rather than through the distorted grid of yesterday's sunk costs. What lingering commitment is silently warping your strategy right now?\n\n#MotionPulse #MentalModels #Psychology #CognitiveBias #DecisionMaking #BehavioralEconomics",
+  "segments": [
+    {
+      "text": "Every massive commitment magnetizes your perception, aligning your thoughts in one direction.",
+      "headline": "HEAVY INITIAL INVESTMENT",
+      "highlight_word": "INVESTMENT",
+      "tag": "01 // IMPULSE",
+      "metric_label": "FIELD: 450 mT",
+      "custom_visual_brief": "Cyber telemetry blueprint layout with 9:16 vertical HUD frame. Central element is a wireframe atomic lattice bar. Parallel cyan vector arrows sweep downward, physically pulling the lattice nodes into uniform alignment with subtle grid distortion telemetry."
+    },
+    {
+      "text": "As external pressure intensifies, the core material deforms under heavy strain.",
+      "headline": "INTERNAL CORE DEFORMATION",
+      "highlight_word": "DEFORMATION",
+      "tag": "02 // DISTORTION",
+      "metric_label": "STRAIN: +0.82%",
+      "custom_visual_brief": "The crystalline lattice bar stretches along the vertical Y-axis while shrinking inward along X-axis. Orange micro-stress heatmaps pulse at structural nodes, accompanied by real-time coordinate numbers shifting on blueprint leader lines."
+    },
+    {
+      "text": "At full saturation, new incoming data can no longer alter your trajectory.",
+      "headline": "TOTAL PERCEPTUAL SATURATION",
+      "highlight_word": "SATURATION",
+      "tag": "03 // SATURATION",
+      "metric_label": "FLUX: MAX 100%",
+      "custom_visual_brief": "The deformed lattice glows intense solid amber. Incoming white data dots fly toward the structure but bounce harmlessly off a glowing telemetry force ring, demonstrating complete resistance to external inputs."
+    },
+    {
+      "text": "When the original stimulus vanishes, the internal structure remains permanently warped.",
+      "headline": "RESIDUAL COGNITIVE TRAP",
+      "highlight_word": "RESIDUAL",
+      "tag": "04 // REMANENCE",
+      "metric_label": "REMANENCE: 74%",
+      "custom_visual_brief": "The external cyan vector lines dissolve to zero, yet the lattice bar remains visibly bent and off-center. Internal orange alignment arrows persist inside the nodes, with a HUD indicator reading persistent offset."
+    },
+    {
+      "text": "Counteracting this lingering distortion requires double the energy to reach baseline.",
+      "headline": "HIGH COERCIVE RESISTANCE",
+      "highlight_word": "RESISTANCE",
+      "tag": "05 // COERCIVITY",
+      "metric_label": "COERCIVITY: HIGH",
+      "custom_visual_brief": "A sharp set of cyan counter-vectors fires from the bottom toward top. The incoming energy clashes with the internal residual amber vectors, generating HUD spark particles and a fluctuating differential balance bar."
+    },
+    {
+      "text": "You spend immense cognitive bandwidth simply returning to a neutral starting point.",
+      "headline": "THE HYSTERESIS LOOP",
+      "highlight_word": "HYSTERESIS",
+      "tag": "06 // HYSTERESIS",
+      "metric_label": "LOOP AREA: 8.4 J",
+      "custom_visual_brief": "A secondary HUD panel opens detailing a 2D plot of the classic closed B-H hysteresis curve. A bright tracing point moves slowly around the loop while the enclosed loop area fills with crosshatched friction lines."
+    },
+    {
+      "text": "Dismantle bias by subjecting decisions to decaying alternating counter-perspectives.",
+      "headline": "APPLY DEGAUSSING FREQUENCY",
+      "highlight_word": "DEGAUSSING",
+      "tag": "07 // DEGAUSS",
+      "metric_label": "FREQ: 60 Hz DAMP",
+      "custom_visual_brief": "An alternating, decaying sine wave pulse sweeps across the lattice. The rigid amber vectors break apart, spinning rapidly into randomized orientation before neutralizing into soft blue blueprint circles."
+    },
+    {
+      "text": "Neutralizing residual charge resets your mind, enabling pure objective strategic choices.",
+      "headline": "RESTORE NEUTRAL BALANCE",
+      "highlight_word": "NEUTRAL",
+      "tag": "08 // RESET",
+      "metric_label": "ZERO POINT: 0.00",
+      "custom_visual_brief": "The lattice snaps back into a perfectly symmetrical 3D cube aligned with background grid coordinates. The visual screen flashes cyan HUD text: 'CALIBRATION COMPLETE' inside a clean target reticle."
+    }
+  ],
+  "visual_system": {
+    "name": "Cyber Telemetry Blueprint",
+    "layout_mode": "hud_frame",
+    "bg_mode": "radial_radar",
+    "font_heading": "'Courier New', monospace",
+    "bg_dark": "#030B14",
+    "bg_mid": "#081C2E",
+    "accent": "#06B6D4",
+    "highlight": "#22C55E"
+  }
+}
