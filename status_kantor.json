@@ -1,6 +1,6 @@
 {
   "office_open": false,
-  "last_updated": "2026-12-25 05:06:45 WIB",
+  "last_updated": "2026-12-26 05:18:09 WIB",
   "active_work": 0,
   "tokens_used": 0,
   "uploaded_ids": [
@@ -91,6 +91,7 @@
     "youtube_url": "https://www.youtube.com/watch?v=mXygszavkj8"
   },
   "logs": [
+    "[05:18:09 WIB] Kantor tutup istirahat (05:00-06:00 WIB). Jam operasional 23 jam lanjut pukul 06:00 WIB.",
     "[05:06:45 WIB] Kantor tutup istirahat (05:00-06:00 WIB). Jam operasional 23 jam lanjut pukul 06:00 WIB.",
     "[05:44:07 WIB] Kantor tutup istirahat (05:00-06:00 WIB). Jam operasional 23 jam lanjut pukul 06:00 WIB.",
     "[05:39:05 WIB] Kantor tutup istirahat (05:00-06:00 WIB). Jam operasional 23 jam lanjut pukul 06:00 WIB.",
@@ -124,8 +125,7 @@
     "[12:29:26 WIB] Riko loloskan hak cipta (Aman hak cipta (Standard AI) & HD >=720p) & mulai mengunduh...",
     "[12:29:15 WIB] Riko menganalisis hak cipta kandidat #14 (1 jam 27 mnt): 'A Little Girl Demanded Child Support Fro...'",
     "[12:29:15 WIB] Kandidat #13 dilewati (ERROR: [youtube] 6ZsFn5ow3YY: Video unavailable. This content isn’t available.), Riko lanjut kandidat berikutnya...",
-    "[12:28:53 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan...",
-    "[12:28:23 WIB] Riko membuka https://app.ytdown.to/en38/ untuk mengunduh video & subtitle..."
+    "[12:28:53 WIB] Info browser ytdown.to (Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for), Riko melanjutkan jalur cadangan..."
   ],
   "crew": {
     "rara": {
@@ -394,7 +394,7 @@
     "menghadapi tantangan teman sekamar dan menyelesaikannya deng — Kisah Penuh Air Mata | Sub Indo"
   ],
   "daily_quota": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "long_count": 0,
     "shorts_count": 0
   },
