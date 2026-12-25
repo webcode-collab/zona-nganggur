@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { width: 720px; height: 1280px; overflow: hidden; background: #0b111a; }
+body { width: 720px; height: 1280px; overflow: hidden; background: #080d16; }
 canvas { display: block; width: 720px; height: 1280px; }
 </style>
 </head>
@@ -12,40 +12,44 @@ canvas { display: block; width: 720px; height: 1280px; }
 <canvas id="stage" width="720" height="1280"></canvas>
 <script>
 const W = 720, H = 1280;
-const DURATION = 36.000;
-const SCENES = [{"index": 0, "start": 0.0, "end": 6.8, "durasi": 6.8, "teks_atas": "Kita sering menyimpan benda tak berguna ini terlalu lama.", "highlights": ["tak berguna"], "scene_js": "ctx.fillStyle = '#121212';\nctx.fillRect(0, 0, W, H);\nlet p = easeInOut(localP);\nlet float = Math.sin(t * 2) * 10;\n// Meja kerja minimalis\nctx.strokeStyle = 'rgba(255,255,255,0.2)';\nctx.lineWidth = 4;\nctx.beginPath();\nctx.moveTo(W * 0.2, H * 0.7);\nctx.lineTo(W * 0.8, H * 0.7);\nctx.stroke();\n// Karakter duduk lesu\ndrawStickFigure(ctx, W * 0.4, H * 0.7, 1.2, 'tired', '#fff', t);\n// Cup kopi plastik dengan glow\nlet cupX = W * 0.65;\nlet cupY = H * 0.68 + float;\ndrawSoftGlow(ctx, cupX, cupY, 40, 'rgba(244, 201, 93, 0.3)');\nctx.fillStyle = '#fff';\nctx.fillRect(cupX - 15, cupY - 30, 30, 40);\nctx.fillStyle = ACCENT;\nctx.fillRect(cupX - 17, cupY - 35, 34, 5);\ndrawLabelTag(ctx, cupX, cupY - 60, 'SISA KOPI', ACCENT, '#000', p);"}, {"index": 1, "start": 6.8, "end": 14.0, "durasi": 7.2, "teks_atas": "Bukan karena malas, tapi karena takut kebahagiaannya menguap.", "highlights": ["takut"], "scene_js": "ctx.fillStyle = '#121212';\nctx.fillRect(0, 0, W, H);\nlet p = easeInOut(localP);\n// Karakter mulai menyentuh benda tersebut\ndrawStickFigure(ctx, W * 0.5 - (p * 20), H * 0.7, 1.5, 'reach', '#fff', t);\n// Cahaya dari benda kecil tersebut membesar\nlet coreX = W * 0.7;\nlet coreY = H * 0.65;\ndrawSoftGlow(ctx, coreX, coreY, 60 + Math.sin(t*3)*20, 'rgba(244, 201, 93, 0.4)');\n// Partikel memori beterbangan\nfor(let i=0; i<10; i++) {\n  let py = (H*0.6) - ( (t*50 + i*100) % 300);\n  let px = coreX + Math.sin(t + i) * 50;\n  ctx.fillStyle = 'rgba(244, 201, 93, '+(0.5 - (p*0.2))+')';\n  ctx.beginPath();\n  ctx.arc(px, py, 3, 0, Math.PI*2);\n  ctx.fill();\n}\ndrawLabelTag(ctx, coreX, coreY - 80, '15 MENIT TENANG', '#555', '#fff', p);"}, {"index": 2, "start": 14.0, "end": 20.5, "durasi": 6.5, "teks_atas": "Di balik struk kusam ini, ada tawa yang pernah singgah.", "highlights": ["tawa"], "scene_js": "ctx.fillStyle = '#121212';\nctx.fillRect(0, 0, W, H);\nlet p = easeInOut(localP);\ndrawStars(ctx, t, 30);\n// Fokus pada tangan memegang kertas kecil\ndrawStickFigure(ctx, W/2, H*0.8, 2.5, 'hold', '#fff', t);\nlet paperY = H*0.5 + Math.sin(t)*10;\nctx.save();\nctx.translate(W/2, paperY);\nctx.rotate(Math.sin(t*0.5)*0.1);\nctx.fillStyle = '#fff';\nctx.fillRect(-40, -60, 80, 120);\nctx.strokeStyle = '#eee';\nfor(let i=0; i<5; i++) {\n  ctx.beginPath();\n  ctx.moveTo(-30, -40 + i*20); ctx.lineTo(30, -40 + i*20); ctx.stroke();\n}\nctx.restore();\ndrawSoftGlow(ctx, W/2, paperY, 100 * p, 'rgba(244, 201, 93, 0.2)');"}, {"index": 3, "start": 20.5, "end": 28.0, "durasi": 7.5, "teks_atas": "Bagi dunia ini sampah, bagi kita ini adalah medali bertahan hidup.", "highlights": ["medali"], "scene_js": "ctx.fillStyle = '#121212';\nctx.fillRect(0, 0, W, H);\nlet p = easeInOut(localP);\n// Karakter berjalan pulang membawa 'sampah' tersebut dengan bangga\ndrawStickFigure(ctx, (W*0.2) + (p * W * 0.6), H * 0.7, 1.2, 'walk', '#fff', t);\n// Latar belakang kota yang pudar\nctx.strokeStyle = 'rgba(255,255,255,0.1)';\nctx.strokeRect(W*0.1, H*0.4, 100, 300);\nctx.strokeRect(W*0.7, H*0.3, 120, 400);\n// Objek yang dibawa bersinar\nlet itemX = (W*0.2) + (p * W * 0.6) + 30;\nlet itemY = H*0.65;\ndrawSoftGlow(ctx, itemX, itemY, 30, ACCENT);\nctx.fillStyle = '#fff';\nctx.beginPath();\nctx.arc(itemX, itemY, 8, 0, Math.PI*2);\nctx.fill();"}, {"index": 4, "start": 28.0, "end": 36.0, "durasi": 8.0, "teks_atas": "Terima kasih sudah tidak menyerah pada hari yang berat tadi.", "highlights": ["tidak menyerah"], "scene_js": "ctx.fillStyle = '#121212';\nctx.fillRect(0, 0, W, H);\nlet p = easeInOut(localP);\n// Karakter duduk di kasur/lantai rumah yang sepi\nctx.strokeStyle = 'rgba(255,255,255,0.3)';\nctx.lineWidth = 5;\nctx.beginPath();\nctx.moveTo(W*0.2, H*0.8); ctx.lineTo(W*0.8, H*0.8); ctx.stroke();\ndrawStickFigure(ctx, W/2, H*0.8, 1.3, 'sit', '#fff', t);\n// Cahaya hangat memenuhi ruangan\ndrawSoftGlow(ctx, W/2, H/2, 400 * p, 'rgba(244, 201, 93, 0.15)');\n// Muncul bubble speech kecil\ndrawSpeechBubble(ctx, W/2 + 80, H*0.65, 'Aku hebat hari ini', 'left', p);\n// Partikel cahaya naik ke atas\nfor(let i=0; i<15; i++) {\n  let y = (H*0.8) - ((t*40 + i*80) % 500);\n  let x = W/2 + Math.sin(t + i) * 150;\n  ctx.fillStyle = 'rgba(255, 255, 255, '+(0.4 * p)+')';\n  ctx.beginPath();\n  ctx.arc(x, y, 2, 0, Math.PI*2);\n  ctx.fill();\n}"}];
+const DURATION = 42.000;
+const CAPTIONS = [{"start_p": 0.0, "end_p": 0.24, "teks": "Kadang kita merasa diabaikan oleh waktu yang terlambat.", "highlights": ["diabaikan"]}, {"start_p": 0.24, "end_p": 0.44, "teks": "Tanpa tahu ada badai yang ia tahan sendirian.", "highlights": ["badai", "sendirian"]}, {"start_p": 0.44, "end_p": 0.62, "teks": "Beban yang tak terucap, beratnya melampaui kata-kata.", "highlights": ["tak terucap"]}, {"start_p": 0.62, "end_p": 0.8, "teks": "Membuka pintu berarti siap membagi beban bersama.", "highlights": ["membagi beban"]}, {"start_p": 0.8, "end_p": 1.0, "teks": "Rumah bukan tempat bersembunyi, tapi tempat memulihkan hati.", "highlights": ["memulihkan hati"]}];
 const ACCENT = "#F4C95D";
-const CTA_BAWAH = "Simpan ini untuk hari-hari beratmu nanti.";
+const CTA_BAWAH = "Kirim ke dia yang selalu berjuang dalam diam.";
+const WORLD_JS_CODE = "const p1 = rangeP(p, 0, 0.24); const p2 = rangeP(p, 0.24, 0.58); const p3 = rangeP(p, 0.58, 0.82); const p4 = rangeP(p, 0.82, 1);\nlet camX = lerp(-180, 0, easeInOut(p2)); let camZoom = 1.6 - easeInOut(p1) * 0.4 - easeInOut(p4) * 0.4;\nctx.translate(W/2, H/2); ctx.scale(camZoom, camZoom); ctx.translate(-W/2 - camX, -H/2);\nconst floorY = 950; const wallX = 360;\nctx.fillStyle = '#1a1a2e'; ctx.fillRect(-W, 0, W*3, H); \nctx.fillStyle = '#22223b'; ctx.fillRect(wallX, 0, W, H);\nctx.strokeStyle = '#444'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(wallX, 350); ctx.lineTo(wallX, floorY); ctx.stroke();\nlet doorAngle = lerp(0, -Math.PI/1.5, easeInOut(p3));\nctx.save(); ctx.translate(wallX, 650); ctx.rotate(doorAngle);\nctx.fillStyle = '#4a4e69'; ctx.fillRect(0, -300, 20, 600); ctx.restore();\ndrawRain(ctx, t, p2 * 0.8 * (1-p3), '#4fbaf0');\nlet charAX = 180; let charBX = 540 + Math.sin(t*2)*5;\nlet poseA = p3 > 0.1 ? 'walk' : 'stand';\nlet moveA = lerp(0, 140, easeInOut(p3));\ndrawStickFigure(ctx, charAX + moveA, floorY, 1, poseA, '#fff', t, 'ISTRI');\ndrawStickFigure(ctx, charBX, floorY, 1, p3 > 0.5 ? 'stand' : 'tired', ACCENT, t, 'SUAMI');\nif(p2 > 0.1) {\n  drawEscalatingTag(ctx, charBX + 60, floorY - 200, 'LEMBUR', '#e63946', '#fff', rangeP(p2, 0, 0.3));\n  drawEscalatingTag(ctx, charBX + 40, floorY - 260, 'TARGET', '#e63946', '#fff', rangeP(p2, 0.3, 0.6));\n  drawEscalatingTag(ctx, charBX + 80, floorY - 320, 'TUNGGAKAN', '#e63946', '#fff', rangeP(p2, 0.6, 1));\n}\ndrawPopBubble(ctx, charAX + moveA, floorY - 250, 'Kok belum pulang?', 'right', p1 * (1-p3));\ndrawPopBubble(ctx, charBX, floorY - 250, 'Bentar, atur napas...', 'left', rangeP(p2, 0.2, 0.6) * (1-p3));\ndrawPopBubble(ctx, charAX + moveA + 50, floorY - 300, 'Ayo masuk, kita hadapi berdua.', 'center', p3);\nif(p4 > 0.01) {\n  drawFloatingHearts(ctx, wallX, 650, t, p4);\n  drawSoftGlow(ctx, wallX, 650, 400 * p4, 'rgba(244, 201, 93, 0.2)');\n}\nctx.fillStyle = '#fff'; ctx.globalAlpha = 0.1; ctx.fillRect(-W, floorY, W*3, 5); ctx.globalAlpha = 1;";
 
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
 
-function lerp(a, b, p) {
-  p = Math.max(0, Math.min(1, p));
-  return a + (b - a) * p;
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function lerp(a, b, k) { return a + (b - a) * clamp01(k); }
+function easeInOut(k) {
+  k = clamp01(k);
+  return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 }
-
-function easeInOut(p) {
-  p = Math.max(0, Math.min(1, p));
-  return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+function rangeP(p, start, end) {
+  if (end <= start) return 0;
+  return clamp01((p - start) / (end - start));
 }
 
 function drawSoftGlow(ctx, x, y, radius, rgbaColor) {
-  const g = ctx.createRadialGradient(x, y, 4, x, y, Math.max(10, radius));
+  const r = Math.max(10, radius);
+  const g = ctx.createRadialGradient(x, y, 4, x, y, r);
   g.addColorStop(0, rgbaColor || 'rgba(244, 201, 93, 0.35)');
   g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g;
   ctx.beginPath();
-  ctx.arc(x, y, Math.max(10, radius), 0, Math.PI * 2);
+  ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.fill();
 }
 
-function drawStars(ctx, t, count = 36) {
+function drawStars(ctx, t, count = 40, alpha = 1.0) {
+  if (alpha <= 0.01) return;
   ctx.save();
   for (let i = 0; i < count; i++) {
     const sx = ((i * 173) % (W - 40)) + 20;
-    const sy = ((i * 97) % 520) + 30;
-    const a = 0.20 + 0.52 * (0.5 + 0.5 * Math.sin(t * 1.1 + i * 1.7));
+    const sy = ((i * 97) % 540) + 25;
+    const a = alpha * (0.22 + 0.52 * (0.5 + 0.5 * Math.sin(t * 1.15 + i * 1.7)));
     const r = (i % 3 === 0) ? 2.2 : 1.3;
     ctx.fillStyle = `rgba(255, 248, 225, ${a})`;
     ctx.beginPath();
@@ -55,79 +59,116 @@ function drawStars(ctx, t, count = 36) {
   ctx.restore();
 }
 
-function drawRain(ctx, t, count = 48, color = 'rgba(185, 215, 245, 0.30)') {
+function drawRain(ctx, t, intensity = 0.5, color = 'rgba(185, 215, 245, 0.38)') {
+  const k = clamp01(intensity);
+  if (k <= 0.02) return;
+  const count = Math.floor(k * 95);
+  const spd = 340 + k * 280;
   ctx.save();
+  ctx.globalAlpha *= (0.35 + k * 0.65);
   ctx.strokeStyle = color;
-  ctx.lineWidth = 1.6;
+  ctx.lineWidth = 1.4 + k * 0.6;
   ctx.lineCap = 'round';
   for (let i = 0; i < count; i++) {
-    const rx = ((i * 97 + t * 48) % (W + 100)) - 50;
-    const ry = ((i * 131 + t * 380) % (H + 120)) - 60;
+    const rx = ((i * 89 + t * 55) % (W + 140)) - 70;
+    const ry = ((i * 127 + t * spd) % (H + 140)) - 70;
     ctx.beginPath();
     ctx.moveTo(rx, ry);
-    ctx.lineTo(rx - 9, ry + 28);
+    ctx.lineTo(rx - (8 + k * 6), ry + (22 + k * 16));
     ctx.stroke();
   }
   ctx.restore();
 }
 
-function drawLabelTag(ctx, x, y, text, bgColor = 'rgba(18,24,34,0.86)', textColor = '#F8FAFC', alpha = 1.0) {
-  if (!text || alpha <= 0.01) return;
+function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.90)', textColor = '#FFFFFF', showP = 1.0) {
+  const s = clamp01(showP);
+  if (!text || s <= 0.01) return;
+  // Efek pop-in lembut
+  const scale = s < 0.7 ? lerp(0.6, 1.08, s / 0.7) : lerp(1.08, 1.0, (s - 0.7) / 0.3);
   ctx.save();
-  ctx.globalAlpha *= Math.max(0, Math.min(1, alpha));
-  ctx.font = 'bold 18px sans-serif';
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.globalAlpha *= s;
+  ctx.font = 'bold 17px sans-serif';
   const tw = ctx.measureText(text).width;
-  const pw = tw + 24, ph = 34;
+  const pw = tw + 22, ph = 30;
   ctx.fillStyle = bgColor;
-  ctx.strokeStyle = 'rgba(255,255,255,0.24)';
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+  ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 9);
+  ctx.roundRect(-pw / 2, -ph / 2, pw, ph, 8);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = textColor;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, x, y + 1);
+  ctx.fillText(text, 0, 1);
   ctx.restore();
 }
 
-function drawSpeechBubble(ctx, x, y, text, align = 'center', alpha = 1.0) {
-  if (!text || alpha <= 0.01) return;
+function drawPopBubble(ctx, x, y, text, align = 'center', showP = 1.0) {
+  const s = clamp01(showP);
+  if (!text || s <= 0.01) return;
+  const scale = s < 0.65 ? lerp(0.5, 1.06, s / 0.65) : lerp(1.06, 1.0, (s - 0.65) / 0.35);
   ctx.save();
-  ctx.globalAlpha *= Math.max(0, Math.min(1, alpha));
-  ctx.font = '600 20px sans-serif';
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.globalAlpha *= s;
+  ctx.font = '600 19px sans-serif';
   const tw = ctx.measureText(text).width;
-  const pw = Math.min(380, tw + 36), ph = 48;
-  let bx = x - pw / 2;
-  if (align === 'left') bx = x;
-  if (align === 'right') bx = x - pw;
-  const by = y - ph;
+  const pw = Math.min(360, tw + 34), ph = 46;
+  let bx = -pw / 2;
+  if (align === 'left') bx = -20;
+  if (align === 'right') bx = -pw + 20;
+  const by = -ph - 10;
 
-  ctx.fillStyle = 'rgba(250, 248, 242, 0.94)';
-  ctx.strokeStyle = 'rgba(28, 34, 44, 0.22)';
+  ctx.fillStyle = 'rgba(252, 250, 245, 0.96)';
+  ctx.strokeStyle = 'rgba(28, 34, 44, 0.25)';
   ctx.lineWidth = 1.8;
   ctx.beginPath();
   ctx.roundRect(bx, by, pw, ph, 14);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = 'rgba(250, 248, 242, 0.94)';
+  ctx.fillStyle = 'rgba(252, 250, 245, 0.96)';
   ctx.beginPath();
-  ctx.moveTo(x - 8, by + ph);
-  ctx.lineTo(x + 8, by + ph);
-  ctx.lineTo(x, by + ph + 10);
+  ctx.moveTo(-8, by + ph);
+  ctx.lineTo(8, by + ph);
+  ctx.lineTo(0, by + ph + 11);
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = '#1d2430';
+  ctx.fillStyle = '#1a202c';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, bx + pw / 2, by + ph / 2 + 1);
   ctx.restore();
 }
 
-// Stick-figure smooth & organik menggunakan waktu t
+function drawFloatingHearts(ctx, x, y, t, alpha = 1.0) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  for (let i = 0; i < 6; i++) {
+    const cycle = ((t * 0.45 + i * 0.17) % 1.0);
+    const hx = x + Math.sin(t * 2.0 + i * 1.9) * (28 + i * 8);
+    const hy = y - cycle * 110;
+    const ha = alpha * (1 - cycle);
+    const s = 0.55 + (i % 3) * 0.2;
+    ctx.save();
+    ctx.translate(hx, hy);
+    ctx.scale(s, s);
+    ctx.globalAlpha *= ha;
+    ctx.fillStyle = '#ff758f';
+    ctx.beginPath();
+    ctx.moveTo(0, 8);
+    ctx.bezierCurveTo(-14, -4, -14, -16, 0, -6);
+    ctx.bezierCurveTo(14, -16, 14, -4, 0, 8);
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
 function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9', t = 0, label = '') {
   ctx.save();
   ctx.translate(x, y);
@@ -138,19 +179,17 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
-  const breath = Math.sin(t * 2.2) * 2.2;
-  const sway = Math.sin(t * 1.4) * 3.0;
-  const walk = Math.sin(t * 4.6);
+  const breath = Math.sin(t * 2.2) * 2.0;
+  const sway = Math.sin(t * 1.4) * 2.6;
+  const walk = Math.sin(t * 4.8);
 
-  // kepala dengan napas halus
-  const headX = pose === 'tired' ? 8 + sway * 0.4 : sway * 0.5;
-  const headY = (pose === 'tired' ? -102 : -110) + breath * 0.7;
+  const headX = pose === 'tired' ? 8 + sway * 0.4 : sway * 0.45;
+  const headY = (pose === 'tired' ? -102 : -110) + breath * 0.6;
   ctx.beginPath();
-  ctx.arc(headX, headY, 18, 0, Math.PI * 2);
+  ctx.arc(headX, headY, 17, 0, Math.PI * 2);
   ctx.stroke();
 
-  // badan
-  const neckY = headY + 18;
+  const neckY = headY + 17;
   const hipY = -40 + breath * 0.3;
   ctx.beginPath();
   if (pose === 'tired' || pose === 'sit') {
@@ -162,43 +201,41 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
   }
   ctx.stroke();
 
-  // kaki
   ctx.beginPath();
   if (pose === 'sit') {
-    ctx.moveTo(2, hipY); ctx.lineTo(28, hipY + 10); ctx.lineTo(28 + Math.sin(t * 1.8) * 3, 0);
-    ctx.moveTo(2, hipY); ctx.lineTo(15, hipY + 16); ctx.lineTo(15 - Math.sin(t * 1.8) * 2, 0);
+    ctx.moveTo(2, hipY); ctx.lineTo(26, hipY + 10); ctx.lineTo(26 + Math.sin(t * 1.8) * 3, 0);
+    ctx.moveTo(2, hipY); ctx.lineTo(14, hipY + 16); ctx.lineTo(14 - Math.sin(t * 1.8) * 2, 0);
   } else if (pose === 'walk') {
     ctx.moveTo(0, hipY); ctx.lineTo(-walk * 18, -18); ctx.lineTo(-walk * 24, 0);
     ctx.moveTo(0, hipY); ctx.lineTo(walk * 18, -18); ctx.lineTo(walk * 24, 0);
   } else {
-    ctx.moveTo(0, hipY); ctx.lineTo(-15, 0);
-    ctx.moveTo(0, hipY); ctx.lineTo(15, 0);
+    ctx.moveTo(0, hipY); ctx.lineTo(-14, 0);
+    ctx.moveTo(0, hipY); ctx.lineTo(14, 0);
   }
   ctx.stroke();
 
-  // tangan
   const shY = neckY + 12;
   ctx.beginPath();
   if (pose === 'hold') {
-    const bob = Math.sin(t * 2.5) * 3;
-    ctx.moveTo(0, shY); ctx.lineTo(24, shY + 14 + bob); ctx.lineTo(38, shY + bob);
-    ctx.moveTo(0, shY); ctx.lineTo(-18, shY + 26 + bob * 0.5);
+    const bob = Math.sin(t * 2.8) * 3;
+    ctx.moveTo(0, shY); ctx.lineTo(22, shY + 14 + bob); ctx.lineTo(36, shY + bob);
+    ctx.moveTo(0, shY); ctx.lineTo(-16, shY + 24 + bob * 0.5);
   } else if (pose === 'reach') {
     const reachY = shY - 22 + Math.sin(t * 2.0) * 5;
     ctx.moveTo(0, shY); ctx.lineTo(34, reachY);
-    ctx.moveTo(0, shY); ctx.lineTo(-20, shY + 26);
+    ctx.moveTo(0, shY); ctx.lineTo(-18, shY + 26);
   } else if (pose === 'tired') {
-    ctx.moveTo(4, shY); ctx.lineTo(18, shY + 32 + breath);
-    ctx.moveTo(4, shY); ctx.lineTo(-10, shY + 30 + breath);
+    ctx.moveTo(4, shY); ctx.lineTo(18, shY + 30 + breath);
+    ctx.moveTo(4, shY); ctx.lineTo(-10, shY + 28 + breath);
   } else if (pose === 'wave') {
     ctx.moveTo(0, shY); ctx.lineTo(24, shY - 22); ctx.lineTo(30 + Math.sin(t * 6.5) * 9, shY - 40);
-    ctx.moveTo(0, shY); ctx.lineTo(-20, shY + 28);
+    ctx.moveTo(0, shY); ctx.lineTo(-18, shY + 26);
   } else if (pose === 'walk') {
-    ctx.moveTo(0, shY); ctx.lineTo(walk * 20, shY + 28);
-    ctx.moveTo(0, shY); ctx.lineTo(-walk * 20, shY + 28);
+    ctx.moveTo(0, shY); ctx.lineTo(walk * 20, shY + 26);
+    ctx.moveTo(0, shY); ctx.lineTo(-walk * 20, shY + 26);
   } else {
-    ctx.moveTo(0, shY); ctx.lineTo(-20 - sway * 0.5, shY + 28);
-    ctx.moveTo(0, shY); ctx.lineTo(20 + sway * 0.5, shY + 28);
+    ctx.moveTo(0, shY); ctx.lineTo(-18 - sway * 0.5, shY + 26);
+    ctx.moveTo(0, shY); ctx.lineTo(18 + sway * 0.5, shY + 26);
   }
   ctx.stroke();
 
@@ -206,92 +243,64 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
     ctx.font = 'bold 16px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = color;
-    ctx.fillText(label, headX, headY - 30);
+    ctx.fillText(label, headX, headY - 28);
   }
   ctx.restore();
 }
 
-// Kompilasi aman untuk scene_js unik buatan Gemini
-const sceneRenderers = SCENES.map(sc => {
-  const code = (sc.scene_js || '').trim();
-  if (!code) return null;
-  try {
-    return new Function(
-      'ctx', 'W', 'H', 't', 'localP', 'ACCENT', 'lerp', 'easeInOut',
-      'drawStickFigure', 'drawSpeechBubble', 'drawLabelTag', 'drawRain', 'drawStars', 'drawSoftGlow',
-      code
-    );
-  } catch (e) {
-    return null;
-  }
-});
+// Kompilasi aman fungsi dunia kontinu buatan Gemini
+let worldFn = null;
+try {
+  worldFn = new Function(
+    'ctx', 'W', 'H', 't', 'p', 'DURATION', 'ACCENT',
+    'clamp01', 'lerp', 'easeInOut', 'rangeP',
+    'drawStickFigure', 'drawPopBubble', 'drawEscalatingTag',
+    'drawRain', 'drawStars', 'drawSoftGlow', 'drawFloatingHearts',
+    WORLD_JS_CODE
+  );
+} catch (e) {
+  worldFn = null;
+}
 
-function drawFallbackScene(ctx, t, localP) {
-  const grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, '#0a121f');
-  grad.addColorStop(0.65, '#18283c');
-  grad.addColorStop(1, '#0b131e');
-  ctx.fillStyle = grad;
+function drawFallbackWorld(ctx, t, p) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0a1220');
+  g.addColorStop(0.65, '#19293f');
+  g.addColorStop(1, '#0c131d');
+  ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  drawStars(ctx, t, 30);
-  drawSoftGlow(ctx, W / 2, 740, 220 + Math.sin(t * 1.6) * 18, 'rgba(244, 201, 93, 0.24)');
-  ctx.strokeStyle = 'rgba(241, 245, 249, 0.40)';
+  drawStars(ctx, t, 36, 0.85);
+  drawSoftGlow(ctx, W / 2, 740, 240, 'rgba(244, 201, 93, 0.22)');
+  ctx.strokeStyle = 'rgba(241, 245, 249, 0.35)';
   ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(60, 930); ctx.lineTo(W - 60, 930); ctx.stroke();
-  drawStickFigure(ctx, lerp(250, 420, easeInOut(localP)), 930, 1.35, 'walk', '#F1F5F9', t, '');
+  drawStickFigure(ctx, lerp(220, 320, easeInOut(p)), 930, 1.35, 'walk', '#F1F5F9', t, 'Dia');
+  drawStickFigure(ctx, 470, 930, 1.35, p > 0.6 ? 'wave' : 'tired', '#CBD5E1', t, 'Kamu');
+  if (p > 0.8) drawFloatingHearts(ctx, 395, 760, t, rangeP(p, 0.8, 0.95));
 }
 
-function drawSingleScene(ctx, scene, t) {
-  const localP = Math.max(0, Math.min(1, (t - scene.start) / Math.max(0.1, scene.durasi)));
-  const fn = sceneRenderers[scene.index];
-
-  ctx.save();
-  // Slow breathing camera zoom agar terasa hidup & sinematik
-  const camScale = lerp(1.0, 1.045, easeInOut(localP));
-  ctx.translate(W / 2, H / 2);
-  ctx.scale(camScale, camScale);
-  ctx.translate(-W / 2, -H / 2);
-
-  let ok = false;
-  if (fn) {
-    try {
-      fn(
-        ctx, W, H, t, localP, ACCENT, lerp, easeInOut,
-        drawStickFigure, drawSpeechBubble, drawLabelTag, drawRain, drawStars, drawSoftGlow
-      );
-      ok = true;
-    } catch (e) {
-      ok = false;
-    }
-  }
-  if (!ok) {
-    drawFallbackScene(ctx, t, localP);
-  }
-  ctx.restore();
-}
-
-function drawTopTypography(ctx, scene, t, activeIdx) {
-  const timeIn = t - scene.start;
-  const timeOut = scene.end - t;
-  const alphaIn = Math.min(1, timeIn / 0.75);
-  const alphaOut = Math.min(1, timeOut / 0.65);
-  const alpha = Math.max(0, Math.min(1, Math.min(alphaIn, alphaOut)));
-
-  const topGrad = ctx.createLinearGradient(0, 0, 0, 340);
-  topGrad.addColorStop(0, 'rgba(6, 10, 16, 0.88)');
-  topGrad.addColorStop(0.65, 'rgba(6, 10, 16, 0.50)');
-  topGrad.addColorStop(1, 'rgba(6, 10, 16, 0)');
+function drawTopCaptions(ctx, p) {
+  const topGrad = ctx.createLinearGradient(0, 0, 0, 320);
+  topGrad.addColorStop(0, 'rgba(5, 9, 15, 0.88)');
+  topGrad.addColorStop(0.65, 'rgba(5, 9, 15, 0.45)');
+  topGrad.addColorStop(1, 'rgba(5, 9, 15, 0)');
   ctx.fillStyle = topGrad;
-  ctx.fillRect(0, 0, W, 340);
+  ctx.fillRect(0, 0, W, 320);
 
-  if (!scene.teks_atas) return;
+  const active = CAPTIONS.find(c => p >= c.start_p && p <= c.end_p);
+  if (!active || !active.teks) return;
+
+  const localIn = rangeP(p, active.start_p, active.start_p + 0.045);
+  const localOut = 1.0 - rangeP(p, active.end_p - 0.04, active.end_p);
+  const alpha = Math.min(localIn, localOut);
+
   ctx.save();
   ctx.globalAlpha = alpha;
-  const yOffset = (1 - easeInOut(alphaIn)) * 14;
-  ctx.font = 'bold 40px sans-serif';
+  const yShift = (1 - easeInOut(localIn)) * 12;
+  ctx.font = 'bold 39px sans-serif';
   const maxLineW = W - 110;
   const spaceW = ctx.measureText(' ').width;
-  const words = scene.teks_atas.split(' ');
+  const words = active.teks.split(' ');
   const lines = [];
   let curLine = [], curW = 0;
 
@@ -305,8 +314,8 @@ function drawTopTypography(ctx, scene, t, activeIdx) {
   }
   if (curLine.length > 0) lines.push(curLine);
 
-  const highlights = scene.highlights || [];
-  let startY = 148 + yOffset;
+  const highlights = (active.highlights || []).map(h => h.toLowerCase());
+  let startY = 142 + yShift;
   lines.forEach(lineWords => {
     const totalW = lineWords.reduce((acc, w, i) => acc + ctx.measureText(w).width + (i > 0 ? spaceW : 0), 0);
     let dx = (W - totalW) / 2;
@@ -314,24 +323,23 @@ function drawTopTypography(ctx, scene, t, activeIdx) {
     lineWords.forEach(w => {
       const cleanW = w.toLowerCase().replace(/[.,!?…]/g, '');
       const isHi = highlights.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
-      ctx.fillStyle = 'rgba(0,0,0,0.75)';
+      ctx.fillStyle = 'rgba(0,0,0,0.78)';
       ctx.fillText(w, dx + 2, startY + 2);
       ctx.fillStyle = isHi ? ACCENT : '#F8FAFC';
       ctx.fillText(w, dx, startY);
       dx += ctx.measureText(w).width + spaceW;
     });
-    startY += 54;
+    startY += 52;
   });
   ctx.restore();
 
-  // CTA lembut di scene terakhir
-  if (activeIdx === SCENES.length - 1 && CTA_BAWAH && timeIn > 1.2) {
-    const ctaAlpha = Math.min(1, (timeIn - 1.2) / 0.9);
+  if (CTA_BAWAH && p > 0.84) {
+    const ctaAlpha = rangeP(p, 0.84, 0.90) * (1 - rangeP(p, 0.97, 1.0));
     ctx.save();
-    ctx.globalAlpha = ctaAlpha * alphaOut;
+    ctx.globalAlpha = ctaAlpha;
     ctx.font = '600 26px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(0,0,0,0.75)';
+    ctx.fillStyle = 'rgba(0,0,0,0.78)';
     ctx.fillText(CTA_BAWAH, W / 2 + 1, H - 118);
     ctx.fillStyle = ACCENT;
     ctx.fillText(CTA_BAWAH, W / 2, H - 120);
@@ -340,36 +348,42 @@ function drawTopTypography(ctx, scene, t, activeIdx) {
 }
 
 window.renderFrame = function(t) {
-  let activeIdx = SCENES.findIndex(s => t >= s.start && t <= s.end);
-  if (activeIdx === -1) activeIdx = SCENES.length - 1;
-  const activeScene = SCENES[activeIdx];
+  const p = clamp01(t / DURATION);
+  ctx.clearRect(0, 0, W, H);
 
-  drawSingleScene(ctx, activeScene, t);
-
-  // Crossfade super halus 0.75 detik antar scene
-  const timeIn = t - activeScene.start;
-  if (activeIdx > 0 && timeIn < 0.75) {
+  let ok = false;
+  if (worldFn) {
     ctx.save();
-    ctx.globalAlpha = 1.0 - easeInOut(timeIn / 0.75);
-    drawSingleScene(ctx, SCENES[activeIdx - 1], t);
+    try {
+      worldFn(
+        ctx, W, H, t, p, DURATION, ACCENT,
+        clamp01, lerp, easeInOut, rangeP,
+        drawStickFigure, drawPopBubble, drawEscalatingTag,
+        drawRain, drawStars, drawSoftGlow, drawFloatingHearts
+      );
+      ok = true;
+    } catch (e) {
+      ok = false;
+    }
     ctx.restore();
   }
+  if (!ok) {
+    drawFallbackWorld(ctx, t, p);
+  }
 
-  // Vignette sinematik tipis
-  const vig = ctx.createRadialGradient(W/2, H/2, 260, W/2, H/2, 780);
+  const vig = ctx.createRadialGradient(W/2, H/2, 270, W/2, H/2, 780);
   vig.addColorStop(0, 'rgba(0,0,0,0)');
-  vig.addColorStop(1, 'rgba(4,7,12,0.48)');
+  vig.addColorStop(1, 'rgba(4,7,12,0.42)');
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, W, H);
 
-  drawTopTypography(ctx, activeScene, t, activeIdx);
+  drawTopCaptions(ctx, p);
 
-  // Garis progres tipis di paling atas
-  const prog = Math.max(0, Math.min(1, t / DURATION));
+  // Garis progres tipis di atas
   ctx.fillStyle = 'rgba(255,255,255,0.14)';
-  ctx.fillRect(48, 52, W - 96, 3);
+  ctx.fillRect(48, 50, W - 96, 3);
   ctx.fillStyle = ACCENT;
-  ctx.fillRect(48, 52, (W - 96) * prog, 3);
+  ctx.fillRect(48, 50, (W - 96) * p, 3);
 };
 
 window.renderFrame(0);

@@ -46,7 +46,8 @@
     "Jeda di Ambang Pintu",
     "Pesta Buah di Meja Sempit",
     "Ruang Kedap di Balik Helm",
-    "Monumen Kecil di Sudut Meja"
+    "Monumen Kecil di Sudut Meja",
+    "Sebutir Sabar di Ambang Pintu"
   ],
   "logs": [
     {
@@ -292,6 +293,15 @@
       "durasi_detik": 36.0,
       "jumlah_scene": 5,
       "video_id": "1196279753203371"
+    },
+    {
+      "waktu_wib": "2026-12-25 16:56:43 WIB",
+      "slot": "2026-12-25_shift3_1800",
+      "judul": "Sebutir Sabar di Ambang Pintu",
+      "topik_riset": "Fenomena 'Transisi Ambang Pintu' di mana kepala keluarga sengaja berhenti di depan rumah untuk membuang napas lelah agar anak istri tidak melihat sisa beban kantor.",
+      "metafora_utama": "Gerbang Penahan Badai",
+      "durasi_detik": 42.0,
+      "video_id": "2057834728507083"
     }
   ],
   "recent_worlds": [
@@ -337,9 +347,11 @@
     "Fenomena 'Transisi Ambang Pintu', yaitu ruang jeda psikologis di mana seseorang sengaja menunda masuk ke rumah demi melepas beban sebelum menghadapi keluarga.",
     "Fenomena 'Kamuflase Meja Makan' di mana pasangan suami istri sengaja memajang buah-buahan mahal sebagai benteng psikologis untuk menjaga martabat keluarga di depan anak, meski kondisi finansial sedang di ambang krisis.",
     "Fenomena 'Katarsis Kaca Helm', di mana pengendara motor Indonesia menjadikan ruang sempit di dalam helm sebagai satu-satunya tempat untuk menangis atau berteriak tanpa penghakiman di tengah kebisingan jalanan.",
-    "Fenomena menyimpan sampah sisa 'self-reward' (seperti cup kopi atau struk) bukan karena malas, melainkan sebagai bukti fisik bahwa kita pernah merasa bahagia di tengah hari yang menyesakkan."
+    "Fenomena menyimpan sampah sisa 'self-reward' (seperti cup kopi atau struk) bukan karena malas, melainkan sebagai bukti fisik bahwa kita pernah merasa bahagia di tengah hari yang menyesakkan.",
+    "Fenomena 'Transisi Ambang Pintu' di mana kepala keluarga sengaja berhenti di depan rumah untuk membuang napas lelah agar anak istri tidak melihat sisa beban kantor."
   ],
   "recent_metaphors": [
-    "Sampah yang Menjadi Trofi"
+    "Sampah yang Menjadi Trofi",
+    "Gerbang Penahan Badai"
   ]
 }
