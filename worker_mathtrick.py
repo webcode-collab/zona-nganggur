@@ -3,7 +3,6 @@ import re
 import sys
 import json
 import time
-import hashlib
 import random
 import shutil
 import asyncio
@@ -41,16 +40,14 @@ GRAPH_API_VERSION = "v27.0"
 GRAPH_BASE_URL = f"https://graph.facebook.com/{GRAPH_API_VERSION}"
 
 FALLBACK_GEMINI_MODELS = [
-    "gemini-3.8-flash",
-    "gemini-3.8-pro",
-    "gemini-3.5-flash",
-    "gemini-3.5-pro"
+    "gemini-2.5-flash",
+    "gemini-2.5-pro",
+    "gemini-2.0-flash"
 ]
 
 MATH_VISUAL_SYSTEMS = [
     {
         "name": "Navy Blueprint Chalkboard",
-        "bg_mode": "math_grid",
         "bg_dark": "#0D192B",
         "bg_card": "#13233A",
         "accent": "#38BDF8",
@@ -59,7 +56,6 @@ MATH_VISUAL_SYSTEMS = [
     },
     {
         "name": "Emerald Smart-Board Studio",
-        "bg_mode": "diagonal_rulers",
         "bg_dark": "#071A17",
         "bg_card": "#0E2924",
         "accent": "#34D399",
@@ -68,7 +64,6 @@ MATH_VISUAL_SYSTEMS = [
     },
     {
         "name": "Obsidian Geometric Lab",
-        "bg_mode": "dot_matrix",
         "bg_dark": "#0B0F19",
         "bg_card": "#151C2E",
         "accent": "#60A5FA",
@@ -77,7 +72,6 @@ MATH_VISUAL_SYSTEMS = [
     },
     {
         "name": "Royal Slate Abacus Grid",
-        "bg_mode": "concentric_arcs",
         "bg_dark": "#101226",
         "bg_card": "#191D3A",
         "accent": "#A78BFA",
@@ -203,7 +197,7 @@ def dapatkan_model_gemini_aktif(force_refresh=False):
                 nama = m.get("name", "").replace("models/", "")
                 if not nama.startswith("gemini-"):
                     continue
-                if any(skip in nama for skip in ("embedding", "tts", "audio", "vision", "1.0", "1.5", "2.0")):
+                if any(skip in nama for skip in ("embedding", "tts", "audio", "vision", "1.0", "1.5")):
                     continue
                 if "flash" in nama or "pro" in nama:
                     kandidat.append(nama)
@@ -227,7 +221,7 @@ def dapatkan_model_gemini_aktif(force_refresh=False):
     return list(FALLBACK_GEMINI_MODELS)
 
 
-def _request_gemini(payload, timeout_sec=110):
+def _request_gemini(payload, timeout_sec=120):
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY belum diatur!")
 
@@ -263,11 +257,11 @@ def _request_gemini(payload, timeout_sec=110):
     raise RuntimeError(last_err)
 
 
-def panggil_gemini_json(prompt_teks, timeout_sec=100):
+def panggil_gemini_json(prompt_teks, timeout_sec=110):
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {
-            "temperature": 0.9,
+            "temperature": 0.92,
             "responseMimeType": "application/json",
             "maxOutputTokens": 16384
         }
@@ -277,7 +271,7 @@ def panggil_gemini_json(prompt_teks, timeout_sec=100):
     return json.loads(raw)
 
 
-def panggil_gemini_text(prompt_teks, timeout_sec=90, temp=0.75):
+def panggil_gemini_text(prompt_teks, timeout_sec=120, temp=0.75):
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {"temperature": temp, "maxOutputTokens": 16384}
@@ -285,59 +279,71 @@ def panggil_gemini_text(prompt_teks, timeout_sec=90, temp=0.75):
     return _request_gemini(payload, timeout_sec=timeout_sec)
 
 
-def perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, episode_ke, state):
-    update_crew(state, "raka", "Working", f"Meriset trik hitung cepat Episode {episode_ke}...")
+def perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, riwayat_hook, riwayat_konsep, episode_ke, state):
+    update_crew(state, "raka", "Working", f"Riset tren paling dicari untuk Ep {episode_ke}...")
 
-    kandidat_gaya = [g for g in MATH_VISUAL_SYSTEMS if g["name"] not in riwayat_gaya[-2:]] or MATH_VISUAL_SYSTEMS
-    chosen_style = random.choice(kandidat_gaya)
     seed_acak = f"MathTrick Ep {episode_ke} | {waktu_wib().strftime('%Y-%m-%d %H:%M:%S')} | #{random.randint(1000, 9999)}"
 
     prompt = f"""
-Kamu adalah RAKA, Creative Director untuk halaman edukasi Facebook Reels "{CHANNEL_NAME}".
-Buatkan konsep konten **Trik Hitung Cepat Matematika (3 Detik Tanpa Kalkulator)** untuk **EPISODE {episode_ke}**.
+Kamu adalah RAKA, Autonomous AI Researcher & Senior Creative Director untuk halaman Facebook Reels "{CHANNEL_NAME}".
 
-ATURAN WAJIB:
-1. JANGAN PERNAH mengulang topik yang sudah pernah dibuat ini:
-   {json.dumps(list(riwayat_topik)[-60:], ensure_ascii=False)}
-   (Contoh topik segar: Trik Perkalian 5 Cepat, Trik Pembagian 5 Tanpa Porogapit, Trik Perkalian 25, Trik Perkalian Angka Kembar 111, Trik Perkalian Belasan 12x14, Trik Persentase Cepat 15% dari 80, Trik Penjumlahan Pecahan Kupu-Kupu, Trik Pengurangan dari 1000, Trik Kuadrat Dekat 50, Trik Perkalian Puluhan Sama Satuan Berjumlah 10, Trik Bagi 25 Cepat, dll.)
-2. Pastikan seluruh perhitungan matematika 100% BENAR dan AKURAT!
-3. Total ada TEPAT 6 segmen adegan:
-   - Segmen 1 (Hook): Tunjukkan soal contoh dan sindir cara lama yang ribet/lama, lalu tawarkan trik 3 detik.
-   - Segmen 2 (Fokus Soal): Tampilkan soal utama dengan jelas ("Oke, perhatiin ya...").
-   - Segmen 3 (Langkah 1): Jelaskan langkah pertama secara visual & mudah dipahami.
-   - Segmen 4 (Langkah 2 & Hasil): Jelaskan langkah kedua dan gabungkan menjadi jawaban akhir yang tepat.
-   - Segmen 5 (Tantangan Penonton): Berikan 1 soal baru untuk ditebak penonton di kolom komentar.
-   - Segmen 6 (Outro Wajib): Ajakan menutup video dengan kalimat wajib **"jangan lupa follow akun ini ya!"**.
-4. **ATURAN SUARA NATURAL**:
-   - Kolom `"voice_text"` akan dibacakan TTS Bahasa Indonesia (`id-ID-GadisNeural`).
-   - Tulis gaya bahasa santai, akrab, seperti tutor ramah di Reels ("Eh, kalau ketemu soal...", "Gampang banget, kan?", "Coba tes sendiri deh!").
-   - **SEMUA ANGKA & SIMBOL DI `voice_text` WAJIB DIEJA MENJADI KATA** (contoh: jangan tulis `75 x 75`, tulis `"tujuh puluh lima dikali tujuh puluh lima"`).
-   - Pada `"visual_main"` dan `"visual_sub"`, gunakan angka dan simbol matematika asli (`75 × 75 = ?`, `7 × 8 = 56`, dll.).
-   - Pada `"diagram_type"`, pilih salah satu visual diagram yang paling cocok dengan triknya: `"digit_split"`, `"butterfly_cross"`, `"grid_blocks"`, `"number_line"`, atau `"abacus_bars"`.
+TUGAS 1 — RISET MANDIRI (PALING DICARI):
+Lakukan riset internal untuk memilih **1 topik Trik Hitung Cepat Matematika yang PALING SERING DICARI** di Indonesia (seperti kebutuhan siswa SD/SMP/SMA, tes CPNS, UTBK/SNBT, psikotes kerja, atau hitung cepat sehari-hari yang bikin penonton kaget & ingin share).
+- **DILARANG** mengulang topik yang sudah pernah dibuat ini:
+  {json.dumps(list(riwayat_topik)[-80:], ensure_ascii=False)}
+- **DILARANG** mengulang konsep visual ini:
+  {json.dumps(list(riwayat_konsep)[-30:], ensure_ascii=False)}
+- **DILARANG** mengulang gaya hook yang baru saja dipakai ini:
+  {json.dumps(list(riwayat_hook)[-5:], ensure_ascii=False)}
 
-Visual System: "{chosen_style['name']}"
+TUGAS 2 — RANCANG NASKAH 6 SEGMEN (HOOK TAJAM & NATURAL):
+- Pastikan SEMUA perhitungan matematika 100% BENAR dan sudah kamu verifikasi ulang.
+- Total TEPAT 6 segmen:
+  1. Segmen 1 (Hook 3 Detik): Langsung tantang penonton dengan soal atau kesalahan umum tanpa basa-basi.
+  2. Segmen 2 (Fokus Soal): Tunjukkan soalnya dengan jelas.
+  3. Segmen 3 (Trik Rahasia - Langkah 1): Bongkar triknya secara visual & mudah.
+  4. Segmen 4 (Hasil Akhir): Gabungkan dan tampilkan jawaban tepat dengan efek perayaan.
+  5. Segmen 5 (Tantangan Komentar): Berikan 1 soal baru untuk dijawab penonton di komentar.
+  6. Segmen 6 (Outro): Wajib mengandung kalimat **"jangan lupa follow akun ini ya!"**.
+- **ATURAN SUARA NATURAL (`voice_text`):**
+  - Bahasa Indonesia santai, energik, cepat, seperti kreator Reels muda.
+  - **SEMUA ANGKA & SIMBOL DI `voice_text` WAJIB DIEJA KATA** (contoh: `tujuh puluh lima dikali tujuh puluh lima`).
+
+TUGAS 3 — TENTUKAN IDENTITAS VISUAL UNIK:
+Ciptakan sendiri palet warna (hex) yang kontras, modern, dan enak dilihat di layar HP untuk episode ini (berbeda dari sebelumnya: {json.dumps(list(riwayat_gaya)[-10:], ensure_ascii=False)}).
+
 Seed: {seed_acak}
 
 Kembalikan HANYA JSON valid:
 {{
   "episode_number": {episode_ke},
   "topic": "Judul Singkat Trik",
+  "alasan_riset": "Kenapa trik ini paling dicari & berpotensi viral",
+  "hook_style": "Gaya hook yang kamu pilih",
+  "visual_concept": "Nama unik konsep visual (contoh: diagonal_split_merge / glowing_nodes / chalkboard_erase)",
   "challenge_question": "85 × 85 = ?",
   "challenge_answer": "7225",
-  "art_direction": {json.dumps(chosen_style['name'])},
-  "diagram_type": "digit_split",
-  "fb_caption": "Caption Facebook Reels bahasa Indonesia yang menarik (2 paragraf pendek + soal tantangan + ajakan 'Jangan lupa follow akun ini ya!' + 7 hashtag relevan termasuk #MathTrick #TrikMatematika #HitungCepat)",
+  "art_direction": "Nama Gaya Visual Unik Ep {episode_ke}",
+  "visual_system": {{
+    "name": "Nama Gaya Visual",
+    "bg_dark": "#0A1120",
+    "bg_card": "#121E36",
+    "accent": "#38BDF8",
+    "highlight": "#FACC15",
+    "success": "#22C55E"
+  }},
+  "fb_caption": "Caption Facebook Reels tajam + soal tantangan + ajakan 'Jangan lupa follow akun ini ya!' + 7 hashtag relevan",
   "segments": [
     {{
       "scene_id": 1,
-      "badge": "CARA LAMA ❌",
-      "headline": "MASIH HITUNG CARA LAMA?!",
+      "badge": "TES 3 DETIK",
+      "headline": "BISA HITUNG TANPA KALKULATOR?",
       "visual_main": "75 × 75 = ?",
-      "visual_sub": "Trik Hitung Cepat Cuma 3 Detik!",
-      "voice_text": "Eh, kalau ketemu soal...",
-      "rate": "+6%",
-      "pitch": "+3Hz",
-      "pause_after": 0.35
+      "visual_sub": "Cuma 3 Detik!",
+      "voice_text": "Ngitung tujuh puluh lima dikali tujuh puluh lima tanpa kalkulator? Tiga detik cukup!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
     }}
   ]
 }}
@@ -345,35 +351,39 @@ Kembalikan HANYA JSON valid:
     data_naskah = None
     for coba in range(1, 4):
         try:
-            data_naskah = panggil_gemini_json(prompt, timeout_sec=100)
+            data_naskah = panggil_gemini_json(prompt, timeout_sec=110)
             if data_naskah and len(data_naskah.get("segments", [])) == 6:
                 break
         except Exception as e:
-            tambah_log(state, f"Raka mengulang penyusunan naskah Episode {episode_ke} ({coba}/3): {e}")
+            tambah_log(state, f"Raka mengulang riset Episode {episode_ke} ({coba}/3): {e}")
             time.sleep(3)
 
     if not data_naskah or len(data_naskah.get("segments", [])) != 6:
-        raise RuntimeError(f"Raka gagal membuat konsep Episode {episode_ke} dari Gemini.")
+        raise RuntimeError(f"Raka gagal meriset konsep Episode {episode_ke} dari Gemini.")
 
-    data_naskah["visual_system"] = chosen_style
+    if not isinstance(data_naskah.get("visual_system"), dict):
+        data_naskah["visual_system"] = random.choice(MATH_VISUAL_SYSTEMS)
+
+    data_naskah.setdefault("hook_style", f"hook_ep{episode_ke}")
+    data_naskah.setdefault("visual_concept", f"concept_ep{episode_ke}")
 
     seg6 = data_naskah["segments"][-1]
     if "follow" not in seg6.get("voice_text", "").lower():
-        seg6["voice_text"] = "Biar nggak ketinggalan trik hitung cepat lainnya, jangan lupa follow akun ini ya! Sampai ketemu di episode berikutnya!"
+        seg6["voice_text"] = "Biar nggak ketinggalan trik hitung cepat berikutnya, jangan lupa follow akun ini ya!"
     if "follow" not in data_naskah.get("fb_caption", "").lower():
-        data_naskah["fb_caption"] += "\n\nJangan lupa follow akun ini ya! ➕✨ #MathTrick #TrikMatematika #HitungCepat"
+        data_naskah["fb_caption"] += "\n\nJangan lupa follow akun ini ya! #MathTrick #TrikMatematika #HitungCepat"
 
     os.makedirs(STORYBOARD_DIR, exist_ok=True)
     safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", f"ep{episode_ke}_{data_naskah['topic'][:30]}").strip("_")
     simpan_json(os.path.join(STORYBOARD_DIR, f"{safe_stem}.json"), data_naskah)
 
-    update_crew(state, "raka", "Standby", f"Ep {episode_ke}: '{data_naskah['topic'][:22]}...' siap!")
-    tambah_log(state, f"Raka menyerahkan naskah Episode {episode_ke} ('{data_naskah['topic']}') ke Tari.")
+    update_crew(state, "raka", "Standby", f"Riset Ep {episode_ke}: '{data_naskah['topic'][:20]}...' siap!")
+    tambah_log(state, f"Raka selesai riset mandiri Ep {episode_ke}: '{data_naskah['topic']}' ({data_naskah.get('alasan_riset', '')[:60]}).")
     return data_naskah
 
 
-async def _sintesis_audio_id(teks, out_mp3, rate="+6%", pitch="+3Hz"):
-    """Mencoba suara wanita Indonesia edge-tts; jika IP diblokir (1006), otomatis fallback ke gTTS Indonesia."""
+async def _sintesis_audio_id(teks, out_mp3, rate="+8%", pitch="+3Hz"):
+    """Mencoba suara wanita Indonesia edge-tts; jika gagal, otomatis fallback ke gTTS Indonesia."""
     for attempt in range(2):
         try:
             communicate = edge_tts.Communicate(
@@ -403,9 +413,9 @@ async def _buat_audio_natural_dan_timeline(segments, final_audio_path, temp_dir,
             raw_mp3 = os.path.join(temp_dir, f"seg_{idx}_raw.mp3")
             padded_wav = os.path.join(temp_dir, f"seg_{idx}.wav")
 
-            rate = seg.get("rate", "+6%")
-            pitch = seg.get("pitch", "+3Hz")
-            pause_after = float(seg.get("pause_after", 0.35))
+            rate = seg.get("rate", "+10%")
+            pitch = seg.get("pitch", "+4Hz")
+            pause_after = float(seg.get("pause_after", 0.30))
 
             await _sintesis_audio_id(seg["voice_text"], raw_mp3, rate=rate, pitch=pitch)
 
@@ -441,354 +451,56 @@ async def _buat_audio_natural_dan_timeline(segments, final_audio_path, temp_dir,
     return current_time, timeline
 
 
-def _bangun_html_mathtrick(html_path, data_naskah, timeline):
-    """Master HTML5 Canvas 2D Motion Graphic Engine khusus Math Trick (Deterministik & Anti-SyntaxError)."""
-    vsys = data_naskah["visual_system"]
-    vsys_json = json.dumps(vsys)
-    timeline_json = json.dumps(timeline)
-    ep_num = int(data_naskah.get("episode_number", 4))
-    diagram_type = json.dumps(data_naskah.get("diagram_type", "digit_split"))
-    topic_seed = int(hashlib.sha256(data_naskah.get("topic", "mt").encode("utf-8")).hexdigest()[:8], 16)
+def perintahkan_ai_ngoding_html(data_naskah, timeline, error_sebelumnya=""):
+    """AI menulis sendiri 1 file HTML5 Canvas 2D lengkap dari nol (bukan template)."""
+    vsys = json.dumps(data_naskah["visual_system"], ensure_ascii=False)
+    tl_json = json.dumps(timeline, ensure_ascii=False)
+    topik = data_naskah["topic"]
+    konsep = data_naskah.get("visual_concept", "custom_dynamic")
+    ep_num = data_naskah.get("episode_number", 1)
 
-    html_code = """<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8" />
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #0D192B; overflow: hidden; }
-  canvas { width: 1080px; height: 1920px; display: block; }
-</style>
-</head>
-<body>
-<canvas id="stage" width="1080" height="1920"></canvas>
-<script>
-const canvas = document.getElementById('stage');
-const ctx = canvas.getContext('2d');
-const W = 1080, H = 1920;
+    catatan_fix = ""
+    if error_sebelumnya:
+        catatan_fix = f"""
+PERINGATAN PENTING: Kode kamu sebelumnya ERROR saat dijalankan di Playwright Chromium:
+{error_sebelumnya[:500]}
+PERBAIKI error tersebut agar berjalan 100% mulus tanpa error JavaScript!
+"""
 
-const PALETTE = __VSYS_JSON__;
-const TIMELINE = __TIMELINE_JSON__;
-const EP_NUM = __EP_NUM__;
-const DIAGRAM_TYPE = __DIAGRAM_TYPE__;
-const SEED = __SEED__;
+    prompt = f"""
+Kamu adalah Senior Creative Coder spesialis HTML5 Canvas 2D Motion Graphics.
+TULIS **1 FILE HTML LENGKAP** (`<!DOCTYPE html>...</html>`) yang merender video animasi vertikal **1080x1920** untuk:
+- Judul / Trik: "{topik}" (Episode {ep_num})
+- Konsep Visual Unik: "{konsep}"
+- Palet Warna: {vsys}
+- Data Timeline Audio (WAJIB dipakai persis apa adanya): {tl_json}
+{catatan_fix}
 
-const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
-const easeOutBack = t => {
-  t = clamp(t, 0, 1);
-  const c1 = 1.70158, c3 = c1 + 1;
-  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-};
+SYARAT TEKNIS WAJIB:
+1. `<canvas id="stage" width="1080" height="1920"></canvas>`
+2. Wajib mendefinisikan fungsi global: `window.renderAtTime = function(t) {{ ... }}`
+   - Saat dipanggil dengan waktu `t` (dalam detik), fungsi ini menggambar frame pada waktu `t` berdasarkan array `TIMELINE`.
+3. **ZERO TEMPLATE:** Buat animasi yang **benar-benar menjelaskan trik "{topik}"** secara visual (angka terbelah/bergeser dengan lerp, panah penghubung, lingkari angka penting, countdown 3-2-1 di segmen pertama, coretan cara lama jika relevan, dan efek selebrasi/konfeti saat jawaban muncul di segmen 4).
+4. **SAFE ZONE REELS:**
+   - Brand header di `y = 80..150`.
+   - Area animasi utama di `x = 80..1000`, `y = 240..1360`.
+   - Caption suara (subtitle karaoke per kata yang otomatis menyala mengikuti progres segmen) di `y = 1400..1630`.
+   - Progress bar tipis di `y = 1710`.
+5. Pastikan **tidak ada syntax error, tidak ada library eksternal/CDN** (100% Vanilla JS Canvas 2D agar cepat & offline-safe).
 
-function wrapLines(text, maxWidth, font) {
-  ctx.font = font;
-  const words = String(text || '').split(' ');
-  const lines = [];
-  let current = '';
-  for (const w of words) {
-    const test = current ? current + ' ' + w : w;
-    if (ctx.measureText(test).width > maxWidth && current) {
-      lines.push(current);
-      current = w;
-    } else {
-      current = test;
-    }
-  }
-  if (current) lines.push(current);
-  return lines;
-}
-
-function drawBackground(t) {
-  ctx.fillStyle = PALETTE.bg_dark || '#0D192B';
-  ctx.fillRect(0, 0, W, H);
-
-  ctx.save();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
-  ctx.lineWidth = 1.5;
-  const mode = PALETTE.bg_mode || 'math_grid';
-
-  if (mode === 'diagonal_rulers') {
-    const step = 72;
-    const shift = (t * 18) % step;
-    for (let i = -H; i < W + H; i += step) {
-      ctx.beginPath(); ctx.moveTo(i + shift, 0); ctx.lineTo(i - H * 0.4 + shift, H); ctx.stroke();
-    }
-  } else if (mode === 'dot_matrix') {
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
-    const step = 64;
-    const offY = (t * 14) % step;
-    for (let x = 32; x < W; x += step) {
-      for (let y = -step + offY; y < H; y += step) {
-        ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-  } else if (mode === 'concentric_arcs') {
-    for (let r = 160; r < 1100; r += 160) {
-      ctx.beginPath(); ctx.arc(W / 2, H * 0.42, r + ((t * 20) % 160), 0, Math.PI * 2); ctx.stroke();
-    }
-  } else {
-    const step = 68;
-    const offY = (t * 14) % step;
-    for (let x = 0; x <= W; x += step) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-    }
-    for (let y = -step + offY; y <= H; y += step) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
-  }
-  ctx.restore();
-}
-
-function drawVisualDiagram(seg, p, t, cx, cy) {
-  const ease = easeOutCubic(p);
-  ctx.save();
-  ctx.translate(cx, cy);
-
-  if (seg.index === 5) {
-    // Scene 6: Outro Pi Emblem + Follow Button
-    const pulse = 1 + Math.sin(t * 6) * 0.04;
-    ctx.scale(pulse, pulse);
-    ctx.fillStyle = PALETTE.highlight;
-    ctx.beginPath(); ctx.arc(0, -110, 72, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#0D192B';
-    ctx.font = '900 84px Georgia, serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('π', 0, -108);
-
-    ctx.fillStyle = PALETTE.highlight;
-    ctx.beginPath(); ctx.roundRect(-260, 40, 520, 86, 43); ctx.fill();
-    ctx.fillStyle = '#0D192B';
-    ctx.font = '800 34px Inter, Arial, sans-serif';
-    ctx.fillText('+ FOLLOW SEKARANG', 0, 84);
-    ctx.restore();
-    return;
-  }
-
-  // Dekorasi diagram geometris dinamis sesuai topik agar setiap episode unik
-  if (DIAGRAM_TYPE === 'butterfly_cross') {
-    ctx.strokeStyle = PALETTE.accent;
-    ctx.lineWidth = 4;
-    ctx.globalAlpha = 0.25 * ease;
-    ctx.beginPath(); ctx.ellipse(-70, 0, 140 * ease, 70 * ease, -0.5, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(70, 0, 140 * ease, 70 * ease, 0.5, 0, Math.PI * 2); ctx.stroke();
-  } else if (DIAGRAM_TYPE === 'grid_blocks') {
-    const cols = 4;
-    ctx.fillStyle = PALETTE.accent;
-    ctx.globalAlpha = 0.16;
-    for (let i = 0; i < cols; i++) {
-      const h = (45 + ((SEED + i * 17) % 85)) * ease;
-      ctx.fillRect(-180 + i * 95, 110 - h, 70, h);
-    }
-  } else if (DIAGRAM_TYPE === 'number_line') {
-    ctx.strokeStyle = PALETTE.accent;
-    ctx.lineWidth = 4;
-    ctx.globalAlpha = 0.35;
-    ctx.beginPath(); ctx.moveTo(-340 * ease, 105); ctx.lineTo(340 * ease, 105); ctx.stroke();
-    for (let i = -3; i <= 3; i++) {
-      ctx.beginPath(); ctx.moveTo(i * 100 * ease, 92); ctx.lineTo(i * 100 * ease, 118); ctx.stroke();
-    }
-  } else {
-    // digit_split / brackets
-    ctx.strokeStyle = PALETTE.accent;
-    ctx.lineWidth = 4;
-    ctx.globalAlpha = 0.28 * ease;
-    ctx.beginPath();
-    ctx.moveTo(-260, 85); ctx.lineTo(-260, 115); ctx.lineTo(260, 115); ctx.lineTo(260, 85);
-    ctx.stroke();
-  }
-  ctx.globalAlpha = 1;
-
-  // Kotak Persamaan Utama
-  const isResult = seg.index === 3;
-  const boxW = 820, boxH = 190;
-  const pop = easeOutBack(clamp(p / 0.25, 0, 1));
-  ctx.save();
-  ctx.scale(0.85 + 0.15 * pop, 0.85 + 0.15 * pop);
-
-  ctx.fillStyle = isResult ? '#0F2922' : 'rgba(255,255,255,0.05)';
-  ctx.strokeStyle = isResult ? (PALETTE.success || '#22C55E') : PALETTE.accent;
-  ctx.lineWidth = isResult ? 5 : 3;
-  ctx.beginPath(); ctx.roundRect(-boxW / 2, -boxH / 2 - 20, boxW, boxH, 26); ctx.fill(); ctx.stroke();
-
-  const eqText = String(seg.visual_main || '');
-  const fontSize = eqText.length > 22 ? 54 : (eqText.length > 15 ? 68 : 88);
-  ctx.font = `900 ${fontSize}px Inter, Arial, sans-serif`;
-  ctx.fillStyle = isResult ? (PALETTE.success || '#22C55E') : PALETTE.highlight;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(eqText, 0, -20);
-
-  // Tanda silang merah pada Scene 0 (Cara Lama) saat p > 0.45
-  if (seg.index === 0 && p > 0.45) {
-    const crossP = clamp((p - 0.45) / 0.25, 0, 1);
-    ctx.strokeStyle = '#EF4444';
-    ctx.lineWidth = 10;
-    ctx.beginPath();
-    ctx.moveTo(-280, -85); ctx.lineTo(-280 + 560 * crossP, 45);
-    ctx.moveTo(280, -85); ctx.lineTo(280 - 560 * crossP, 45);
-    ctx.stroke();
-  }
-  ctx.restore();
-  ctx.restore();
-}
-
-window.renderAtTime = function(t) {
-  ctx.clearRect(0, 0, W, H);
-
-  let seg = TIMELINE[TIMELINE.length - 1];
-  for (let i = 0; i < TIMELINE.length; i++) {
-    if (t >= TIMELINE[i].start && t <= TIMELINE[i].end) {
-      seg = TIMELINE[i];
-      break;
-    }
-  }
-
-  const dur = Math.max(0.1, seg.end - seg.start);
-  const p = clamp((t - seg.start) / dur, 0, 1);
-  const popIn = easeOutBack(clamp(p / 0.18, 0, 1));
-
-  drawBackground(t);
-
-  // 1. Header Brand Bar (y = 85)
-  ctx.save();
-  ctx.font = '900 34px Inter, Arial, sans-serif';
-  ctx.fillStyle = PALETTE.highlight;
-  ctx.textAlign = 'left';
-  ctx.fillText('π', 75, 118);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fillText('MATH TRICK', 112, 118);
-
-  const epLabel = `EPISODE ${EP_NUM}`;
-  ctx.font = '800 26px Inter, Arial, sans-serif';
-  const epW = ctx.measureText(epLabel).width + 44;
-  ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
-  ctx.strokeStyle = PALETTE.accent;
-  ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.roundRect(W - 75 - epW, 82, epW, 50, 25); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = PALETTE.accent;
-  ctx.textAlign = 'center';
-  ctx.fillText(epLabel, W - 75 - epW / 2, 115);
-  ctx.restore();
-
-  // 2. Center Slate Card (x=70..1010, y=220..1350)
-  const cardX = 70, cardY = 220, cardW = 940, cardH = 1130;
-  ctx.save();
-  ctx.fillStyle = PALETTE.bg_card || '#13233A';
-  ctx.strokeStyle = '#263E63';
-  ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.roundRect(cardX, cardY, cardW, cardH, 36); ctx.fill(); ctx.stroke();
-
-  // Stage Badge Pill
-  const badgeText = String(seg.badge || 'TRIK CEPAT').toUpperCase();
-  ctx.font = '800 28px Inter, Arial, sans-serif';
-  const bW = ctx.measureText(badgeText).width + 56;
-  ctx.fillStyle = 'rgba(255, 184, 0, 0.14)';
-  ctx.strokeStyle = PALETTE.highlight;
-  ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.roundRect(W / 2 - bW / 2, cardY + 48, bW, 54, 27); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = PALETTE.highlight;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(badgeText, W / 2, cardY + 76);
-
-  // Headline
-  ctx.save();
-  ctx.translate(W / 2, cardY + 195 + (1 - popIn) * 20);
-  ctx.globalAlpha = clamp(p / 0.15, 0, 1);
-  const headFont = '800 50px Inter, Arial, sans-serif';
-  const headLines = wrapLines(String(seg.headline || '').toUpperCase(), 840, headFont);
-  ctx.font = headFont;
-  ctx.fillStyle = '#FFFFFF';
-  ctx.textAlign = 'center';
-  headLines.slice(0, 2).forEach((ln, idx) => {
-    ctx.fillText(ln, 0, idx * 66);
-  });
-  ctx.restore();
-
-  // Diagram + Equation Box
-  drawVisualDiagram(seg, p, t, W / 2, cardY + 610);
-
-  // Visual Sub-box
-  const subBoxText = String(seg.visual_sub || '');
-  if (subBoxText) {
-    ctx.fillStyle = 'rgba(255,255,255,0.06)';
-    ctx.beginPath(); ctx.roundRect(cardX + 60, cardY + 920, cardW - 120, 130, 22); ctx.fill();
-    const sFont = '700 36px Inter, Arial, sans-serif';
-    const sLines = wrapLines(subBoxText, cardW - 170, sFont);
-    ctx.font = sFont;
-    ctx.fillStyle = PALETTE.accent;
-    ctx.textAlign = 'center';
-    sLines.slice(0, 2).forEach((ln, idx) => {
-      ctx.fillText(ln, W / 2, cardY + 972 + idx * 46);
-    });
-  }
-  ctx.restore();
-
-  // 3. Bottom Caption Ticker (y = 1410..1640)
-  ctx.save();
-  ctx.fillStyle = 'rgba(19, 35, 58, 0.88)';
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
-  ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(70, 1410, 940, 230, 28); ctx.fill(); ctx.stroke();
-
-  const capFont = '600 35px Inter, Arial, sans-serif';
-  const capLines = wrapLines(seg.voice_text || '', 860, capFont);
-  const allWords = String(seg.voice_text || '').split(' ');
-  const activeIdx = Math.floor(p * allWords.length);
-  let wCounter = 0;
-
-  capLines.slice(0, 3).forEach((line, lIdx) => {
-    const words = line.split(' ');
-    ctx.font = capFont;
-    const spW = ctx.measureText(' ').width;
-    const lineW = words.reduce((acc, w, idx) => acc + ctx.measureText(w).width + (idx > 0 ? spW : 0), 0);
-    let wx = W / 2 - lineW / 2;
-    const wy = 1480 + lIdx * 52;
-
-    words.forEach(w => {
-      const isSpoken = wCounter <= activeIdx;
-      const isCurrent = wCounter === activeIdx;
-      ctx.fillStyle = isCurrent ? PALETTE.highlight : (isSpoken ? '#FFFFFF' : 'rgba(255,255,255,0.45)');
-      ctx.textAlign = 'left';
-      ctx.fillText(w, wx, wy);
-      wx += ctx.measureText(w).width + spW;
-      wCounter++;
-    });
-  });
-  ctx.restore();
-
-  // 4. Segmented Progress Bar (y = 1720)
-  const barW = 940, gap = 12;
-  const segW = (barW - gap * (seg.total - 1)) / seg.total;
-  for (let i = 0; i < seg.total; i++) {
-    const bx = 70 + i * (segW + gap);
-    ctx.fillStyle = 'rgba(255,255,255,0.16)';
-    ctx.beginPath(); ctx.roundRect(bx, 1720, segW, 10, 5); ctx.fill();
-    if (i < seg.index) {
-      ctx.fillStyle = PALETTE.accent;
-      ctx.beginPath(); ctx.roundRect(bx, 1720, segW, 10, 5); ctx.fill();
-    } else if (i === seg.index) {
-      ctx.fillStyle = PALETTE.highlight;
-      ctx.beginPath(); ctx.roundRect(bx, 1720, segW * p, 10, 5); ctx.fill();
-    }
-  }
-};
-</script>
-</body>
-</html>"""
-
-    html_code = (
-        html_code
-        .replace("__VSYS_JSON__", vsys_json)
-        .replace("__TIMELINE_JSON__", timeline_json)
-        .replace("__EP_NUM__", str(ep_num))
-        .replace("__DIAGRAM_TYPE__", diagram_type)
-        .replace("__SEED__", str(topic_seed))
-    )
-    with open(html_path, "w", encoding="utf-8") as f:
-        f.write(html_code)
+Balas HANYA dengan kode HTML murni mulai dari `<!DOCTYPE html>` sampai `</html>` tanpa teks penjelasan dan tanpa ```html.
+"""
+    raw_html = panggil_gemini_text(prompt, timeout_sec=120, temp=0.75)
+    raw_html = re.sub(r"^```html|```$", "", raw_html, flags=re.MULTILINE).strip()
+    start_idx = raw_html.lower().find("<!doctype html")
+    if start_idx == -1:
+        start_idx = raw_html.lower().find("<html")
+    if start_idx != -1:
+        raw_html = raw_html[start_idx:]
+    end_idx = raw_html.lower().rfind("</html>")
+    if end_idx != -1:
+        raw_html = raw_html[:end_idx + 7]
+    return raw_html
 
 
 def _bangun_runner_tari(runner_path, html_path, audio_path, out_mp4, ffmpeg_bin, total_dur, fps=30):
@@ -893,23 +605,35 @@ def perintahkan_tari_render_reel(data_naskah, state):
             _buat_audio_natural_dan_timeline(data_naskah["segments"], temp_audio, temp_dir, ffmpeg_bin)
         )
 
-        update_crew(state, "tari", "Working", f"Merakit & merender visual Ep {ep_num}...")
-        _bangun_html_mathtrick(temp_html, data_naskah, timeline)
-        _bangun_runner_tari(tari_script_path, temp_html, temp_audio, out_mp4, ffmpeg_bin, total_dur, fps=fps)
+        update_crew(state, "tari", "Working", f"AI sedang ngoding animasi unik Ep {ep_num}...")
+        last_err = ""
+        sukses_render = False
 
-        tambah_log(state, f"Tari merender Episode {ep_num} ('{data_naskah['topic']}', {total_dur:.1f}s @ {fps}fps)...")
-        hasil = subprocess.run(
-            [sys.executable, tari_script_path],
-            capture_output=True,
-            text=True,
-            timeout=600
-        )
+        for coba_koding in range(1, 4):
+            html_unik = perintahkan_ai_ngoding_html(data_naskah, timeline, error_sebelumnya=last_err)
+            with open(temp_html, "w", encoding="utf-8") as f:
+                f.write(html_unik)
 
-        if hasil.returncode != 0 or not os.path.exists(out_mp4) or os.path.getsize(out_mp4) < 50000:
-            err_msg = (hasil.stderr or hasil.stdout or "Unknown render error")[-600:]
-            raise RuntimeError(f"Render Ep {ep_num} gagal: {err_msg}")
+            _bangun_runner_tari(tari_script_path, temp_html, temp_audio, out_mp4, ffmpeg_bin, total_dur, fps=fps)
+            tambah_log(state, f"Tari merender kode mandiri AI Ep {ep_num} (percobaan {coba_koding}/3)...")
 
-        tambah_log(state, f"BERHASIL! Video Episode {ep_num} selesai dirender ({total_dur:.1f} detik).")
+            hasil = subprocess.run(
+                [sys.executable, tari_script_path],
+                capture_output=True,
+                text=True,
+                timeout=600
+            )
+            if hasil.returncode == 0 and os.path.exists(out_mp4) and os.path.getsize(out_mp4) >= 50000:
+                sukses_render = True
+                break
+
+            last_err = (hasil.stderr or hasil.stdout or "Unknown render error")[-600:]
+            tambah_log(state, f"Kode AI Ep {ep_num} error, meminta AI memperbaiki sendiri ({coba_koding}/3)...")
+
+        if not sukses_render:
+            raise RuntimeError(f"Render mandiri Ep {ep_num} gagal setelah 3x perbaikan AI: {last_err}")
+
+        tambah_log(state, f"BERHASIL! Video unik Ep {ep_num} selesai dirender ({total_dur:.1f} detik).")
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
         if os.path.exists(temp_html):
@@ -1023,7 +747,7 @@ def maya_upload_reel_graph_api(file_path, caption_text, state):
         raise RuntimeError(f"Gagal memulai sesi upload Reels Graph API: {json.dumps(start_data)[:300]}")
 
     video_id = start_data["video_id"]
-    upload_url = start_data.get("upload_url", f"https://rupload.facebook.com/video-upload/{GRAPH_API_VERSION}/{video_id}")
+    upload_url = start_data.get("upload_url", f"[https://rupload.facebook.com/video-upload/](https://rupload.facebook.com/video-upload/){GRAPH_API_VERSION}/{video_id}")
     tambah_log(state, f"Maya membuka sesi unggah Graph API (Video ID: {video_id})...")
 
     update_crew(state, "maya", "Working", "Mengirim file video MP4 ke Facebook...")
@@ -1057,7 +781,7 @@ def maya_upload_reel_graph_api(file_path, caption_text, state):
     if not finish_res.ok or not finish_data.get("success", False):
         raise RuntimeError(f"Gagal memublikasikan Reel di tahap finish: {json.dumps(finish_data)[:300]}")
 
-    fb_reel_url = f"https://www.facebook.com/reel/{video_id}"
+    fb_reel_url = f"[https://www.facebook.com/reel/](https://www.facebook.com/reel/){video_id}"
     update_crew(state, "maya", "Standby", f"Reel {FB_PAGE_NAME} tayang!")
     return fb_reel_url, video_id
 
@@ -1119,11 +843,15 @@ def main():
             "Trik Perkalian Angka 99 dalam 3 Detik"
         ],
         "styles": [],
+        "hook_styles": [],
+        "visual_concepts": [],
         "published_files": [],
         "replied_comment_ids": []
     })
     riwayat_topik = set(riwayat.get("topics", []))
     riwayat_gaya = riwayat.get("styles", [])
+    riwayat_hook = riwayat.get("hook_styles", [])
+    riwayat_konsep = riwayat.get("visual_concepts", [])
 
     lia_balas_komentar_otomatis(riwayat, state)
 
@@ -1142,19 +870,25 @@ def main():
     tambah_log(state, f"Bos Jem memulai produksi terjadwal Reel #{reel_ke}/{TARGET_REELS_HARIAN} (Episode {episode_berikutnya})...")
 
     try:
-        data_naskah = perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, episode_berikutnya, state)
+        data_naskah = perintahkan_raka_buat_konsep(
+            riwayat_topik, riwayat_gaya, riwayat_hook, riwayat_konsep, episode_berikutnya, state
+        )
         file_video = perintahkan_tari_render_reel(data_naskah, state)
 
         fb_url, video_id = maya_upload_reel_graph_api(file_video, data_naskah["fb_caption"], state)
 
         riwayat_topik.add(data_naskah["topic"])
         riwayat_gaya.append(data_naskah.get("art_direction", ""))
+        riwayat_hook.append(data_naskah.get("hook_style", ""))
+        riwayat_konsep.append(data_naskah.get("visual_concept", ""))
         pub_files = riwayat.get("published_files", [])
         pub_files.append(f"Ep{episode_berikutnya}: {data_naskah['topic']} (ID:{video_id})")
         simpan_json(HISTORY_FILE, {
             "last_episode": episode_berikutnya,
             "topics": list(riwayat_topik)[-250:],
             "styles": riwayat_gaya[-50:],
+            "hook_styles": riwayat_hook[-50:],
+            "visual_concepts": riwayat_konsep[-50:],
             "published_files": pub_files[-250:],
             "replied_comment_ids": riwayat.get("replied_comment_ids", [])[-400:]
         })
