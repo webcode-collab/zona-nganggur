@@ -1,0 +1,87 @@
+{
+  "episode_number": 42,
+  "topic": "Trik Akar Pangkat Tiga Cepat",
+  "alasan_riset": "Soal akar pangkat tiga dari ribuan hingga puluhan ribu sangat sering muncul di tes SKD CPNS, UTBK SNBT, dan ujian matematika SD/SMP. Kebanyakan siswa panik menghitung manual, padahal bisa diselesaikan dalam 3 detik tanpa kalkulator.",
+  "hook_style": "Tantangan Soal CPNS Panik",
+  "visual_concept": "digit_splitter_glow",
+  "challenge_question": "∛54.872 = ?",
+  "challenge_answer": "38",
+  "art_direction": "Violet Cyber Math Grid",
+  "visual_system": {
+    "name": "Violet Cyber Math Grid",
+    "bg_dark": "#0F0C20",
+    "bg_card": "#191535",
+    "accent": "#A855F7",
+    "highlight": "#00F5FF",
+    "success": "#10B981"
+  },
+  "fb_caption": "Bikin panik saat ujian? Ternyata cari akar pangkat tiga dari puluhan ribu cuma butuh 3 detik! 😱⚡\n\nCoba buktikan sendiri dengan menjawab soal tantangan di video: ∛54.872 = berapa?\n\nJangan lupa follow akun ini ya! untuk trik hitung cepat harian lainnya!\n\n#matematika #trikmatematika #skdcpns #utbksnbt #hitungcepat #cpns2026 #edukasi",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TES SKD CPNS",
+      "headline": "AKAR PANGKAT TIGA TANPA KALKULATOR?",
+      "visual_main": "∛17.576 = ?",
+      "visual_sub": "Bisa dalam 3 Detik?",
+      "voice_text": "Soal akar pangkat tiga ribuan bikin kamu panik saat ujian? Tenang, ini trik kilat tiga detik!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL UJIAN",
+      "headline": "HITUNG AKAR PANGKAT TIGA",
+      "visual_main": "∛17.576",
+      "visual_sub": "Berapa Hasilnya?",
+      "voice_text": "Berapa hasil akar pangkat tiga dari tujuh belas ribu lima ratus tujuh puluh enam? Jangan dihitung manual!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 3,
+      "badge": "TRIK KILAT 1",
+      "headline": "PISAH 3 ANGKA BELAKANG",
+      "visual_main": "17 | 576",
+      "visual_sub": "Ekor 6 ➔ Ujung Jawaban: 6",
+      "voice_text": "Potong tiga angka dari belakang. Angka paling belakang enam, berarti ekor jawabannya pasti enam!",
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "CARI KEPALA JAWABAN",
+      "visual_main": "17 ➔ 2³ = 8 ≤ 17",
+      "visual_sub": "Hasil Akhir: 26",
+      "voice_text": "Sisa angka depan tujuh belas. Pangkat tiga terbesar di bawah tujuh belas adalah dua. Hasilnya dua puluh enam!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN REELS",
+      "headline": "COBA GILIRANMU!",
+      "visual_main": "∛54.872 = ?",
+      "visual_sub": "Ketik di Komentar!",
+      "voice_text": "Sekarang giliran kamu! Berapa akar pangkat tiga dari lima puluh empat ribu delapan ratus tujuh puluh dua? Tulis di komentar!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 6,
+      "badge": "CLOSING",
+      "headline": "SIMPAN & BAGIKAN",
+      "visual_main": "Share ke Teman Ujianmu!",
+      "visual_sub": "Follow untuk Trik Lainnya",
+      "voice_text": "Gampang banget kan? Simpan video ini dan jangan lupa follow akun ini ya!",
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "pause_after": 0.2
+    }
+  ]
+}

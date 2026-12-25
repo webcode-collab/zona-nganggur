@@ -5,14 +5,14 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Ep 41: 'Trik Perkalian 37 Cepa...' siap!"
+      "bubble": "Riset Ep 42: 'Trik Akar Pangkat Ti...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Motion Graphic & Voice Coder",
       "division": "Animasi 9:16 & Suara Natural Wanita",
-      "status": "Standby",
-      "bubble": "Video Ep 41 siap tayang!"
+      "status": "Working",
+      "bubble": "AI sedang ngoding animasi unik Ep 42..."
     },
     "maya": {
       "name": "Maya",
@@ -38,6 +38,15 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[22:20:43 WIB] Kendala produksi Math Trick Ep 42: Render mandiri Ep 42 gagal setelah 3x perbaikan AI:  > 15000, \"Canvas render kosong!\"\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: Canvas render kosong!\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/zona-nganggur/zona-nganggur/studio_mathtrick/generated_jobs/tari_mt_ep42_20261225_221026.py\", line 74, in <module>\n    main()\n  File \"/home/runner/work/zona-nganggur/zona-nganggur/studio_mathtrick/generated_jobs/tari_mt_ep42_20261225_221026.py\", line 71, in main\n    raise RuntimeError(f\"FFmpeg keluar dengan kode {ret}\")\nRuntimeError: FFmpeg keluar dengan kode 183\n",
+    "[22:20:43 WIB] Kode AI Ep 42 error, meminta AI memperbaiki sendiri (3/3)...",
+    "[22:20:42 WIB] Tari merender kode mandiri AI Ep 42 (percobaan 3/3)...",
+    "[22:18:57 WIB] Kode AI Ep 42 error, meminta AI memperbaiki sendiri (2/3)...",
+    "[22:18:56 WIB] Tari merender kode mandiri AI Ep 42 (percobaan 2/3)...",
+    "[22:12:50 WIB] Kode AI Ep 42 error, meminta AI memperbaiki sendiri (1/3)...",
+    "[22:12:49 WIB] Tari merender kode mandiri AI Ep 42 (percobaan 1/3)...",
+    "[22:10:26 WIB] Raka selesai riset mandiri Ep 42: 'Trik Akar Pangkat Tiga Cepat' (Soal akar pangkat tiga dari ribuan hingga puluhan ribu sanga).",
+    "[22:09:12 WIB] Bos Jem memulai produksi terjadwal Reel #3/5 (Episode 42)...",
     "[19:25:23 WIB] SUKSES TAYANG [Math Trick Ep 41 | #2/5]: Trik Perkalian 37 Cepat (https://www.facebook.com/reel/2262313004635506)",
     "[19:25:18 WIB] Maya membuka sesi unggah Graph API (Video ID: 2262313004635506)...",
     "[19:25:17 WIB] BERHASIL! Video Episode 41 selesai dirender (55.4 detik).",
@@ -68,16 +77,7 @@
     "[12:58:57 WIB] Tari merender Episode 37 ('Trik Penjumlahan 5 Angka Berurutan', 66.8s @ 30fps)...",
     "[12:58:32 WIB] Raka menyerahkan naskah Episode 37 ('Trik Penjumlahan 5 Angka Berurutan') ke Tari.",
     "[12:57:30 WIB] Bos Jem memulai produksi terjadwal Reel #1/5 (Episode 37)...",
-    "[23:44:57 WIB] SUKSES TAYANG [Math Trick Ep 36 | #3/5]: Trik Perkalian 999 Cepat (https://www.facebook.com/reel/3753328044816614)",
-    "[23:44:48 WIB] Maya membuka sesi unggah Graph API (Video ID: 3753328044816614)...",
-    "[23:44:47 WIB] BERHASIL! Video Episode 36 selesai dirender (73.4 detik).",
-    "[23:42:17 WIB] Tari merender Episode 36 ('Trik Perkalian 999 Cepat', 73.4s @ 30fps)...",
-    "[23:41:48 WIB] Raka menyerahkan naskah Episode 36 ('Trik Perkalian 999 Cepat') ke Tari.",
-    "[23:40:52 WIB] Bos Jem memulai produksi terjadwal Reel #3/5 (Episode 36)...",
-    "[19:32:51 WIB] SUKSES TAYANG [Math Trick Ep 35 | #2/5]: Trik Pengurangan Angka Terbalik (https://www.facebook.com/reel/3507079982787136)",
-    "[19:32:45 WIB] Maya membuka sesi unggah Graph API (Video ID: 3507079982787136)...",
-    "[19:32:44 WIB] BERHASIL! Video Episode 35 selesai dirender (70.8 detik).",
-    "[19:30:18 WIB] Tari merender Episode 35 ('Trik Pengurangan Angka Terbalik', 70.8s @ 30fps)..."
+    "[23:44:57 WIB] SUKSES TAYANG [Math Trick Ep 36 | #3/5]: Trik Perkalian 999 Cepat (https://www.facebook.com/reel/3753328044816614)"
   ],
   "channel_name": "Math Trick",
   "office_open": true,
@@ -92,5 +92,5 @@
     "title": "Trik Perkalian 37 Cepat",
     "fb_url": "https://www.facebook.com/reel/2262313004635506"
   },
-  "last_updated": "2026-12-25 19:25:24 WIB"
+  "last_updated": "2026-12-25 22:20:43 WIB"
 }
