@@ -1,0 +1,82 @@
+{
+  "topic": "The Eddy Current Decelerator",
+  "angle": "Stoic & Tactical Emotional Control Under Pressure",
+  "art_direction": "Warm Studio Explainer",
+  "fb_caption": "When acute crises detonate around you, attempting to forcefully clamp down on your emotions creates destructive internal friction. Tactical masters never clamp the spinning rotor. Instead, they position an unyielding magnetic field around the chaos, allowing opposing currents to silently bleed off momentum without a single point of abrasive contact.\n\nEmotional control isn't rigid suppression—it is the deliberate cultivation of a frictionless conductive gap that swallows panic whole. When pressure spikes unexpectedly, do you grab the wheel, or do you let the field do the braking?\n\n#MotionPulse #MentalModels #Psychology #Stoicism #EmotionalControl #HighPerformance",
+  "segments": [
+    {
+      "text": "Sudden emergencies strike your mind like high-velocity copper disks spinning wildly.",
+      "headline": "SUDDEN SHOCKS STRIKE FAST",
+      "highlight_word": "SHOCKS",
+      "tag": "01 // IMPACT",
+      "metric_label": "VELOCITY: 1200 RPM",
+      "custom_visual_brief": "Warm Studio Explainer card stack layout with a warm cream (#F7F4EE) base card. In the center, a 2D copper-orange metallic disk rotates rapidly at 1200 RPM on a dark charcoal spindle. Motion blur arcs radiate outward while a warm beige card slides up from below to frame the rotating disk. Telemetry ticker shows fluctuating angular velocity."
+    },
+    {
+      "text": "Clamping down with raw willpower only generates friction, heat, and structural failure.",
+      "headline": "BRUTE FORCE FAILS HARD",
+      "highlight_word": "FORCE",
+      "tag": "02 // FRICTION",
+      "metric_label": "CORE TEMP: 850 C",
+      "custom_visual_brief": "Two charcoal mechanical brake calipers violently clamp onto the edge of the spinning disk. Bright terracotta-orange friction sparks burst at the contact points. A thermal gradient shader washes across the disk in searing crimson, and a vertical bar graph pulses erratically upward into a hazard-striped overload zone."
+    },
+    {
+      "text": "Tactical operators never grab the spinning wheel; they silently introduce an airgap.",
+      "headline": "INTRODUCE THE CONDUCTIVE GAP",
+      "highlight_word": "GAP",
+      "tag": "03 // AIRGAP",
+      "metric_label": "CLEARANCE: 2.0 MM",
+      "custom_visual_brief": "The friction calipers retract entirely and dissolve into the cream background. A new rounded beige studio card smoothly stacks on top. Two U-shaped magnetic stanchions in matte ochre glide into position flanking the copper disk, maintaining an exact 2-millimeter floating gap without touching the spinning rotor."
+    },
+    {
+      "text": "By observing raw emotion without touching it, you project an opposing field.",
+      "headline": "ENGAGE SILENT COUNTER FIELDS",
+      "highlight_word": "FIELDS",
+      "tag": "04 // INDUCTION",
+      "metric_label": "FLUX DENSITY: 3.2 T",
+      "custom_visual_brief": "The magnetic stanchions pulse with warm terracotta magnetic field lines. Concentric dashed curves emanate across the airgap, piercing perpendicular through the spinning copper disk. Animated vector field arrows align in opposing arrays, forming a dense geometric grid across the central third of the vertical frame."
+    },
+    {
+      "text": "Swirling eddy currents form inside, converting sheer panic into completely harmless warmth.",
+      "headline": "SWIRLING CURRENTS DISSIPATE RAGE",
+      "highlight_word": "CURRENTS",
+      "tag": "05 // DISSIPATION",
+      "metric_label": "INDUCED FLUX: ACTIVE",
+      "custom_visual_brief": "Inside the copper disk, multiple glowing golden-ochre closed circular swirl paths (eddy current loops) illuminate. The loops rotate in reverse opposition to the main disk rotation. A micro-HUD panel on the left shows kinetic energy translating into a smooth, steady ambient thermal dissipation wave."
+    },
+    {
+      "text": "Faster incoming chaos naturally creates stronger counter-torque, perfectly matching every external spike.",
+      "headline": "VELOCITY DICTATES THE RESISTANCE",
+      "highlight_word": "VELOCITY",
+      "tag": "06 // PROPORTION",
+      "metric_label": "COUNTER TORQUE: 1:1",
+      "custom_visual_brief": "A dual-axis dynamic vector chart animates on the top card. As an incoming red velocity peak surges, the opposing ochre resistive vector mirrors it synchronously with zero lag. The magnetic field lines compress and brighten, visibly clamping the kinetic wave without mechanical contact."
+    },
+    {
+      "text": "The aggressive shock dissipates smoothly to zero without leaving a single scratch.",
+      "headline": "ROTATION DROPS TO ZERO",
+      "highlight_word": "ZERO",
+      "tag": "07 // EQUILIBRIUM",
+      "metric_label": "RPM: 0.00",
+      "custom_visual_brief": "The copper disk decelerates with perfect exponential smoothness. The eddy swirl loops gently widen and fade into soft cream tones. The rotor comes to an absolute dead standstill, showing an immaculate, mirror-smooth metallic surface entirely free of scuffs, wear, or stress fractures."
+    },
+    {
+      "text": "Never fight intense pressure directly; let silent inner composure bleed off momentum.",
+      "headline": "MASTER NON CONTACT RESTRAINT",
+      "highlight_word": "RESTRAINT",
+      "tag": "08 // MASTERY",
+      "metric_label": "SYSTEM: LOCKED",
+      "custom_visual_brief": "Final master diagram card snaps cleanly into the foreground stack. The entire assembly—the motionless disk, ochre magnetic poles, and geometric flux guides—locks into an elegant minimalist blueprint illustration. A central circular badge reads 'FRICTIONLESS STABILITY' accompanied by a glowing amber lock emblem."
+    }
+  ],
+  "visual_system": {
+    "name": "Warm Studio Explainer",
+    "layout_mode": "card_stack",
+    "bg_mode": "diagonal_lines",
+    "font_heading": "Georgia, serif",
+    "bg_dark": "#110E0C",
+    "bg_mid": "#211A15",
+    "accent": "#34D399",
+    "highlight": "#FBBF24"
+  }
+}

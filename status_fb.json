@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Dynamic Impedanc...' siap!"
+      "bubble": "Konsep unik 'The Eddy Current Dec...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Dynamic Impedance Matcher",
+      "title": "The Eddy Current Decelerator",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 281123,
-      "dub_type": "HUD_FRAME • 7 Custom Scenes"
+      "engagement_score": 592318,
+      "dub_type": "CARD_STACK • 8 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Dynamic Impedance Matcher",
-    "fb_url": "https://www.facebook.com/reel/1192063603358093"
+    "fb_title": "The Eddy Current Decelerator",
+    "fb_url": "https://www.facebook.com/reel/3212762479066686"
   },
   "logs": [
+    "[16:51:37 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Eddy Current Decelerator (https://www.facebook.com/reel/3212762479066686)",
+    "[16:51:34 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[16:51:31 WIB] Maya membuka sesi unggah Graph API (Video ID: 3212762479066686)...",
+    "[16:51:29 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 46.7s (8 scene).",
+    "[16:49:14 WIB] Tari merender 'The Eddy Current Decelerator' (46.7s @ 30fps, mode=custom)...",
+    "[16:49:14 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[16:43:12 WIB] Raka menyerahkan storyboard 'The Eddy Current Decelerator' (Warm Studio Explainer, 8 scene) ke Tari.",
+    "[16:41:34 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[11:29:13 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Dynamic Impedance Matcher (https://www.facebook.com/reel/1192063603358093)",
     "[11:29:10 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[11:29:08 WIB] Maya membuka sesi unggah Graph API (Video ID: 1192063603358093)...",
@@ -76,22 +84,14 @@
     "[02:47:26 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[00:48:06 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Induction Drag Paradox (https://www.facebook.com/reel/1712146793976640)",
     "[00:48:04 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[00:48:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1712146793976640)...",
-    "[00:47:59 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 54.0s (9 scene).",
-    "[00:45:34 WIB] Tari merender 'The Induction Drag Paradox' (54.0s @ 30fps, mode=custom)...",
-    "[00:45:34 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[00:39:08 WIB] Raka menyerahkan storyboard 'The Induction Drag Paradox' (Cyber Telemetry Blueprint, 9 scene) ke Tari.",
-    "[00:38:31 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[16:48:40 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Labyrinth Pressure Attenuator (https://www.facebook.com/reel/1188003257324844)",
-    "[16:48:38 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:48:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1188003257324844)..."
+    "[00:48:00 WIB] Maya membuka sesi unggah Graph API (Video ID: 1712146793976640)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-25",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-25 11:29:14 WIB"
+  "last_updated": "2026-12-25 16:51:38 WIB"
 }
