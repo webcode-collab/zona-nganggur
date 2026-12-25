@@ -48,7 +48,8 @@
     "Ruang Kedap di Balik Helm",
     "Monumen Kecil di Sudut Meja",
     "Sebutir Sabar di Ambang Pintu",
-    "Penjaga Waras yang Tersembunyi"
+    "Penjaga Waras yang Tersembunyi",
+    "Baju Putih yang Tak Pernah Kotor"
   ],
   "logs": [
     {
@@ -312,6 +313,16 @@
       "metafora_utama": "Benteng Kecil di Meja",
       "durasi_detik": 40.0,
       "video_id": "2348191912410511"
+    },
+    {
+      "waktu_wib": "2026-12-25 21:48:46 WIB",
+      "slot": "2026-12-25_shift3_1800",
+      "judul": "Baju Putih yang Tak Pernah Kotor",
+      "topik_riset": "Perjuangan seorang ayah yang menyembunyikan realita pekerjaan kasarnya dengan tetap memakai kemeja rapi demi menjaga ketenangan hati keluarganya.",
+      "metafora_utama": "Benteng Kerah Putih",
+      "pesan_akhir": "Lelahmu adalah ibadah yang tak perlu kau pamerkan.",
+      "durasi_detik": 90.0,
+      "video_id": "1340371228234851"
     }
   ],
   "recent_worlds": [
@@ -359,11 +370,13 @@
     "Fenomena 'Katarsis Kaca Helm', di mana pengendara motor Indonesia menjadikan ruang sempit di dalam helm sebagai satu-satunya tempat untuk menangis atau berteriak tanpa penghakiman di tengah kebisingan jalanan.",
     "Fenomena menyimpan sampah sisa 'self-reward' (seperti cup kopi atau struk) bukan karena malas, melainkan sebagai bukti fisik bahwa kita pernah merasa bahagia di tengah hari yang menyesakkan.",
     "Fenomena 'Transisi Ambang Pintu' di mana kepala keluarga sengaja berhenti di depan rumah untuk membuang napas lelah agar anak istri tidak melihat sisa beban kantor.",
-    "Fenomena 'Laci Cadangan Kebahagiaan' di mana seseorang menyimpan benda kecil tak berharga di ruang kerja sebagai satu-satunya penahan kewarasan dari tuntutan hidup."
+    "Fenomena 'Laci Cadangan Kebahagiaan' di mana seseorang menyimpan benda kecil tak berharga di ruang kerja sebagai satu-satunya penahan kewarasan dari tuntutan hidup.",
+    "Perjuangan seorang ayah yang menyembunyikan realita pekerjaan kasarnya dengan tetap memakai kemeja rapi demi menjaga ketenangan hati keluarganya."
   ],
   "recent_metaphors": [
     "Sampah yang Menjadi Trofi",
     "Gerbang Penahan Badai",
-    "Benteng Kecil di Meja"
+    "Benteng Kecil di Meja",
+    "Benteng Kerah Putih"
   ]
 }

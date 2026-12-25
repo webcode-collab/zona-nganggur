@@ -12,11 +12,12 @@ canvas { display: block; width: 720px; height: 1280px; }
 <canvas id="stage" width="720" height="1280"></canvas>
 <script>
 const W = 720, H = 1280;
-const DURATION = 40.000;
-const CAPTIONS = [{"start_p": 0.0, "end_p": 0.22, "teks": "Di balik diamnya, ada dunia yang berisik.", "highlights": ["dunia", "berisik"]}, {"start_p": 0.22, "end_p": 0.45, "teks": "Tuntutan datang tanpa permisi, menumpuk hingga sesak.", "highlights": ["Tuntutan", "sesak"]}, {"start_p": 0.45, "end_p": 0.65, "teks": "Hampir menyerah pada ritme yang tak kunjung usai.", "highlights": ["menyerah", "ritme"]}, {"start_p": 0.65, "end_p": 0.85, "teks": "Namun, kepedulian kecil mampu meruntuhkan gunung beban.", "highlights": ["kepedulian", "meruntuhkan"]}, {"start_p": 0.85, "end_p": 1.0, "teks": "Saling menguatkan adalah cara kita tetap manusia.", "highlights": ["Saling menguatkan", "manusia"]}];
-const ACCENT = "#FFD166";
-const CTA_BAWAH = "Apa benda kecil yang menjagamu hari ini?";
-const WORLD_JS_CODE = "const floorY = 880; const charAX = 500; let charBX = lerp(150, 420, easeInOut(rangeP(p, 0.6, 0.85))); const skyGrd = ctx.createLinearGradient(0, 0, 0, floorY); skyGrd.addColorStop(0, '#1A1A2E'); skyGrd.addColorStop(1, '#16213E'); ctx.fillStyle = skyGrd; ctx.fillRect(0, 0, W, H); drawStars(ctx, t, 30, rangeP(p, 0, 0.5)); drawMoon(ctx, 580, 150, 40, 0.8); drawCloud(ctx, 150 + t * 20, 200, 0.8, 0.3, '#FFF'); drawCloud(ctx, 450 - t * 15, 300, 1.2, 0.2, '#FFF'); drawGroundFloor(ctx, floorY, '#0F3460', '#1A1A2E', charBX, ACCENT); drawRain(ctx, t, rangeP(p, 0.25, 0.6) * 0.8, '#A2D2FF'); const tagAlpha = rangeP(p, 0.22, 0.6) - rangeP(p, 0.7, 0.9); drawEscalatingTag(ctx, charAX, 750, 'DEADLINE', '#E94560', '#FFF', rangeP(p, 0.25, 0.7)); drawEscalatingTag(ctx, charAX + 50, 700, 'CICILAN', '#E94560', '#FFF', rangeP(p, 0.35, 0.7)); drawEscalatingTag(ctx, charAX - 50, 650, 'EKSPEKTASI', '#E94560', '#FFF', rangeP(p, 0.45, 0.7)); if (p < 0.2) drawPopBubble(ctx, charAX - 60, 750, 'Selesai kapan?', 'right', rangeP(p, 0.05, 0.2)); const aPose = p > 0.8 ? 'hold' : 'tired'; drawStickFigure(ctx, charAX, floorY, 1.2, aPose, '#FFFFFF', t, p > 0.8 ? 'PULIH' : ''); const bPose = p > 0.6 && p < 0.85 ? 'walk' : 'stand'; const bColor = lerpColor('#888888', ACCENT, rangeP(p, 0.6, 0.8)); drawStickFigure(ctx, charBX, floorY, 1.2, bPose, bColor, t, p > 0.8 ? 'TEMAN' : ''); if (p > 0.75) { drawSoftGlow(ctx, (charAX + charBX) / 2, floorY - 100, 150, 'rgba(244, 201, 93, 0.2)'); drawFloatingHearts(ctx, charAX, floorY - 150, t, rangeP(p, 0.8, 1.0)); } if (p > 0.5 && p < 0.7) drawPopBubble(ctx, charBX + 60, 750, 'Kamu kuat.', 'left', rangeP(p, 0.6, 0.7)); function lerpColor(a, b, k) { const parse = (c) => c.match(/\\w\\w/g).map(x => parseInt(x, 16)); const ca = parse(a), cb = parse(b.replace('#', '')); const r = Math.round(ca[0] + (cb[0] - ca[0]) * k); const g = Math.round(ca[1] + (cb[1] - ca[1]) * k); const bl = Math.round(ca[2] + (cb[2] - ca[2]) * k); return `rgb(${r},${g},${bl})`; }";
+const DURATION = 90.000;
+const ACCENT = "#FFD700";
+const CTA_BAWAH = "Kirim ke yang lagi berjuang.";
+const PESAN_AKHIR = "Lelahmu adalah ibadah yang tak perlu kau pamerkan.";
+const PESAN_HIGHLIGHTS = ["dignity", "sacrifice"];
+const WORLD_JS_CODE = "const scene = (start, end) => rangeP(p, start, end);\nconst bg = (c1, c2) => {\n  let grad = ctx.createLinearGradient(0, 0, 0, H);\n  grad.addColorStop(0, c1); grad.addColorStop(1, c2);\n  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);\n};\n\n// 1. Adegan: Rumah - Pagi (0.00 - 0.10)\nif (p < 0.10) {\n  let a = scene(0, 0.10); ctx.globalAlpha = a;\n  bg('#fdfcf0', '#e0e0e0');\n  drawSoftGlow(ctx, W/2, 300, 200, 'rgba(255,255,200,0.3)');\n  drawGroundFloor(ctx, 900, '#8d6e63', '#5d4037');\n  drawStickFigure(ctx, 360, 900, 1.2, 'stand', '#333', t);\n  drawPopBubble(ctx, 420, 750, 'PAGI', 'left', a);\n  drawStickFigure(ctx, 460, 900, 1.1, 'hold', '#555', t);\n}\n\n// 2. Adegan: Pamit & Jalan (0.10 - 0.20)\nelse if (p < 0.20) {\n  let a = scene(0.10, 0.20); ctx.globalAlpha = a;\n  bg('#87CEEB', '#E0F7FA');\n  drawGroundFloor(ctx, 900, '#999', '#666');\n  drawCloud(ctx, 200, 200, 1, 0.8, '#fff');\n  let walkX = lerp(200, 500, a);\n  drawStickFigure(ctx, walkX, 900, 1.2, 'walk', '#2c3e50', t);\n  drawPopBubble(ctx, walkX + 50, 750, 'KERJA', 'left', a);\n}\n\n// 3. Adegan: Gang Sempit - Ganti Jaket (0.20 - 0.30)\nelse if (p < 0.30) {\n  let a = scene(0.20, 0.30); ctx.globalAlpha = a;\n  bg('#34495e', '#2c3e50');\n  drawGroundFloor(ctx, 900, '#444', '#222');\n  drawStickFigure(ctx, 360, 900, 1.2, 'tired', '#fff', t);\n  drawEscalatingTag(ctx, 360, 650, 'JAKET KUSUT', '#2ecc71', '#fff', a);\n  drawSoftGlow(ctx, 360, 900, 100, 'rgba(46, 204, 113, 0.2)');\n}\n\n// 4. Adegan: Kerja Keras - Angkut Barang (0.30 - 0.42)\nelse if (p < 0.42) {\n  let a = scene(0.30, 0.42); ctx.globalAlpha = a;\n  bg('#2c3e50', '#1a252f');\n  drawRain(ctx, t, 0.5, 'rgba(200,200,255,0.4)');\n  drawGroundFloor(ctx, 900, '#333', '#111');\n  let moveX = 360 + Math.sin(t * 5) * 20;\n  drawStickFigure(ctx, moveX, 900, 1.2, 'hold', '#27ae60', t);\n  drawEscalatingTag(ctx, moveX, 700, 'BERAT', '#e74c3c', '#fff', a);\n}\n\n// 5. Adegan: Istirahat - Makan Seadanya (0.42 - 0.54)\nelse if (p < 0.54) {\n  let a = scene(0.42, 0.54); ctx.globalAlpha = a;\n  bg('#1a252f', '#000');\n  drawStars(ctx, t, 30, 0.5);\n  drawGroundFloor(ctx, 900, '#222', '#000');\n  drawStickFigure(ctx, 360, 900, 1.2, 'sit', '#27ae60', t);\n  drawPopBubble(ctx, 360, 780, 'HEMAT', 'center', a);\n}\n\n// 6. Adegan: Titik Lelah - Hampir Menyerah (0.54 - 0.65)\nelse if (p < 0.65) {\n  let a = scene(0.54, 0.65); ctx.globalAlpha = a;\n  bg('#000', '#2c3e50');\n  drawGroundFloor(ctx, 900, '#111', '#000');\n  drawStickFigure(ctx, 360, 900, 1.2, 'tired', '#fff', t);\n  drawEscalatingTag(ctx, 360, 700, 'LELAH', '#555', '#fff', a);\n  if(t%2 > 1) drawSoftGlow(ctx, 360, 800, 150, 'rgba(255,255,255,0.1)');\n}\n\n// 7. Adegan: Membersihkan Diri (0.65 - 0.76)\nelse if (p < 0.76) {\n  let a = scene(0.65, 0.76); ctx.globalAlpha = a;\n  bg('#2c3e50', '#34495e');\n  drawGroundFloor(ctx, 900, '#444', '#222');\n  drawStickFigure(ctx, 360, 900, 1.2, 'reach', '#fff', t);\n  drawPopBubble(ctx, 420, 750, 'BERSIH', 'left', a);\n  drawSoftGlow(ctx, 360, 750, 80, 'rgba(255,255,255,0.4)');\n}\n\n// 8. Adegan: Pulang - Menegakkan Punggung (0.76 - 0.86)\nelse if (p < 0.86) {\n  let a = scene(0.76, 0.86); ctx.globalAlpha = a;\n  bg('#34495e', '#ecf0f1');\n  drawGroundFloor(ctx, 900, '#bdc3c7', '#7f8c8d');\n  let walkX = lerp(150, 400, a);\n  drawStickFigure(ctx, walkX, 900, 1.2, 'walk', '#2c3e50', t);\n  drawPopBubble(ctx, walkX + 50, 750, 'SENYUM', 'left', a);\n}\n\n// 9. Adegan: Akhir - Pelukan Anak (0.86 - 1.00)\nelse {\n  let a = scene(0.86, 1.0); ctx.globalAlpha = a;\n  bg('#fff', '#FFD700');\n  drawGroundFloor(ctx, 900, '#eee', '#ccc');\n  drawStickFigure(ctx, 340, 900, 1.2, 'stand', '#2c3e50', t);\n  drawStickFigure(ctx, 420, 900, 0.7, 'reach', '#e67e22', t);\n  drawFloatingHearts(ctx, 380, 750, t, a);\n  drawSoftGlow(ctx, W/2, H/2, 400, 'rgba(255,215,0,0.1)');\n}";
 
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
@@ -124,7 +125,6 @@ function drawRain(ctx, t, intensity = 0.5, color = 'rgba(185, 215, 245, 0.38)') 
   ctx.restore();
 }
 
-// Auto-Clamp Safe Zone: Tag beban tidak akan pernah terpotong pinggir layar!
 function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.92)', textColor = '#FFFFFF', showP = 1.0) {
   const s = clamp01(showP);
   if (!text || s <= 0.01) return;
@@ -133,7 +133,7 @@ function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.92)',
   const tw = ctx.measureText(text).width;
   const pw = tw + 22, ph = 30;
   const safeX = clamp(x, pw / 2 + 28, W - pw / 2 - 28);
-  const safeY = clamp(y, 260, H - 250);
+  const safeY = clamp(y, 180, H - 250);
   const scale = s < 0.7 ? lerp(0.6, 1.06, s / 0.7) : lerp(1.06, 1.0, (s - 0.7) / 0.3);
 
   ctx.translate(safeX, safeY);
@@ -153,7 +153,6 @@ function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.92)',
   ctx.restore();
 }
 
-// Auto-Clamp Safe Zone: Balon dialog tidak akan pernah terpotong pinggir layar!
 function drawPopBubble(ctx, x, y, text, align = 'center', showP = 1.0) {
   const s = clamp01(showP);
   if (!text || s <= 0.01) return;
@@ -166,7 +165,7 @@ function drawPopBubble(ctx, x, y, text, align = 'center', showP = 1.0) {
   if (align === 'right') boxLeft = x - pw + 18;
   boxLeft = clamp(boxLeft, 24, W - pw - 24);
   const safeCenterX = boxLeft + pw / 2;
-  const safeY = clamp(y, 275, H - 260);
+  const safeY = clamp(y, 190, H - 260);
   const by = safeY - ph - 10;
   const scale = s < 0.65 ? lerp(0.55, 1.05, s / 0.65) : lerp(1.05, 1.0, (s - 0.65) / 0.35);
 
@@ -300,7 +299,7 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
   ctx.restore();
 }
 
-// Kompilasi aman fungsi dunia kontinu buatan Gemini
+// Kompilasi aman fungsi dunia multi-adegan buatan Gemini
 let worldFn = null;
 try {
   worldFn = new Function(
@@ -331,26 +330,28 @@ function drawFallbackWorld(ctx, t, p) {
 }
 
 function drawTopCaptions(ctx, p) {
-  const topGrad = ctx.createLinearGradient(0, 0, 0, 300);
-  topGrad.addColorStop(0, 'rgba(5, 9, 15, 0.88)');
-  topGrad.addColorStop(0.65, 'rgba(5, 9, 15, 0.45)');
-  topGrad.addColorStop(1, 'rgba(5, 9, 15, 0)');
-  ctx.fillStyle = topGrad;
-  ctx.fillRect(0, 0, W, 300);
+  // Bersih 100% dari teks penjelasan selama cerita berjalan (p < 0.86)
+  if (p < 0.86) return;
 
-  const active = CAPTIONS.find(c => p >= c.start_p && p <= c.end_p);
-  if (active && active.teks) {
-    const localIn = rangeP(p, active.start_p, active.start_p + 0.045);
-    const localOut = 1.0 - rangeP(p, active.end_p - 0.04, active.end_p);
-    const alpha = Math.min(localIn, localOut);
+  // Gelapkan layar perlahan agar pesan penutup di ujung terasa dalam
+  const endP = rangeP(p, 0.86, 0.91);
+  const fadeOut = 1.0 - rangeP(p, 0.985, 1.0);
+  const alpha = endP * fadeOut;
 
+  ctx.save();
+  ctx.globalAlpha = alpha * 0.65;
+  ctx.fillStyle = '#05080f';
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+
+  if (PESAN_AKHIR) {
     ctx.save();
     ctx.globalAlpha = alpha;
-    const yShift = (1 - easeInOut(localIn)) * 12;
-    ctx.font = 'bold 38px sans-serif';
-    const maxLineW = W - 110;
+    const yShift = (1 - easeInOut(endP)) * 18;
+    ctx.font = 'bold 42px sans-serif';
+    const maxLineW = W - 120;
     const spaceW = ctx.measureText(' ').width;
-    const words = active.teks.split(' ');
+    const words = PESAN_AKHIR.split(' ');
     const lines = [];
     let curLine = [], curW = 0;
 
@@ -364,35 +365,32 @@ function drawTopCaptions(ctx, p) {
     }
     if (curLine.length > 0) lines.push(curLine);
 
-    const highlights = (active.highlights || []).map(h => h.toLowerCase());
-    let startY = 136 + yShift;
+    let startY = H / 2 - ((lines.length - 1) * 28) + yShift;
     lines.forEach(lineWords => {
       const totalW = lineWords.reduce((acc, w, i) => acc + ctx.measureText(w).width + (i > 0 ? spaceW : 0), 0);
       let dx = (W - totalW) / 2;
       ctx.textAlign = 'left';
       lineWords.forEach(w => {
         const cleanW = w.toLowerCase().replace(/[.,!?…]/g, '');
-        const isHi = highlights.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
-        ctx.fillStyle = 'rgba(0,0,0,0.82)';
+        const isHi = PESAN_HIGHLIGHTS.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.85)';
         ctx.fillText(w, dx + 2, startY + 2);
         ctx.fillStyle = isHi ? ACCENT : '#F8FAFC';
         ctx.fillText(w, dx, startY);
         dx += ctx.measureText(w).width + spaceW;
       });
-      startY += 50;
+      startY += 56;
     });
     ctx.restore();
   }
 
-  // Safe Zone Facebook Reels: CTA dinaikkan ke H - 270 (tidak pernah tertimpa caption Reels!)
-  if (CTA_BAWAH && p > 0.82) {
-    const ctaAlpha = rangeP(p, 0.82, 0.89) * (1 - rangeP(p, 0.98, 1.0));
+  // CTA tipis di area aman Reels (H - 270)
+  if (CTA_BAWAH && p > 0.90) {
+    const ctaAlpha = rangeP(p, 0.90, 0.94) * fadeOut;
     ctx.save();
     ctx.globalAlpha = ctaAlpha;
-    ctx.font = 'bold 26px sans-serif';
+    ctx.font = '600 24px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(0,0,0,0.82)';
-    ctx.fillText(CTA_BAWAH, W / 2 + 1, H - 268);
     ctx.fillStyle = ACCENT;
     ctx.fillText(CTA_BAWAH, W / 2, H - 270);
     ctx.restore();
