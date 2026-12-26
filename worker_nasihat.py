@@ -1127,7 +1127,6 @@ async def main():
     caption = f"{storyboard['judul']}\n\n{storyboard['caption_fb']}"
     video_id = upload_facebook_reels("output_reels.mp4", caption)
 
-    # Hanya catat slot sebagai "sudah tayang" kalau benar-benar berhasil upload ke Facebook
     if video_id:
         if slot_id not in history["posted_slots"]:
             history["posted_slots"].append(slot_id)
