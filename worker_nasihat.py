@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import time
 import math
@@ -26,6 +27,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 HISTORY_FILE = "riwayat_nasihat.json"
 STATUS_FILE = "status_nasihat.json"
+LEARNING_FILE = "belajar_nasihat.json"
 
 
 def log(msg):
@@ -165,9 +167,105 @@ def call_gemini(prompt, temperature=0.92):
 
 
 # ==============================================================================
+# 1B. SISTEM SELF-LEARNING & EVALUASI HARIAN (BELAJAR_NASIHAT.JSON)
+# ==============================================================================
+def muat_memori_belajar():
+    return load_json(LEARNING_FILE, {
+        "level_studio": 1,
+        "total_video_dievaluasi": 0,
+        "best_practices": [
+            "Gunakan kontras atmosfer yang jelas antara adegan konflik (dingin/gelap) dan titik balik (hangat/terang).",
+            "Pastikan gerakan karakter selalu menggunakan lerp dan easeInOut agar halus dan ekspresif.",
+            "Jangan menaruh elemen penting di bawah y=950 agar aman dari UI Facebook Reels."
+        ],
+        "avoid_mistakes": [
+            "Jangan menggunakan teks penjelasan panjang di layar selama p < 0.86.",
+            "Jangan membuat transisi adegan patah tanpa fade alpha."
+        ],
+        "winning_themes": [],
+        "last_eval_date": ""
+    })
+
+
+def catat_kesalahan_belajar(memori, pesan_error):
+    ringkas = re.sub(r"\s+", " ", str(pesan_error)).strip()[:140]
+    if ringkas and ringkas not in memori["avoid_mistakes"]:
+        memori["avoid_mistakes"].append(f"Hindari error JS/render ini: {ringkas}")
+        memori["avoid_mistakes"] = memori["avoid_mistakes"][-15:]
+        save_json(LEARNING_FILE, memori)
+
+
+def evaluasi_dan_belajar(memori, now_wib):
+    hari_ini = now_wib.strftime("%Y-%m-%d")
+    if memori.get("last_eval_date") == hari_ini:
+        return memori
+
+    metrik_teks = []
+    if FB_PAGE_ID and FB_ACCESS_TOKEN:
+        try:
+            fb_host = "https:" + chr(47) + chr(47) + "graph.facebook.com"
+            url = build_url(fb_host, "v21.0", FB_PAGE_ID, "video_reels")
+            params = urllib.parse.urlencode({
+                "fields": "id,description,comments.summary(true),likes.summary(true)",
+                "limit": "8",
+                "access_token": FB_ACCESS_TOKEN
+            })
+            req = urllib.request.Request(f"{url}?{params}")
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                for item in data.get("data", []):
+                    desc = (item.get("description") or "").replace("\n", " ")[:120]
+                    likes = (item.get("likes") or {}).get("summary", {}).get("total_count", 0)
+                    comments = (item.get("comments") or {}).get("summary", {}).get("total_count", 0)
+                    metrik_teks.append(f"- Video: '{desc}' | Likes: {likes} | Komentar: {comments}")
+        except Exception as e:
+            log(f"[Self-Learning] Evaluasi Graph API dilewati: {e}")
+
+    if metrik_teks:
+        prompt_eval = f"""Kamu adalah Creative Director Studio Film Pendek Bisu.
+Evaluasi performa video terbaru kita di Facebook Reels:
+{chr(10).join(metrik_teks)}
+
+Memori pelajaran saat ini:
+- Best practices: {json.dumps(memori.get("best_practices", [])[-8:], ensure_ascii=False)}
+- Avoid mistakes: {json.dumps(memori.get("avoid_mistakes", [])[-8:], ensure_ascii=False)}
+
+Tugas: Simpulkan **1 pelajaran baru yang praktis** untuk meningkatkan emosi cerita, kelancaran animasi 8-10 adegan, dan daya tarik penonton di video berikutnya.
+Balas HANYA JSON valid:
+{{
+  "new_best_practice": "1 kalimat pelajaran baru",
+  "winning_theme_note": "catatan singkat tema/metafora yang paling menyentuh"
+}}"""
+        try:
+            raw = call_gemini(prompt_eval, temperature=0.5)
+            raw = raw.replace("```json", "").replace("```", "").strip()
+            s_idx, e_idx = raw.find("{"), raw.rfind("}")
+            if s_idx != -1 and e_idx != -1:
+                raw = raw[s_idx:e_idx + 1]
+            hasil = json.loads(raw)
+            bp = (hasil.get("new_best_practice") or "").strip()
+            wt = (hasil.get("winning_theme_note") or "").strip()
+            if bp and bp not in memori["best_practices"]:
+                memori["best_practices"].append(bp)
+                memori["best_practices"] = memori["best_practices"][-20:]
+            if wt:
+                memori["winning_themes"].append(f"[{hari_ini}] {wt}")
+                memori["winning_themes"] = memori["winning_themes"][-20:]
+            memori["total_video_dievaluasi"] = int(memori.get("total_video_dievaluasi", 0)) + len(metrik_teks)
+            memori["level_studio"] = 1 + (memori["total_video_dievaluasi"] // 10)
+            log(f"[Self-Learning] Level Studio naik ke Lv.{memori['level_studio']} | Pelajaran baru: {bp}")
+        except Exception as e:
+            log(f"[Self-Learning] Gagal merangkum pelajaran: {e}")
+
+    memori["last_eval_date"] = hari_ini
+    save_json(LEARNING_FILE, memori)
+    return memori
+
+
+# ==============================================================================
 # 2. SELF-RISET FILM PENDEK BISU 90 DETIK (ZERO TEMPLATE, 8-10 ADEGAN)
 # ==============================================================================
-def riset_dan_rancang_dunia(slot_tema, history):
+def riset_dan_rancang_dunia(slot_tema, history, memori_belajar):
     riwayat_judul = history.get("used_titles", [])[-60:]
     riwayat_topik = history.get("recent_topics", [])[-30:]
     riwayat_metafora = history.get("recent_metaphors", [])[-25:]
@@ -178,35 +276,39 @@ def riset_dan_rancang_dunia(slot_tema, history):
         "sore_pulang": "audiens Indonesia sepulang kerja/aktivitas sore"
     }[slot_tema]
 
-    prompt = f"""Kamu adalah Sutradara Film Pendek Bisu (Silent Animation) & Senior Creative Coder HTML5 Canvas 2D.
+    prompt = f"""Kamu adalah Sutradara Film Pendek Bisu (Silent Animation) & Senior Creative Coder HTML5 Canvas 2D (Level Studio: Lv.{memori_belajar.get('level_studio', 1)}).
+
+PELAJARAN & PENGALAMAN STUDIO (WAJIB DITERAPKAN):
+- Best practices terbukti: {json.dumps(memori_belajar.get("best_practices", [])[-8:], ensure_ascii=False)}
+- Kesalahan yang wajib dihindari: {json.dumps(memori_belajar.get("avoid_mistakes", [])[-6:], ensure_ascii=False)}
 
 MISI UTAMA:
 Buatkan 1 **Film Pendek Storytelling Tanpa Narasi** berdurasi **90 detik (1 menit 30 detik)** untuk Reels/Shorts vertikal (`W=720`, `H=1280`).
 
 ATURAN EMAS (WAJIB DIPATUHI):
 1. **TANPA TEKS PENJELASAN SELAMA CERITA (`0%` Narasi):**
-   - Dari detik `0` sampai `77` (`p = 0.00 - 0.86`), **TIDAK ADA teks narasi di layar atas**.
-   - Cerita **HARUS** bisa dipahami 100% hanya dari **aksi, ekspresi, gestur, perpindahan tempat, dan interaksi karakter** (*pure show, don't tell*).
-   - Boleh sesekali memakai **label benda pendek (1 kata, misal `GAGAL`, `LEMBUR`, `TAGIHAN`, `PULANG`)** atau **balon kata super singkat (maks 2 kata)** jika benar-benar memperjelas adegan.
+  - Dari detik `0` sampai `77` (`p = 0.00 - 0.86`), **TIDAK ADA teks narasi di layar atas**.
+  - Cerita **HARUS** bisa dipahami 100% hanya dari **aksi, ekspresi, gestur, perpindahan tempat, dan interaksi karakter** (*pure show, don't tell*).
+  - Boleh sesekali memakai **label benda pendek (1 kata, misal `GAGAL`, `LEMBUR`, `TAGIHAN`, `PULANG`)** atau **balon kata super singkat (maks 2 kata)** jika benar-benar memperjelas adegan.
 2. **BANYAK ADEGAN KARAKTER (8 sampai 10 ADEGAN BERURUTAN):**
-   - Rancang 1 alur cerita utuh yang berkembang di **8–10 adegan berbeda** (masing-masing sekitar 8–10 detik) di dalam `world_js`:
-     - Adegan 1–2: Pembukaan situasi & rutinitas awal karakter.
-     - Adegan 3–5: Konflik, rintangan, kegagalan, atau pengorbanan yang dilakukan karakter dalam diam.
-     - Adegan 6–7: Titik terendah / salah paham / momen hampir menyerah.
-     - Adegan 8–9: Titik balik nyata (aksi kecil yang mengubah segalanya / bantuan / keberhasilan pelan).
-     - Adegan 10 (`p = 0.86 - 1.00`): Adegan akhir tenang & hangat — baru di sini sistem akan menampilkan `pesan_akhir`.
-   - Gunakan `if / else if` berdasarkan `p` (progres `0.0 - 1.0`) dengan transisi *fade* halus antar adegan (`alpha` masuk/keluar).
+  - Rancang 1 alur cerita utuh yang berkembang di **8–10 adegan berbeda** (masing-masing sekitar 8–10 detik) di dalam `world_js`:
+    - Adegan 1–2: Pembukaan situasi & rutinitas awal karakter.
+    - Adegan 3–5: Konflik, rintangan, kegagalan, atau pengorbanan yang dilakukan karakter dalam diam.
+    - Adegan 6–7: Titik terendah / salah paham / momen hampir menyerah.
+    - Adegan 8–9: Titik balik nyata (aksi kecil yang mengubah segalanya / bantuan / keberhasilan pelan).
+    - Adegan 10 (`p = 0.86 - 1.00`): Adegan akhir tenang & hangat — baru di sini sistem akan menampilkan `pesan_akhir`.
+  - Gunakan `if / else if` berdasarkan `p` (progres `0.0 - 1.0`) dengan transisi *fade* halus antar adegan (`alpha` masuk/keluar).
 3. **SAFE ZONE & VISUAL KAYA:**
-   - Area aksi karakter: `x = 110..610`, `y = 400..900`. Jangan taruh elemen penting di bawah `y = 950`.
-   - Setiap adegan wajib punya latar atmosfer yang hidup (langit/dinding bergradien, cahaya, bulan/matahari, awan, lantai, hujan, atau properti ruangan).
-   - Karakter wajib **bergerak, berjalan, duduk, menunduk, bangkit, berinteraksi** (gunakan `lerp`, `easeInOut`, `Math.sin(t)`).
+  - Area aksi karakter: `x = 110..610`, `y = 400..900`. Jangan taruh elemen penting di bawah `y = 950`.
+  - Setiap adegan wajib punya latar atmosfer yang hidup (langit/dinding bergradien, cahaya, bulan/matahari, awan, lantai, hujan, atau properti ruangan).
+  - Karakter wajib **bergerak, berjalan, duduk, menunduk, bangkit, berinteraksi** (gunakan `lerp`, `easeInOut`, `Math.sin(t)`).
 4. **RISET BARU (ZERO TEMPLATE):**
-   - Target: {konteks_waktu}.
-   - Cari 1 cerita kehidupan nyata yang menyentuh, jujur, dan bukan curhat cengeng.
-   - **DILARANG** mengulang:
-     - Judul: {json.dumps(riwayat_judul, ensure_ascii=False)}
-     - Topik: {json.dumps(riwayat_topik, ensure_ascii=False)}
-     - Metafora: {json.dumps(riwayat_metafora, ensure_ascii=False)}
+  - Target: {konteks_waktu}.
+  - Cari 1 cerita kehidupan nyata yang menyentuh, jujur, dan bukan curhat cengeng.
+  - **DILARANG** mengulang:
+    - Judul: {json.dumps(riwayat_judul, ensure_ascii=False)}
+    - Topik: {json.dumps(riwayat_topik, ensure_ascii=False)}
+    - Metafora: {json.dumps(riwayat_metafora, ensure_ascii=False)}
 
 HELPER SIAP PAKAI DI DALAM `world_js`:
 - Variabel: `ctx, W, H, t, p, DURATION, ACCENT`
@@ -674,6 +776,7 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
 
 // Kompilasi aman fungsi dunia multi-adegan buatan Gemini
 let worldFn = null;
+window.__lastWorldErr = null;
 try {{
   worldFn = new Function(
     'ctx', 'W', 'H', 't', 'p', 'DURATION', 'ACCENT',
@@ -685,6 +788,7 @@ try {{
   );
 }} catch (e) {{
   worldFn = null;
+  window.__lastWorldErr = String(e);
 }}
 
 function drawFallbackWorld(ctx, t, p) {{
@@ -703,10 +807,8 @@ function drawFallbackWorld(ctx, t, p) {{
 }}
 
 function drawTopCaptions(ctx, p) {{
-  // Bersih 100% dari teks penjelasan selama cerita berjalan (p < 0.86)
   if (p < 0.86) return;
 
-  // Gelapkan layar perlahan agar pesan penutup di ujung terasa dalam
   const endP = rangeP(p, 0.86, 0.91);
   const fadeOut = 1.0 - rangeP(p, 0.985, 1.0);
   const alpha = endP * fadeOut;
@@ -757,7 +859,6 @@ function drawTopCaptions(ctx, p) {{
     ctx.restore();
   }}
 
-  // CTA tipis di area aman Reels (H - 270)
   if (CTA_BAWAH && p > 0.90) {{
     const ctaAlpha = rangeP(p, 0.90, 0.94) * fadeOut;
     ctx.save();
@@ -787,6 +888,7 @@ window.renderFrame = function(t) {{
       );
       ok = true;
     }} catch (e) {{
+      window.__lastWorldErr = String(e);
       ok = false;
     }}
     ctx.restore();
@@ -803,7 +905,6 @@ window.renderFrame = function(t) {{
 
   drawTopCaptions(ctx, p);
 
-  // Garis progres tipis di atas
   ctx.fillStyle = 'rgba(255,255,255,0.14)';
   ctx.fillRect(48, 50, W - 96, 3);
   ctx.fillStyle = ACCENT;
@@ -823,7 +924,7 @@ window.renderFrame(0);
 # ==============================================================================
 # 5. RENDERER PLAYWRIGHT -> FFMPEG
 # ==============================================================================
-async def render_video(storyboard, durasi, out_mp4="output_reels.mp4"):
+async def render_video(storyboard, durasi, memori_belajar, out_mp4="output_reels.mp4"):
     build_html(storyboard, durasi)
     total_frames = int(math.ceil(durasi * FPS))
     html_path = "file://" + os.path.abspath("scene_dinamis.html")
@@ -860,6 +961,12 @@ async def render_video(storyboard, durasi, out_mp4="output_reels.mp4"):
 
             if (frame_idx + 1) % 300 == 0 or frame_idx + 1 == total_frames:
                 log(f"[Render Studio] Progres: {frame_idx + 1}/{total_frames} frame ({time.time() - t_start:.1f} dtk)")
+
+        # Catat error JS jika ada agar AI belajar di episode berikutnya
+        world_err = await page.evaluate("() => window.__lastWorldErr")
+        if world_err:
+            log(f"[Self-Learning] Mendeteksi error visual JS: {world_err}")
+            catat_kesalahan_belajar(memori_belajar, world_err)
 
         await browser.close()
 
@@ -944,15 +1051,18 @@ async def main():
     history.setdefault("recent_topics", [])
     history.setdefault("recent_metaphors", [])
 
+    memori_belajar = muat_memori_belajar()
+    memori_belajar = evaluasi_dan_belajar(memori_belajar, now_wib)
+
     if slot_id in history["posted_slots"] and not force_run:
         log(f"[Info] Slot {slot_id} ({label_jam}) sudah tayang hari ini. Melewati.")
         return
 
-    log(f"=== SHIFT LANTAI 4: {slot_id} | Target Prime Time: {label_jam} ===")
+    log(f"=== SHIFT LANTAI 4 (Lv.{memori_belajar.get('level_studio', 1)}): {slot_id} | Target Prime Time: {label_jam} ===")
 
-    storyboard, durasi = riset_dan_rancang_dunia(slot_tema, history)
+    storyboard, durasi = riset_dan_rancang_dunia(slot_tema, history, memori_belajar)
     buat_musik_ambient(durasi, "bgm.wav")
-    await render_video(storyboard, durasi, "output_reels.mp4")
+    await render_video(storyboard, durasi, memori_belajar, "output_reels.mp4")
 
     caption = f"{storyboard['judul']}\n\n{storyboard['caption_fb']}"
     video_id = upload_facebook_reels("output_reels.mp4", caption)
@@ -984,6 +1094,7 @@ async def main():
         "last_run_wib": now_wib.strftime("%Y-%m-%d %H:%M:%S WIB"),
         "last_slot": slot_id,
         "last_title": storyboard["judul"],
+        "level_studio": memori_belajar.get("level_studio", 1),
         "topik_riset": storyboard.get("topik_riset", ""),
         "metafora_utama": storyboard.get("metafora_utama", ""),
         "pesan_akhir": storyboard.get("pesan_akhir", ""),
