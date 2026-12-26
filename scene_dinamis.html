@@ -13,11 +13,11 @@ canvas { display: block; width: 720px; height: 1280px; }
 <script>
 const W = 720, H = 1280;
 const DURATION = 90.000;
-const ACCENT = "#E89B2D";
+const ACCENT = "#FFB347";
 const CTA_BAWAH = "Kirim ke yang lagi berjuang.";
-const PESAN_AKHIR = "Tubuh boleh di proyek, namun mimpi sudah di rumah.";
-const PESAN_HIGHLIGHTS = ["harapan", "pondasi"];
-const WORLD_JS_CODE = "const drawScene = (start, end, func) => { let alpha = rangeP(p, start, start + 0.02) * (1 - rangeP(p, end - 0.02, end)); if (alpha > 0) { ctx.save(); ctx.globalAlpha = alpha; func(alpha); ctx.restore(); } }; drawGroundFloor(ctx, 900, '#1a1a1a', '#0a0a0a', W/2, '#333'); if (p < 0.86) { drawStars(ctx, t, 30, 0.3); } drawScene(0.0, 0.12, (a) => { ctx.fillStyle = '#222'; ctx.fillRect(100, 400, 50, 500); ctx.fillRect(570, 400, 50, 500); drawStickFigure(ctx, 360 + Math.sin(t*5)*20, 900, 1.2, 'hold', '#ccc', t); drawEscalatingTag(ctx, 360, 750, 'PROYEK', '#E89B2D', '#000', a); }); drawScene(0.12, 0.24, (a) => { drawSoftGlow(ctx, W/2, 850, 100, 'rgba(232, 155, 45, 0.2)'); drawStickFigure(ctx, 360, 900, 1.2, 'sit', '#ccc', t); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(380, 850, 60, 40); drawPopBubble(ctx, 420, 820, 'CETAK BIRU', 'left', a); }); drawScene(0.24, 0.36, (a) => { drawStickFigure(ctx, 360, 900, 1.2, 'reach', '#ccc', t); ctx.fillStyle = '#E89B2D'; ctx.beginPath(); ctx.moveTo(450, 750); ctx.lineTo(500, 720); ctx.lineTo(550, 750); ctx.lineTo(550, 800); ctx.lineTo(450, 800); ctx.fill(); drawPopBubble(ctx, 360, 700, 'MIMPI', 'center', a); }); drawScene(0.36, 0.48, (a) => { drawRain(ctx, t, 0.8, '#557'); drawStickFigure(ctx, 360, 900, 1.2, 'tired', '#fff', t); ctx.fillStyle = '#fff'; ctx.fillRect(340, 880, 40, 20); drawEscalatingTag(ctx, 360, 750, 'BERTAHAN', '#333', '#fff', a); }); drawScene(0.48, 0.60, (a) => { drawSoftGlow(ctx, 360, 880, 150, 'rgba(255,255,255,0.1)'); drawStickFigure(ctx, 360, 900, 1.2, 'sit', '#ccc', t); drawPopBubble(ctx, 360, 800, 'HEMAT', 'center', a); for(let i=0; i<3; i++) { ctx.fillStyle = ACCENT; ctx.beginPath(); ctx.arc(400 + i*15, 890, 5, 0, Math.PI*2); ctx.fill(); } }); drawScene(0.60, 0.72, (a) => { drawFloatingHearts(ctx, 400, 750, t, a); drawStickFigure(ctx, 360, 900, 1.2, 'hold', '#ccc', t); ctx.fillStyle = '#555'; ctx.fillRect(380, 820, 30, 40); drawPopBubble(ctx, 360, 700, 'FOTO ANAK', 'center', a); }); drawScene(0.72, 0.86, (a) => { ctx.fillStyle = '#4a3728'; ctx.fillRect(0, 900, W, 380); drawStickFigure(ctx, 360, 900, 1.2, 'reach', '#ccc', t); ctx.fillStyle = '#8b4513'; ctx.fillRect(400, 870, 40, 20); ctx.fillRect(445, 870, 40, 20); drawPopBubble(ctx, 360, 750, 'MULAI', 'center', a); drawSoftGlow(ctx, 420, 870, 100, 'rgba(232, 155, 45, 0.3)'); }); if (p >= 0.86) { ctx.fillStyle = '#000'; ctx.globalAlpha = (p - 0.86) * 7; ctx.fillRect(0,0,W,H); }";
+const PESAN_AKHIR = "Lelahmu adalah mesin yang menggerakkan kebahagiaan orang tersayang.";
+const PESAN_HIGHLIGHTS = ["ikhlas"];
+const WORLD_JS_CODE = "const bgDark = '#0A0E14'; const bgWarm = '#FFF5E6'; const cold = '#4A5568'; const warm = ACCENT;\nlet alphaS = [0,0,0,0,0,0,0,0,0,0];\nalphaS[0] = rangeP(p, 0, 0.1) * (1 - rangeP(p, 0.08, 0.1));\nalphaS[1] = rangeP(p, 0.1, 0.2) * (1 - rangeP(p, 0.18, 0.2));\nalphaS[2] = rangeP(p, 0.2, 0.3) * (1 - rangeP(p, 0.28, 0.3));\nalphaS[3] = rangeP(p, 0.3, 0.42) * (1 - rangeP(p, 0.4, 0.42));\nalphaS[4] = rangeP(p, 0.42, 0.54) * (1 - rangeP(p, 0.52, 0.54));\nalphaS[5] = rangeP(p, 0.54, 0.66) * (1 - rangeP(p, 0.64, 0.66));\nalphaS[6] = rangeP(p, 0.66, 0.78) * (1 - rangeP(p, 0.76, 0.78));\nalphaS[7] = rangeP(p, 0.78, 0.86) * (1 - rangeP(p, 0.84, 0.86));\nalphaS[8] = rangeP(p, 0.86, 1.0);\n\nconst currentBG = lerpColor(bgDark, bgWarm, easeInOut(rangeP(p, 0.7, 0.9)));\nctx.fillStyle = currentBG; ctx.fillRect(0,0,W,H);\n\nif(p < 0.8) { drawStars(ctx, t, 30, (1 - rangeP(p, 0.6, 0.8))); drawMoon(ctx, 600, 150, 40, (1 - rangeP(p, 0.6, 0.8))); }\nif(p < 0.4) drawRain(ctx, t, 0.5, 'rgba(100,100,255,0.2)');\n\nconst charX = lerp(360, 360, p); const charY = 850;\n\nif(alphaS[0] > 0) {\n  ctx.globalAlpha = alphaS[0]; drawGroundFloor(ctx, 850, '#1A202C', '#000');\n  drawStickFigure(ctx, 360, 850, 1.2, 'sit', cold, t);\n  drawEscalatingTag(ctx, 360, 700, 'LEMBUR', '#1A202C', '#FFF', alphaS[0]);\n}\n\nif(alphaS[1] > 0) {\n  ctx.globalAlpha = alphaS[1]; drawGroundFloor(ctx, 850, '#1A202C', '#000');\n  drawStickFigure(ctx, 360, 850, 1.2, 'hold', cold, t);\n  drawPopBubble(ctx, 420, 750, 'RUSAK', 'left', alphaS[1]);\n}\n\nif(alphaS[2] > 0) {\n  ctx.globalAlpha = alphaS[2];\n  let vib = Math.sin(t*20)*2; drawStickFigure(ctx, 360+vib, 850, 1.2, 'hold', cold, t);\n  drawSoftGlow(ctx, 360, 800, 50, 'rgba(255,0,0,0.1)');\n}\n\nif(alphaS[3] > 0) {\n  ctx.globalAlpha = alphaS[3]; drawStickFigure(ctx, 360, 850, 1.2, 'tired', cold, t);\n  drawPopBubble(ctx, 360, 700, 'GAGAL', 'center', alphaS[3]);\n}\n\nif(alphaS[4] > 0) {\n  ctx.globalAlpha = alphaS[4]; drawStickFigure(ctx, 360, 850, 1.2, 'sit', '#718096', t);\n  drawSoftGlow(ctx, 360, 820, 80, 'rgba(255,200,100,0.2)');\n  ctx.fillStyle = warm; ctx.beginPath(); ctx.arc(360, 830, 5, 0, 7); ctx.fill(); // Objek kecil\n}\n\nif(alphaS[5] > 0) {\n  ctx.globalAlpha = alphaS[5]; \n  drawStickFigure(ctx, 360, 850 - (rangeP(p, 0.54, 0.6)*20), 1.2, 'reach', '#A0AEC0', t);\n  drawSoftGlow(ctx, 360, 780, 100 * rangeP(p, 0.54, 0.66), 'rgba(255,179,71,0.3)');\n}\n\nif(alphaS[6] > 0) {\n  ctx.globalAlpha = alphaS[6];\n  drawStickFigure(ctx, 360, 850, 1.2, 'stand', warm, t);\n  drawFloatingHearts(ctx, 360, 750, t, alphaS[6]);\n  drawPopBubble(ctx, 360, 680, 'NYALA', 'center', alphaS[6]);\n}\n\nif(alphaS[7] > 0) {\n  ctx.globalAlpha = alphaS[7];\n  drawStickFigure(ctx, 300, 850, 1.2, 'wave', warm, t);\n  drawStickFigure(ctx, 450, 850, 0.7, 'stand', '#2D3748', t);\n  drawPopBubble(ctx, 450, 780, 'UNTUKMU', 'left', alphaS[7]);\n}\n\nif(alphaS[8] > 0) {\n  ctx.globalAlpha = alphaS[8];\n  const walkX = lerp(360, 500, rangeP(p, 0.86, 1.0));\n  drawGroundFloor(ctx, 850, '#E2E8F0', '#CBD5E0');\n  drawStickFigure(ctx, walkX, 850, 1.2, 'walk', '#2D3748', t);\n  drawStickFigure(ctx, walkX+60, 850, 0.7, 'walk', '#2D3748', t+0.5);\n  drawCloud(ctx, 200, 200, 1, 0.8, '#FFF');\n  drawCloud(ctx, 500, 300, 1.2, 0.6, '#FFF');\n}\n\nfunction lerpColor(a, b, amount) {\n  const ah = parseInt(a.replace(/#/g, ''), 16), ar = ah >> 16, ag = ah >> 8 & 0xff, ab = ah & 0xff;\n  const bh = parseInt(b.replace(/#/g, ''), 16), br = bh >> 16, bg = bh >> 8 & 0xff, bb = bh & 0xff;\n  const rr = ar + amount * (br - ar), rg = ag + amount * (bg - ag), rb = ab + amount * (bb - ab);\n  return `rgb(${Math.round(rr)},${Math.round(rg)},${Math.round(rb)})`;\n}\nctx.globalAlpha = 1.0;";
 
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
@@ -301,6 +301,7 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
 
 // Kompilasi aman fungsi dunia multi-adegan buatan Gemini
 let worldFn = null;
+window.__lastWorldErr = null;
 try {
   worldFn = new Function(
     'ctx', 'W', 'H', 't', 'p', 'DURATION', 'ACCENT',
@@ -312,6 +313,7 @@ try {
   );
 } catch (e) {
   worldFn = null;
+  window.__lastWorldErr = String(e);
 }
 
 function drawFallbackWorld(ctx, t, p) {
@@ -330,10 +332,8 @@ function drawFallbackWorld(ctx, t, p) {
 }
 
 function drawTopCaptions(ctx, p) {
-  // Bersih 100% dari teks penjelasan selama cerita berjalan (p < 0.86)
   if (p < 0.86) return;
 
-  // Gelapkan layar perlahan agar pesan penutup di ujung terasa dalam
   const endP = rangeP(p, 0.86, 0.91);
   const fadeOut = 1.0 - rangeP(p, 0.985, 1.0);
   const alpha = endP * fadeOut;
@@ -384,7 +384,6 @@ function drawTopCaptions(ctx, p) {
     ctx.restore();
   }
 
-  // CTA tipis di area aman Reels (H - 270)
   if (CTA_BAWAH && p > 0.90) {
     const ctaAlpha = rangeP(p, 0.90, 0.94) * fadeOut;
     ctx.save();
@@ -414,6 +413,7 @@ window.renderFrame = function(t) {
       );
       ok = true;
     } catch (e) {
+      window.__lastWorldErr = String(e);
       ok = false;
     }
     ctx.restore();
@@ -430,7 +430,6 @@ window.renderFrame = function(t) {
 
   drawTopCaptions(ctx, p);
 
-  // Garis progres tipis di atas
   ctx.fillStyle = 'rgba(255,255,255,0.14)';
   ctx.fillRect(48, 50, W - 96, 3);
   ctx.fillStyle = ACCENT;

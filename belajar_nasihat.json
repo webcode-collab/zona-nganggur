@@ -1,0 +1,18 @@
+{
+  "level_studio": 1,
+  "total_video_dievaluasi": 6,
+  "best_practices": [
+    "Gunakan kontras atmosfer yang jelas antara adegan konflik (dingin/gelap) dan titik balik (hangat/terang).",
+    "Pastikan gerakan karakter selalu menggunakan lerp dan easeInOut agar halus dan ekspresif.",
+    "Jangan menaruh elemen penting di bawah y=950 agar aman dari UI Facebook Reels.",
+    "Gunakan metafora visual yang bertransformasi secara bertahap di setiap adegan untuk membangun klimaks emosional yang kuat tanpa bergantung pada teks narasi yang panjang."
+  ],
+  "avoid_mistakes": [
+    "Jangan menggunakan teks penjelasan panjang di layar selama p < 0.86.",
+    "Jangan membuat transisi adegan patah tanpa fade alpha."
+  ],
+  "winning_themes": [
+    "[2026-12-26] Tema validasi diri dan pertumbuhan personal (self-growth) memiliki daya tarik universal yang lebih kuat dibandingkan narasi pengorbanan fisik yang terlalu melankolis."
+  ],
+  "last_eval_date": "2026-12-26"
+}

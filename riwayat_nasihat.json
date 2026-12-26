@@ -21,7 +21,8 @@
     "2026-12-24_shift2_1830",
     "2026-12-25_shift3_2130",
     "2026-12-25_shift3_1800",
-    "2026-12-26_shift3_1800"
+    "2026-12-26_shift3_1800",
+    "2026-12-26_shift1_0700"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -51,7 +52,8 @@
     "Sebutir Sabar di Ambang Pintu",
     "Penjaga Waras yang Tersembunyi",
     "Baju Putih yang Tak Pernah Kotor",
-    "Sketsa di Balik Debu Semen"
+    "Sketsa di Balik Debu Semen",
+    "Detak Kecil Penjaga Waktu"
   ],
   "logs": [
     {
@@ -335,6 +337,16 @@
       "pesan_akhir": "Tubuh boleh di proyek, namun mimpi sudah di rumah.",
       "durasi_detik": 90.0,
       "video_id": "3368831069994036"
+    },
+    {
+      "waktu_wib": "2026-12-26 08:06:27 WIB",
+      "slot": "2026-12-26_shift1_0700",
+      "judul": "Detak Kecil Penjaga Waktu",
+      "topik_riset": "Fenomena 'Montir Harapan' di mana seseorang mengabaikan kerusakan hidupnya sendiri demi memperbaiki 'dunia' kecil milik orang yang ia cintai.",
+      "metafora_utama": "Mesin Detak Harapan",
+      "pesan_akhir": "Lelahmu adalah mesin yang menggerakkan kebahagiaan orang tersayang.",
+      "durasi_detik": 90.0,
+      "video_id": "1742122327571672"
     }
   ],
   "recent_worlds": [
@@ -384,13 +396,15 @@
     "Fenomena 'Transisi Ambang Pintu' di mana kepala keluarga sengaja berhenti di depan rumah untuk membuang napas lelah agar anak istri tidak melihat sisa beban kantor.",
     "Fenomena 'Laci Cadangan Kebahagiaan' di mana seseorang menyimpan benda kecil tak berharga di ruang kerja sebagai satu-satunya penahan kewarasan dari tuntutan hidup.",
     "Perjuangan seorang ayah yang menyembunyikan realita pekerjaan kasarnya dengan tetap memakai kemeja rapi demi menjaga ketenangan hati keluarganya.",
-    "Fenomena buruh bangunan yang diam-diam mempelajari sisa cetak biru (blueprint) demi membangun rumah impian sederhana di kampung halaman, mengubah kelelahan fisik menjadi rancangan harapan."
+    "Fenomena buruh bangunan yang diam-diam mempelajari sisa cetak biru (blueprint) demi membangun rumah impian sederhana di kampung halaman, mengubah kelelahan fisik menjadi rancangan harapan.",
+    "Fenomena 'Montir Harapan' di mana seseorang mengabaikan kerusakan hidupnya sendiri demi memperbaiki 'dunia' kecil milik orang yang ia cintai."
   ],
   "recent_metaphors": [
     "Sampah yang Menjadi Trofi",
     "Gerbang Penahan Badai",
     "Benteng Kecil di Meja",
     "Benteng Kerah Putih",
-    "Arsitek Harapan Keluarga"
+    "Arsitek Harapan Keluarga",
+    "Mesin Detak Harapan"
   ]
 }
