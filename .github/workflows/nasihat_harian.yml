@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "Lantai 4 AI Studio"
           git config user.email "ai-studio@users.noreply.github.com"
-          git add riwayat_nasihat.json status_nasihat.json scene_dinamis.html || true
-          git commit -m "chore(lantai-4): update riwayat & animasi nasihat [skip ci]" || exit 0
+          git add riwayat_nasihat.json status_nasihat.json belajar_nasihat.json scene_dinamis.html || true
+          git commit -m "chore(lantai-4): update riwayat, belajar & animasi nasihat [skip ci]" || exit 0
           git pull --rebase origin main || true
           git push
