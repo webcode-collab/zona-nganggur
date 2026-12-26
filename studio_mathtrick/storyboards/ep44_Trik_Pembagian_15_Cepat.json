@@ -1,0 +1,87 @@
+{
+  "episode_number": 44,
+  "topic": "Trik Pembagian 15 Cepat",
+  "alasan_riset": "Pembagian dengan angka 15 sangat sering muncul dalam soal aritmatika sosial, konversi waktu (menit ke jam), diskon, dan tes CPNS/psikotes kerja. Banyak siswa panik memikirkan porogapit angka 15, padahal cukup kalikan dua lalu bagi tiga puluh (coret nol lalu bagi tiga) dalam sekejap.",
+  "hook_style": "Mind-Trick Dilema Porogapit",
+  "visual_concept": "Amber Kinetic Minimalist Studio",
+  "challenge_question": "495 ÷ 15 = ?",
+  "challenge_answer": "33",
+  "art_direction": "Warm Amber Dark Slate Matrix",
+  "visual_system": {
+    "name": "Warm Amber Dark Slate Matrix",
+    "bg_dark": "#0F172A",
+    "bg_card": "#1E293B",
+    "accent": "#F59E0B",
+    "highlight": "#FCD34D",
+    "success": "#10B981"
+  },
+  "fb_caption": "Masih ngabisin waktu buat porogapit angka lima belas? Pake rumus rahasia ini: kali dua dulu, baru bagi tiga puluh! Praktis banget buat kamu yang lagi siap-siap tes CPNS atau UTBK. Coba buktiin sendiri: kalau 495 dibagi 15 hasilnya berapa hayo? Tulis jawabanmu di kolom komentar dan jangan lupa follow akun ini ya!\n\n#matematikamudah #trikmatematika #belajarhitungcepat #cpns2026 #utbk #matematikaseru #trikcepat",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "JANGAN POROGAPIT",
+      "headline": "BAGI 15 BIKIN PUSING?",
+      "visual_main": "420 ÷ 15 = ?",
+      "visual_sub": "Tinggalkan Porogapit Lama!",
+      "voice_text": "Masih pusing nyari porogapit pembagian lima belas di kertas buram? Stop cara kuno itu!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL TANTANGAN",
+      "headline": "420 DIBAGI 15",
+      "visual_main": "420 ÷ 15",
+      "visual_sub": "Pakai Trik Dobel & Bagi 30",
+      "voice_text": "Coba kerjain empat ratus dua puluh dibagi lima belas. Rahasianya: kali dua dulu angkanya!",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1",
+      "headline": "KALI 2 DULU!",
+      "visual_main": "420 × 2 = 840",
+      "visual_sub": "Lalu Bagi 30 (Bukan 15)",
+      "voice_text": "Langkah pertama, empat ratus dua puluh kita kali dua, hasilnya delapan ratus empat puluh. Gampang kan?",
+      "rate": "+9%",
+      "pitch": "+3Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL KILAT",
+      "headline": "CORET NOL, BAGI 3!",
+      "visual_main": "84 ÷ 3 = 28",
+      "visual_sub": "Selesai! Tepat 28",
+      "voice_text": "Langkah kedua, tinggal bagi tiga puluh. Coret nolnya, delapan puluh empat dibagi tiga hasilnya dua puluh delapan. Cepat banget!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU",
+      "headline": "SEKARANG GILIRANMU!",
+      "visual_main": "495 ÷ 15 = ?",
+      "visual_sub": "Bisa Jawab Dalam 3 Detik?",
+      "voice_text": "Sekarang giliran kamu! Kalau empat ratus sembilan puluh lima dibagi lima belas, berapa jawabannya? Tulis di komentar ya!",
+      "rate": "+9%",
+      "pitch": "+3Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 6,
+      "badge": "KLIK FOLLOW",
+      "headline": "MAKIN JAGO TIAP HARI",
+      "visual_main": "FOLLOW @MathTrick",
+      "visual_sub": "Trik Baru Setiap Hari!",
+      "voice_text": "Biar nggak ketinggalan trik hitung super cepat lainnya, jangan lupa follow akun ini ya!",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    }
+  ]
+}
