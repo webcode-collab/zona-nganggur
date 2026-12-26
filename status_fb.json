@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Eddy Current Dam...' siap!"
+      "bubble": "Konsep unik 'The Structural Annea...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Eddy Current Damping Model",
+      "title": "The Structural Annealing Model",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 442154,
-      "dub_type": "HUD_FRAME • 8 Custom Scenes"
+      "engagement_score": 364697,
+      "dub_type": "CARD_STACK • 7 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Eddy Current Damping Model",
-    "fb_url": "https://www.facebook.com/reel/1209023362100708"
+    "fb_title": "The Structural Annealing Model",
+    "fb_url": "https://www.facebook.com/reel/1648777833084287"
   },
   "logs": [
+    "[03:19:10 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Structural Annealing Model (https://www.facebook.com/reel/1648777833084287)",
+    "[03:19:06 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[03:19:04 WIB] Maya membuka sesi unggah Graph API (Video ID: 1648777833084287)...",
+    "[03:19:03 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 42.8s (7 scene).",
+    "[03:17:23 WIB] Tari merender 'The Structural Annealing Model' (42.8s @ 30fps, mode=custom)...",
+    "[03:17:23 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[03:16:10 WIB] Raka menyerahkan storyboard 'The Structural Annealing Model' (Warm Studio Explainer, 7 scene) ke Tari.",
+    "[03:15:16 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[01:50:59 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Eddy Current Damping Model (https://www.facebook.com/reel/1209023362100708)",
     "[01:50:55 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[01:50:52 WIB] Maya membuka sesi unggah Graph API (Video ID: 1209023362100708)...",
@@ -76,22 +84,14 @@
     "[11:19:55 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
     "[04:33:03 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Hysteresis Loop Reset (https://www.facebook.com/reel/29491186830563672)",
     "[04:33:00 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[04:32:57 WIB] Maya membuka sesi unggah Graph API (Video ID: 29491186830563672)...",
-    "[04:32:55 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 47.9s (8 scene).",
-    "[04:30:52 WIB] Tari merender 'The Hysteresis Loop Reset' (47.9s @ 30fps, mode=custom)...",
-    "[04:30:52 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[04:27:49 WIB] Raka menyerahkan storyboard 'The Hysteresis Loop Reset' (Warm Studio Explainer, 8 scene) ke Tari.",
-    "[04:25:31 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[02:46:23 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Magnetostrictive Remanence Model (https://www.facebook.com/reel/4756103574611341)",
-    "[02:46:21 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[02:46:17 WIB] Maya membuka sesi unggah Graph API (Video ID: 4756103574611341)..."
+    "[04:32:57 WIB] Maya membuka sesi unggah Graph API (Video ID: 29491186830563672)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-27",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-27 01:50:59 WIB"
+  "last_updated": "2026-12-27 03:19:10 WIB"
 }
