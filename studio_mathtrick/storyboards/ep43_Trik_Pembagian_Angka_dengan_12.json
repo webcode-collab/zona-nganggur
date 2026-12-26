@@ -1,0 +1,87 @@
+{
+  "episode_number": 43,
+  "topic": "Trik Pembagian Angka dengan 125 Cepat Tanpa Porogapit",
+  "alasan_riset": "Topik pembagian besar sangat sering dicari oleh peserta tes CPNS dan UTBK karena sering memakan waktu lama jika dikerjakan dengan cara manual atau porogapit.",
+  "hook_style": "Pertanyaan Jebakan Waktu Ujian",
+  "visual_concept": "neon_amber_calculator",
+  "challenge_question": "4000 ÷ 125 = ?",
+  "challenge_answer": "32",
+  "art_direction": "Sunset Neon Matrix",
+  "visual_system": {
+    "name": "Sunset Neon Matrix",
+    "bg_dark": "#1B0315",
+    "bg_card": "#2D0A24",
+    "accent": "#FB7185",
+    "highlight": "#F43F5E",
+    "success": "#34D399"
+  },
+  "fb_caption": "Siapa nih yang masih pakai porogapit kalau ketemu pembagian seratus dua puluh lima? Capek dan lama kan? Padahal ada trik super cepatnya cuma dalam hitungan detik! Tonton videonya sampai habis ya. Berapa hasil dari empat ribu dibagi seratus dua puluh lima? Coba jawab di kolom komentar! Jangan lupa follow akun ini ya! #HitungCepat #MatematikaMudah #TrikMatematika #CPNS2026 #UTBK #TipsBelajar #BelajarMath",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TANTANGAN 3 DETIK",
+      "headline": "STOP PAKAI POROGAPIT!",
+      "visual_main": "3000 ÷ 125 = ?",
+      "visual_sub": "Bisa Kurang Dari 3 Detik!",
+      "voice_text": "Stop pakai cara lama kalau ketemu pembagian seratus dua puluh lima! Yakin bisa selesai dalam tiga detik?",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL",
+      "headline": "SOALNYA ADALAH",
+      "visual_main": "3000 ÷ 125",
+      "visual_sub": "Perhatikan Langkah Berikut",
+      "voice_text": "Tiga ribu dibagi seratus dua puluh lima. Keliatannya susah ya?",
+      "rate": "normal",
+      "pitch": "normal",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "TRIK RAHASIA",
+      "headline": "KUNCI UTAMANYA: KALI DELAPAN",
+      "visual_main": "3000 × 8",
+      "visual_sub": "Lalu Geser Titik Desimal",
+      "voice_text": "Kuncinya gampang banget. Cukup kalikan angka depannya dengan delapan!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "HITUNG CEPAT",
+      "visual_main": "24000 -> 24",
+      "visual_sub": "Jawaban Sempurna!",
+      "voice_text": "Tiga ribu dikali delapan hasilnya dua puluh empat ribu. Coret nol tiga di belakang, jadi jawabannya dua puluh empat!",
+      "rate": "normal",
+      "pitch": "+3Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KOMENTAR",
+      "headline": "COBA JAWAB INI",
+      "visual_main": "4000 ÷ 125 = ?",
+      "visual_sub": "Tulis Jawabanmu Sekarang!",
+      "voice_text": "Sekarang giliran kamu! Berapa hasil dari empat ribu dibagi seratus dua puluh lima? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "normal",
+      "pitch": "normal",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO",
+      "headline": "JANGAN KETINGGALAN TRIK LAINNYA",
+      "visual_main": "MATEMATIKA ITU SERU",
+      "visual_sub": "Follow For More Tricks",
+      "voice_text": "Mau jago hitung cepat tanpa pusing? Jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    }
+  ]
+}
