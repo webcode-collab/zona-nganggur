@@ -1,0 +1,87 @@
+{
+  "episode_number": 45,
+  "topic": "Trik Pembagian Angka 125 Cepat",
+  "alasan_riset": "Topik pembagian seratus dua puluh lima sangat sering dicari oleh siswa dan peserta tes karena terlihat rumit namun punya pola perkalian delapan yang sangat cepat dan memukau.",
+  "hook_style": "Tantangan Kecepatan Mental Cepat Berbasis Pola Angka",
+  "visual_concept": "Crimson Neon Quantum Grid",
+  "challenge_question": "625 ÷ 125 = ?",
+  "challenge_answer": "5",
+  "art_direction": "Crimson Neon Quantum Grid",
+  "visual_system": {
+    "name": "Crimson Neon Quantum Grid",
+    "bg_dark": "#18050F",
+    "bg_card": "#2B0B1E",
+    "accent": "#F43F5E",
+    "highlight": "#FB7185",
+    "success": "#34D399"
+  },
+  "fb_caption": "Berapa detik waktu yang kamu butuhkan untuk membagi angka ribuan dengan seratus dua puluh lima? Jangan pakai kalkulator ya! Coba hitung enam ratus dua puluh lima dibagi seratus dua puluh lima, tulis jawabanmu di kolom komentar dan tunjukkan kalau kamu jago matematika! Jangan lupa follow akun ini ya!\n\n#MathTrick #HitungCepat #MatematikaMudah #TipsMatematika #BelajarMatematika #TrikMatematika #AsahOtak",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TANTANGAN KILAT",
+      "headline": "STOP PAKAI KALKULATOR!",
+      "visual_main": "625 ÷ 125 = ?",
+      "visual_sub": "Bisa Kurang Dari 3 Detik?",
+      "voice_text": "Siapa bilang bagi seratus dua puluh lima itu susah? Enam ratus dua puluh lima dibagi seratus dua puluh lima dalam tiga detik, berani?",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "BEDAH SOAL",
+      "headline": "POLA RAHASIANYA",
+      "visual_main": "625 × 8 = ?",
+      "visual_sub": "Gunakan Kunci Angka Delapan",
+      "voice_text": "Caranya gampang banget. Cukup kali angka depannya dengan delapan!",
+      "rate": "normal",
+      "pitch": "normal",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH UTAMA",
+      "headline": "PROSES CEPAT",
+      "visual_main": "6 × 8 = 48",
+      "visual_sub": "Tambahkan 2 × 8",
+      "voice_text": "Enam dikali delapan sama dengan empat puluh delapan.",
+      "rate": "normal",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 4,
+      "badge": "JAWABAN",
+      "headline": "HASIL AKHIR KILAT",
+      "visual_main": "625 ÷ 125 = 5",
+      "visual_sub": "Geser Titik Desimal",
+      "voice_text": "Lalu dua puluh lima dikali delapan adalah dua ratus. Gabungkan dan geser komanya, hasilnya tepat lima!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU",
+      "headline": "GILIRANMU MENJAWAB!",
+      "visual_main": "875 ÷ 125 = ?",
+      "visual_sub": "Tulis Jawabannya di Komentar!",
+      "voice_text": "Sekarang giliran kamu! Berapa hasil dari delapan ratus tujuh puluh lima dibagi seratus dua puluh lima? Tulis jawabanmu di komentar sekarang!",
+      "rate": "normal",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO",
+      "headline": "JANGAN KETINGGALAN",
+      "visual_main": "Follow Untuk Trik Lainnya",
+      "visual_sub": "Setiap Hari Jago Math",
+      "voice_text": "Mau trik matematika keren lainnya yang bikin kamu jadi juara kelas? Jangan lupa follow akun ini ya!",
+      "rate": "normal",
+      "pitch": "+3Hz",
+      "pause_after": 0.1
+    }
+  ]
+}
