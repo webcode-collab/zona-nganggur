@@ -14,21 +14,26 @@ from datetime import datetime, timezone, timedelta
 from playwright.async_api import async_playwright
 
 # ==============================================================================
-# KONFIGURASI UTAMA (720x1280 @ 30fps - Silent Visual Storytelling 90 Detik)
+# KONFIGURASI UTAMA (720x1280 logis -> 1080x1920 @ 30fps Output - 88 Detik)
 # ==============================================================================
 WIDTH = 720                 # koordinat logis storyboard AI
 HEIGHT = 1280
 OUTPUT_SCALE = 1.5          # hasil akhir 1080x1920
+OUT_W = int(WIDTH * OUTPUT_SCALE)
+OUT_H = int(HEIGHT * OUTPUT_SCALE)
 FPS = 30
+TARGET_DURATION = 88.0      # jarak aman 2 detik dari batas 90s Reels
 WIB = timezone(timedelta(hours=7))
 
 FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
 FB_ACCESS_TOKEN = os.environ.get("FB_ACCESS_TOKEN", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+DRY_RUN = os.environ.get("DRY_RUN", "false").lower() == "true"
 
 HISTORY_FILE = "riwayat_nasihat.json"
 STATUS_FILE = "status_nasihat.json"
 LEARNING_FILE = "belajar_nasihat.json"
+LOCAL_MUSIC_DIR = "musik"
 
 
 def log(msg):
@@ -204,8 +209,8 @@ def evaluasi_dan_belajar(memori, now_wib):
     metrik_teks = []
     if FB_PAGE_ID and FB_ACCESS_TOKEN:
         try:
-            fb_host = "https:" + chr(47) + chr(47) + "graph.facebook.com"
-            url = build_url(fb_host, "v21.0", FB_PAGE_ID, "video_reels")
+            fb_host = "https://graph.facebook.com"
+            url = build_url(fb_host, "v25.0", FB_PAGE_ID, "video_reels")
             params = urllib.parse.urlencode({
                 "fields": "id,description,comments.summary(true),likes.summary(true)",
                 "limit": "8",
@@ -220,7 +225,7 @@ def evaluasi_dan_belajar(memori, now_wib):
                     comments = (item.get("comments") or {}).get("summary", {}).get("total_count", 0)
                     metrik_teks.append(f"- Video: '{desc}' | Likes: {likes} | Komentar: {comments}")
         except Exception as e:
-            log(f"[Self-Learning] Evaluasi Graph API dilewati: {e}")
+            log(f"[Self-Learning] Evaluasi Graph API v25.0 dilewati: {e}")
 
     if metrik_teks:
         prompt_eval = f"""Kamu adalah Creative Director Studio Film Pendek Bisu.
@@ -264,7 +269,7 @@ Balas HANYA JSON valid:
 
 
 # ==============================================================================
-# 2. SELF-RISET FILM PENDEK BISU 90 DETIK (ZERO TEMPLATE, 8-10 ADEGAN)
+# 2. SELF-RISET FILM PENDEK BISU 88 DETIK (NON-TEMPLATE, 8-10 ADEGAN)
 # ==============================================================================
 def riset_dan_rancang_dunia(slot_tema, history, memori_belajar):
     riwayat_judul = history.get("used_titles", [])[-60:]
@@ -284,28 +289,28 @@ PELAJARAN & PENGALAMAN STUDIO (WAJIB DITERAPKAN):
 - Kesalahan yang wajib dihindari: {json.dumps(memori_belajar.get("avoid_mistakes", [])[-6:], ensure_ascii=False)}
 
 MISI UTAMA:
-Buatkan 1 **Film Pendek Storytelling Tanpa Narasi** berdurasi **90 detik (1 menit 30 detik)** untuk Reels/Shorts vertikal (`W=720`, `H=1280` (koordinat logis; renderer mengekspor 1080x1920)).
+Buatkan 1 **Film Pendek Storytelling Tanpa Narasi** berdurasi **88 detik** untuk Reels/Shorts vertikal (`W=720`, `H=1280` koordinat logis; renderer mengekspor 1080x1920).
 
 ATURAN EMAS (WAJIB DIPATUHI):
 1. **TANPA TEKS PENJELASAN SELAMA CERITA (`0%` Narasi):**
-  - Dari detik `0` sampai `77` (`p = 0.00 - 0.86`), **TIDAK ADA teks narasi di layar atas**.
+  - Dari detik `0` sampai `75` (`p = 0.00 - 0.86`), **TIDAK ADA teks narasi di layar atas**.
   - Cerita **HARUS** bisa dipahami 100% hanya dari **aksi, ekspresi, gestur, perpindahan tempat, dan interaksi karakter** (*pure show, don't tell*).
   - Boleh sesekali memakai **label benda pendek (1 kata, misal `GAGAL`, `LEMBUR`, `TAGIHAN`, `PULANG`)** atau **balon kata super singkat (maks 2 kata)** jika benar-benar memperjelas adegan.
 2. **BANYAK ADEGAN KARAKTER (8 sampai 10 ADEGAN BERURUTAN):**
-  - Rancang 1 alur cerita utuh yang berkembang di **8–10 adegan berbeda** (masing-masing sekitar 8–10 detik) di dalam `world_js`:
+  - Rancang 1 alur cerita utuh yang berkembang di **8–10 adegan berbeda** di dalam `world_js`:
     - Adegan 1–2: Pembukaan situasi & rutinitas awal karakter.
     - Adegan 3–5: Konflik, rintangan, kegagalan, atau pengorbanan yang dilakukan karakter dalam diam.
     - Adegan 6–7: Titik terendah / salah paham / momen hampir menyerah.
     - Adegan 8–9: Titik balik nyata (aksi kecil yang mengubah segalanya / bantuan / keberhasilan pelan).
     - Adegan 10 (`p = 0.86 - 1.00`): Adegan akhir tenang & hangat — baru di sini sistem akan menampilkan `pesan_akhir`.
   - Gunakan `if / else if` berdasarkan `p` (progres `0.0 - 1.0`) dengan transisi *fade* halus antar adegan (`alpha` masuk/keluar).
-3. **SAFE ZONE & VISUAL KAYA:**
+3. **SAFE ZONE & VISUAL KAYA (NON-TEMPLATE):**
   - Area aksi karakter: `x = 110..610`, `y = 400..900`. Jangan taruh elemen penting di bawah `y = 950`.
-  - Setiap adegan wajib punya latar atmosfer berlapis (foreground, midground, background), properti spesifik yang mendukung cerita, cahaya arah, bayangan, dan detail lingkungan. Hindari latar kosong/berulang.
-  - Karakter wajib bergerak natural dengan anticipation, follow-through, breathing, blink/gesture yang sesuai, berjalan, duduk, menunduk, bangkit, dan berinteraksi. Jaga proporsi, kostum, warna, dan posisi karakter tetap konsisten di semua adegan.
+  - Setiap adegan wajib punya latar atmosfer berlapis (foreground, midground, background), properti spesifik yang mendukung cerita, cahaya arah, bayangan, dan detail lingkungan.
+  - Karakter wajib bergerak natural dengan breathing, berjalan, duduk, menunduk, bangkit, dan berinteraksi. Jaga proporsi, kostum, warna, dan posisi karakter tetap konsisten di semua adegan.
 4. **RISET BARU (ZERO TEMPLATE):**
   - Target: {konteks_waktu}.
-  - Rancang cerita fiktif yang realistis dan dekat dengan kehidupan sehari-hari; jangan mengklaim kisah nyata atau hasil riset bila tidak ada sumber.
+  - Rancang cerita fiktif yang realistis dan dekat dengan kehidupan sehari-hari.
   - **DILARANG** mengulang:
     - Judul: {json.dumps(riwayat_judul, ensure_ascii=False)}
     - Topik: {json.dumps(riwayat_topik, ensure_ascii=False)}
@@ -335,7 +340,7 @@ Balas HANYA JSON valid (tanpa ```json):
   "judul": "Judul film pendek 3-5 kata",
   "topik_riset": "1 kalimat ringkasan alur cerita yang diriset",
   "metafora_utama": "nama singkat konsep cerita (2-4 kata)",
-  "durasi": 90,
+  "durasi": 88,
   "accent_color": "#F4C95D",
   "pesan_akhir": "1 kalimat motivasi penutup yang dalam (maksimal 10 kata).",
   "pesan_highlights": ["1-2 kata kunci"],
@@ -358,9 +363,10 @@ Balas HANYA JSON valid (tanpa ```json):
     data.setdefault("pesan_highlights", [])
     data.setdefault("cta_bawah", "")
     data.setdefault("world_js", "")
-    if not isinstance(data.get("world_js"), str) or len(data["world_js"]) < 300:
-        raise RuntimeError("Storyboard AI tidak menghasilkan kode world_js yang memadai.")
-    durasi = 90.0
+    if not isinstance(data.get("world_js"), str) or len(data["world_js"].strip()) < 300:
+        raise RuntimeError("Storyboard AI ditolak: kode world_js kosong atau terlalu pendek.")
+
+    durasi = TARGET_DURATION
     data["durasi"] = durasi
 
     log(f"[Self-Riset AI] Film Bisu '{data['judul']}' | Konsep: {data['metafora_utama']} | {durasi:.0f} dtk")
@@ -368,8 +374,23 @@ Balas HANYA JSON valid (tanpa ```json):
 
 
 # ==============================================================================
-# 3. MUSIK STUDIO: CARI MP3 BEBAS COPYRIGHT OTOMATIS + FALLBACK HALUS
+# 3. MUSIK STUDIO: PRIORITAS FOLDER LOKAL musik/ -> ARCHIVE.ORG CC0 -> SYNTH
 # ==============================================================================
+def pilih_musik_lokal():
+    if not os.path.isdir(LOCAL_MUSIC_DIR):
+        return None
+    kandidat = [
+        os.path.join(LOCAL_MUSIC_DIR, f)
+        for f in os.listdir(LOCAL_MUSIC_DIR)
+        if f.lower().endswith((".mp3", ".wav", ".m4a", ".ogg"))
+    ]
+    if not kandidat:
+        return None
+    pilihan = random.choice(kandidat)
+    log(f"[Musik Lokal] Menggunakan trek pilihan dari folder '{LOCAL_MUSIC_DIR}/': {os.path.basename(pilihan)}")
+    return pilihan
+
+
 def cari_dan_unduh_musik_cc0(out_mp3="_raw_bgm.mp3"):
     query_list = [
         'collection:opensource_audio AND (piano OR ambient) AND (sad OR calm OR emotional OR peaceful) AND format:VBR MP3',
@@ -400,14 +421,12 @@ def cari_dan_unduh_musik_cc0(out_mp3="_raw_bgm.mp3"):
                 with urllib.request.urlopen(req_m, timeout=20) as rm:
                     meta = json.loads(rm.read().decode("utf-8"))
 
-                # Hanya gunakan musik yang lisensinya jelas CC0/Public Domain.
                 license_url = str(meta.get("metadata", {}).get("licenseurl", "")).lower()
                 if not any(tag in license_url for tag in (
                     "creativecommons.org/publicdomain/zero",
                     "creativecommons.org/publicdomain/mark",
                     "publicdomain"
                 )):
-                    log(f"[Musik] Lewati audio dengan lisensi yang tidak terverifikasi: {ident}")
                     continue
 
                 files = meta.get("files", [])
@@ -438,13 +457,18 @@ def cari_dan_unduh_musik_cc0(out_mp3="_raw_bgm.mp3"):
 
 
 def buat_musik_ambient(durasi, out_wav="bgm.wav"):
-    raw_mp3 = "_raw_bgm.mp3"
-    if cari_dan_unduh_musik_cc0(raw_mp3):
+    sumber_audio = pilih_musik_lokal()
+    if not sumber_audio:
+        raw_mp3 = "_raw_bgm.mp3"
+        if cari_dan_unduh_musik_cc0(raw_mp3):
+            sumber_audio = raw_mp3
+
+    if sumber_audio:
         try:
             cmd = [
                 "ffmpeg", "-y",
                 "-stream_loop", "-1",
-                "-i", raw_mp3,
+                "-i", sumber_audio,
                 "-t", str(durasi + 0.5),
                 "-af", (
                     f"loudnorm=I=-18:TP=-2.0:LRA=11,"
@@ -455,10 +479,10 @@ def buat_musik_ambient(durasi, out_wav="bgm.wav"):
                 out_wav
             ]
             subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-            log("[Musik Studio] Trek piano/ambient non-copyright siap dipakai!")
+            log("[Musik Studio] Trek audio siap dipakai!")
             return
         except Exception as e:
-            log(f"[Musik Studio] Gagal proses MP3 ({e}), pakai fallback synthesizer.")
+            log(f"[Musik Studio] Gagal proses audio ({e}), pakai fallback synthesizer.")
 
     log("[Musik Studio] Menggunakan musik piano sintetis orisinal sebagai fallback.")
     d = durasi + 1.0
@@ -477,7 +501,7 @@ def buat_musik_ambient(durasi, out_wav="bgm.wav"):
 
 
 # ==============================================================================
-# 4. MESIN LUKIS HTML5: SILENT VISUAL FILM (PESAN HANYA DI UJUNG)
+# 4. MESIN LUKIS HTML5: SILENT VISUAL FILM (1080x1920 CRISP OUTPUT)
 # ==============================================================================
 def build_html(storyboard, durasi):
     accent_json = json.dumps(storyboard.get("accent_color", "#F4C95D"), ensure_ascii=False)
@@ -492,12 +516,12 @@ def build_html(storyboard, durasi):
 <meta charset="UTF-8">
 <style>
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-body {{ width: {WIDTH}px; height: {HEIGHT}px; overflow: hidden; background: #080d16; }}
-canvas {{ display: block; width: {WIDTH}px; height: {HEIGHT}px; }}
+body {{ width: {OUT_W}px; height: {OUT_H}px; overflow: hidden; background: #080d16; }}
+canvas {{ display: block; width: {OUT_W}px; height: {OUT_H}px; }}
 </style>
 </head>
 <body>
-<canvas id="stage" width="{int(WIDTH * OUTPUT_SCALE)}" height="{int(HEIGHT * OUTPUT_SCALE)}"></canvas>
+<canvas id="stage" width="{OUT_W}" height="{OUT_H}"></canvas>
 <script>
 const W = {WIDTH}, H = {HEIGHT};
 const DURATION = {durasi:.3f};
@@ -508,7 +532,10 @@ const PESAN_HIGHLIGHTS = {pesan_hi_json};
 const WORLD_JS_CODE = {world_js_json};
 
 const canvas = document.getElementById('stage');
-const ctx = canvas.getContext('2d', { alpha: false });\nctx.scale({OUTPUT_SCALE}, {OUTPUT_SCALE});\nctx.imageSmoothingEnabled = true;\nctx.imageSmoothingQuality = 'high';
+const ctx = canvas.getContext('2d', {{ alpha: false }});
+ctx.scale({OUTPUT_SCALE}, {OUTPUT_SCALE});
+ctx.imageSmoothingEnabled = true;
+ctx.imageSmoothingQuality = 'high';
 
 function clamp01(v) {{ return Math.max(0, Math.min(1, v)); }}
 function clamp(v, lo, hi) {{ return Math.max(lo, Math.min(hi, v)); }}
@@ -709,81 +736,93 @@ function drawFloatingHearts(ctx, x, y, t, alpha = 1.0) {{
 }}
 
 function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9', t = 0, label = '') {{
-  // Karakter ilustratif berlapis: pakaian, kulit, rambut, wajah, sepatu, dan bayangan.
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
   const skin = '#D99A72', hair = '#29232A', ink = '#202A38';
   const breath = Math.sin(t * 2.1) * 1.8, sway = Math.sin(t * 1.25) * 1.7;
   const step = Math.sin(t * 5.2), hx = sway * 0.35;
-  const hy = (pose === 'tired' ? -143 : -151) + breath * 0.4;
-  const hip = -58 + breath * 0.25, shoulder = -119 + breath * 0.3;
-  ctx.fillStyle = 'rgba(0,0,0,0.22)';
-  ctx.beginPath(); ctx.ellipse(0, 3, 31, 7, 0, 0, Math.PI*2); ctx.fill();
+  const sitDrop = pose === 'sit' ? 28 : 0;
+  const hy = (pose === 'tired' ? -143 : -151) + sitDrop + breath * 0.4;
+  const hip = -58 + sitDrop + breath * 0.25, shoulder = -119 + sitDrop + breath * 0.3;
 
-  // Legs, trousers and shoes
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  ctx.beginPath(); ctx.ellipse(0, 3, 31, 7, 0, 0, Math.PI * 2); ctx.fill();
+
   ctx.strokeStyle = ink; ctx.lineWidth = 13; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.beginPath();
   if (pose === 'walk') {{
-    ctx.moveTo(-5,hip); ctx.lineTo(-13-step*17,-28); ctx.lineTo(-18-step*22,-5);
-    ctx.moveTo(5,hip); ctx.lineTo(13+step*17,-28); ctx.lineTo(18+step*22,-5);
+    ctx.moveTo(-5, hip); ctx.lineTo(-13 - step * 17, -28); ctx.lineTo(-18 - step * 22, -5);
+    ctx.moveTo(5, hip); ctx.lineTo(13 + step * 17, -28); ctx.lineTo(18 + step * 22, -5);
+  }} else if (pose === 'sit') {{
+    ctx.moveTo(-6, hip); ctx.lineTo(18, hip + 6); ctx.lineTo(20, -5);
+    ctx.moveTo(6, hip); ctx.lineTo(28, hip + 10); ctx.lineTo(30, -5);
   }} else {{
-    ctx.moveTo(-6,hip); ctx.lineTo(-12,-28); ctx.lineTo(-14,-5);
-    ctx.moveTo(6,hip); ctx.lineTo(12,-28); ctx.lineTo(14,-5);
+    ctx.moveTo(-6, hip); ctx.lineTo(-12, -28); ctx.lineTo(-14, -5);
+    ctx.moveTo(6, hip); ctx.lineTo(12, -28); ctx.lineTo(14, -5);
   }}
-  ctx.stroke(); ctx.fillStyle = '#171E29';
-  ctx.beginPath(); ctx.ellipse(-18,-4,15,6,-0.08,0,Math.PI*2); ctx.ellipse(17,-4,15,6,0.08,0,Math.PI*2); ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#171E29';
+  ctx.beginPath();
+  if (pose === 'sit') {{
+    ctx.ellipse(22, -4, 15, 6, 0.04, 0, Math.PI * 2);
+    ctx.ellipse(32, -4, 15, 6, 0.08, 0, Math.PI * 2);
+  }} else {{
+    ctx.ellipse(-18, -4, 15, 6, -0.08, 0, Math.PI * 2);
+    ctx.ellipse(17, -4, 15, 6, 0.08, 0, Math.PI * 2);
+  }}
+  ctx.fill();
 
-  // Torso / jacket
   ctx.fillStyle = color;
-  ctx.beginPath(); ctx.moveTo(-20,shoulder); ctx.quadraticCurveTo(-29,-91,-22,hip);
-  ctx.quadraticCurveTo(0,hip+7,22,hip); ctx.quadraticCurveTo(29,-91,20,shoulder);
-  ctx.quadraticCurveTo(0,-130,-20,shoulder); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-20, shoulder); ctx.quadraticCurveTo(-29, -91 + sitDrop, -22, hip);
+  ctx.quadraticCurveTo(0, hip + 7, 22, hip); ctx.quadraticCurveTo(29, -91 + sitDrop, 20, shoulder);
+  ctx.quadraticCurveTo(0, -130 + sitDrop, -20, shoulder); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(0,-126); ctx.lineTo(0,-61); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(-17,-103,9,3); ctx.fillRect(8,-103,9,3);
+  ctx.beginPath(); ctx.moveTo(0, -126 + sitDrop); ctx.lineTo(0, hip - 3); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.fillRect(-17, -103 + sitDrop, 9, 3);
+  ctx.fillRect(8, -103 + sitDrop, 9, 3);
 
-  // Pose-aware arms
   ctx.strokeStyle = color; ctx.lineWidth = 12; ctx.beginPath();
   if (pose === 'wave') {{
-    ctx.moveTo(-17,shoulder+3); ctx.quadraticCurveTo(-34,-104,-29,-137);
-    ctx.moveTo(17,shoulder+3); ctx.lineTo(28,-91);
+    ctx.moveTo(-17, shoulder + 3); ctx.quadraticCurveTo(-34, -104 + sitDrop, -29 + Math.sin(t * 6.5) * 6, -137 + sitDrop);
+    ctx.moveTo(17, shoulder + 3); ctx.lineTo(28, -91 + sitDrop);
   }} else if (pose === 'reach') {{
-    ctx.moveTo(17,shoulder+3); ctx.quadraticCurveTo(42,-125,48,-145);
-    ctx.moveTo(-17,shoulder+3); ctx.lineTo(-30,-88);
+    ctx.moveTo(17, shoulder + 3); ctx.quadraticCurveTo(42, -125 + sitDrop, 48, -145 + sitDrop);
+    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-30, -88 + sitDrop);
   }} else if (pose === 'hold') {{
-    ctx.moveTo(17,shoulder+3); ctx.quadraticCurveTo(39,-105,23,-91);
-    ctx.moveTo(-17,shoulder+3); ctx.lineTo(-28,-88);
-  }} else if (pose === 'tired') {{
-    ctx.moveTo(-17,shoulder+3); ctx.lineTo(-27,-83);
-    ctx.moveTo(17,shoulder+3); ctx.lineTo(30,-82);
+    ctx.moveTo(17, shoulder + 3); ctx.quadraticCurveTo(39, -105 + sitDrop, 23, -91 + sitDrop);
+    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-28, -88 + sitDrop);
+  }} else if (pose === 'tired' || pose === 'sit') {{
+    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-27, -83 + sitDrop);
+    ctx.moveTo(17, shoulder + 3); ctx.lineTo(30, -82 + sitDrop);
   }} else {{
-    ctx.moveTo(-17,shoulder+3); ctx.lineTo(-step*15-23,-88);
-    ctx.moveTo(17,shoulder+3); ctx.lineTo(step*15+23,-88);
+    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-step * 15 - 23, -88 + sitDrop);
+    ctx.moveTo(17, shoulder + 3); ctx.lineTo(step * 15 + 23, -88 + sitDrop);
   }}
   ctx.stroke();
 
-  // Neck, face and hair
-  ctx.fillStyle = skin; ctx.fillRect(hx-6,hy+19,12,15);
-  ctx.beginPath(); ctx.ellipse(hx,hy,22,26,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle = hair; ctx.beginPath(); ctx.moveTo(hx-22,hy-2);
-  ctx.quadraticCurveTo(hx-23,hy-31,hx+2,hy-28);
-  ctx.quadraticCurveTo(hx+24,hy-27,hx+22,hy-3);
-  ctx.quadraticCurveTo(hx+8,hy-13,hx-2,hy-10);
-  ctx.quadraticCurveTo(hx-12,hy-7,hx-22,hy-2); ctx.fill();
+  ctx.fillStyle = skin; ctx.fillRect(hx - 6, hy + 19, 12, 15);
+  ctx.beginPath(); ctx.ellipse(hx, hy, 22, 26, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = hair; ctx.beginPath(); ctx.moveTo(hx - 22, hy - 2);
+  ctx.quadraticCurveTo(hx - 23, hy - 31, hx + 2, hy - 28);
+  ctx.quadraticCurveTo(hx + 24, hy - 27, hx + 22, hy - 3);
+  ctx.quadraticCurveTo(hx + 8, hy - 13, hx - 2, hy - 10);
+  ctx.quadraticCurveTo(hx - 12, hy - 7, hx - 22, hy - 2); ctx.fill();
   ctx.fillStyle = '#2B2424';
-  ctx.beginPath(); ctx.ellipse(hx-7,hy+1,2.1,pose==='tired'?1.1:2.6,0,0,Math.PI*2);
-  ctx.ellipse(hx+7,hy+1,2.1,pose==='tired'?1.1:2.6,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(hx - 7, hy + 1, 2.1, pose === 'tired' ? 1.1 : 2.6, 0, 0, Math.PI * 2);
+  ctx.ellipse(hx + 7, hy + 1, 2.1, pose === 'tired' ? 1.1 : 2.6, 0, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#8D5148'; ctx.lineWidth = 1.7; ctx.beginPath();
-  if (pose === 'tired') {{ ctx.moveTo(hx-4,hy+13); ctx.quadraticCurveTo(hx,hy+10,hx+4,hy+13); }}
-  else {{ ctx.moveTo(hx-4,hy+12); ctx.quadraticCurveTo(hx,hy+16,hx+4,hy+12); }}
+  if (pose === 'tired') {{ ctx.moveTo(hx - 4, hy + 13); ctx.quadraticCurveTo(hx, hy + 10, hx + 4, hy + 13); }}
+  else {{ ctx.moveTo(hx - 4, hy + 12); ctx.quadraticCurveTo(hx, hy + 16, hx + 4, hy + 12); }}
   ctx.stroke();
   if (label) {{
     ctx.font = '600 13px sans-serif'; ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 7;
-    ctx.fillText(label,hx,hy-39);
+    ctx.fillText(label, hx, hy - 39);
   }}
   ctx.restore();
 }}
-// Kompilasi aman fungsi dunia multi-adegan buatan Gemini
+
+// Kompilasi aman fungsi dunia multi-adegan buatan Gemini (STRICT: error akan menolak video)
 let worldFn = null;
 window.__lastWorldErr = null;
 try {{
@@ -798,21 +837,6 @@ try {{
 }} catch (e) {{
   worldFn = null;
   window.__lastWorldErr = String(e);
-}}
-
-function drawFallbackWorld(ctx, t, p) {{
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#0a1220');
-  g.addColorStop(0.65, '#19293f');
-  g.addColorStop(1, '#0c131d');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, W, H);
-  drawStars(ctx, t, 36, 0.85);
-  drawMoon(ctx, 560, 380, 44, 0.85);
-  drawGroundFloor(ctx, 900);
-  drawStickFigure(ctx, lerp(220, 320, easeInOut(p)), 900, 1.35, 'walk', '#F1F5F9', t, 'Dia');
-  drawStickFigure(ctx, 470, 900, 1.35, p > 0.6 ? 'wave' : 'tired', '#CBD5E1', t, 'Kamu');
-  if (p > 0.8) drawFloatingHearts(ctx, 395, 730, t, rangeP(p, 0.8, 0.95));
 }}
 
 function drawTopCaptions(ctx, p) {{
@@ -884,7 +908,6 @@ window.renderFrame = function(t) {{
   const p = clamp01(t / DURATION);
   ctx.clearRect(0, 0, W, H);
 
-  // Gerak kamera halus: push-in perlahan + drift kecil, tanpa mengguncang teks/UI.
   const cameraBeat = 0.5 + 0.5 * Math.sin(t * 0.22);
   const cameraZoom = 1.012 + cameraBeat * 0.018;
   const cameraX = Math.sin(t * 0.17) * 5.5;
@@ -894,7 +917,6 @@ window.renderFrame = function(t) {{
   ctx.scale(cameraZoom, cameraZoom);
   ctx.translate(-W / 2 + cameraX, -H / 2 + cameraY);
 
-  let ok = false;
   if (worldFn) {{
     ctx.save();
     try {{
@@ -905,15 +927,10 @@ window.renderFrame = function(t) {{
         drawRain, drawStars, drawSoftGlow, drawFloatingHearts,
         drawMoon, drawCloud, drawGroundFloor
       );
-      ok = true;
     }} catch (e) {{
       window.__lastWorldErr = String(e);
-      ok = false;
     }}
     ctx.restore();
-  }}
-  if (!ok) {{
-    drawFallbackWorld(ctx, t, p);
   }}
   ctx.restore();
 
@@ -938,11 +955,11 @@ window.renderFrame(0);
 
     with open("scene_dinamis.html", "w", encoding="utf-8") as f:
         f.write(html)
-    log("[Studio Visual] Silent Visual Film 90s HTML selesai dirakit.")
+    log(f"[Studio Visual] Silent Visual Film 88s ({OUT_W}x{OUT_H}) HTML selesai dirakit.")
 
 
 # ==============================================================================
-# 5. RENDERER PLAYWRIGHT -> FFMPEG
+# 5. RENDERER PLAYWRIGHT -> FFMPEG (1080x1920 @ 30fps, STRICT ERROR CHECK)
 # ==============================================================================
 async def render_video(storyboard, durasi, memori_belajar, out_mp4="output_reels.mp4"):
     build_html(storyboard, durasi)
@@ -963,60 +980,78 @@ async def render_video(storyboard, durasi, memori_belajar, out_mp4="output_reels
         "-af", "aresample=async=1:first_pts=0",
         "-movflags", "+faststart", "-shortest", out_mp4
     ]
+    ffmpeg_log = open("ffmpeg_render.log", "w", encoding="utf-8")
     proc = subprocess.Popen(
         ffmpeg_cmd,
         stdin=subprocess.PIPE,
         stdout=subprocess.DEVNULL,
-        stderr=open("ffmpeg_render.log", "w", encoding="utf-8")
+        stderr=ffmpeg_log
     )
 
     t_start = time.time()
-    async with async_playwright() as p:
-        browser = await p.chromium.launch()
-        page = await browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
-        await page.goto(html_path, wait_until="load")
+    world_err = None
+    try:
+        async with async_playwright() as p:
+            browser = await p.chromium.launch()
+            page = await browser.new_page(viewport={"width": OUT_W, "height": OUT_H})
+            await page.goto(html_path, wait_until="load")
 
-        for frame_idx in range(total_frames):
-            t = frame_idx / float(FPS)
-            data_url = await page.evaluate(f"""() => {{
-                window.renderFrame({t:.4f});
-                return document.getElementById('stage').toDataURL('image/png');
-            }}""")
-            proc.stdin.write(base64.b64decode(data_url.split(",", 1)[1]))
+            for frame_idx in range(total_frames):
+                t = frame_idx / float(FPS)
+                data_url = await page.evaluate(f"""() => {{
+                    window.renderFrame({t:.4f});
+                    return document.getElementById('stage').toDataURL('image/png');
+                }}""")
+                proc.stdin.write(base64.b64decode(data_url.split(",", 1)[1]))
 
-            if (frame_idx + 1) % 300 == 0 or frame_idx + 1 == total_frames:
-                log(f"[Render Studio] Progres: {frame_idx + 1}/{total_frames} frame ({time.time() - t_start:.1f} dtk)")
+                if (frame_idx + 1) % 300 == 0 or frame_idx + 1 == total_frames:
+                    log(f"[Render Studio] Progres: {frame_idx + 1}/{total_frames} frame ({time.time() - t_start:.1f} dtk)")
 
-        # Catat error JS jika ada agar AI belajar di episode berikutnya
-        world_err = await page.evaluate("() => window.__lastWorldErr")
-        if world_err:
-            log(f"[Self-Learning] Mendeteksi error visual JS: {world_err}")
-            catat_kesalahan_belajar(memori_belajar, world_err)
+            world_err = await page.evaluate("() => window.__lastWorldErr")
+            await browser.close()
+    finally:
+        if proc.stdin:
+            proc.stdin.close()
+        proc.wait()
+        ffmpeg_log.close()
 
-        await browser.close()
+    # STRICT MODE: tolak video jika world_js error supaya tidak menayangkan video cacat
+    if world_err:
+        log(f"[Strict Mode] Menolak video karena error visual JS: {world_err}")
+        catat_kesalahan_belajar(memori_belajar, world_err)
+        raise RuntimeError(f"Render ditolak karena error JS pada world_js: {world_err}")
 
-    proc.stdin.close()
-    proc.wait()
     if proc.returncode != 0:
-        raise RuntimeError(f"FFmpeg gagal dengan kode {proc.returncode}")
-    log(f"[Render Studio] Selesai! ({durasi:.1f} dtk) dalam {time.time() - t_start:.1f} detik.")
+        err_tail = ""
+        try:
+            with open("ffmpeg_render.log", "r", encoding="utf-8") as lf:
+                err_tail = "\n".join(lf.read().splitlines()[-20:])
+        except Exception:
+            pass
+        raise RuntimeError(f"FFmpeg gagal dengan kode {proc.returncode}\n{err_tail}")
+
+    log(f"[Render Studio] Selesai! ({durasi:.1f} dtk @ {OUT_W}x{OUT_H}) dalam {time.time() - t_start:.1f} detik.")
 
 
 # ==============================================================================
-# 6. UPLOAD OTOMATIS KE FACEBOOK REELS
+# 6. UPLOAD OTOMATIS KE FACEBOOK REELS (GRAPH API v25.0)
 # ==============================================================================
 def upload_facebook_reels(video_path, caption):
+    if DRY_RUN:
+        log("[DRY_RUN] Mode uji aktif — video selesai dirender dan TIDAK diunggah ke Facebook.")
+        return None
+
     if not FB_PAGE_ID or not FB_ACCESS_TOKEN:
-        log("[Admin FB] FB_PAGE_ID atau FB_ACCESS_TOKEN kosong.")
-        return "SIMULATED_VIDEO_ID"
+        log("[Admin FB] FB_PAGE_ID atau FB_ACCESS_TOKEN kosong. Slot TIDAK dicatat sebagai sudah tayang.")
+        return None
 
     file_size = os.path.getsize(video_path)
     with open(video_path, "rb") as vf:
         video_bytes = vf.read()
 
-    log(f"[Admin FB] Mengunggah ke Facebook Reels ({file_size // 1024} KB)...")
-    fb_host = "https:" + chr(47) + chr(47) + "graph.facebook.com"
-    init_url = build_url(fb_host, "v21.0", FB_PAGE_ID, "video_reels")
+    log(f"[Admin FB] Mengunggah ke Facebook Reels API v25.0 ({file_size // 1024} KB)...")
+    fb_host = "[https://graph.facebook.com](https://graph.facebook.com)"
+    init_url = build_url(fb_host, "v25.0", FB_PAGE_ID, "video_reels")
 
     try:
         req1 = urllib.request.Request(
@@ -1055,7 +1090,7 @@ def upload_facebook_reels(video_path, caption):
             return video_id
     except urllib.error.HTTPError as e:
         err_detail = e.read().decode("utf-8", errors="ignore")
-        raise RuntimeError(f"Facebook API HTTP {e.code}: {err_detail}")
+        raise RuntimeError(f"Facebook API v25.0 HTTP {e.code}: {err_detail}")
 
 
 # ==============================================================================
@@ -1079,11 +1114,11 @@ async def main():
     memori_belajar = muat_memori_belajar()
     memori_belajar = evaluasi_dan_belajar(memori_belajar, now_wib)
 
-    if slot_id in history["posted_slots"] and not force_run:
+    if slot_id in history["posted_slots"] and not force_run and not DRY_RUN:
         log(f"[Info] Slot {slot_id} ({label_jam}) sudah tayang hari ini. Melewati.")
         return
 
-    log(f"=== SHIFT LANTAI 4 (Lv.{memori_belajar.get('level_studio', 1)}): {slot_id} | Target Prime Time: {label_jam} ===")
+    log(f"=== SHIFT LANTAI 4 (Lv.{memori_belajar.get('level_studio', 1)}): {slot_id} | Target: {label_jam} | Auto-Post: {not DRY_RUN} ===")
 
     storyboard, durasi = riset_dan_rancang_dunia(slot_tema, history, memori_belajar)
     buat_musik_ambient(durasi, "bgm.wav")
@@ -1092,28 +1127,30 @@ async def main():
     caption = f"{storyboard['judul']}\n\n{storyboard['caption_fb']}"
     video_id = upload_facebook_reels("output_reels.mp4", caption)
 
-    if slot_id not in history["posted_slots"]:
-        history["posted_slots"].append(slot_id)
-    history["used_titles"].append(storyboard["judul"])
-    history["recent_topics"].append(storyboard.get("topik_riset", storyboard["judul"]))
-    history["recent_metaphors"].append(storyboard.get("metafora_utama", ""))
-    history["logs"].append({
-        "waktu_wib": now_wib.strftime("%Y-%m-%d %H:%M:%S WIB"),
-        "slot": slot_id,
-        "judul": storyboard["judul"],
-        "topik_riset": storyboard.get("topik_riset", ""),
-        "metafora_utama": storyboard.get("metafora_utama", ""),
-        "pesan_akhir": storyboard.get("pesan_akhir", ""),
-        "durasi_detik": round(durasi, 1),
-        "video_id": video_id
-    })
+    # Hanya catat slot sebagai "sudah tayang" kalau benar-benar berhasil upload ke Facebook
+    if video_id:
+        if slot_id not in history["posted_slots"]:
+            history["posted_slots"].append(slot_id)
+        history["used_titles"].append(storyboard["judul"])
+        history["recent_topics"].append(storyboard.get("topik_riset", storyboard["judul"]))
+        history["recent_metaphors"].append(storyboard.get("metafora_utama", ""))
+        history["logs"].append({
+            "waktu_wib": now_wib.strftime("%Y-%m-%d %H:%M:%S WIB"),
+            "slot": slot_id,
+            "judul": storyboard["judul"],
+            "topik_riset": storyboard.get("topik_riset", ""),
+            "metafora_utama": storyboard.get("metafora_utama", ""),
+            "pesan_akhir": storyboard.get("pesan_akhir", ""),
+            "durasi_detik": round(durasi, 1),
+            "video_id": video_id
+        })
 
-    history["posted_slots"] = history["posted_slots"][-90:]
-    history["used_titles"] = history["used_titles"][-150:]
-    history["recent_topics"] = history["recent_topics"][-50:]
-    history["recent_metaphors"] = history["recent_metaphors"][-50:]
-    history["logs"] = history["logs"][-100:]
-    save_json(HISTORY_FILE, history)
+        history["posted_slots"] = history["posted_slots"][-90:]
+        history["used_titles"] = history["used_titles"][-150:]
+        history["recent_topics"] = history["recent_topics"][-50:]
+        history["recent_metaphors"] = history["recent_metaphors"][-50:]
+        history["logs"] = history["logs"][-100:]
+        save_json(HISTORY_FILE, history)
 
     save_json(STATUS_FILE, {
         "last_run_wib": now_wib.strftime("%Y-%m-%d %H:%M:%S WIB"),
@@ -1124,7 +1161,7 @@ async def main():
         "metafora_utama": storyboard.get("metafora_utama", ""),
         "pesan_akhir": storyboard.get("pesan_akhir", ""),
         "durasi_detik": round(durasi, 1),
-        "status": "SUCCESS"
+        "status": "SUCCESS_PUBLISHED" if video_id else "RENDERED_NOT_PUBLISHED"
     })
 
 
