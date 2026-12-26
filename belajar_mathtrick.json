@@ -5,14 +5,14 @@
     "Gunakan hook tantangan 3 detik pertama agar penonton berhenti scroll.",
     "Pastikan semua angka di voice_text dieja kata agar pengucapan TTS natural.",
     "Jaga elemen animasi tetap berada di area aman y=260..1110 (di atas subtitle & UI Reels).",
-    "Tambahkan kalimat pemancing interaksi atau pertanyaan langsung pada akhir video (CTA) untuk mendorong penonton menuliskan jawaban di kolom komentar."
+    "Tambahkan kalimat Call to Action (CTA) di akhir caption untuk menantang penonton menjawab soal di kolom komentar."
   ],
   "avoid_mistakes": [
     "Jangan menulis loop pencarian segmen sendiri di dalam kode visual JS.",
     "Jangan meletakkan teks penting di bawah y=1350 karena tertimpa UI Facebook Reels."
   ],
   "winning_topics": [
-    "[2026-12-26] Topik trik cepat untuk tes formal seperti CPNS atau UTBK memiliki potensi rasa penasaran yang tinggi namun butuh CTA komentar yang kuat."
+    "[2026-12-26] Topik trik hitung cepat CPNS dan UTBK memiliki potensi tinggi jika didukung visual angka yang kontras dan interaksi aktif."
   ],
   "last_eval_date": "2026-12-26"
 }

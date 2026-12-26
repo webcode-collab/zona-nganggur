@@ -1,0 +1,87 @@
+{
+  "episode_number": 43,
+  "topic": "Trik Perkalian Angka Kepala Sama Satuan Berjumlah 10",
+  "alasan_riset": "Topik ini sangat sering dicari oleh siswa SMP dan peserta tes kerja karena rumus cepatnya sangat memangkas waktu pengerjaan ujian.",
+  "hook_style": "Tantangan Waktu Kilat Tanpa Kalkulator",
+  "visual_concept": "Neon Cyber Math Grid",
+  "challenge_question": "64 × 66 = ?",
+  "challenge_answer": "4224",
+  "art_direction": "Cyber Neon Lab",
+  "visual_system": {
+    "name": "Cyber Neon Lab",
+    "bg_dark": "#0F0C1B",
+    "bg_card": "#1E1838",
+    "accent": "#00F2FE",
+    "highlight": "#FF007F",
+    "success": "#39FF14"
+  },
+  "fb_caption": "Bongkar trik cepat matematika untuk soal perkalian angka kepala sama dan satuan berjumlah sepuluh! Jamin gak sampai lima detik langsung ketemu hasilnya. Berapa jawaban untuk enam puluh empat dikali enam puluh enam? Tulis jawabanmu di kolom komentar ya! Jangan lupa follow akun ini ya! #MathTrick #HitungCepat #MatematikaMudah #TrikMatematika #BelajarMatematika #TipsUjian #CPNS2026",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TANTANGAN KILAT",
+      "headline": "STOP NGELUH SUSAH!",
+      "visual_main": "64 × 66 = ?",
+      "visual_sub": "Cuma Tiga Detik!",
+      "voice_text": "Ngitung enam puluh empat dikali enam puluh enam pakai cara biasa lama banget. Nih trik kilatnya!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL",
+      "headline": "SYARAT UTAMA",
+      "visual_main": "Kepala Sama, Satuan 4 + 6 = 10",
+      "visual_sub": "Perhatikan Angkanya",
+      "voice_text": "Syaratnya gampang, angka depannya harus sama, dan angka belakangnya kalau dijumlahkan hasilnya sepuluh.",
+      "rate": "normal",
+      "pitch": "default",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH PERTAMA",
+      "headline": "KALIKAN KEPALA",
+      "visual_main": "6 × (6 + 1) = 42",
+      "visual_sub": "Simpan Angka Ini",
+      "voice_text": "Langkah pertama, kalikan angka enam dengan angka sesudahnya yaitu tujuh. Enam kali tujuh sama dengan empat puluh dua.",
+      "rate": "normal",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "KALIKAN SATUAN",
+      "visual_main": "4 × 6 = 24",
+      "visual_sub": "Hasil: 4224",
+      "voice_text": "Langkah kedua, tinggal kalikan empat dengan enam, hasilnya dua puluh empat. Gabungin jadi empat ribu dua ratus dua puluh empat!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 5,
+      "badge": "UJIAN NYALI",
+      "headline": "COBA JAWAB INI",
+      "visual_main": "73 × 77 = ?",
+      "visual_sub": "Berapa Hasilnya?",
+      "voice_text": "Sekarang giliran kamu coba. Berapa hasil dari tujuh puluh tiga dikali tujuh puluh tujuh? Coba hitung cepat!",
+      "rate": "normal",
+      "pitch": "default",
+      "pause_after": 0.4
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO",
+      "headline": "JAGO MATEMATIKA",
+      "visual_main": "Komen Jawabannya!",
+      "visual_sub": "Jangan Lupa Follow",
+      "voice_text": "Tulis jawabanmu di kolom komentar sekarang juga ya, dan jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+4Hz",
+      "pause_after": 0.2
+    }
+  ]
+}

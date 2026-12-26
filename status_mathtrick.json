@@ -5,7 +5,7 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Riset Ep 43: 'Trik Pembagian Angka...' siap!"
+      "bubble": "Riset Ep 43: 'Trik Perkalian Angka...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -38,13 +38,13 @@
   },
   "deleted_judol_count": 0,
   "logs": [
-    "[07:52:25 WIB] SUKSES TAYANG [Math Trick Ep 43 | #2/5]: Trik Pembagian Angka dengan 125 Cepat Tanpa Porogapit ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1827049668396332)",
-    "[07:52:19 WIB] Maya membuka sesi unggah Graph API (Video ID: 1827049668396332)...",
-    "[07:52:18 WIB] BERHASIL! Video unik Ep 43 selesai dirender (47.8 detik).",
-    "[07:50:11 WIB] Tari merender Hybrid Engine Ep 43 (percobaan 1/3)...",
-    "[07:49:15 WIB] Raka selesai riset mandiri Ep 43: 'Trik Pembagian Angka dengan 125 Cepat Tanpa Porogapit' (Topik pembagian besar sangat sering dicari oleh peserta tes ).",
-    "[07:48:47 WIB] Bos Jem (Lv.1) memulai produksi Reel #2/5 (Episode 43)...",
-    "[07:48:46 WIB] Bos Jem selesai belajar (Level 1): \"Tambahkan kalimat pemancing interaksi atau pertanyaan langsung pada akhir v\"",
+    "[07:52:51 WIB] SUKSES TAYANG [Math Trick Ep 43 | #2/5]: Trik Perkalian Angka Kepala Sama Satuan Berjumlah 10 ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)2675716249521301)",
+    "[07:52:45 WIB] Maya membuka sesi unggah Graph API (Video ID: 2675716249521301)...",
+    "[07:52:44 WIB] BERHASIL! Video unik Ep 43 selesai dirender (53.3 detik).",
+    "[07:50:26 WIB] Tari merender Hybrid Engine Ep 43 (percobaan 1/3)...",
+    "[07:49:26 WIB] Raka selesai riset mandiri Ep 43: 'Trik Perkalian Angka Kepala Sama Satuan Berjumlah 10' (Topik ini sangat sering dicari oleh siswa SMP dan peserta te).",
+    "[07:48:51 WIB] Bos Jem (Lv.1) memulai produksi Reel #2/5 (Episode 43)...",
+    "[07:48:51 WIB] Bos Jem selesai belajar (Level 1): \"Tambahkan kalimat Call to Action (CTA) di akhir caption untuk menantang pen\"",
     "[07:39:54 WIB] SUKSES TAYANG [Math Trick Ep 42 | #1/5]: Trik Akar Pangkat Tiga Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1139467132422969)",
     "[07:39:47 WIB] Maya membuka sesi unggah Graph API (Video ID: 1139467132422969)...",
     "[07:39:46 WIB] BERHASIL! Video unik Ep 42 selesai dirender (53.2 detik).",
@@ -84,13 +84,13 @@
   "daily_quota": {
     "date": "2026-12-26",
     "reels_count": 2,
-    "last_post_epoch": 1798246345
+    "last_post_epoch": 1798246371
   },
   "active_work": 0,
   "latest_post": {
     "episode": 43,
-    "title": "Trik Pembagian Angka dengan 125 Cepat Tanpa Porogapit",
-    "fb_url": "[https://www.facebook.com/reel/](https://www.facebook.com/reel/)1827049668396332"
+    "title": "Trik Perkalian Angka Kepala Sama Satuan Berjumlah 10",
+    "fb_url": "[https://www.facebook.com/reel/](https://www.facebook.com/reel/)2675716249521301"
   },
-  "last_updated": "2026-12-26 07:52:25 WIB"
+  "last_updated": "2026-12-26 07:52:52 WIB"
 }
