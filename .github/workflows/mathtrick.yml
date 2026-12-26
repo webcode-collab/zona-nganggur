@@ -55,9 +55,9 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add status_mathtrick.json riwayat_mathtrick.json studio_mathtrick/storyboards studio_mathtrick/generated_jobs || true
+          git add status_mathtrick.json riwayat_mathtrick.json belajar_mathtrick.json studio_mathtrick/storyboards studio_mathtrick/generated_jobs || true
           if ! git diff --staged --quiet; then
-            git commit -m "chore(lt3): update status_mathtrick & riwayat Math Trick [skip ci]"
+            git commit -m "chore(lt3): update status, riwayat & belajar Math Trick [skip ci]"
             git fetch origin main
             git rebase -X theirs origin/main || (git rebase --abort && git merge -s recursive -X ours origin/main -m "Auto-merge Math Trick status [skip ci]")
             git push origin main
