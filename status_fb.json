@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Magnetorheologic...' siap!"
+      "bubble": "Konsep unik 'The Spatial Pinhole ...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Magnetorheological Fluid Gate",
+      "title": "The Spatial Pinhole Filter",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 374254,
-      "dub_type": "FLOATING_STAGE • 8 Custom Scenes"
+      "engagement_score": 889200,
+      "dub_type": "EDITORIAL_SPLIT • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Magnetorheological Fluid Gate",
-    "fb_url": "https://www.facebook.com/reel/1685356666564826"
+    "fb_title": "The Spatial Pinhole Filter",
+    "fb_url": "https://www.facebook.com/reel/1510587611260368"
   },
   "logs": [
+    "[16:28:28 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Spatial Pinhole Filter (https://www.facebook.com/reel/1510587611260368)",
+    "[16:28:24 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[16:28:22 WIB] Maya membuka sesi unggah Graph API (Video ID: 1510587611260368)...",
+    "[16:28:20 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 52.3s (9 scene).",
+    "[16:26:28 WIB] Tari merender 'The Spatial Pinhole Filter' (52.3s @ 30fps, mode=custom)...",
+    "[16:26:28 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js.).",
+    "[16:18:19 WIB] Raka menyerahkan storyboard 'The Spatial Pinhole Filter' (Swiss Editorial Split, 9 scene) ke Tari.",
+    "[16:15:01 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[11:23:30 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Magnetorheological Fluid Gate (https://www.facebook.com/reel/1685356666564826)",
     "[11:23:27 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[11:23:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 1685356666564826)...",
@@ -76,22 +84,14 @@
     "[02:35:13 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
     "[00:44:42 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Fluidic Coanda Leverage Model (https://www.facebook.com/reel/1834319150956442)",
     "[00:44:38 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[00:44:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1834319150956442)...",
-    "[00:44:33 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 53.4s (9 scene).",
-    "[00:42:37 WIB] Tari merender 'The Fluidic Coanda Leverage Model' (53.4s @ 30fps, mode=custom)...",
-    "[00:42:37 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js.).",
-    "[00:38:17 WIB] Raka menyerahkan storyboard 'The Fluidic Coanda Leverage Model' (Neon Kinetic Stage, 9 scene) ke Tari.",
-    "[00:37:35 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[16:51:37 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Eddy Current Decelerator (https://www.facebook.com/reel/3212762479066686)",
-    "[16:51:34 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:51:31 WIB] Maya membuka sesi unggah Graph API (Video ID: 3212762479066686)..."
+    "[00:44:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1834319150956442)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-26",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-26 11:23:31 WIB"
+  "last_updated": "2026-12-26 16:28:29 WIB"
 }
