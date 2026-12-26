@@ -406,7 +406,7 @@ def cari_dan_unduh_musik_cc0(out_mp3="_raw_bgm.mp3"):
         try:
             q_enc = urllib.parse.quote(q)
             search_url = (
-                f"[https://archive.org/advancedsearch.php?q=](https://archive.org/advancedsearch.php?q=){q_enc}"
+                f"https://archive.org/advancedsearch.php?q={q_enc}"
                 "&fl[]=identifier&fl[]=title&rows=20&page=1&output=json"
             )
             req = urllib.request.Request(search_url, headers={"User-Agent": "Mozilla/5.0"})
@@ -419,7 +419,7 @@ def cari_dan_unduh_musik_cc0(out_mp3="_raw_bgm.mp3"):
                 ident = doc.get("identifier")
                 if not ident:
                     continue
-                meta_url = f"[https://archive.org/metadata/](https://archive.org/metadata/){ident}"
+                meta_url = f"https://archive.org/metadata/{ident}"
                 req_m = urllib.request.Request(meta_url, headers={"User-Agent": "Mozilla/5.0"})
                 with urllib.request.urlopen(req_m, timeout=20) as rm:
                     meta = json.loads(rm.read().decode("utf-8"))
@@ -443,7 +443,7 @@ def cari_dan_unduh_musik_cc0(out_mp3="_raw_bgm.mp3"):
 
                 chosen = random.choice(mp3s)
                 fname = urllib.parse.quote(chosen["name"])
-                dl_url = f"[https://archive.org/download/](https://archive.org/download/){ident}/{fname}"
+                dl_url = f"https://archive.org/download/{ident}/{fname}"
                 log(f"[Musik CC0] Mengunduh: {doc.get('title', ident)} ({chosen['name']})")
 
                 req_dl = urllib.request.Request(dl_url, headers={"User-Agent": "Mozilla/5.0"})
@@ -1069,7 +1069,7 @@ def upload_facebook_reels(video_path, caption):
         video_bytes = vf.read()
 
     log(f"[Admin FB] Mengunggah ke Facebook Reels API v25.0 ({file_size // 1024} KB)...")
-    fb_host = "[https://graph.facebook.com](https://graph.facebook.com)"
+    fb_host = "https://graph.facebook.com"
     init_url = build_url(fb_host, "v25.0", FB_PAGE_ID, "video_reels")
 
     try:
