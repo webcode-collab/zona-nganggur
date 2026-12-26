@@ -16,8 +16,9 @@ from playwright.async_api import async_playwright
 # ==============================================================================
 # KONFIGURASI UTAMA (720x1280 @ 30fps - Silent Visual Storytelling 90 Detik)
 # ==============================================================================
-WIDTH = 720
+WIDTH = 720                 # koordinat logis storyboard AI
 HEIGHT = 1280
+OUTPUT_SCALE = 1.5          # hasil akhir 1080x1920
 FPS = 30
 WIB = timezone(timedelta(hours=7))
 
@@ -283,7 +284,7 @@ PELAJARAN & PENGALAMAN STUDIO (WAJIB DITERAPKAN):
 - Kesalahan yang wajib dihindari: {json.dumps(memori_belajar.get("avoid_mistakes", [])[-6:], ensure_ascii=False)}
 
 MISI UTAMA:
-Buatkan 1 **Film Pendek Storytelling Tanpa Narasi** berdurasi **90 detik (1 menit 30 detik)** untuk Reels/Shorts vertikal (`W=720`, `H=1280`).
+Buatkan 1 **Film Pendek Storytelling Tanpa Narasi** berdurasi **90 detik (1 menit 30 detik)** untuk Reels/Shorts vertikal (`W=720`, `H=1280` (koordinat logis; renderer mengekspor 1080x1920)).
 
 ATURAN EMAS (WAJIB DIPATUHI):
 1. **TANPA TEKS PENJELASAN SELAMA CERITA (`0%` Narasi):**
@@ -300,11 +301,11 @@ ATURAN EMAS (WAJIB DIPATUHI):
   - Gunakan `if / else if` berdasarkan `p` (progres `0.0 - 1.0`) dengan transisi *fade* halus antar adegan (`alpha` masuk/keluar).
 3. **SAFE ZONE & VISUAL KAYA:**
   - Area aksi karakter: `x = 110..610`, `y = 400..900`. Jangan taruh elemen penting di bawah `y = 950`.
-  - Setiap adegan wajib punya latar atmosfer yang hidup (langit/dinding bergradien, cahaya, bulan/matahari, awan, lantai, hujan, atau properti ruangan).
-  - Karakter wajib **bergerak, berjalan, duduk, menunduk, bangkit, berinteraksi** (gunakan `lerp`, `easeInOut`, `Math.sin(t)`).
+  - Setiap adegan wajib punya latar atmosfer berlapis (foreground, midground, background), properti spesifik yang mendukung cerita, cahaya arah, bayangan, dan detail lingkungan. Hindari latar kosong/berulang.
+  - Karakter wajib bergerak natural dengan anticipation, follow-through, breathing, blink/gesture yang sesuai, berjalan, duduk, menunduk, bangkit, dan berinteraksi. Jaga proporsi, kostum, warna, dan posisi karakter tetap konsisten di semua adegan.
 4. **RISET BARU (ZERO TEMPLATE):**
   - Target: {konteks_waktu}.
-  - Cari 1 cerita kehidupan nyata yang menyentuh, jujur, dan bukan curhat cengeng.
+  - Rancang cerita fiktif yang realistis dan dekat dengan kehidupan sehari-hari; jangan mengklaim kisah nyata atau hasil riset bila tidak ada sumber.
   - **DILARANG** mengulang:
     - Judul: {json.dumps(riwayat_judul, ensure_ascii=False)}
     - Topik: {json.dumps(riwayat_topik, ensure_ascii=False)}
@@ -327,7 +328,7 @@ HELPER SIAP PAKAI DI DALAM `world_js`:
   - `drawEscalatingTag(ctx, x, y, text, bgColor, textColor, showP)`
 
 TUGAS:
-Tulis **90 sampai 150 baris JavaScript Canvas 2D murni** untuk `world_js` yang memuat 8–10 adegan karakter berurutan dengan transisi halus. DILARANG menulis tag HTML, markdown, atau deklarasi `function`.
+Tulis **140 sampai 220 baris JavaScript Canvas 2D murni** untuk `world_js` yang memuat 8–10 adegan karakter berurutan dengan transisi halus. DILARANG menulis tag HTML, markdown, atau deklarasi `function`.
 
 Balas HANYA JSON valid (tanpa ```json):
 {{
@@ -357,6 +358,8 @@ Balas HANYA JSON valid (tanpa ```json):
     data.setdefault("pesan_highlights", [])
     data.setdefault("cta_bawah", "")
     data.setdefault("world_js", "")
+    if not isinstance(data.get("world_js"), str) or len(data["world_js"]) < 300:
+        raise RuntimeError("Storyboard AI tidak menghasilkan kode world_js yang memadai.")
     durasi = 90.0
     data["durasi"] = durasi
 
@@ -396,6 +399,16 @@ def cari_dan_unduh_musik_cc0(out_mp3="_raw_bgm.mp3"):
                 req_m = urllib.request.Request(meta_url, headers={"User-Agent": "Mozilla/5.0"})
                 with urllib.request.urlopen(req_m, timeout=20) as rm:
                     meta = json.loads(rm.read().decode("utf-8"))
+
+                # Hanya gunakan musik yang lisensinya jelas CC0/Public Domain.
+                license_url = str(meta.get("metadata", {}).get("licenseurl", "")).lower()
+                if not any(tag in license_url for tag in (
+                    "creativecommons.org/publicdomain/zero",
+                    "creativecommons.org/publicdomain/mark",
+                    "publicdomain"
+                )):
+                    log(f"[Musik] Lewati audio dengan lisensi yang tidak terverifikasi: {ident}")
+                    continue
 
                 files = meta.get("files", [])
                 mp3s = [
@@ -447,7 +460,7 @@ def buat_musik_ambient(durasi, out_wav="bgm.wav"):
         except Exception as e:
             log(f"[Musik Studio] Gagal proses MP3 ({e}), pakai fallback synthesizer.")
 
-    log("[Musik Studio] PERINGATAN: Menggunakan fallback synthesizer piano lembut.")
+    log("[Musik Studio] Menggunakan musik piano sintetis orisinal sebagai fallback.")
     d = durasi + 1.0
     f1 = "if(lt(mod(t,16),4),220,if(lt(mod(t,16),8),174.61,if(lt(mod(t,16),12),261.63,196)))"
     f2 = "if(lt(mod(t,16),4),261.63,if(lt(mod(t,16),8),220,if(lt(mod(t,16),12),329.63,246.94)))"
@@ -484,7 +497,7 @@ canvas {{ display: block; width: {WIDTH}px; height: {HEIGHT}px; }}
 </style>
 </head>
 <body>
-<canvas id="stage" width="{WIDTH}" height="{HEIGHT}"></canvas>
+<canvas id="stage" width="{int(WIDTH * OUTPUT_SCALE)}" height="{int(HEIGHT * OUTPUT_SCALE)}"></canvas>
 <script>
 const W = {WIDTH}, H = {HEIGHT};
 const DURATION = {durasi:.3f};
@@ -495,7 +508,7 @@ const PESAN_HIGHLIGHTS = {pesan_hi_json};
 const WORLD_JS_CODE = {world_js_json};
 
 const canvas = document.getElementById('stage');
-const ctx = canvas.getContext('2d');
+const ctx = canvas.getContext('2d', { alpha: false });\nctx.scale({OUTPUT_SCALE}, {OUTPUT_SCALE});\nctx.imageSmoothingEnabled = true;\nctx.imageSmoothingQuality = 'high';
 
 function clamp01(v) {{ return Math.max(0, Math.min(1, v)); }}
 function clamp(v, lo, hi) {{ return Math.max(lo, Math.min(hi, v)); }}
@@ -696,84 +709,80 @@ function drawFloatingHearts(ctx, x, y, t, alpha = 1.0) {{
 }}
 
 function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9', t = 0, label = '') {{
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-  ctx.strokeStyle = color;
+  // Karakter ilustratif berlapis: pakaian, kulit, rambut, wajah, sepatu, dan bayangan.
+  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+  const skin = '#D99A72', hair = '#29232A', ink = '#202A38';
+  const breath = Math.sin(t * 2.1) * 1.8, sway = Math.sin(t * 1.25) * 1.7;
+  const step = Math.sin(t * 5.2), hx = sway * 0.35;
+  const hy = (pose === 'tired' ? -143 : -151) + breath * 0.4;
+  const hip = -58 + breath * 0.25, shoulder = -119 + breath * 0.3;
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  ctx.beginPath(); ctx.ellipse(0, 3, 31, 7, 0, 0, Math.PI*2); ctx.fill();
+
+  // Legs, trousers and shoes
+  ctx.strokeStyle = ink; ctx.lineWidth = 13; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  if (pose === 'walk') {{
+    ctx.moveTo(-5,hip); ctx.lineTo(-13-step*17,-28); ctx.lineTo(-18-step*22,-5);
+    ctx.moveTo(5,hip); ctx.lineTo(13+step*17,-28); ctx.lineTo(18+step*22,-5);
+  }} else {{
+    ctx.moveTo(-6,hip); ctx.lineTo(-12,-28); ctx.lineTo(-14,-5);
+    ctx.moveTo(6,hip); ctx.lineTo(12,-28); ctx.lineTo(14,-5);
+  }}
+  ctx.stroke(); ctx.fillStyle = '#171E29';
+  ctx.beginPath(); ctx.ellipse(-18,-4,15,6,-0.08,0,Math.PI*2); ctx.ellipse(17,-4,15,6,0.08,0,Math.PI*2); ctx.fill();
+
+  // Torso / jacket
   ctx.fillStyle = color;
-  ctx.lineWidth = 5.2;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-20,shoulder); ctx.quadraticCurveTo(-29,-91,-22,hip);
+  ctx.quadraticCurveTo(0,hip+7,22,hip); ctx.quadraticCurveTo(29,-91,20,shoulder);
+  ctx.quadraticCurveTo(0,-130,-20,shoulder); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0,-126); ctx.lineTo(0,-61); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(-17,-103,9,3); ctx.fillRect(8,-103,9,3);
 
-  const breath = Math.sin(t * 2.2) * 2.0;
-  const sway = Math.sin(t * 1.4) * 2.4;
-  const walk = Math.sin(t * 4.8);
-
-  const headX = pose === 'tired' ? 8 + sway * 0.4 : sway * 0.4;
-  const headY = (pose === 'tired' ? -102 : -110) + breath * 0.6;
-  ctx.beginPath();
-  ctx.arc(headX, headY, 17, 0, Math.PI * 2);
-  ctx.stroke();
-
-  const neckY = headY + 17;
-  const hipY = -40 + breath * 0.3;
-  ctx.beginPath();
-  if (pose === 'tired' || pose === 'sit') {{
-    ctx.moveTo(headX - 2, neckY);
-    ctx.quadraticCurveTo(10 + sway * 0.4, (neckY + hipY) / 2, 2, hipY);
-  }} else {{
-    ctx.moveTo(headX * 0.5, neckY);
-    ctx.lineTo(0, hipY);
-  }}
-  ctx.stroke();
-
-  ctx.beginPath();
-  if (pose === 'sit') {{
-    ctx.moveTo(2, hipY); ctx.lineTo(26, hipY + 10); ctx.lineTo(26 + Math.sin(t * 1.8) * 3, 0);
-    ctx.moveTo(2, hipY); ctx.lineTo(14, hipY + 16); ctx.lineTo(14 - Math.sin(t * 1.8) * 2, 0);
-  }} else if (pose === 'walk') {{
-    ctx.moveTo(0, hipY); ctx.lineTo(-walk * 18, -18); ctx.lineTo(-walk * 24, 0);
-    ctx.moveTo(0, hipY); ctx.lineTo(walk * 18, -18); ctx.lineTo(walk * 24, 0);
-  }} else {{
-    ctx.moveTo(0, hipY); ctx.lineTo(-14, 0);
-    ctx.moveTo(0, hipY); ctx.lineTo(14, 0);
-  }}
-  ctx.stroke();
-
-  const shY = neckY + 12;
-  ctx.beginPath();
-  if (pose === 'hold') {{
-    const bob = Math.sin(t * 2.8) * 3;
-    ctx.moveTo(0, shY); ctx.lineTo(22, shY + 14 + bob); ctx.lineTo(36, shY + bob);
-    ctx.moveTo(0, shY); ctx.lineTo(-16, shY + 24 + bob * 0.5);
+  // Pose-aware arms
+  ctx.strokeStyle = color; ctx.lineWidth = 12; ctx.beginPath();
+  if (pose === 'wave') {{
+    ctx.moveTo(-17,shoulder+3); ctx.quadraticCurveTo(-34,-104,-29,-137);
+    ctx.moveTo(17,shoulder+3); ctx.lineTo(28,-91);
   }} else if (pose === 'reach') {{
-    const reachY = shY - 22 + Math.sin(t * 2.0) * 5;
-    ctx.moveTo(0, shY); ctx.lineTo(34, reachY);
-    ctx.moveTo(0, shY); ctx.lineTo(-18, shY + 26);
+    ctx.moveTo(17,shoulder+3); ctx.quadraticCurveTo(42,-125,48,-145);
+    ctx.moveTo(-17,shoulder+3); ctx.lineTo(-30,-88);
+  }} else if (pose === 'hold') {{
+    ctx.moveTo(17,shoulder+3); ctx.quadraticCurveTo(39,-105,23,-91);
+    ctx.moveTo(-17,shoulder+3); ctx.lineTo(-28,-88);
   }} else if (pose === 'tired') {{
-    ctx.moveTo(4, shY); ctx.lineTo(18, shY + 30 + breath);
-    ctx.moveTo(4, shY); ctx.lineTo(-10, shY + 28 + breath);
-  }} else if (pose === 'wave') {{
-    ctx.moveTo(0, shY); ctx.lineTo(24, shY - 22); ctx.lineTo(30 + Math.sin(t * 6.5) * 9, shY - 40);
-    ctx.moveTo(0, shY); ctx.lineTo(-18, shY + 26);
-  }} else if (pose === 'walk') {{
-    ctx.moveTo(0, shY); ctx.lineTo(walk * 20, shY + 26);
-    ctx.moveTo(0, shY); ctx.lineTo(-walk * 20, shY + 26);
+    ctx.moveTo(-17,shoulder+3); ctx.lineTo(-27,-83);
+    ctx.moveTo(17,shoulder+3); ctx.lineTo(30,-82);
   }} else {{
-    ctx.moveTo(0, shY); ctx.lineTo(-18 - sway * 0.5, shY + 26);
-    ctx.moveTo(0, shY); ctx.lineTo(18 + sway * 0.5, shY + 26);
+    ctx.moveTo(-17,shoulder+3); ctx.lineTo(-step*15-23,-88);
+    ctx.moveTo(17,shoulder+3); ctx.lineTo(step*15+23,-88);
   }}
   ctx.stroke();
 
+  // Neck, face and hair
+  ctx.fillStyle = skin; ctx.fillRect(hx-6,hy+19,12,15);
+  ctx.beginPath(); ctx.ellipse(hx,hy,22,26,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = hair; ctx.beginPath(); ctx.moveTo(hx-22,hy-2);
+  ctx.quadraticCurveTo(hx-23,hy-31,hx+2,hy-28);
+  ctx.quadraticCurveTo(hx+24,hy-27,hx+22,hy-3);
+  ctx.quadraticCurveTo(hx+8,hy-13,hx-2,hy-10);
+  ctx.quadraticCurveTo(hx-12,hy-7,hx-22,hy-2); ctx.fill();
+  ctx.fillStyle = '#2B2424';
+  ctx.beginPath(); ctx.ellipse(hx-7,hy+1,2.1,pose==='tired'?1.1:2.6,0,0,Math.PI*2);
+  ctx.ellipse(hx+7,hy+1,2.1,pose==='tired'?1.1:2.6,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#8D5148'; ctx.lineWidth = 1.7; ctx.beginPath();
+  if (pose === 'tired') {{ ctx.moveTo(hx-4,hy+13); ctx.quadraticCurveTo(hx,hy+10,hx+4,hy+13); }}
+  else {{ ctx.moveTo(hx-4,hy+12); ctx.quadraticCurveTo(hx,hy+16,hx+4,hy+12); }}
+  ctx.stroke();
   if (label) {{
-    ctx.font = 'bold 16px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = color;
-    ctx.fillText(label, headX, headY - 28);
+    ctx.font = '600 13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 7;
+    ctx.fillText(label,hx,hy-39);
   }}
   ctx.restore();
 }}
-
 // Kompilasi aman fungsi dunia multi-adegan buatan Gemini
 let worldFn = null;
 window.__lastWorldErr = null;
@@ -875,6 +884,16 @@ window.renderFrame = function(t) {{
   const p = clamp01(t / DURATION);
   ctx.clearRect(0, 0, W, H);
 
+  // Gerak kamera halus: push-in perlahan + drift kecil, tanpa mengguncang teks/UI.
+  const cameraBeat = 0.5 + 0.5 * Math.sin(t * 0.22);
+  const cameraZoom = 1.012 + cameraBeat * 0.018;
+  const cameraX = Math.sin(t * 0.17) * 5.5;
+  const cameraY = Math.cos(t * 0.13) * 3.5;
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.scale(cameraZoom, cameraZoom);
+  ctx.translate(-W / 2 + cameraX, -H / 2 + cameraY);
+
   let ok = false;
   if (worldFn) {{
     ctx.save();
@@ -896,6 +915,7 @@ window.renderFrame = function(t) {{
   if (!ok) {{
     drawFallbackWorld(ctx, t, p);
   }}
+  ctx.restore();
 
   const vig = ctx.createRadialGradient(W/2, H/2, 270, W/2, H/2, 780);
   vig.addColorStop(0, 'rgba(0,0,0,0)');
@@ -931,18 +951,23 @@ async def render_video(storyboard, durasi, memori_belajar, out_mp4="output_reels
 
     ffmpeg_cmd = [
         "ffmpeg", "-y",
-        "-f", "image2pipe", "-vcodec", "mjpeg",
-        "-r", str(FPS), "-i", "-",
+        "-f", "image2pipe", "-vcodec", "png",
+        "-framerate", str(FPS), "-i", "-",
         "-i", "bgm.wav",
-        "-map", "0:v", "-map", "1:a",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "128k", "-shortest", out_mp4
+        "-map", "0:v:0", "-map", "1:a:0",
+        "-c:v", "libx264", "-preset", os.environ.get("RENDER_PRESET", "medium"),
+        "-crf", os.environ.get("RENDER_CRF", "18"),
+        "-profile:v", "high", "-level:v", "4.1",
+        "-pix_fmt", "yuv420p", "-r", str(FPS),
+        "-c:a", "aac", "-b:a", "192k",
+        "-af", "aresample=async=1:first_pts=0",
+        "-movflags", "+faststart", "-shortest", out_mp4
     ]
     proc = subprocess.Popen(
         ffmpeg_cmd,
         stdin=subprocess.PIPE,
         stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL
+        stderr=open("ffmpeg_render.log", "w", encoding="utf-8")
     )
 
     t_start = time.time()
@@ -955,7 +980,7 @@ async def render_video(storyboard, durasi, memori_belajar, out_mp4="output_reels
             t = frame_idx / float(FPS)
             data_url = await page.evaluate(f"""() => {{
                 window.renderFrame({t:.4f});
-                return document.getElementById('stage').toDataURL('image/jpeg', 0.92);
+                return document.getElementById('stage').toDataURL('image/png');
             }}""")
             proc.stdin.write(base64.b64decode(data_url.split(",", 1)[1]))
 
