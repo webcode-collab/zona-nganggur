@@ -333,7 +333,10 @@ HELPER SIAP PAKAI DI DALAM `world_js`:
   - `drawEscalatingTag(ctx, x, y, text, bgColor, textColor, showP)`
 
 TUGAS:
-Tulis **140 sampai 220 baris JavaScript Canvas 2D murni** untuk `world_js` yang memuat 8–10 adegan karakter berurutan dengan transisi halus. DILARANG menulis tag HTML, markdown, atau deklarasi `function`.
+Tulis **140 sampai 220 baris JavaScript Canvas 2D murni** untuk `world_js` yang memuat 8–10 adegan karakter berurutan dengan transisi halus.
+DILARANG:
+- menulis tag HTML, markdown, atau deklarasi `function`.
+- mendeklarasikan ulang (`const`/`let`/`var`) nama parameter yang sudah ada: `ctx, W, H, t, p, DURATION, ACCENT`.
 
 Balas HANYA JSON valid (tanpa ```json):
 {{
@@ -508,7 +511,15 @@ def build_html(storyboard, durasi):
     cta_json = json.dumps(storyboard.get("cta_bawah", ""), ensure_ascii=False)
     pesan_json = json.dumps(storyboard.get("pesan_akhir", ""), ensure_ascii=False)
     pesan_hi_json = json.dumps([h.lower() for h in storyboard.get("pesan_highlights", [])], ensure_ascii=False)
-    world_js_json = json.dumps(storyboard.get("world_js", ""), ensure_ascii=False)
+
+    world_js_raw = storyboard.get("world_js", "")
+    # Auto-sanitasi: cegah SyntaxError jika AI mendeklarasikan ulang parameter bawaan (p, t, W, H, dll)
+    world_js_raw = re.sub(
+        r"\b(const|let|var)\s+(ctx|W|H|t|p|DURATION|ACCENT)\s*=",
+        r"\2 =",
+        world_js_raw
+    )
+    world_js_json = json.dumps(world_js_raw, ensure_ascii=False)
 
     html = f"""<!DOCTYPE html>
 <html lang="id">
@@ -996,6 +1007,14 @@ async def render_video(storyboard, durasi, memori_belajar, out_mp4="output_reels
             page = await browser.new_page(viewport={"width": OUT_W, "height": OUT_H})
             await page.goto(html_path, wait_until="load")
 
+            # CEK ERROR SINTAKS SEBELUM MULAI RENDER 2640 FRAME (hemat waktu!)
+            world_err = await page.evaluate("() => window.__lastWorldErr")
+            if world_err:
+                await browser.close()
+                log(f"[Strict Mode] Menolak video sebelum render karena error JS: {world_err}")
+                catat_kesalahan_belajar(memori_belajar, world_err)
+                raise RuntimeError(f"Render ditolak karena error JS pada world_js: {world_err}")
+
             for frame_idx in range(total_frames):
                 t = frame_idx / float(FPS)
                 data_url = await page.evaluate(f"""() => {{
@@ -1015,7 +1034,7 @@ async def render_video(storyboard, durasi, memori_belajar, out_mp4="output_reels
         proc.wait()
         ffmpeg_log.close()
 
-    # STRICT MODE: tolak video jika world_js error supaya tidak menayangkan video cacat
+    # STRICT MODE: tolak video jika world_js error saat runtime supaya tidak menayangkan video cacat
     if world_err:
         log(f"[Strict Mode] Menolak video karena error visual JS: {world_err}")
         catat_kesalahan_belajar(memori_belajar, world_err)
