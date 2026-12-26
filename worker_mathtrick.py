@@ -22,6 +22,7 @@ CHANNEL_NAME = "Math Trick"
 FB_PAGE_NAME = "Math Trick"
 STATUS_FILE = "status_mathtrick.json"
 HISTORY_FILE = "riwayat_mathtrick.json"
+LEARNING_FILE = "belajar_mathtrick.json"
 
 TARGET_REELS_HARIAN = 5
 JAM_TAYANG_WIB = [7, 12, 16, 19, 21]
@@ -271,7 +272,7 @@ def panggil_gemini_json(prompt_teks, timeout_sec=110):
     return json.loads(raw)
 
 
-def panggil_gemini_text(prompt_teks, timeout_sec=120, temp=0.75):
+def panggil_gemini_text(prompt_teks, timeout_sec=120, temp=0.65):
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {"temperature": temp, "maxOutputTokens": 16384}
@@ -279,25 +280,124 @@ def panggil_gemini_text(prompt_teks, timeout_sec=120, temp=0.75):
     return _request_gemini(payload, timeout_sec=timeout_sec)
 
 
-def perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, riwayat_hook, riwayat_konsep, episode_ke, state):
-    update_crew(state, "raka", "Working", f"Riset tren paling dicari untuk Ep {episode_ke}...")
+# ==============================================================================
+# SISTEM SELF-LEARNING & EVALUASI PERFORMA HARIAN
+# ==============================================================================
+def muat_memori_belajar():
+    return muat_json(LEARNING_FILE, {
+        "level_studio": 1,
+        "total_episode_dievaluasi": 0,
+        "best_practices": [
+            "Gunakan hook tantangan 3 detik pertama agar penonton berhenti scroll.",
+            "Pastikan semua angka di voice_text dieja kata agar pengucapan TTS natural.",
+            "Jaga elemen animasi tetap berada di area aman y=260..1110 (di atas subtitle & UI Reels)."
+        ],
+        "avoid_mistakes": [
+            "Jangan menulis loop pencarian segmen sendiri di dalam kode visual JS.",
+            "Jangan meletakkan teks penting di bawah y=1350 karena tertimpa UI Facebook Reels."
+        ],
+        "winning_topics": [],
+        "last_eval_date": ""
+    })
+
+
+def bos_jem_evaluasi_dan_belajar(memori, state):
+    """Membaca metrik Reels terbaru dari Facebook Graph API & menyimpulkan pelajaran baru."""
+    hari_ini = waktu_wib().strftime("%Y-%m-%d")
+    if memori.get("last_eval_date") == hari_ini:
+        return memori
+
+    update_crew(state, "bos_jem", "Working", "Mengevaluasi performa video kemarin & memperbarui ilmu...")
+    metrik_teks = []
+
+    if FB_PAGE_ID and FB_PAGE_ACCESS_TOKEN:
+        try:
+            url = f"{GRAPH_BASE_URL}/{FB_PAGE_ID}/video_reels"
+            res = requests.get(
+                url,
+                params={
+                    "fields": "id,description,comments.summary(true),likes.summary(true)",
+                    "limit": 8,
+                    "access_token": FB_PAGE_ACCESS_TOKEN
+                },
+                timeout=20
+            )
+            if res.ok:
+                for item in res.json().get("data", []):
+                    desc = (item.get("description") or "").replace("\n", " ")[:120]
+                    likes = (item.get("likes") or {}).get("summary", {}).get("total_count", 0)
+                    comments = (item.get("comments") or {}).get("summary", {}).get("total_count", 0)
+                    metrik_teks.append(f"- Judul/Desc: '{desc}' | Likes: {likes} | Komentar: {comments}")
+        except Exception as e:
+            tambah_log(state, f"Evaluasi Graph API dilewati sementara: {e}")
+
+    if metrik_teks:
+        prompt_eval = f"""
+Kamu adalah Bos Jem, Head of Studio AI untuk halaman Facebook Reels "{CHANNEL_NAME}".
+Evaluasi performa video terbaru kita berikut ini:
+{chr(10).join(metrik_teks)}
+
+Memori pelajaran kita saat ini:
+- Best practices: {json.dumps(memori.get("best_practices", [])[-8:], ensure_ascii=False)}
+- Avoid mistakes: {json.dumps(memori.get("avoid_mistakes", [])[-8:], ensure_ascii=False)}
+
+Tugas: Berikan **1 pelajaran baru yang konkret** untuk meningkatkan kualitas hook, kejelasan visual, dan interaksi komentar video berikutnya.
+Kembalikan HANYA JSON valid:
+{{
+  "new_best_practice": "1 kalimat pelajaran baru yang praktis",
+  "winning_topic_note": "catatan singkat topik/gaya yang paling memancing interaksi"
+}}
+"""
+        try:
+            hasil = panggil_gemini_json(prompt_eval, timeout_sec=45)
+            bp = (hasil.get("new_best_practice") or "").strip()
+            wt = (hasil.get("winning_topic_note") or "").strip()
+            if bp and bp not in memori["best_practices"]:
+                memori["best_practices"].append(bp)
+                memori["best_practices"] = memori["best_practices"][-20:]
+            if wt:
+                memori["winning_topics"].append(f"[{hari_ini}] {wt}")
+                memori["winning_topics"] = memori["winning_topics"][-20:]
+            memori["total_episode_dievaluasi"] = int(memori.get("total_episode_dievaluasi", 0)) + len(metrik_teks)
+            memori["level_studio"] = 1 + (memori["total_episode_dievaluasi"] // 10)
+            tambah_log(state, f"Bos Jem selesai belajar (Level {memori['level_studio']}): \"{bp[:75]}\"")
+        except Exception as e:
+            tambah_log(state, f"Evaluasi belajar AI dilewati: {e}")
+
+    memori["last_eval_date"] = hari_ini
+    simpan_json(LEARNING_FILE, memori)
+    return memori
+
+
+def catat_kesalahan_belajar(memori, pesan_error):
+    """Mencatat error teknis JS/render agar tidak pernah terulang di episode berikutnya."""
+    ringkas = re.sub(r"\s+", " ", str(pesan_error)).strip()[:140]
+    if ringkas and ringkas not in memori["avoid_mistakes"]:
+        memori["avoid_mistakes"].append(f"Hindari error ini: {ringkas}")
+        memori["avoid_mistakes"] = memori["avoid_mistakes"][-15:]
+        simpan_json(LEARNING_FILE, memori)
+
+
+def perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, riwayat_hook, riwayat_konsep, episode_ke, memori_belajar, state):
+    update_crew(state, "raka", "Working", f"Riset tren paling dicari untuk Ep {episode_ke} (Lv.{memori_belajar.get('level_studio', 1)})...")
 
     seed_acak = f"MathTrick Ep {episode_ke} | {waktu_wib().strftime('%Y-%m-%d %H:%M:%S')} | #{random.randint(1000, 9999)}"
 
     prompt = f"""
 Kamu adalah RAKA, Autonomous AI Researcher & Senior Creative Director untuk halaman Facebook Reels "{CHANNEL_NAME}".
 
+PELAJARAN & PENGALAMAN STUDIO (WAJIB DITERAPKAN):
+- Yang sudah terbukti bagus: {json.dumps(memori_belajar.get("best_practices", [])[-8:], ensure_ascii=False)}
+- Kesalahan yang wajib dihindari: {json.dumps(memori_belajar.get("avoid_mistakes", [])[-6:], ensure_ascii=False)}
+
 TUGAS 1 — RISET MANDIRI (PALING DICARI):
-Lakukan riset internal untuk memilih **1 topik Trik Hitung Cepat Matematika yang PALING SERING DICARI** di Indonesia (seperti kebutuhan siswa SD/SMP/SMA, tes CPNS, UTBK/SNBT, psikotes kerja, atau hitung cepat sehari-hari yang bikin penonton kaget & ingin share).
-- **DILARANG** mengulang topik yang sudah pernah dibuat ini:
-  {json.dumps(list(riwayat_topik)[-80:], ensure_ascii=False)}
-- **DILARANG** mengulang konsep visual ini:
-  {json.dumps(list(riwayat_konsep)[-30:], ensure_ascii=False)}
-- **DILARANG** mengulang gaya hook yang baru saja dipakai ini:
-  {json.dumps(list(riwayat_hook)[-5:], ensure_ascii=False)}
+Lakukan riset internal untuk memilih **1 topik Trik Hitung Cepat Matematika yang PALING SERING DICARI** di Indonesia (siswa SD/SMP/SMA, tes CPNS, UTBK/SNBT, psikotes kerja, atau hitung cepat sehari-hari).
+- **DILARANG** mengulang topik ini: {json.dumps(list(riwayat_topik)[-80:], ensure_ascii=False)}
+- **DILARANG** mengulang konsep visual ini: {json.dumps(list(riwayat_konsep)[-30:], ensure_ascii=False)}
+- **DILARANG** mengulang gaya hook ini: {json.dumps(list(riwayat_hook)[-5:], ensure_ascii=False)}
 
 TUGAS 2 — RANCANG NASKAH 6 SEGMEN (HOOK TAJAM & NATURAL):
-- Pastikan SEMUA perhitungan matematika 100% BENAR dan sudah kamu verifikasi ulang.
+- Pastikan SEMUA perhitungan matematika 100% BENAR.
 - Total TEPAT 6 segmen:
   1. Segmen 1 (Hook 3 Detik): Langsung tantang penonton dengan soal atau kesalahan umum tanpa basa-basi.
   2. Segmen 2 (Fokus Soal): Tunjukkan soalnya dengan jelas.
@@ -320,7 +420,7 @@ Kembalikan HANYA JSON valid:
   "topic": "Judul Singkat Trik",
   "alasan_riset": "Kenapa trik ini paling dicari & berpotensi viral",
   "hook_style": "Gaya hook yang kamu pilih",
-  "visual_concept": "Nama unik konsep visual (contoh: diagonal_split_merge / glowing_nodes / chalkboard_erase)",
+  "visual_concept": "Nama unik konsep visual",
   "challenge_question": "85 × 85 = ?",
   "challenge_answer": "7225",
   "art_direction": "Nama Gaya Visual Unik Ep {episode_ke}",
@@ -382,7 +482,7 @@ Kembalikan HANYA JSON valid:
     return data_naskah
 
 
-async def _sintesis_audio_id(teks, out_mp3, rate="+8%", pitch="+3Hz"):
+async def _sintesis_audio_id(teks, out_mp3, rate="+10%", pitch="+4Hz"):
     """Mencoba suara wanita Indonesia edge-tts; jika gagal, otomatis fallback ke gTTS Indonesia."""
     for attempt in range(2):
         try:
@@ -451,56 +551,289 @@ async def _buat_audio_natural_dan_timeline(segments, final_audio_path, temp_dir,
     return current_time, timeline
 
 
-def perintahkan_ai_ngoding_html(data_naskah, timeline, error_sebelumnya=""):
-    """AI menulis sendiri 1 file HTML5 Canvas 2D lengkap dari nol (bukan template)."""
+def perintahkan_ai_ngoding_html(data_naskah, timeline, memori_belajar, error_sebelumnya=""):
+    """Hybrid Engine: Layout, Timeline Sync & Safe Zone dikunci sistem (Anti-Loncat),
+    AI hanya menulis kode animasi visualisasi tengah (drawVisual) sesuai topik."""
     vsys = json.dumps(data_naskah["visual_system"], ensure_ascii=False)
     tl_json = json.dumps(timeline, ensure_ascii=False)
     topik = data_naskah["topic"]
     konsep = data_naskah.get("visual_concept", "custom_dynamic")
-    ep_num = data_naskah.get("episode_number", 1)
+    ep_num = int(data_naskah.get("episode_number", 1))
 
     catatan_fix = ""
     if error_sebelumnya:
-        catatan_fix = f"""
-PERINGATAN PENTING: Kode kamu sebelumnya ERROR saat dijalankan di Playwright Chromium:
-{error_sebelumnya[:500]}
-PERBAIKI error tersebut agar berjalan 100% mulus tanpa error JavaScript!
-"""
+        catatan_fix = f"\nPERBAIKI error JS sebelumnya:\n{error_sebelumnya[:400]}\n"
 
     prompt = f"""
-Kamu adalah Senior Creative Coder spesialis HTML5 Canvas 2D Motion Graphics.
-TULIS **1 FILE HTML LENGKAP** (`<!DOCTYPE html>...</html>`) yang merender video animasi vertikal **1080x1920** untuk:
-- Judul / Trik: "{topik}" (Episode {ep_num})
-- Konsep Visual Unik: "{konsep}"
-- Palet Warna: {vsys}
-- Data Timeline Audio (WAJIB dipakai persis apa adanya): {tl_json}
+Kamu adalah Senior Creative Coder HTML5 Canvas 2D.
+Tulis HANYA **isi kode JavaScript** (tanpa `<!DOCTYPE>`, tanpa `<script>`, tanpa deklarasi `function`) untuk menggambar **animasi visualisasi matematika tengah** pada kanvas `W=1080`, `H=1920`.
+
+Topik: "{topik}" (Episode {ep_num})
+Konsep Visual: "{konsep}"
+Data Semua Segmen: {tl_json}
+Kesalahan yang wajib dihindari dari pengalaman studio: {json.dumps(memori_belajar.get("avoid_mistakes", [])[-6:], ensure_ascii=False)}
 {catatan_fix}
 
-SYARAT TEKNIS WAJIB:
-1. `<canvas id="stage" width="1080" height="1920"></canvas>`
-2. Wajib mendefinisikan fungsi global: `window.renderAtTime = function(t) {{ ... }}`
-   - Saat dipanggil dengan waktu `t` (dalam detik), fungsi ini menggambar frame pada waktu `t` berdasarkan array `TIMELINE`.
-3. **ZERO TEMPLATE:** Buat animasi yang **benar-benar menjelaskan trik "{topik}"** secara visual (angka terbelah/bergeser dengan lerp, panah penghubung, lingkari angka penting, countdown 3-2-1 di segmen pertama, coretan cara lama jika relevan, dan efek selebrasi/konfeti saat jawaban muncul di segmen 4).
-4. **SAFE ZONE REELS:**
-   - Brand header di `y = 80..150`.
-   - Area animasi utama di `x = 80..1000`, `y = 240..1360`.
-   - Caption suara (subtitle karaoke per kata yang otomatis menyala mengikuti progres segmen) di `y = 1400..1630`.
-   - Progress bar tipis di `y = 1710`.
-5. Pastikan **tidak ada syntax error, tidak ada library eksternal/CDN** (100% Vanilla JS Canvas 2D agar cepat & offline-safe).
+ATURAN WAJIB:
+1. Kamu hanya menggambar di **area aman tengah: `x = 80..1000`, `y = 260..1110`**.
+   - **DILARANG** menggambar di bawah `y = 1120` (area subtitle & UI Facebook Reels).
+2. Variabel & helper yang SUDAH tersedia:
+   - `ctx, W, H, t, p, seg, PALETTE, EP_NUM`
+   - `seg.index` adalah nomor segmen saat ini (`0` sampai `5`), `p` adalah progres segmen saat ini (`0.0` sampai `1.0`).
+   - `clamp(v, min, max), lerp(a, b, k), easeOutCubic(k), easeOutBack(k)`
+   - `drawBadge(ctx, x, y, text, color)`
+   - `drawDigitBox(ctx, x, y, w, h, text, borderColor, bgColor, textColor, scale)`
+   - `drawArrow(ctx, x1, y1, x2, y2, color, progress)`
+   - `drawConfetti(ctx, cx, cy, t, alpha)`
+3. Gunakan `if (seg.index === 0) {{ ... }} else if (seg.index === 1) {{ ... }}` dst. sampai `seg.index === 5`.
+   - **DILARANG** menulis loop atau logika sendiri untuk mencari segmen berdasarkan `t` (sudah dihitung sistem!).
+4. Buat visualisasi yang hidup, rapi, jelas, dan **sesuai topik "{topik}"** (angka terbelah, coretan merah, panah penghubung, countdown di segmen 0, dan konfeti di segmen 3).
 
-Balas HANYA dengan kode HTML murni mulai dari `<!DOCTYPE html>` sampai `</html>` tanpa teks penjelasan dan tanpa ```html.
+Balas HANYA kode JavaScript murni tanpa markdown ```js.
 """
-    raw_html = panggil_gemini_text(prompt, timeout_sec=120, temp=0.75)
-    raw_html = re.sub(r"^```html|```$", "", raw_html, flags=re.MULTILINE).strip()
-    start_idx = raw_html.lower().find("<!doctype html")
-    if start_idx == -1:
-        start_idx = raw_html.lower().find("<html")
-    if start_idx != -1:
-        raw_html = raw_html[start_idx:]
-    end_idx = raw_html.lower().rfind("</html>")
-    if end_idx != -1:
-        raw_html = raw_html[:end_idx + 7]
-    return raw_html
+    visual_js = panggil_gemini_text(prompt, timeout_sec=100, temp=0.65)
+    visual_js = re.sub(r"^```(?:js|javascript)?|```$", "", visual_js, flags=re.MULTILINE).strip()
+    visual_js_json = json.dumps(visual_js, ensure_ascii=False)
+
+    html = f"""<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<style>
+* {{ margin: 0; padding: 0; box-sizing: border-box; }}
+body {{ background: #0A1120; overflow: hidden; }}
+canvas {{ width: 1080px; height: 1920px; display: block; }}
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script>
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const W = 1080, H = 1920;
+
+const PALETTE = {vsys};
+const TIMELINE = {tl_json};
+const EP_NUM = {ep_num};
+const VISUAL_JS = {visual_js_json};
+
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const lerp = (a, b, k) => a + (b - a) * clamp(k, 0, 1);
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const easeOutBack = t => {{
+  t = clamp(t, 0, 1);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+}};
+
+function wrapLines(text, maxWidth, font) {{
+  ctx.font = font;
+  const words = String(text || '').trim().split(/\\s+/);
+  const lines = [];
+  let current = '';
+  for (const w of words) {{
+    const test = current ? current + ' ' + w : w;
+    if (ctx.measureText(test).width > maxWidth && current) {{
+      lines.push(current);
+      current = w;
+    }} else {{
+      current = test;
+    }}
+  }}
+  if (current) lines.push(current);
+  return lines;
+}}
+
+function drawBadge(ctx, x, y, text, color) {{
+  ctx.save();
+  ctx.font = '800 26px Inter, Arial, sans-serif';
+  const w = ctx.measureText(text).width + 48;
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.strokeStyle = color || PALETTE.highlight;
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.roundRect(x - w / 2, y - 26, w, 52, 26); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = color || PALETTE.highlight;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, x, y + 1);
+  ctx.restore();
+}}
+
+function drawDigitBox(ctx, x, y, w, h, text, borderColor, bgColor, textColor, scale = 1) {{
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = bgColor || 'rgba(255,255,255,0.08)';
+  ctx.strokeStyle = borderColor || PALETTE.accent;
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 24); ctx.fill(); ctx.stroke();
+  const str = String(text);
+  const fs = str.length > 10 ? 50 : (str.length > 5 ? 68 : 88);
+  ctx.font = `900 ${{fs}}px Inter, Arial, sans-serif`;
+  ctx.fillStyle = textColor || '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(str, 0, 2);
+  ctx.restore();
+}}
+
+function drawArrow(ctx, x1, y1, x2, y2, color, progress = 1) {{
+  const k = clamp(progress, 0, 1);
+  if (k <= 0.02) return;
+  const cx = lerp(x1, x2, k), cy = lerp(y1, y2, k);
+  ctx.save();
+  ctx.strokeStyle = color || PALETTE.highlight;
+  ctx.fillStyle = color || PALETTE.highlight;
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(cx, cy); ctx.stroke();
+  if (k > 0.85) {{
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 22 * Math.cos(ang - 0.5), y2 - 22 * Math.sin(ang - 0.5));
+    ctx.lineTo(x2 - 22 * Math.cos(ang + 0.5), y2 - 22 * Math.sin(ang + 0.5));
+    ctx.closePath();
+    ctx.fill();
+  }}
+  ctx.restore();
+}}
+
+function drawConfetti(ctx, cx, cy, t, alpha = 1) {{
+  if (alpha <= 0.02) return;
+  const colors = ['#FFB800', '#38BDF8', '#22C55E', '#F472B6', '#FFFFFF'];
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  for (let i = 0; i < 24; i++) {{
+    const ang = (i / 24) * Math.PI * 2 + t * 0.8;
+    const dist = 80 + ((t * 190 + i * 35) % 280);
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * dist, cy + Math.sin(ang) * dist * 0.8, 8, 0, Math.PI * 2); ctx.fill();
+  }}
+  ctx.restore();
+}}
+
+let drawVisualFn = null;
+try {{
+  drawVisualFn = new Function(
+    'ctx', 'W', 'H', 't', 'p', 'seg', 'PALETTE', 'EP_NUM',
+    'clamp', 'lerp', 'easeOutCubic', 'easeOutBack',
+    'drawBadge', 'drawDigitBox', 'drawArrow', 'drawConfetti',
+    VISUAL_JS
+  );
+}} catch (e) {{
+  drawVisualFn = null;
+}}
+
+window.renderAtTime = function(t) {{
+  // 1. Background Grid Bersih
+  ctx.fillStyle = PALETTE.bg_dark || '#0D192B';
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+  ctx.lineWidth = 1.5;
+  for (let x = 0; x <= W; x += 68) {{
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }}
+  for (let y = (t * 18) % 68; y <= H; y += 68) {{
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }}
+  ctx.restore();
+
+  // 2. Sinkronisasi Segmen 100% Akurat (ANTI-LONCAT)
+  let seg = TIMELINE[TIMELINE.length - 1];
+  for (let i = 0; i < TIMELINE.length; i++) {{
+    if (t >= TIMELINE[i].start && t < TIMELINE[i].end) {{
+      seg = TIMELINE[i];
+      break;
+    }}
+  }}
+  const dur = Math.max(0.1, seg.end - seg.start);
+  const p = clamp((t - seg.start) / dur, 0, 1);
+
+  // 3. Header Brand (y = 85..150)
+  ctx.save();
+  ctx.font = '900 34px Inter, Arial, sans-serif';
+  ctx.fillStyle = PALETTE.highlight;
+  ctx.textAlign = 'left';
+  ctx.fillText('π', 75, 118);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText('MATH TRICK', 112, 118);
+  drawBadge(ctx, W - 180, 106, `EP ${{EP_NUM}}`, PALETTE.accent);
+  ctx.restore();
+
+  // 4. Area Visual Unik AI (y = 260..1110)
+  let ok = false;
+  if (drawVisualFn) {{
+    ctx.save();
+    try {{
+      drawVisualFn(
+        ctx, W, H, t, p, seg, PALETTE, EP_NUM,
+        clamp, lerp, easeOutCubic, easeOutBack,
+        drawBadge, drawDigitBox, drawArrow, drawConfetti
+      );
+      ok = true;
+    }} catch (e) {{
+      ok = false;
+    }}
+    ctx.restore();
+  }}
+  if (!ok) {{
+    drawBadge(ctx, W / 2, 310, String(seg.badge || 'TRIK CEPAT').toUpperCase(), PALETTE.highlight);
+    drawDigitBox(ctx, W / 2, 680, 820, 210, seg.visual_main || '', PALETTE.accent, 'rgba(255,255,255,0.06)', PALETTE.highlight, 0.9 + 0.1 * easeOutBack(clamp(p / 0.25, 0, 1)));
+    if (seg.index === 3) drawConfetti(ctx, W / 2, 680, t, clamp(p * 2, 0, 1));
+  }}
+
+  // 5. Subtitle Karaoke SAFE ZONE (y = 1150..1340, BERSIH DI ATAS UI REELS!)
+  ctx.save();
+  ctx.fillStyle = 'rgba(10, 17, 32, 0.90)';
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(70, 1150, 940, 195, 26); ctx.fill(); ctx.stroke();
+
+  const capFont = '700 32px Inter, Arial, sans-serif';
+  const capLines = wrapLines(seg.voice_text || '', 860, capFont);
+  const allWords = String(seg.voice_text || '').trim().split(/\\s+/);
+  const activeIdx = Math.floor(p * allWords.length);
+  let wCounter = 0;
+
+  capLines.slice(0, 3).forEach((line, lIdx) => {{
+    const words = line.split(' ');
+    ctx.font = capFont;
+    const spW = ctx.measureText(' ').width + 2;
+    const lineW = words.reduce((acc, w, idx) => acc + ctx.measureText(w).width + (idx > 0 ? spW : 0), 0);
+    let wx = W / 2 - lineW / 2;
+    const wy = 1212 + lIdx * 48;
+    words.forEach(w => {{
+      ctx.fillStyle = wCounter === activeIdx ? PALETTE.highlight : (wCounter < activeIdx ? '#FFFFFF' : 'rgba(255,255,255,0.45)');
+      ctx.textAlign = 'left';
+      ctx.fillText(w, wx, wy);
+      wx += ctx.measureText(w).width + spW;
+      wCounter++;
+    }});
+  }});
+  ctx.restore();
+
+  // 6. Progress Bar (y = 1380)
+  const barW = 940, gap = 12;
+  const segW = (barW - gap * (seg.total - 1)) / seg.total;
+  for (let i = 0; i < seg.total; i++) {{
+    const bx = 70 + i * (segW + gap);
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    ctx.beginPath(); ctx.roundRect(bx, 1380, segW, 8, 4); ctx.fill();
+    if (i < seg.index) {{
+      ctx.fillStyle = PALETTE.accent;
+      ctx.beginPath(); ctx.roundRect(bx, 1380, segW, 8, 4); ctx.fill();
+    }} else if (i === seg.index) {{
+      ctx.fillStyle = PALETTE.highlight;
+      ctx.beginPath(); ctx.roundRect(bx, 1380, segW * p, 8, 4); ctx.fill();
+    }}
+  }}
+}};
+</script>
+</body>
+</html>"""
+    return html
 
 
 def _bangun_runner_tari(runner_path, html_path, audio_path, out_mp4, ffmpeg_bin, total_dur, fps=30):
@@ -583,7 +916,7 @@ if __name__ == "__main__":
         f.write(runner_code)
 
 
-def perintahkan_tari_render_reel(data_naskah, state):
+def perintahkan_tari_render_reel(data_naskah, memori_belajar, state):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(GENERATED_JOBS_DIR, exist_ok=True)
 
@@ -605,17 +938,17 @@ def perintahkan_tari_render_reel(data_naskah, state):
             _buat_audio_natural_dan_timeline(data_naskah["segments"], temp_audio, temp_dir, ffmpeg_bin)
         )
 
-        update_crew(state, "tari", "Working", f"AI sedang ngoding animasi unik Ep {ep_num}...")
+        update_crew(state, "tari", "Working", f"AI sedang ngoding visual unik Ep {ep_num}...")
         last_err = ""
         sukses_render = False
 
         for coba_koding in range(1, 4):
-            html_unik = perintahkan_ai_ngoding_html(data_naskah, timeline, error_sebelumnya=last_err)
+            html_unik = perintahkan_ai_ngoding_html(data_naskah, timeline, memori_belajar, error_sebelumnya=last_err)
             with open(temp_html, "w", encoding="utf-8") as f:
                 f.write(html_unik)
 
             _bangun_runner_tari(tari_script_path, temp_html, temp_audio, out_mp4, ffmpeg_bin, total_dur, fps=fps)
-            tambah_log(state, f"Tari merender kode mandiri AI Ep {ep_num} (percobaan {coba_koding}/3)...")
+            tambah_log(state, f"Tari merender Hybrid Engine Ep {ep_num} (percobaan {coba_koding}/3)...")
 
             hasil = subprocess.run(
                 [sys.executable, tari_script_path],
@@ -628,6 +961,7 @@ def perintahkan_tari_render_reel(data_naskah, state):
                 break
 
             last_err = (hasil.stderr or hasil.stdout or "Unknown render error")[-600:]
+            catat_kesalahan_belajar(memori_belajar, last_err)
             tambah_log(state, f"Kode AI Ep {ep_num} error, meminta AI memperbaiki sendiri ({coba_koding}/3)...")
 
         if not sukses_render:
@@ -853,6 +1187,9 @@ def main():
     riwayat_hook = riwayat.get("hook_styles", [])
     riwayat_konsep = riwayat.get("visual_concepts", [])
 
+    memori_belajar = muat_memori_belajar()
+    memori_belajar = bos_jem_evaluasi_dan_belajar(memori_belajar, state)
+
     lia_balas_komentar_otomatis(riwayat, state)
 
     boleh_post, alasan = apakah_waktunya_posting(quota)
@@ -867,13 +1204,13 @@ def main():
     state["active_work"] = 1
     episode_berikutnya = int(riwayat.get("last_episode", 3)) + 1
     reel_ke = quota.get("reels_count", 0) + 1
-    tambah_log(state, f"Bos Jem memulai produksi terjadwal Reel #{reel_ke}/{TARGET_REELS_HARIAN} (Episode {episode_berikutnya})...")
+    tambah_log(state, f"Bos Jem (Lv.{memori_belajar.get('level_studio', 1)}) memulai produksi Reel #{reel_ke}/{TARGET_REELS_HARIAN} (Episode {episode_berikutnya})...")
 
     try:
         data_naskah = perintahkan_raka_buat_konsep(
-            riwayat_topik, riwayat_gaya, riwayat_hook, riwayat_konsep, episode_berikutnya, state
+            riwayat_topik, riwayat_gaya, riwayat_hook, riwayat_konsep, episode_berikutnya, memori_belajar, state
         )
-        file_video = perintahkan_tari_render_reel(data_naskah, state)
+        file_video = perintahkan_tari_render_reel(data_naskah, memori_belajar, state)
 
         fb_url, video_id = maya_upload_reel_graph_api(file_video, data_naskah["fb_caption"], state)
 
@@ -904,6 +1241,7 @@ def main():
         tambah_log(state, f"SUKSES TAYANG [{CHANNEL_NAME} Ep {episode_berikutnya} | #{quota['reels_count']}/{TARGET_REELS_HARIAN}]: {data_naskah['topic']} ({fb_url})")
         kirim_telegram(
             f"🧮✨ <b>[MATH TRICK — EPISODE {episode_berikutnya} TAYANG]</b>\n"
+            f"• Level Studio: Lv.{memori_belajar.get('level_studio', 1)}\n"
             f"• Topik: {data_naskah['topic']}\n"
             f"• Soal Tantangan: {data_naskah.get('challenge_question', '-')}\n"
             f"• Jadwal Hari Ini: {quota['reels_count']}/{TARGET_REELS_HARIAN} Reels\n"
