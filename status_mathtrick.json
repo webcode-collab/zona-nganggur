@@ -38,14 +38,12 @@
   },
   "deleted_judol_count": 0,
   "logs": [
-    "[07:31:45 WIB] SUKSES TAYANG [Math Trick Ep 42 | #1/5]: Trik Akar Pangkat Tiga Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1542351637809038)",
-    "[07:31:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1542351637809038)...",
-    "[07:31:40 WIB] BERHASIL! Video unik Ep 42 selesai dirender (45.4 detik).",
-    "[07:29:45 WIB] Tari merender kode mandiri AI Ep 42 (percobaan 2/3)...",
-    "[07:29:13 WIB] Kode AI Ep 42 error, meminta AI memperbaiki sendiri (1/3)...",
-    "[07:29:12 WIB] Tari merender kode mandiri AI Ep 42 (percobaan 1/3)...",
-    "[07:27:12 WIB] Raka selesai riset mandiri Ep 42: 'Trik Akar Pangkat Tiga Cepat' (Soal akar pangkat tiga angka ribuan sangat sering muncul di ).",
-    "[07:25:41 WIB] Bos Jem memulai produksi terjadwal Reel #1/5 (Episode 42)...",
+    "[07:39:54 WIB] SUKSES TAYANG [Math Trick Ep 42 | #1/5]: Trik Akar Pangkat Tiga Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1139467132422969)",
+    "[07:39:47 WIB] Maya membuka sesi unggah Graph API (Video ID: 1139467132422969)...",
+    "[07:39:46 WIB] BERHASIL! Video unik Ep 42 selesai dirender (53.2 detik).",
+    "[07:34:04 WIB] Tari merender kode mandiri AI Ep 42 (percobaan 1/3)...",
+    "[07:32:21 WIB] Raka selesai riset mandiri Ep 42: 'Trik Akar Pangkat Tiga Cepat' (Soal akar pangkat tiga ribuan sering keluar di tes CPNS, UTB).",
+    "[07:31:13 WIB] Bos Jem memulai produksi terjadwal Reel #1/5 (Episode 42)...",
     "[22:20:43 WIB] Kendala produksi Math Trick Ep 42: Render mandiri Ep 42 gagal setelah 3x perbaikan AI:  > 15000, \"Canvas render kosong!\"\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: Canvas render kosong!\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/zona-nganggur/zona-nganggur/studio_mathtrick/generated_jobs/tari_mt_ep42_20261225_221026.py\", line 74, in <module>\n    main()\n  File \"/home/runner/work/zona-nganggur/zona-nganggur/studio_mathtrick/generated_jobs/tari_mt_ep42_20261225_221026.py\", line 71, in main\n    raise RuntimeError(f\"FFmpeg keluar dengan kode {ret}\")\nRuntimeError: FFmpeg keluar dengan kode 183\n",
     "[22:20:43 WIB] Kode AI Ep 42 error, meminta AI memperbaiki sendiri (3/3)...",
     "[22:20:42 WIB] Tari merender kode mandiri AI Ep 42 (percobaan 3/3)...",
@@ -77,20 +75,22 @@
     "[19:41:21 WIB] Maya membuka sesi unggah Graph API (Video ID: 1197492626418090)...",
     "[19:41:20 WIB] BERHASIL! Video Episode 38 selesai dirender (73.5 detik).",
     "[19:38:11 WIB] Tari merender Episode 38 ('Trik Akar Kuadrat Angka Berakhiran 25', 73.5s @ 30fps)...",
-    "[19:37:39 WIB] Raka menyerahkan naskah Episode 38 ('Trik Akar Kuadrat Angka Berakhiran 25') ke Tari."
+    "[19:37:39 WIB] Raka menyerahkan naskah Episode 38 ('Trik Akar Kuadrat Angka Berakhiran 25') ke Tari.",
+    "[19:33:24 WIB] Bos Jem memulai produksi terjadwal Reel #2/5 (Episode 38)...",
+    "[13:01:58 WIB] SUKSES TAYANG [Math Trick Ep 37 | #1/5]: Trik Penjumlahan 5 Angka Berurutan (https://www.facebook.com/reel/1574007444229551)"
   ],
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-26",
     "reels_count": 1,
-    "last_post_epoch": 1798245105
+    "last_post_epoch": 1798245594
   },
   "active_work": 0,
   "latest_post": {
     "episode": 42,
     "title": "Trik Akar Pangkat Tiga Cepat",
-    "fb_url": "[https://www.facebook.com/reel/](https://www.facebook.com/reel/)1542351637809038"
+    "fb_url": "[https://www.facebook.com/reel/](https://www.facebook.com/reel/)1139467132422969"
   },
-  "last_updated": "2026-12-26 07:31:46 WIB"
+  "last_updated": "2026-12-26 07:39:54 WIB"
 }
