@@ -23,7 +23,8 @@
     "2026-12-25_shift3_1800",
     "2026-12-26_shift3_1800",
     "2026-12-26_shift1_0700",
-    "2026-12-27_shift1_0700"
+    "2026-12-27_shift1_0700",
+    "2026-12-27_shift3_1800"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -56,7 +57,8 @@
     "Sketsa di Balik Debu Semen",
     "Detak Kecil Penjaga Waktu",
     "Wangi Sabun di Ujung Hari",
-    "Seka Debu di Kursi Tunggu"
+    "Seka Debu di Kursi Tunggu",
+    "Napas Hijau di Lantai Dingin"
   ],
   "logs": [
     {
@@ -370,6 +372,16 @@
       "pesan_akhir": "Kebaikan kecilmu adalah seluruh dunia bagi seseorang.",
       "durasi_detik": 88.0,
       "video_id": "1704559988115814"
+    },
+    {
+      "waktu_wib": "2026-12-27 18:28:30 WIB",
+      "slot": "2026-12-27_shift3_1800",
+      "judul": "Napas Hijau di Lantai Dingin",
+      "topik_riset": "Kisah seorang petugas kebersihan malam yang diam-diam merawat tanaman hias kantor yang sekarat di tengah tekanan lingkungan kerja yang kaku dan dingin.",
+      "metafora_utama": "Tunas Harapan Terlupakan",
+      "pesan_akhir": "Ketulusanmu menghidupkan apa yang orang lain anggap sudah mati.",
+      "durasi_detik": 88.0,
+      "video_id": "1024692283582996"
     }
   ],
   "recent_worlds": [
@@ -422,7 +434,8 @@
     "Fenomena buruh bangunan yang diam-diam mempelajari sisa cetak biru (blueprint) demi membangun rumah impian sederhana di kampung halaman, mengubah kelelahan fisik menjadi rancangan harapan.",
     "Fenomena 'Montir Harapan' di mana seseorang mengabaikan kerusakan hidupnya sendiri demi memperbaiki 'dunia' kecil milik orang yang ia cintai.",
     "Ritual pembersihan diri seorang pekerja kasar di gang sempit sebelum pulang demi menjaga martabat dan ketenangan hati orang terdekat.",
-    "Fenomena altruisme mikro di mana seorang pedagang kaki lima merawat fasilitas umum secara sukarela demi kenyamanan orang asing yang lebih rentan."
+    "Fenomena altruisme mikro di mana seorang pedagang kaki lima merawat fasilitas umum secara sukarela demi kenyamanan orang asing yang lebih rentan.",
+    "Kisah seorang petugas kebersihan malam yang diam-diam merawat tanaman hias kantor yang sekarat di tengah tekanan lingkungan kerja yang kaku dan dingin."
   ],
   "recent_metaphors": [
     "Sampah yang Menjadi Trofi",
@@ -432,6 +445,7 @@
     "Arsitek Harapan Keluarga",
     "Mesin Detak Harapan",
     "Ritual Pembasuh Letih",
-    "Kursi Penjaga Harapan"
+    "Kursi Penjaga Harapan",
+    "Tunas Harapan Terlupakan"
   ]
 }
