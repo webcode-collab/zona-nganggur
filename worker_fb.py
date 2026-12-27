@@ -4,6 +4,7 @@ import sys
 import json
 import time
 import math
+import struct
 import hashlib
 import random
 import shutil
@@ -48,6 +49,72 @@ FALLBACK_GEMINI_MODELS = [
     "gemini-3.5-pro"
 ]
 
+# ==========================================
+# DAFTAR 5 KARAKTER UNIK (Bergiliran 1 per Video)
+# ==========================================
+CHARACTERS = [
+    {
+        "id": "pip",
+        "name": "Pip",
+        "shape": "robot",
+        "color": "#38BDF8",
+        "color_dark": "#0284C7",
+        "accent": "#7DD3FC",
+        "voice": "en-US-AndrewNeural",
+        "rate": "+2%",
+        "pitch": "+6Hz",
+        "personality": "Curious, friendly, and upbeat little robot. Uses simple, punchy analogies and sounds genuinely excited to decode how the brain works."
+    },
+    {
+        "id": "miso",
+        "name": "Miso",
+        "shape": "blob",
+        "color": "#FB923C",
+        "color_dark": "#EA580C",
+        "accent": "#FED7AA",
+        "voice": "en-US-AriaNeural",
+        "rate": "+0%",
+        "pitch": "+3Hz",
+        "personality": "Warm, empathetic, and slightly playful blob. Relatable, calm, and gently points out everyday human habits without judging."
+    },
+    {
+        "id": "sage",
+        "name": "Sage",
+        "shape": "droplet",
+        "color": "#34D399",
+        "color_dark": "#059669",
+        "accent": "#A7F3D0",
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-4%",
+        "pitch": "-3Hz",
+        "personality": "Calm, minimalist, and deeply insightful droplet. Speaks with quiet clarity and stoic wisdom."
+    },
+    {
+        "id": "juno",
+        "name": "Juno",
+        "shape": "capsule",
+        "color": "#C084FC",
+        "color_dark": "#9333EA",
+        "accent": "#E9D5FF",
+        "voice": "en-US-EricNeural",
+        "rate": "+1%",
+        "pitch": "+0Hz",
+        "personality": "Sharp, witty, and strategic capsule. Breaks down social dynamics and decision traps like a clever tactician."
+    },
+    {
+        "id": "bolt",
+        "name": "Bolt",
+        "shape": "hexagon",
+        "color": "#FACC15",
+        "color_dark": "#CA8A04",
+        "accent": "#FEF08A",
+        "voice": "en-US-GuyNeural",
+        "rate": "+5%",
+        "pitch": "+2Hz",
+        "personality": "High-energy, direct, and action-focused hexagon. Cuts through overthinking and pushes the viewer to act immediately."
+    }
+]
+
 VISUAL_SYSTEMS = [
     {
         "name": "Swiss Editorial Split",
@@ -57,8 +124,7 @@ VISUAL_SYSTEMS = [
         "bg_dark": "#090A0F",
         "bg_mid": "#141824",
         "accent": "#F97316",
-        "highlight": "#FACC15",
-        "host_suit": "#1E293B"
+        "highlight": "#FACC15"
     },
     {
         "name": "Cyber Telemetry Blueprint",
@@ -68,8 +134,7 @@ VISUAL_SYSTEMS = [
         "bg_dark": "#030B14",
         "bg_mid": "#081C2E",
         "accent": "#06B6D4",
-        "highlight": "#22C55E",
-        "host_suit": "#0F172A"
+        "highlight": "#22C55E"
     },
     {
         "name": "Minimalist Monochrome Pop",
@@ -79,8 +144,7 @@ VISUAL_SYSTEMS = [
         "bg_dark": "#050505",
         "bg_mid": "#141414",
         "accent": "#E2E8F0",
-        "highlight": "#38BDF8",
-        "host_suit": "#18181B"
+        "highlight": "#38BDF8"
     },
     {
         "name": "Warm Studio Explainer",
@@ -90,8 +154,7 @@ VISUAL_SYSTEMS = [
         "bg_dark": "#110E0C",
         "bg_mid": "#211A15",
         "accent": "#34D399",
-        "highlight": "#FBBF24",
-        "host_suit": "#27272A"
+        "highlight": "#FBBF24"
     },
     {
         "name": "Neon Kinetic Stage",
@@ -101,8 +164,7 @@ VISUAL_SYSTEMS = [
         "bg_dark": "#080514",
         "bg_mid": "#160D33",
         "accent": "#C084FC",
-        "highlight": "#22D3EE",
-        "host_suit": "#1E1B4B"
+        "highlight": "#22D3EE"
     }
 ]
 
@@ -208,18 +270,45 @@ def get_audio_duration_sec(filepath, ffmpeg_bin):
     return 4.5
 
 
+def _ekstrak_envelope_volume(mp3_path, ffmpeg_bin, fps=30):
+    """Membaca volume/amplitudo audio asli per-frame (30 Hz) agar mulut karakter lip-sync akurat."""
+    try:
+        cmd = [
+            ffmpeg_bin, "-i", mp3_path,
+            "-ac", "1", "-ar", "3000", "-f", "s16le", "-"
+        ]
+        raw = subprocess.check_output(cmd, stderr=subprocess.DEVNULL, timeout=30)
+        samples = struct.unpack(f"<{len(raw) // 2}h", raw)
+        chunk = max(1, 3000 // fps)
+        amps = []
+        for i in range(0, len(samples), chunk):
+            part = samples[i:i + chunk]
+            if not part:
+                break
+            rms = math.sqrt(sum(s * s for s in part) / len(part)) / 32768.0
+            amps.append(rms)
+        max_a = max(amps) if amps else 1.0
+        if max_a < 0.001:
+            return [0.0] * len(amps)
+        return [round(min(1.0, (a / max_a) * 1.45), 2) for a in amps]
+    except Exception:
+        return []
+
+
 # ==========================================
-# MODUL SELF-LEARNING & EVOLUSI KARYAWAN
+# MODUL SELF-LEARNING & ROTASI KARAKTER
 # ==========================================
 
 def muat_memori_learning():
     default_mem = {
         "xp": {"raka": 0, "tari": 0, "maya": 0, "lia": 0},
+        "last_char_index": -1,
         "angle_scores": {},
         "style_scores": {},
         "winning_hooks": [],
         "tari_lessons": [
             "Keep all coordinates inside [-340, 340] X and [-300, 300] Y.",
+            "Leave the bottom-left corner inside the card clean for the animated host character.",
             "Always guard divisions with Math.max(0.001, ...).",
             "Never use roundRect inside drawCustomScene."
         ],
@@ -234,14 +323,18 @@ def muat_memori_learning():
     return mem
 
 
+def pilih_karakter_berikutnya(memori):
+    next_idx = (memori.get("last_char_index", -1) + 1) % len(CHARACTERS)
+    memori["last_char_index"] = next_idx
+    return CHARACTERS[next_idx]
+
+
 def tambah_xp(memori, member_id, amount):
     memori["xp"][member_id] = memori["xp"].get(member_id, 0) + amount
-    level = 1 + (memori["xp"][member_id] // 100)
-    return level
+    return 1 + (memori["xp"][member_id] // 100)
 
 
 def bos_jem_evaluasi_performa(memori, state):
-    """Bos Jem menarik data engagement Reel terbaru dari Graph API untuk melatih Raka & Tari."""
     if not FB_PAGE_ID or not FB_PAGE_ACCESS_TOKEN:
         return
 
@@ -284,7 +377,7 @@ def bos_jem_evaluasi_performa(memori, state):
 
         if baru_dievaluasi > 0:
             tambah_xp(memori, "raka", 15)
-            tambah_log(state, f"Self-Learning: Bos Jem mengevaluasi {baru_dievaluasi} metrik Reel terbaru untuk meningkatkan insting Raka.")
+            tambah_log(state, f"Self-Learning: Bos Jem mengevaluasi {baru_dievaluasi} metrik Reel terbaru.")
     except Exception as e:
         print(f"[Learning Eval Warning] {e}")
 
@@ -388,9 +481,9 @@ def panggil_gemini_text(prompt_teks, timeout_sec=90, temp=0.75):
     return _request_gemini(payload, timeout_sec=timeout_sec)
 
 
-def perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, memori, state):
+def perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, memori, character, state):
     raka_lvl = 1 + (memori["xp"].get("raka", 0) // 100)
-    update_crew(state, "raka", "Working", f"[Lvl.{raka_lvl}] Merancang konsep unik + koreografi karakter...")
+    update_crew(state, "raka", "Working", f"[Lvl.{raka_lvl}] Merancang naskah {character['name']} ({character['shape']})...")
 
     jumlah_segmen = random.choice([7, 8, 9])
     kandidat_gaya = [g for g in VISUAL_SYSTEMS if g["name"] not in riwayat_gaya[-2:]] or VISUAL_SYSTEMS
@@ -410,12 +503,16 @@ def perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, memori, state):
 
     winning_context = ""
     if memori.get("winning_hooks"):
-        winning_context = f"\nSELF-LEARNING INSIGHTS (Hooks that performed well in past videos):\n{json.dumps(memori['winning_hooks'][-5:])}\n"
+        winning_context = f"\nSELF-LEARNING INSIGHTS (Hooks that performed well previously):\n{json.dumps(memori['winning_hooks'][-5:])}\n"
 
     prompt = f"""
-You are RAKA (Level {raka_lvl}), the evolving creative director & motion storyboarder for "{CHANNEL_NAME}" Facebook Reels.
-Create a completely original US English visual metaphor story in the domain: "{chosen_angle}".
-Every post MUST feel like a brand-new video—never reuse past structures or clichés.
+You are RAKA (Level {raka_lvl}), the creative director & motion storyboarder for "{CHANNEL_NAME}" Facebook Reels.
+Write a completely original US English visual metaphor story in the domain: "{chosen_angle}".
+
+HOST CHARACTER FOR THIS VIDEO:
+- Name: {character['name']} ({character['shape']})
+- Personality: {character['personality']}
+In scene 0, {character['name']} can briefly introduce themselves (e.g., "Hi, I'm {character['name']}." in the speech bubble or narration). Every line should reflect {character['name']}'s personality!
 {winning_context}
 Visual System: "{chosen_style['name']}" (Layout: {chosen_style['layout_mode']})
 Randomizer seed: {seed_acak}
@@ -427,10 +524,11 @@ Requirements:
 - Exact number of segments: {jumlah_segmen}
 - Each segment "text": 10 to 13 words in crisp, natural US English voiceover narration (~4.5 seconds spoken).
 - Each segment "headline": 3 to 5 punchy uppercase words (ASCII only, no emojis) with 1 "highlight_word" taken directly from the headline.
-- Each segment "tag": 2-word stage label (e.g., "01 // TRAP", "02 // MECHANISM", "08 // SHIFT").
-- Each segment "metric_label": short 2-3 word HUD telemetry label (e.g., "FOCUS: 14%", "SIGNAL: 99%").
-- Each segment "character_mood": Choose ONE mood for our animated host character from: {json.dumps(CHARACTER_MOODS)}.
-- Each segment "custom_visual_brief": Concrete geometric/vector motion choreography instructions for an HTML5 Canvas animator (specify exact shapes, physics, trajectories, counters, graphs, or object transformations).
+- Each segment "tag": 2-word stage label (e.g., "01 // HOOK", "02 // BAIT", "07 // SHIFT").
+- Each segment "metric_label": short 2-3 word HUD telemetry label (e.g., "ANCHOR: ON", "FOCUS: 94%").
+- Each segment "character_mood": Choose ONE mood from: {json.dumps(CHARACTER_MOODS)}.
+- Each segment "bubble_text": Very short 2-3 word speech bubble reaction from {character['name']} (e.g., "Hi, I'm {character['name']}!", "So pricey!", "What a deal!", "Pause first.", "You got this!").
+- Each segment "custom_visual_brief": Concrete geometric/vector motion choreography instructions for an HTML5 Canvas animator (keep visuals centered/upper inside the card so bottom-left stays clear for the character).
 
 Return ONLY a valid JSON object:
 {{
@@ -443,10 +541,11 @@ Return ONLY a valid JSON object:
       "text": "10-13 words spoken voiceover narration...",
       "headline": "3-5 PUNCHY WORDS",
       "highlight_word": "PUNCHY",
-      "tag": "01 // STAGE",
-      "metric_label": "SIGNAL: 98%",
+      "tag": "01 // HOOK",
+      "metric_label": "ANCHOR: ON",
       "character_mood": "explaining",
-      "custom_visual_brief": "Concrete HTML5 Canvas geometric animation choreography for this exact scene..."
+      "bubble_text": "Hi, I'm {character['name']}!",
+      "custom_visual_brief": "Concrete HTML5 Canvas geometric animation choreography..."
     }}
   ]
 }}
@@ -465,44 +564,42 @@ Return ONLY a valid JSON object:
         raise RuntimeError("Raka gagal membuat konsep Motion Graphic baru dari Gemini.")
 
     data_naskah["visual_system"] = chosen_style
+    data_naskah["character"] = character
 
     page_link = f"https://www.facebook.com/{FB_PAGE_ID}" if FB_PAGE_ID else "https://www.facebook.com/"
     state["watchlist"] = [{
         "title": data_naskah["topic"],
         "url": page_link,
         "engagement_score": random.randint(280000, 920000),
-        "dub_type": f"{chosen_style['layout_mode'].upper()} • {len(data_naskah['segments'])} Scenes + Host"
+        "dub_type": f"{character['name'].upper()} ({character['shape']}) • {len(data_naskah['segments'])} Scenes"
     }]
 
     os.makedirs(STORYBOARD_DIR, exist_ok=True)
     safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", data_naskah["topic"][:35]).strip("_") or "motionpulse_reel"
     simpan_json(os.path.join(STORYBOARD_DIR, f"{safe_stem}_fb.json"), data_naskah)
 
-    update_crew(state, "raka", "Standby", f"[Lvl.{raka_lvl}] Konsep '{data_naskah['topic'][:18]}...' siap!")
-    tambah_log(state, f"Raka (Lvl.{raka_lvl}) menyerahkan storyboard '{data_naskah['topic']}' ({chosen_style['name']}, {len(data_naskah['segments'])} scene).")
+    update_crew(state, "raka", "Standby", f"[Lvl.{raka_lvl}] Naskah {character['name']} siap!")
+    tambah_log(state, f"Raka (Lvl.{raka_lvl}) menyerahkan storyboard '{data_naskah['topic']}' (Host: {character['name']} / {character['shape']}).")
     return data_naskah
 
 
-async def _sintesis_satu_segmen(teks, out_mp3, ffmpeg_bin):
-    kandidat_suara = [
-        "en-US-GuyNeural",
-        "en-US-ChristopherNeural",
-        "en-US-EricNeural",
-        "en-US-AriaNeural",
-        "en-US-AndrewNeural"
-    ]
-    random.shuffle(kandidat_suara)
+async def _sintesis_satu_segmen(teks, out_mp3, ffmpeg_bin, character):
+    """Menggunakan suara tetap milik karakter agar konsisten di seluruh video."""
+    voice = character["voice"]
+    rate = character.get("rate", "+0%")
+    pitch = character.get("pitch", "+0Hz")
 
-    for voice in kandidat_suara[:3]:
+    for attempt in range(3):
         try:
-            communicate = edge_tts.Communicate(teks, voice=voice, rate="-2%", pitch="-2Hz")
+            communicate = edge_tts.Communicate(teks, voice=voice, rate=rate, pitch=pitch)
             await communicate.save(out_mp3)
             if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 1000:
                 return
         except Exception as e:
-            print(f"[TTS Retry] Voice {voice} gagal ({e}), mencoba fallback...")
+            print(f"[TTS Retry] Voice {voice} ({character['name']}) gagal percobaan {attempt + 1}: {e}")
             await asyncio.sleep(1.5)
 
+    # Fallback darurat jika edge-tts down
     raw_gtts = f"{out_mp3}_raw.mp3"
     tts = gTTS(text=teks, lang="en", tld="com", slow=False)
     tts.save(raw_gtts)
@@ -511,7 +608,7 @@ async def _sintesis_satu_segmen(teks, out_mp3, ffmpeg_bin):
         [
             ffmpeg_bin, "-y", "-loglevel", "error",
             "-i", raw_gtts,
-            "-af", "asetrate=24000*0.92,aresample=24000,atempo=1.08",
+            "-af", "asetrate=24000*0.96,aresample=24000,atempo=1.04",
             "-c:a", "libmp3lame", "-q:a", "2",
             out_mp3
         ],
@@ -521,20 +618,25 @@ async def _sintesis_satu_segmen(teks, out_mp3, ffmpeg_bin):
         os.remove(raw_gtts)
 
 
-async def _buat_audio_dan_timeline(segments, audio_path, ffmpeg_bin):
+async def _buat_audio_dan_timeline(segments, audio_path, ffmpeg_bin, character, fps=30):
     temp_parts = []
     timeline = []
     cursor = 0.0
 
     for idx, s in enumerate(segments):
         part_mp3 = f"{audio_path}_part_{idx}.mp3"
-        await _sintesis_satu_segmen(s["text"], part_mp3, ffmpeg_bin)
+        await _sintesis_satu_segmen(s["text"], part_mp3, ffmpeg_bin, character)
         dur = get_audio_duration_sec(part_mp3, ffmpeg_bin)
+        amp_env = _ekstrak_envelope_volume(part_mp3, ffmpeg_bin, fps=fps)
         temp_parts.append(part_mp3)
 
         mood = s.get("character_mood", "explaining")
         if mood not in CHARACTER_MOODS:
             mood = "explaining"
+
+        bubble = (s.get("bubble_text") or "").strip()
+        if not bubble:
+            bubble = f"Hi, I'm {character['name']}!" if idx == 0 else "Watch this!"
 
         timeline.append({
             "index": idx,
@@ -545,12 +647,14 @@ async def _buat_audio_dan_timeline(segments, audio_path, ffmpeg_bin):
             "headline": s.get("headline", ""),
             "highlight_word": s.get("highlight_word", ""),
             "tag": s.get("tag", f"0{idx + 1} // STAGE"),
-            "metric_label": s.get("metric_label", "FOCUS: 100%"),
+            "metric_label": s.get("metric_label", "SIGNAL: 100%"),
             "character_mood": mood,
+            "bubble_text": bubble[:28],
+            "amp": amp_env,
             "custom_visual_brief": s.get("custom_visual_brief", "")
         })
         cursor += dur
-        await asyncio.sleep(0.4)
+        await asyncio.sleep(0.35)
 
     concat_list = f"{audio_path}_list.txt"
     with open(concat_list, "w", encoding="utf-8") as cf:
@@ -616,7 +720,7 @@ def _tari_tulis_kode_visual_unik(data_naskah, timeline, memori):
     lessons_text = "\n".join(f"- {l}" for l in memori.get("tari_lessons", [])[-8:])
 
     prompt = f"""
-You are TARI (Level {tari_lvl}), an evolving HTML5 Canvas 2D motion graphics engineer.
+You are TARI (Level {tari_lvl}), an elite HTML5 Canvas 2D motion graphics engineer.
 Write ONLY a rock-solid, bug-free JavaScript function named `drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE)` that draws bespoke vector motion graphics for EACH scene of this video.
 
 Topic: {json.dumps(data_naskah.get("topic"))}
@@ -630,10 +734,9 @@ LEARNED ENGINEERING LESSONS FROM PAST RENDERS:
 CRITICAL ANTI-BUG RULES:
 1. Output ONLY raw JavaScript code defining `function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{ ... }}`. NO markdown fences, NO backticks, NO explanations.
 2. `seg.index` goes from 0 to {len(timeline) - 1}. Implement `switch (seg.index)` with a distinct case for EVERY scene index (0..{len(timeline) - 1}) plus a `default:` case.
-3. Always start with `ctx.save(); ctx.translate(cx, cy);` and end with `ctx.restore();`. Draw within `[-340, 340]` on X and `[-300, 300]` on Y.
+3. Always start with `ctx.save(); ctx.translate(cx, cy - 60);` and end with `ctx.restore();` so the bottom area of the card stays clear for the host character! Draw within `[-320, 320]` on X and `[-220, 170]` on Y.
 4. Use ONLY standard Canvas 2D methods (`beginPath`, `moveTo`, `lineTo`, `arc`, `rect`, `stroke`, `fill`, `rotate`, `scale`, `fillText`). Avoid `roundRect` inside `drawCustomScene`.
 5. Guard all divisions (`Math.max(0.001, ...)`), declare all variables with `const`/`let`, and NEVER reference external images or DOM APIs.
-6. Make animations rich, geometric, smooth (`const ease = 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 3);`), using `PALETTE.accent`, `PALETTE.highlight`, and `#FFFFFF`.
 """
     last_err = ""
     for attempt in range(2):
@@ -644,7 +747,6 @@ CRITICAL ANTI-BUG RULES:
             return raw_js
         last_err = err_detail
 
-    # Simpan pelajaran baru dari kegagalan agar Tari semakin pintar
     lesson = f"Avoid JS syntax issue: {last_err}"
     if lesson not in memori["tari_lessons"]:
         memori["tari_lessons"].append(lesson)
@@ -654,100 +756,79 @@ CRITICAL ANTI-BUG RULES:
 
 def _bangun_html_motion_engine(html_path, data_naskah, timeline, custom_js_code):
     vsys = data_naskah["visual_system"]
+    character = data_naskah["character"]
     vsys_json = json.dumps(vsys)
+    char_json = json.dumps(character)
     timeline_json = json.dumps(timeline)
     topic_seed = int(hashlib.sha256(data_naskah.get("topic", "seed").encode("utf-8")).hexdigest()[:8], 16)
 
     procedural_js = f"""
 function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{
   ctx.save();
-  ctx.translate(cx, cy);
+  ctx.translate(cx, cy - 60);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = 1 - Math.pow(1 - clamp(p, 0, 1), 3);
   const smooth = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
   const seed = ({topic_seed} + seg.index * 7919) >>> 0;
-  const mode = (seed + seg.index) % 6;
+  const mode = (seed + seg.index) % 5;
 
   if (mode === 0) {{
-    const rings = 3 + (seed % 3);
+    const rings = 3;
     ctx.fillStyle = PALETTE.highlight;
     ctx.beginPath(); ctx.arc(0, 0, 26 + Math.sin(t * 5) * 4, 0, Math.PI * 2); ctx.fill();
     for (let r = 1; r <= rings; r++) {{
-      const rad = r * 72;
-      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      const rad = r * 62;
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
       ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
-      const startA = (seed % 6) + r * 1.3 + t * (1.8 - r * 0.25);
-      const ang = startA * (1 - smooth);
+      const ang = (seed % 6) + r * 1.3 + t * (1.8 - r * 0.25);
       ctx.fillStyle = r % 2 === 0 ? PALETTE.highlight : PALETTE.accent;
-      ctx.beginPath(); ctx.arc(Math.cos(ang) * rad, Math.sin(ang) * rad, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(Math.cos(ang) * rad, Math.sin(ang) * rad, 13, 0, Math.PI * 2); ctx.fill();
     }}
   }} else if (mode === 1) {{
-    const cols = 6 + (seed % 4);
-    const barW = 46;
-    const gap = 22;
+    const cols = 6;
+    const barW = 42, gap = 20;
     const totalW = cols * barW + (cols - 1) * gap;
     for (let i = 0; i < cols; i++) {{
-      const ratio = ((i + 1) / cols);
-      const targetH = 60 + Math.pow(ratio, 1.5) * 320;
-      const curH = targetH * ease;
+      const ratio = (i + 1) / cols;
+      const curH = (50 + Math.pow(ratio, 1.4) * 210) * ease;
       const bx = -totalW / 2 + i * (barW + gap);
       ctx.fillStyle = i === cols - 1 ? PALETTE.highlight : PALETTE.accent;
-      ctx.globalAlpha = 0.35 + 0.65 * ratio;
-      ctx.fillRect(bx, 180 - curH, barW, curH);
+      ctx.globalAlpha = 0.4 + 0.6 * ratio;
+      ctx.fillRect(bx, 110 - curH, barW, curH);
     }}
     ctx.globalAlpha = 1;
   }} else if (mode === 2) {{
     ctx.strokeStyle = PALETTE.accent;
     ctx.lineWidth = 7;
     ctx.beginPath();
-    const freq = 0.018 + (seed % 5) * 0.004;
-    for (let x = -310; x <= 310; x += 6) {{
-      const clean = Math.sin(x * freq - t * 5) * 110;
-      const noise = Math.sin(x * 0.11 + t * 12) * 65 * (1 - smooth);
-      const y = clean + noise;
-      if (x === -310) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    for (let x = -280; x <= 280; x += 6) {{
+      const y = Math.sin(x * 0.02 - t * 5) * 85 + Math.sin(x * 0.11 + t * 12) * 45 * (1 - smooth);
+      if (x === -280) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }}
     ctx.stroke();
   }} else if (mode === 3) {{
-    const sides = 3 + ((seed + seg.index) % 6);
-    for (let layer = 0; layer < 4; layer++) {{
+    const sides = 3 + ((seed + seg.index) % 5);
+    for (let layer = 0; layer < 3; layer++) {{
       ctx.save();
-      ctx.rotate(t * (layer % 2 === 0 ? 0.55 : -0.4) * (1 - smooth * 0.7) + layer * 0.35);
+      ctx.rotate(t * (layer % 2 === 0 ? 0.5 : -0.4));
       ctx.strokeStyle = layer === 0 ? PALETTE.highlight : PALETTE.accent;
-      ctx.globalAlpha = 1 - layer * 0.2;
       ctx.lineWidth = 5;
-      const rad = (75 + layer * 55) * (0.4 + 0.6 * ease);
+      const rad = (65 + layer * 48) * (0.45 + 0.55 * ease);
       ctx.beginPath();
       for (let s = 0; s <= sides; s++) {{
         const a = (s / sides) * Math.PI * 2;
-        const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
-        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        if (s === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
       }}
       ctx.closePath(); ctx.stroke();
       ctx.restore();
     }}
-  }} else if (mode === 4) {{
-    const rays = 5 + (seed % 4);
-    for (let i = 0; i < rays; i++) {{
-      const off = (i - (rays - 1) / 2) * 58;
-      ctx.strokeStyle = 'rgba(255,255,255,0.32)';
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(-310, off); ctx.lineTo(-30, off * 0.2); ctx.stroke();
-    }}
-    ctx.strokeStyle = PALETTE.accent;
-    ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(95, 80); ctx.lineTo(-95, 80); ctx.closePath(); ctx.stroke();
-    ctx.strokeStyle = PALETTE.highlight;
-    ctx.lineWidth = 12;
-    ctx.beginPath(); ctx.moveTo(45, 0); ctx.lineTo(45 + 275 * ease, 0); ctx.stroke();
   }} else {{
-    const count = 6;
+    const count = 5;
     const pts = [];
     for (let i = 0; i < count; i++) {{
-      const x = -260 + (i / (count - 1)) * 520;
-      const y = Math.sin(i * 1.7 + (seed % 5)) * 120 - i * 22;
-      pts.push({{ x, y }});
+      pts.push({{ x: -220 + (i / (count - 1)) * 440, y: Math.sin(i * 1.8) * 75 - i * 16 }});
     }}
     const prog = ease * (count - 1);
     ctx.strokeStyle = PALETTE.accent;
@@ -760,8 +841,8 @@ function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{
     ctx.stroke();
     for (let i = 0; i < count; i++) {{
       const on = prog >= i - 0.1;
-      ctx.fillStyle = on ? PALETTE.highlight : 'rgba(255,255,255,0.25)';
-      ctx.beginPath(); ctx.arc(pts[i].x, pts[i].y, on ? 18 : 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = on ? PALETTE.highlight : 'rgba(255,255,255,0.28)';
+      ctx.beginPath(); ctx.arc(pts[i].x, pts[i].y, on ? 16 : 10, 0, Math.PI * 2); ctx.fill();
     }}
   }}
   ctx.restore();
@@ -788,6 +869,7 @@ const ctx = canvas.getContext('2d');
 const W = 1080, H = 1920;
 
 const PALETTE = __VSYS_JSON__;
+const CHARACTER = __CHAR_JSON__;
 const TIMELINE = __TIMELINE_JSON__;
 
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
@@ -816,82 +898,114 @@ function wrapLines(text, maxWidth, font) {
 }
 
 // ==========================================
-// KARAKTER HOST ANIMASI (Selalu tampil di tiap video)
+// 5 KARAKTER: Pip (robot), Miso (blob), Sage (droplet), Juno (capsule), Bolt (hexagon)
 // ==========================================
-function drawHostCharacter(ctx, x, y, scale, mood, t, isSpeaking, PALETTE) {
+function drawMascotCharacter(ctx, x, y, scale, mood, t, mouthOpen, bubbleText, charCfg) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(scale, scale);
 
-  const bob = Math.sin(t * 3.8) * 5;
-  const headTilt = mood === 'thinking' ? -0.14 : (mood === 'pointing' ? 0.08 : Math.sin(t * 1.9) * 0.04);
-  const blink = (t % 3.6) > 3.45;
-  const talkAmt = isSpeaking ? (0.35 + Math.abs(Math.sin(t * 18)) * 0.65) : 0.12;
+  const bob = Math.sin(t * 4.2) * 5;
+  const blink = (t % 3.4) > 3.25;
+  const cMain = charCfg.color || '#38BDF8';
+  const cDark = charCfg.color_dark || '#0284C7';
+  const cAcc = charCfg.accent || '#7DD3FC';
+  const shape = charCfg.shape || 'robot';
 
-  // Aura lingkaran latar belakang karakter
-  ctx.fillStyle = PALETTE.accent;
-  ctx.globalAlpha = 0.14 + Math.sin(t * 4) * 0.03;
-  ctx.beginPath(); ctx.arc(0, -10, 128, 0, Math.PI * 2); ctx.fill();
-  ctx.globalAlpha = 1;
+  // Bayangan lantai lembut
+  ctx.fillStyle = 'rgba(0,0,0,0.32)';
+  ctx.beginPath(); ctx.ellipse(0, 76, 56, 12, 0, 0, Math.PI * 2); ctx.fill();
 
-  // Bahu / Jaket Host
-  ctx.fillStyle = PALETTE.host_suit || '#1E293B';
-  ctx.strokeStyle = PALETTE.accent;
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(-78, 118 + bob * 0.4);
-  ctx.quadraticCurveTo(-82, 34 + bob, -30, 22 + bob);
-  ctx.lineTo(30, 22 + bob);
-  ctx.quadraticCurveTo(82, 34 + bob, 78, 118 + bob * 0.4);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
+  // Tangan & Kaki bergerak sesuai mood
+  const waveL = mood === 'celebrate' ? -Math.abs(Math.sin(t * 9)) * 42 : Math.sin(t * 4.5) * 10;
+  const waveR = (mood === 'pointing' || mood === 'explaining' || mood === 'celebrate')
+    ? -26 - Math.abs(Math.sin(t * 7.5)) * 22
+    : Math.sin(t * 4.5 + 1) * 10;
 
-  // Aksen Kerah / Dasi
-  ctx.fillStyle = PALETTE.highlight;
-  ctx.beginPath();
-  ctx.moveTo(-18, 22 + bob);
-  ctx.lineTo(18, 22 + bob);
-  ctx.lineTo(0, 62 + bob);
-  ctx.closePath();
-  ctx.fill();
+  // Kaki
+  ctx.strokeStyle = cDark;
+  ctx.lineWidth = 10;
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-22, 46 + bob * 0.4); ctx.lineTo(-24, 70); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(22, 46 + bob * 0.4); ctx.lineTo(24, 70); ctx.stroke();
 
-  // Leher
-  ctx.fillStyle = '#F2C9A5';
-  ctx.fillRect(-15, -2 + bob, 30, 30);
+  // Lengan Kiri & Kanan
+  ctx.strokeStyle = cMain;
+  ctx.lineWidth = 12;
+  ctx.beginPath(); ctx.moveTo(-48, 8 + bob); ctx.lineTo(-78, -4 + waveL + bob); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(48, 8 + bob); ctx.lineTo(80, -8 + waveR + bob); ctx.stroke();
 
-  // Kepala dengan tilt dinamis
+  ctx.fillStyle = cAcc;
+  ctx.beginPath(); ctx.arc(-78, -4 + waveL + bob, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(80, -8 + waveR + bob, 9, 0, Math.PI * 2); ctx.fill();
+
+  // Badan sesuai bentuk karakter
   ctx.save();
-  ctx.translate(0, -48 + bob);
-  ctx.rotate(headTilt);
+  ctx.translate(0, bob);
+  ctx.fillStyle = cMain;
+  ctx.strokeStyle = cDark;
+  ctx.lineWidth = 5;
 
-  // Rambut belakang
-  ctx.fillStyle = '#0F172A';
-  ctx.beginPath(); ctx.arc(0, -10, 58, Math.PI, Math.PI * 2); ctx.fill();
-
-  // Wajah
-  ctx.fillStyle = '#F5D0B0';
-  ctx.beginPath();
-  ctx.ellipse(0, 2, 48, 54, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Kacamata / Visor Khas Motion Pulse
-  ctx.strokeStyle = PALETTE.highlight;
-  ctx.lineWidth = 4;
-  ctx.fillStyle = 'rgba(255,255,255,0.12)';
-  ctx.beginPath(); ctx.roundRect(-42, -16, 36, 26, 8); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.roundRect(6, -16, 36, 26, 8); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(-6, -4); ctx.lineTo(6, -4); ctx.stroke();
-
-  // Mata + Kedipan Alami
-  ctx.fillStyle = '#0F172A';
-  if (blink) {
-    ctx.fillRect(-32, -3, 18, 3);
-    ctx.fillRect(14, -3, 18, 3);
+  if (shape === 'robot') {
+    // Antena Pip
+    ctx.beginPath(); ctx.moveTo(0, -52); ctx.lineTo(0, -76); ctx.stroke();
+    ctx.fillStyle = cAcc;
+    ctx.beginPath(); ctx.arc(0, -80, 9, 0, Math.PI * 2); ctx.fill();
+    // Badan kotak membulat
+    ctx.fillStyle = cMain;
+    ctx.beginPath(); ctx.roundRect(-52, -52, 104, 102, 22); ctx.fill(); ctx.stroke();
+    // Highlight pipi/layar dalam
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    ctx.beginPath(); ctx.roundRect(-42, -40, 84, 76, 14); ctx.fill();
+  } else if (shape === 'blob') {
+    ctx.beginPath();
+    ctx.moveTo(0, -58);
+    ctx.bezierCurveTo(60, -58, 66, 12, 52, 46);
+    ctx.quadraticCurveTo(0, 62, -52, 46);
+    ctx.bezierCurveTo(-66, 12, -60, -58, 0, -58);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  } else if (shape === 'droplet') {
+    ctx.beginPath();
+    ctx.moveTo(0, -74);
+    ctx.bezierCurveTo(46, -18, 62, 16, 46, 44);
+    ctx.quadraticCurveTo(0, 66, -46, 44);
+    ctx.bezierCurveTo(-62, 16, -46, -18, 0, -74);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  } else if (shape === 'capsule') {
+    ctx.beginPath(); ctx.roundRect(-44, -68, 88, 122, 44); ctx.fill(); ctx.stroke();
   } else {
-    const eyeY = mood === 'thinking' ? -6 : -3;
-    ctx.beginPath(); ctx.arc(-24, eyeY, 5.5, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(24, eyeY, 5.5, 0, Math.PI * 2); ctx.fill();
+    // Hexagon (Bolt)
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 - Math.PI / 6;
+      const hx = Math.cos(a) * 58, hy = Math.sin(a) * 56;
+      if (i === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+    }
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  }
+
+  // Mata & Ekspresi
+  if (blink) {
+    ctx.strokeStyle = '#0F172A';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-26, -12); ctx.lineTo(-10, -12); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(10, -12); ctx.lineTo(26, -12); ctx.stroke();
+  } else {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.ellipse(-18, -12, 12, 14, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(18, -12, 12, 14, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0F172A';
+    const lookX = mood === 'thinking' ? 3 : (mood === 'pointing' ? 4 : 0);
+    const lookY = mood === 'thinking' ? -4 : 0;
+    ctx.beginPath(); ctx.arc(-18 + lookX, -12 + lookY, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(18 + lookX, -12 + lookY, 6, 0, Math.PI * 2); ctx.fill();
+    // Kilau mata
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.arc(-20 + lookX, -15 + lookY, 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(16 + lookX, -15 + lookY, 2.5, 0, Math.PI * 2); ctx.fill();
   }
 
   // Alis Ekspresif
@@ -899,58 +1013,72 @@ function drawHostCharacter(ctx, x, y, scale, mood, t, isSpeaking, PALETTE) {
   ctx.lineWidth = 4;
   ctx.beginPath();
   if (mood === 'alert') {
-    ctx.moveTo(-36, -24); ctx.lineTo(-14, -30);
-    ctx.moveTo(14, -30); ctx.lineTo(36, -24);
+    ctx.moveTo(-30, -28); ctx.lineTo(-8, -34);
+    ctx.moveTo(8, -34); ctx.lineTo(30, -28);
   } else if (mood === 'confident' || mood === 'celebrate') {
-    ctx.moveTo(-36, -26); ctx.lineTo(-14, -22);
-    ctx.moveTo(14, -22); ctx.lineTo(36, -26);
-  } else {
-    ctx.moveTo(-36, -23); ctx.lineTo(-14, -23);
-    ctx.moveTo(14, -23); ctx.lineTo(36, -23);
+    ctx.moveTo(-30, -30); ctx.lineTo(-10, -26);
+    ctx.moveTo(10, -26); ctx.lineTo(30, -30);
   }
   ctx.stroke();
 
-  // Mulut Lip-Sync Sederhana
-  ctx.fillStyle = mood === 'alert' ? '#991B1B' : '#7C2D12';
-  ctx.beginPath();
-  if (mood === 'confident' || mood === 'celebrate') {
-    ctx.arc(0, 22, 16, 0, Math.PI);
-    ctx.fill();
-  } else {
-    ctx.ellipse(0, 25, 13, 4 + talkAmt * 8, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Gaya Rambut Atas
+  // Mulut Lip-Sync mengikuti volume narasi asli
+  const mH = 4 + clamp(mouthOpen, 0, 1) * 18;
   ctx.fillStyle = '#0F172A';
   ctx.beginPath();
-  ctx.arc(0, -14, 52, Math.PI * 1.05, Math.PI * 1.95);
-  ctx.lineTo(48, -28);
-  ctx.quadraticCurveTo(0, -68, -48, -28);
-  ctx.closePath();
-  ctx.fill();
-
+  if ((mood === 'confident' || mood === 'celebrate') && mouthOpen < 0.25) {
+    ctx.arc(0, 14, 16, 0.1 * Math.PI, 0.9 * Math.PI);
+    ctx.fill();
+  } else {
+    ctx.ellipse(0, 18, 14, mH * 0.65, 0, 0, Math.PI * 2);
+    ctx.fill();
+    if (mouthOpen > 0.35) {
+      ctx.fillStyle = '#F43F5E';
+      ctx.beginPath(); ctx.ellipse(0, 18 + mH * 0.25, 8, mH * 0.28, 0, 0, Math.PI * 2); ctx.fill();
+    }
+  }
   ctx.restore();
 
-  // Gestur Tangan Berdasarkan Mood
-  ctx.fillStyle = '#F5D0B0';
-  ctx.strokeStyle = PALETTE.accent;
-  ctx.lineWidth = 3;
-  if (mood === 'pointing' || mood === 'explaining') {
-    const wave = Math.sin(t * 7) * 10;
-    ctx.beginPath(); ctx.arc(82, 22 + wave + bob, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  } else if (mood === 'thinking') {
-    ctx.beginPath(); ctx.arc(28, -2 + bob, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  } else if (mood === 'celebrate') {
-    const jump = Math.abs(Math.sin(t * 9)) * 18;
-    ctx.beginPath(); ctx.arc(-84, -18 - jump, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(84, -18 - jump, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  } else if (mood === 'alert') {
-    ctx.beginPath(); ctx.arc(84, -12 + Math.sin(t * 14) * 5, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = PALETTE.highlight;
-    ctx.font = '900 42px Arial, sans-serif';
-    ctx.fillText('!', 76, -42 + Math.sin(t * 10) * 6);
+  // Balon Ucapan Pendek di kanan karakter
+  if (bubbleText) {
+    ctx.save();
+    ctx.font = '700 26px Inter, Arial, sans-serif';
+    const bw = Math.max(150, ctx.measureText(bubbleText).width + 44);
+    const bh = 58;
+    const bx = 74, by = -68;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.shadowColor = 'rgba(0,0,0,0.28)';
+    ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 20); ctx.fill();
+    ctx.shadowBlur = 0;
+    // Ekor balon
+    ctx.beginPath();
+    ctx.moveTo(bx + 4, by + 26);
+    ctx.lineTo(bx - 16, by + 38);
+    ctx.lineTo(bx + 8, by + 44);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#0F172A';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(bubbleText, bx + bw / 2, by + bh / 2 + 1);
+    ctx.restore();
   }
+
+  // Name Badge kapsul kecil di kanan bawah karakter
+  ctx.save();
+  ctx.font = '800 18px Inter, Arial, sans-serif';
+  const badgeText = (charCfg.name || 'HOST').toUpperCase();
+  const nw = ctx.measureText(badgeText).width + 28;
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+  ctx.strokeStyle = cMain;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.roundRect(62, 54, nw, 32, 16); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = cAcc;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(badgeText, 62 + nw / 2, 71);
+  ctx.restore();
 
   ctx.restore();
 }
@@ -1015,9 +1143,19 @@ window.renderAtTime = function(t) {
   }
 
   const dur = Math.max(0.1, seg.end - seg.start);
-  const p = clamp((t - seg.start) / dur, 0, 1);
+  const localT = clamp(t - seg.start, 0, dur);
+  const p = clamp(localT / dur, 0, 1);
   const popIn = easeOutBack(clamp(p / 0.16, 0, 1));
   const layout = PALETTE.layout_mode || 'floating_stage';
+
+  // Hitung bukaan mulut dari volume audio asli (lip-sync)
+  let mouthOpen = 0;
+  if (seg.amp && seg.amp.length > 0) {
+    const idxAmp = Math.min(seg.amp.length - 1, Math.floor(localT * 30));
+    mouthOpen = seg.amp[idxAmp] || 0;
+  } else if (p < 0.94) {
+    mouthOpen = 0.25 + Math.abs(Math.sin(t * 16)) * 0.65;
+  }
 
   drawDynamicBackground(t);
 
@@ -1039,17 +1177,17 @@ window.renderAtTime = function(t) {
   }
 
   let headY = 330;
-  let cardX = 90, cardY = 520, cardW = 900, cardH = 810;
-  let subY = 1445;
+  let cardX = 90, cardY = 500, cardW = 900, cardH = 860;
+  let subY = 1480;
 
   if (layout === 'editorial_split') {
-    cardY = 180; cardH = 740;
-    headY = 1030;
-    subY = 1260;
+    cardY = 180; cardH = 780;
+    headY = 1080;
+    subY = 1310;
   } else if (layout === 'full_bleed_minimal') {
-    cardX = 40; cardY = 470; cardW = 1000; cardH = 880;
+    cardX = 40; cardY = 460; cardW = 1000; cardH = 910;
   } else if (layout === 'hud_frame') {
-    cardX = 75; cardY = 500; cardW = 930; cardH = 830;
+    cardX = 75; cardY = 490; cardW = 930; cardH = 870;
   }
 
   if (layout !== 'editorial_split') {
@@ -1101,6 +1239,7 @@ window.renderAtTime = function(t) {
   });
   ctx.restore();
 
+  // Main Card
   ctx.save();
   if (layout !== 'full_bleed_minimal') {
     ctx.fillStyle = 'rgba(13, 20, 38, 0.72)';
@@ -1120,15 +1259,25 @@ window.renderAtTime = function(t) {
   ctx.textAlign = 'right';
   ctx.fillStyle = PALETTE.accent;
   ctx.fillText((seg.metric_label || 'SIGNAL: 100%').toUpperCase(), cardX + cardW - 34, cardY + 46);
+
+  // Karakter Maskot di dalam pojok kiri bawah card (seperti referensi)
+  drawMascotCharacter(
+    ctx,
+    cardX + 135,
+    cardY + cardH - 115,
+    1.15,
+    seg.character_mood || 'explaining',
+    t,
+    mouthOpen,
+    seg.bubble_text || '',
+    CHARACTER
+  );
   ctx.restore();
 
-  // Render Karakter Host di pojok kiri bawah panggung (selalu hadir & lip-sync)
-  const isSpeaking = p < 0.94;
-  drawHostCharacter(ctx, 185, 1690, 0.95, seg.character_mood || 'explaining', t, isSpeaking, PALETTE);
-
+  // Subtitle Karaoke di bawah card
   ctx.save();
   const subFont = '600 38px Inter, Arial, sans-serif';
-  const subLines = wrapLines(seg.text || '', 680, subFont);
+  const subLines = wrapLines(seg.text || '', 880, subFont);
   const allWords = (seg.text || '').split(' ');
   const activeWordIdx = Math.floor(p * allWords.length);
   let globalWordCounter = 0;
@@ -1138,7 +1287,7 @@ window.renderAtTime = function(t) {
     ctx.font = subFont;
     const spW = ctx.measureText(' ').width;
     const lineW = words.reduce((acc, w, idx) => acc + ctx.measureText(w).width + (idx > 0 ? spW : 0), 0);
-    let wx = 640 - lineW / 2;
+    let wx = W / 2 - lineW / 2;
     const wy = subY + lIdx * 54;
 
     words.forEach(w => {
@@ -1157,7 +1306,7 @@ window.renderAtTime = function(t) {
   ctx.font = '700 25px Inter, Arial, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.42)';
   ctx.textAlign = 'center';
-  ctx.fillText('@MotionPulse  •  MENTAL MODELS', 640, 1790);
+  ctx.fillText('@MotionPulse  •  MENTAL MODELS', W / 2, 1780);
   ctx.restore();
 };
 </script>
@@ -1167,6 +1316,7 @@ window.renderAtTime = function(t) {
     html_code = (
         html_code
         .replace("__VSYS_JSON__", vsys_json)
+        .replace("__CHAR_JSON__", char_json)
         .replace("__TIMELINE_JSON__", timeline_json)
         .replace("__CUSTOM_SCENE_JS__", active_scene_js)
     )
@@ -1260,6 +1410,7 @@ def perintahkan_tari_render_reel(data_naskah, memori, state):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(GENERATED_JOBS_DIR, exist_ok=True)
 
+    character = data_naskah["character"]
     tari_lvl = 1 + (memori["xp"].get("tari", 0) // 100)
     fps = 30
     ts = waktu_wib().strftime("%Y%m%d_%H%M%S")
@@ -1269,10 +1420,10 @@ def perintahkan_tari_render_reel(data_naskah, memori, state):
     out_mp4 = os.path.abspath(os.path.join(OUTPUT_DIR, f"motion_pulse_reel_{ts}.mp4"))
     ffmpeg_bin = get_ffmpeg_exe()
 
-    update_crew(state, "tari", "Working", f"[Lvl.{tari_lvl}] Merekam vocal AI per-scene...")
-    total_dur, timeline = asyncio.run(_buat_audio_dan_timeline(data_naskah["segments"], temp_audio, ffmpeg_bin))
+    update_crew(state, "tari", "Working", f"[Lvl.{tari_lvl}] Merekam suara {character['name']} & ekstraksi lip-sync...")
+    total_dur, timeline = asyncio.run(_buat_audio_dan_timeline(data_naskah["segments"], temp_audio, ffmpeg_bin, character, fps=fps))
 
-    update_crew(state, "tari", "Working", f"[Lvl.{tari_lvl}] Tari menulis kode Canvas 2D unik + karakter...")
+    update_crew(state, "tari", "Working", f"[Lvl.{tari_lvl}] Tari menulis kode Canvas 2D unik + {character['name']}...")
     custom_js = ""
     try:
         custom_js = _tari_tulis_kode_visual_unik(data_naskah, timeline, memori)
@@ -1290,7 +1441,7 @@ def perintahkan_tari_render_reel(data_naskah, memori, state):
         _bangun_html_motion_engine(temp_html, data_naskah, timeline, use_js)
         _bangun_runner_tari(tari_script_path, temp_html, temp_audio, out_mp4, ffmpeg_bin, total_dur, fps=fps)
 
-        tambah_log(state, f"Tari merender '{data_naskah['topic']}' ({total_dur:.1f}s @ {fps}fps, mode={mode_render})...")
+        tambah_log(state, f"Tari merender '{data_naskah['topic']}' (Host: {character['name']}, {total_dur:.1f}s @ {fps}fps, mode={mode_render})...")
         hasil = subprocess.run([sys.executable, tari_script_path], capture_output=True, text=True, timeout=600)
 
         if hasil.returncode == 0 and os.path.exists(out_mp4) and os.path.getsize(out_mp4) >= 50000:
@@ -1317,8 +1468,8 @@ def perintahkan_tari_render_reel(data_naskah, memori, state):
                 pass
 
     new_lvl = 1 + (memori["xp"].get("tari", 0) // 100)
-    tambah_log(state, f"BERHASIL! Tari (Lvl.{new_lvl}) merender Motion Graphic Reel {total_dur:.1f}s ({len(timeline)} scene + karakter).")
-    update_crew(state, "tari", "Standby", f"[Lvl.{new_lvl}] Video + karakter siap upload!")
+    tambah_log(state, f"BERHASIL! Tari (Lvl.{new_lvl}) merender Reel {total_dur:.1f}s dengan host {character['name']}.")
+    update_crew(state, "tari", "Standby", f"[Lvl.{new_lvl}] Video {character['name']} siap upload!")
     return out_mp4
 
 
@@ -1475,7 +1626,7 @@ def main():
 
     default_crew = {
         "raka": {"name": "Raka", "role": f"{CHANNEL_NAME} Motion Art Director", "division": "Riset Problem Solving & Storyboard MG", "status": "Standby", "bubble": "Siap meriset konsep Motion Graphic"},
-        "tari": {"name": "Tari", "role": "Autonomous Motion Graphic Coder", "division": "Studio Vector Motion Engine, Host & Vocal AI", "status": "Standby", "bubble": "Menunggu storyboard dari Raka"},
+        "tari": {"name": "Tari", "role": "Autonomous Motion Graphic Coder", "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync", "status": "Standby", "bubble": "Menunggu storyboard dari Raka"},
         "maya": {"name": "Maya", "role": f"{CHANNEL_NAME} Graph API Publisher", "division": "Caption English & Publish FB Graph API", "status": "Standby", "bubble": f"Siap publish ke {CHANNEL_NAME}"},
         "lia": {"name": "Lia", "role": "24H Graph API Community Guard", "division": "Moderasi & Balas Komentar FB API", "status": "Working", "bubble": f"Siaga 24 jam jaga {CHANNEL_NAME}"},
         "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1, 2 & 3)", "division": "Mandor Produksi & Self-Learning", "status": "Monitoring", "bubble": f"Mengawasi Tim FB {CHANNEL_NAME}"}
@@ -1504,7 +1655,6 @@ def main():
     riwayat_topik = set(riwayat.get("topics", []))
     riwayat_gaya = riwayat.get("styles", [])
 
-    # Jalankan evaluasi self-learning & moderasi komentar
     bos_jem_evaluasi_performa(memori, state)
     lia_moderasi_komentar_graph_api(riwayat, memori, state)
 
@@ -1519,16 +1669,17 @@ def main():
 
     state["active_work"] = 1
     reel_ke = quota.get("reels_count", 0) + 1
-    tambah_log(state, f"Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #{reel_ke}/{TARGET_REELS_HARIAN} (Karakter + Self-Learning)...")
+    character = pilih_karakter_berikutnya(memori)
+    tambah_log(state, f"Bos Jem menugaskan host '{character['name']}' ({character['shape']}) untuk Reel #{reel_ke}/{TARGET_REELS_HARIAN}...")
 
     try:
-        data_naskah = perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, memori, state)
+        data_naskah = perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, memori, character, state)
         file_video = perintahkan_tari_render_reel(data_naskah, memori, state)
 
         fb_url, video_id = maya_upload_reel_graph_api(file_video, data_naskah["fb_caption"], memori, state)
 
         tambah_xp(memori, "raka", 20)
-        memori["last_reflection"] = f"Berhasil menerbitkan '{data_naskah['topic']}' ({data_naskah.get('art_direction', '-')}) pada {str_wib()}"
+        memori["last_reflection"] = f"Berhasil menerbitkan '{data_naskah['topic']}' (Host: {character['name']}) pada {str_wib()}"
 
         riwayat_topik.add(data_naskah["topic"])
         riwayat_gaya.append(data_naskah.get("art_direction", ""))
@@ -1544,13 +1695,15 @@ def main():
         quota["reels_count"] = quota.get("reels_count", 0) + 1
         state["latest_seo"] = {
             "fb_title": data_naskah["topic"],
-            "fb_url": fb_url
+            "fb_url": fb_url,
+            "host_character": character["name"]
         }
 
-        tambah_log(state, f"SUKSES TAYANG [{CHANNEL_NAME} FB #{quota['reels_count']}/{TARGET_REELS_HARIAN}]: {data_naskah['topic']} ({fb_url})")
+        tambah_log(state, f"SUKSES TAYANG [{CHANNEL_NAME} FB #{quota['reels_count']}/{TARGET_REELS_HARIAN}]: {data_naskah['topic']} (Host: {character['name']})")
         kirim_telegram(
             f"📘🇺🇸 <b>[{CHANNEL_NAME.upper()} — LANTAI 3 FB REELS #{quota['reels_count']}/{TARGET_REELS_HARIAN} TAYANG]</b>\n"
             f"• Topik: {data_naskah['topic']}\n"
+            f"• Host Karakter: {character['name']} ({character['shape']})\n"
             f"• Gaya Visual: {data_naskah.get('art_direction', '-')}\n"
             f"• Level Tim: Raka Lvl.{1 + memori['xp']['raka']//100} | Tari Lvl.{1 + memori['xp']['tari']//100} | Maya Lvl.{1 + memori['xp']['maya']//100}\n"
             f"• Link Resmi: {fb_url}\n"
