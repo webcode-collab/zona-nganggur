@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 35,
-    "tari": 35,
-    "maya": 25,
+    "raka": 70,
+    "tari": 70,
+    "maya": 50,
     "lia": 0
   },
-  "last_char_index": 0,
+  "last_char_index": 1,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -58,9 +58,33 @@
       "likes": 1,
       "comments": 0,
       "hook": "When acute crises detonate around you, attempting to forcefully clamp down on your emotion"
+    },
+    "1822374392160847": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Most people try to build new habits with brute willpower, but raw effort without identity "
+    },
+    "1934651980860764": {
+      "score": 2,
+      "likes": 2,
+      "comments": 0,
+      "hook": "When high-stakes pressure hits, reacting instantly is like welding steel without an expans"
+    },
+    "1648777833084287": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Most people try to force identity shifts through sheer willpower, like hammering cold meta"
+    },
+    "1209023362100708": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Ever feel like the more you overthink a choice, the harder it is to take action? In physic"
     }
   },
-  "total_custom_renders": 1,
+  "total_custom_renders": 2,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Anisotropic Grain Protocol' (Host: Pip) pada 2026-12-27 16:18:09 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Diaphragm Surge Damper' (Host: Miso) pada 2026-12-27 16:57:57 WIB"
 }

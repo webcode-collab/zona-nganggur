@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.1] Naskah Pip siap!"
+      "bubble": "[Lvl.1] Naskah Miso siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.1] Video Pip siap upload!"
+      "bubble": "[Lvl.1] Video Miso siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,18 +39,27 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Anisotropic Grain Protocol",
+      "title": "The Diaphragm Surge Damper",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 498060,
-      "dub_type": "PIP (robot) • 9 Scenes"
+      "engagement_score": 897253,
+      "dub_type": "MISO (blob) • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Anisotropic Grain Protocol",
-    "fb_url": "https://www.facebook.com/reel/1822374392160847",
-    "host_character": "Pip"
+    "fb_title": "The Diaphragm Surge Damper",
+    "fb_url": "https://www.facebook.com/reel/1171420588627746",
+    "host_character": "Miso"
   },
   "logs": [
+    "[16:57:57 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Diaphragm Surge Damper (Host: Miso)",
+    "[16:57:55 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[16:57:50 WIB] Maya membuka sesi unggah Graph API (Video ID: 1171420588627746)...",
+    "[16:57:49 WIB] BERHASIL! Tari (Lvl.1) merender Reel 48.6s dengan host Miso.",
+    "[16:55:43 WIB] Tari merender 'The Diaphragm Surge Damper' (Host: Miso, 48.6s @ 30fps, mode=custom)...",
+    "[16:55:43 WIB] Tari (Lvl.1) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[16:46:11 WIB] Raka (Lvl.1) menyerahkan storyboard 'The Diaphragm Surge Damper' (Host: Miso / blob).",
+    "[16:38:52 WIB] Bos Jem menugaskan host 'Miso' (blob) untuk Reel #5/5...",
+    "[16:38:52 WIB] Self-Learning: Bos Jem mengevaluasi 4 metrik Reel terbaru.",
     "[16:18:09 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Anisotropic Grain Protocol (Host: Pip)",
     "[16:18:06 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[16:18:02 WIB] Maya membuka sesi unggah Graph API (Video ID: 1822374392160847)...",
@@ -76,23 +85,14 @@
     "[03:17:23 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
     "[03:16:10 WIB] Raka menyerahkan storyboard 'The Structural Annealing Model' (Warm Studio Explainer, 7 scene) ke Tari.",
     "[03:15:16 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[01:50:59 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Eddy Current Damping Model (https://www.facebook.com/reel/1209023362100708)",
-    "[01:50:55 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[01:50:52 WIB] Maya membuka sesi unggah Graph API (Video ID: 1209023362100708)...",
-    "[01:50:50 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 47.4s (8 scene).",
-    "[01:49:11 WIB] Tari merender 'The Eddy Current Damping Model' (47.4s @ 30fps, mode=custom)...",
-    "[01:49:11 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js.).",
-    "[01:42:31 WIB] Raka menyerahkan storyboard 'The Eddy Current Damping Model' (Cyber Telemetry Blueprint, 8 scene) ke Tari.",
-    "[01:39:16 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #1/5 untuk Motion Pulse...",
-    "[16:28:28 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Spatial Pinhole Filter (https://www.facebook.com/reel/1510587611260368)",
-    "[16:28:24 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
+    "[01:50:59 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Eddy Current Damping Model (https://www.facebook.com/reel/1209023362100708)"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-27",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-27 16:18:10 WIB"
+  "last_updated": "2026-12-27 16:57:58 WIB"
 }

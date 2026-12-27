@@ -1,0 +1,110 @@
+{
+  "topic": "The Diaphragm Surge Damper",
+  "angle": "Stoic & Tactical Emotional Control Under Pressure",
+  "art_direction": "Warm Studio Explainer",
+  "fb_caption": "When unexpected high-stress spikes hit your daily life, snapping or shutting down creates catastrophic friction. Industrial hydraulic systems avoid burst pipes by using a diaphragm surge damper—a flexible internal membrane that absorbs violent pressure waves before they travel downstream.\n\nBy building an internal buffer space between stimulus and response, you absorb emotional shocks quietly without letting your composure shatter. How do you create space to breathe during intense moments?\n\n#MotionPulse #MentalModels #Psychology #Stoicism #EmotionalIntelligence #SelfRegulation",
+  "segments": [
+    {
+      "text": "Hi, I'm Miso! Ever feel your emotions suddenly burst like pressurized water pipes?",
+      "headline": "STOP EMOTIONAL PIPELINE BURSTS",
+      "highlight_word": "BURSTS",
+      "tag": "01 // HOOK",
+      "metric_label": "PRESSURE: HIGH",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Miso!",
+      "custom_visual_brief": "A vertical metallic pipe visual showing intense red fluid surging upward rapidly through dynamic glass tubes."
+    },
+    {
+      "text": "When stress strikes fast, our immediate reaction is often to overreact and snap.",
+      "headline": "STRESS SPIKES SYSTEM CAPACITY",
+      "highlight_word": "SPIKES",
+      "tag": "02 // STRESS",
+      "metric_label": "SPIKE: DETECTED",
+      "character_mood": "alert",
+      "bubble_text": "Too much pressure!",
+      "custom_visual_brief": "The glass pipe shows yellow micro-cracks glowing brightly as the internal fluid pulses violently against the walls."
+    },
+    {
+      "text": "Engineers protect rigid pipes by installing a flexible diaphragm surge damper cavity.",
+      "headline": "INTRODUCING THE FLEXIBLE DIAPHRAGM",
+      "highlight_word": "FLEXIBLE",
+      "tag": "03 // BUFFER",
+      "metric_label": "VALVE: READY",
+      "character_mood": "pointing",
+      "bubble_text": "Check this out!",
+      "custom_visual_brief": "A circular side-chamber expands from the main line, revealing an elastic rubber membrane separating fluid from compressed gas."
+    },
+    {
+      "text": "Instead of shattering lines, the rubber membrane flexes to absorb the fluid shockwave.",
+      "headline": "ABSORB DANGEROUS PRESSURE SURGES",
+      "highlight_word": "SURGES",
+      "tag": "04 // ABSORPTION",
+      "metric_label": "SHOCK: ABSORBED",
+      "character_mood": "thinking",
+      "bubble_text": "Breathe in deeply.",
+      "custom_visual_brief": "The elastic diaphragm flexes smoothly downward, dissipating the violent red shockwave into gentle teal concentric ripples."
+    },
+    {
+      "text": "Your mental diaphragm is a deliberate pause before responding to explosive workplace chaos.",
+      "headline": "PAUSE BEFORE YOU RESPOND",
+      "highlight_word": "PAUSE",
+      "tag": "05 // METHOD",
+      "metric_label": "PAUSE: ACTIVE",
+      "character_mood": "confident",
+      "bubble_text": "Space gives grace.",
+      "custom_visual_brief": "A glowing blue buffer zone appears on screen, intercepting an incoming spike graphic and slowing its velocity."
+    },
+    {
+      "text": "By flexing internally, you absorb incoming emotional tension without venting onto others.",
+      "headline": "CONTAIN THE INTERNAL TENSION",
+      "highlight_word": "CONTAIN",
+      "tag": "06 // CONTROL",
+      "metric_label": "TENSION: CONTAINED",
+      "character_mood": "explaining",
+      "bubble_text": "Keep steady control.",
+      "custom_visual_brief": "Concentric cyan rings pulse rhythmically around the central dampening chamber, stabilizing the system's core energy."
+    },
+    {
+      "text": "Regulated pressure allows calm, tactical decisions to flow through every critical moment.",
+      "headline": "FLOW WITH CALM CONTROL",
+      "highlight_word": "CALM",
+      "tag": "07 // MASTERY",
+      "metric_label": "FLOW: OPTIMAL",
+      "character_mood": "celebrate",
+      "bubble_text": "Nice and steady!",
+      "custom_visual_brief": "The turbulent red fluid transforms entirely into a smooth, emerald stream flowing effortlessly through clean output channels."
+    },
+    {
+      "text": "Build your internal surge damper today and handle high pressure with steady stoicism.",
+      "headline": "BUILD YOUR SURGE DAMPER",
+      "highlight_word": "DAMPER",
+      "tag": "08 // CALLOUT",
+      "metric_label": "SYSTEM: SECURE",
+      "character_mood": "confident",
+      "bubble_text": "You got this!",
+      "custom_visual_brief": "The entire surge damper schematic illuminates in warm golden neon vector lines centered on a slate card stack."
+    }
+  ],
+  "visual_system": {
+    "name": "Warm Studio Explainer",
+    "layout_mode": "card_stack",
+    "bg_mode": "diagonal_lines",
+    "font_heading": "Georgia, serif",
+    "bg_dark": "#110E0C",
+    "bg_mid": "#211A15",
+    "accent": "#34D399",
+    "highlight": "#FBBF24"
+  },
+  "character": {
+    "id": "miso",
+    "name": "Miso",
+    "shape": "blob",
+    "color": "#FB923C",
+    "color_dark": "#EA580C",
+    "accent": "#FED7AA",
+    "voice": "en-US-AriaNeural",
+    "rate": "+0%",
+    "pitch": "+3Hz",
+    "personality": "Warm, empathetic, and slightly playful blob. Relatable, calm, and gently points out everyday human habits without judging."
+  }
+}
