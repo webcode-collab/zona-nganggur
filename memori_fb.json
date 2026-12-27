@@ -1,0 +1,66 @@
+{
+  "xp": {
+    "raka": 35,
+    "tari": 35,
+    "maya": 25,
+    "lia": 0
+  },
+  "last_char_index": 0,
+  "angle_scores": {},
+  "style_scores": {},
+  "winning_hooks": [],
+  "tari_lessons": [
+    "Keep all coordinates inside [-340, 340] X and [-300, 300] Y.",
+    "Leave the bottom-left corner inside the card clean for the animated host character.",
+    "Always guard divisions with Math.max(0.001, ...).",
+    "Never use roundRect inside drawCustomScene.",
+    "Avoid JS syntax issue: Unbalanced braces or parentheses"
+  ],
+  "evaluated_reels": {
+    "30018952987723599": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Constant digital notifications create overlapping soundwaves that completely cancel out yo"
+    },
+    "1510587611260368": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Overthinking isn't an intelligence problem—it is an optical aberration. When you leave dec"
+    },
+    "1685356666564826": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Most people break under sudden emotional pressure because their mental state stays rigid w"
+    },
+    "29491186830563672": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Ever feel like your new habits collapse despite your best intentions? That lag between who"
+    },
+    "4756103574611341": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Ever wonder why past commitments distort your current judgment even after the original rea"
+    },
+    "1834319150956442": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "When facing intense pressure during high-stakes negotiations, direct confrontation is ofte"
+    },
+    "3212762479066686": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "When acute crises detonate around you, attempting to forcefully clamp down on your emotion"
+    }
+  },
+  "total_custom_renders": 1,
+  "total_fallback_renders": 0,
+  "last_reflection": "Berhasil menerbitkan 'The Anisotropic Grain Protocol' (Host: Pip) pada 2026-12-27 16:18:09 WIB"
+}

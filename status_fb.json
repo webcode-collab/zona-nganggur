@@ -39,27 +39,27 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Thermal Expansion Gap Protocol",
+      "title": "The Anisotropic Grain Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 740813,
+      "engagement_score": 498060,
       "dub_type": "PIP (robot) • 9 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Thermal Expansion Gap Protocol",
-    "fb_url": "https://www.facebook.com/reel/1934651980860764",
+    "fb_title": "The Anisotropic Grain Protocol",
+    "fb_url": "https://www.facebook.com/reel/1822374392160847",
     "host_character": "Pip"
   },
   "logs": [
-    "[16:09:54 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Thermal Expansion Gap Protocol (Host: Pip)",
-    "[16:09:52 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:09:51 WIB] Maya membuka sesi unggah Graph API (Video ID: 1934651980860764)...",
-    "[16:09:49 WIB] BERHASIL! Tari (Lvl.1) merender Reel 41.4s dengan host Pip.",
-    "[16:08:02 WIB] Tari merender 'The Thermal Expansion Gap Protocol' (Host: Pip, 41.4s @ 30fps, mode=custom)...",
-    "[16:08:02 WIB] Tari (Lvl.1) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[16:03:55 WIB] Raka (Lvl.1) menyerahkan storyboard 'The Thermal Expansion Gap Protocol' (Host: Pip / robot).",
-    "[15:57:02 WIB] Bos Jem menugaskan host 'Pip' (robot) untuk Reel #4/5...",
-    "[15:57:02 WIB] Self-Learning: Bos Jem mengevaluasi 7 metrik Reel terbaru.",
+    "[16:18:09 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Anisotropic Grain Protocol (Host: Pip)",
+    "[16:18:06 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[16:18:02 WIB] Maya membuka sesi unggah Graph API (Video ID: 1822374392160847)...",
+    "[16:18:01 WIB] BERHASIL! Tari (Lvl.1) merender Reel 45.5s dengan host Pip.",
+    "[16:16:26 WIB] Tari merender 'The Anisotropic Grain Protocol' (Host: Pip, 45.5s @ 30fps, mode=custom)...",
+    "[16:16:26 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js (Unbalanced braces or parentheses).).",
+    "[16:12:22 WIB] Raka (Lvl.1) menyerahkan storyboard 'The Anisotropic Grain Protocol' (Host: Pip / robot).",
+    "[16:08:50 WIB] Bos Jem menugaskan host 'Pip' (robot) untuk Reel #4/5...",
+    "[16:08:50 WIB] Self-Learning: Bos Jem mengevaluasi 7 metrik Reel terbaru.",
     "[11:08:22 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Acoustic Phase Inversion Array (https://www.facebook.com/reel/30018952987723599)",
     "[11:08:19 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[11:08:16 WIB] Maya membuka sesi unggah Graph API (Video ID: 30018952987723599)...",
@@ -94,5 +94,5 @@
     "reels_count": 4
   },
   "active_work": 0,
-  "last_updated": "2026-12-27 16:09:55 WIB"
+  "last_updated": "2026-12-27 16:18:10 WIB"
 }
