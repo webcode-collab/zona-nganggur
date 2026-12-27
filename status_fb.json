@@ -5,21 +5,21 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.1] Naskah Sage siap!"
+      "bubble": "[Lvl.2] Naskah Juno siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.2] Video Sage siap upload!"
+      "bubble": "[Lvl.2] Video Juno siap upload!"
     },
     "maya": {
       "name": "Maya",
       "role": "Motion Pulse Graph API Publisher",
       "division": "Caption English & Publish FB Graph API",
       "status": "Standby",
-      "bubble": "[Lvl.1] Reel tayang via Graph API!"
+      "bubble": "[Lvl.2] Reel tayang via Graph API!"
     },
     "lia": {
       "name": "Lia",
@@ -39,18 +39,26 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Formwork Phase Transition",
+      "title": "The Relay Chatter Trap",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 665698,
-      "dub_type": "SAGE (droplet) • 8 Scenes"
+      "engagement_score": 628820,
+      "dub_type": "JUNO (capsule) • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Formwork Phase Transition",
-    "fb_url": "https://www.facebook.com/reel/1242750271650205",
-    "host_character": "Sage"
+    "fb_title": "The Relay Chatter Trap",
+    "fb_url": "https://www.facebook.com/reel/1977456596958081",
+    "host_character": "Juno"
   },
   "logs": [
+    "[01:48:29 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Relay Chatter Trap (Host: Juno)",
+    "[01:48:25 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[01:48:23 WIB] Maya membuka sesi unggah Graph API (Video ID: 1977456596958081)...",
+    "[01:48:21 WIB] BERHASIL! Tari (Lvl.2) merender Reel 48.6s dengan host Juno.",
+    "[01:46:16 WIB] Tari merender 'The Relay Chatter Trap' (Host: Juno, 48.6s @ 30fps, mode=custom)...",
+    "[01:46:16 WIB] Tari (Lvl.2) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[01:43:54 WIB] Raka (Lvl.2) menyerahkan storyboard 'The Relay Chatter Trap' (Host: Juno / capsule).",
+    "[01:43:10 WIB] Bos Jem menugaskan host 'Juno' (capsule) untuk Reel #2/5...",
     "[00:26:42 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Formwork Phase Transition (Host: Sage)",
     "[00:26:40 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[00:26:37 WIB] Maya membuka sesi unggah Graph API (Video ID: 1242750271650205)...",
@@ -77,22 +85,14 @@
     "[16:16:26 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js (Unbalanced braces or parentheses).).",
     "[16:12:22 WIB] Raka (Lvl.1) menyerahkan storyboard 'The Anisotropic Grain Protocol' (Host: Pip / robot).",
     "[16:08:50 WIB] Bos Jem menugaskan host 'Pip' (robot) untuk Reel #4/5...",
-    "[16:08:50 WIB] Self-Learning: Bos Jem mengevaluasi 7 metrik Reel terbaru.",
-    "[11:08:22 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Acoustic Phase Inversion Array (https://www.facebook.com/reel/30018952987723599)",
-    "[11:08:19 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[11:08:16 WIB] Maya membuka sesi unggah Graph API (Video ID: 30018952987723599)...",
-    "[11:08:15 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 51.9s (9 scene).",
-    "[11:06:29 WIB] Tari merender 'The Acoustic Phase Inversion Array' (51.9s @ 30fps, mode=custom)...",
-    "[11:06:29 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[10:59:27 WIB] Raka menyerahkan storyboard 'The Acoustic Phase Inversion Array' (Minimalist Monochrome Pop, 9 scene) ke Tari.",
-    "[10:58:56 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse..."
+    "[16:08:50 WIB] Self-Learning: Bos Jem mengevaluasi 7 metrik Reel terbaru."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-28",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-28 00:26:43 WIB"
+  "last_updated": "2026-12-28 01:48:30 WIB"
 }
