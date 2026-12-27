@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.2] Naskah Juno siap!"
+      "bubble": "[Lvl.2] Naskah Bolt siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.2] Video Juno siap upload!"
+      "bubble": "[Lvl.2] Video Bolt siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,18 +39,27 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Relay Chatter Trap",
+      "title": "The Sunk Cost Chasm Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 628820,
-      "dub_type": "JUNO (capsule) • 8 Scenes"
+      "engagement_score": 561610,
+      "dub_type": "BOLT (hexagon) • 7 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Relay Chatter Trap",
-    "fb_url": "https://www.facebook.com/reel/1977456596958081",
-    "host_character": "Juno"
+    "fb_title": "The Sunk Cost Chasm Protocol",
+    "fb_url": "https://www.facebook.com/reel/4753010028262748",
+    "host_character": "Bolt"
   },
   "logs": [
+    "[03:56:50 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Sunk Cost Chasm Protocol (Host: Bolt)",
+    "[03:56:46 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[03:56:44 WIB] Maya membuka sesi unggah Graph API (Video ID: 4753010028262748)...",
+    "[03:56:42 WIB] BERHASIL! Tari (Lvl.2) merender Reel 40.2s dengan host Bolt.",
+    "[03:54:57 WIB] Tari merender 'The Sunk Cost Chasm Protocol' (Host: Bolt, 40.2s @ 30fps, mode=custom)...",
+    "[03:54:57 WIB] Tari (Lvl.2) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[03:52:42 WIB] Raka (Lvl.2) menyerahkan storyboard 'The Sunk Cost Chasm Protocol' (Host: Bolt / hexagon).",
+    "[03:52:00 WIB] Raka mengulang penyusunan konsep (1/3): Expecting property name enclosed in double quotes: line 45 column 5 (char 2287)",
+    "[03:51:29 WIB] Bos Jem menugaskan host 'Bolt' (hexagon) untuk Reel #3/5...",
     "[01:48:29 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Relay Chatter Trap (Host: Juno)",
     "[01:48:25 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[01:48:23 WIB] Maya membuka sesi unggah Graph API (Video ID: 1977456596958081)...",
@@ -76,23 +85,14 @@
     "[16:55:43 WIB] Tari (Lvl.1) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
     "[16:46:11 WIB] Raka (Lvl.1) menyerahkan storyboard 'The Diaphragm Surge Damper' (Host: Miso / blob).",
     "[16:38:52 WIB] Bos Jem menugaskan host 'Miso' (blob) untuk Reel #5/5...",
-    "[16:38:52 WIB] Self-Learning: Bos Jem mengevaluasi 4 metrik Reel terbaru.",
-    "[16:18:09 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Anisotropic Grain Protocol (Host: Pip)",
-    "[16:18:06 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[16:18:02 WIB] Maya membuka sesi unggah Graph API (Video ID: 1822374392160847)...",
-    "[16:18:01 WIB] BERHASIL! Tari (Lvl.1) merender Reel 45.5s dengan host Pip.",
-    "[16:16:26 WIB] Tari merender 'The Anisotropic Grain Protocol' (Host: Pip, 45.5s @ 30fps, mode=custom)...",
-    "[16:16:26 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js (Unbalanced braces or parentheses).).",
-    "[16:12:22 WIB] Raka (Lvl.1) menyerahkan storyboard 'The Anisotropic Grain Protocol' (Host: Pip / robot).",
-    "[16:08:50 WIB] Bos Jem menugaskan host 'Pip' (robot) untuk Reel #4/5...",
-    "[16:08:50 WIB] Self-Learning: Bos Jem mengevaluasi 7 metrik Reel terbaru."
+    "[16:38:52 WIB] Self-Learning: Bos Jem mengevaluasi 4 metrik Reel terbaru."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-28",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-28 01:48:30 WIB"
+  "last_updated": "2026-12-28 03:56:50 WIB"
 }

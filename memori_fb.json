@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 125,
-    "tari": 140,
-    "maya": 100,
+    "raka": 145,
+    "tari": 175,
+    "maya": 125,
     "lia": 0
   },
-  "last_char_index": 3,
+  "last_char_index": 4,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -90,7 +90,7 @@
       "hook": "When unexpected high-stress spikes hit your daily life, snapping or shutting down creates "
     }
   },
-  "total_custom_renders": 4,
+  "total_custom_renders": 5,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Relay Chatter Trap' (Host: Juno) pada 2026-12-28 01:48:29 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Sunk Cost Chasm Protocol' (Host: Bolt) pada 2026-12-28 03:56:50 WIB"
 }

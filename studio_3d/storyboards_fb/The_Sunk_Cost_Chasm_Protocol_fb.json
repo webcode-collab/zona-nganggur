@@ -1,0 +1,100 @@
+{
+  "topic": "The Sunk Cost Chasm Protocol",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Minimalist Monochrome Pop",
+  "fb_caption": "Are you throwing good time after bad just because you already started? Hidden mental traps love to steal your future momentum.\n\nDrop a comment if you've ever fallen for this trap! #MotionPulse #MentalModels #Psychology #CognitiveBias #DecisionMaking #Productivity",
+  "segments": [
+    {
+      "text": "Hi, I'm Bolt. Your brain secretly traps you in terrible choices every single day.",
+      "headline": "STOP FALLING FOR TRAPS",
+      "highlight_word": "TRAPS",
+      "tag": "01 // HOOK",
+      "metric_label": "TRAP: DETECTED",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Bolt!",
+      "custom_visual_brief": "A stark white canvas centers a bold black wireframe hexagon pulsing rhythmically, while sharp geometric shards drift inward from the top corners."
+    },
+    {
+      "text": "You cling to failing projects simply because you spent too much time already.",
+      "headline": "THE SUNK COST MAZE",
+      "highlight_word": "MAZE",
+      "tag": "02 // BAIT",
+      "metric_label": "BIAS: ACTIVE",
+      "character_mood": "thinking",
+      "bubble_text": "Time wasted!",
+      "custom_visual_brief": "Concentric monochrome rings expand outward from the center, trapping a frantic pulsing square inside an inescapable geometric labyrinth."
+    },
+    {
+      "text": "Economists call this irrational attachment. It silently destroys your daily focus and energy.",
+      "headline": "IRRATIONAL ATTACHMENT LOCK",
+      "highlight_word": "LOCK",
+      "tag": "03 // ENGINE",
+      "metric_label": "FOCUS: 34%",
+      "character_mood": "alert",
+      "bubble_text": "Break free!",
+      "custom_visual_brief": "Heavy vertical grid lines snap tightly shut around a central glowing node, locking the visual space into a rigid monochrome cage."
+    },
+    {
+      "text": "Past investments do not guarantee future value. Stop letting history dictate your moves.",
+      "headline": "IGNORE PAST LOSSES",
+      "highlight_word": "LOSSES",
+      "tag": "04 // CLASH",
+      "metric_label": "VALUE: ZERO",
+      "character_mood": "pointing",
+      "bubble_text": "Look ahead!",
+      "custom_visual_brief": "A sharp diagonal vector blade slices downward across the screen, instantly shattering the locked grid lines into floating dust particles."
+    },
+    {
+      "text": "Cut the dead weight immediately and redirect your focus toward genuinely profitable fresh targets.",
+      "headline": "CUT DEAD WEIGHT",
+      "highlight_word": "WEIGHT",
+      "tag": "05 // PIVOT",
+      "metric_label": "SPEED: HIGH",
+      "character_mood": "confident",
+      "bubble_text": "Cut it!",
+      "custom_visual_brief": "The shattered fragments rapidly reassemble into a streamlined upward-pointing arrow that accelerates sharply toward the upper frame."
+    },
+    {
+      "text": "True freedom begins the exact second you walk away from a lost cause.",
+      "headline": "TOTAL MENTAL FREEDOM",
+      "highlight_word": "FREEDOM",
+      "tag": "06 // SURGE",
+      "metric_label": "CLARITY: 100%",
+      "character_mood": "celebrate",
+      "bubble_text": "You got this!",
+      "custom_visual_brief": "High-contrast geometric ripples expand cleanly across the entire canvas, washing away all residual grid lines and leaving absolute minimalist space."
+    },
+    {
+      "text": "Audit your commitments right now. Drop the dead weight and accelerate forward instantly.",
+      "headline": "ACCELERATE RIGHT NOW",
+      "highlight_word": "ACCELERATE",
+      "tag": "07 // SHIFT",
+      "metric_label": "ACTION: READY",
+      "character_mood": "confident",
+      "bubble_text": "Act now!",
+      "custom_visual_brief": "A solid black hexagon pulses with intense white outer rings, stabilizing dead center as bold typography snaps crisply into place."
+    }
+  ],
+  "visual_system": {
+    "name": "Minimalist Monochrome Pop",
+    "layout_mode": "full_bleed_minimal",
+    "bg_mode": "clean_void",
+    "font_heading": "Inter, Helvetica, Arial, sans-serif",
+    "bg_dark": "#050505",
+    "bg_mid": "#141414",
+    "accent": "#E2E8F0",
+    "highlight": "#38BDF8"
+  },
+  "character": {
+    "id": "bolt",
+    "name": "Bolt",
+    "shape": "hexagon",
+    "color": "#FACC15",
+    "color_dark": "#CA8A04",
+    "accent": "#FEF08A",
+    "voice": "en-US-GuyNeural",
+    "rate": "+5%",
+    "pitch": "+2Hz",
+    "personality": "High-energy, direct, and action-focused hexagon. Cuts through overthinking and pushes the viewer to act immediately."
+  }
+}
