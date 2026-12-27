@@ -1,12 +1,13 @@
 {
-  "level_studio": 2,
-  "total_episode_dievaluasi": 16,
+  "level_studio": 3,
+  "total_episode_dievaluasi": 24,
   "best_practices": [
     "Gunakan hook tantangan 3 detik pertama agar penonton berhenti scroll.",
     "Pastikan semua angka di voice_text dieja kata agar pengucapan TTS natural.",
     "Jaga elemen animasi tetap berada di area aman y=260..1110 (di atas subtitle & UI Reels).",
     "Tambahkan kalimat Call to Action (CTA) di akhir caption untuk menantang penonton menjawab soal di kolom komentar.",
-    "Gunakan contoh angka konkret yang langsung terpampang di teks hook (misal: 'Berapa 4000 ÷ 125?') alih-alih kalimat tanya abstrak agar penonton langsung berpikir dan terpancing menulis komentar."
+    "Gunakan contoh angka konkret yang langsung terpampang di teks hook (misal: 'Berapa 4000 ÷ 125?') alih-alih kalimat tanya abstrak agar penonton langsung berpikir dan terpancing menulis komentar.",
+    "Awali visual 1 detik pertama dengan menampilkan soal angka secara utuh dan kontras (contoh: 4000 ÷ 125 = ?) tanpa kalimat pengantar panjang agar penonton langsung fokus berhitung."
   ],
   "avoid_mistakes": [
     "Jangan menulis loop pencarian segmen sendiri di dalam kode visual JS.",
@@ -14,7 +15,8 @@
   ],
   "winning_topics": [
     "[2026-12-26] Topik trik hitung cepat CPNS dan UTBK memiliki potensi tinggi jika didukung visual angka yang kontras dan interaksi aktif.",
-    "[2026-12-27] Topik pembagian angka ribuan dengan 125 dan 50 mendapat sedikit interaksi awal, menunjukkan audiens menyukai trik pintas untuk angka pembagi yang dianggap sulit."
+    "[2026-12-27] Topik pembagian angka ribuan dengan 125 dan 50 mendapat sedikit interaksi awal, menunjukkan audiens menyukai trik pintas untuk angka pembagi yang dianggap sulit.",
+    "[2026-12-28] Pembahasan trik pembagian cepat (terutama pembagian 125 dan solusi anti-porogapit) meraih engagement lebih baik dibanding materi perkalian."
   ],
-  "last_eval_date": "2026-12-27"
+  "last_eval_date": "2026-12-28"
 }
