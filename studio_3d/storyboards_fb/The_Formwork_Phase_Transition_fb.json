@@ -1,0 +1,110 @@
+{
+  "topic": "The Formwork Phase Transition",
+  "angle": "Habit Architecture & Identity Transformation",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "Trying to build lasting habits without clear boundary structures is like pouring liquid concrete without a mold. To transform your identity, you must first construct rigid temporal formwork—deliberate routines and environmental anchors—that shape your daily energy into permanent character.\n\nOnce your internal conviction solidifies, the external rules fade away, leaving behind an effortless, self-sustaining self. What temporary boundary can you build today to protect your long-term growth?\n\n#MotionPulse #MentalModels #Psychology #HabitStacking #IdentityShift #PersonalGrowth",
+  "segments": [
+    {
+      "text": "Hi, I'm Sage. Forcing habits into fragile structures leads to instant collapse.",
+      "headline": "BUILD SOLID FOUNDATIONS FIRST",
+      "highlight_word": "FOUNDATIONS",
+      "tag": "01 // HOOK",
+      "metric_label": "STRUCTURE: WEAK",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Sage!",
+      "custom_visual_brief": "A neon cyan wireframe cube placed centered on a floating dark stage. Glowing liquid pulses inside, causing the thin edges to flex instability and fracture outwards."
+    },
+    {
+      "text": "You cannot pour new identity into an unshaped and chaotic daily routine.",
+      "headline": "CHAOS ERODES DAILY PROGRESS",
+      "highlight_word": "PROGRESS",
+      "tag": "02 // BAIT",
+      "metric_label": "ENTROPY: HIGH",
+      "character_mood": "thinking",
+      "bubble_text": "Notice the leak.",
+      "custom_visual_brief": "Bright magenta fluid splashes onto an unformed geometric surface, scattering uselessly into erratic stray particles across a dark grid backdrop."
+    },
+    {
+      "text": "True transformation requires rigid temporal formwork before pouring your energy inside.",
+      "headline": "ERECT THE TEMPORAL FORMWORK",
+      "highlight_word": "FORMWORK",
+      "tag": "03 // SHIFT",
+      "metric_label": "SCAFFOLD: ACTIVE",
+      "character_mood": "pointing",
+      "bubble_text": "Set the bounds.",
+      "custom_visual_brief": "Thick neon orange laser guide rails slide upward around a central pedestal, assembling a rigid geometric perimeter cage with mechanical precision."
+    },
+    {
+      "text": "Outer constraints stabilize your focus until the internal shift solidifies completely.",
+      "headline": "STABILIZE YOUR INNER FOCUS",
+      "highlight_word": "FOCUS",
+      "tag": "04 // FOCUS",
+      "metric_label": "CURE RATE: 45%",
+      "character_mood": "explaining",
+      "bubble_text": "Hold steady now.",
+      "custom_visual_brief": "Luminous fluid steadily fills the enclosed neon scaffold, transitioning smoothly from fluid motion to a dense, crystalline solid mass."
+    },
+    {
+      "text": "Small repeatable triggers act like structural pins locking your new identity.",
+      "headline": "LOCK PINS IN PLACE",
+      "highlight_word": "PINS",
+      "tag": "05 // DRILL",
+      "metric_label": "PINNING: 88%",
+      "character_mood": "alert",
+      "bubble_text": "Pin it tight.",
+      "custom_visual_brief": "Geometric neon locking pins snap downward into key structural joints around the core block, shooting outward radial shockwaves of light."
+    },
+    {
+      "text": "Once the core hardens, external scaffolding easily strips away without disruption.",
+      "headline": "STRIP AWAY OLD SCAFFOLDING",
+      "highlight_word": "SCAFFOLDING",
+      "tag": "06 // REVEAL",
+      "metric_label": "INTEGRITY: 99%",
+      "character_mood": "confident",
+      "bubble_text": "Remove the frame.",
+      "custom_visual_brief": "The external orange framework unlatches and slides away gracefully, leaving a perfectly pristine, self-supporting glowing crystalline structure in the center."
+    },
+    {
+      "text": "Your actions now flow effortlessly from a durable and permanent internal architecture.",
+      "headline": "FLOW FROM INNER STRENGTH",
+      "highlight_word": "STRENGTH",
+      "tag": "07 // FLOW",
+      "metric_label": "STATE: SOLID",
+      "character_mood": "celebrate",
+      "bubble_text": "Pure alignment!",
+      "custom_visual_brief": "The solid central core emits a deep, serene harmonic pulse as neat energy rings expand seamlessly outward into the surrounding dark void."
+    },
+    {
+      "text": "Design your custom formwork today and watch your desired self take shape.",
+      "headline": "ARCHITECT YOUR NEW SELF",
+      "highlight_word": "ARCHITECT",
+      "tag": "08 // ACTION",
+      "metric_label": "SYSTEM: ALIGNED",
+      "character_mood": "confident",
+      "bubble_text": "Start today!",
+      "custom_visual_brief": "A clean geometric blueprint animation swoops upward, displaying shimmering interactive nodes ready to be configured, framing a glowing call to action."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  },
+  "character": {
+    "id": "sage",
+    "name": "Sage",
+    "shape": "droplet",
+    "color": "#34D399",
+    "color_dark": "#059669",
+    "accent": "#A7F3D0",
+    "voice": "en-US-ChristopherNeural",
+    "rate": "-4%",
+    "pitch": "-3Hz",
+    "personality": "Calm, minimalist, and deeply insightful droplet. Speaks with quiet clarity and stoic wisdom."
+  }
+}

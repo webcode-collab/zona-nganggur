@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.1] Naskah Miso siap!"
+      "bubble": "[Lvl.1] Naskah Sage siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.1] Video Miso siap upload!"
+      "bubble": "[Lvl.2] Video Sage siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,18 +39,27 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Diaphragm Surge Damper",
+      "title": "The Formwork Phase Transition",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 897253,
-      "dub_type": "MISO (blob) • 8 Scenes"
+      "engagement_score": 665698,
+      "dub_type": "SAGE (droplet) • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Diaphragm Surge Damper",
-    "fb_url": "https://www.facebook.com/reel/1171420588627746",
-    "host_character": "Miso"
+    "fb_title": "The Formwork Phase Transition",
+    "fb_url": "https://www.facebook.com/reel/1242750271650205",
+    "host_character": "Sage"
   },
   "logs": [
+    "[00:26:42 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Formwork Phase Transition (Host: Sage)",
+    "[00:26:40 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[00:26:37 WIB] Maya membuka sesi unggah Graph API (Video ID: 1242750271650205)...",
+    "[00:26:36 WIB] BERHASIL! Tari (Lvl.2) merender Reel 46.7s dengan host Sage.",
+    "[00:24:38 WIB] Tari merender 'The Formwork Phase Transition' (Host: Sage, 46.7s @ 30fps, mode=custom)...",
+    "[00:24:38 WIB] Tari (Lvl.1) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[00:22:52 WIB] Raka (Lvl.1) menyerahkan storyboard 'The Formwork Phase Transition' (Host: Sage / droplet).",
+    "[00:20:27 WIB] Bos Jem menugaskan host 'Sage' (droplet) untuk Reel #1/5...",
+    "[00:20:27 WIB] Self-Learning: Bos Jem mengevaluasi 2 metrik Reel terbaru.",
     "[16:57:57 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Diaphragm Surge Damper (Host: Miso)",
     "[16:57:55 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[16:57:50 WIB] Maya membuka sesi unggah Graph API (Video ID: 1171420588627746)...",
@@ -76,23 +85,14 @@
     "[11:06:29 WIB] Tari merender 'The Acoustic Phase Inversion Array' (51.9s @ 30fps, mode=custom)...",
     "[11:06:29 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
     "[10:59:27 WIB] Raka menyerahkan storyboard 'The Acoustic Phase Inversion Array' (Minimalist Monochrome Pop, 9 scene) ke Tari.",
-    "[10:58:56 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
-    "[03:19:10 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Structural Annealing Model (https://www.facebook.com/reel/1648777833084287)",
-    "[03:19:06 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[03:19:04 WIB] Maya membuka sesi unggah Graph API (Video ID: 1648777833084287)...",
-    "[03:19:03 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 42.8s (7 scene).",
-    "[03:17:23 WIB] Tari merender 'The Structural Annealing Model' (42.8s @ 30fps, mode=custom)...",
-    "[03:17:23 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[03:16:10 WIB] Raka menyerahkan storyboard 'The Structural Annealing Model' (Warm Studio Explainer, 7 scene) ke Tari.",
-    "[03:15:16 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #2/5 untuk Motion Pulse...",
-    "[01:50:59 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Eddy Current Damping Model (https://www.facebook.com/reel/1209023362100708)"
+    "[10:58:56 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-27",
-    "reels_count": 5
+    "date": "2026-12-28",
+    "reels_count": 1
   },
   "active_work": 0,
-  "last_updated": "2026-12-27 16:57:58 WIB"
+  "last_updated": "2026-12-28 00:26:43 WIB"
 }

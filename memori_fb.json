@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 70,
-    "tari": 70,
-    "maya": 50,
+    "raka": 105,
+    "tari": 105,
+    "maya": 75,
     "lia": 0
   },
-  "last_char_index": 1,
+  "last_char_index": 2,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -60,8 +60,8 @@
       "hook": "When acute crises detonate around you, attempting to forcefully clamp down on your emotion"
     },
     "1822374392160847": {
-      "score": 1,
-      "likes": 1,
+      "score": 2,
+      "likes": 2,
       "comments": 0,
       "hook": "Most people try to build new habits with brute willpower, but raw effort without identity "
     },
@@ -82,9 +82,15 @@
       "likes": 1,
       "comments": 0,
       "hook": "Ever feel like the more you overthink a choice, the harder it is to take action? In physic"
+    },
+    "1171420588627746": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "When unexpected high-stress spikes hit your daily life, snapping or shutting down creates "
     }
   },
-  "total_custom_renders": 2,
+  "total_custom_renders": 3,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Diaphragm Surge Damper' (Host: Miso) pada 2026-12-27 16:57:57 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Formwork Phase Transition' (Host: Sage) pada 2026-12-28 00:26:42 WIB"
 }
