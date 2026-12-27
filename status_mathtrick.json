@@ -5,14 +5,14 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Riset Ep 45: 'Trik Pembagian Angka...' siap!"
+      "bubble": "Riset Ep 46: 'Trik Pembagian Angka...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Motion Graphic & Voice Coder",
       "division": "Animasi 9:16 & Suara Natural Wanita",
       "status": "Standby",
-      "bubble": "Video Ep 45 siap tayang!"
+      "bubble": "Video Ep 46 siap tayang!"
     },
     "maya": {
       "name": "Maya",
@@ -38,6 +38,12 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[12:41:16 WIB] SUKSES TAYANG [Math Trick Ep 46 | #1/5]: Trik Pembagian Angka 75 Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1495325645264324)",
+    "[12:41:10 WIB] Maya membuka sesi unggah Graph API (Video ID: 1495325645264324)...",
+    "[12:41:09 WIB] BERHASIL! Video unik Ep 46 selesai dirender (46.6 detik).",
+    "[12:39:28 WIB] Tari merender Hybrid Engine Ep 46 (percobaan 1/3)...",
+    "[12:36:46 WIB] Raka selesai riset mandiri Ep 46: 'Trik Pembagian Angka 75 Cepat' (Pembagian dengan angka khusus seperti 75 sering muncul di so).",
+    "[12:36:01 WIB] Bos Jem (Lv.2) memulai produksi Reel #1/5 (Episode 46)...",
     "[00:43:27 WIB] Bos Jem selesai belajar (Level 2): \"Gunakan contoh angka konkret yang langsung terpampang di teks hook (misal: \"",
     "[22:58:24 WIB] SUKSES TAYANG [Math Trick Ep 45 | #4/5]: Trik Pembagian Angka 125 Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1780924273820500)",
     "[22:58:19 WIB] Maya membuka sesi unggah Graph API (Video ID: 1780924273820500)...",
@@ -71,26 +77,20 @@
     "[22:18:56 WIB] Tari merender kode mandiri AI Ep 42 (percobaan 2/3)...",
     "[22:12:50 WIB] Kode AI Ep 42 error, meminta AI memperbaiki sendiri (1/3)...",
     "[22:12:49 WIB] Tari merender kode mandiri AI Ep 42 (percobaan 1/3)...",
-    "[22:10:26 WIB] Raka selesai riset mandiri Ep 42: 'Trik Akar Pangkat Tiga Cepat' (Soal akar pangkat tiga dari ribuan hingga puluhan ribu sanga).",
-    "[22:09:12 WIB] Bos Jem memulai produksi terjadwal Reel #3/5 (Episode 42)...",
-    "[19:25:23 WIB] SUKSES TAYANG [Math Trick Ep 41 | #2/5]: Trik Perkalian 37 Cepat (https://www.facebook.com/reel/2262313004635506)",
-    "[19:25:18 WIB] Maya membuka sesi unggah Graph API (Video ID: 2262313004635506)...",
-    "[19:25:17 WIB] BERHASIL! Video Episode 41 selesai dirender (55.4 detik).",
-    "[19:23:16 WIB] Tari merender Episode 41 ('Trik Perkalian 37 Cepat', 55.4s @ 30fps)...",
-    "[19:22:46 WIB] Raka menyerahkan naskah Episode 41 ('Trik Perkalian 37 Cepat') ke Tari."
+    "[22:10:26 WIB] Raka selesai riset mandiri Ep 42: 'Trik Akar Pangkat Tiga Cepat' (Soal akar pangkat tiga dari ribuan hingga puluhan ribu sanga)."
   ],
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-27",
-    "reels_count": 0,
-    "last_post_epoch": 0
+    "reels_count": 1,
+    "last_post_epoch": 1798350076
   },
   "active_work": 0,
   "latest_post": {
-    "episode": 45,
-    "title": "Trik Pembagian Angka 125 Cepat",
-    "fb_url": "[https://www.facebook.com/reel/](https://www.facebook.com/reel/)1780924273820500"
+    "episode": 46,
+    "title": "Trik Pembagian Angka 75 Cepat",
+    "fb_url": "[https://www.facebook.com/reel/](https://www.facebook.com/reel/)1495325645264324"
   },
-  "last_updated": "2026-12-27 01:54:56 WIB"
+  "last_updated": "2026-12-27 12:41:17 WIB"
 }

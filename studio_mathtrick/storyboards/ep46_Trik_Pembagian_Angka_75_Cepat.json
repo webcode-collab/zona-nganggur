@@ -1,0 +1,87 @@
+{
+  "episode_number": 46,
+  "topic": "Trik Pembagian Angka 75 Cepat",
+  "alasan_riset": "Pembagian dengan angka khusus seperti 75 sering muncul di soal psikotes kerja dan hitung cepat administrasi kantor, namun banyak peserta ujian terjebak menggunakan porogapit manual yang memakan waktu.",
+  "hook_style": "Tantangan Kecepatan Mental Mengalahkan Kalkulator Kantoran",
+  "visual_concept": "Azure Kinetic Precision Grid",
+  "challenge_question": "6750 ÷ 75 = ?",
+  "challenge_answer": "90",
+  "art_direction": "Azure Kinetic Precision Grid",
+  "visual_system": {
+    "name": "Azure Kinetic Precision Grid",
+    "bg_dark": "#050B14",
+    "bg_card": "#0F1E38",
+    "accent": "#00E5FF",
+    "highlight": "#FFD700",
+    "success": "#10B981"
+  },
+  "fb_caption": "Berapa hasil dari 6750 dibagi 75? Kalau masih pakai cara biasa, dijamin kehabisan waktu waktu ujian! Tonton trik kilatnya sampai habis ya. Coba tulis jawabanmu di kolom komentar berapa hasil dari 4500 dibagi 75? Jangan lupa follow akun ini ya! #MathTrick #HitungCepat #TipsMatematika #BelajarMatematika #PsikotesKerja #MatematikaMudah #TrikMatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TANTANGAN KILAT",
+      "headline": "BERAPA 6750 ÷ 75?",
+      "visual_main": "6750 ÷ 75 = ?",
+      "visual_sub": "Jangan Pakai Porogapit!",
+      "voice_text": "Berapa enam ribu tujuh ratus lima puluh dibagi tujuh puluh lima? Jangan pakai porogapit!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL",
+      "headline": "CARA LAMA TERLALU LAMA",
+      "visual_main": "6750 ÷ (300 ÷ 4)",
+      "visual_sub": "Ubah Pembagi Jadi Pecahan!",
+      "voice_text": "Tujuh puluh lima itu sama dengan tiga ratus dibagi empat.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 3,
+      "badge": "TRIK RAHASIA",
+      "headline": "BALIK DAN KALI EMPAT",
+      "visual_main": "6750 × 4 ÷ 300",
+      "visual_sub": "Lebih Gampang Dikalikan Dulu",
+      "voice_text": "Jadi, cukup kali empat dulu baru bagi tiga ratus.",
+      "rate": "normal",
+      "pitch": "0Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "KETEMU JAWABANNYA",
+      "visual_main": "27000 ÷ 300 = 90",
+      "visual_sub": "Coret Nol-nya!",
+      "voice_text": "Enam ribu tujuh ratus lima puluh dikali empat hasilnya dua puluh tujuh ribu, lalu dibagi tiga ratus, coret nol-nya ketemu sembilan puluh.",
+      "rate": "normal",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN UNTUKMU",
+      "headline": "GILIRAN KAMU MENJAWAB",
+      "visual_main": "4500 ÷ 75 = ?",
+      "visual_sub": "Tulis Jawabannya di Komentar!",
+      "voice_text": "Sekarang giliran kamu tantang diri sendiri. Berapa empat ribu lima ratus dibagi tujuh puluh lima? Tulis jawabanmu di kolom komentar.",
+      "rate": "normal",
+      "pitch": "+3Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO",
+      "headline": "JANGAN KETINGGALAN TRIK LAIN",
+      "visual_main": "JANGAN LUPA FOLLOW",
+      "visual_sub": "Update Trik Matematika Tiap Hari",
+      "voice_text": "Biar jago matematika tanpa pusing, jangan lupa follow akun ini ya!",
+      "rate": "normal",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    }
+  ]
+}
