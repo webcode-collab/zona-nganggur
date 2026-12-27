@@ -1,0 +1,87 @@
+{
+  "episode_number": 47,
+  "topic": "Trik Kuadrat Angka 100-an",
+  "alasan_riset": "Soal kuadrat 3 digit di kisaran 101-109 sering muncul pada tes kecerdasan numerik CPNS, SNBT, dan psikotes kerja untuk menguji efisiensi waktu peserta.",
+  "hook_style": "Trik Rahasia Juara Olimpiade Matematika",
+  "visual_concept": "Prismatic Crystal Matrix",
+  "challenge_question": "108 × 108 = ?",
+  "challenge_answer": "11664",
+  "art_direction": "Prismatic Obsidian Slate",
+  "visual_system": {
+    "name": "Prismatic Obsidian Slate",
+    "bg_dark": "#0F0C1B",
+    "bg_card": "#1C1630",
+    "accent": "#A855F7",
+    "highlight": "#F43F5E",
+    "success": "#10B981"
+  },
+  "fb_caption": "Ngitung 107 x 107 cuma 3 detik tanpa kalkulator? Bisa banget! Pakai trik kuadrat angka 100-an ini biar kerjain tes CPNS & psikotes super cepat! 🚀\n\nCoba jawab soal tantangan ini di kolom komentar:\n108 × 108 = ? 🤔\n\nJangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #CPNS2026 #PsikotesKerja #UTBK2026 #BelajarMatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "SOAL OLIMPIADE",
+      "headline": "107 DIKALI 107 DALAM 3 DETIK?",
+      "visual_main": "107² = ?",
+      "visual_sub": "Bisa Tanpa Coretan?",
+      "voice_text": "Ngitung seratus tujuh dikali seratus tujuh tanpa kalkulator? Cukup tiga detik saja!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "LANGKAH 1",
+      "headline": "TAMBAHKAN ANGKA BELAKANG",
+      "visual_main": "107 + 7 = 114",
+      "visual_sub": "Simpan Angka Pertama",
+      "voice_text": "Pertama, tambahkan seratus tujuh dengan angka terakhirnya yaitu tujuh, hasilnya seratus empat belas.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 2",
+      "headline": "KUADRATKAN ANGKA SATUAN",
+      "visual_main": "7² = 49",
+      "visual_sub": "Tujuh Dikali Tujuh",
+      "voice_text": "Kedua, kuadratkan angka terakhirnya. Tujuh dikali tujuh adalah empat puluh sembilan.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "GABUNGKAN KEDUA HASIL",
+      "visual_main": "114 | 49 = 11.449",
+      "visual_sub": "Jawaban Tepat & Cepat!",
+      "voice_text": "Tinggal gabungkan seratus empat belas dan empat puluh sembilan. Jawabannya sebelas ribu empat ratus empat puluh sembilan!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU",
+      "headline": "BERAPA HASIL 108 DIKALI 108?",
+      "visual_main": "108 × 108 = ?",
+      "visual_sub": "Tulis Jawabanmu di Komentar!",
+      "voice_text": "Sekarang giliran kamu! Berapa hasil dari seratus delapan dikali seratus delapan? Tulis jawabanmu di kolom komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 6,
+      "badge": "SIMPAN & SHARE",
+      "headline": "SIAP JADI JUARA MATEMATIKA?",
+      "visual_main": "FOLLOW UNTUK TRIK LAINNYA",
+      "visual_sub": "Math Trick Ep. 47",
+      "voice_text": "Gampang banget kan? Biar gak lupa, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    }
+  ]
+}
