@@ -1,0 +1,87 @@
+{
+  "episode_number": 48,
+  "topic": "Trik Perkalian Angka Berakhiran Lima Satuan Sama Puluhan Selisih Satu",
+  "alasan_riset": "Topik ini sangat dicari oleh siswa SMP dan peserta tes CPNS karena sering muncul di soal hitung cepat psikotes numerik, di mana banyak yang terjebak menggunakan cara bersusun panjang.",
+  "hook_style": "Tantangan Kecepatan Kilat Mental Tanpa Kalkulator",
+  "visual_concept": "Sunset Neon Math Lab",
+  "challenge_question": "65 × 55 = ?",
+  "challenge_answer": "3575",
+  "art_direction": "Sunset Neon Math Lab",
+  "visual_system": {
+    "name": "Sunset Neon Math Lab",
+    "bg_dark": "#180824",
+    "bg_card": "#2C1242",
+    "accent": "#F43F5E",
+    "highlight": "#FB923C",
+    "success": "#34D399"
+  },
+  "fb_caption": "Berapa hasil dari 65 dikali 55 tanpa kalkulator? Ternyata ada trik cepatnya lho, cuma butuh waktu kurang dari lima detik! Coba hitung dan tulis jawabanmu di kolom komentar ya. Jangan lupa follow akun ini ya! #MathTrick #HitungCepat #MatematikaMudah #TipsBelajar #CPNS2026 #PsikotesKerja #BelajarMatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TES TIGA DETIK",
+      "headline": "BERAPA 65 × 55?",
+      "visual_main": "65 × 55 = ?",
+      "visual_sub": "Dijamin Tanpa Kalkulator!",
+      "voice_text": "Berapa enam puluh lima dikali lima puluh lima? Dijamin tanpa kalkulator dalam tiga detik!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL",
+      "headline": "PAHAMI POLA ANGKA",
+      "visual_main": "65 × 55",
+      "visual_sub": "Puluhan Selisih Satu, Satuan Sama Lima",
+      "voice_text": "Perhatikan soal ini. Angka puluhannya enam dan lima, selisih satu, dan satuannya sama sama lima.",
+      "rate": "normal",
+      "pitch": "default",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 3,
+      "badge": "TRIK RAHASIA",
+      "headline": "LANGKAH PERTAMA",
+      "visual_main": "7 × 5 = 35",
+      "visual_sub": "Puluhan Terbesar Ditambah Satu, Lalu Kalikan",
+      "voice_text": "Langkah pertama, tambahkan satu ke angka puluhan terbesar, jadi tujuh. Lalu kalikan tujuh dengan lima, hasilnya tiga puluh lima.",
+      "rate": "normal",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "TAMBAHKAN LIMA BELAS",
+      "visual_main": "35 + 75 = 3575",
+      "visual_sub": "Selalu Akhiri Dengan Tujuh Puluh Lima",
+      "voice_text": "Langkah kedua, tinggal tempelkan tujuh puluh lima di belakang angka tiga puluh lima. Hasilnya tiga ribu lima ratus tujuh puluh lima!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN",
+      "headline": "COBA JAWAB INI",
+      "visual_main": "85 × 75 = ?",
+      "visual_sub": "Tulis Jawabannya di Komentar!",
+      "voice_text": "Sekarang giliran kamu! Berapa delapan puluh lima dikali tujuh puluh lima? Tulis jawabanmu di kolom komentar sekarang!",
+      "rate": "normal",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO",
+      "headline": "JANGAN LUPA FOLLOW",
+      "visual_main": "SUBSCRIBE & FOLLOW",
+      "visual_sub": "Tips Matematika Tiap Hari",
+      "voice_text": "Mau trik matematika cepat lainnya yang bikin kamu jago hitung? Jangan lupa follow akun ini ya!",
+      "rate": "normal",
+      "pitch": "default",
+      "pause_after": 0.2
+    }
+  ]
+}
