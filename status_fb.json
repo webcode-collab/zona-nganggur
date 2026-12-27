@@ -5,7 +5,7 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "Konsep unik 'The Structural Annea...' siap!"
+      "bubble": "Konsep unik 'The Acoustic Phase I...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -39,17 +39,25 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Structural Annealing Model",
+      "title": "The Acoustic Phase Inversion Array",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 364697,
-      "dub_type": "CARD_STACK • 7 Custom Scenes"
+      "engagement_score": 572685,
+      "dub_type": "FULL_BLEED_MINIMAL • 9 Custom Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Structural Annealing Model",
-    "fb_url": "https://www.facebook.com/reel/1648777833084287"
+    "fb_title": "The Acoustic Phase Inversion Array",
+    "fb_url": "https://www.facebook.com/reel/30018952987723599"
   },
   "logs": [
+    "[11:08:22 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Acoustic Phase Inversion Array (https://www.facebook.com/reel/30018952987723599)",
+    "[11:08:19 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[11:08:16 WIB] Maya membuka sesi unggah Graph API (Video ID: 30018952987723599)...",
+    "[11:08:15 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 51.9s (9 scene).",
+    "[11:06:29 WIB] Tari merender 'The Acoustic Phase Inversion Array' (51.9s @ 30fps, mode=custom)...",
+    "[11:06:29 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[10:59:27 WIB] Raka menyerahkan storyboard 'The Acoustic Phase Inversion Array' (Minimalist Monochrome Pop, 9 scene) ke Tari.",
+    "[10:58:56 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #3/5 untuk Motion Pulse...",
     "[03:19:10 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Structural Annealing Model (https://www.facebook.com/reel/1648777833084287)",
     "[03:19:06 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[03:19:04 WIB] Maya membuka sesi unggah Graph API (Video ID: 1648777833084287)...",
@@ -76,22 +84,14 @@
     "[16:15:01 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #5/5 untuk Motion Pulse...",
     "[11:23:30 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Magnetorheological Fluid Gate (https://www.facebook.com/reel/1685356666564826)",
     "[11:23:27 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[11:23:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 1685356666564826)...",
-    "[11:23:23 WIB] BERHASIL! Tari merender Motion Graphic Reel unik 45.1s (8 scene).",
-    "[11:21:27 WIB] Tari merender 'The Magnetorheological Fluid Gate' (45.1s @ 30fps, mode=custom)...",
-    "[11:21:27 WIB] Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[11:20:42 WIB] Raka menyerahkan storyboard 'The Magnetorheological Fluid Gate' (Neon Kinetic Stage, 8 scene) ke Tari.",
-    "[11:19:55 WIB] Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #4/5 untuk Motion Pulse...",
-    "[04:33:03 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Hysteresis Loop Reset (https://www.facebook.com/reel/29491186830563672)",
-    "[04:33:00 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[04:32:57 WIB] Maya membuka sesi unggah Graph API (Video ID: 29491186830563672)..."
+    "[11:23:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 1685356666564826)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-27",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-27 03:19:10 WIB"
+  "last_updated": "2026-12-27 11:08:23 WIB"
 }
