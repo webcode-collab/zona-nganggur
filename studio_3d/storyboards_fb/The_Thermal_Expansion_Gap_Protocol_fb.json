@@ -1,0 +1,120 @@
+{
+  "topic": "The Thermal Expansion Gap Protocol",
+  "angle": "Stoic & Tactical Emotional Control Under Pressure",
+  "art_direction": "Swiss Editorial Split",
+  "fb_caption": "When high-stakes pressure hits, reacting instantly is like welding steel without an expansion joint—the internal heat causes catastrophic structural collapse. By building a deliberate tactical gap between stimulus and response, you give intense psychological heat room to dissipate before it compromises your decisions.\n\nMastering emotional self-regulation isn't about suppressing your feelings; it's about engineering the internal space needed to execute under fire. How do you create space to think when chaos strikes?\n\n#MotionPulse #MentalModels #Psychology #Stoicism #EmotionalIntelligence #ExecutiveFunction",
+  "segments": [
+    {
+      "text": "Hi, I'm Pip! When sudden stress spikes, your brain instantly overheats.",
+      "headline": "WHEN STRESS SPIKES HIGH",
+      "highlight_word": "SPIKES",
+      "tag": "01 // HOOK",
+      "metric_label": "TEMP: RISING",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Pip!",
+      "custom_visual_brief": "Swiss split layout with crisp grid lines. The top card features a bold red line graph spiking vertically upwards against clean white editorial typography."
+    },
+    {
+      "text": "Without built in buffer space, explosive emotional energy breaks your focus.",
+      "headline": "PRESSURE SHATTERS YOUR FOCUS",
+      "highlight_word": "SHATTERS",
+      "tag": "02 // BAIT",
+      "metric_label": "STRESS: 98%",
+      "character_mood": "alert",
+      "bubble_text": "Uh oh!",
+      "custom_visual_brief": "A solid black geometric steel ring displayed on the left split panel, cracking into fragmented vectors under expanding red internal pressure arrows."
+    },
+    {
+      "text": "Rigid minds fracture fast because high heat needs room to safely expand.",
+      "headline": "RIGID MINDS FRACTURE FAST",
+      "highlight_word": "FRACTURE",
+      "tag": "03 // DRIFT",
+      "metric_label": "LIMIT: EXCEEDED",
+      "character_mood": "thinking",
+      "bubble_text": "Too rigid!",
+      "custom_visual_brief": "Two flush rectangular blocks jammed tightly together in an editorial layout, bending and splintering where they touch as thermal heat waves pulsate."
+    },
+    {
+      "text": "Master tacticians install an expansion gap to absorb intense psychological heat.",
+      "headline": "BUILD AN EXPANSION GAP",
+      "highlight_word": "EXPANSION",
+      "tag": "04 // CLIMAX",
+      "metric_label": "BUFFER: ACTIVE",
+      "character_mood": "pointing",
+      "bubble_text": "Look here!",
+      "custom_visual_brief": "An architectural blueprint graphic showing two steel beams sliding apart smoothly to reveal a precision geometric expansion gap illuminated in neon blue."
+    },
+    {
+      "text": "This deliberate tactical pause converts wild reactionary impulses into calm control.",
+      "headline": "PAUSE CONVERTS WILD REACTION",
+      "highlight_word": "PAUSE",
+      "tag": "05 // PIVOT",
+      "metric_label": "SIGNAL: FILTERED",
+      "character_mood": "explaining",
+      "bubble_text": "Pause first!",
+      "custom_visual_brief": "Chaotic red noise vectors entering the left side of a slotted expansion joint, passing through the gap, and emerging on the right as a smooth blue wave."
+    },
+    {
+      "text": "When anger flares, breathe slowly to vent off the excess internal steam.",
+      "headline": "VENT EXCESS INTERNAL STEAM",
+      "highlight_word": "VENT",
+      "tag": "06 // MECHANIC",
+      "metric_label": "FLOW: VENTING",
+      "character_mood": "confident",
+      "bubble_text": "Breathe out!",
+      "custom_visual_brief": "A mechanical relief vent opening upward in vector art style, safely channeling bright orange heat particles up and out of a sealed pressure chamber."
+    },
+    {
+      "text": "The central core stays completely cool while outer pressure dissipates harmlessly.",
+      "headline": "CORE STAYS COMPLETELY COOL",
+      "highlight_word": "COOL",
+      "tag": "07 // SHIFT",
+      "metric_label": "CORE: STABLE",
+      "character_mood": "pointing",
+      "bubble_text": "So steady!",
+      "custom_visual_brief": "A central solid navy blue circle remaining perfectly static while outer concentric orange ring vectors expand and fade away harmlessly."
+    },
+    {
+      "text": "You retain absolute clarity under pressure by decoupling emotion from action.",
+      "headline": "DECOUPLE EMOTION FROM ACTION",
+      "highlight_word": "DECOUPLE",
+      "tag": "08 // MASTERY",
+      "metric_label": "CLARITY: MAX",
+      "character_mood": "celebrate",
+      "bubble_text": "Nailed it!",
+      "custom_visual_brief": "Two interlocked gear vector graphics disengaging smoothly along a horizontal track, allowing the drive gear to spin freely without triggering the second gear."
+    },
+    {
+      "text": "Create your gap today and master emotional control during peak chaos.",
+      "headline": "MASTER CONTROL IN CHAOS",
+      "highlight_word": "CHAOS",
+      "tag": "09 // ACTION",
+      "metric_label": "SYSTEM: READY",
+      "character_mood": "confident",
+      "bubble_text": "You got this!",
+      "custom_visual_brief": "A full Swiss editorial blueprint summary card featuring clean grid lines, green status indicators, and a centered geometric symbol of balanced equilibrium."
+    }
+  ],
+  "visual_system": {
+    "name": "Swiss Editorial Split",
+    "layout_mode": "editorial_split",
+    "bg_mode": "paper_grid",
+    "font_heading": "Impact, 'Arial Black', sans-serif",
+    "bg_dark": "#090A0F",
+    "bg_mid": "#141824",
+    "accent": "#F97316",
+    "highlight": "#FACC15"
+  },
+  "character": {
+    "id": "pip",
+    "name": "Pip",
+    "shape": "robot",
+    "color": "#38BDF8",
+    "color_dark": "#0284C7",
+    "accent": "#7DD3FC",
+    "voice": "en-US-AndrewNeural",
+    "rate": "+2%",
+    "pitch": "+6Hz",
+    "personality": "Curious, friendly, and upbeat little robot. Uses simple, punchy analogies and sounds genuinely excited to decode how the brain works."
+  }
+}
