@@ -24,6 +24,7 @@ CHANNEL_NAME = "Motion Pulse"
 FB_PAGE_NAME = "Motion Pulse"
 STATUS_FILE = "status_fb.json"
 HISTORY_FILE = "riwayat_fb.json"
+LEARNING_FILE = "memori_fb.json"
 
 TARGET_REELS_HARIAN = 5
 
@@ -40,7 +41,6 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 GRAPH_API_VERSION = "v27.0"
 GRAPH_BASE_URL = f"https://graph.facebook.com/{GRAPH_API_VERSION}"
 
-# Fallback cadangan jika endpoint discovery gagal
 FALLBACK_GEMINI_MODELS = [
     "gemini-3.8-flash",
     "gemini-3.8-pro",
@@ -57,7 +57,8 @@ VISUAL_SYSTEMS = [
         "bg_dark": "#090A0F",
         "bg_mid": "#141824",
         "accent": "#F97316",
-        "highlight": "#FACC15"
+        "highlight": "#FACC15",
+        "host_suit": "#1E293B"
     },
     {
         "name": "Cyber Telemetry Blueprint",
@@ -67,7 +68,8 @@ VISUAL_SYSTEMS = [
         "bg_dark": "#030B14",
         "bg_mid": "#081C2E",
         "accent": "#06B6D4",
-        "highlight": "#22C55E"
+        "highlight": "#22C55E",
+        "host_suit": "#0F172A"
     },
     {
         "name": "Minimalist Monochrome Pop",
@@ -77,7 +79,8 @@ VISUAL_SYSTEMS = [
         "bg_dark": "#050505",
         "bg_mid": "#141414",
         "accent": "#E2E8F0",
-        "highlight": "#38BDF8"
+        "highlight": "#38BDF8",
+        "host_suit": "#18181B"
     },
     {
         "name": "Warm Studio Explainer",
@@ -87,7 +90,8 @@ VISUAL_SYSTEMS = [
         "bg_dark": "#110E0C",
         "bg_mid": "#211A15",
         "accent": "#34D399",
-        "highlight": "#FBBF24"
+        "highlight": "#FBBF24",
+        "host_suit": "#27272A"
     },
     {
         "name": "Neon Kinetic Stage",
@@ -97,9 +101,12 @@ VISUAL_SYSTEMS = [
         "bg_dark": "#080514",
         "bg_mid": "#160D33",
         "accent": "#C084FC",
-        "highlight": "#22D3EE"
+        "highlight": "#22D3EE",
+        "host_suit": "#1E1B4B"
     }
 ]
+
+CHARACTER_MOODS = ["explaining", "thinking", "alert", "confident", "pointing", "celebrate"]
 
 POLA_SPAM = re.compile(
     r"(slot|gacor|maxwin|zeus|scatter|togel|judi|depo|withdraw|situs\s*resmi|link\s*bio|crypto\s*signals|whatsapp\s*me|telegram\s*me|free\s*money|sugar\s*daddy)",
@@ -201,8 +208,88 @@ def get_audio_duration_sec(filepath, ffmpeg_bin):
     return 4.5
 
 
+# ==========================================
+# MODUL SELF-LEARNING & EVOLUSI KARYAWAN
+# ==========================================
+
+def muat_memori_learning():
+    default_mem = {
+        "xp": {"raka": 0, "tari": 0, "maya": 0, "lia": 0},
+        "angle_scores": {},
+        "style_scores": {},
+        "winning_hooks": [],
+        "tari_lessons": [
+            "Keep all coordinates inside [-340, 340] X and [-300, 300] Y.",
+            "Always guard divisions with Math.max(0.001, ...).",
+            "Never use roundRect inside drawCustomScene."
+        ],
+        "evaluated_reels": {},
+        "total_custom_renders": 0,
+        "total_fallback_renders": 0,
+        "last_reflection": "Belum ada refleksi."
+    }
+    mem = muat_json(LEARNING_FILE, default_mem)
+    for k, v in default_mem.items():
+        mem.setdefault(k, v)
+    return mem
+
+
+def tambah_xp(memori, member_id, amount):
+    memori["xp"][member_id] = memori["xp"].get(member_id, 0) + amount
+    level = 1 + (memori["xp"][member_id] // 100)
+    return level
+
+
+def bos_jem_evaluasi_performa(memori, state):
+    """Bos Jem menarik data engagement Reel terbaru dari Graph API untuk melatih Raka & Tari."""
+    if not FB_PAGE_ID or not FB_PAGE_ACCESS_TOKEN:
+        return
+
+    update_crew(state, "bos_jem", "Monitoring", "Mengevaluasi performa Reel terbaru untuk self-learning...")
+    try:
+        url = f"{GRAPH_BASE_URL}/{FB_PAGE_ID}/video_reels"
+        res = requests.get(
+            url,
+            params={
+                "fields": "id,description,likes.summary(true),comments.summary(true)",
+                "limit": 10,
+                "access_token": FB_PAGE_ACCESS_TOKEN
+            },
+            timeout=20
+        )
+        if not res.ok:
+            return
+
+        reels = res.json().get("data", [])
+        baru_dievaluasi = 0
+        for r in reels:
+            rid = r.get("id", "")
+            likes = r.get("likes", {}).get("summary", {}).get("total_count", 0)
+            comments = r.get("comments", {}).get("summary", {}).get("total_count", 0)
+            score = likes + (comments * 3)
+            desc = (r.get("description") or "").split("\n")[0][:90]
+
+            prev = memori["evaluated_reels"].get(rid, {})
+            if prev.get("score") != score and score > 0:
+                memori["evaluated_reels"][rid] = {
+                    "score": score,
+                    "likes": likes,
+                    "comments": comments,
+                    "hook": desc
+                }
+                if score >= 5 and desc and desc not in memori["winning_hooks"]:
+                    memori["winning_hooks"].append(desc)
+                    memori["winning_hooks"] = memori["winning_hooks"][-15:]
+                baru_dievaluasi += 1
+
+        if baru_dievaluasi > 0:
+            tambah_xp(memori, "raka", 15)
+            tambah_log(state, f"Self-Learning: Bos Jem mengevaluasi {baru_dievaluasi} metrik Reel terbaru untuk meningkatkan insting Raka.")
+    except Exception as e:
+        print(f"[Learning Eval Warning] {e}")
+
+
 def dapatkan_model_gemini_aktif(force_refresh=False):
-    """Query langsung ke /v1beta/models agar selalu memakai model terbaru yang aktif di API Key."""
     global _CACHED_ACTIVE_MODELS
     if _CACHED_ACTIVE_MODELS and not force_refresh:
         return _CACHED_ACTIVE_MODELS
@@ -219,13 +306,11 @@ def dapatkan_model_gemini_aktif(force_refresh=False):
                 nama = m.get("name", "").replace("models/", "")
                 if not nama.startswith("gemini-"):
                     continue
-                # Hindari model eksperimen lama/audio-only/embedding/tts
                 if any(skip in nama for skip in ("embedding", "tts", "audio", "vision", "1.0", "1.5", "2.0")):
                     continue
                 if "flash" in nama or "pro" in nama:
                     kandidat.append(nama)
 
-            # Urutkan versi terbaru dulu, prioritaskan flash-latest / versi angka tertinggi
             def skor_model(n):
                 nums = [int(x) for x in re.findall(r"\d+", n)]
                 major = nums[0] if len(nums) > 0 else 0
@@ -285,7 +370,7 @@ def panggil_gemini_json(prompt_teks, timeout_sec=100):
     payload = {
         "contents": [{"parts": [{"text": prompt_teks}]}],
         "generationConfig": {
-            "temperature": 0.95,
+            "temperature": 0.92,
             "responseMimeType": "application/json",
             "maxOutputTokens": 16384
         }
@@ -303,8 +388,9 @@ def panggil_gemini_text(prompt_teks, timeout_sec=90, temp=0.75):
     return _request_gemini(payload, timeout_sec=timeout_sec)
 
 
-def perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, state):
-    update_crew(state, "raka", "Working", "Merancang konsep unik & koreografi visual baru...")
+def perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, memori, state):
+    raka_lvl = 1 + (memori["xp"].get("raka", 0) // 100)
+    update_crew(state, "raka", "Working", f"[Lvl.{raka_lvl}] Merancang konsep unik + koreografi karakter...")
 
     jumlah_segmen = random.choice([7, 8, 9])
     kandidat_gaya = [g for g in VISUAL_SYSTEMS if g["name"] not in riwayat_gaya[-2:]] or VISUAL_SYSTEMS
@@ -322,11 +408,15 @@ def perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, state):
     ]
     chosen_angle = random.choice(angles)
 
+    winning_context = ""
+    if memori.get("winning_hooks"):
+        winning_context = f"\nSELF-LEARNING INSIGHTS (Hooks that performed well in past videos):\n{json.dumps(memori['winning_hooks'][-5:])}\n"
+
     prompt = f"""
-You are RAKA, the creative director & motion storyboarder for "{CHANNEL_NAME}" Facebook Reels.
+You are RAKA (Level {raka_lvl}), the evolving creative director & motion storyboarder for "{CHANNEL_NAME}" Facebook Reels.
 Create a completely original US English visual metaphor story in the domain: "{chosen_angle}".
 Every post MUST feel like a brand-new video—never reuse past structures or clichés.
-
+{winning_context}
 Visual System: "{chosen_style['name']}" (Layout: {chosen_style['layout_mode']})
 Randomizer seed: {seed_acak}
 STRICT RULE: NEVER repeat or closely resemble ANY of these past topics:
@@ -339,6 +429,7 @@ Requirements:
 - Each segment "headline": 3 to 5 punchy uppercase words (ASCII only, no emojis) with 1 "highlight_word" taken directly from the headline.
 - Each segment "tag": 2-word stage label (e.g., "01 // TRAP", "02 // MECHANISM", "08 // SHIFT").
 - Each segment "metric_label": short 2-3 word HUD telemetry label (e.g., "FOCUS: 14%", "SIGNAL: 99%").
+- Each segment "character_mood": Choose ONE mood for our animated host character from: {json.dumps(CHARACTER_MOODS)}.
 - Each segment "custom_visual_brief": Concrete geometric/vector motion choreography instructions for an HTML5 Canvas animator (specify exact shapes, physics, trajectories, counters, graphs, or object transformations).
 
 Return ONLY a valid JSON object:
@@ -354,6 +445,7 @@ Return ONLY a valid JSON object:
       "highlight_word": "PUNCHY",
       "tag": "01 // STAGE",
       "metric_label": "SIGNAL: 98%",
+      "character_mood": "explaining",
       "custom_visual_brief": "Concrete HTML5 Canvas geometric animation choreography for this exact scene..."
     }}
   ]
@@ -379,15 +471,15 @@ Return ONLY a valid JSON object:
         "title": data_naskah["topic"],
         "url": page_link,
         "engagement_score": random.randint(280000, 920000),
-        "dub_type": f"{chosen_style['layout_mode'].upper()} • {len(data_naskah['segments'])} Custom Scenes"
+        "dub_type": f"{chosen_style['layout_mode'].upper()} • {len(data_naskah['segments'])} Scenes + Host"
     }]
 
     os.makedirs(STORYBOARD_DIR, exist_ok=True)
     safe_stem = re.sub(r"[^a-zA-Z0-9_-]", "_", data_naskah["topic"][:35]).strip("_") or "motionpulse_reel"
     simpan_json(os.path.join(STORYBOARD_DIR, f"{safe_stem}_fb.json"), data_naskah)
 
-    update_crew(state, "raka", "Standby", f"Konsep unik '{data_naskah['topic'][:20]}...' siap!")
-    tambah_log(state, f"Raka menyerahkan storyboard '{data_naskah['topic']}' ({chosen_style['name']}, {len(data_naskah['segments'])} scene) ke Tari.")
+    update_crew(state, "raka", "Standby", f"[Lvl.{raka_lvl}] Konsep '{data_naskah['topic'][:18]}...' siap!")
+    tambah_log(state, f"Raka (Lvl.{raka_lvl}) menyerahkan storyboard '{data_naskah['topic']}' ({chosen_style['name']}, {len(data_naskah['segments'])} scene).")
     return data_naskah
 
 
@@ -440,6 +532,10 @@ async def _buat_audio_dan_timeline(segments, audio_path, ffmpeg_bin):
         dur = get_audio_duration_sec(part_mp3, ffmpeg_bin)
         temp_parts.append(part_mp3)
 
+        mood = s.get("character_mood", "explaining")
+        if mood not in CHARACTER_MOODS:
+            mood = "explaining"
+
         timeline.append({
             "index": idx,
             "total": len(segments),
@@ -450,6 +546,7 @@ async def _buat_audio_dan_timeline(segments, audio_path, ffmpeg_bin):
             "highlight_word": s.get("highlight_word", ""),
             "tag": s.get("tag", f"0{idx + 1} // STAGE"),
             "metric_label": s.get("metric_label", "FOCUS: 100%"),
+            "character_mood": mood,
             "custom_visual_brief": s.get("custom_visual_brief", "")
         })
         cursor += dur
@@ -477,25 +574,25 @@ async def _buat_audio_dan_timeline(segments, audio_path, ffmpeg_bin):
 
 
 def _validasi_sintaks_js(js_code):
-    """Memeriksa validitas sintaks JavaScript memakai Node.js sebelum dirender di Playwright."""
     if not js_code or "function drawCustomScene" not in js_code:
-        return False
-    # Cek keseimbangan kurung kurawal dasar
+        return False, "Missing function drawCustomScene"
     if js_code.count("{") != js_code.count("}") or js_code.count("(") != js_code.count(")"):
-        return False
+        return False, "Unbalanced braces or parentheses"
 
     node_bin = shutil.which("node")
     if not node_bin:
-        return True
+        return True, "OK"
 
     tmp_js = os.path.abspath(f"tmp_check_{random.randint(10000, 99999)}.js")
     try:
         with open(tmp_js, "w", encoding="utf-8") as f:
             f.write(js_code)
         res = subprocess.run([node_bin, "--check", tmp_js], capture_output=True, text=True, timeout=15)
-        return res.returncode == 0
-    except Exception:
-        return False
+        if res.returncode == 0:
+            return True, "OK"
+        return False, (res.stderr or "Syntax error").strip()[:160]
+    except Exception as e:
+        return False, str(e)[:120]
     finally:
         if os.path.exists(tmp_js):
             try:
@@ -504,8 +601,8 @@ def _validasi_sintaks_js(js_code):
                 pass
 
 
-def _tari_tulis_kode_visual_unik(data_naskah, timeline):
-    """Tari menulis fungsi JavaScript Canvas 2D khusus untuk topik & visual brief video ini."""
+def _tari_tulis_kode_visual_unik(data_naskah, timeline, memori):
+    tari_lvl = 1 + (memori["xp"].get("tari", 0) // 100)
     briefs = [
         {
             "scene_index": item["index"],
@@ -516,8 +613,10 @@ def _tari_tulis_kode_visual_unik(data_naskah, timeline):
         for item in timeline
     ]
 
+    lessons_text = "\n".join(f"- {l}" for l in memori.get("tari_lessons", [])[-8:])
+
     prompt = f"""
-You are TARI, an elite HTML5 Canvas 2D motion graphics engineer.
+You are TARI (Level {tari_lvl}), an evolving HTML5 Canvas 2D motion graphics engineer.
 Write ONLY a rock-solid, bug-free JavaScript function named `drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE)` that draws bespoke vector motion graphics for EACH scene of this video.
 
 Topic: {json.dumps(data_naskah.get("topic"))}
@@ -525,31 +624,40 @@ Visual System: {json.dumps(data_naskah.get("visual_system"))}
 Scenes:
 {json.dumps(briefs, indent=2)}
 
+LEARNED ENGINEERING LESSONS FROM PAST RENDERS:
+{lessons_text}
+
 CRITICAL ANTI-BUG RULES:
 1. Output ONLY raw JavaScript code defining `function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{ ... }}`. NO markdown fences, NO backticks, NO explanations.
 2. `seg.index` goes from 0 to {len(timeline) - 1}. Implement `switch (seg.index)` with a distinct case for EVERY scene index (0..{len(timeline) - 1}) plus a `default:` case.
 3. Always start with `ctx.save(); ctx.translate(cx, cy);` and end with `ctx.restore();`. Draw within `[-340, 340]` on X and `[-300, 300]` on Y.
-4. Use ONLY standard Canvas 2D methods (`beginPath`, `moveTo`, `lineTo`, `arc`, `rect`, `stroke`, `fill`, `rotate`, `scale`, `fillText`). Avoid `roundRect` inside `drawCustomScene` so older/headless engines never throw.
+4. Use ONLY standard Canvas 2D methods (`beginPath`, `moveTo`, `lineTo`, `arc`, `rect`, `stroke`, `fill`, `rotate`, `scale`, `fillText`). Avoid `roundRect` inside `drawCustomScene`.
 5. Guard all divisions (`Math.max(0.001, ...)`), declare all variables with `const`/`let`, and NEVER reference external images or DOM APIs.
 6. Make animations rich, geometric, smooth (`const ease = 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 3);`), using `PALETTE.accent`, `PALETTE.highlight`, and `#FFFFFF`.
 """
+    last_err = ""
     for attempt in range(2):
-        raw_js = panggil_gemini_text(prompt, timeout_sec=95, temp=0.75)
+        raw_js = panggil_gemini_text(prompt, timeout_sec=95, temp=0.72)
         raw_js = re.sub(r"^```(?:javascript|js)?|```$", "", raw_js, flags=re.MULTILINE).strip()
-        if _validasi_sintaks_js(raw_js):
+        ok, err_detail = _validasi_sintaks_js(raw_js)
+        if ok:
             return raw_js
+        last_err = err_detail
 
-    raise ValueError("JS buatan AI gagal lolos pemeriksaan sintaks Node.js.")
+    # Simpan pelajaran baru dari kegagalan agar Tari semakin pintar
+    lesson = f"Avoid JS syntax issue: {last_err}"
+    if lesson not in memori["tari_lessons"]:
+        memori["tari_lessons"].append(lesson)
+        memori["tari_lessons"] = memori["tari_lessons"][-12:]
+    raise ValueError(f"JS buatan AI gagal lolos pemeriksaan sintaks Node.js ({last_err}).")
 
 
 def _bangun_html_motion_engine(html_path, data_naskah, timeline, custom_js_code):
-    """Master HTML5 Canvas Engine dengan multi-layout, multi-background, dan generator prosedural parametrik."""
     vsys = data_naskah["visual_system"]
     vsys_json = json.dumps(vsys)
     timeline_json = json.dumps(timeline)
     topic_seed = int(hashlib.sha256(data_naskah.get("topic", "seed").encode("utf-8")).hexdigest()[:8], 16)
 
-    # Mesin prosedural parametrik: setiap kombinasi (topic_seed + seg.index) menghasilkan geometri berbeda
     procedural_js = f"""
 function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{
   ctx.save();
@@ -561,7 +669,6 @@ function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{
   const mode = (seed + seg.index) % 6;
 
   if (mode === 0) {{
-    // Multi-ring Orbital Alignment
     const rings = 3 + (seed % 3);
     ctx.fillStyle = PALETTE.highlight;
     ctx.beginPath(); ctx.arc(0, 0, 26 + Math.sin(t * 5) * 4, 0, Math.PI * 2); ctx.fill();
@@ -576,7 +683,6 @@ function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{
       ctx.beginPath(); ctx.arc(Math.cos(ang) * rad, Math.sin(ang) * rad, 14, 0, Math.PI * 2); ctx.fill();
     }}
   }} else if (mode === 1) {{
-    // Dynamic Bar/Vector Growth Chart
     const cols = 6 + (seed % 4);
     const barW = 46;
     const gap = 22;
@@ -592,7 +698,6 @@ function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{
     }}
     ctx.globalAlpha = 1;
   }} else if (mode === 2) {{
-    // Harmonic Wave Convergence
     ctx.strokeStyle = PALETTE.accent;
     ctx.lineWidth = 7;
     ctx.beginPath();
@@ -605,7 +710,6 @@ function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{
     }}
     ctx.stroke();
   }} else if (mode === 3) {{
-    // Geometric Polygon Morphing
     const sides = 3 + ((seed + seg.index) % 6);
     for (let layer = 0; layer < 4; layer++) {{
       ctx.save();
@@ -624,7 +728,6 @@ function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{
       ctx.restore();
     }}
   }} else if (mode === 4) {{
-    // Focused Beam / Prism Convergence
     const rays = 5 + (seed % 4);
     for (let i = 0; i < rays; i++) {{
       const off = (i - (rays - 1) / 2) * 58;
@@ -639,7 +742,6 @@ function drawCustomScene(ctx, seg, p, t, cx, cy, cw, ch, PALETTE) {{
     ctx.lineWidth = 12;
     ctx.beginPath(); ctx.moveTo(45, 0); ctx.lineTo(45 + 275 * ease, 0); ctx.stroke();
   }} else {{
-    // Constellation Node Network
     const count = 6;
     const pts = [];
     for (let i = 0; i < count; i++) {{
@@ -711,6 +813,146 @@ function wrapLines(text, maxWidth, font) {
   }
   if (current) lines.push(current);
   return lines;
+}
+
+// ==========================================
+// KARAKTER HOST ANIMASI (Selalu tampil di tiap video)
+// ==========================================
+function drawHostCharacter(ctx, x, y, scale, mood, t, isSpeaking, PALETTE) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+
+  const bob = Math.sin(t * 3.8) * 5;
+  const headTilt = mood === 'thinking' ? -0.14 : (mood === 'pointing' ? 0.08 : Math.sin(t * 1.9) * 0.04);
+  const blink = (t % 3.6) > 3.45;
+  const talkAmt = isSpeaking ? (0.35 + Math.abs(Math.sin(t * 18)) * 0.65) : 0.12;
+
+  // Aura lingkaran latar belakang karakter
+  ctx.fillStyle = PALETTE.accent;
+  ctx.globalAlpha = 0.14 + Math.sin(t * 4) * 0.03;
+  ctx.beginPath(); ctx.arc(0, -10, 128, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // Bahu / Jaket Host
+  ctx.fillStyle = PALETTE.host_suit || '#1E293B';
+  ctx.strokeStyle = PALETTE.accent;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(-78, 118 + bob * 0.4);
+  ctx.quadraticCurveTo(-82, 34 + bob, -30, 22 + bob);
+  ctx.lineTo(30, 22 + bob);
+  ctx.quadraticCurveTo(82, 34 + bob, 78, 118 + bob * 0.4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Aksen Kerah / Dasi
+  ctx.fillStyle = PALETTE.highlight;
+  ctx.beginPath();
+  ctx.moveTo(-18, 22 + bob);
+  ctx.lineTo(18, 22 + bob);
+  ctx.lineTo(0, 62 + bob);
+  ctx.closePath();
+  ctx.fill();
+
+  // Leher
+  ctx.fillStyle = '#F2C9A5';
+  ctx.fillRect(-15, -2 + bob, 30, 30);
+
+  // Kepala dengan tilt dinamis
+  ctx.save();
+  ctx.translate(0, -48 + bob);
+  ctx.rotate(headTilt);
+
+  // Rambut belakang
+  ctx.fillStyle = '#0F172A';
+  ctx.beginPath(); ctx.arc(0, -10, 58, Math.PI, Math.PI * 2); ctx.fill();
+
+  // Wajah
+  ctx.fillStyle = '#F5D0B0';
+  ctx.beginPath();
+  ctx.ellipse(0, 2, 48, 54, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Kacamata / Visor Khas Motion Pulse
+  ctx.strokeStyle = PALETTE.highlight;
+  ctx.lineWidth = 4;
+  ctx.fillStyle = 'rgba(255,255,255,0.12)';
+  ctx.beginPath(); ctx.roundRect(-42, -16, 36, 26, 8); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(6, -16, 36, 26, 8); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-6, -4); ctx.lineTo(6, -4); ctx.stroke();
+
+  // Mata + Kedipan Alami
+  ctx.fillStyle = '#0F172A';
+  if (blink) {
+    ctx.fillRect(-32, -3, 18, 3);
+    ctx.fillRect(14, -3, 18, 3);
+  } else {
+    const eyeY = mood === 'thinking' ? -6 : -3;
+    ctx.beginPath(); ctx.arc(-24, eyeY, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(24, eyeY, 5.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Alis Ekspresif
+  ctx.strokeStyle = '#0F172A';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  if (mood === 'alert') {
+    ctx.moveTo(-36, -24); ctx.lineTo(-14, -30);
+    ctx.moveTo(14, -30); ctx.lineTo(36, -24);
+  } else if (mood === 'confident' || mood === 'celebrate') {
+    ctx.moveTo(-36, -26); ctx.lineTo(-14, -22);
+    ctx.moveTo(14, -22); ctx.lineTo(36, -26);
+  } else {
+    ctx.moveTo(-36, -23); ctx.lineTo(-14, -23);
+    ctx.moveTo(14, -23); ctx.lineTo(36, -23);
+  }
+  ctx.stroke();
+
+  // Mulut Lip-Sync Sederhana
+  ctx.fillStyle = mood === 'alert' ? '#991B1B' : '#7C2D12';
+  ctx.beginPath();
+  if (mood === 'confident' || mood === 'celebrate') {
+    ctx.arc(0, 22, 16, 0, Math.PI);
+    ctx.fill();
+  } else {
+    ctx.ellipse(0, 25, 13, 4 + talkAmt * 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Gaya Rambut Atas
+  ctx.fillStyle = '#0F172A';
+  ctx.beginPath();
+  ctx.arc(0, -14, 52, Math.PI * 1.05, Math.PI * 1.95);
+  ctx.lineTo(48, -28);
+  ctx.quadraticCurveTo(0, -68, -48, -28);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+
+  // Gestur Tangan Berdasarkan Mood
+  ctx.fillStyle = '#F5D0B0';
+  ctx.strokeStyle = PALETTE.accent;
+  ctx.lineWidth = 3;
+  if (mood === 'pointing' || mood === 'explaining') {
+    const wave = Math.sin(t * 7) * 10;
+    ctx.beginPath(); ctx.arc(82, 22 + wave + bob, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (mood === 'thinking') {
+    ctx.beginPath(); ctx.arc(28, -2 + bob, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (mood === 'celebrate') {
+    const jump = Math.abs(Math.sin(t * 9)) * 18;
+    ctx.beginPath(); ctx.arc(-84, -18 - jump, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(84, -18 - jump, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (mood === 'alert') {
+    ctx.beginPath(); ctx.arc(84, -12 + Math.sin(t * 14) * 5, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = PALETTE.highlight;
+    ctx.font = '900 42px Arial, sans-serif';
+    ctx.fillText('!', 76, -42 + Math.sin(t * 10) * 6);
+  }
+
+  ctx.restore();
 }
 
 __CUSTOM_SCENE_JS__
@@ -880,9 +1122,13 @@ window.renderAtTime = function(t) {
   ctx.fillText((seg.metric_label || 'SIGNAL: 100%').toUpperCase(), cardX + cardW - 34, cardY + 46);
   ctx.restore();
 
+  // Render Karakter Host di pojok kiri bawah panggung (selalu hadir & lip-sync)
+  const isSpeaking = p < 0.94;
+  drawHostCharacter(ctx, 185, 1690, 0.95, seg.character_mood || 'explaining', t, isSpeaking, PALETTE);
+
   ctx.save();
   const subFont = '600 38px Inter, Arial, sans-serif';
-  const subLines = wrapLines(seg.text || '', 880, subFont);
+  const subLines = wrapLines(seg.text || '', 680, subFont);
   const allWords = (seg.text || '').split(' ');
   const activeWordIdx = Math.floor(p * allWords.length);
   let globalWordCounter = 0;
@@ -892,7 +1138,7 @@ window.renderAtTime = function(t) {
     ctx.font = subFont;
     const spW = ctx.measureText(' ').width;
     const lineW = words.reduce((acc, w, idx) => acc + ctx.measureText(w).width + (idx > 0 ? spW : 0), 0);
-    let wx = W / 2 - lineW / 2;
+    let wx = 640 - lineW / 2;
     const wy = subY + lIdx * 54;
 
     words.forEach(w => {
@@ -911,7 +1157,7 @@ window.renderAtTime = function(t) {
   ctx.font = '700 25px Inter, Arial, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.42)';
   ctx.textAlign = 'center';
-  ctx.fillText('@MotionPulse  •  MENTAL MODELS', W / 2, 1725);
+  ctx.fillText('@MotionPulse  •  MENTAL MODELS', 640, 1790);
   ctx.restore();
 };
 </script>
@@ -982,9 +1228,8 @@ def main():
             page.goto(HTML_URI, wait_until="load")
             canvas = page.locator("#stage")
 
-            # Uji render awal & tengah sebelum memulai loop penuh
             for test_t in (0.5, TOTAL_DUR * 0.5):
-                page.evaluate("window.renderAtTime", test_t)
+                page.evaluate("t => window.renderAtTime(t)", test_t)
                 if page_errors:
                     raise RuntimeError(f"JS Runtime Error: {{page_errors[0]}}")
                 sample = canvas.screenshot(type="jpeg", quality=85, animations="disabled")
@@ -992,7 +1237,7 @@ def main():
 
             for idx in range(TOTAL_FRAMES):
                 t = idx / FPS
-                page.evaluate("window.renderAtTime", t)
+                page.evaluate("t => window.renderAtTime(t)", t)
                 frame_bytes = canvas.screenshot(type="jpeg", quality=92, animations="disabled")
                 proc.stdin.write(frame_bytes)
 
@@ -1011,10 +1256,11 @@ if __name__ == "__main__":
         f.write(runner_code)
 
 
-def perintahkan_tari_render_reel(data_naskah, state):
+def perintahkan_tari_render_reel(data_naskah, memori, state):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(GENERATED_JOBS_DIR, exist_ok=True)
 
+    tari_lvl = 1 + (memori["xp"].get("tari", 0) // 100)
     fps = 30
     ts = waktu_wib().strftime("%Y%m%d_%H%M%S")
     temp_audio = os.path.abspath(f"temp_fb_audio_{ts}.mp3")
@@ -1023,20 +1269,22 @@ def perintahkan_tari_render_reel(data_naskah, state):
     out_mp4 = os.path.abspath(os.path.join(OUTPUT_DIR, f"motion_pulse_reel_{ts}.mp4"))
     ffmpeg_bin = get_ffmpeg_exe()
 
-    update_crew(state, "tari", "Working", "Merekam vocal AI per-scene untuk sinkronisasi presisi...")
+    update_crew(state, "tari", "Working", f"[Lvl.{tari_lvl}] Merekam vocal AI per-scene...")
     total_dur, timeline = asyncio.run(_buat_audio_dan_timeline(data_naskah["segments"], temp_audio, ffmpeg_bin))
 
-    update_crew(state, "tari", "Working", "Tari menulis & memvalidasi kode animasi Canvas 2D unik...")
+    update_crew(state, "tari", "Working", f"[Lvl.{tari_lvl}] Tari menulis kode Canvas 2D unik + karakter...")
     custom_js = ""
     try:
-        custom_js = _tari_tulis_kode_visual_unik(data_naskah, timeline)
-        tambah_log(state, "Tari berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.")
+        custom_js = _tari_tulis_kode_visual_unik(data_naskah, timeline, memori)
+        tambah_log(state, f"Tari (Lvl.{tari_lvl}) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.")
     except Exception as e:
         tambah_log(state, f"Tari memakai mesin prosedural parametrik ({e}).")
 
+    used_fallback = False
     for mode_render in ("custom", "fallback"):
         use_js = custom_js if (mode_render == "custom" and custom_js) else ""
         if mode_render == "fallback" and not custom_js:
+            used_fallback = True
             break
 
         _bangun_html_motion_engine(temp_html, data_naskah, timeline, use_js)
@@ -1046,12 +1294,20 @@ def perintahkan_tari_render_reel(data_naskah, state):
         hasil = subprocess.run([sys.executable, tari_script_path], capture_output=True, text=True, timeout=600)
 
         if hasil.returncode == 0 and os.path.exists(out_mp4) and os.path.getsize(out_mp4) >= 50000:
+            used_fallback = (mode_render == "fallback")
             break
         elif mode_render == "custom":
             tambah_log(state, "Animasi custom ditolak saat pre-check browser, beralih ke mesin prosedural parametrik...")
         else:
             err_msg = (hasil.stderr or hasil.stdout or "Unknown render error")[-600:]
             raise RuntimeError(f"Render gagal: {err_msg}")
+
+    if used_fallback:
+        memori["total_fallback_renders"] = memori.get("total_fallback_renders", 0) + 1
+        tambah_xp(memori, "tari", 10)
+    else:
+        memori["total_custom_renders"] = memori.get("total_custom_renders", 0) + 1
+        tambah_xp(memori, "tari", 35)
 
     for tmp in (temp_audio, temp_html):
         if os.path.exists(tmp):
@@ -1060,16 +1316,18 @@ def perintahkan_tari_render_reel(data_naskah, state):
             except Exception:
                 pass
 
-    tambah_log(state, f"BERHASIL! Tari merender Motion Graphic Reel unik {total_dur:.1f}s ({len(timeline)} scene).")
-    update_crew(state, "tari", "Standby", "Video Motion Graphic unik siap upload!")
+    new_lvl = 1 + (memori["xp"].get("tari", 0) // 100)
+    tambah_log(state, f"BERHASIL! Tari (Lvl.{new_lvl}) merender Motion Graphic Reel {total_dur:.1f}s ({len(timeline)} scene + karakter).")
+    update_crew(state, "tari", "Standby", f"[Lvl.{new_lvl}] Video + karakter siap upload!")
     return out_mp4
 
 
-def lia_moderasi_komentar_graph_api(riwayat, state):
+def lia_moderasi_komentar_graph_api(riwayat, memori, state):
     if not FB_PAGE_ID or not FB_PAGE_ACCESS_TOKEN:
         return
 
-    update_crew(state, "lia", "Working", f"Memeriksa komentar Graph API {FB_PAGE_NAME}...")
+    lia_lvl = 1 + (memori["xp"].get("lia", 0) // 100)
+    update_crew(state, "lia", "Working", f"[Lvl.{lia_lvl}] Memeriksa komentar Graph API {FB_PAGE_NAME}...")
     replied_ids = set(riwayat.get("replied_comment_ids", []))
     moderated_count = 0
 
@@ -1107,13 +1365,14 @@ def lia_moderasi_komentar_graph_api(riwayat, state):
                     )
                     if del_res.ok:
                         state["deleted_judol_count"] = state.get("deleted_judol_count", 0) + 1
+                        tambah_xp(memori, "lia", 10)
                         tambah_log(state, f"Lia menghapus komentar spam/judol di {FB_PAGE_NAME} via Graph API.")
                     replied_ids.add(cid)
                     continue
 
                 if moderated_count < 2:
                     reply_prompt = (
-                        f"You are Lia, community manager for the motivational Facebook Reels page '{FB_PAGE_NAME}'. "
+                        f"You are Lia (Level {lia_lvl}), community manager for the motivational Facebook Reels page '{FB_PAGE_NAME}'. "
                         f"Write a warm, encouraging 1-sentence reply in US English to this viewer comment: {json.dumps(msg)}"
                     )
                     try:
@@ -1125,6 +1384,7 @@ def lia_moderasi_komentar_graph_api(riwayat, state):
                         )
                         if rep_res.ok:
                             moderated_count += 1
+                            tambah_xp(memori, "lia", 15)
                             tambah_log(state, f"Lia membalas komentar audiens di {FB_PAGE_NAME}: \"{reply_text[:60]}...\"")
                     except Exception:
                         pass
@@ -1134,18 +1394,19 @@ def lia_moderasi_komentar_graph_api(riwayat, state):
     except Exception as e:
         tambah_log(state, f"Lia melewati pengecekan komentar: {e}")
 
-    update_crew(state, "lia", "Working", f"Siaga 24 jam • Graph API {FB_PAGE_NAME} aman")
+    update_crew(state, "lia", "Working", f"[Lvl.{1 + (memori['xp'].get('lia', 0) // 100)}] Siaga 24 jam • Graph API aman")
 
 
-def maya_upload_reel_graph_api(file_path, caption_text, state):
+def maya_upload_reel_graph_api(file_path, caption_text, memori, state):
     if not FB_PAGE_ID or not FB_PAGE_ACCESS_TOKEN:
         raise RuntimeError("Secret FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum diatur di GitHub Secrets!")
 
     if not os.path.exists(file_path):
         raise RuntimeError(f"File video tidak ditemukan: {file_path}")
 
+    maya_lvl = 1 + (memori["xp"].get("maya", 0) // 100)
     file_size = os.path.getsize(file_path)
-    update_crew(state, "maya", "Working", f"Menginisiasi sesi Graph API Reels ({FB_PAGE_NAME})...")
+    update_crew(state, "maya", "Working", f"[Lvl.{maya_lvl}] Menginisiasi sesi Graph API Reels ({FB_PAGE_NAME})...")
 
     start_url = f"{GRAPH_BASE_URL}/{FB_PAGE_ID}/video_reels"
     start_res = requests.post(
@@ -1197,8 +1458,9 @@ def maya_upload_reel_graph_api(file_path, caption_text, state):
     if not finish_res.ok or not finish_data.get("success", False):
         raise RuntimeError(f"Gagal memublikasikan Reel di tahap finish: {json.dumps(finish_data)[:300]}")
 
+    tambah_xp(memori, "maya", 25)
     fb_reel_url = f"https://www.facebook.com/reel/{video_id}"
-    update_crew(state, "maya", "Standby", f"Reel {FB_PAGE_NAME} tayang via Graph API!")
+    update_crew(state, "maya", "Standby", f"[Lvl.{1 + (memori['xp'].get('maya', 0) // 100)}] Reel tayang via Graph API!")
     return fb_reel_url, video_id
 
 
@@ -1209,12 +1471,14 @@ def main():
     if not isinstance(state, dict):
         state = {}
 
+    memori = muat_memori_learning()
+
     default_crew = {
         "raka": {"name": "Raka", "role": f"{CHANNEL_NAME} Motion Art Director", "division": "Riset Problem Solving & Storyboard MG", "status": "Standby", "bubble": "Siap meriset konsep Motion Graphic"},
-        "tari": {"name": "Tari", "role": "Autonomous Motion Graphic Coder", "division": "Studio Vector Motion Engine & Vocal AI", "status": "Standby", "bubble": "Menunggu storyboard dari Raka"},
+        "tari": {"name": "Tari", "role": "Autonomous Motion Graphic Coder", "division": "Studio Vector Motion Engine, Host & Vocal AI", "status": "Standby", "bubble": "Menunggu storyboard dari Raka"},
         "maya": {"name": "Maya", "role": f"{CHANNEL_NAME} Graph API Publisher", "division": "Caption English & Publish FB Graph API", "status": "Standby", "bubble": f"Siap publish ke {CHANNEL_NAME}"},
         "lia": {"name": "Lia", "role": "24H Graph API Community Guard", "division": "Moderasi & Balas Komentar FB API", "status": "Working", "bubble": f"Siaga 24 jam jaga {CHANNEL_NAME}"},
-        "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1, 2 & 3)", "division": "Mandor Produksi Otonom Lantai 3", "status": "Monitoring", "bubble": f"Mengawasi Tim FB {CHANNEL_NAME}"}
+        "bos_jem": {"name": "Bos Jem", "role": "Head of Studio (Lantai 1, 2 & 3)", "division": "Mandor Produksi & Self-Learning", "status": "Monitoring", "bubble": f"Mengawasi Tim FB {CHANNEL_NAME}"}
     }
     if "crew" not in state or not isinstance(state["crew"], dict):
         state["crew"] = default_crew
@@ -1240,25 +1504,31 @@ def main():
     riwayat_topik = set(riwayat.get("topics", []))
     riwayat_gaya = riwayat.get("styles", [])
 
-    lia_moderasi_komentar_graph_api(riwayat, state)
+    # Jalankan evaluasi self-learning & moderasi komentar
+    bos_jem_evaluasi_performa(memori, state)
+    lia_moderasi_komentar_graph_api(riwayat, memori, state)
 
     if quota.get("reels_count", 0) >= TARGET_REELS_HARIAN:
         state["active_work"] = 0
         update_crew(state, "bos_jem", "Monitoring", f"Kuota FB {CHANNEL_NAME} ({TARGET_REELS_HARIAN}/{TARGET_REELS_HARIAN} Reels) tuntas!")
         state["last_updated"] = str_wib()
+        simpan_json(LEARNING_FILE, memori)
         simpan_json(HISTORY_FILE, riwayat)
         simpan_json(STATUS_FILE, state)
         return
 
     state["active_work"] = 1
     reel_ke = quota.get("reels_count", 0) + 1
-    tambah_log(state, f"Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #{reel_ke}/{TARGET_REELS_HARIAN} untuk {CHANNEL_NAME}...")
+    tambah_log(state, f"Bos Jem memerintahkan Raka & Tari memproduksi Motion Graphic Reel #{reel_ke}/{TARGET_REELS_HARIAN} (Karakter + Self-Learning)...")
 
     try:
-        data_naskah = perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, state)
-        file_video = perintahkan_tari_render_reel(data_naskah, state)
+        data_naskah = perintahkan_raka_buat_konsep(riwayat_topik, riwayat_gaya, memori, state)
+        file_video = perintahkan_tari_render_reel(data_naskah, memori, state)
 
-        fb_url, video_id = maya_upload_reel_graph_api(file_video, data_naskah["fb_caption"], state)
+        fb_url, video_id = maya_upload_reel_graph_api(file_video, data_naskah["fb_caption"], memori, state)
+
+        tambah_xp(memori, "raka", 20)
+        memori["last_reflection"] = f"Berhasil menerbitkan '{data_naskah['topic']}' ({data_naskah.get('art_direction', '-')}) pada {str_wib()}"
 
         riwayat_topik.add(data_naskah["topic"])
         riwayat_gaya.append(data_naskah.get("art_direction", ""))
@@ -1282,7 +1552,7 @@ def main():
             f"📘🇺🇸 <b>[{CHANNEL_NAME.upper()} — LANTAI 3 FB REELS #{quota['reels_count']}/{TARGET_REELS_HARIAN} TAYANG]</b>\n"
             f"• Topik: {data_naskah['topic']}\n"
             f"• Gaya Visual: {data_naskah.get('art_direction', '-')}\n"
-            f"• Jumlah Adegan: {len(data_naskah['segments'])} Custom Scene + Vocal AI\n"
+            f"• Level Tim: Raka Lvl.{1 + memori['xp']['raka']//100} | Tari Lvl.{1 + memori['xp']['tari']//100} | Maya Lvl.{1 + memori['xp']['maya']//100}\n"
             f"• Link Resmi: {fb_url}\n"
             f"• Kuota Hari Ini: Reels {quota['reels_count']}/{TARGET_REELS_HARIAN}"
         )
@@ -1294,6 +1564,7 @@ def main():
 
     state["active_work"] = 0
     state["last_updated"] = str_wib()
+    simpan_json(LEARNING_FILE, memori)
     simpan_json(STATUS_FILE, state)
 
 
