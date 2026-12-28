@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 145,
-    "tari": 175,
-    "maya": 125,
+    "raka": 180,
+    "tari": 210,
+    "maya": 150,
     "lia": 0
   },
-  "last_char_index": 4,
+  "last_char_index": 0,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -18,8 +18,8 @@
   ],
   "evaluated_reels": {
     "30018952987723599": {
-      "score": 1,
-      "likes": 1,
+      "score": 2,
+      "likes": 2,
       "comments": 0,
       "hook": "Constant digital notifications create overlapping soundwaves that completely cancel out yo"
     },
@@ -88,9 +88,21 @@
       "likes": 1,
       "comments": 0,
       "hook": "When unexpected high-stress spikes hit your daily life, snapping or shutting down creates "
+    },
+    "4753010028262748": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Are you throwing good time after bad just because you already started? Hidden mental traps"
+    },
+    "1242750271650205": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Trying to build lasting habits without clear boundary structures is like pouring liquid co"
     }
   },
-  "total_custom_renders": 5,
+  "total_custom_renders": 6,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Sunk Cost Chasm Protocol' (Host: Bolt) pada 2026-12-28 03:56:50 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Attention Latency Switch' (Host: Pip) pada 2026-12-28 11:35:44 WIB"
 }
