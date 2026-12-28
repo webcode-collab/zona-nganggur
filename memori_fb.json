@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 200,
-    "tari": 245,
-    "maya": 175,
+    "raka": 220,
+    "tari": 280,
+    "maya": 200,
     "lia": 0
   },
-  "last_char_index": 1,
+  "last_char_index": 2,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -102,7 +102,7 @@
       "hook": "Trying to build lasting habits without clear boundary structures is like pouring liquid co"
     }
   },
-  "total_custom_renders": 7,
+  "total_custom_renders": 8,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Regenerative Surge Diverter' (Host: Miso) pada 2026-12-28 17:55:29 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Fluidic Logic Switch' (Host: Sage) pada 2026-12-29 04:34:52 WIB"
 }
