@@ -1,0 +1,87 @@
+{
+  "episode_number": 50,
+  "topic": "Trik Hitung Selisih Kuadrat Cepat",
+  "alasan_riset": "Soal bentuk selisih dua kuadrat sangat sering muncul dalam tes CPNS, UTBK SNBT, dan psikotes kerja. Banyak peserta membuang waktu menghitung kuadrat satu persatu secara manual, padahal ada trik aljabar cepat 5 detik.",
+  "hook_style": "Trik Kilat CPNS & UTBK Soal Selisih Kuadrat",
+  "visual_concept": "Vibrant Coral Blueprint Grid",
+  "challenge_question": "75² - 25² = ?",
+  "challenge_answer": "5000",
+  "art_direction": "Titanium Coral Fusion Grid",
+  "visual_system": {
+    "name": "Titanium Coral Fusion Grid",
+    "bg_dark": "#0B132B",
+    "bg_card": "#1C2541",
+    "accent": "#FF5A5F",
+    "highlight": "#FFB703",
+    "success": "#06D6A0"
+  },
+  "fb_caption": "Trik rahasia lulus CPNS & UTBK! Hitung selisih kuadrat besar tanpa kalkulator cuma dalam 5 detik. Coba jawab soal tantangan ini: 75² - 25² = ? Tulis jawabanmu di kolom komentar! Jangan lupa follow akun ini ya! #matematikacepat #trikmatematika #soalcpns #utbksnbt #hitungcepat #psikotes #mathhacks",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TRIK CPNS 5 DETIK",
+      "headline": "65² - 35² = ?",
+      "visual_main": "65² - 35² = ?",
+      "visual_sub": "Trik Selisih Kuadrat Cepat",
+      "voice_text": "Berapa hasil dari enam puluh lima kuadrat dikurangi tiga puluh lima kuadrat? Mau hitung cepat lima detik di tes C P N S?",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "RAHASIA ALFABET",
+      "headline": "(A + B) × (A - B)",
+      "visual_main": "65² - 35²",
+      "visual_sub": "Jangan Kuadratkan Manual!",
+      "voice_text": "Jangan dihitung satu-satu dulu! Pakai rumus selisih kuadrat super simpel ini.",
+      "rate": "+8%",
+      "pitch": "+3Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1 & 2",
+      "headline": "TAMBAH & KURANGKAN",
+      "visual_main": "(65 + 35) × (65 - 35)",
+      "visual_sub": "100 × 30",
+      "voice_text": "Pertama, tambahkan enam puluh lima ditambah tiga puluh lima, hasilnya seratus. Kedua, kurangkan enam puluh lima dikurangi tiga puluh lima, hasilnya tiga puluh.",
+      "rate": "+10%",
+      "pitch": "+3Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "100 × 30 = 3000",
+      "visual_main": "3000",
+      "visual_sub": "Super Cepat & Akurat!",
+      "voice_text": "Terakhir, tinggal kalikan seratus dengan tiga puluh. Hasil akhirnya tiga ribu! Gampang banget kan?",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN PENONTON",
+      "headline": "BERAPA JAWABANMU?",
+      "visual_main": "75² - 25² = ?",
+      "visual_sub": "Tulis di Komentar!",
+      "voice_text": "Sekarang giliran kamu! Berapa hasil dari tujuh puluh lima kuadrat dikurangi dua puluh lima kuadrat?",
+      "rate": "+8%",
+      "pitch": "+3Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW UNTUK TRIK LAIN",
+      "headline": "JANGAN LUPA FOLLOW!",
+      "visual_main": "Follow @MathTrick",
+      "visual_sub": "Trik Matematika Setiap Hari",
+      "voice_text": "Tulis jawabanmu di kolom komentar dan jangan lupa follow akun ini ya!",
+      "rate": "+8%",
+      "pitch": "+3Hz",
+      "pause_after": 0.2
+    }
+  ]
+}
