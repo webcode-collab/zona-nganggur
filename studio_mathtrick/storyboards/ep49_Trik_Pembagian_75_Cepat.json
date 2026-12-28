@@ -1,0 +1,87 @@
+{
+  "episode_number": 49,
+  "topic": "Trik Pembagian 75 Cepat",
+  "alasan_riset": "Pembagian dengan angka 75 sering muncul di tes psikotes kerja dan ujian CPNS tetapi ditakuti karena dianggap sulit menggunakan porogapit biasa.",
+  "hook_style": "Tantangan Kecepatan Kilat Mental Berbasis Pembagian Angka Unik",
+  "visual_concept": "Emerald Neon Velocity Lab",
+  "challenge_question": "6000 ÷ 75 = ?",
+  "challenge_answer": "80",
+  "art_direction": "Emerald Neon Velocity Lab",
+  "visual_system": {
+    "name": "Emerald Neon Velocity Lab",
+    "bg_dark": "#022C22",
+    "bg_card": "#064E3B",
+    "accent": "#34D399",
+    "highlight": "#FBBF24",
+    "success": "#10B981"
+  },
+  "fb_caption": "Berapa hasil dari enam ribu dibagi tujuh puluh lima tanpa porogapit? Penasaran trik cepatnya? Coba hitung dan tulis jawabanmu di kolom komentar! Jangan lupa follow akun ini ya! #MathTrick #HitungCepat #TipsMatematika #CPNS2026 #PsikotesKerja #BelajarMatematika #TrikMatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TES 3 DETIK",
+      "headline": "BISA BAGI TUJUH PULUH LIMA?",
+      "visual_main": "6000 ÷ 75 = ?",
+      "visual_sub": "Tanpa Porogapit!",
+      "voice_text": "Berapa enam ribu dibagi tujuh puluh lima tanpa porogapit? Tiga detik langsung ketemu!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL",
+      "headline": "AMATI POLA ANGKA",
+      "visual_main": "6000 ÷ 75",
+      "visual_sub": "Ubah Jadi Perkalian Empat",
+      "voice_text": "Ingat trik ajaibnya, pembagian tujuh puluh lima sama dengan dikali empat lalu dibagi tiga ratus!",
+      "rate": "normal",
+      "pitch": "normal",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH SATU",
+      "headline": "KALI DENGAN EMPAT",
+      "visual_main": "6000 × 4 = 24000",
+      "visual_sub": "Geser Angka",
+      "voice_text": "Pertama, kali angka enam ribu dengan empat, hasilnya dua puluh empat ribu.",
+      "rate": "normal",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "BAGI DENGAN TIGA RATUS",
+      "visual_main": "24000 ÷ 300 = 80",
+      "visual_sub": "Coret Dua Nol",
+      "voice_text": "Kedua, bagi dua puluh empat ribu dengan tiga ratus, coret nolnya, dua ratus empat puluh dibagi tiga sama dengan delapan puluh.",
+      "rate": "normal",
+      "pitch": "+3Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN",
+      "headline": "GILIRAN KAMU",
+      "visual_main": "9000 ÷ 75 = ?",
+      "visual_sub": "Tulis Jawabannya",
+      "voice_text": "Sekarang giliran kamu! Berapa sembilan ribu dibagi tujuh puluh lima? Coba hitung cepat.",
+      "rate": "normal",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO",
+      "headline": "JANGAN KETINGGALAN",
+      "visual_main": "Tulis Di Komentar!",
+      "visual_sub": "Follow Akun Ini",
+      "voice_text": "Tulis jawabanmu di kolom komentar ya, dan jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    }
+  ]
+}
