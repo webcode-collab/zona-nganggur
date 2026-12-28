@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.2] Naskah Pip siap!"
+      "bubble": "[Lvl.2] Naskah Miso siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.3] Video Pip siap upload!"
+      "bubble": "[Lvl.3] Video Miso siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,18 +39,26 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Attention Latency Switch",
+      "title": "The Regenerative Surge Diverter",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 677050,
-      "dub_type": "PIP (robot) • 9 Scenes"
+      "engagement_score": 670289,
+      "dub_type": "MISO (blob) • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Attention Latency Switch",
-    "fb_url": "https://www.facebook.com/reel/2286752848934845",
-    "host_character": "Pip"
+    "fb_title": "The Regenerative Surge Diverter",
+    "fb_url": "https://www.facebook.com/reel/1053604424467790",
+    "host_character": "Miso"
   },
   "logs": [
+    "[17:55:29 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Regenerative Surge Diverter (Host: Miso)",
+    "[17:55:27 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[17:55:24 WIB] Maya membuka sesi unggah Graph API (Video ID: 1053604424467790)...",
+    "[17:55:23 WIB] BERHASIL! Tari (Lvl.3) merender Reel 47.6s dengan host Miso.",
+    "[17:53:18 WIB] Tari merender 'The Regenerative Surge Diverter' (Host: Miso, 47.6s @ 30fps, mode=custom)...",
+    "[17:53:18 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js (Unbalanced braces or parentheses).).",
+    "[17:40:32 WIB] Raka (Lvl.2) menyerahkan storyboard 'The Regenerative Surge Diverter' (Host: Miso / blob).",
+    "[17:36:21 WIB] Bos Jem menugaskan host 'Miso' (blob) untuk Reel #5/5...",
     "[11:35:44 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Attention Latency Switch (Host: Pip)",
     "[11:35:42 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[11:35:38 WIB] Maya membuka sesi unggah Graph API (Video ID: 2286752848934845)...",
@@ -77,22 +85,14 @@
     "[01:46:16 WIB] Tari (Lvl.2) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
     "[01:43:54 WIB] Raka (Lvl.2) menyerahkan storyboard 'The Relay Chatter Trap' (Host: Juno / capsule).",
     "[01:43:10 WIB] Bos Jem menugaskan host 'Juno' (capsule) untuk Reel #2/5...",
-    "[00:26:42 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Formwork Phase Transition (Host: Sage)",
-    "[00:26:40 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[00:26:37 WIB] Maya membuka sesi unggah Graph API (Video ID: 1242750271650205)...",
-    "[00:26:36 WIB] BERHASIL! Tari (Lvl.2) merender Reel 46.7s dengan host Sage.",
-    "[00:24:38 WIB] Tari merender 'The Formwork Phase Transition' (Host: Sage, 46.7s @ 30fps, mode=custom)...",
-    "[00:24:38 WIB] Tari (Lvl.1) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[00:22:52 WIB] Raka (Lvl.1) menyerahkan storyboard 'The Formwork Phase Transition' (Host: Sage / droplet).",
-    "[00:20:27 WIB] Bos Jem menugaskan host 'Sage' (droplet) untuk Reel #1/5...",
-    "[00:20:27 WIB] Self-Learning: Bos Jem mengevaluasi 2 metrik Reel terbaru."
+    "[00:26:42 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Formwork Phase Transition (Host: Sage)"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-28",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-28 11:35:45 WIB"
+  "last_updated": "2026-12-28 17:55:30 WIB"
 }

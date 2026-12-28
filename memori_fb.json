@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 180,
-    "tari": 210,
-    "maya": 150,
+    "raka": 200,
+    "tari": 245,
+    "maya": 175,
     "lia": 0
   },
-  "last_char_index": 0,
+  "last_char_index": 1,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -102,7 +102,7 @@
       "hook": "Trying to build lasting habits without clear boundary structures is like pouring liquid co"
     }
   },
-  "total_custom_renders": 6,
+  "total_custom_renders": 7,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Attention Latency Switch' (Host: Pip) pada 2026-12-28 11:35:44 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Regenerative Surge Diverter' (Host: Miso) pada 2026-12-28 17:55:29 WIB"
 }
