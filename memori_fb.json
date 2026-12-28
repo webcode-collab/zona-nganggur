@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 220,
-    "tari": 280,
-    "maya": 200,
+    "raka": 255,
+    "tari": 315,
+    "maya": 225,
     "lia": 0
   },
-  "last_char_index": 2,
+  "last_char_index": 3,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -100,9 +100,15 @@
       "likes": 1,
       "comments": 0,
       "hook": "Trying to build lasting habits without clear boundary structures is like pouring liquid co"
+    },
+    "1053604424467790": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "When unexpected chaos hits, raw reaction can rupture your mental system. Trying to rigidly"
     }
   },
-  "total_custom_renders": 8,
+  "total_custom_renders": 9,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Fluidic Logic Switch' (Host: Sage) pada 2026-12-29 04:34:52 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Perverse Incentive Cascade' (Host: Juno) pada 2026-12-29 06:47:26 WIB"
 }

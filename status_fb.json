@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.3] Naskah Sage siap!"
+      "bubble": "[Lvl.3] Naskah Juno siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.3] Video Sage siap upload!"
+      "bubble": "[Lvl.4] Video Juno siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,18 +39,27 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Fluidic Logic Switch",
+      "title": "The Perverse Incentive Cascade",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 912312,
-      "dub_type": "SAGE (droplet) • 9 Scenes"
+      "engagement_score": 473914,
+      "dub_type": "JUNO (capsule) • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Fluidic Logic Switch",
-    "fb_url": "https://www.facebook.com/reel/2425194954980102",
-    "host_character": "Sage"
+    "fb_title": "The Perverse Incentive Cascade",
+    "fb_url": "https://www.facebook.com/reel/1919110956109027",
+    "host_character": "Juno"
   },
   "logs": [
+    "[06:47:26 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Perverse Incentive Cascade (Host: Juno)",
+    "[06:47:24 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[06:47:16 WIB] Maya membuka sesi unggah Graph API (Video ID: 1919110956109027)...",
+    "[06:47:16 WIB] BERHASIL! Tari (Lvl.4) merender Reel 52.1s dengan host Juno.",
+    "[06:45:24 WIB] Tari merender 'The Perverse Incentive Cascade' (Host: Juno, 52.1s @ 30fps, mode=custom)...",
+    "[06:45:24 WIB] Tari (Lvl.3) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[06:43:27 WIB] Raka (Lvl.3) menyerahkan storyboard 'The Perverse Incentive Cascade' (Host: Juno / capsule).",
+    "[06:40:17 WIB] Bos Jem menugaskan host 'Juno' (capsule) untuk Reel #2/5...",
+    "[06:40:17 WIB] Self-Learning: Bos Jem mengevaluasi 1 metrik Reel terbaru.",
     "[04:34:52 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Fluidic Logic Switch (Host: Sage)",
     "[04:34:47 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[04:34:44 WIB] Maya membuka sesi unggah Graph API (Video ID: 2425194954980102)...",
@@ -76,23 +85,14 @@
     "[11:31:44 WIB] Raka (Lvl.2) menyerahkan storyboard 'The Attention Latency Switch' (Host: Pip / robot).",
     "[11:27:51 WIB] Bos Jem menugaskan host 'Pip' (robot) untuk Reel #4/5...",
     "[11:27:50 WIB] Self-Learning: Bos Jem mengevaluasi 3 metrik Reel terbaru.",
-    "[03:56:50 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Sunk Cost Chasm Protocol (Host: Bolt)",
-    "[03:56:46 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[03:56:44 WIB] Maya membuka sesi unggah Graph API (Video ID: 4753010028262748)...",
-    "[03:56:42 WIB] BERHASIL! Tari (Lvl.2) merender Reel 40.2s dengan host Bolt.",
-    "[03:54:57 WIB] Tari merender 'The Sunk Cost Chasm Protocol' (Host: Bolt, 40.2s @ 30fps, mode=custom)...",
-    "[03:54:57 WIB] Tari (Lvl.2) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[03:52:42 WIB] Raka (Lvl.2) menyerahkan storyboard 'The Sunk Cost Chasm Protocol' (Host: Bolt / hexagon).",
-    "[03:52:00 WIB] Raka mengulang penyusunan konsep (1/3): Expecting property name enclosed in double quotes: line 45 column 5 (char 2287)",
-    "[03:51:29 WIB] Bos Jem menugaskan host 'Bolt' (hexagon) untuk Reel #3/5...",
-    "[01:48:29 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Relay Chatter Trap (Host: Juno)"
+    "[03:56:50 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Sunk Cost Chasm Protocol (Host: Bolt)"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-29",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-29 04:34:52 WIB"
+  "last_updated": "2026-12-29 06:47:26 WIB"
 }
