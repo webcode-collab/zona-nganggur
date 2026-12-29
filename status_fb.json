@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.4] Naskah Juno siap!"
+      "bubble": "[Lvl.4] Naskah Bolt siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.5] Video Juno siap upload!"
+      "bubble": "[Lvl.6] Video Bolt siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,18 +39,26 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Silent Reciprocity Pendulum",
+      "title": "The Decoy Bait Vector",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 793519,
-      "dub_type": "JUNO (capsule) • 8 Scenes"
+      "engagement_score": 812510,
+      "dub_type": "BOLT (hexagon) • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Silent Reciprocity Pendulum",
-    "fb_url": "https://www.facebook.com/reel/1186430773799503",
-    "host_character": "Juno"
+    "fb_title": "The Decoy Bait Vector",
+    "fb_url": "https://www.facebook.com/reel/1615011977050886",
+    "host_character": "Bolt"
   },
   "logs": [
+    "[05:21:29 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Decoy Bait Vector (Host: Bolt)",
+    "[05:21:27 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[05:21:22 WIB] Maya membuka sesi unggah Graph API (Video ID: 1615011977050886)...",
+    "[05:21:21 WIB] BERHASIL! Tari (Lvl.6) merender Reel 41.8s dengan host Bolt.",
+    "[05:19:32 WIB] Tari merender 'The Decoy Bait Vector' (Host: Bolt, 41.8s @ 30fps, mode=custom)...",
+    "[05:19:32 WIB] Tari (Lvl.5) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[05:18:32 WIB] Raka (Lvl.4) menyerahkan storyboard 'The Decoy Bait Vector' (Host: Bolt / hexagon).",
+    "[05:18:01 WIB] Bos Jem menugaskan host 'Bolt' (hexagon) untuk Reel #3/5...",
     "[04:10:50 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Silent Reciprocity Pendulum (Host: Juno)",
     "[04:10:46 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[04:10:42 WIB] Maya membuka sesi unggah Graph API (Video ID: 1186430773799503)...",
@@ -77,22 +85,14 @@
     "[17:15:49 WIB] Raka (Lvl.4) menyerahkan storyboard 'The Anchoring Fallacy Loop' (Host: Miso / blob).",
     "[17:14:51 WIB] Bos Jem menugaskan host 'Miso' (blob) untuk Reel #5/5...",
     "[12:54:02 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Feedback Echo Cascade (Host: Pip)",
-    "[12:53:59 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[12:53:57 WIB] Maya membuka sesi unggah Graph API (Video ID: 1233313179126265)...",
-    "[12:53:55 WIB] BERHASIL! Tari (Lvl.4) merender Reel 37.8s dengan host Pip.",
-    "[12:52:17 WIB] Tari merender 'The Feedback Echo Cascade' (Host: Pip, 37.8s @ 30fps, mode=custom)...",
-    "[12:52:17 WIB] Tari (Lvl.4) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[12:44:22 WIB] Raka (Lvl.3) menyerahkan storyboard 'The Feedback Echo Cascade' (Host: Pip / robot).",
-    "[12:42:50 WIB] Bos Jem menugaskan host 'Pip' (robot) untuk Reel #4/5...",
-    "[12:42:50 WIB] Self-Learning: Bos Jem mengevaluasi 1 metrik Reel terbaru.",
-    "[07:49:03 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Coanda Attachment Strategy (Host: Bolt)"
+    "[12:53:59 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-30",
-    "reels_count": 2
+    "reels_count": 3
   },
   "active_work": 0,
-  "last_updated": "2026-12-30 04:10:51 WIB"
+  "last_updated": "2026-12-30 05:21:30 WIB"
 }

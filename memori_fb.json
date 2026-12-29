@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 385,
-    "tari": 490,
-    "maya": 350,
+    "raka": 405,
+    "tari": 525,
+    "maya": 375,
     "lia": 0
   },
-  "last_char_index": 3,
+  "last_char_index": 4,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -150,7 +150,7 @@
       "hook": "Overthinking feels like productive problem-solving, but in engineering terms, it is just h"
     }
   },
-  "total_custom_renders": 14,
+  "total_custom_renders": 15,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Silent Reciprocity Pendulum' (Host: Juno) pada 2026-12-30 04:10:50 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Decoy Bait Vector' (Host: Bolt) pada 2026-12-30 05:21:29 WIB"
 }

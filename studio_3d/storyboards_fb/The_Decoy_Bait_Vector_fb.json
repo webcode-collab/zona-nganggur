@@ -1,0 +1,110 @@
+{
+  "topic": "The Decoy Bait Vector",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Minimalist Monochrome Pop",
+  "fb_caption": "Ever wonder why you suddenly walk out of a store with the most expensive package? You might have fallen victim to the decoy effect, where an intentionally flawed third option manipulates your brain into choosing the costly tier without second thought.\n\nWhen you understand how asymmetric dominance works, you can strip away the bait and evaluate every single choice on standalone merit alone. Have you ever noticed a decoy option on a pricing menu?",
+  "segments": [
+    {
+      "text": "Hi, I'm Bolt! Ever wonder why that expensive option suddenly feels irresistible?",
+      "headline": "THE DECOY BAIT TRAP",
+      "highlight_word": "BAIT",
+      "tag": "01 // HOOK",
+      "metric_label": "BIAS: ACTIVE",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Bolt!",
+      "custom_visual_brief": "Centered monochrome grid. Two geometric pillars rise upward at 45% and 80% heights. A dynamic glowing pop accent outlines the taller pillar with pulsing dashed rings."
+    },
+    {
+      "text": "You face two straightforward choices, perfectly balanced between pure price and practical features.",
+      "headline": "TWO BALANCED INITIAL OPTIONS",
+      "highlight_word": "BALANCED",
+      "tag": "02 // SETUP",
+      "metric_label": "CHOICE: 50/50",
+      "character_mood": "thinking",
+      "bubble_text": "Tough call!",
+      "custom_visual_brief": "A minimalist mechanical scale tilts evenly in the upper screen. Two identical stark white circles rest on opposing plates, balanced precisely along a fine horizontal axis line."
+    },
+    {
+      "text": "Suddenly, a clumsy third competitor appears, priced identically to the top-tier package.",
+      "headline": "ENTER THE FLAWED DECOY",
+      "highlight_word": "FLAWED",
+      "tag": "03 // BAIT",
+      "metric_label": "DECOY: INSERTED",
+      "character_mood": "alert",
+      "bubble_text": "Wait, look!",
+      "custom_visual_brief": "A jagged, irregular monochrome polygon drops swiftly from the top into the upper center, labeled with dashed warning hashes while sharing the exact height of the tallest option."
+    },
+    {
+      "text": "Nobody buys the decoy, yet its flawed presence secretly warps your valuation.",
+      "headline": "ASYMMETRIC VALUE DISTORTION OCCURS",
+      "highlight_word": "DISTORTION",
+      "tag": "04 // TRAP",
+      "metric_label": "LOGIC: WARPED",
+      "character_mood": "pointing",
+      "bubble_text": "Sneaky trick!",
+      "custom_visual_brief": "Fine vector grid lines warp inward toward the jagged decoy polygon. Subtle monochrome gradient distortion ripples outward, pulling a dashed pointer toward the premium pillar."
+    },
+    {
+      "text": "By making the premium tier look superior, marketers hijack your basic instinct.",
+      "headline": "THE ILLUSION OF VALUE",
+      "highlight_word": "ILLUSION",
+      "tag": "05 // REVEAL",
+      "metric_label": "PRICING: RIGGED",
+      "character_mood": "alert",
+      "bubble_text": "Pure bait!",
+      "custom_visual_brief": "A sharp spotlight beam projects down on the premium pillar, casting a stark pop shadow. The decoy silhouette fades into wireframe transparency, exposing the artificial setup."
+    },
+    {
+      "text": "Stop comparing against the rigged decoy and strip away artificial third options.",
+      "headline": "DELETE THE ARTIFICIAL ANCHOR",
+      "highlight_word": "DELETE",
+      "tag": "06 // SHIFT",
+      "metric_label": "RESET: APPLIED",
+      "character_mood": "pointing",
+      "bubble_text": "Drop it!",
+      "custom_visual_brief": "A sharp horizontal monochrome laser slice crosses the center. The decoy polygon shatters into neat geometric dust particles, instantly restoring the flat horizontal baseline."
+    },
+    {
+      "text": "Evaluate each single choice purely on its standalone utility for your needs.",
+      "headline": "ISOLATE YOUR TRUE NEEDS",
+      "highlight_word": "ISOLATE",
+      "tag": "07 // ACTION",
+      "metric_label": "CLARITY: MAXIMUM",
+      "character_mood": "confident",
+      "bubble_text": "Stand alone!",
+      "custom_visual_brief": "Two clean circular modules separate into isolated bordered appraisal boxes. Solid minimalist checkmarks illuminate crisply above each pillar without comparative tether lines."
+    },
+    {
+      "text": "Spot the bait early and make decisions on your own terms today.",
+      "headline": "CHOOSE WITH BOLD CLARITY",
+      "highlight_word": "CLARITY",
+      "tag": "08 // OUTRO",
+      "metric_label": "ACTION: UNLOCKED",
+      "character_mood": "celebrate",
+      "bubble_text": "Take control!",
+      "custom_visual_brief": "High-energy monochrome pop burst expanding from center with radiating geometric vectors. An illuminated solid chevron locks into place with crisp kinetic snap rings."
+    }
+  ],
+  "visual_system": {
+    "name": "Minimalist Monochrome Pop",
+    "layout_mode": "full_bleed_minimal",
+    "bg_mode": "clean_void",
+    "font_heading": "Inter, Helvetica, Arial, sans-serif",
+    "bg_dark": "#050505",
+    "bg_mid": "#141414",
+    "accent": "#E2E8F0",
+    "highlight": "#38BDF8"
+  },
+  "character": {
+    "id": "bolt",
+    "name": "Bolt",
+    "shape": "hexagon",
+    "color": "#FACC15",
+    "color_dark": "#CA8A04",
+    "accent": "#FEF08A",
+    "voice": "en-US-GuyNeural",
+    "rate": "+5%",
+    "pitch": "+2Hz",
+    "personality": "High-energy, direct, and action-focused hexagon. Cuts through overthinking and pushes the viewer to act immediately."
+  }
+}
