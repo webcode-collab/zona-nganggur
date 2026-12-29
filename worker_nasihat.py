@@ -35,6 +35,15 @@ STATUS_FILE = "status_nasihat.json"
 LEARNING_FILE = "belajar_nasihat.json"
 LOCAL_MUSIC_DIR = "musik"
 
+RESERVED_WORLD_NAMES = (
+    "ctx", "W", "H", "t", "p", "DURATION", "ACCENT",
+    "clamp01", "clamp", "lerp", "easeInOut", "rangeP", "sceneAlpha",
+    "drawStickFigure", "drawPopBubble", "drawEscalatingTag",
+    "drawRain", "drawStars", "drawSoftGlow", "drawFloatingHearts",
+    "drawMoon", "drawCloud", "drawGroundFloor",
+    "drawSkyGradient", "drawLightBeam", "drawFloatingDust", "drawClockCard",
+)
+
 
 def log(msg):
     print(msg, flush=True)
@@ -275,12 +284,15 @@ def riset_dan_rancang_dunia(slot_tema, history, memori_belajar):
     riwayat_judul = history.get("used_titles", [])[-60:]
     riwayat_topik = history.get("recent_topics", [])[-30:]
     riwayat_metafora = history.get("recent_metaphors", [])[-25:]
+    metafora_dilarang_baru = riwayat_metafora[-5:]
 
     konteks_waktu = {
         "pagi_aktivitas": "audiens Indonesia di pagi hari sebelum beraktivitas",
         "siang_istirahat": "audiens Indonesia di jam istirahat siang",
         "sore_pulang": "audiens Indonesia sepulang kerja/aktivitas sore"
     }[slot_tema]
+
+    reserved_list_str = ", ".join(RESERVED_WORLD_NAMES)
 
     prompt = f"""Kamu adalah Sutradara Film Pendek Bisu (Silent Animation) & Senior Creative Coder HTML5 Canvas 2D (Level Studio: Lv.{memori_belajar.get('level_studio', 1)}).
 
@@ -292,10 +304,10 @@ MISI UTAMA:
 Buatkan 1 **Film Pendek Storytelling Tanpa Narasi** berdurasi **88 detik** untuk Reels/Shorts vertikal (`W=720`, `H=1280` koordinat logis; renderer mengekspor 1080x1920).
 
 ATURAN EMAS (WAJIB DIPATUHI):
-1. **TANPA TEKS PENJELASAN SELAMA CERITA (`0%` Narasi):**
-  - Dari detik `0` sampai `75` (`p = 0.00 - 0.86`), **TIDAK ADA teks narasi di layar atas**.
-  - Cerita **HARUS** bisa dipahami 100% hanya dari **aksi, ekspresi, gestur, perpindahan tempat, dan interaksi karakter** (*pure show, don't tell*).
-  - Boleh sesekali memakai **label benda pendek (1 kata, misal `GAGAL`, `LEMBUR`, `TAGIHAN`, `PULANG`)** atau **balon kata super singkat (maks 2 kata)** jika benar-benar memperjelas adegan.
+1. **HOOK 3 DETIK PERTAMA & TANPA NARASI PANJANG:**
+  - Isi `"hook_awal"` dengan frasa super singkat **3–5 kata** yang langsung menghentikan scroll (misal: `"Jam 02:14. Belum selesai."`, `"Sendiri lagi malam ini."`). Sistem akan menampilkannya lembut di detik `0–3.8`, lalu menghilang otomatis.
+  - Mulai **Adegan 1 langsung di tengah emosi/konflik** (jangan layar kosong!).
+  - Setelah detik `4` sampai `75` (`p = 0.05 - 0.86`), **TIDAK ADA teks narasi di layar atas**. Cerita **HARUS** dipahami 100% dari aksi, ekspresi, gestur, perpindahan tempat, dan interaksi karakter (*pure show, don't tell*).
 2. **BANYAK ADEGAN KARAKTER (8 sampai 10 ADEGAN BERURUTAN):**
   - Rancang 1 alur cerita utuh yang berkembang di **8–10 adegan berbeda** di dalam `world_js`:
     - Adegan 1–2: Pembukaan situasi & rutinitas awal karakter.
@@ -303,14 +315,15 @@ ATURAN EMAS (WAJIB DIPATUHI):
     - Adegan 6–7: Titik terendah / salah paham / momen hampir menyerah.
     - Adegan 8–9: Titik balik nyata (aksi kecil yang mengubah segalanya / bantuan / keberhasilan pelan).
     - Adegan 10 (`p = 0.86 - 1.00`): Adegan akhir tenang & hangat — baru di sini sistem akan menampilkan `pesan_akhir`.
-  - Gunakan `if / else if` berdasarkan `p` (progres `0.0 - 1.0`) dengan transisi *fade* halus antar adegan (`alpha` masuk/keluar).
+  - Gunakan `sceneAlpha(p, start, end, 0.025)` di setiap adegan agar transisi *fade* masuk/keluar halus dan tidak patah.
 3. **SAFE ZONE & VISUAL KAYA (NON-TEMPLATE):**
   - Area aksi karakter: `x = 110..610`, `y = 400..900`. Jangan taruh elemen penting di bawah `y = 950`.
-  - Setiap adegan wajib punya latar atmosfer berlapis (foreground, midground, background), properti spesifik yang mendukung cerita, cahaya arah, bayangan, dan detail lingkungan.
-  - Karakter wajib bergerak natural dengan breathing, berjalan, duduk, menunduk, bangkit, dan berinteraksi. Jaga proporsi, kostum, warna, dan posisi karakter tetap konsisten di semua adegan.
-4. **RISET BARU (ZERO TEMPLATE):**
+  - **Gaya Visual Khas (Lo-Fi Flat 2D Atmosferik):** Setiap adegan wajib punya latar langit gradien (`drawSkyGradient`), sorot cahaya lembut (`drawLightBeam` / `drawSoftGlow`), debu/bokeh melayang (`drawFloatingDust`), dan transisi warna konsisten: **biru malam/abu dingin saat konflik -> emas/krem hangat saat titik balik & fajar**.
+  - Karakter wajib bergerak natural dengan breathing, berjalan (`facing`: `1` kanan / `-1` kiri), duduk, menunduk, bangkit, dan berinteraksi. Jaga proporsi, kostum, warna, dan posisi karakter tetap konsisten di semua adegan.
+4. **RISET BARU (ZERO TEMPLATE & ROTASI METAFORA):**
   - Target: {konteks_waktu}.
   - Rancang cerita fiktif yang realistis dan dekat dengan kehidupan sehari-hari.
+  - **JANGAN** terpaku pada metafora bunga/tunas/pertumbuhan tanaman jika baru saja dipakai ({json.dumps(metafora_dilarang_baru, ensure_ascii=False)}). Gunakan objek sehari-hari lain yang segar (misalnya lampu meja, secangkir teh, payung, jam dinding, rak buku, tangga, sepatu kerja, kunci rumah, layangan, perahu kertas).
   - **DILARANG** mengulang:
     - Judul: {json.dumps(riwayat_judul, ensure_ascii=False)}
     - Topik: {json.dumps(riwayat_topik, ensure_ascii=False)}
@@ -318,29 +331,34 @@ ATURAN EMAS (WAJIB DIPATUHI):
 
 HELPER SIAP PAKAI DI DALAM `world_js`:
 - Variabel: `ctx, W, H, t, p, DURATION, ACCENT`
-- Matematika: `clamp01(v), clamp(v, lo, hi), lerp(a, b, k), easeInOut(k), rangeP(p, start, end)`
+- Matematika & Transisi: `clamp01(v), clamp(v, lo, hi), lerp(a, b, k), easeInOut(k), rangeP(p, start, end), sceneAlpha(p, start, end, fade)`
 - Lingkungan:
   - `drawMoon(ctx, x, y, radius, alpha)`
   - `drawCloud(ctx, x, y, scale, alpha, color)`
   - `drawStars(ctx, t, count, alpha)`
   - `drawSoftGlow(ctx, x, y, radius, rgbaColor)`
   - `drawGroundFloor(ctx, floorY, topColor, bottomColor, glowX, glowColor)`
+  - `drawSkyGradient(ctx, topColor, midColor, bottomColor)`
+  - `drawLightBeam(ctx, x, y, width, height, angle, rgbaColor)`
+  - `drawFloatingDust(ctx, t, count, color, alpha)`
+  - `drawClockCard(ctx, x, y, timeStr, subText, alpha)` (kartu jam/status kaca tipis bergaya UI modern — maks 1-2 kata di `subText`)
   - `drawRain(ctx, t, intensity, color)`
   - `drawFloatingHearts(ctx, x, y, t, alpha)`
 - Karakter & UI (auto-clamp safe zone!):
-  - `drawStickFigure(ctx, x, y, scale, pose, color, t, label)` -> pose: `'stand' | 'walk' | 'sit' | 'hold' | 'tired' | 'wave' | 'reach'`
+  - `drawStickFigure(ctx, x, y, scale, pose, color, t, label, facing)` -> pose: `'stand' | 'walk' | 'sit' | 'hold' | 'tired' | 'wave' | 'reach'`, `facing`: `1` (kanan) atau `-1` (kiri)
   - `drawPopBubble(ctx, x, y, text, align, showP)` (maks 2 kata saja!)
   - `drawEscalatingTag(ctx, x, y, text, bgColor, textColor, showP)`
 
 TUGAS:
-Tulis **140 sampai 220 baris JavaScript Canvas 2D murni** untuk `world_js` yang memuat 8–10 adegan karakter berurutan dengan transisi halus.
+Tulis **140 sampai 220 baris JavaScript Canvas 2D murni** untuk `world_js` yang memuat 8–10 adegan karakter berurutan dengan transisi `sceneAlpha` halus.
 DILARANG:
 - menulis tag HTML, markdown, atau deklarasi `function`.
-- mendeklarasikan ulang (`const`/`let`/`var`) nama parameter yang sudah ada: `ctx, W, H, t, p, DURATION, ACCENT`.
+- mendeklarasikan ulang (`const`/`let`/`var`) nama parameter atau helper yang sudah ada: `{reserved_list_str}`.
 
 Balas HANYA JSON valid (tanpa ```json):
 {{
   "judul": "Judul film pendek 3-5 kata",
+  "hook_awal": "3-5 kata hook pembuka yang menghentikan scroll",
   "topik_riset": "1 kalimat ringkasan alur cerita yang diriset",
   "metafora_utama": "nama singkat konsep cerita (2-4 kata)",
   "durasi": 88,
@@ -359,6 +377,7 @@ Balas HANYA JSON valid (tanpa ```json):
         raw = raw[s_idx:e_idx + 1]
     data = json.loads(raw)
 
+    data.setdefault("hook_awal", "")
     data.setdefault("topik_riset", data.get("judul", ""))
     data.setdefault("metafora_utama", "film_bisu")
     data.setdefault("accent_color", "#F4C95D")
@@ -366,8 +385,12 @@ Balas HANYA JSON valid (tanpa ```json):
     data.setdefault("pesan_highlights", [])
     data.setdefault("cta_bawah", "")
     data.setdefault("world_js", "")
-    if not isinstance(data.get("world_js"), str) or len(data["world_js"].strip()) < 300:
+
+    world_js_check = data.get("world_js", "")
+    if not isinstance(world_js_check, str) or len(world_js_check.strip()) < 300:
         raise RuntimeError("Storyboard AI ditolak: kode world_js kosong atau terlalu pendek.")
+    if re.search(r"<\s*(script|html|body|canvas)\b", world_js_check, re.IGNORECASE):
+        raise RuntimeError("Storyboard AI ditolak: world_js mengandung tag HTML.")
 
     durasi = TARGET_DURATION
     data["durasi"] = durasi
@@ -506,19 +529,25 @@ def buat_musik_ambient(durasi, out_wav="bgm.wav"):
 # ==============================================================================
 # 4. MESIN LUKIS HTML5: SILENT VISUAL FILM (1080x1920 CRISP OUTPUT)
 # ==============================================================================
+def sanitize_world_js(code):
+    if not isinstance(code, str):
+        return ""
+    cleaned = re.sub(r"```(?:javascript|js)?|```", "", code).strip()
+    # Ubah re-deklarasi tunggal parameter/helper menjadi variabel lokal aman (__local_<nama>)
+    # agar tidak memicu SyntaxError dan tidak menimpa parameter frame (p, t, ctx, dll.)
+    pattern = r"\b(const|let|var)\s+(" + "|".join(RESERVED_WORLD_NAMES) + r")\s*="
+    cleaned = re.sub(pattern, r"\1 __local_\2 =", cleaned)
+    return cleaned
+
+
 def build_html(storyboard, durasi):
     accent_json = json.dumps(storyboard.get("accent_color", "#F4C95D"), ensure_ascii=False)
     cta_json = json.dumps(storyboard.get("cta_bawah", ""), ensure_ascii=False)
     pesan_json = json.dumps(storyboard.get("pesan_akhir", ""), ensure_ascii=False)
     pesan_hi_json = json.dumps([h.lower() for h in storyboard.get("pesan_highlights", [])], ensure_ascii=False)
+    hook_json = json.dumps(storyboard.get("hook_awal", ""), ensure_ascii=False)
 
-    world_js_raw = storyboard.get("world_js", "")
-    # Auto-sanitasi: cegah SyntaxError jika AI mendeklarasikan ulang parameter bawaan (p, t, W, H, dll)
-    world_js_raw = re.sub(
-        r"\b(const|let|var)\s+(ctx|W|H|t|p|DURATION|ACCENT)\s*=",
-        r"\2 =",
-        world_js_raw
-    )
+    world_js_raw = sanitize_world_js(storyboard.get("world_js", ""))
     world_js_json = json.dumps(world_js_raw, ensure_ascii=False)
 
     html = f"""<!DOCTYPE html>
@@ -540,13 +569,23 @@ const ACCENT = {accent_json};
 const CTA_BAWAH = {cta_json};
 const PESAN_AKHIR = {pesan_json};
 const PESAN_HIGHLIGHTS = {pesan_hi_json};
+const HOOK_AWAL = {hook_json};
 const WORLD_JS_CODE = {world_js_json};
+const OUTPUT_SCALE = {OUTPUT_SCALE};
 
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d', {{ alpha: false }});
-ctx.scale({OUTPUT_SCALE}, {OUTPUT_SCALE});
+ctx.setTransform(OUTPUT_SCALE, 0, 0, OUTPUT_SCALE, 0, 0);
 ctx.imageSmoothingEnabled = true;
 ctx.imageSmoothingQuality = 'high';
+
+window.__lastWorldErr = null;
+window.addEventListener('error', (ev) => {{
+  window.__lastWorldErr = String(ev && ev.message ? ev.message : ev);
+}});
+window.addEventListener('unhandledrejection', (ev) => {{
+  window.__lastWorldErr = String(ev && ev.reason ? ev.reason : ev);
+}});
 
 function clamp01(v) {{ return Math.max(0, Math.min(1, v)); }}
 function clamp(v, lo, hi) {{ return Math.max(lo, Math.min(hi, v)); }}
@@ -559,6 +598,13 @@ function rangeP(p, start, end) {{
   if (end <= start) return 0;
   return clamp01((p - start) / (end - start));
 }}
+function sceneAlpha(p, start, end, fade = 0.025) {{
+  if (p < start || p > end) return 0;
+  const f = Math.max(0, Math.min(fade, (end - start) / 2));
+  const fin = f > 0 ? clamp01((p - start) / f) : 1;
+  const fout = f > 0 ? clamp01((end - p) / f) : 1;
+  return easeInOut(Math.min(fin, fout));
+}}
 
 function drawSoftGlow(ctx, x, y, radius, rgbaColor) {{
   const r = Math.max(12, radius);
@@ -569,6 +615,133 @@ function drawSoftGlow(ctx, x, y, radius, rgbaColor) {{
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.fill();
+}}
+
+function drawSkyGradient(ctx, topColor = '#0f172a', midColor = '#1e293b', bottomColor = '#334155') {{
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, topColor);
+  g.addColorStop(0.58, midColor);
+  g.addColorStop(1, bottomColor);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}}
+
+function drawLightBeam(ctx, x, y, width = 180, height = 520, angle = 0.25, rgbaColor = 'rgba(255, 224, 150, 0.14)') {{
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  const g = ctx.createLinearGradient(0, 0, 0, height);
+  g.addColorStop(0, rgbaColor);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(-width * 0.28, 0);
+  ctx.lineTo(width * 0.28, 0);
+  ctx.lineTo(width * 0.65, height);
+  ctx.lineTo(-width * 0.65, height);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}}
+
+function drawFloatingDust(ctx, t, count = 26, color = 'rgba(255, 240, 200, 0.45)', alpha = 1.0) {{
+  if (alpha <= 0.01) return;
+  ctx.save();
+  for (let i = 0; i < count; i++) {{
+    const baseX = (i * 97 + 41) % W;
+    const baseY = (i * 151 + 83) % (H - 220);
+    const dx = Math.sin(t * 0.35 + i * 1.7) * 18;
+    const dy = -((t * (8 + (i % 5) * 3) + i * 29) % 180);
+    const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1 + i * 2.3));
+    const r = (i % 4 === 0) ? 2.6 : 1.4;
+    ctx.globalAlpha = alpha * pulse * 0.55;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(baseX + dx, ((baseY + dy) + H) % (H - 180), r, 0, Math.PI * 2);
+    ctx.fill();
+  }}
+  ctx.restore();
+}}
+
+function drawClockCard(ctx, x, y, timeStr = '02:14', subText = '', alpha = 1.0) {{
+  if (alpha <= 0.01) return;
+  const cw = subText ? 156 : 118;
+  const ch = subText ? 66 : 48;
+  const sx = clamp(x, cw / 2 + 24, W - cw / 2 - 24);
+  const sy = clamp(y, 120, 910);
+  ctx.save();
+  ctx.globalAlpha *= clamp01(alpha);
+  ctx.translate(sx, sy);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.48)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 14);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#F8FAFC';
+  ctx.font = '700 22px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(timeStr).slice(0, 8), 0, subText ? -9 : 1);
+  if (subText) {{
+    ctx.fillStyle = ACCENT;
+    ctx.font = '600 13px sans-serif';
+    ctx.fillText(String(subText).slice(0, 16), 0, 16);
+  }}
+  ctx.restore();
+}}
+
+function drawFilmGrain(ctx, t, alpha = 0.045) {{
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const step = 3;
+  const seed = Math.floor(t * 12);
+  ctx.fillStyle = '#FFF7E8';
+  for (let i = 0; i < 120; i++) {{
+    const gx = (Math.sin((i + seed) * 12.9898) * 43758.5453) % 1;
+    const gy = (Math.sin((i + seed) * 78.233) * 19341.123) % 1;
+    const px = Math.abs(gx) * W;
+    const py = Math.abs(gy) * H;
+    ctx.fillRect(px, py, step, step);
+  }}
+  ctx.restore();
+}}
+
+function drawOpeningHook(ctx, p) {{
+  if (!HOOK_AWAL || p > 0.055) return;
+  const fin = rangeP(p, 0.0, 0.008);
+  const fout = 1.0 - rangeP(p, 0.038, 0.055);
+  const a = easeInOut(Math.min(fin, fout));
+  if (a <= 0.01) return;
+  const yShift = (1 - easeInOut(fin)) * 14;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.font = '700 34px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const maxW = W - 120;
+  const words = String(HOOK_AWAL).split(' ');
+  const lines = [];
+  let cur = '';
+  for (const w of words) {{
+    const test = cur ? `${{cur}} ${{w}}` : w;
+    if (cur && ctx.measureText(test).width > maxW) {{
+      lines.push(cur); cur = w;
+    }} else {{
+      cur = test;
+    }}
+  }}
+  if (cur) lines.push(cur);
+  let y0 = 185 + yShift;
+  lines.forEach(line => {{
+    ctx.fillStyle = 'rgba(0,0,0,0.62)';
+    ctx.fillText(line, W / 2 + 2, y0 + 2);
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fillText(line, W / 2, y0);
+    y0 += 42;
+  }});
+  ctx.restore();
 }}
 
 function drawMoon(ctx, x, y, radius = 48, alpha = 0.92) {{
@@ -656,10 +829,14 @@ function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.92)',
   if (!text || s <= 0.01) return;
   ctx.save();
   ctx.font = 'bold 16px sans-serif';
-  const tw = ctx.measureText(text).width;
+  let displayText = String(text);
+  while (displayText.length > 2 && ctx.measureText(displayText).width > 240) {{
+    displayText = displayText.slice(0, -2) + '…';
+  }}
+  const tw = ctx.measureText(displayText).width;
   const pw = tw + 22, ph = 30;
   const safeX = clamp(x, pw / 2 + 28, W - pw / 2 - 28);
-  const safeY = clamp(y, 180, H - 250);
+  const safeY = clamp(y, 180, 930);
   const scale = s < 0.7 ? lerp(0.6, 1.06, s / 0.7) : lerp(1.06, 1.0, (s - 0.7) / 0.3);
 
   ctx.translate(safeX, safeY);
@@ -675,7 +852,7 @@ function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.92)',
   ctx.fillStyle = textColor;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 0, 1);
+  ctx.fillText(displayText, 0, 1);
   ctx.restore();
 }}
 
@@ -684,14 +861,19 @@ function drawPopBubble(ctx, x, y, text, align = 'center', showP = 1.0) {{
   if (!text || s <= 0.01) return;
   ctx.save();
   ctx.font = '600 18px sans-serif';
-  const tw = ctx.measureText(text).width;
+  let displayText = String(text);
+  const maxTextW = 300;
+  while (displayText.length > 2 && ctx.measureText(displayText).width > maxTextW) {{
+    displayText = displayText.slice(0, -2) + '…';
+  }}
+  const tw = ctx.measureText(displayText).width;
   const pw = Math.min(340, tw + 30), ph = 44;
   let boxLeft = x - pw / 2;
   if (align === 'left') boxLeft = x - 18;
   if (align === 'right') boxLeft = x - pw + 18;
   boxLeft = clamp(boxLeft, 24, W - pw - 24);
   const safeCenterX = boxLeft + pw / 2;
-  const safeY = clamp(y, 190, H - 260);
+  const safeY = clamp(y, 190, 920);
   const by = safeY - ph - 10;
   const scale = s < 0.65 ? lerp(0.55, 1.05, s / 0.65) : lerp(1.05, 1.0, (s - 0.65) / 0.35);
 
@@ -718,7 +900,7 @@ function drawPopBubble(ctx, x, y, text, align = 'center', showP = 1.0) {{
   ctx.fillStyle = '#1a202c';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 0, by - safeY + ph / 2 + 1);
+  ctx.fillText(displayText, 0, by - safeY + ph / 2 + 1);
   ctx.restore();
 }}
 
@@ -746,34 +928,77 @@ function drawFloatingHearts(ctx, x, y, t, alpha = 1.0) {{
   ctx.restore();
 }}
 
-function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9', t = 0, label = '') {{
-  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9', t = 0, label = '', facing = 1) {{
+  const s = clamp(scale || 1, 0.45, 1.8);
+  const safeX = clamp(x, 110, 610);
+  const safeY = clamp(y, 400, 900);
+  const dir = facing < 0 ? -1 : 1;
+
+  const isWalk = pose === 'walk';
+  const isSit = pose === 'sit';
+  const isTired = pose === 'tired';
+  const isHold = pose === 'hold';
+  const isWave = pose === 'wave';
+  const isReach = pose === 'reach';
+
   const skin = '#D99A72', hair = '#29232A', ink = '#202A38';
-  const breath = Math.sin(t * 2.1) * 1.8, sway = Math.sin(t * 1.25) * 1.7;
-  const step = Math.sin(t * 5.2), hx = sway * 0.35;
-  const sitDrop = pose === 'sit' ? 28 : 0;
-  const hy = (pose === 'tired' ? -143 : -151) + sitDrop + breath * 0.4;
-  const hip = -58 + sitDrop + breath * 0.25, shoulder = -119 + sitDrop + breath * 0.3;
+  const breath = Math.sin(t * 2.1) * 1.8;
+  const sway = Math.sin(t * 1.25) * 1.6;
+  const walkPhase = t * 5.2;
+  const step = isWalk ? Math.sin(walkPhase) : 0;
+  const stepLiftL = isWalk ? Math.max(0, Math.sin(walkPhase)) * 11 : 0;
+  const stepLiftR = isWalk ? Math.max(0, -Math.sin(walkPhase)) * 11 : 0;
+  const walkBob = isWalk ? Math.abs(Math.cos(walkPhase)) * -4.5 : 0;
 
+  const sitDrop = isSit ? 28 : 0;
+  const hx = (isSit ? 4 : 0) + (isWalk ? 0 : sway * 0.35);
+  const hy = (isTired ? -143 : -151) + sitDrop + breath * 0.45 + walkBob;
+  const headTilt = isTired ? 0.14 : isWalk ? step * 0.04 : isReach ? -0.07 : sway * 0.025;
+  const hip = -58 + sitDrop + breath * 0.25 + walkBob * 0.5;
+  const shoulder = -119 + sitDrop + breath * 0.4 + walkBob;
+
+  // Kedipan mata alami setiap ~3.6 detik
+  const isBlink = (t % 3.6) > 3.45;
+
+  ctx.save();
+  ctx.translate(safeX, safeY);
+  ctx.scale(s * dir, s);
+
+  // Bayangan tanah
   ctx.fillStyle = 'rgba(0,0,0,0.22)';
-  ctx.beginPath(); ctx.ellipse(0, 3, 31, 7, 0, 0, Math.PI * 2); ctx.fill();
-
-  ctx.strokeStyle = ink; ctx.lineWidth = 13; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.beginPath();
-  if (pose === 'walk') {{
-    ctx.moveTo(-5, hip); ctx.lineTo(-13 - step * 17, -28); ctx.lineTo(-18 - step * 22, -5);
-    ctx.moveTo(5, hip); ctx.lineTo(13 + step * 17, -28); ctx.lineTo(18 + step * 22, -5);
-  }} else if (pose === 'sit') {{
+  ctx.ellipse(0, 3, isSit ? 33 : 31, 7, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Kaki & lutut
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 13;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  if (isWalk) {{
+    ctx.moveTo(-5, hip);
+    ctx.lineTo(-10 - step * 16, -28 - stepLiftL * 0.55);
+    ctx.lineTo(-14 - step * 23, -5 - stepLiftL);
+    ctx.moveTo(5, hip);
+    ctx.lineTo(10 + step * 16, -28 - stepLiftR * 0.55);
+    ctx.lineTo(14 + step * 23, -5 - stepLiftR);
+  }} else if (isSit) {{
     ctx.moveTo(-6, hip); ctx.lineTo(18, hip + 6); ctx.lineTo(20, -5);
     ctx.moveTo(6, hip); ctx.lineTo(28, hip + 10); ctx.lineTo(30, -5);
   }} else {{
-    ctx.moveTo(-6, hip); ctx.lineTo(-12, -28); ctx.lineTo(-14, -5);
-    ctx.moveTo(6, hip); ctx.lineTo(12, -28); ctx.lineTo(14, -5);
+    ctx.moveTo(-6, hip); ctx.lineTo(-12 + sway * 0.25, -28); ctx.lineTo(-14, -5);
+    ctx.moveTo(6, hip); ctx.lineTo(12 + sway * 0.25, -28); ctx.lineTo(14, -5);
   }}
   ctx.stroke();
+
+  // Sepatu
   ctx.fillStyle = '#171E29';
   ctx.beginPath();
-  if (pose === 'sit') {{
+  if (isWalk) {{
+    ctx.ellipse(-14 - step * 23, -4 - stepLiftL, 14, 6, step * 0.08, 0, Math.PI * 2);
+    ctx.ellipse(14 + step * 23, -4 - stepLiftR, 14, 6, -step * 0.08, 0, Math.PI * 2);
+  }} else if (isSit) {{
     ctx.ellipse(22, -4, 15, 6, 0.04, 0, Math.PI * 2);
     ctx.ellipse(32, -4, 15, 6, 0.08, 0, Math.PI * 2);
   }} else {{
@@ -782,67 +1007,140 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
   }}
   ctx.fill();
 
+  // Badan / jaket
   ctx.fillStyle = color;
-  ctx.beginPath(); ctx.moveTo(-20, shoulder); ctx.quadraticCurveTo(-29, -91 + sitDrop, -22, hip);
-  ctx.quadraticCurveTo(0, hip + 7, 22, hip); ctx.quadraticCurveTo(29, -91 + sitDrop, 20, shoulder);
-  ctx.quadraticCurveTo(0, -130 + sitDrop, -20, shoulder); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(0, -126 + sitDrop); ctx.lineTo(0, hip - 3); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-20 + sway * 0.2, shoulder);
+  ctx.quadraticCurveTo(-29, -91 + sitDrop + walkBob, -22, hip);
+  ctx.quadraticCurveTo(0, hip + 7, 22, hip);
+  ctx.quadraticCurveTo(29, -91 + sitDrop + walkBob, 20 + sway * 0.2, shoulder);
+  ctx.quadraticCurveTo(0, -130 + sitDrop + breath * 0.4 + walkBob, -20 + sway * 0.2, shoulder);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, -126 + sitDrop + walkBob);
+  ctx.lineTo(0, hip - 3);
+  ctx.stroke();
   ctx.fillStyle = 'rgba(255,255,255,0.18)';
-  ctx.fillRect(-17, -103 + sitDrop, 9, 3);
-  ctx.fillRect(8, -103 + sitDrop, 9, 3);
+  ctx.fillRect(-17, -103 + sitDrop + walkBob, 9, 3);
+  ctx.fillRect(8, -103 + sitDrop + walkBob, 9, 3);
 
-  ctx.strokeStyle = color; ctx.lineWidth = 12; ctx.beginPath();
-  if (pose === 'wave') {{
-    ctx.moveTo(-17, shoulder + 3); ctx.quadraticCurveTo(-34, -104 + sitDrop, -29 + Math.sin(t * 6.5) * 6, -137 + sitDrop);
-    ctx.moveTo(17, shoulder + 3); ctx.lineTo(28, -91 + sitDrop);
-  }} else if (pose === 'reach') {{
-    ctx.moveTo(17, shoulder + 3); ctx.quadraticCurveTo(42, -125 + sitDrop, 48, -145 + sitDrop);
-    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-30, -88 + sitDrop);
-  }} else if (pose === 'hold') {{
-    ctx.moveTo(17, shoulder + 3); ctx.quadraticCurveTo(39, -105 + sitDrop, 23, -91 + sitDrop);
-    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-28, -88 + sitDrop);
-  }} else if (pose === 'tired' || pose === 'sit') {{
-    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-27, -83 + sitDrop);
-    ctx.moveTo(17, shoulder + 3); ctx.lineTo(30, -82 + sitDrop);
+  // Lengan (dipisah tegas: walk vs stand vs pose khusus)
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 12;
+  ctx.beginPath();
+  if (isWave) {{
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.quadraticCurveTo(-34, -104 + sitDrop, -29 + Math.sin(t * 6.5) * 6, -137 + sitDrop + breath * 0.5);
+    ctx.moveTo(17, shoulder + 3);
+    ctx.lineTo(28 + sway * 0.4, -91 + sitDrop + breath * 0.5);
+  }} else if (isReach) {{
+    ctx.moveTo(17, shoulder + 3);
+    ctx.quadraticCurveTo(42, -125 + sitDrop + breath * 0.5, 48, -145 + sitDrop + breath * 0.6);
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.lineTo(-30, -88 + sitDrop + breath * 0.4);
+  }} else if (isHold) {{
+    const holdBob = breath * 0.7;
+    ctx.moveTo(17, shoulder + 3);
+    ctx.quadraticCurveTo(39, -105 + sitDrop + holdBob, 23, -91 + sitDrop + holdBob);
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.quadraticCurveTo(-35, -105 + sitDrop + holdBob, -20, -91 + sitDrop + holdBob);
+  }} else if (isTired) {{
+    ctx.moveTo(-17, shoulder + 4);
+    ctx.lineTo(-27, -81 + sitDrop + breath * 0.6);
+    ctx.moveTo(17, shoulder + 4);
+    ctx.lineTo(29, -80 + sitDrop + breath * 0.6);
+  }} else if (isSit) {{
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.lineTo(-10, -84 + sitDrop + breath * 0.5);
+    ctx.moveTo(17, shoulder + 3);
+    ctx.lineTo(31, -83 + sitDrop + breath * 0.5);
+  }} else if (isWalk) {{
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.lineTo(-21 + step * 19, -87 + sitDrop + walkBob);
+    ctx.moveTo(17, shoulder + 3);
+    ctx.lineTo(21 - step * 19, -87 + sitDrop + walkBob);
   }} else {{
-    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-step * 15 - 23, -88 + sitDrop);
-    ctx.moveTo(17, shoulder + 3); ctx.lineTo(step * 15 + 23, -88 + sitDrop);
+    // stand: tenang, hanya mengikuti napas & sway halus
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.lineTo(-23 + sway * 0.45, -88 + sitDrop + breath * 0.55);
+    ctx.moveTo(17, shoulder + 3);
+    ctx.lineTo(23 + sway * 0.45, -88 + sitDrop + breath * 0.55);
   }}
   ctx.stroke();
 
-  ctx.fillStyle = skin; ctx.fillRect(hx - 6, hy + 19, 12, 15);
-  ctx.beginPath(); ctx.ellipse(hx, hy, 22, 26, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = hair; ctx.beginPath(); ctx.moveTo(hx - 22, hy - 2);
-  ctx.quadraticCurveTo(hx - 23, hy - 31, hx + 2, hy - 28);
-  ctx.quadraticCurveTo(hx + 24, hy - 27, hx + 22, hy - 3);
-  ctx.quadraticCurveTo(hx + 8, hy - 13, hx - 2, hy - 10);
-  ctx.quadraticCurveTo(hx - 12, hy - 7, hx - 22, hy - 2); ctx.fill();
+  // Leher & kepala (rotasi halus + kedipan)
+  ctx.fillStyle = skin;
+  ctx.fillRect(hx - 6, hy + 19, 12, 15);
+  ctx.save();
+  ctx.translate(hx, hy);
+  ctx.rotate(headTilt);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 22, 26, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = hair;
+  ctx.beginPath();
+  ctx.moveTo(-22, -2);
+  ctx.quadraticCurveTo(-23, -31, 2, -28);
+  ctx.quadraticCurveTo(24, -27, 22, -3);
+  ctx.quadraticCurveTo(8, -13, -2, -10);
+  ctx.quadraticCurveTo(-12, -7, -22, -2);
+  ctx.fill();
+
+  const eyeShift = isSit ? 4 : 0;
   ctx.fillStyle = '#2B2424';
-  ctx.beginPath(); ctx.ellipse(hx - 7, hy + 1, 2.1, pose === 'tired' ? 1.1 : 2.6, 0, 0, Math.PI * 2);
-  ctx.ellipse(hx + 7, hy + 1, 2.1, pose === 'tired' ? 1.1 : 2.6, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#8D5148'; ctx.lineWidth = 1.7; ctx.beginPath();
-  if (pose === 'tired') {{ ctx.moveTo(hx - 4, hy + 13); ctx.quadraticCurveTo(hx, hy + 10, hx + 4, hy + 13); }}
-  else {{ ctx.moveTo(hx - 4, hy + 12); ctx.quadraticCurveTo(hx, hy + 16, hx + 4, hy + 12); }}
-  ctx.stroke();
-  if (label) {{
-    ctx.font = '600 13px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 7;
-    ctx.fillText(label, hx, hy - 39);
+  if (isBlink) {{
+    ctx.fillRect(eyeShift - 9.5, 0.5, 5, 1.6);
+    ctx.fillRect(eyeShift + 4.5, 0.5, 5, 1.6);
+  }} else {{
+    ctx.beginPath();
+    ctx.ellipse(eyeShift - 7, 1, 2.1, isTired ? 1.1 : 2.6, 0, 0, Math.PI * 2);
+    ctx.ellipse(eyeShift + 7, 1, 2.1, isTired ? 1.1 : 2.6, 0, 0, Math.PI * 2);
+    ctx.fill();
   }}
+
+  ctx.strokeStyle = '#8D5148';
+  ctx.lineWidth = 1.7;
+  ctx.beginPath();
+  if (isTired) {{
+    ctx.moveTo(eyeShift - 4, 13);
+    ctx.quadraticCurveTo(eyeShift, 10, eyeShift + 4, 13);
+  }} else {{
+    ctx.moveTo(eyeShift - 4, 12);
+    ctx.quadraticCurveTo(eyeShift, 16, eyeShift + 4, 12);
+  }}
+  ctx.stroke();
   ctx.restore();
+
+  ctx.restore();
+
+  if (label) {{
+    ctx.save();
+    ctx.font = '600 13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,0.94)';
+    ctx.shadowColor = 'rgba(0,0,0,0.7)';
+    ctx.shadowBlur = 7;
+    const labelY = clamp(safeY + (hy - 39) * s, 160, 935);
+    ctx.fillText(String(label).slice(0, 14), safeX + hx * s * dir, labelY);
+    ctx.restore();
+  }}
 }}
 
 // Kompilasi aman fungsi dunia multi-adegan buatan Gemini (STRICT: error akan menolak video)
 let worldFn = null;
-window.__lastWorldErr = null;
 try {{
   worldFn = new Function(
     'ctx', 'W', 'H', 't', 'p', 'DURATION', 'ACCENT',
-    'clamp01', 'clamp', 'lerp', 'easeInOut', 'rangeP',
+    'clamp01', 'clamp', 'lerp', 'easeInOut', 'rangeP', 'sceneAlpha',
     'drawStickFigure', 'drawPopBubble', 'drawEscalatingTag',
     'drawRain', 'drawStars', 'drawSoftGlow', 'drawFloatingHearts',
     'drawMoon', 'drawCloud', 'drawGroundFloor',
+    'drawSkyGradient', 'drawLightBeam', 'drawFloatingDust', 'drawClockCard',
     WORLD_JS_CODE
   );
 }} catch (e) {{
@@ -890,8 +1188,8 @@ function drawTopCaptions(ctx, p) {{
       let dx = (W - totalW) / 2;
       ctx.textAlign = 'left';
       lineWords.forEach(w => {{
-        const cleanW = w.toLowerCase().replace(/[.,!?…]/g, '');
-        const isHi = PESAN_HIGHLIGHTS.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
+        const cleanW = w.toLowerCase().replace(/[^a-z0-9]/gi, '');
+        const isHi = PESAN_HIGHLIGHTS.some(h => h && cleanW === h.toLowerCase().replace(/[^a-z0-9]/gi, ''));
         ctx.fillStyle = 'rgba(0,0,0,0.85)';
         ctx.fillText(w, dx + 2, startY + 2);
         ctx.fillStyle = isHi ? ACCENT : '#F8FAFC';
@@ -910,47 +1208,68 @@ function drawTopCaptions(ctx, p) {{
     ctx.font = '600 24px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = ACCENT;
-    ctx.fillText(CTA_BAWAH, W / 2, H - 270);
+    ctx.fillText(CTA_BAWAH, W / 2, Math.min(H - 340, 940));
     ctx.restore();
   }}
 }}
 
 window.renderFrame = function(t) {{
   const p = clamp01(t / DURATION);
+  ctx.setTransform(OUTPUT_SCALE, 0, 0, OUTPUT_SCALE, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.clearRect(0, 0, W, H);
 
+  // Kamera aman: zoom minimal 1.025 & offset selalu diklem di dalam margin zoom
   const cameraBeat = 0.5 + 0.5 * Math.sin(t * 0.22);
-  const cameraZoom = 1.012 + cameraBeat * 0.018;
-  const cameraX = Math.sin(t * 0.17) * 5.5;
-  const cameraY = Math.cos(t * 0.13) * 3.5;
+  const cameraZoom = 1.025 + cameraBeat * 0.025;
+  const maxOffsetX = (cameraZoom - 1) * (W / 2) - 1;
+  const maxOffsetY = (cameraZoom - 1) * (H / 2) - 1;
+  const cameraX = clamp(Math.sin(t * 0.17) * 5.5, -maxOffsetX, maxOffsetX);
+  const cameraY = clamp(Math.cos(t * 0.13) * 3.5, -maxOffsetY, maxOffsetY);
+
   ctx.save();
-  ctx.translate(W / 2, H / 2);
+  ctx.translate(W / 2 + cameraX, H / 2 + cameraY);
   ctx.scale(cameraZoom, cameraZoom);
-  ctx.translate(-W / 2 + cameraX, -H / 2 + cameraY);
+  ctx.translate(-W / 2, -H / 2);
 
   if (worldFn) {{
     ctx.save();
     try {{
       worldFn(
         ctx, W, H, t, p, DURATION, ACCENT,
-        clamp01, clamp, lerp, easeInOut, rangeP,
+        clamp01, clamp, lerp, easeInOut, rangeP, sceneAlpha,
         drawStickFigure, drawPopBubble, drawEscalatingTag,
         drawRain, drawStars, drawSoftGlow, drawFloatingHearts,
-        drawMoon, drawCloud, drawGroundFloor
+        drawMoon, drawCloud, drawGroundFloor,
+        drawSkyGradient, drawLightBeam, drawFloatingDust, drawClockCard
       );
     }} catch (e) {{
-      window.__lastWorldErr = String(e);
+      window.__lastWorldErr = String(e && e.stack ? e.stack : e);
     }}
     ctx.restore();
   }}
   ctx.restore();
 
-  const vig = ctx.createRadialGradient(W/2, H/2, 270, W/2, H/2, 780);
+  // Gradasi hangat halus menuju klimaks & penutup (malam dingin -> fajar hangat)
+  const warmMix = rangeP(p, 0.62, 0.92);
+  if (warmMix > 0.01) {{
+    ctx.save();
+    ctx.globalAlpha = warmMix * 0.11;
+    ctx.fillStyle = '#F59E0B';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }}
+
+  drawFilmGrain(ctx, t, 0.045);
+
+  const vig = ctx.createRadialGradient(W / 2, H / 2, 270, W / 2, H / 2, 780);
   vig.addColorStop(0, 'rgba(0,0,0,0)');
   vig.addColorStop(1, 'rgba(4,7,12,0.40)');
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, W, H);
 
+  drawOpeningHook(ctx, p);
   drawTopCaptions(ctx, p);
 
   ctx.fillStyle = 'rgba(255,255,255,0.14)';
@@ -977,79 +1296,104 @@ async def render_video(storyboard, durasi, memori_belajar, out_mp4="output_reels
     total_frames = int(math.ceil(durasi * FPS))
     html_path = "file://" + os.path.abspath("scene_dinamis.html")
 
-    ffmpeg_cmd = [
-        "ffmpeg", "-y",
-        "-f", "image2pipe", "-vcodec", "png",
-        "-framerate", str(FPS), "-i", "-",
-        "-i", "bgm.wav",
-        "-map", "0:v:0", "-map", "1:a:0",
-        "-c:v", "libx264", "-preset", os.environ.get("RENDER_PRESET", "medium"),
-        "-crf", os.environ.get("RENDER_CRF", "18"),
-        "-profile:v", "high", "-level:v", "4.1",
-        "-pix_fmt", "yuv420p", "-r", str(FPS),
-        "-c:a", "aac", "-b:a", "192k",
-        "-af", "aresample=async=1:first_pts=0",
-        "-movflags", "+faststart", "-shortest", out_mp4
-    ]
-    ffmpeg_log = open("ffmpeg_render.log", "w", encoding="utf-8")
-    proc = subprocess.Popen(
-        ffmpeg_cmd,
-        stdin=subprocess.PIPE,
-        stdout=subprocess.DEVNULL,
-        stderr=ffmpeg_log
-    )
-
-    t_start = time.time()
-    world_err = None
-    try:
-        async with async_playwright() as p:
-            browser = await p.chromium.launch()
+    # Pre-flight probe sebelum membuka FFmpeg agar error di tengah adegan langsung terdeteksi
+    async with async_playwright() as p:
+        browser = await p.chromium.launch()
+        try:
             page = await browser.new_page(viewport={"width": OUT_W, "height": OUT_H})
             await page.goto(html_path, wait_until="load")
 
-            # CEK ERROR SINTAKS SEBELUM MULAI RENDER 2640 FRAME (hemat waktu!)
-            world_err = await page.evaluate("() => window.__lastWorldErr")
+            probe_err = await page.evaluate("""() => {
+                if (window.__lastWorldErr) return window.__lastWorldErr;
+                const samples = 20;
+                for (let i = 0; i <= samples; i++) {
+                    const tTest = (i / samples) * DURATION;
+                    window.renderFrame(tTest);
+                    if (window.__lastWorldErr) {
+                        return `t=${tTest.toFixed(2)}s: ${window.__lastWorldErr}`;
+                    }
+                }
+                return null;
+            }""")
+            if probe_err:
+                log(f"[Strict Mode] Menolak video pada pre-flight probe: {probe_err}")
+                catat_kesalahan_belajar(memori_belajar, probe_err)
+                raise RuntimeError(f"Render ditolak karena error JS pada world_js: {probe_err}")
+
+            ffmpeg_cmd = [
+                "ffmpeg", "-y",
+                "-f", "image2pipe", "-vcodec", "png",
+                "-framerate", str(FPS), "-i", "-",
+                "-i", "bgm.wav",
+                "-map", "0:v:0", "-map", "1:a:0",
+                "-c:v", "libx264", "-preset", os.environ.get("RENDER_PRESET", "medium"),
+                "-crf", os.environ.get("RENDER_CRF", "18"),
+                "-profile:v", "high", "-level:v", "4.1",
+                "-pix_fmt", "yuv420p", "-r", str(FPS),
+                "-c:a", "aac", "-b:a", "192k",
+                "-af", "aresample=async=1:first_pts=0",
+                "-movflags", "+faststart", "-shortest", out_mp4
+            ]
+            ffmpeg_log = open("ffmpeg_render.log", "w", encoding="utf-8")
+            proc = subprocess.Popen(
+                ffmpeg_cmd,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.DEVNULL,
+                stderr=ffmpeg_log
+            )
+
+            t_start = time.time()
+            world_err = None
+            try:
+                for frame_idx in range(total_frames):
+                    t = frame_idx / float(FPS)
+                    res = await page.evaluate(f"""() => {{
+                        window.renderFrame({t:.4f});
+                        return {{
+                            dataUrl: document.getElementById('stage').toDataURL('image/png'),
+                            err: window.__lastWorldErr
+                        }};
+                    }}""")
+                    if res.get("err"):
+                        world_err = f"frame {frame_idx} (t={t:.2f}s): {res['err']}"
+                        break
+                    proc.stdin.write(base64.b64decode(res["dataUrl"].split(",", 1)[1]))
+
+                    if (frame_idx + 1) % 300 == 0 or frame_idx + 1 == total_frames:
+                        log(f"[Render Studio] Progres: {frame_idx + 1}/{total_frames} frame ({time.time() - t_start:.1f} dtk)")
+            finally:
+                if proc.stdin:
+                    proc.stdin.close()
+                proc.wait()
+                ffmpeg_log.close()
+
             if world_err:
-                await browser.close()
-                log(f"[Strict Mode] Menolak video sebelum render karena error JS: {world_err}")
+                if os.path.exists(out_mp4):
+                    try:
+                        os.remove(out_mp4)
+                    except OSError:
+                        pass
+                log(f"[Strict Mode] Menolak video karena error visual JS: {world_err}")
                 catat_kesalahan_belajar(memori_belajar, world_err)
                 raise RuntimeError(f"Render ditolak karena error JS pada world_js: {world_err}")
 
-            for frame_idx in range(total_frames):
-                t = frame_idx / float(FPS)
-                data_url = await page.evaluate(f"""() => {{
-                    window.renderFrame({t:.4f});
-                    return document.getElementById('stage').toDataURL('image/png');
-                }}""")
-                proc.stdin.write(base64.b64decode(data_url.split(",", 1)[1]))
+            if proc.returncode != 0:
+                if os.path.exists(out_mp4):
+                    try:
+                        os.remove(out_mp4)
+                    except OSError:
+                        pass
+                err_tail = ""
+                try:
+                    with open("ffmpeg_render.log", "r", encoding="utf-8") as lf:
+                        err_tail = "\n".join(lf.read().splitlines()[-20:])
+                except Exception:
+                    pass
+                raise RuntimeError(f"FFmpeg gagal dengan kode {proc.returncode}\n{err_tail}")
 
-                if (frame_idx + 1) % 300 == 0 or frame_idx + 1 == total_frames:
-                    log(f"[Render Studio] Progres: {frame_idx + 1}/{total_frames} frame ({time.time() - t_start:.1f} dtk)")
-
-            world_err = await page.evaluate("() => window.__lastWorldErr")
+            log(f"[Render Studio] Selesai! ({durasi:.1f} dtk @ {OUT_W}x{OUT_H}) dalam {time.time() - t_start:.1f} detik.")
+        finally:
             await browser.close()
-    finally:
-        if proc.stdin:
-            proc.stdin.close()
-        proc.wait()
-        ffmpeg_log.close()
-
-    # STRICT MODE: tolak video jika world_js error saat runtime supaya tidak menayangkan video cacat
-    if world_err:
-        log(f"[Strict Mode] Menolak video karena error visual JS: {world_err}")
-        catat_kesalahan_belajar(memori_belajar, world_err)
-        raise RuntimeError(f"Render ditolak karena error JS pada world_js: {world_err}")
-
-    if proc.returncode != 0:
-        err_tail = ""
-        try:
-            with open("ffmpeg_render.log", "r", encoding="utf-8") as lf:
-                err_tail = "\n".join(lf.read().splitlines()[-20:])
-        except Exception:
-            pass
-        raise RuntimeError(f"FFmpeg gagal dengan kode {proc.returncode}\n{err_tail}")
-
-    log(f"[Render Studio] Selesai! ({durasi:.1f} dtk @ {OUT_W}x{OUT_H}) dalam {time.time() - t_start:.1f} detik.")
 
 
 # ==============================================================================
