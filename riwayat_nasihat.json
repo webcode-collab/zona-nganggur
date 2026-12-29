@@ -66,7 +66,8 @@
     "Mozaik Kecil di Tepi Jalan",
     "Kurator Sunyi Sudut Galeri",
     "Rakitan Senyum di Tepi Jalan",
-    "Menjaga Nyala di Balik Debu"
+    "Menjaga Nyala di Balik Debu",
+    "Cahaya di Balik Lelah"
   ],
   "logs": [
     {
@@ -430,6 +431,16 @@
       "pesan_akhir": "Harapan tidak tumbuh sendiri, ia butuh tangan yang telaten.",
       "durasi_detik": 88.0,
       "video_id": "1081330294284583"
+    },
+    {
+      "waktu_wib": "2026-12-29 22:26:25 WIB",
+      "slot": "2026-12-29_shift3_1800",
+      "judul": "Cahaya di Balik Lelah",
+      "topik_riset": "Fenomena 'Lentera Sunyi', di mana seseorang tetap memberikan bantuan kecil bagi orang lain meski energinya sendiri berada di titik terendah.",
+      "metafora_utama": "Senter Tua Penjaga Malam",
+      "pesan_akhir": "Terima kasih sudah tetap menyala bagi orang lain.",
+      "durasi_detik": 88.0,
+      "video_id": "1917074216091704"
     }
   ],
   "recent_worlds": [
@@ -487,7 +498,8 @@
     "Perjuangan seorang petugas kebersihan yang secara rahasia mengumpulkan sampah tutup botol berwarna untuk merakit sebuah mural indah di gang sempit sebagai bentuk katarsis batin.",
     "Kisah seorang petugas keamanan galeri seni yang merasa tidak terlihat di antara kemewahan karya, hingga sebuah coretan kecil dari pengunjung menyadarkannya bahwa ia adalah bagian dari keindahan itu.",
     "Seorang kurir paket yang secara anonim memungut mainan rusak dari tempat sampah untuk diperbaiki di kosan sempitnya demi kebahagiaan seorang anak pemulung.",
-    "Seorang petugas kebersihan jalanan malam hari yang menemukan tanaman hias yang dibuang, merawatnya dengan sisa air minumnya, dan melindunginya dari kerasnya jalanan hingga fajar."
+    "Seorang petugas kebersihan jalanan malam hari yang menemukan tanaman hias yang dibuang, merawatnya dengan sisa air minumnya, dan melindunginya dari kerasnya jalanan hingga fajar.",
+    "Fenomena 'Lentera Sunyi', di mana seseorang tetap memberikan bantuan kecil bagi orang lain meski energinya sendiri berada di titik terendah."
   ],
   "recent_metaphors": [
     "Sampah yang Menjadi Trofi",
@@ -502,6 +514,7 @@
     "Pelangi di Balik Debu",
     "Bingkai Kasih Tak Terlihat",
     "Mekanik Harapan yang Terbuang",
-    "Tunas di Retakan Aspal"
+    "Tunas di Retakan Aspal",
+    "Senter Tua Penjaga Malam"
   ]
 }

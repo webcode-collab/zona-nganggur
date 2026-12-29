@@ -13,17 +13,27 @@ canvas { display: block; width: 1080px; height: 1920px; }
 <script>
 const W = 720, H = 1280;
 const DURATION = 88.000;
-const ACCENT = "#FFD700";
+const ACCENT = "#F4C95D";
 const CTA_BAWAH = "Kirim ke yang lagi berjuang.";
-const PESAN_AKHIR = "Harapan tidak tumbuh sendiri, ia butuh tangan yang telaten.";
-const PESAN_HIGHLIGHTS = ["ketulusan"];
-const WORLD_JS_CODE = "const bgNight = '#0D0D15';\nconst bgDawn = '#FF9E00';\nconst groundColor = '#1B1B1B';\nconst potX = 360, potY = 880;\n\n// 1. Atmosfer & Latar Belakang Berdasarkan Progres (p)\nconst skyAlpha = rangeP(p, 0.7, 0.9);\nctx.fillStyle = bgNight;\nctx.fillRect(0, 0, W, H);\nctx.globalAlpha = skyAlpha;\nctx.fillStyle = bgDawn;\nctx.fillRect(0, 0, W, H);\nctx.globalAlpha = 1.0;\n\n// Elemen Lingkungan Statis & Dinamis\ndrawStars(ctx, t, 40, 1 - skyAlpha);\nif (p < 0.7) drawMoon(ctx, 600, 150, 40, 0.8 * (1 - skyAlpha));\ndrawCloud(ctx, 150, 200, 1.2, 0.3, '#FFFFFF');\ndrawCloud(ctx, 500, 250, 0.8, 0.2, '#FFFFFF');\ndrawGroundFloor(ctx, 900, '#222', '#111', W / 2, ACCENT + '22');\n\n// Sistem Transisi Adegan Halus\nconst getSceneAlpha = (start, end) => {\n  let a = rangeP(p, start, start + 0.02);\n  let b = 1 - rangeP(p, end - 0.02, end);\n  return Math.min(a, b);\n};\n\n// Fungsi Helper Menggambar Tanaman (Evolusi Simbolis)\nconst drawPlant = (x, y, stage, alpha) => {\n  ctx.save();\n  ctx.globalAlpha = alpha;\n  // Pot (Match Cut Object)\n  ctx.fillStyle = '#6D4C41';\n  ctx.beginPath();\n  ctx.moveTo(x - 20, y); ctx.lineTo(x + 20, y);\n  ctx.lineTo(x + 15, y + 30); ctx.lineTo(x - 15, y + 30); \n  ctx.closePath(); ctx.fill();\n  // Batang\n  ctx.strokeStyle = '#4CAF50';\n  ctx.lineWidth = 3;\n  ctx.beginPath();\n  ctx.moveTo(x, y);\n  let height = lerp(5, 40, stage);\n  let sway = Math.sin(t * 2) * 3 * stage;\n  ctx.quadraticCurveTo(x + sway, y - height / 2, x, y - height);\n  ctx.stroke();\n  // Daun\n  if (stage > 0.3) {\n    ctx.fillStyle = '#81C784';\n    ctx.beginPath(); ctx.ellipse(x, y - height, 8, 4, stage * 0.5, 0, Math.PI * 2); ctx.fill();\n  }\n  ctx.restore();\n};\n\n// --- ALUR CERITA (8-10 ADEGAN) ---\n\n// Adegan 1 (0.00-0.10): Rutinitas Malam\nlet alpha1 = getSceneAlpha(0.0, 0.1);\nif (alpha1 > 0) {\n  let walkX = lerp(100, 300, rangeP(p, 0, 0.1));\n  drawStickFigure(ctx, walkX, 900, 1.0, 'walk', '#CCC', t, '');\n  ctx.globalAlpha = alpha1; \n  drawPopBubble(ctx, walkX, 750, 'LEMBUR', 'center', alpha1);\n}\n\n// Adegan 2 (0.10-0.20): Menemukan Objek (Visual Echo Intro)\nlet alpha2 = getSceneAlpha(0.1, 0.2);\nif (alpha2 > 0) {\n  drawStickFigure(ctx, 320, 900, 1.0, 'reach', '#CCC', t, '');\n  drawPlant(potX, potY, 0.1, alpha2);\n}\n\n// Adegan 3 (0.20-0.30): Mencoba Menegakkan (Konflik Kecil)\nlet alpha3 = getSceneAlpha(0.2, 0.3);\nif (alpha3 > 0) {\n  drawStickFigure(ctx, 320, 900, 1.0, 'tired', '#CCC', t, '');\n  drawPlant(potX, potY, 0.15, alpha3);\n  drawEscalatingTag(ctx, 360, 800, 'LAYU', '#555', '#FFF', alpha3);\n}\n\n// Adegan 4 (0.30-0.40): Memberi Air (Aksi)\nlet alpha4 = getSceneAlpha(0.3, 0.4);\nif (alpha4 > 0) {\n  drawStickFigure(ctx, 320, 900, 1.0, 'hold', '#CCC', t, '');\n  drawPlant(potX, potY, 0.2, alpha4);\n  ctx.fillStyle = '#4FC3F7';\n  for(let i=0; i<3; i++) ctx.fillRect(355 + i*2, 840 + Math.sin(t*10+i)*5, 2, 5);\n}\n\n// Adegan 5 (0.40-0.50): Melindungi dari Angin/Debu\nlet alpha5 = getSceneAlpha(0.4, 0.5);\nif (alpha5 > 0) {\n  drawRain(ctx, t, 0.2, '#FFF2');\n  drawStickFigure(ctx, 340, 900, 1.0, 'reach', '#CCC', t, '');\n  drawPlant(potX, potY, 0.3, alpha5);\n}\n\n// Adegan 6 (0.50-0.62): Titik Lelah\nlet alpha6 = getSceneAlpha(0.5, 0.62);\nif (alpha6 > 0) {\n  drawStickFigure(ctx, 280, 900, 1.0, 'sit', '#AAA', t, '');\n  drawPlant(potX, potY, 0.35, alpha6);\n  drawSoftGlow(ctx, potX, potY, 40, ACCENT + '11');\n}\n\n// Adegan 7 (0.62-0.74): Penantian dalam Gelap\nlet alpha7 = getSceneAlpha(0.62, 0.74);\nif (alpha7 > 0) {\n  drawStickFigure(ctx, 280, 900, 1.0, 'sit', '#AAA', t, '');\n  drawPlant(potX, potY, 0.4, alpha7 * (0.5 + Math.sin(t)*0.2));\n}\n\n// Adegan 8 (0.74-0.82): Titik Balik (Fajar Menyapa)\nlet alpha8 = getSceneAlpha(0.74, 0.82);\nif (alpha8 > 0) {\n  drawStickFigure(ctx, 320, 900, 1.0, 'stand', '#EEE', t, '');\n  drawPlant(potX, potY, 0.7, alpha8);\n  drawFloatingHearts(ctx, potX, potY - 50, t, alpha8);\n}\n\n// Adegan 9 (0.82-0.86): Penempatan (Visual Echo Out)\nlet alpha9 = getSceneAlpha(0.82, 0.86);\nif (alpha9 > 0) {\n  drawStickFigure(ctx, 320, 900, 1.0, 'wave', '#FFF', t, '');\n  drawPlant(potX, potY, 1.0, alpha9);\n  drawPopBubble(ctx, 400, 750, 'HIDUP', 'left', alpha9);\n}\n\n// Adegan 10 (0.86-1.00): Pesan Akhir\nlet alpha10 = rangeP(p, 0.86, 0.92);\nif (alpha10 > 0) {\n  ctx.globalAlpha = alpha10;\n  ctx.textAlign = 'center';\n  ctx.fillStyle = ACCENT;\n  ctx.font = 'bold 42px sans-serif';\n  ctx.fillText(\"Menjaga Nyala\", W/2, 580);\n  ctx.fillStyle = '#FFF';\n  ctx.font = '32px sans-serif';\n  ctx.fillText(\"Harapan tidak tumbuh sendiri,\", W/2, 640);\n  ctx.fillText(\"ia butuh tangan yang telaten.\", W/2, 685);\n  ctx.globalAlpha = 1.0;\n}";
+const PESAN_AKHIR = "Terima kasih sudah tetap menyala bagi orang lain.";
+const PESAN_HIGHLIGHTS = ["saling jaga"];
+const HOOK_AWAL = "Baterai habis. Harapan jangan.";
+const WORLD_JS_CODE = "const nightBlue = '#0A0E14';\nconst coldGrey = '#1B262C';\nconst warmAmber = '#F4C95D';\nconst softOrange = '#FF9F68';\n\n// 1. Scene 1: Mulai Tugas (p: 0.0 - 0.1)\nlet a1 = sceneAlpha(p, 0.0, 0.1, 0.03);\nif (a1 > 0) {\n  drawSkyGradient(ctx, '#020406', nightBlue, '#0f172a');\n  drawStars(ctx, t, 30, a1 * 0.5);\n  drawGroundFloor(ctx, 900, '#0f172a', '#050505', W / 2, 'rgba(0,0,0,0)');\n  drawClockCard(ctx, W / 2, 200, '22:00', 'Shift Mulai', a1);\n  drawStickFigure(ctx, W / 2, 900, 1, 'stand', '#fff', t, 'Penjaga', 1);\n  drawLightBeam(ctx, W / 2 + 20, 830, 200, 400, 0.2, `rgba(244, 201, 93, ${a1 * 0.4})`);\n}\n\n// 2. Scene 2: Berkeliling di Lorong Gelap (p: 0.1 - 0.2)\nlet a2 = sceneAlpha(p, 0.1, 0.2, 0.03);\nif (a2 > 0) {\n  drawSkyGradient(ctx, '#020406', nightBlue, '#0d1117');\n  drawGroundFloor(ctx, 900, '#111', '#050505', W / 2, 'rgba(0,0,0,0)');\n  let walkX = lerp(150, 550, (p - 0.1) * 10);\n  drawStickFigure(ctx, walkX, 900, 1, 'walk', '#ccc', t, '', 1);\n  drawLightBeam(ctx, walkX + 30, 830, 250, 450, 0.1, `rgba(244, 201, 93, ${a2 * 0.5 * (0.8 + Math.sin(t * 10) * 0.2)})`);\n  drawFloatingDust(ctx, t, 10, '#fff', a2 * 0.3);\n}\n\n// 3. Scene 3: Menolong Kucing Terjebak (p: 0.2 - 0.3)\nlet a3 = sceneAlpha(p, 0.2, 0.3, 0.03);\nif (a3 > 0) {\n  drawSkyGradient(ctx, nightBlue, '#0d1117', '#111');\n  drawGroundFloor(ctx, 900, '#111', '#050505', 500, 'rgba(244, 201, 93, 0.1)');\n  drawStickFigure(ctx, 300, 900, 1, 'hold', '#fff', t, '', 1);\n  drawLightBeam(ctx, 300, 850, 150, 300, 1.2, `rgba(244, 201, 93, ${a3 * 0.6})`);\n  drawPopBubble(ctx, 450, 880, 'Meow...', 'left', a3);\n  drawFloatingDust(ctx, t, 8, '#fff', a3 * 0.2);\n}\n\n// 4. Scene 4: Memandu Pekerja Pulang (p: 0.3 - 0.4)\nlet a4 = sceneAlpha(p, 0.3, 0.4, 0.03);\nif (a4 > 0) {\n  drawSkyGradient(ctx, '#020406', '#0d1117', '#111');\n  drawGroundFloor(ctx, 900, '#111', '#050505', 0, '');\n  let posX = lerp(150, 450, (p - 0.3) * 10);\n  drawStickFigure(ctx, posX, 900, 1, 'walk', '#fff', t, '', 1);\n  drawStickFigure(ctx, posX - 80, 900, 0.9, 'tired', '#888', t, '', 1);\n  drawLightBeam(ctx, posX + 30, 830, 300, 500, 0.1, `rgba(244, 201, 93, ${a4 * 0.4})`);\n  drawClockCard(ctx, W/2, 200, '01:30', 'Gelap Gulita', a4);\n}\n\n// 5. Scene 5: Lampu Senter Berkedip Lemah (p: 0.4 - 0.5)\nlet a5 = sceneAlpha(p, 0.4, 0.5, 0.03);\nif (a5 > 0) {\n  drawSkyGradient(ctx, '#050505', '#0d1117', '#111');\n  drawGroundFloor(ctx, 900, '#111', '#050505', 0, '');\n  let flicker = Math.random() > 0.8 ? 0 : 1;\n  drawStickFigure(ctx, 360, 900, 1, 'reach', '#fff', t, '', 1);\n  drawLightBeam(ctx, 360 + 40, 830, 200, 400, 0.3, `rgba(244, 201, 93, ${a5 * 0.3 * flicker})`);\n  drawPopBubble(ctx, 360, 750, 'Jangan mati...', 'center', a5);\n}\n\n// 6. Scene 6: Titik Terendah - Senter Mati (p: 0.5 - 0.6)\nlet a6 = sceneAlpha(p, 0.5, 0.6, 0.03);\nif (a6 > 0) {\n  drawSkyGradient(ctx, '#000', '#050505', '#0a0a0a');\n  drawGroundFloor(ctx, 900, '#0a0a0a', '#000', 0, '');\n  drawStars(ctx, t, 10, a6 * 0.2);\n  drawStickFigure(ctx, 360, 900, 1, 'sit', '#666', t, '', 1);\n  drawClockCard(ctx, W/2, 200, '03:15', 'Lelah Batin', a6);\n  drawFloatingDust(ctx, t, 15, '#444', a6 * 0.5);\n}\n\n// 7. Scene 7: Mencoba Bangkit Dalam Gelap (p: 0.6 - 0.7)\nlet a7 = sceneAlpha(p, 0.6, 0.7, 0.03);\nif (a7 > 0) {\n  drawSkyGradient(ctx, '#050505', '#0a0a0a', '#111');\n  drawGroundFloor(ctx, 900, '#111', '#050505', 0, '');\n  let lift = easeInOut(clamp01((p - 0.6) * 10));\n  drawStickFigure(ctx, 360, 900, 1, lift > 0.5 ? 'stand' : 'sit', '#888', t, '', 1);\n  drawEscalatingTag(ctx, 360, 700, 'Satu langkah lagi', '#444', '#fff', a7);\n}\n\n// 8. Scene 8: Titik Balik - Bantuan Tak Terduga (p: 0.7 - 0.8)\nlet a8 = sceneAlpha(p, 0.7, 0.8, 0.03);\nif (a8 > 0) {\n  drawSkyGradient(ctx, '#0a0a0a', '#1a1a2e', '#2d1b0d');\n  drawGroundFloor(ctx, 900, '#1a1a1a', '#0a0a0a', 500, `rgba(244, 201, 93, ${a8 * 0.2})`);\n  drawStickFigure(ctx, 250, 900, 1, 'stand', '#fff', t, '', 1);\n  drawStickFigure(ctx, 470, 900, 1, 'hold', warmAmber, t, 'Kurir', -1);\n  drawLightBeam(ctx, 470, 830, 400, 600, -0.5, `rgba(255, 255, 255, ${a8 * 0.6})`);\n  drawPopBubble(ctx, 470, 750, 'Ini, Pak.', 'right', a8);\n  drawFloatingHearts(ctx, 470, 800, t, a8);\n}\n\n// 9. Scene 9: Senter Baru & Fajar Tiba (p: 0.8 - 0.9)\nlet a9 = sceneAlpha(p, 0.8, 0.9, 0.03);\nif (a9 > 0) {\n  drawSkyGradient(ctx, '#1a1a2e', '#4a3f35', softOrange);\n  drawGroundFloor(ctx, 900, '#2d1b0d', '#1a0f05', W / 2, `rgba(255, 159, 104, ${a9 * 0.4})`);\n  drawStickFigure(ctx, 360, 900, 1, 'stand', '#fff', t, '', 1);\n  drawLightBeam(ctx, 360 + 20, 830, 500, 800, 0.1, `rgba(244, 201, 93, ${a9 * 0.7})`);\n  drawFloatingDust(ctx, t, 20, warmAmber, a9 * 0.5);\n  drawClockCard(ctx, W/2, 200, '05:00', 'Terang Datang', a9);\n}\n\n// 10. Scene 10: Selesai Tugas Dengan Damai (p: 0.9 - 1.0)\nlet a10 = sceneAlpha(p, 0.9, 1.0, 0.03);\nif (a10 > 0) {\n  drawSkyGradient(ctx, softOrange, '#ffcc33', '#fff');\n  drawGroundFloor(ctx, 900, '#fff', '#ffcc33', W / 2, 'rgba(255,255,255,0.5)');\n  let walkHomeX = lerp(360, 100, (p - 0.9) * 10);\n  drawStickFigure(ctx, walkHomeX, 900, 1, 'walk', '#333', t, '', -1);\n  drawSoftGlow(ctx, W - 100, 200, 150, `rgba(244, 201, 93, ${a10 * 0.6})`);\n  drawFloatingHearts(ctx, walkHomeX, 850, t, a10 * 0.5);\n}";
+const OUTPUT_SCALE = 1.5;
 
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d', { alpha: false });
-ctx.scale(1.5, 1.5);
+ctx.setTransform(OUTPUT_SCALE, 0, 0, OUTPUT_SCALE, 0, 0);
 ctx.imageSmoothingEnabled = true;
 ctx.imageSmoothingQuality = 'high';
+
+window.__lastWorldErr = null;
+window.addEventListener('error', (ev) => {
+  window.__lastWorldErr = String(ev && ev.message ? ev.message : ev);
+});
+window.addEventListener('unhandledrejection', (ev) => {
+  window.__lastWorldErr = String(ev && ev.reason ? ev.reason : ev);
+});
 
 function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -36,6 +46,13 @@ function rangeP(p, start, end) {
   if (end <= start) return 0;
   return clamp01((p - start) / (end - start));
 }
+function sceneAlpha(p, start, end, fade = 0.025) {
+  if (p < start || p > end) return 0;
+  const f = Math.max(0, Math.min(fade, (end - start) / 2));
+  const fin = f > 0 ? clamp01((p - start) / f) : 1;
+  const fout = f > 0 ? clamp01((end - p) / f) : 1;
+  return easeInOut(Math.min(fin, fout));
+}
 
 function drawSoftGlow(ctx, x, y, radius, rgbaColor) {
   const r = Math.max(12, radius);
@@ -46,6 +63,133 @@ function drawSoftGlow(ctx, x, y, radius, rgbaColor) {
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.fill();
+}
+
+function drawSkyGradient(ctx, topColor = '#0f172a', midColor = '#1e293b', bottomColor = '#334155') {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, topColor);
+  g.addColorStop(0.58, midColor);
+  g.addColorStop(1, bottomColor);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function drawLightBeam(ctx, x, y, width = 180, height = 520, angle = 0.25, rgbaColor = 'rgba(255, 224, 150, 0.14)') {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  const g = ctx.createLinearGradient(0, 0, 0, height);
+  g.addColorStop(0, rgbaColor);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(-width * 0.28, 0);
+  ctx.lineTo(width * 0.28, 0);
+  ctx.lineTo(width * 0.65, height);
+  ctx.lineTo(-width * 0.65, height);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawFloatingDust(ctx, t, count = 26, color = 'rgba(255, 240, 200, 0.45)', alpha = 1.0) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  for (let i = 0; i < count; i++) {
+    const baseX = (i * 97 + 41) % W;
+    const baseY = (i * 151 + 83) % (H - 220);
+    const dx = Math.sin(t * 0.35 + i * 1.7) * 18;
+    const dy = -((t * (8 + (i % 5) * 3) + i * 29) % 180);
+    const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1 + i * 2.3));
+    const r = (i % 4 === 0) ? 2.6 : 1.4;
+    ctx.globalAlpha = alpha * pulse * 0.55;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(baseX + dx, ((baseY + dy) + H) % (H - 180), r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawClockCard(ctx, x, y, timeStr = '02:14', subText = '', alpha = 1.0) {
+  if (alpha <= 0.01) return;
+  const cw = subText ? 156 : 118;
+  const ch = subText ? 66 : 48;
+  const sx = clamp(x, cw / 2 + 24, W - cw / 2 - 24);
+  const sy = clamp(y, 120, 910);
+  ctx.save();
+  ctx.globalAlpha *= clamp01(alpha);
+  ctx.translate(sx, sy);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.48)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 14);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#F8FAFC';
+  ctx.font = '700 22px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(timeStr).slice(0, 8), 0, subText ? -9 : 1);
+  if (subText) {
+    ctx.fillStyle = ACCENT;
+    ctx.font = '600 13px sans-serif';
+    ctx.fillText(String(subText).slice(0, 16), 0, 16);
+  }
+  ctx.restore();
+}
+
+function drawFilmGrain(ctx, t, alpha = 0.045) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const step = 3;
+  const seed = Math.floor(t * 12);
+  ctx.fillStyle = '#FFF7E8';
+  for (let i = 0; i < 120; i++) {
+    const gx = (Math.sin((i + seed) * 12.9898) * 43758.5453) % 1;
+    const gy = (Math.sin((i + seed) * 78.233) * 19341.123) % 1;
+    const px = Math.abs(gx) * W;
+    const py = Math.abs(gy) * H;
+    ctx.fillRect(px, py, step, step);
+  }
+  ctx.restore();
+}
+
+function drawOpeningHook(ctx, p) {
+  if (!HOOK_AWAL || p > 0.055) return;
+  const fin = rangeP(p, 0.0, 0.008);
+  const fout = 1.0 - rangeP(p, 0.038, 0.055);
+  const a = easeInOut(Math.min(fin, fout));
+  if (a <= 0.01) return;
+  const yShift = (1 - easeInOut(fin)) * 14;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.font = '700 34px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const maxW = W - 120;
+  const words = String(HOOK_AWAL).split(' ');
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? `${cur} ${w}` : w;
+    if (cur && ctx.measureText(test).width > maxW) {
+      lines.push(cur); cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  let y0 = 185 + yShift;
+  lines.forEach(line => {
+    ctx.fillStyle = 'rgba(0,0,0,0.62)';
+    ctx.fillText(line, W / 2 + 2, y0 + 2);
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fillText(line, W / 2, y0);
+    y0 += 42;
+  });
+  ctx.restore();
 }
 
 function drawMoon(ctx, x, y, radius = 48, alpha = 0.92) {
@@ -133,10 +277,14 @@ function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.92)',
   if (!text || s <= 0.01) return;
   ctx.save();
   ctx.font = 'bold 16px sans-serif';
-  const tw = ctx.measureText(text).width;
+  let displayText = String(text);
+  while (displayText.length > 2 && ctx.measureText(displayText).width > 240) {
+    displayText = displayText.slice(0, -2) + '…';
+  }
+  const tw = ctx.measureText(displayText).width;
   const pw = tw + 22, ph = 30;
   const safeX = clamp(x, pw / 2 + 28, W - pw / 2 - 28);
-  const safeY = clamp(y, 180, H - 250);
+  const safeY = clamp(y, 180, 930);
   const scale = s < 0.7 ? lerp(0.6, 1.06, s / 0.7) : lerp(1.06, 1.0, (s - 0.7) / 0.3);
 
   ctx.translate(safeX, safeY);
@@ -152,7 +300,7 @@ function drawEscalatingTag(ctx, x, y, text, bgColor = 'rgba(200, 62, 62, 0.92)',
   ctx.fillStyle = textColor;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 0, 1);
+  ctx.fillText(displayText, 0, 1);
   ctx.restore();
 }
 
@@ -161,14 +309,19 @@ function drawPopBubble(ctx, x, y, text, align = 'center', showP = 1.0) {
   if (!text || s <= 0.01) return;
   ctx.save();
   ctx.font = '600 18px sans-serif';
-  const tw = ctx.measureText(text).width;
+  let displayText = String(text);
+  const maxTextW = 300;
+  while (displayText.length > 2 && ctx.measureText(displayText).width > maxTextW) {
+    displayText = displayText.slice(0, -2) + '…';
+  }
+  const tw = ctx.measureText(displayText).width;
   const pw = Math.min(340, tw + 30), ph = 44;
   let boxLeft = x - pw / 2;
   if (align === 'left') boxLeft = x - 18;
   if (align === 'right') boxLeft = x - pw + 18;
   boxLeft = clamp(boxLeft, 24, W - pw - 24);
   const safeCenterX = boxLeft + pw / 2;
-  const safeY = clamp(y, 190, H - 260);
+  const safeY = clamp(y, 190, 920);
   const by = safeY - ph - 10;
   const scale = s < 0.65 ? lerp(0.55, 1.05, s / 0.65) : lerp(1.05, 1.0, (s - 0.65) / 0.35);
 
@@ -195,7 +348,7 @@ function drawPopBubble(ctx, x, y, text, align = 'center', showP = 1.0) {
   ctx.fillStyle = '#1a202c';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 0, by - safeY + ph / 2 + 1);
+  ctx.fillText(displayText, 0, by - safeY + ph / 2 + 1);
   ctx.restore();
 }
 
@@ -223,34 +376,77 @@ function drawFloatingHearts(ctx, x, y, t, alpha = 1.0) {
   ctx.restore();
 }
 
-function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9', t = 0, label = '') {
-  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9', t = 0, label = '', facing = 1) {
+  const s = clamp(scale || 1, 0.45, 1.8);
+  const safeX = clamp(x, 110, 610);
+  const safeY = clamp(y, 400, 900);
+  const dir = facing < 0 ? -1 : 1;
+
+  const isWalk = pose === 'walk';
+  const isSit = pose === 'sit';
+  const isTired = pose === 'tired';
+  const isHold = pose === 'hold';
+  const isWave = pose === 'wave';
+  const isReach = pose === 'reach';
+
   const skin = '#D99A72', hair = '#29232A', ink = '#202A38';
-  const breath = Math.sin(t * 2.1) * 1.8, sway = Math.sin(t * 1.25) * 1.7;
-  const step = Math.sin(t * 5.2), hx = sway * 0.35;
-  const sitDrop = pose === 'sit' ? 28 : 0;
-  const hy = (pose === 'tired' ? -143 : -151) + sitDrop + breath * 0.4;
-  const hip = -58 + sitDrop + breath * 0.25, shoulder = -119 + sitDrop + breath * 0.3;
+  const breath = Math.sin(t * 2.1) * 1.8;
+  const sway = Math.sin(t * 1.25) * 1.6;
+  const walkPhase = t * 5.2;
+  const step = isWalk ? Math.sin(walkPhase) : 0;
+  const stepLiftL = isWalk ? Math.max(0, Math.sin(walkPhase)) * 11 : 0;
+  const stepLiftR = isWalk ? Math.max(0, -Math.sin(walkPhase)) * 11 : 0;
+  const walkBob = isWalk ? Math.abs(Math.cos(walkPhase)) * -4.5 : 0;
 
+  const sitDrop = isSit ? 28 : 0;
+  const hx = (isSit ? 4 : 0) + (isWalk ? 0 : sway * 0.35);
+  const hy = (isTired ? -143 : -151) + sitDrop + breath * 0.45 + walkBob;
+  const headTilt = isTired ? 0.14 : isWalk ? step * 0.04 : isReach ? -0.07 : sway * 0.025;
+  const hip = -58 + sitDrop + breath * 0.25 + walkBob * 0.5;
+  const shoulder = -119 + sitDrop + breath * 0.4 + walkBob;
+
+  // Kedipan mata alami setiap ~3.6 detik
+  const isBlink = (t % 3.6) > 3.45;
+
+  ctx.save();
+  ctx.translate(safeX, safeY);
+  ctx.scale(s * dir, s);
+
+  // Bayangan tanah
   ctx.fillStyle = 'rgba(0,0,0,0.22)';
-  ctx.beginPath(); ctx.ellipse(0, 3, 31, 7, 0, 0, Math.PI * 2); ctx.fill();
-
-  ctx.strokeStyle = ink; ctx.lineWidth = 13; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.beginPath();
-  if (pose === 'walk') {
-    ctx.moveTo(-5, hip); ctx.lineTo(-13 - step * 17, -28); ctx.lineTo(-18 - step * 22, -5);
-    ctx.moveTo(5, hip); ctx.lineTo(13 + step * 17, -28); ctx.lineTo(18 + step * 22, -5);
-  } else if (pose === 'sit') {
+  ctx.ellipse(0, 3, isSit ? 33 : 31, 7, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Kaki & lutut
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 13;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  if (isWalk) {
+    ctx.moveTo(-5, hip);
+    ctx.lineTo(-10 - step * 16, -28 - stepLiftL * 0.55);
+    ctx.lineTo(-14 - step * 23, -5 - stepLiftL);
+    ctx.moveTo(5, hip);
+    ctx.lineTo(10 + step * 16, -28 - stepLiftR * 0.55);
+    ctx.lineTo(14 + step * 23, -5 - stepLiftR);
+  } else if (isSit) {
     ctx.moveTo(-6, hip); ctx.lineTo(18, hip + 6); ctx.lineTo(20, -5);
     ctx.moveTo(6, hip); ctx.lineTo(28, hip + 10); ctx.lineTo(30, -5);
   } else {
-    ctx.moveTo(-6, hip); ctx.lineTo(-12, -28); ctx.lineTo(-14, -5);
-    ctx.moveTo(6, hip); ctx.lineTo(12, -28); ctx.lineTo(14, -5);
+    ctx.moveTo(-6, hip); ctx.lineTo(-12 + sway * 0.25, -28); ctx.lineTo(-14, -5);
+    ctx.moveTo(6, hip); ctx.lineTo(12 + sway * 0.25, -28); ctx.lineTo(14, -5);
   }
   ctx.stroke();
+
+  // Sepatu
   ctx.fillStyle = '#171E29';
   ctx.beginPath();
-  if (pose === 'sit') {
+  if (isWalk) {
+    ctx.ellipse(-14 - step * 23, -4 - stepLiftL, 14, 6, step * 0.08, 0, Math.PI * 2);
+    ctx.ellipse(14 + step * 23, -4 - stepLiftR, 14, 6, -step * 0.08, 0, Math.PI * 2);
+  } else if (isSit) {
     ctx.ellipse(22, -4, 15, 6, 0.04, 0, Math.PI * 2);
     ctx.ellipse(32, -4, 15, 6, 0.08, 0, Math.PI * 2);
   } else {
@@ -259,67 +455,140 @@ function drawStickFigure(ctx, x, y, scale = 1, pose = 'stand', color = '#F1F5F9'
   }
   ctx.fill();
 
+  // Badan / jaket
   ctx.fillStyle = color;
-  ctx.beginPath(); ctx.moveTo(-20, shoulder); ctx.quadraticCurveTo(-29, -91 + sitDrop, -22, hip);
-  ctx.quadraticCurveTo(0, hip + 7, 22, hip); ctx.quadraticCurveTo(29, -91 + sitDrop, 20, shoulder);
-  ctx.quadraticCurveTo(0, -130 + sitDrop, -20, shoulder); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(0, -126 + sitDrop); ctx.lineTo(0, hip - 3); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-20 + sway * 0.2, shoulder);
+  ctx.quadraticCurveTo(-29, -91 + sitDrop + walkBob, -22, hip);
+  ctx.quadraticCurveTo(0, hip + 7, 22, hip);
+  ctx.quadraticCurveTo(29, -91 + sitDrop + walkBob, 20 + sway * 0.2, shoulder);
+  ctx.quadraticCurveTo(0, -130 + sitDrop + breath * 0.4 + walkBob, -20 + sway * 0.2, shoulder);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, -126 + sitDrop + walkBob);
+  ctx.lineTo(0, hip - 3);
+  ctx.stroke();
   ctx.fillStyle = 'rgba(255,255,255,0.18)';
-  ctx.fillRect(-17, -103 + sitDrop, 9, 3);
-  ctx.fillRect(8, -103 + sitDrop, 9, 3);
+  ctx.fillRect(-17, -103 + sitDrop + walkBob, 9, 3);
+  ctx.fillRect(8, -103 + sitDrop + walkBob, 9, 3);
 
-  ctx.strokeStyle = color; ctx.lineWidth = 12; ctx.beginPath();
-  if (pose === 'wave') {
-    ctx.moveTo(-17, shoulder + 3); ctx.quadraticCurveTo(-34, -104 + sitDrop, -29 + Math.sin(t * 6.5) * 6, -137 + sitDrop);
-    ctx.moveTo(17, shoulder + 3); ctx.lineTo(28, -91 + sitDrop);
-  } else if (pose === 'reach') {
-    ctx.moveTo(17, shoulder + 3); ctx.quadraticCurveTo(42, -125 + sitDrop, 48, -145 + sitDrop);
-    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-30, -88 + sitDrop);
-  } else if (pose === 'hold') {
-    ctx.moveTo(17, shoulder + 3); ctx.quadraticCurveTo(39, -105 + sitDrop, 23, -91 + sitDrop);
-    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-28, -88 + sitDrop);
-  } else if (pose === 'tired' || pose === 'sit') {
-    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-27, -83 + sitDrop);
-    ctx.moveTo(17, shoulder + 3); ctx.lineTo(30, -82 + sitDrop);
+  // Lengan (dipisah tegas: walk vs stand vs pose khusus)
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 12;
+  ctx.beginPath();
+  if (isWave) {
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.quadraticCurveTo(-34, -104 + sitDrop, -29 + Math.sin(t * 6.5) * 6, -137 + sitDrop + breath * 0.5);
+    ctx.moveTo(17, shoulder + 3);
+    ctx.lineTo(28 + sway * 0.4, -91 + sitDrop + breath * 0.5);
+  } else if (isReach) {
+    ctx.moveTo(17, shoulder + 3);
+    ctx.quadraticCurveTo(42, -125 + sitDrop + breath * 0.5, 48, -145 + sitDrop + breath * 0.6);
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.lineTo(-30, -88 + sitDrop + breath * 0.4);
+  } else if (isHold) {
+    const holdBob = breath * 0.7;
+    ctx.moveTo(17, shoulder + 3);
+    ctx.quadraticCurveTo(39, -105 + sitDrop + holdBob, 23, -91 + sitDrop + holdBob);
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.quadraticCurveTo(-35, -105 + sitDrop + holdBob, -20, -91 + sitDrop + holdBob);
+  } else if (isTired) {
+    ctx.moveTo(-17, shoulder + 4);
+    ctx.lineTo(-27, -81 + sitDrop + breath * 0.6);
+    ctx.moveTo(17, shoulder + 4);
+    ctx.lineTo(29, -80 + sitDrop + breath * 0.6);
+  } else if (isSit) {
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.lineTo(-10, -84 + sitDrop + breath * 0.5);
+    ctx.moveTo(17, shoulder + 3);
+    ctx.lineTo(31, -83 + sitDrop + breath * 0.5);
+  } else if (isWalk) {
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.lineTo(-21 + step * 19, -87 + sitDrop + walkBob);
+    ctx.moveTo(17, shoulder + 3);
+    ctx.lineTo(21 - step * 19, -87 + sitDrop + walkBob);
   } else {
-    ctx.moveTo(-17, shoulder + 3); ctx.lineTo(-step * 15 - 23, -88 + sitDrop);
-    ctx.moveTo(17, shoulder + 3); ctx.lineTo(step * 15 + 23, -88 + sitDrop);
+    // stand: tenang, hanya mengikuti napas & sway halus
+    ctx.moveTo(-17, shoulder + 3);
+    ctx.lineTo(-23 + sway * 0.45, -88 + sitDrop + breath * 0.55);
+    ctx.moveTo(17, shoulder + 3);
+    ctx.lineTo(23 + sway * 0.45, -88 + sitDrop + breath * 0.55);
   }
   ctx.stroke();
 
-  ctx.fillStyle = skin; ctx.fillRect(hx - 6, hy + 19, 12, 15);
-  ctx.beginPath(); ctx.ellipse(hx, hy, 22, 26, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = hair; ctx.beginPath(); ctx.moveTo(hx - 22, hy - 2);
-  ctx.quadraticCurveTo(hx - 23, hy - 31, hx + 2, hy - 28);
-  ctx.quadraticCurveTo(hx + 24, hy - 27, hx + 22, hy - 3);
-  ctx.quadraticCurveTo(hx + 8, hy - 13, hx - 2, hy - 10);
-  ctx.quadraticCurveTo(hx - 12, hy - 7, hx - 22, hy - 2); ctx.fill();
+  // Leher & kepala (rotasi halus + kedipan)
+  ctx.fillStyle = skin;
+  ctx.fillRect(hx - 6, hy + 19, 12, 15);
+  ctx.save();
+  ctx.translate(hx, hy);
+  ctx.rotate(headTilt);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 22, 26, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = hair;
+  ctx.beginPath();
+  ctx.moveTo(-22, -2);
+  ctx.quadraticCurveTo(-23, -31, 2, -28);
+  ctx.quadraticCurveTo(24, -27, 22, -3);
+  ctx.quadraticCurveTo(8, -13, -2, -10);
+  ctx.quadraticCurveTo(-12, -7, -22, -2);
+  ctx.fill();
+
+  const eyeShift = isSit ? 4 : 0;
   ctx.fillStyle = '#2B2424';
-  ctx.beginPath(); ctx.ellipse(hx - 7, hy + 1, 2.1, pose === 'tired' ? 1.1 : 2.6, 0, 0, Math.PI * 2);
-  ctx.ellipse(hx + 7, hy + 1, 2.1, pose === 'tired' ? 1.1 : 2.6, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#8D5148'; ctx.lineWidth = 1.7; ctx.beginPath();
-  if (pose === 'tired') { ctx.moveTo(hx - 4, hy + 13); ctx.quadraticCurveTo(hx, hy + 10, hx + 4, hy + 13); }
-  else { ctx.moveTo(hx - 4, hy + 12); ctx.quadraticCurveTo(hx, hy + 16, hx + 4, hy + 12); }
-  ctx.stroke();
-  if (label) {
-    ctx.font = '600 13px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 7;
-    ctx.fillText(label, hx, hy - 39);
+  if (isBlink) {
+    ctx.fillRect(eyeShift - 9.5, 0.5, 5, 1.6);
+    ctx.fillRect(eyeShift + 4.5, 0.5, 5, 1.6);
+  } else {
+    ctx.beginPath();
+    ctx.ellipse(eyeShift - 7, 1, 2.1, isTired ? 1.1 : 2.6, 0, 0, Math.PI * 2);
+    ctx.ellipse(eyeShift + 7, 1, 2.1, isTired ? 1.1 : 2.6, 0, 0, Math.PI * 2);
+    ctx.fill();
   }
+
+  ctx.strokeStyle = '#8D5148';
+  ctx.lineWidth = 1.7;
+  ctx.beginPath();
+  if (isTired) {
+    ctx.moveTo(eyeShift - 4, 13);
+    ctx.quadraticCurveTo(eyeShift, 10, eyeShift + 4, 13);
+  } else {
+    ctx.moveTo(eyeShift - 4, 12);
+    ctx.quadraticCurveTo(eyeShift, 16, eyeShift + 4, 12);
+  }
+  ctx.stroke();
   ctx.restore();
+
+  ctx.restore();
+
+  if (label) {
+    ctx.save();
+    ctx.font = '600 13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,0.94)';
+    ctx.shadowColor = 'rgba(0,0,0,0.7)';
+    ctx.shadowBlur = 7;
+    const labelY = clamp(safeY + (hy - 39) * s, 160, 935);
+    ctx.fillText(String(label).slice(0, 14), safeX + hx * s * dir, labelY);
+    ctx.restore();
+  }
 }
 
 // Kompilasi aman fungsi dunia multi-adegan buatan Gemini (STRICT: error akan menolak video)
 let worldFn = null;
-window.__lastWorldErr = null;
 try {
   worldFn = new Function(
     'ctx', 'W', 'H', 't', 'p', 'DURATION', 'ACCENT',
-    'clamp01', 'clamp', 'lerp', 'easeInOut', 'rangeP',
+    'clamp01', 'clamp', 'lerp', 'easeInOut', 'rangeP', 'sceneAlpha',
     'drawStickFigure', 'drawPopBubble', 'drawEscalatingTag',
     'drawRain', 'drawStars', 'drawSoftGlow', 'drawFloatingHearts',
     'drawMoon', 'drawCloud', 'drawGroundFloor',
+    'drawSkyGradient', 'drawLightBeam', 'drawFloatingDust', 'drawClockCard',
     WORLD_JS_CODE
   );
 } catch (e) {
@@ -367,8 +636,8 @@ function drawTopCaptions(ctx, p) {
       let dx = (W - totalW) / 2;
       ctx.textAlign = 'left';
       lineWords.forEach(w => {
-        const cleanW = w.toLowerCase().replace(/[.,!?…]/g, '');
-        const isHi = PESAN_HIGHLIGHTS.some(h => h && (cleanW.includes(h) || h.includes(cleanW)) && cleanW.length > 2);
+        const cleanW = w.toLowerCase().replace(/[^a-z0-9]/gi, '');
+        const isHi = PESAN_HIGHLIGHTS.some(h => h && cleanW === h.toLowerCase().replace(/[^a-z0-9]/gi, ''));
         ctx.fillStyle = 'rgba(0,0,0,0.85)';
         ctx.fillText(w, dx + 2, startY + 2);
         ctx.fillStyle = isHi ? ACCENT : '#F8FAFC';
@@ -387,47 +656,68 @@ function drawTopCaptions(ctx, p) {
     ctx.font = '600 24px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = ACCENT;
-    ctx.fillText(CTA_BAWAH, W / 2, H - 270);
+    ctx.fillText(CTA_BAWAH, W / 2, Math.min(H - 340, 940));
     ctx.restore();
   }
 }
 
 window.renderFrame = function(t) {
   const p = clamp01(t / DURATION);
+  ctx.setTransform(OUTPUT_SCALE, 0, 0, OUTPUT_SCALE, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.clearRect(0, 0, W, H);
 
+  // Kamera aman: zoom minimal 1.025 & offset selalu diklem di dalam margin zoom
   const cameraBeat = 0.5 + 0.5 * Math.sin(t * 0.22);
-  const cameraZoom = 1.012 + cameraBeat * 0.018;
-  const cameraX = Math.sin(t * 0.17) * 5.5;
-  const cameraY = Math.cos(t * 0.13) * 3.5;
+  const cameraZoom = 1.025 + cameraBeat * 0.025;
+  const maxOffsetX = (cameraZoom - 1) * (W / 2) - 1;
+  const maxOffsetY = (cameraZoom - 1) * (H / 2) - 1;
+  const cameraX = clamp(Math.sin(t * 0.17) * 5.5, -maxOffsetX, maxOffsetX);
+  const cameraY = clamp(Math.cos(t * 0.13) * 3.5, -maxOffsetY, maxOffsetY);
+
   ctx.save();
-  ctx.translate(W / 2, H / 2);
+  ctx.translate(W / 2 + cameraX, H / 2 + cameraY);
   ctx.scale(cameraZoom, cameraZoom);
-  ctx.translate(-W / 2 + cameraX, -H / 2 + cameraY);
+  ctx.translate(-W / 2, -H / 2);
 
   if (worldFn) {
     ctx.save();
     try {
       worldFn(
         ctx, W, H, t, p, DURATION, ACCENT,
-        clamp01, clamp, lerp, easeInOut, rangeP,
+        clamp01, clamp, lerp, easeInOut, rangeP, sceneAlpha,
         drawStickFigure, drawPopBubble, drawEscalatingTag,
         drawRain, drawStars, drawSoftGlow, drawFloatingHearts,
-        drawMoon, drawCloud, drawGroundFloor
+        drawMoon, drawCloud, drawGroundFloor,
+        drawSkyGradient, drawLightBeam, drawFloatingDust, drawClockCard
       );
     } catch (e) {
-      window.__lastWorldErr = String(e);
+      window.__lastWorldErr = String(e && e.stack ? e.stack : e);
     }
     ctx.restore();
   }
   ctx.restore();
 
-  const vig = ctx.createRadialGradient(W/2, H/2, 270, W/2, H/2, 780);
+  // Gradasi hangat halus menuju klimaks & penutup (malam dingin -> fajar hangat)
+  const warmMix = rangeP(p, 0.62, 0.92);
+  if (warmMix > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = warmMix * 0.11;
+    ctx.fillStyle = '#F59E0B';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  drawFilmGrain(ctx, t, 0.045);
+
+  const vig = ctx.createRadialGradient(W / 2, H / 2, 270, W / 2, H / 2, 780);
   vig.addColorStop(0, 'rgba(0,0,0,0)');
   vig.addColorStop(1, 'rgba(4,7,12,0.40)');
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, W, H);
 
+  drawOpeningHook(ctx, p);
   drawTopCaptions(ctx, p);
 
   ctx.fillStyle = 'rgba(255,255,255,0.14)';
