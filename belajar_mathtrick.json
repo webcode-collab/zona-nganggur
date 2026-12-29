@@ -1,6 +1,6 @@
 {
-  "level_studio": 4,
-  "total_episode_dievaluasi": 32,
+  "level_studio": 5,
+  "total_episode_dievaluasi": 40,
   "best_practices": [
     "Gunakan hook tantangan 3 detik pertama agar penonton berhenti scroll.",
     "Pastikan semua angka di voice_text dieja kata agar pengucapan TTS natural.",
@@ -8,7 +8,8 @@
     "Tambahkan kalimat Call to Action (CTA) di akhir caption untuk menantang penonton menjawab soal di kolom komentar.",
     "Gunakan contoh angka konkret yang langsung terpampang di teks hook (misal: 'Berapa 4000 ÷ 125?') alih-alih kalimat tanya abstrak agar penonton langsung berpikir dan terpancing menulis komentar.",
     "Awali visual 1 detik pertama dengan menampilkan soal angka secara utuh dan kontras (contoh: 4000 ÷ 125 = ?) tanpa kalimat pengantar panjang agar penonton langsung fokus berhitung.",
-    "Gunakan format kalimat ajakan langsung tanpa basa-basi di detik pertama dengan menuliskan nominal soal secara besar di layar serta instruksi 'Tulis jawabanmu di komentar sebelum waktu habis!'."
+    "Gunakan format kalimat ajakan langsung tanpa basa-basi di detik pertama dengan menuliskan nominal soal secara besar di layar serta instruksi 'Tulis jawabanmu di komentar sebelum waktu habis!'.",
+    "Tambahkan elemen hitung mundur visual yang jelas di layar pada 3 detik pertama untuk menciptakan urgensi psikologis agar penonton segera menuliskan tebakan jawaban di kolom komentar."
   ],
   "avoid_mistakes": [
     "Jangan menulis loop pencarian segmen sendiri di dalam kode visual JS.",
@@ -18,7 +19,8 @@
     "[2026-12-26] Topik trik hitung cepat CPNS dan UTBK memiliki potensi tinggi jika didukung visual angka yang kontras dan interaksi aktif.",
     "[2026-12-27] Topik pembagian angka ribuan dengan 125 dan 50 mendapat sedikit interaksi awal, menunjukkan audiens menyukai trik pintas untuk angka pembagi yang dianggap sulit.",
     "[2026-12-28] Pembahasan trik pembagian cepat (terutama pembagian 125 dan solusi anti-porogapit) meraih engagement lebih baik dibanding materi perkalian.",
-    "[2026-12-29] Topik pembagian angka ribuan dan perkalian kuadrat cepat masih mendominasi, namun perlu pancingan CTA yang lebih agresif di komentar karena saat ini nyaris 0 interaksi."
+    "[2026-12-29] Topik pembagian angka ribuan dan perkalian kuadrat cepat masih mendominasi, namun perlu pancingan CTA yang lebih agresif di komentar karena saat ini nyaris 0 interaksi.",
+    "[2026-12-30] Topik trik perkalian dan pembagian angka khusus (seperti angka 5, 11, atau kelipatan 100) yang dikaitkan langsung dengan persiapan tes CPNS terbukti paling potensial memicu rasa penasaran penonton."
   ],
-  "last_eval_date": "2026-12-29"
+  "last_eval_date": "2026-12-30"
 }
