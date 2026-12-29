@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 330,
-    "tari": 420,
-    "maya": 300,
+    "raka": 365,
+    "tari": 455,
+    "maya": 325,
     "lia": 0
   },
-  "last_char_index": 1,
+  "last_char_index": 2,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -108,13 +108,49 @@
       "hook": "When unexpected chaos hits, raw reaction can rupture your mental system. Trying to rigidly"
     },
     "1497838251763869": {
+      "score": 2,
+      "likes": 2,
+      "comments": 0,
+      "hook": "Most negotiators fail because they treat an aggressive counterparty like a brick wall to s"
+    },
+    "1961048595275864": {
+      "score": 2,
+      "likes": 2,
+      "comments": 0,
+      "hook": "Ever wonder why the very first price you see totally warps your spending choices? Meet Mis"
+    },
+    "1233313179126265": {
       "score": 1,
       "likes": 1,
       "comments": 0,
-      "hook": "Most negotiators fail because they treat an aggressive counterparty like a brick wall to s"
+      "hook": "Ever noticed how quick fixes often backfire later? When we solve immediate problems withou"
+    },
+    "1919110956109027": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Ever patched an immediate problem only to face a massive structural emergency days later? "
+    },
+    "2425194954980102": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "When you overthink every decision, your brain builds cognitive friction that stops action "
+    },
+    "2286752848934845": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Ever wonder why checking social media for just five seconds leaves your brain feeling unfo"
+    },
+    "1977456596958081": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Overthinking feels like productive problem-solving, but in engineering terms, it is just h"
     }
   },
-  "total_custom_renders": 12,
+  "total_custom_renders": 13,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Anchoring Fallacy Loop' (Host: Miso) pada 2026-12-29 17:25:14 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Laminar Jet Equilibrium' (Host: Sage) pada 2026-12-30 01:46:53 WIB"
 }

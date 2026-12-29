@@ -1,0 +1,110 @@
+{
+  "topic": "The Laminar Jet Equilibrium",
+  "angle": "Mental Clarity, Overthinking & Decision Velocity",
+  "art_direction": "Swiss Editorial Split",
+  "fb_caption": "When mental pressure rises, our thoughts shatter into chaotic turbulence. Overthinking creates endless friction, turning simple decisions into heavy, slow-motion hurdles.\n\nBy narrowing your focus and filtering external noise, you restore laminar flow to your thinking. Streamline your choices to move with effortless clarity and speed.\n\nHow do you quiet mental turbulence when making big decisions? Let us know below!\n\n#MotionPulse #MentalModels #Psychology #MentalClarity #Focus #DecisionMaking",
+  "segments": [
+    {
+      "text": "Hi, I'm Sage. Overthinking creates chaos, scattering your focus into endless chaotic streams.",
+      "headline": "STOP THE MENTAL SCATTER",
+      "highlight_word": "SCATTER",
+      "tag": "01 // HOOK",
+      "metric_label": "TURBULENCE: 88%",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Sage.",
+      "custom_visual_brief": "A sharp central jet divides into wildly spraying blue vector lines across grid axes."
+    },
+    {
+      "text": "When options multiply excessively, decision velocity slows to an agonizing structural crawl.",
+      "headline": "TOO MANY PARALLEL CHOICES",
+      "highlight_word": "CHOICES",
+      "tag": "02 // FRICTION",
+      "metric_label": "VELOCITY: LOW",
+      "character_mood": "thinking",
+      "bubble_text": "Notice the chaos?",
+      "custom_visual_brief": "Grid lines intersect rapidly while small red vector arrows collide violently at the center."
+    },
+    {
+      "text": "High internal pressure converts clear fluid thoughts into noisy, unpredictable turbulence.",
+      "headline": "PRESSURE CREATES CHAOTIC TURBULENCE",
+      "highlight_word": "TURBULENCE",
+      "tag": "03 // ANALYSIS",
+      "metric_label": "STRESS: RISING",
+      "character_mood": "alert",
+      "bubble_text": "Pressure builds up.",
+      "custom_visual_brief": "A translucent geometric cylinder fills with jagged red zig-zag lines pulsing rapidly."
+    },
+    {
+      "text": "True mental clarity requires narrowing the nozzle to restore steady laminar flow.",
+      "headline": "RESTORE YOUR LAMINAR FLOW",
+      "highlight_word": "LAMINAR",
+      "tag": "04 // PIVOT",
+      "metric_label": "NOZZLE: NARROW",
+      "character_mood": "explaining",
+      "bubble_text": "Pause and filter.",
+      "custom_visual_brief": "Two converging white boundary lines smoothly pinch inward, straightening erratic trajectory paths."
+    },
+    {
+      "text": "Laminar velocity transforms chaotic swirling noise into a single glass-like stream.",
+      "headline": "SMOOTH THE STREAM COHERENCE",
+      "highlight_word": "COHERENCE",
+      "tag": "05 // MECHANISM",
+      "metric_label": "STREAM: STABLE",
+      "character_mood": "confident",
+      "bubble_text": "Watch it smooth.",
+      "custom_visual_brief": "A solid glossy cyan vector stream flows cleanly downward without a single ripple."
+    },
+    {
+      "text": "Friction drops to zero when decision paths align with calm intent.",
+      "headline": "ZERO FRICTION IMPACT SPEEDS",
+      "highlight_word": "FRICTION",
+      "tag": "06 // METRIC",
+      "metric_label": "FRICTION: 0.0",
+      "character_mood": "pointing",
+      "bubble_text": "Speed multiplies now.",
+      "custom_visual_brief": "A numerical counter drops rapidly to 0.0 as smooth parallel streamlines slide cleanly downward."
+    },
+    {
+      "text": "Filter out secondary options early to preserve momentum for primary execution.",
+      "headline": "FILTER SECONDARY OPTION NOISE",
+      "highlight_word": "FILTER",
+      "tag": "07 // INTEGRATION",
+      "metric_label": "CLARITY: 99%",
+      "character_mood": "thinking",
+      "bubble_text": "Filter out noise.",
+      "custom_visual_brief": "Debris particles deflect off a sleek diagonal barrier while a central clear stream passes unaffected."
+    },
+    {
+      "text": "Trim the pressure, focus the stream, and move with liquid precision.",
+      "headline": "MOVE WITH LIQUID PRECISION",
+      "highlight_word": "PRECISION",
+      "tag": "08 // ACTION",
+      "metric_label": "FLOW: OPTIMAL",
+      "character_mood": "celebrate",
+      "bubble_text": "Flow with clarity!",
+      "custom_visual_brief": "A glowing blue droplet pulses calmly at center while clean geometric concentric rings expand outward."
+    }
+  ],
+  "visual_system": {
+    "name": "Swiss Editorial Split",
+    "layout_mode": "editorial_split",
+    "bg_mode": "paper_grid",
+    "font_heading": "Impact, 'Arial Black', sans-serif",
+    "bg_dark": "#090A0F",
+    "bg_mid": "#141824",
+    "accent": "#F97316",
+    "highlight": "#FACC15"
+  },
+  "character": {
+    "id": "sage",
+    "name": "Sage",
+    "shape": "droplet",
+    "color": "#34D399",
+    "color_dark": "#059669",
+    "accent": "#A7F3D0",
+    "voice": "en-US-ChristopherNeural",
+    "rate": "-4%",
+    "pitch": "-3Hz",
+    "personality": "Calm, minimalist, and deeply insightful droplet. Speaks with quiet clarity and stoic wisdom."
+  }
+}
