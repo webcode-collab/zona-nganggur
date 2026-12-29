@@ -14,13 +14,22 @@ on:
         description: 'Paksa jalankan sekarang (true/false)'
         required: false
         default: 'true'
+      dry_run:
+        description: 'Mode uji tanpa upload ke Facebook (true/false)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
 
+concurrency:
+  group: lantai-4-nasihat
+  cancel-in-progress: false
+
 jobs:
   lantai-4-nasihat:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout Repositori
         uses: actions/checkout@v4
@@ -37,6 +46,7 @@ jobs:
           pip install --upgrade pip
           pip install playwright
           playwright install chromium
+          playwright install-deps chromium
 
       - name: Jalankan Karyawan AI Lantai 4 (Self-Riset & Self-Coding Visual)
         env:
@@ -44,11 +54,24 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID_NASIHAT }}
           FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN_NASIHAT }}
           FORCE_RUN: ${{ github.event.inputs.force_run || 'false' }}
-          DRY_RUN: 'false'
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          RENDER_PRESET: 'medium'
+          RENDER_CRF: '18'
         run: |
           python worker_nasihat.py
 
-      - name: Simpan Riwayat & Kode Adegan Lantai 4 (Anti-Bentrok)
+      - name: Upload Log FFmpeg Jika Gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lantai-4-ffmpeg-log
+          path: |
+            ffmpeg_render.log
+            scene_dinamis.html
+          if-no-files-found: ignore
+
+      - name: Simpan Riwayat, Memori Belajar & Kode Adegan Lantai 4
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "Lantai 4 AI Studio"
           git config user.email "ai-studio@users.noreply.github.com"
