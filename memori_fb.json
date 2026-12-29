@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 275,
-    "tari": 350,
-    "maya": 250,
+    "raka": 310,
+    "tari": 385,
+    "maya": 275,
     "lia": 0
   },
-  "last_char_index": 4,
+  "last_char_index": 0,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -106,9 +106,15 @@
       "likes": 1,
       "comments": 0,
       "hook": "When unexpected chaos hits, raw reaction can rupture your mental system. Trying to rigidly"
+    },
+    "1497838251763869": {
+      "score": 1,
+      "likes": 1,
+      "comments": 0,
+      "hook": "Most negotiators fail because they treat an aggressive counterparty like a brick wall to s"
     }
   },
-  "total_custom_renders": 10,
+  "total_custom_renders": 11,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Coanda Attachment Strategy' (Host: Bolt) pada 2026-12-29 07:49:03 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Feedback Echo Cascade' (Host: Pip) pada 2026-12-29 12:54:02 WIB"
 }
