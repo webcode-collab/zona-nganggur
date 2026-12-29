@@ -1,0 +1,87 @@
+{
+  "episode_number": 52,
+  "topic": "Trik Perkalian Angka Genap dengan 45 Cepat",
+  "alasan_riset": "Perkalian angka 45 sangat sering muncul dalam tes psikotes kerja, TIU CPNS, dan tes masuk BUMN karena menguji efisiensi berpikir peserta tanpa bantuan kalkulator.",
+  "hook_style": "Spill Trik Rahasia Psikotes & CPNS Perkalian 45",
+  "visual_concept": "hyper_violet_synth_grid",
+  "challenge_question": "45 × 24 = ?",
+  "challenge_answer": "1080",
+  "art_direction": "Electric Violet Pulse Grid",
+  "visual_system": {
+    "name": "Electric Violet Pulse Grid",
+    "bg_dark": "#0D0714",
+    "bg_card": "#1A1028",
+    "accent": "#A855F7",
+    "highlight": "#06B6D4",
+    "success": "#10B981"
+  },
+  "fb_caption": "Berapa 45 × 16? Trik kilat perkalian 45 dengan angka genap buat kamu yang mau lolos tes CPNS dan psikotes kerja! 🚀\n\nTantangan hari ini: Berapa 45 × 24? Tulis jawabanmu di kolom komentar ya! 👇\n\nJangan lupa follow akun ini ya!\n\n#mathtrick #trikmatematika #hitungcepat #cpns2026 #psikotes #belajarmatematika #mathreels",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TANTANGAN 3 DETIK",
+      "headline": "45 × 16 = ?",
+      "visual_main": "45 × 16 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar!",
+      "voice_text": "Berapa empat puluh lima dikali enam belas? Tulis jawabanmu di komentar sebelum waktu habis!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL PSIKOTES",
+      "headline": "PERKALIAN 45 KILAT",
+      "visual_main": "45 × 16",
+      "visual_sub": "Tanpa Porogapit / Kalkulator",
+      "voice_text": "Soal perkalian empat puluh lima sering banget keluar di tes psikotes dan CPNS!",
+      "rate": "+8%",
+      "pitch": "+3Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH RAHASIA",
+      "headline": "KALI DUA & BAGI DUA",
+      "visual_main": "(45 × 2) × (16 ÷ 2)",
+      "visual_sub": "90 × 8",
+      "voice_text": "Caranya gampang banget! Kali dua angka empat puluh lima jadi sembilan puluh, lalu bagi dua angka enam belas jadi delapan!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "JAWABAN KILAT",
+      "visual_main": "90 × 8 = 720",
+      "visual_sub": "45 × 16 = 720",
+      "voice_text": "Tinggal kalikan sembilan puluh dikali delapan, hasilnya tujuh ratus dua puluh! Cepat banget kan?",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU",
+      "headline": "BERANI COBA?",
+      "visual_main": "45 × 24 = ?",
+      "visual_sub": "Tulis di kolom komentar!",
+      "voice_text": "Sekarang giliran kamu! Berapa empat puluh lima dikali dua puluh empat?",
+      "rate": "+10%",
+      "pitch": "+3Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO",
+      "headline": "LIKE & FOLLOW",
+      "visual_main": "45 × 24 = 1080?",
+      "visual_sub": "Klik Follow Untuk Trik Lainnya!",
+      "voice_text": "Tulis jawabanmu di kolom komentar dan jangan lupa follow akun ini ya!",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ]
+}
