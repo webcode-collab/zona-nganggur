@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.4] Naskah Sage siap!"
+      "bubble": "[Lvl.4] Naskah Juno siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.5] Video Sage siap upload!"
+      "bubble": "[Lvl.5] Video Juno siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,18 +39,26 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Laminar Jet Equilibrium",
+      "title": "The Silent Reciprocity Pendulum",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 918980,
-      "dub_type": "SAGE (droplet) • 8 Scenes"
+      "engagement_score": 793519,
+      "dub_type": "JUNO (capsule) • 8 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Laminar Jet Equilibrium",
-    "fb_url": "https://www.facebook.com/reel/1147582614983821",
-    "host_character": "Sage"
+    "fb_title": "The Silent Reciprocity Pendulum",
+    "fb_url": "https://www.facebook.com/reel/1186430773799503",
+    "host_character": "Juno"
   },
   "logs": [
+    "[04:10:50 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Silent Reciprocity Pendulum (Host: Juno)",
+    "[04:10:46 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[04:10:42 WIB] Maya membuka sesi unggah Graph API (Video ID: 1186430773799503)...",
+    "[04:10:39 WIB] BERHASIL! Tari (Lvl.5) merender Reel 47.9s dengan host Juno.",
+    "[04:08:53 WIB] Tari merender 'The Silent Reciprocity Pendulum' (Host: Juno, 47.9s @ 30fps, mode=custom)...",
+    "[04:08:53 WIB] Tari (Lvl.5) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[04:06:53 WIB] Raka (Lvl.4) menyerahkan storyboard 'The Silent Reciprocity Pendulum' (Host: Juno / capsule).",
+    "[04:04:14 WIB] Bos Jem menugaskan host 'Juno' (capsule) untuk Reel #2/5...",
     "[01:46:53 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Laminar Jet Equilibrium (Host: Sage)",
     "[01:46:50 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[01:46:48 WIB] Maya membuka sesi unggah Graph API (Video ID: 1147582614983821)...",
@@ -77,22 +85,14 @@
     "[12:44:22 WIB] Raka (Lvl.3) menyerahkan storyboard 'The Feedback Echo Cascade' (Host: Pip / robot).",
     "[12:42:50 WIB] Bos Jem menugaskan host 'Pip' (robot) untuk Reel #4/5...",
     "[12:42:50 WIB] Self-Learning: Bos Jem mengevaluasi 1 metrik Reel terbaru.",
-    "[07:49:03 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Coanda Attachment Strategy (Host: Bolt)",
-    "[07:48:59 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[07:48:56 WIB] Maya membuka sesi unggah Graph API (Video ID: 1497838251763869)...",
-    "[07:48:55 WIB] BERHASIL! Tari (Lvl.4) merender Reel 39.1s dengan host Bolt.",
-    "[07:47:16 WIB] Tari merender 'The Coanda Attachment Strategy' (Host: Bolt, 39.1s @ 30fps, mode=custom)...",
-    "[07:47:16 WIB] Tari (Lvl.4) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[07:43:16 WIB] Raka (Lvl.3) menyerahkan storyboard 'The Coanda Attachment Strategy' (Host: Bolt / hexagon).",
-    "[07:42:40 WIB] Bos Jem menugaskan host 'Bolt' (hexagon) untuk Reel #3/5...",
-    "[06:47:26 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Perverse Incentive Cascade (Host: Juno)"
+    "[07:49:03 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Coanda Attachment Strategy (Host: Bolt)"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-30",
-    "reels_count": 1
+    "reels_count": 2
   },
   "active_work": 0,
-  "last_updated": "2026-12-30 01:46:54 WIB"
+  "last_updated": "2026-12-30 04:10:51 WIB"
 }

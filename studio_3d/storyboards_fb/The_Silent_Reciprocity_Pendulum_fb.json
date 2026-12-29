@@ -1,0 +1,110 @@
+{
+  "topic": "The Silent Reciprocity Pendulum",
+  "angle": "Negotiation, Leverage & Social Dynamics",
+  "art_direction": "Warm Studio Explainer",
+  "fb_caption": "Ever wondered why a free coffee or minor favor makes it so hard to say no during high-stakes negotiations? That is the Silent Reciprocity Pendulum in action—a psychological maneuver where tiny unsolicited gifts trigger disproportionate obligations.\n\nBy understanding how potential emotional energy builds inside social dynamics, you can spot tactical concessions early and restore your leverage before committing to costly trade-offs. How do you handle unearned favors in your negotiations?\n\n#MotionPulse #MentalModels #Psychology #NegotiationStrategy #SocialDynamics #Leverage",
+  "segments": [
+    {
+      "text": "Hi, I'm Juno! Ever feel trapped after someone does you a tiny favor?",
+      "headline": "THE RECIPROCITY TRAP EXPOSED",
+      "highlight_word": "RECIPROCITY",
+      "tag": "01 // HOOK",
+      "metric_label": "TENSION: HIGH",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Juno!",
+      "custom_visual_brief": "Warm Studio Explainer layout. Center screen features a polished cream card stack. On top, a metallic brass pendulum ball hangs stationary over a centered dotted focal line against a warm beige canvas background."
+    },
+    {
+      "text": "Unsolicited favors launch a subtle psychological pendulum that demands an immediate response.",
+      "headline": "UNSOLICITED GIFTS CREATE DEBT",
+      "highlight_word": "DEBT",
+      "tag": "02 // BAIT",
+      "metric_label": "MOMENTUM: 45%",
+      "character_mood": "pointing",
+      "bubble_text": "Free gifts cost!",
+      "custom_visual_brief": "A subtle amber vector hand pushes the brass pendulum to the left. The arc is highlighted with a glowing warm orange vector path, indicating psychological momentum building."
+    },
+    {
+      "text": "When they give first, the pendulum swings backward, loading potential emotional energy.",
+      "headline": "LOADING EMOTIONAL POTENTIAL ENERGY",
+      "highlight_word": "POTENTIAL",
+      "tag": "03 // DYNAMIC",
+      "metric_label": "POTENTIAL: MAX",
+      "character_mood": "thinking",
+      "bubble_text": "Watch it swing!",
+      "custom_visual_brief": "The pendulum locks at its peak left amplitude. Dotted energy vectors pulse in deep coral along its arc, with a kinetic bar gauge filling up to represent stored obligation."
+    },
+    {
+      "text": "Guilt urges you to release that energy by conceding far more value.",
+      "headline": "ASYMMETRICAL RETURN ON CONCESSION",
+      "highlight_word": "ASYMMETRICAL",
+      "tag": "04 // LEVERAGE",
+      "metric_label": "RATIO: 1 TO 5",
+      "character_mood": "alert",
+      "bubble_text": "Overpay alert!",
+      "custom_visual_brief": "The pendulum swings back sharply to the right, crashing into a small small scale icon that instantly tips down under massive unbalanced weight vectors."
+    },
+    {
+      "text": "Clever negotiators use small coffee offers to anchor massive trade concessions later.",
+      "headline": "SMALL ANCHORS BIG CONCESSIONS",
+      "highlight_word": "CONCESSIONS",
+      "tag": "05 // PIVOT",
+      "metric_label": "LEVERAGE: ACTIVE",
+      "character_mood": "pointing",
+      "bubble_text": "Spot the trap!",
+      "custom_visual_brief": "Split visual animation on the top card: a tiny coffee cup vector icon on the left scales up a huge contract stack vector icon on the right via a dynamic dynamic force multiplier beam."
+    },
+    {
+      "text": "Neutralize this leverage by recognizing unsolicited favors as tactical maneuvers, not kindness.",
+      "headline": "NEUTRALIZE THE GIFT TACTIC",
+      "highlight_word": "NEUTRALIZE",
+      "tag": "06 // STRATEGY",
+      "metric_label": "DEFENSE: READY",
+      "character_mood": "explaining",
+      "bubble_text": "Pause the swing!",
+      "custom_visual_brief": "A clean translucent glass shield vector drops down in front of the swinging pendulum arc, dampening the pendulum momentum smoothly down to zero."
+    },
+    {
+      "text": "Politely decline unearned gifts or offer an equivalent micro-favor immediately to reset.",
+      "headline": "RESET THE SOCIAL BALANCE",
+      "highlight_word": "BALANCE",
+      "tag": "07 // MASTERY",
+      "metric_label": "EQUILIBRIUM: 100%",
+      "character_mood": "confident",
+      "bubble_text": "Refuse or equalize!",
+      "custom_visual_brief": "Two identical sleek brass counterweights realign perfectly horizontally on a balance beam. A glowing teal checkmark ripples gently across the card layer."
+    },
+    {
+      "text": "Master social equilibrium so you dictate terms without carrying unearned obligation debt.",
+      "headline": "OWN YOUR NEGOTIATION POWER",
+      "highlight_word": "POWER",
+      "tag": "08 // SUMMARY",
+      "metric_label": "CONTROL: TOTAL",
+      "character_mood": "celebrate",
+      "bubble_text": "You hold power!",
+      "custom_visual_brief": "The entire stack of studio cards slides neatly into a sharp central isometric display showing a stable, locked balanced pendulum system surrounded by glowing teal telemetry outlines."
+    }
+  ],
+  "visual_system": {
+    "name": "Warm Studio Explainer",
+    "layout_mode": "card_stack",
+    "bg_mode": "diagonal_lines",
+    "font_heading": "Georgia, serif",
+    "bg_dark": "#110E0C",
+    "bg_mid": "#211A15",
+    "accent": "#34D399",
+    "highlight": "#FBBF24"
+  },
+  "character": {
+    "id": "juno",
+    "name": "Juno",
+    "shape": "capsule",
+    "color": "#C084FC",
+    "color_dark": "#9333EA",
+    "accent": "#E9D5FF",
+    "voice": "en-US-EricNeural",
+    "rate": "+1%",
+    "pitch": "+0Hz",
+    "personality": "Sharp, witty, and strategic capsule. Breaks down social dynamics and decision traps like a clever tactician."
+  }
+}
