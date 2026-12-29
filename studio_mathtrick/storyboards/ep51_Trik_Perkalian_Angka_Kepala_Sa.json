@@ -1,0 +1,87 @@
+{
+  "episode_number": 51,
+  "topic": "Trik Perkalian Angka Kepala Sama Satuan Berjumlah 10",
+  "alasan_riset": "Topik ini sangat dicari oleh siswa SMP dan peserta tes CPNS karena sering muncul dalam tes hitung cepat numerik dan sangat mudah diselesaikan dalam hitungan detik jika tahu polanya.",
+  "hook_style": "Tantangan Kecepatan Kilat Mental Berbasis Perkalian Kepala Sama",
+  "visual_concept": "Neon Cobalt Math Vault",
+  "challenge_question": "64 × 66 = ?",
+  "challenge_answer": "4224",
+  "art_direction": "Cobalt Neon Precision Lab",
+  "visual_system": {
+    "name": "Cobalt Neon Precision Lab",
+    "bg_dark": "#0B132B",
+    "bg_card": "#1C2541",
+    "accent": "#48CAE4",
+    "highlight": "#FFB703",
+    "success": "#4BB543"
+  },
+  "fb_caption": "Berapa hasil dari 64 kali 66? Kalau kamu pakai cara biasa pasti lama! Tonton trik kilatnya sampai habis dan buktikan kamu bisa hitung dalam tiga detik. Tulis jawaban tantangan di akhir video di kolom komentar ya! Jangan lupa follow akun ini ya! #MathTrick #HitungCepat #MatematikaMudah #TipsBelajar #CPNS2026 #UTBK #BelajarMatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TANTANGAN KILAT",
+      "headline": "BISA HITUNG TANPA KALKULATOR?",
+      "visual_main": "64 × 66 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar sebelum waktu habis!",
+      "voice_text": "Berapa enam puluh empat dikali enam puluh lima? Tulis jawabanmu di komentar sebelum waktu habis!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL",
+      "headline": "PERHATIKAN POLANYA",
+      "visual_main": "64 × 66",
+      "visual_sub": "Kepala sama, satuan jumlah 10",
+      "voice_text": "Perhatikan angkanya. Angka depannya sama sama enam, dan angka belakangnya kalau dijumlahkan hasilnya sepuluh.",
+      "rate": "normal",
+      "pitch": "normal",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 3,
+      "badge": "TRIK RAHASIA",
+      "headline": "LANGKAH PERTAMA",
+      "visual_main": "6 × (6 + 1) = 42",
+      "visual_sub": "Kalikan angka depan dengan angka sesudahnya",
+      "voice_text": "Langkah pertama, kalikan angka enam dengan angka sesudahnya yaitu tujuh. Enam kali tujuh sama dengan empat puluh dua.",
+      "rate": "normal",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "LANGKAH KEDUA",
+      "visual_main": "4 × 6 = 24",
+      "visual_sub": "Gabungkan hasil perkalian satuan",
+      "voice_text": "Langkah kedua, kalikan empat dengan enam, hasilnya dua puluh empat. Gabungkan hasilnya, empat puluh dua dua puluh empat!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN",
+      "headline": "GILIRAN KAMU",
+      "visual_main": "83 × 87 = ?",
+      "visual_sub": "Berapa hasilnya?",
+      "voice_text": "Sekarang giliran kamu coba hitung delapan puluh tiga dikali delapan puluh tujuh!",
+      "rate": "normal",
+      "pitch": "normal",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO",
+      "headline": "JANGAN LUPA",
+      "visual_main": "FOLLOW UNTUK TRIK LAINNYA",
+      "visual_sub": "Jawab di komentar!",
+      "voice_text": "Tulis jawabanmu di kolom komentar dan jangan lupa follow akun ini ya!",
+      "rate": "normal",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    }
+  ]
+}

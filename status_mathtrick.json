@@ -5,14 +5,14 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Riset Ep 50: 'Trik Hitung Selisih ...' siap!"
+      "bubble": "Riset Ep 51: 'Trik Perkalian Angka...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Motion Graphic & Voice Coder",
       "division": "Animasi 9:16 & Suara Natural Wanita",
       "status": "Standby",
-      "bubble": "Video Ep 50 siap tayang!"
+      "bubble": "Video Ep 51 siap tayang!"
     },
     "maya": {
       "name": "Maya",
@@ -38,6 +38,12 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[14:05:39 WIB] SUKSES TAYANG [Math Trick Ep 51 | #1/5]: Trik Perkalian Angka Kepala Sama Satuan Berjumlah 10 ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1227015736940330)",
+    "[14:05:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1227015736940330)...",
+    "[14:05:34 WIB] BERHASIL! Video unik Ep 51 selesai dirender (50.3 detik).",
+    "[14:03:24 WIB] Tari merender Hybrid Engine Ep 51 (percobaan 1/3)...",
+    "[13:59:57 WIB] Raka selesai riset mandiri Ep 51: 'Trik Perkalian Angka Kepala Sama Satuan Berjumlah 10' (Topik ini sangat dicari oleh siswa SMP dan peserta tes CPNS ).",
+    "[13:59:20 WIB] Bos Jem (Lv.4) memulai produksi Reel #1/5 (Episode 51)...",
     "[03:06:55 WIB] Bos Jem selesai belajar (Level 4): \"Gunakan format kalimat ajakan langsung tanpa basa-basi di detik pertama den\"",
     "[21:35:11 WIB] SUKSES TAYANG [Math Trick Ep 50 | #2/5]: Trik Hitung Selisih Kuadrat Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1658106195526504)",
     "[21:35:03 WIB] Maya membuka sesi unggah Graph API (Video ID: 1658106195526504)...",
@@ -71,26 +77,20 @@
     "[12:36:46 WIB] Raka selesai riset mandiri Ep 46: 'Trik Pembagian Angka 75 Cepat' (Pembagian dengan angka khusus seperti 75 sering muncul di so).",
     "[12:36:01 WIB] Bos Jem (Lv.2) memulai produksi Reel #1/5 (Episode 46)...",
     "[00:43:27 WIB] Bos Jem selesai belajar (Level 2): \"Gunakan contoh angka konkret yang langsung terpampang di teks hook (misal: \"",
-    "[22:58:24 WIB] SUKSES TAYANG [Math Trick Ep 45 | #4/5]: Trik Pembagian Angka 125 Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1780924273820500)",
-    "[22:58:19 WIB] Maya membuka sesi unggah Graph API (Video ID: 1780924273820500)...",
-    "[22:58:18 WIB] BERHASIL! Video unik Ep 45 selesai dirender (50.0 detik).",
-    "[22:56:17 WIB] Tari merender Hybrid Engine Ep 45 (percobaan 1/3)...",
-    "[22:48:50 WIB] Raka selesai riset mandiri Ep 45: 'Trik Pembagian Angka 125 Cepat' (Topik pembagian seratus dua puluh lima sangat sering dicari ).",
-    "[22:44:28 WIB] Bos Jem (Lv.1) memulai produksi Reel #4/5 (Episode 45)...",
-    "[18:57:31 WIB] SUKSES TAYANG [Math Trick Ep 44 | #3/5]: Trik Pembagian 15 Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1578437714059058)"
+    "[22:58:24 WIB] SUKSES TAYANG [Math Trick Ep 45 | #4/5]: Trik Pembagian Angka 125 Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1780924273820500)"
   ],
   "channel_name": "Math Trick",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-29",
-    "reels_count": 0,
-    "last_post_epoch": 0
+    "reels_count": 1,
+    "last_post_epoch": 1798527939
   },
   "active_work": 0,
   "latest_post": {
-    "episode": 50,
-    "title": "Trik Hitung Selisih Kuadrat Cepat",
-    "fb_url": "[https://www.facebook.com/reel/](https://www.facebook.com/reel/)1658106195526504"
+    "episode": 51,
+    "title": "Trik Perkalian Angka Kepala Sama Satuan Berjumlah 10",
+    "fb_url": "[https://www.facebook.com/reel/](https://www.facebook.com/reel/)1227015736940330"
   },
-  "last_updated": "2026-12-29 06:51:57 WIB"
+  "last_updated": "2026-12-29 14:05:40 WIB"
 }
