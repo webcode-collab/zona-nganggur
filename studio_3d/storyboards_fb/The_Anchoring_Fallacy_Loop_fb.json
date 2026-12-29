@@ -1,0 +1,120 @@
+{
+  "topic": "The Anchoring Fallacy Loop",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Minimalist Monochrome Pop",
+  "fb_caption": "Ever wonder why the very first price you see totally warps your spending choices? Meet Miso, your friendly guide through the sneaky traps of the human mind.\n\nLet's break down how a simple mental anchor steers your everyday choices without you even noticing. Drop a comment if this sounds familiar to you!\n\n#MotionPulse #MentalModels #Psychology #CognitiveBias #DecisionMaking #MindHacks",
+  "segments": [
+    {
+      "text": "Hi, I'm Miso. Let us explore a sneaky mental trap together right now.",
+      "headline": "MEET MISO TODAY",
+      "highlight_word": "MISO",
+      "tag": "01 // HOOK",
+      "metric_label": "MISO: ACTIVE",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Miso!",
+      "custom_visual_brief": "Centered monochrome circle expands gently on a clean canvas, pulsing softly to introduce the character."
+    },
+    {
+      "text": "Your brain loves to latch onto the very first piece of information presented.",
+      "headline": "THE FIRST NUMBER",
+      "highlight_word": "FIRST",
+      "tag": "02 // BAIT",
+      "metric_label": "ANCHOR: SET",
+      "character_mood": "thinking",
+      "bubble_text": "First impression!",
+      "custom_visual_brief": "A heavy black numerical glyph drops from the top center, anchoring a thin horizontal baseline below it."
+    },
+    {
+      "text": "This initial number acts like a heavy anchor dragging down your subsequent valuation.",
+      "headline": "HEAVY ANCHOR DRAG",
+      "highlight_word": "ANCHOR",
+      "tag": "03 // TRAP",
+      "metric_label": "DRAG: HIGH",
+      "character_mood": "alert",
+      "bubble_text": "So heavy.",
+      "custom_visual_brief": "A minimal anchor shape descends centrally, pulling a stretchy elastic line downward into a tight knot."
+    },
+    {
+      "text": "Subsequent choices get pulled magnetically toward that arbitrary starting baseline without conscious permission.",
+      "headline": "MAGNETIC BIAS PULL",
+      "highlight_word": "BIAS",
+      "tag": "04 // SHIFT",
+      "metric_label": "PULL: 88%",
+      "character_mood": "pointing",
+      "bubble_text": "Watch out!",
+      "custom_visual_brief": "Multiple concentric rings warp inward toward a central black dot, distorting perfect circles into ovals."
+    },
+    {
+      "text": "Marketers use this exact cognitive shortcut to make mediocre deals look surprisingly fantastic.",
+      "headline": "PRICING ILLUSION TRICK",
+      "highlight_word": "ILLUSION",
+      "tag": "05 // REVEAL",
+      "metric_label": "TRICK: ACTIVE",
+      "character_mood": "explaining",
+      "bubble_text": "Clever trick.",
+      "custom_visual_brief": "Geometric bar charts rapidly reconfigure their heights, creating a deceptive stair-step visual pattern."
+    },
+    {
+      "text": "Notice how the illusion shatters the moment you deliberately question that initial figure.",
+      "headline": "BREAK THE ILLUSION",
+      "highlight_word": "BREAK",
+      "tag": "06 // BREAK",
+      "metric_label": "SHIFT: READY",
+      "character_mood": "alert",
+      "bubble_text": "Pause first.",
+      "custom_visual_brief": "A crisp white vertical line slices directly through the center of the dark geometric shapes, splitting them apart."
+    },
+    {
+      "text": "Awareness gives you the ultimate power to reset your baseline and choose freely.",
+      "headline": "RESET YOUR BASELINE",
+      "highlight_word": "RESET",
+      "tag": "07 // POWER",
+      "metric_label": "CONTROL: 100%",
+      "character_mood": "confident",
+      "bubble_text": "Take control.",
+      "custom_visual_brief": "Fragments smoothly reassemble into a perfectly balanced, symmetrical square resting stably at the center."
+    },
+    {
+      "text": "Pause for just a second before making your next big financial or life decision.",
+      "headline": "PAUSE AND REFLECT",
+      "highlight_word": "PAUSE",
+      "tag": "08 // ACTION",
+      "metric_label": "PAUSE: ON",
+      "character_mood": "thinking",
+      "bubble_text": "Think twice.",
+      "custom_visual_brief": "Two minimalist vertical pause bars pulse gently in synchronization against a stark monochrome background."
+    },
+    {
+      "text": "You got this. Keep questioning your assumptions and stay sharp out there today!",
+      "headline": "STAY SHARP ALWAYS",
+      "highlight_word": "SHARP",
+      "tag": "09 // OUTRO",
+      "metric_label": "MISO: READY",
+      "character_mood": "celebrate",
+      "bubble_text": "You got this!",
+      "custom_visual_brief": "A bright minimal starburst graphic expands outward from the center, leaving a clean minimalist frame."
+    }
+  ],
+  "visual_system": {
+    "name": "Minimalist Monochrome Pop",
+    "layout_mode": "full_bleed_minimal",
+    "bg_mode": "clean_void",
+    "font_heading": "Inter, Helvetica, Arial, sans-serif",
+    "bg_dark": "#050505",
+    "bg_mid": "#141414",
+    "accent": "#E2E8F0",
+    "highlight": "#38BDF8"
+  },
+  "character": {
+    "id": "miso",
+    "name": "Miso",
+    "shape": "blob",
+    "color": "#FB923C",
+    "color_dark": "#EA580C",
+    "accent": "#FED7AA",
+    "voice": "en-US-AriaNeural",
+    "rate": "+0%",
+    "pitch": "+3Hz",
+    "personality": "Warm, empathetic, and slightly playful blob. Relatable, calm, and gently points out everyday human habits without judging."
+  }
+}

@@ -5,21 +5,21 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.3] Naskah Pip siap!"
+      "bubble": "[Lvl.4] Naskah Miso siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.4] Video Pip siap upload!"
+      "bubble": "[Lvl.5] Video Miso siap upload!"
     },
     "maya": {
       "name": "Maya",
       "role": "Motion Pulse Graph API Publisher",
       "division": "Caption English & Publish FB Graph API",
       "status": "Standby",
-      "bubble": "[Lvl.3] Reel tayang via Graph API!"
+      "bubble": "[Lvl.4] Reel tayang via Graph API!"
     },
     "lia": {
       "name": "Lia",
@@ -39,18 +39,26 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Feedback Echo Cascade",
+      "title": "The Anchoring Fallacy Loop",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 419293,
-      "dub_type": "PIP (robot) • 8 Scenes"
+      "engagement_score": 380570,
+      "dub_type": "MISO (blob) • 9 Scenes"
     }
   ],
   "latest_seo": {
-    "fb_title": "The Feedback Echo Cascade",
-    "fb_url": "https://www.facebook.com/reel/1233313179126265",
-    "host_character": "Pip"
+    "fb_title": "The Anchoring Fallacy Loop",
+    "fb_url": "https://www.facebook.com/reel/1961048595275864",
+    "host_character": "Miso"
   },
   "logs": [
+    "[17:25:14 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Anchoring Fallacy Loop (Host: Miso)",
+    "[17:25:11 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
+    "[17:25:09 WIB] Maya membuka sesi unggah Graph API (Video ID: 1961048595275864)...",
+    "[17:25:08 WIB] BERHASIL! Tari (Lvl.5) merender Reel 52.4s dengan host Miso.",
+    "[17:23:07 WIB] Tari merender 'The Anchoring Fallacy Loop' (Host: Miso, 52.4s @ 30fps, mode=custom)...",
+    "[17:23:07 WIB] Tari memakai mesin prosedural parametrik (JS buatan AI gagal lolos pemeriksaan sintaks Node.js (Unbalanced braces or parentheses).).",
+    "[17:15:49 WIB] Raka (Lvl.4) menyerahkan storyboard 'The Anchoring Fallacy Loop' (Host: Miso / blob).",
+    "[17:14:51 WIB] Bos Jem menugaskan host 'Miso' (blob) untuk Reel #5/5...",
     "[12:54:02 WIB] SUKSES TAYANG [Motion Pulse FB #4/5]: The Feedback Echo Cascade (Host: Pip)",
     "[12:53:59 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[12:53:57 WIB] Maya membuka sesi unggah Graph API (Video ID: 1233313179126265)...",
@@ -77,22 +85,14 @@
     "[06:43:27 WIB] Raka (Lvl.3) menyerahkan storyboard 'The Perverse Incentive Cascade' (Host: Juno / capsule).",
     "[06:40:17 WIB] Bos Jem menugaskan host 'Juno' (capsule) untuk Reel #2/5...",
     "[06:40:17 WIB] Self-Learning: Bos Jem mengevaluasi 1 metrik Reel terbaru.",
-    "[04:34:52 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Fluidic Logic Switch (Host: Sage)",
-    "[04:34:47 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[04:34:44 WIB] Maya membuka sesi unggah Graph API (Video ID: 2425194954980102)...",
-    "[04:34:42 WIB] BERHASIL! Tari (Lvl.3) merender Reel 52.6s dengan host Sage.",
-    "[04:32:52 WIB] Tari merender 'The Fluidic Logic Switch' (Host: Sage, 52.6s @ 30fps, mode=custom)...",
-    "[04:32:52 WIB] Tari (Lvl.3) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[04:29:23 WIB] Raka (Lvl.3) menyerahkan storyboard 'The Fluidic Logic Switch' (Host: Sage / droplet).",
-    "[04:26:43 WIB] Bos Jem menugaskan host 'Sage' (droplet) untuk Reel #1/5...",
-    "[17:55:29 WIB] SUKSES TAYANG [Motion Pulse FB #5/5]: The Regenerative Surge Diverter (Host: Miso)"
+    "[04:34:52 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Fluidic Logic Switch (Host: Sage)"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
     "date": "2026-12-29",
-    "reels_count": 4
+    "reels_count": 5
   },
   "active_work": 0,
-  "last_updated": "2026-12-29 12:54:03 WIB"
+  "last_updated": "2026-12-29 17:25:15 WIB"
 }

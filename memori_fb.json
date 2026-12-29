@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 310,
-    "tari": 385,
-    "maya": 275,
+    "raka": 330,
+    "tari": 420,
+    "maya": 300,
     "lia": 0
   },
-  "last_char_index": 0,
+  "last_char_index": 1,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -114,7 +114,7 @@
       "hook": "Most negotiators fail because they treat an aggressive counterparty like a brick wall to s"
     }
   },
-  "total_custom_renders": 11,
+  "total_custom_renders": 12,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Feedback Echo Cascade' (Host: Pip) pada 2026-12-29 12:54:02 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Anchoring Fallacy Loop' (Host: Miso) pada 2026-12-29 17:25:14 WIB"
 }
