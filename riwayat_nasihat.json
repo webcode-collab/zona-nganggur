@@ -27,7 +27,8 @@
     "2026-12-27_shift3_1800",
     "2026-12-28_shift3_1800",
     "2026-12-28_shift2_1200",
-    "2026-12-29_shift2_1200"
+    "2026-12-29_shift2_1200",
+    "2026-12-29_shift3_1800"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -64,7 +65,8 @@
     "Napas Hijau di Lantai Dingin",
     "Mozaik Kecil di Tepi Jalan",
     "Kurator Sunyi Sudut Galeri",
-    "Rakitan Senyum di Tepi Jalan"
+    "Rakitan Senyum di Tepi Jalan",
+    "Menjaga Nyala di Balik Debu"
   ],
   "logs": [
     {
@@ -418,6 +420,16 @@
       "pesan_akhir": "Kebahagiaan paling murni lahir dari tangan yang mau memperbaiki.",
       "durasi_detik": 88.0,
       "video_id": "2309412832936414"
+    },
+    {
+      "waktu_wib": "2026-12-29 20:07:12 WIB",
+      "slot": "2026-12-29_shift3_1800",
+      "judul": "Menjaga Nyala di Balik Debu",
+      "topik_riset": "Seorang petugas kebersihan jalanan malam hari yang menemukan tanaman hias yang dibuang, merawatnya dengan sisa air minumnya, dan melindunginya dari kerasnya jalanan hingga fajar.",
+      "metafora_utama": "Tunas di Retakan Aspal",
+      "pesan_akhir": "Harapan tidak tumbuh sendiri, ia butuh tangan yang telaten.",
+      "durasi_detik": 88.0,
+      "video_id": "1081330294284583"
     }
   ],
   "recent_worlds": [
@@ -474,7 +486,8 @@
     "Kisah seorang petugas kebersihan malam yang diam-diam merawat tanaman hias kantor yang sekarat di tengah tekanan lingkungan kerja yang kaku dan dingin.",
     "Perjuangan seorang petugas kebersihan yang secara rahasia mengumpulkan sampah tutup botol berwarna untuk merakit sebuah mural indah di gang sempit sebagai bentuk katarsis batin.",
     "Kisah seorang petugas keamanan galeri seni yang merasa tidak terlihat di antara kemewahan karya, hingga sebuah coretan kecil dari pengunjung menyadarkannya bahwa ia adalah bagian dari keindahan itu.",
-    "Seorang kurir paket yang secara anonim memungut mainan rusak dari tempat sampah untuk diperbaiki di kosan sempitnya demi kebahagiaan seorang anak pemulung."
+    "Seorang kurir paket yang secara anonim memungut mainan rusak dari tempat sampah untuk diperbaiki di kosan sempitnya demi kebahagiaan seorang anak pemulung.",
+    "Seorang petugas kebersihan jalanan malam hari yang menemukan tanaman hias yang dibuang, merawatnya dengan sisa air minumnya, dan melindunginya dari kerasnya jalanan hingga fajar."
   ],
   "recent_metaphors": [
     "Sampah yang Menjadi Trofi",
@@ -488,6 +501,7 @@
     "Tunas Harapan Terlupakan",
     "Pelangi di Balik Debu",
     "Bingkai Kasih Tak Terlihat",
-    "Mekanik Harapan yang Terbuang"
+    "Mekanik Harapan yang Terbuang",
+    "Tunas di Retakan Aspal"
   ]
 }
