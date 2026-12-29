@@ -1,0 +1,100 @@
+{
+  "topic": "The Coanda Attachment Strategy",
+  "angle": "Negotiation, Leverage & Social Dynamics",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "Most negotiators fail because they treat an aggressive counterparty like a brick wall to slam into. Fluid dynamics proves that high-speed streams stick seamlessly to curved contours instead of rebounding. When you replace blunt resistance with an aerodynamic conversational arc, their raw velocity works directly for you.\n\nStop wasting energy in head-to-head collisions. How do you normally redirect high-pressure demands during tense negotiations?\n\n#MotionPulse #MentalModels #Psychology #NegotiationSkills #SocialDynamics #ExecutiveMindset",
+  "segments": [
+    {
+      "text": "Hi, I am Bolt! Smashing head-on into tough objections always destroys leverage fast.",
+      "headline": "STOP FIGHTING THEIR FORCE",
+      "highlight_word": "FIGHTING",
+      "tag": "01 // IMPACT",
+      "metric_label": "FORCE: OPPOSING",
+      "character_mood": "alert",
+      "bubble_text": "Hi, I'm Bolt!",
+      "custom_visual_brief": "Neon kinetic floating stage against a deep violet canvas. A fast neon magenta particle beam strikes a rigid vertical cyan block, scattering chaotically into volatile spark bursts."
+    },
+    {
+      "text": "Direct confrontation creates massive drag and locks negotiations into an expensive stalemate.",
+      "headline": "WALLS CAUSE DEADLY DRAG",
+      "highlight_word": "DRAG",
+      "tag": "02 // RESISTANCE",
+      "metric_label": "DRAG: PEAK",
+      "character_mood": "thinking",
+      "bubble_text": "Total gridlock!",
+      "custom_visual_brief": "The flat block glows warning amber. Two thick vector arrows ram together head-to-head at center, creating expanding red pressure rings that freeze all stage movement."
+    },
+    {
+      "text": "Fluid dynamics solves this through the Coanda effect, curving streams along surfaces.",
+      "headline": "CURVE THE CONTACT SURFACE",
+      "highlight_word": "CURVE",
+      "tag": "03 // METAPHOR",
+      "metric_label": "SURFACE: ARC",
+      "character_mood": "explaining",
+      "bubble_text": "Watch this bend!",
+      "custom_visual_brief": "The flat vertical wall morphs smoothly into an elegant neon cyan curved hydrofoil. A glowing streamline approaches tangentially, adhering cleanly along its convex perimeter."
+    },
+    {
+      "text": "Never resist aggressive demands directly; validate their direction then curve the premise.",
+      "headline": "REDIRECT THEIR RAW MOMENTUM",
+      "highlight_word": "REDIRECT",
+      "tag": "04 // CONTROL",
+      "metric_label": "LIFT: ENGAGED",
+      "character_mood": "pointing",
+      "bubble_text": "Guide the stream!",
+      "custom_visual_brief": "The incoming magenta stream wraps tightly over the curved surface. A glowing low-pressure field blooms above the foil, producing pulsing upward aerodynamic lift indicators."
+    },
+    {
+      "text": "When you stop clashing, their momentum turns into your greatest forward propulsion.",
+      "headline": "FRICTION BECOMES PURE THRUST",
+      "highlight_word": "THRUST",
+      "tag": "05 // LEVERAGE",
+      "metric_label": "VECTOR: ALIGNED",
+      "character_mood": "confident",
+      "bubble_text": "Look at that!",
+      "custom_visual_brief": "Magenta and cyan light blend into a brilliant electric blue stream, surging cleanly forward through neon velocity rings toward a glowing upper-stage portal."
+    },
+    {
+      "text": "Shape your counter-proposals like smooth aerodynamic arcs, never rigid brick walls.",
+      "headline": "SHAPE SEAMLESS STRATEGIC PATHS",
+      "highlight_word": "SEAMLESS",
+      "tag": "06 // STRATEGY",
+      "metric_label": "FLOW: OPTIMAL",
+      "character_mood": "pointing",
+      "bubble_text": "Stay ultra smooth!",
+      "custom_visual_brief": "Three jagged obstacles on the stage instantly smooth into concentric aerodynamic ramps, channeling multiple erratic input currents into one unified forward vector."
+    },
+    {
+      "text": "Lead the conversation by curving the trajectory. Act now and conquer terms!",
+      "headline": "OWN THE FINAL TRAJECTORY",
+      "highlight_word": "TRAJECTORY",
+      "tag": "07 // MASTERY",
+      "metric_label": "DEAL: SECURED",
+      "character_mood": "celebrate",
+      "bubble_text": "Take the win!",
+      "custom_visual_brief": "The floating stage pulses with triumphant golden energy rings. The streamlined jet shoots upward through a luminous target gate, releasing crisp particle shockwaves."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  },
+  "character": {
+    "id": "bolt",
+    "name": "Bolt",
+    "shape": "hexagon",
+    "color": "#FACC15",
+    "color_dark": "#CA8A04",
+    "accent": "#FEF08A",
+    "voice": "en-US-GuyNeural",
+    "rate": "+5%",
+    "pitch": "+2Hz",
+    "personality": "High-energy, direct, and action-focused hexagon. Cuts through overthinking and pushes the viewer to act immediately."
+  }
+}

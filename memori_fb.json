@@ -1,11 +1,11 @@
 {
   "xp": {
-    "raka": 255,
-    "tari": 315,
-    "maya": 225,
+    "raka": 275,
+    "tari": 350,
+    "maya": 250,
     "lia": 0
   },
-  "last_char_index": 3,
+  "last_char_index": 4,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -108,7 +108,7 @@
       "hook": "When unexpected chaos hits, raw reaction can rupture your mental system. Trying to rigidly"
     }
   },
-  "total_custom_renders": 9,
+  "total_custom_renders": 10,
   "total_fallback_renders": 0,
-  "last_reflection": "Berhasil menerbitkan 'The Perverse Incentive Cascade' (Host: Juno) pada 2026-12-29 06:47:26 WIB"
+  "last_reflection": "Berhasil menerbitkan 'The Coanda Attachment Strategy' (Host: Bolt) pada 2026-12-29 07:49:03 WIB"
 }
