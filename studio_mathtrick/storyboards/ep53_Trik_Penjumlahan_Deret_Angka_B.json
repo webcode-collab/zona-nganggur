@@ -1,0 +1,87 @@
+{
+  "episode_number": 53,
+  "topic": "Trik Penjumlahan Deret Angka Berurutan Cepat",
+  "alasan_riset": "Soal penjumlahan deret 1 + 2 + 3 + ... + N sangat sering keluar di ujian CPNS, Psikotes Kerja, dan UTBK/SNBT. Banyak peserta menghitung manual satu per satu sehingga membuang waktu, padahal ada trik kilat Rumus Gauss 3 detik tanpa kalkulator.",
+  "hook_style": "Bongkar Rahasia Soal Serupa CPNS & UTBK Deret Angka Berurutan",
+  "visual_concept": "Midnight Indigo Quantum Grid",
+  "challenge_question": "1 + 2 + 3 + ... + 60 = ?",
+  "challenge_answer": "1830",
+  "art_direction": "Midnight Indigo Dynamic Lab",
+  "visual_system": {
+    "name": "Midnight Indigo Dynamic Lab",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#1E293B",
+    "accent": "#38BDF8",
+    "highlight": "#F59E0B",
+    "success": "#10B981"
+  },
+  "fb_caption": "Soal CPNS & UTBK ini sering bikin pusing kalau dihitung manual! Pakai trik Gauss kilat ini, cuma butuh 3 detik langsung ketemu jawabannya 🔥 Coba buktikan pemahamanmu: Berapa hasil 1 + 2 + 3 + ... + 60? Tulis jawabanmu di kolom komentar ya! Jangan lupa follow akun ini ya untuk trik matematika seru lainnya! #MathTrick #TrikMatematika #CPNS2026 #UTBK2026 #TrikHitungCepat #BelajarMatematika #TPA",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TANTANGAN 3 DETIK",
+      "headline": "HITUNG CEPAT DERET BERURUTAN!",
+      "visual_main": "1 + 2 + 3 + ... + 40 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar sebelum waktu habis!",
+      "voice_text": "Berapa hasil satu ditambah dua ditambah tiga sampai empat puluh? Tulis jawabanmu di komentar sebelum waktu habis!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL FAVORIT CPNS",
+      "headline": "JANGAN DIHITUNG MANUAL!",
+      "visual_main": "1 + 2 + 3 + ... + 40 = ?",
+      "visual_sub": "Menghitung manual bikin kehabisan waktu!",
+      "voice_text": "Soal penjumlahan deret seperti satu ditambah dua ditambah tiga sampai empat puluh sering keluar di tes CPNS dan UTBK.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1",
+      "headline": "KALI ANGKA TERAKHIR & SESUDAHNYA",
+      "visual_main": "40 × 41 = 1640",
+      "visual_sub": "Ujung (40) × Angka Berikutnya (41)",
+      "voice_text": "Caranya super gampang! Ambil angka terakhir yaitu empat puluh, kalikan dengan angka setelahnya yaitu empat puluh satu, hasilnya seribu enam ratus empat puluh.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "BAGI DUA HASILNYA!",
+      "visual_main": "1640 ÷ 2 = 820",
+      "visual_sub": "Jawaban Tepat = 820 ✨",
+      "voice_text": "Terakhir, bagi dua seribu enam ratus empat puluh tersebut. Jawabannya delapan ratus dua puluh! Cepat banget kan!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 5,
+      "badge": "KUIS PENONTON",
+      "headline": "TES KEMAMPUANMU!",
+      "visual_main": "1 + 2 + 3 + ... + 60 = ?",
+      "visual_sub": "Ketik jawabanmu di kolom komentar!",
+      "voice_text": "Sekarang giliran kamu! Berapa hasil dari satu ditambah dua ditambah tiga sampai enam puluh? Tulis di komentar ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO",
+      "headline": "JADI JAGO MATEMATIKA!",
+      "visual_main": "Follow @MathTrick",
+      "visual_sub": "Update Trik Hitung Cepat Setiap Hari",
+      "voice_text": "Biar otakmu makin tajam dan siap hadapi tes! Jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ]
+}
