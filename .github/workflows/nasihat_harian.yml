@@ -68,7 +68,7 @@ jobs:
           RENDER_PRESET: 'medium'
           RENDER_CRF: '18'
         run: |
-          python worker_nasihat_story.py
+          python worker_nasihat.py
 
       - name: Upload Pratinjau Video Saat DRY_RUN
         if: ${{ success() && (github.event.inputs.dry_run == 'true') }}
