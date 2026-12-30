@@ -1,0 +1,87 @@
+{
+  "episode_number": 53,
+  "topic": "Trik Perkalian 19 Cepat",
+  "alasan_riset": "Soal perkalian angka 19 sering menjadi jebakan waktu pada tes TIU CPNS, UTBK SNBT, dan psikotes kerja karena peserta terbiasa menggunakan metode susun panjang yang memakan waktu berharga.",
+  "hook_style": "Ujian Spontan Kecepatan Berhitung Psikotes TIU",
+  "visual_concept": "Luminescent Topaz Velocity Grid",
+  "challenge_question": "65 × 19 = ?",
+  "challenge_answer": "1235",
+  "art_direction": "Luminescent Topaz Velocity Grid Ep 53",
+  "visual_system": {
+    "name": "Luminescent Topaz Velocity Grid",
+    "bg_dark": "#05131D",
+    "bg_card": "#0C2336",
+    "accent": "#00E5FF",
+    "highlight": "#FFD000",
+    "success": "#00F59B"
+  },
+  "fb_caption": "Berapa 45 × 19? Jangan hitung pakai susun ke bawah kalau mau lolos tes CPNS atau UTBK! Cukup kalikan 20 lalu kurangi angka aslinya dalam 3 detik. Sekarang giliranmu: Berapa 65 × 19 = ? Tulis jawabanmu di kolom komentar sebelum waktu habis! Jangan lupa follow akun ini ya!\n\n#mathtricks #trikcepat #tiucpns #utbksnbt #psikotest #belajarmatematika #hitungcepat",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TES KILAT TIU",
+      "headline": "Berapa 45 × 19?",
+      "visual_main": "45 × 19 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar sebelum waktu habis! [3s]",
+      "voice_text": "Berapa empat puluh lima dikali sembilan belas? Tulis jawabanmu di komentar sebelum waktu habis!",
+      "rate": "+12%",
+      "pitch": "+4Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 2,
+      "badge": "STOP CARA LAMA",
+      "headline": "JANGAN SUSUN KE BAWAH",
+      "visual_main": "45 × 19 = ?",
+      "visual_sub": "Ubah 19 Jadi (20 - 1)",
+      "voice_text": "Ngitung perkalian sembilan belas pakai cara susun ke bawah? Kelamaan, pakai trik kilat ini!",
+      "rate": "+10%",
+      "pitch": "+3Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1",
+      "headline": "KALI DUA PULUH",
+      "visual_main": "45 × 20 = 900",
+      "visual_sub": "45 × 2 = 90 lalu tambah 0",
+      "voice_text": "Langkah pertama, kalikan empat puluh lima dengan dua puluh. Empat puluh lima kali dua adalah sembilan puluh, tambah nol jadi sembilan ratus!",
+      "rate": "+10%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2",
+      "headline": "KURANGI ANGKA ASLI",
+      "visual_main": "900 - 45 = 855",
+      "visual_sub": "Jawaban Tepat: 855!",
+      "voice_text": "Langkah kedua, kurangkan sembilan ratus dengan empat puluh lima, hasilnya delapan ratus lima puluh lima. Gampang banget kan!",
+      "rate": "+10%",
+      "pitch": "+3Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN KAMU",
+      "headline": "COBA SELESAIKAN INI!",
+      "visual_main": "65 × 19 = ?",
+      "visual_sub": "(65 × 20) - 65 = ...?",
+      "voice_text": "Sekarang giliran kamu! Berapa enam puluh lima dikali sembilan belas? Coba hitung dan tulis di komentar ya!",
+      "rate": "+10%",
+      "pitch": "+3Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW & SHARE",
+      "headline": "JADI JAGO MATEMATIKA",
+      "visual_main": "65 × 19 = 1235",
+      "visual_sub": "Ketik jawabanmu di bawah!",
+      "voice_text": "Buktikan kamu bisa hitung dalam tiga detik, dan jangan lupa follow akun ini ya!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.3
+    }
+  ]
+}

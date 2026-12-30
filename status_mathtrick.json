@@ -5,28 +5,28 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Riset Ep 52: 'Trik Perkalian Angka...' siap!"
+      "bubble": "Riset Ep 53: 'Trik Perkalian 19 Ce...' siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Motion Graphic & Voice Coder",
       "division": "Animasi 9:16 & Suara Natural Wanita",
       "status": "Standby",
-      "bubble": "Video Ep 52 siap tayang!"
+      "bubble": "Video Ep 53 siap tayang!"
     },
     "maya": {
       "name": "Maya",
       "role": "Math Trick Scheduled Publisher",
       "division": "Upload Terjadwal via Graph API",
-      "status": "Standby",
-      "bubble": "Reel Math Trick tayang!"
+      "status": "Working",
+      "bubble": "Membuka sesi upload Reels (Math Trick)..."
     },
     "lia": {
       "name": "Lia",
       "role": "24H Comment & Community Admin",
       "division": "Balas Komentar & Anti-Spam",
       "status": "Working",
-      "bubble": "Siaga 24 jam • Komentar Math Trick terkendali"
+      "bubble": "Siaga 24 jam • Graph API aktif"
     },
     "bos_jem": {
       "name": "Bos Jem",
@@ -38,6 +38,11 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[13:15:45 WIB] Kendala produksi Math Trick Ep 53: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"At_edj3JvO0IJnPahJz1Dmu\"}}",
+    "[13:15:45 WIB] BERHASIL! Video unik Ep 53 selesai dirender (51.7 detik).",
+    "[13:13:30 WIB] Tari merender Hybrid Engine Ep 53 (percobaan 1/3)...",
+    "[13:10:16 WIB] Raka selesai riset mandiri Ep 53: 'Trik Perkalian 19 Cepat' (Soal perkalian angka 19 sering menjadi jebakan waktu pada te).",
+    "[13:09:10 WIB] Bos Jem (Lv.5) memulai produksi Reel #1/5 (Episode 53)...",
     "[00:21:38 WIB] Bos Jem selesai belajar (Level 5): \"Tambahkan elemen hitung mundur visual yang jelas di layar pada 3 detik pert\"",
     "[20:42:46 WIB] SUKSES TAYANG [Math Trick Ep 52 | #2/5]: Trik Perkalian Angka Genap dengan 45 Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1072226935896871)",
     "[20:42:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1072226935896871)...",
@@ -72,12 +77,7 @@
     "[23:18:16 WIB] Raka selesai riset mandiri Ep 48: 'Trik Perkalian Angka Berakhiran Lima Satuan Sama Puluhan Selisih Satu' (Topik ini sangat dicari oleh siswa SMP dan peserta tes CPNS ).",
     "[23:15:47 WIB] Bos Jem (Lv.2) memulai produksi Reel #3/5 (Episode 48)...",
     "[18:59:48 WIB] SUKSES TAYANG [Math Trick Ep 47 | #2/5]: Trik Kuadrat Angka 100-an ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1688476043015509)",
-    "[18:59:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1688476043015509)...",
-    "[18:59:39 WIB] BERHASIL! Video unik Ep 47 selesai dirender (51.1 detik).",
-    "[18:57:52 WIB] Tari merender Hybrid Engine Ep 47 (percobaan 1/3)...",
-    "[18:54:33 WIB] Raka selesai riset mandiri Ep 47: 'Trik Kuadrat Angka 100-an' (Soal kuadrat 3 digit di kisaran 101-109 sering muncul pada t).",
-    "[18:51:35 WIB] Bos Jem (Lv.2) memulai produksi Reel #2/5 (Episode 47)...",
-    "[12:41:16 WIB] SUKSES TAYANG [Math Trick Ep 46 | #1/5]: Trik Pembagian Angka 75 Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1495325645264324)"
+    "[18:59:41 WIB] Maya membuka sesi unggah Graph API (Video ID: 1688476043015509)..."
   ],
   "channel_name": "Math Trick",
   "office_open": true,
@@ -92,5 +92,5 @@
     "title": "Trik Perkalian Angka Genap dengan 45 Cepat",
     "fb_url": "[https://www.facebook.com/reel/](https://www.facebook.com/reel/)1072226935896871"
   },
-  "last_updated": "2026-12-30 04:15:56 WIB"
+  "last_updated": "2026-12-30 13:15:45 WIB"
 }
