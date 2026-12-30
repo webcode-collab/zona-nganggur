@@ -29,7 +29,8 @@
     "2026-12-28_shift2_1200",
     "2026-12-29_shift2_1200",
     "2026-12-29_shift3_1800",
-    "2026-12-30_shift3_1800"
+    "2026-12-30_shift3_1800",
+    "2026-12-30_shift1_0700"
   ],
   "used_titles": [
     "Bau Kertas Koran Sisa Bungkus Cabai",
@@ -69,7 +70,8 @@
     "Rakitan Senyum di Tepi Jalan",
     "Menjaga Nyala di Balik Debu",
     "Cahaya di Balik Lelah",
-    "Jeda di Antara Lembar Kusam"
+    "Jeda di Antara Lembar Kusam",
+    "Rahasia di Balik Sepatu Kusammu"
   ],
   "logs": [
     {
@@ -453,6 +455,14 @@
       "pesan_akhir": "Kebaikan kecilmu adalah jendela dunia bagi orang lain.",
       "durasi_detik": 88.0,
       "video_id": "2937089409998387"
+    },
+    {
+      "waktu_wib": "2026-12-30 09:18:06 WIB",
+      "slot": "2026-12-30_shift1_0700",
+      "mode": "story_chibi",
+      "judul": "Rahasia di Balik Sepatu Kusammu",
+      "durasi_detik": 68.9,
+      "video_id": "1180489811620315"
     }
   ],
   "recent_worlds": [
@@ -512,7 +522,8 @@
     "Seorang kurir paket yang secara anonim memungut mainan rusak dari tempat sampah untuk diperbaiki di kosan sempitnya demi kebahagiaan seorang anak pemulung.",
     "Seorang petugas kebersihan jalanan malam hari yang menemukan tanaman hias yang dibuang, merawatnya dengan sisa air minumnya, dan melindunginya dari kerasnya jalanan hingga fajar.",
     "Fenomena 'Lentera Sunyi', di mana seseorang tetap memberikan bantuan kecil bagi orang lain meski energinya sendiri berada di titik terendah.",
-    "Fenomena petugas keamanan gedung tua yang mengisi kesunyian malam dengan memperbaiki buku-buku rusak dari tempat sampah untuk diletakkan kembali di ruang tunggu agar bisa dibaca orang lain."
+    "Fenomena petugas keamanan gedung tua yang mengisi kesunyian malam dengan memperbaiki buku-buku rusak dari tempat sampah untuk diletakkan kembali di ruang tunggu agar bisa dibaca orang lain.",
+    "Ritual perawatan sepatu sebagai simbol kesiapan mental dan proteksi diri menghadapi ketidakpastian hidup di lingkungan kerja yang keras."
   ],
   "recent_metaphors": [
     "Sampah yang Menjadi Trofi",
@@ -529,6 +540,7 @@
     "Mekanik Harapan yang Terbuang",
     "Tunas di Retakan Aspal",
     "Senter Tua Penjaga Malam",
-    "Perekat Harapan yang Sobek"
+    "Perekat Harapan yang Sobek",
+    "Lapis Pelindung Kedisiplinan"
   ]
 }
