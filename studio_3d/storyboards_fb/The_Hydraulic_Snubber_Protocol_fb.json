@@ -1,0 +1,110 @@
+{
+  "topic": "The Hydraulic Snubber Protocol",
+  "angle": "Stoic & Tactical Emotional Control Under Pressure",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "When high-stakes chaos strikes, emotional impulse is your worst enemy. Most people let violent shockwaves hit their core decision engine, causing immediate knee-jerk blunders and tactical collapse.\n\nBy deploying the Hydraulic Snubber Protocol, you absorb peak force through internal viscous friction—buying key seconds to execute cold, lethal precision under fire. How do you stall emotional triggers when pressure peaks?\n\n#MotionPulse #MentalModels #Psychology #Stoicism #TacticalMindset #EmotionalControl",
+  "segments": [
+    {
+      "text": "Hi, I'm Juno. When sudden provocation spikes, hasty reactions shatter your tactical focus.",
+      "headline": "STOP REACTING UNDER PRESSURE",
+      "highlight_word": "PRESSURE",
+      "tag": "01 // HOOK",
+      "metric_label": "IMPULSE: HIGH",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Juno!",
+      "custom_visual_brief": "Neon stage setup with central glowing capsule core. Sharp magenta vector arrow strikes from top-right towards the core, creating dynamic orange ripple rings on contact."
+    },
+    {
+      "text": "Insults and chaotic events hit like heavy shockwaves aiming directly at your core.",
+      "headline": "SHOCKWAVES HIT YOUR EGO",
+      "highlight_word": "SHOCKWAVES",
+      "tag": "02 // THREAT",
+      "metric_label": "STRESS: 92%",
+      "character_mood": "alert",
+      "bubble_text": "Incoming hit!",
+      "custom_visual_brief": "Multiple red glowing vector waveforms accelerate downward towards a central white target reticle. Background flashes subtle grid lines indicating systemic disturbance."
+    },
+    {
+      "text": "Amateurs absorb impulse raw, letting emotional spikes hijack their core decision engine.",
+      "headline": "RAW IMPACT DESTROYS CONTROL",
+      "highlight_word": "DESTROYS",
+      "tag": "03 // DIAGNOSIS",
+      "metric_label": "CORE: UNSTABLE",
+      "character_mood": "thinking",
+      "bubble_text": "Pure chaos.",
+      "custom_visual_brief": "Central neon diamond cracks under impact; jagged red stress fractures radiate outward across a floating HUD grid, pulsing violently."
+    },
+    {
+      "text": "Enter the Hydraulic Snubber Protocol, dissipating kinetic chaos before it reaches center.",
+      "headline": "DEPLOY ISOLATION DAMPING BUFFER",
+      "highlight_word": "DAMPING",
+      "tag": "04 // METAPHOR",
+      "metric_label": "FLUID: ENGAGED",
+      "character_mood": "pointing",
+      "bubble_text": "Engage buffer!",
+      "custom_visual_brief": "A dual-chamber cyan piston sleeve expands around the central core. Thick viscous liquid particles generate resistance bands that trap incoming kinetic vectors."
+    },
+    {
+      "text": "Instead of rigid resistance, internal fluid drag absorbs and slows peak momentum.",
+      "headline": "CONVERT MOMENTUM INTO HEAT",
+      "highlight_word": "HEAT",
+      "tag": "05 // MECHANICS",
+      "metric_label": "VELOCITY: DOWN",
+      "character_mood": "explaining",
+      "bubble_text": "Feel it slow.",
+      "custom_visual_brief": "Side profile view of hydraulic orifice: high-speed cyan stream enters, passes through staggered dampening baffles, turning hot amber as kinetic force decays."
+    },
+    {
+      "text": "You gain crucial seconds while others explode, maintaining absolute clarity under fire.",
+      "headline": "BUY TIME FOR CLARITY",
+      "highlight_word": "CLARITY",
+      "tag": "06 // STRATEGY",
+      "metric_label": "DELAY: +4.0S",
+      "character_mood": "confident",
+      "bubble_text": "Stay cool.",
+      "custom_visual_brief": "A glowing cyan ring expands calmly in slow motion while surrounding red velocity vectors fade and dissolve harmlessly into background stage space."
+    },
+    {
+      "text": "Execute calculated responses only after impulse energy drops to manageable tactical levels.",
+      "headline": "STRIKE WITH CALIBRATED PRECISION",
+      "highlight_word": "PRECISION",
+      "tag": "07 // EXECUTION",
+      "metric_label": "PRECISION: 99%",
+      "character_mood": "confident",
+      "bubble_text": "Now we act.",
+      "custom_visual_brief": "A clean blue laser line sweeps from the center core outward, cleanly slicing through lingering pressure nodes with surgical accuracy."
+    },
+    {
+      "text": "Master internal velocity control and dominate high stakes chaos without losing your composure.",
+      "headline": "MASTER TACTICAL EMOTIONAL ISOLATION",
+      "highlight_word": "ISOLATION",
+      "tag": "08 // MASTER",
+      "metric_label": "CONTROL: LOCK",
+      "character_mood": "celebrate",
+      "bubble_text": "Flawless execution!",
+      "custom_visual_brief": "Fully stabilized neon HUD grid locks into place. Central core glows brilliantly with a protective turquoise shield while cyan victory rings pulse outward."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  },
+  "character": {
+    "id": "juno",
+    "name": "Juno",
+    "shape": "capsule",
+    "color": "#C084FC",
+    "color_dark": "#9333EA",
+    "accent": "#E9D5FF",
+    "voice": "en-US-EricNeural",
+    "rate": "+1%",
+    "pitch": "+0Hz",
+    "personality": "Sharp, witty, and strategic capsule. Breaks down social dynamics and decision traps like a clever tactician."
+  }
+}
