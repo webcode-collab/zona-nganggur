@@ -1,0 +1,100 @@
+{
+  "topic": "The Tuned Mass Damper Protocol",
+  "angle": "Stoic & Tactical Emotional Control Under Pressure",
+  "art_direction": "Swiss Editorial Split",
+  "fb_caption": "When extreme pressures strike, rigid minds crack under the weight of unexpected chaos. Engineers protect massive skyscrapers from violent storms using tuned mass dampers—heavy suspended cores that move in opposite phase to neutralize external sway.\n\nBy building an internal counterweight of calm focus, you absorb surrounding panic without losing your emotional balance. How do you maintain your inner equilibrium when high-stakes pressure hits? Drop your perspective below!\n\n#MotionPulse #MentalModels #Psychology #Stoicism #EmotionalIntelligence #MindsetShift",
+  "segments": [
+    {
+      "text": "Hi, I'm Sage. When sudden chaos strikes, reactive minds immediately fracture under stress.",
+      "headline": "ABSORB THE UNEXPECTED IMPACT",
+      "highlight_word": "IMPACT",
+      "tag": "01 // HOOK",
+      "metric_label": "STRESS: ELEVATED",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Sage!",
+      "custom_visual_brief": "Swiss split layout with crisp gridlines. Top panel displays a minimalist architectural frame swaying against red force vectors. Sage stands in the lower panel."
+    },
+    {
+      "text": "High pressure events create chaotic kinetic energy that threatens your emotional stability today.",
+      "headline": "CHAOS CREATES DESTRUCTIVE ENERGY",
+      "highlight_word": "DESTRUCTIVE",
+      "tag": "02 // THREAT",
+      "metric_label": "FORCE: 840 KN",
+      "character_mood": "alert",
+      "bubble_text": "Feel the pressure!",
+      "custom_visual_brief": "Red oscillating wave lines collapse inward toward a central geometric pillar, causing micro-vibrations along high-contrast architectural grid lines."
+    },
+    {
+      "text": "Fighting external chaos directly only multiplies tension, amplifying panic inside your mind.",
+      "headline": "RIGID RESISTANCE BREEDS FAILURE",
+      "highlight_word": "RESISTANCE",
+      "tag": "03 // TRAP",
+      "metric_label": "RIGIDITY: CRITICAL",
+      "character_mood": "thinking",
+      "bubble_text": "Don't fight back.",
+      "custom_visual_brief": "A rigid steel beam graphic fractures along its center line as heavy red directional arrows press against its midpoint."
+    },
+    {
+      "text": "Engineers install tuned mass dampers to absorb kinetic sway during extreme storms.",
+      "headline": "INTRODUCING TUNED MASS DAMPERS",
+      "highlight_word": "DAMPERS",
+      "tag": "04 // MECHANISM",
+      "metric_label": "DAMPER: ENGAGED",
+      "character_mood": "explaining",
+      "bubble_text": "Look inside here.",
+      "custom_visual_brief": "Blueprint vector diagram showing a heavy suspended pendulum core inside a tower frame, swaying smoothly in opposite phase to external forces."
+    },
+    {
+      "text": "By shifting internal focus, you neutralize external turbulence before reaching emotional panic.",
+      "headline": "NEUTRALIZE TURBULENCE IN REALTIME",
+      "highlight_word": "NEUTRALIZE",
+      "tag": "05 // TRANSFORMATION",
+      "metric_label": "HARMONIC: STABLE",
+      "character_mood": "confident",
+      "bubble_text": "Balance the core.",
+      "custom_visual_brief": "The suspended inner pendulum glides fluidly left as external red shockwaves strike right, maintaining absolute stability at the central axis."
+    },
+    {
+      "text": "When outrage flares, anchor your internal core while allowing chaos to dissipate.",
+      "headline": "ANCHOR YOUR INNER CENTER",
+      "highlight_word": "ANCHOR",
+      "tag": "06 // APPLICATION",
+      "metric_label": "CONTROL: OPTIMAL",
+      "character_mood": "pointing",
+      "bubble_text": "Anchor your mind.",
+      "custom_visual_brief": "Concentric cyan circles pulse outward from a solid central core node, dispersing incoming red vector arrows into subtle background grid pixels."
+    },
+    {
+      "text": "Mastering quiet internal poise keeps you perfectly grounded through every surrounding crisis.",
+      "headline": "STAYS GROUNDED UNDER PRESSURE",
+      "highlight_word": "GROUNDED",
+      "tag": "07 // RESOLUTION",
+      "metric_label": "EQUILIBRIUM: 100%",
+      "character_mood": "celebrate",
+      "bubble_text": "Remain calm always.",
+      "custom_visual_brief": "Clean Swiss typography grid displaying a steady emerald equilibrium wave alongside a perfectly stabilized, illuminated central spherical icon."
+    }
+  ],
+  "visual_system": {
+    "name": "Swiss Editorial Split",
+    "layout_mode": "editorial_split",
+    "bg_mode": "paper_grid",
+    "font_heading": "Impact, 'Arial Black', sans-serif",
+    "bg_dark": "#090A0F",
+    "bg_mid": "#141824",
+    "accent": "#F97316",
+    "highlight": "#FACC15"
+  },
+  "character": {
+    "id": "sage",
+    "name": "Sage",
+    "shape": "droplet",
+    "color": "#34D399",
+    "color_dark": "#059669",
+    "accent": "#A7F3D0",
+    "voice": "en-US-ChristopherNeural",
+    "rate": "-4%",
+    "pitch": "-3Hz",
+    "personality": "Calm, minimalist, and deeply insightful droplet. Speaks with quiet clarity and stoic wisdom."
+  }
+}

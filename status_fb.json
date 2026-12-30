@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.5] Naskah Miso siap!"
+      "bubble": "[Lvl.5] Naskah Sage siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.6] Video Miso siap upload!"
+      "bubble": "[Lvl.7] Video Sage siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,10 +39,10 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Kinetic Impedance Threshold",
+      "title": "The Tuned Mass Damper Protocol",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 430124,
-      "dub_type": "MISO (blob) • 8 Scenes"
+      "engagement_score": 437643,
+      "dub_type": "SAGE (droplet) • 7 Scenes"
     }
   ],
   "latest_seo": {
@@ -51,6 +51,12 @@
     "host_character": "Bolt"
   },
   "logs": [
+    "[01:40:21 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"AWypvRy4S60YZiSxFN-jjUU\"}}",
+    "[01:40:21 WIB] BERHASIL! Tari (Lvl.7) merender Reel 46.4s dengan host Sage.",
+    "[01:38:20 WIB] Tari merender 'The Tuned Mass Damper Protocol' (Host: Sage, 46.4s @ 30fps, mode=custom)...",
+    "[01:38:20 WIB] Tari (Lvl.6) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[01:30:17 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Tuned Mass Damper Protocol' (Host: Sage / droplet).",
+    "[01:22:53 WIB] Bos Jem menugaskan host 'Sage' (droplet) untuk Reel #1/5...",
     "[17:12:44 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"AnI1Q8dBHifhFxf4kvYyJqZ\"}}",
     "[17:12:44 WIB] BERHASIL! Tari (Lvl.6) merender Reel 45.0s dengan host Miso.",
     "[17:10:45 WIB] Tari merender 'The Kinetic Impedance Threshold' (Host: Miso, 45.0s @ 30fps, mode=custom)...",
@@ -79,20 +85,14 @@
     "[04:08:53 WIB] Tari (Lvl.5) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
     "[04:06:53 WIB] Raka (Lvl.4) menyerahkan storyboard 'The Silent Reciprocity Pendulum' (Host: Juno / capsule).",
     "[04:04:14 WIB] Bos Jem menugaskan host 'Juno' (capsule) untuk Reel #2/5...",
-    "[01:46:53 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Laminar Jet Equilibrium (Host: Sage)",
-    "[01:46:50 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[01:46:48 WIB] Maya membuka sesi unggah Graph API (Video ID: 1147582614983821)...",
-    "[01:46:46 WIB] BERHASIL! Tari (Lvl.5) merender Reel 49.2s dengan host Sage.",
-    "[01:44:33 WIB] Tari merender 'The Laminar Jet Equilibrium' (Host: Sage, 49.2s @ 30fps, mode=custom)...",
-    "[01:44:33 WIB] Tari (Lvl.5) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[01:43:04 WIB] Raka (Lvl.4) menyerahkan storyboard 'The Laminar Jet Equilibrium' (Host: Sage / droplet)."
+    "[01:46:53 WIB] SUKSES TAYANG [Motion Pulse FB #1/5]: The Laminar Jet Equilibrium (Host: Sage)"
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
   "daily_quota": {
-    "date": "2026-12-30",
-    "reels_count": 3
+    "date": "2026-12-31",
+    "reels_count": 0
   },
   "active_work": 0,
-  "last_updated": "2026-12-30 17:12:44 WIB"
+  "last_updated": "2026-12-31 01:40:21 WIB"
 }
