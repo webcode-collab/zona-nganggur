@@ -18,6 +18,14 @@ on:
         description: 'Mode uji tanpa upload ke Facebook (true/false)'
         required: false
         default: 'false'
+      mode_animasi:
+        description: 'Gaya animasi (story_chibi atau bisu)'
+        required: false
+        default: 'story_chibi'
+      tts_voice:
+        description: 'Suara VO Indonesia (id-ID-ArdiNeural / id-ID-GadisNeural)'
+        required: false
+        default: 'id-ID-ArdiNeural'
 
 permissions:
   contents: write
@@ -39,26 +47,36 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Install FFmpeg & Playwright
+      - name: Install FFmpeg, Playwright & edge-tts
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           pip install --upgrade pip
-          pip install playwright
+          pip install playwright edge-tts
           playwright install chromium
           playwright install-deps chromium
 
-      - name: Jalankan Karyawan AI Lantai 4 (Self-Riset & Self-Coding Visual)
+      - name: Jalankan Karyawan AI Lantai 4 (Self-Riset & Animasi Cerita)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID_NASIHAT }}
           FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN_NASIHAT }}
           FORCE_RUN: ${{ github.event.inputs.force_run || 'false' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          MODE_ANIMASI: ${{ github.event.inputs.mode_animasi || 'story_chibi' }}
+          TTS_VOICE: ${{ github.event.inputs.tts_voice || 'id-ID-ArdiNeural' }}
           RENDER_PRESET: 'medium'
           RENDER_CRF: '18'
         run: |
-          python worker_nasihat.py
+          python worker_nasihat_story.py
+
+      - name: Upload Pratinjau Video Saat DRY_RUN
+        if: ${{ success() && (github.event.inputs.dry_run == 'true') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lantai-4-preview-reels
+          path: output_reels.mp4
+          if-no-files-found: ignore
 
       - name: Upload Log FFmpeg Jika Gagal
         if: failure()
