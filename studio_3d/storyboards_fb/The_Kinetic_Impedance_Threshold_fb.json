@@ -1,0 +1,110 @@
+{
+  "topic": "The Kinetic Impedance Threshold",
+  "angle": "Mental Clarity, Overthinking & Decision Velocity",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "Ever feel like a simple decision turns into an exhausting mental spiral? When you overthink, your brain acts like a high-viscosity fluid trapped in a narrow chamber, bringing your momentum to a dead stop.\n\nBy capping your options and clearing unnecessary criteria, you lower kinetic impedance and instantly regain speed. How do you stop yourself from overthinking simple choices?\n\n#MotionPulse #MentalModels #Psychology #MentalClarity #DecisionMaking #Overthinking",
+  "segments": [
+    {
+      "text": "Hi, I'm Miso! Ever feel like your brain freezes when choosing simple options?",
+      "headline": "OVERTHINKING PARALYZES YOUR DECISIONS",
+      "highlight_word": "PARALYZES",
+      "tag": "01 // HOOK",
+      "metric_label": "MIND: LOCKED",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Miso!",
+      "custom_visual_brief": "Neon cyan stage platform floating in space. A glowing geometric brain icon pulses rapidly at center, surrounding itself with pulsating red warning rings."
+    },
+    {
+      "text": "When every tiny choice gets weighed endlessly, mental drag completely stalls motion.",
+      "headline": "ANALYSIS CREATES HEAVY DRAG",
+      "highlight_word": "DRAG",
+      "tag": "02 // TENSION",
+      "metric_label": "DRAG: 98%",
+      "character_mood": "thinking",
+      "bubble_text": "So much drag!",
+      "custom_visual_brief": "A transparent glass cylinder containing thick glowing magenta liquid. Multiple yellow vector force arrows press downward, slowly crushing a glowing core."
+    },
+    {
+      "text": "Imagine your thought flow passing through a pressurized kinetic impedance chamber today.",
+      "headline": "VISUALIZE THE IMPEDANCE CHAMBER",
+      "highlight_word": "IMPEDANCE",
+      "tag": "03 // MECHANIC",
+      "metric_label": "FLOW: RESTRICTED",
+      "character_mood": "pointing",
+      "bubble_text": "Check this out!",
+      "custom_visual_brief": "Mechanical blueprint layout showing glowing cyan fluid pipes converging into a narrow, illuminated neon choke point with dynamic pressure gauges."
+    },
+    {
+      "text": "Adding more variables thickens the fluid, bringing your decision velocity to zero.",
+      "headline": "EXTRA DATA SLOWS ACTION",
+      "highlight_word": "SLOWS",
+      "tag": "04 // FRICTION",
+      "metric_label": "VELOCITY: 0 RPM",
+      "character_mood": "alert",
+      "bubble_text": "Stuck in place!",
+      "custom_visual_brief": "Dense neon particles swarm around a central gear mechanism, turning the ambient lighting deep orange as the gears grind to a complete halt."
+    },
+    {
+      "text": "To restore momentum, you must cap criteria and vent off excess clutter.",
+      "headline": "CAP YOUR DECISION CRITERIA",
+      "highlight_word": "CAP",
+      "tag": "05 // PIVOT",
+      "metric_label": "BYPASS: READY",
+      "character_mood": "confident",
+      "bubble_text": "Breathe and reset!",
+      "custom_visual_brief": "Glowing green release valves open along the top edge of the kinetic chamber, releasing unwanted red particle vapor into dark space."
+    },
+    {
+      "text": "By clearing the channel, fluid streams freely and clear thinking returns fast.",
+      "headline": "RESTORE CLEAN FLUID FLOW",
+      "highlight_word": "FLOW",
+      "tag": "06 // CLARITY",
+      "metric_label": "FLOW: 100%",
+      "character_mood": "explaining",
+      "bubble_text": "Smooth and clear!",
+      "custom_visual_brief": "Bright electric-blue fluid surges cleanly through widened geometric conduits across the neon stage, emitting radiating ripples of light."
+    },
+    {
+      "text": "Smaller rule sets trigger instant movement without second guessing your initial impulse.",
+      "headline": "STRIKE WITH FAST VELOCITY",
+      "highlight_word": "VELOCITY",
+      "tag": "07 // VELOCITY",
+      "metric_label": "ACTION: INSTANT",
+      "character_mood": "celebrate",
+      "bubble_text": "Look at it go!",
+      "custom_visual_brief": "A neon kinetic flywheel accelerates instantly, shooting vivid yellow light streaks horizontally across the stage backdrop."
+    },
+    {
+      "text": "Trust your baseline rules, release overthinking, and let your momentum carry you.",
+      "headline": "MASTER THE VELOCITY THRESHOLD",
+      "highlight_word": "THRESHOLD",
+      "tag": "08 // LANDING",
+      "metric_label": "MIND: CLEAR",
+      "character_mood": "confident",
+      "bubble_text": "You got this!",
+      "custom_visual_brief": "Symmetrical glowing neon grid converges on a brilliant central starburst, surrounded by crisp HUD metrics pulsing in warm golden green."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  },
+  "character": {
+    "id": "miso",
+    "name": "Miso",
+    "shape": "blob",
+    "color": "#FB923C",
+    "color_dark": "#EA580C",
+    "accent": "#FED7AA",
+    "voice": "en-US-AriaNeural",
+    "rate": "+0%",
+    "pitch": "+3Hz",
+    "personality": "Warm, empathetic, and slightly playful blob. Relatable, calm, and gently points out everyday human habits without judging."
+  }
+}
