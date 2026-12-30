@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.5] Naskah Juno siap!"
+      "bubble": "[Lvl.5] Naskah Bolt siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.7] Video Juno siap upload!"
+      "bubble": "[Lvl.8] Video Bolt siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,10 +39,10 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Hydraulic Snubber Protocol",
+      "title": "The Hydraulic Surge Buffer",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 643280,
-      "dub_type": "JUNO (capsule) • 8 Scenes"
+      "engagement_score": 872199,
+      "dub_type": "BOLT (hexagon) • 7 Scenes"
     }
   ],
   "latest_seo": {
@@ -51,6 +51,12 @@
     "host_character": "Bolt"
   },
   "logs": [
+    "[05:27:18 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"AlVj7blMY14OZBrf5RCNHGm\"}}",
+    "[05:27:17 WIB] BERHASIL! Tari (Lvl.8) merender Reel 40.2s dengan host Bolt.",
+    "[05:25:50 WIB] Tari merender 'The Hydraulic Surge Buffer' (Host: Bolt, 40.2s @ 30fps, mode=custom)...",
+    "[05:25:50 WIB] Tari (Lvl.7) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[05:22:46 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Hydraulic Surge Buffer' (Host: Bolt / hexagon).",
+    "[05:17:03 WIB] Bos Jem menugaskan host 'Bolt' (hexagon) untuk Reel #1/5...",
     "[03:43:19 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"Ay2vBiIaSfj58eVwLiX-E0L\"}}",
     "[03:43:19 WIB] BERHASIL! Tari (Lvl.7) merender Reel 50.8s dengan host Juno.",
     "[03:41:04 WIB] Tari merender 'The Hydraulic Snubber Protocol' (Host: Juno, 50.8s @ 30fps, mode=custom)...",
@@ -79,13 +85,7 @@
     "[05:21:27 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
     "[05:21:22 WIB] Maya membuka sesi unggah Graph API (Video ID: 1615011977050886)...",
     "[05:21:21 WIB] BERHASIL! Tari (Lvl.6) merender Reel 41.8s dengan host Bolt.",
-    "[05:19:32 WIB] Tari merender 'The Decoy Bait Vector' (Host: Bolt, 41.8s @ 30fps, mode=custom)...",
-    "[05:19:32 WIB] Tari (Lvl.5) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[05:18:32 WIB] Raka (Lvl.4) menyerahkan storyboard 'The Decoy Bait Vector' (Host: Bolt / hexagon).",
-    "[05:18:01 WIB] Bos Jem menugaskan host 'Bolt' (hexagon) untuk Reel #3/5...",
-    "[04:10:50 WIB] SUKSES TAYANG [Motion Pulse FB #2/5]: The Silent Reciprocity Pendulum (Host: Juno)",
-    "[04:10:46 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[04:10:42 WIB] Maya membuka sesi unggah Graph API (Video ID: 1186430773799503)..."
+    "[05:19:32 WIB] Tari merender 'The Decoy Bait Vector' (Host: Bolt, 41.8s @ 30fps, mode=custom)..."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
@@ -94,5 +94,5 @@
     "reels_count": 0
   },
   "active_work": 0,
-  "last_updated": "2026-12-31 03:43:19 WIB"
+  "last_updated": "2026-12-31 05:27:18 WIB"
 }

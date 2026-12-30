@@ -1,0 +1,100 @@
+{
+  "topic": "The Hydraulic Surge Buffer",
+  "angle": "Stoic & Tactical Emotional Control Under Pressure",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "High pressure situations can break your momentum if you react without a system. When tension spikes unexpectedly, tactical stoics don't vent immediately—they activate a surge buffer to turn chaos into controlled power.\n\nLearn how to absorb high-stress spikes without blowing your leverage. How do you keep your cool under intense pressure?\n\n#MotionPulse #MentalModels #Psychology #Stoicism #EmotionalControl #HighPerformance",
+  "segments": [
+    {
+      "text": "Hi, I am Bolt! When high pressure strikes, reacting instantly destroys your momentum completely.",
+      "headline": "STOP REACTING TO PRESSURE",
+      "highlight_word": "PRESSURE",
+      "tag": "01 // HOOK",
+      "metric_label": "PRESSURE: CRITICAL",
+      "character_mood": "alert",
+      "bubble_text": "Hi, I'm Bolt!",
+      "custom_visual_brief": "A high-contrast neon cyan pipeline glowing under heavy red pressure pulses, vibrating violently with floating glowing geometric sparks."
+    },
+    {
+      "text": "Uncontrolled emotional spikes cause sudden hydraulic shock inside your mental operating system.",
+      "headline": "SPIKES CAUSE SYSTEM SHOCK",
+      "highlight_word": "SHOCK",
+      "tag": "02 // CRISIS",
+      "metric_label": "SURGE: 980 PSI",
+      "character_mood": "pointing",
+      "bubble_text": "Feel that spike?",
+      "custom_visual_brief": "Red pulse wave racing down a neon orange geometric conduit, causing stress fracturing icons along the pipe wall."
+    },
+    {
+      "text": "Most people vent immediately, burning bridge infrastructure and blowing up strategic leverage.",
+      "headline": "DON'T VENT TOO EARLY",
+      "highlight_word": "VENT",
+      "tag": "03 // TRAP",
+      "metric_label": "LEVERAGE: LOST",
+      "character_mood": "thinking",
+      "bubble_text": "Rookie mistake!",
+      "custom_visual_brief": "Pipeline rupturing at a weak joint, spraying jagged magenta particle arcs into dark empty space."
+    },
+    {
+      "text": "Tactical stoics activate a surge buffer chamber to absorb initial pressure shocks safely.",
+      "headline": "ACTIVATE SURGE BUFFER CHAMBER",
+      "highlight_word": "BUFFER",
+      "tag": "04 // MECHANIC",
+      "metric_label": "BUFFER: ACTIVE",
+      "character_mood": "explaining",
+      "bubble_text": "Absorb it first!",
+      "custom_visual_brief": "A glowing cyan cylinder expands upward from the main pipe, drawing red shockwaves into a calm blue swirling fluid chamber."
+    },
+    {
+      "text": "The temporary holding chamber converts volatile emotional chaos into controlled potential energy.",
+      "headline": "CONVERT CHAOS INTO POWER",
+      "highlight_word": "POWER",
+      "tag": "05 // CONTROL",
+      "metric_label": "ENERGY: CONVERTED",
+      "character_mood": "confident",
+      "bubble_text": "Lock it down!",
+      "custom_visual_brief": "Red chaotic particles enter the chamber and compress into steady glowing gold energy rings rotating smoothly."
+    },
+    {
+      "text": "Bleed off excess tension slowly while executing your preplanned objective with precision.",
+      "headline": "BLEED TENSION WITH PRECISION",
+      "highlight_word": "PRECISION",
+      "tag": "06 // EXECUTION",
+      "metric_label": "BLEED: CONTROLLED",
+      "character_mood": "pointing",
+      "bubble_text": "Strike right now!",
+      "custom_visual_brief": "A small metered needle valve releases thin laser-straight green beams, stabilizing the central geometric core."
+    },
+    {
+      "text": "Master emotional buffering today, crush panic under pressure, and dominate every room.",
+      "headline": "DOMINATE UNDER HEAVY PRESSURE",
+      "highlight_word": "DOMINATE",
+      "tag": "07 // SHIFT",
+      "metric_label": "CONTROL: 100%",
+      "character_mood": "celebrate",
+      "bubble_text": "Own the moment!",
+      "custom_visual_brief": "The central hexagon core radiates brilliant neon blue and gold shockwaves, stabilizing all floating stage platforms."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  },
+  "character": {
+    "id": "bolt",
+    "name": "Bolt",
+    "shape": "hexagon",
+    "color": "#FACC15",
+    "color_dark": "#CA8A04",
+    "accent": "#FEF08A",
+    "voice": "en-US-GuyNeural",
+    "rate": "+5%",
+    "pitch": "+2Hz",
+    "personality": "High-energy, direct, and action-focused hexagon. Cuts through overthinking and pushes the viewer to act immediately."
+  }
+}
