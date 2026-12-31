@@ -1,0 +1,120 @@
+{
+  "topic": "The Cognitive Salience Sieve",
+  "angle": "Deep Work, Attention & Dopamine Mechanics",
+  "art_direction": "Swiss Editorial Split",
+  "fb_caption": "Ever feel like a single phone buzzing completely destroys your train of thought? Your brain uses a salience sieve to filter incoming stimulation, but constant notifications clog the mesh with low-value dopamine signals.\n\nBy starving cheap distractions, you recalibrate your baseline focus and unlock sustained flow states. How many minutes can you stay locked in deep work without checking your phone? Let us know below!\n\n#MotionPulse #MentalModels #Psychology #DeepWork #DopamineMechanics #FocusHacks",
+  "segments": [
+    {
+      "text": "Hi, I'm Pip! Ever wonder why a single notification completely ruins your deep workflow?",
+      "headline": "STOP THE ATTENTION LEAK",
+      "highlight_word": "ATTENTION",
+      "tag": "01 // HOOK",
+      "metric_label": "DOPAMINE: 45%",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Pip!",
+      "custom_visual_brief": "Swiss grid layout with a pulsing glowing cyan circle centered inside a stark black vector frame. A sharp red directional ray strikes the circle, causing minor wave ripples across a background grid."
+    },
+    {
+      "text": "Every quick notification creates a massive spike in your brain's salience system.",
+      "headline": "THE CHEAP SIGNAL SPIKE",
+      "highlight_word": "SIGNAL",
+      "tag": "02 // BAIT",
+      "metric_label": "NOISE: HIGH",
+      "character_mood": "alert",
+      "bubble_text": "Too much noise!",
+      "custom_visual_brief": "A vertical grid splits into dual panels. The left panel shows a rapidly fluctuating high-frequency spike wave in neon crimson, straining the editorial grid boundaries."
+    },
+    {
+      "text": "Think of your focus like a fine mechanical sieve filtering cognitive inputs.",
+      "headline": "THE SALIENCE SIEVE MODEL",
+      "highlight_word": "SIEVE",
+      "tag": "03 // REVEAL",
+      "metric_label": "MESH: ACTIVE",
+      "character_mood": "pointing",
+      "bubble_text": "Look closely here!",
+      "custom_visual_brief": "A crisp white horizontal sieve mesh appears in center frame. Soft blue geometric particles filter through smoothly from top to bottom."
+    },
+    {
+      "text": "Switching tasks floods the mesh with chaotic noise, clogging your mental throughput.",
+      "headline": "CLOGGING THE DENSE MESH",
+      "highlight_word": "CLOGGING",
+      "tag": "04 // PROBLEM",
+      "metric_label": "FLOW: BLOCKED",
+      "character_mood": "thinking",
+      "bubble_text": "Oh no, clogged!",
+      "custom_visual_brief": "Red irregular vector triangles jam into the geometric mesh openings, causing the downward particle stream to completely stall."
+    },
+    {
+      "text": "Dopamine is not the reward, but the force that opens the sieve.",
+      "headline": "DOPAMINE CONTROLS THE GATE",
+      "highlight_word": "GATE",
+      "tag": "05 // MECHANIC",
+      "metric_label": "GATE: OPENING",
+      "character_mood": "explaining",
+      "bubble_text": "It's the key!",
+      "custom_visual_brief": "A bold mechanical aperture ring rotates smoothly in center layout, enlarging the central passageway while Swiss typographic markers align."
+    },
+    {
+      "text": "High baseline dopamine keeps the apertures wide, allowing complex deep thought flow.",
+      "headline": "SUSTAINED HIGH BASELINE FLOW",
+      "highlight_word": "BASELINE",
+      "tag": "06 // INSIGHT",
+      "metric_label": "DEPTH: MAXIMUM",
+      "character_mood": "confident",
+      "bubble_text": "Pure clear flow!",
+      "custom_visual_brief": "Large golden geometric streams pass effortlessly through wide parallel slots in a clean, high-contrast Swiss grid backdrop."
+    },
+    {
+      "text": "Starve the cheap triggers to reset your mesh sensitivity within twenty minutes.",
+      "headline": "RESET YOUR SENSITIVITY MESH",
+      "highlight_word": "RESET",
+      "tag": "07 // STRATEGY",
+      "metric_label": "RESET: 80%",
+      "character_mood": "pointing",
+      "bubble_text": "Wait twenty mins!",
+      "custom_visual_brief": "A countdown arc sweeps clockwise around the central sieve lattice, clearing away red obstruction shapes until the lines shine pristine cyan."
+    },
+    {
+      "text": "Clear sieves process difficult ideas effortlessly without craving quick digital distraction fixes.",
+      "headline": "EFFORTLESS DEEP WORK STATE",
+      "highlight_word": "EFFORTLESS",
+      "tag": "08 // PROOF",
+      "metric_label": "STATE: LOCK",
+      "character_mood": "celebrate",
+      "bubble_text": "Super clean focus!",
+      "custom_visual_brief": "A dynamic dual-tone split frame displays glowing geometric pulses moving in perfect rhythmic alignment through a structured grid."
+    },
+    {
+      "text": "Protect your sieve today by turning off notifications before launching deep work.",
+      "headline": "PROTECT YOUR SIEVE NOW",
+      "highlight_word": "PROTECT",
+      "tag": "09 // ACTION",
+      "metric_label": "SHIELD: ON",
+      "character_mood": "confident",
+      "bubble_text": "Try this today!",
+      "custom_visual_brief": "A thick white protective circular barrier expands around a solid central geometric node, repelling incoming red accent lines."
+    }
+  ],
+  "visual_system": {
+    "name": "Swiss Editorial Split",
+    "layout_mode": "editorial_split",
+    "bg_mode": "paper_grid",
+    "font_heading": "Impact, 'Arial Black', sans-serif",
+    "bg_dark": "#090A0F",
+    "bg_mid": "#141824",
+    "accent": "#F97316",
+    "highlight": "#FACC15"
+  },
+  "character": {
+    "id": "pip",
+    "name": "Pip",
+    "shape": "robot",
+    "color": "#38BDF8",
+    "color_dark": "#0284C7",
+    "accent": "#7DD3FC",
+    "voice": "en-US-AndrewNeural",
+    "rate": "+2%",
+    "pitch": "+6Hz",
+    "personality": "Curious, friendly, and upbeat little robot. Uses simple, punchy analogies and sounds genuinely excited to decode how the brain works."
+  }
+}

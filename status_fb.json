@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.5] Naskah Bolt siap!"
+      "bubble": "[Lvl.5] Naskah Pip siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.8] Video Bolt siap upload!"
+      "bubble": "[Lvl.8] Video Pip siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,10 +39,10 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Hydraulic Surge Buffer",
+      "title": "The Cognitive Salience Sieve",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 872199,
-      "dub_type": "BOLT (hexagon) • 7 Scenes"
+      "engagement_score": 625306,
+      "dub_type": "PIP (robot) • 9 Scenes"
     }
   ],
   "latest_seo": {
@@ -51,6 +51,12 @@
     "host_character": "Bolt"
   },
   "logs": [
+    "[11:59:37 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"Ak5rVXzV1OyABzCacGQ1br_\"}}",
+    "[11:59:37 WIB] BERHASIL! Tari (Lvl.8) merender Reel 42.8s dengan host Pip.",
+    "[11:57:45 WIB] Tari merender 'The Cognitive Salience Sieve' (Host: Pip, 42.8s @ 30fps, mode=custom)...",
+    "[11:57:45 WIB] Tari (Lvl.8) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[11:55:04 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Cognitive Salience Sieve' (Host: Pip / robot).",
+    "[11:48:56 WIB] Bos Jem menugaskan host 'Pip' (robot) untuk Reel #1/5...",
     "[05:27:18 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"AlVj7blMY14OZBrf5RCNHGm\"}}",
     "[05:27:17 WIB] BERHASIL! Tari (Lvl.8) merender Reel 40.2s dengan host Bolt.",
     "[05:25:50 WIB] Tari merender 'The Hydraulic Surge Buffer' (Host: Bolt, 40.2s @ 30fps, mode=custom)...",
@@ -79,13 +85,7 @@
     "[11:50:56 WIB] BERHASIL! Tari (Lvl.6) merender Reel 47.6s dengan host Pip.",
     "[11:48:47 WIB] Tari merender 'The Differential Pressure Damper' (Host: Pip, 47.6s @ 30fps, mode=custom)...",
     "[11:48:47 WIB] Tari (Lvl.6) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[11:44:13 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Differential Pressure Damper' (Host: Pip / robot).",
-    "[11:43:24 WIB] Bos Jem menugaskan host 'Pip' (robot) untuk Reel #4/5...",
-    "[05:21:29 WIB] SUKSES TAYANG [Motion Pulse FB #3/5]: The Decoy Bait Vector (Host: Bolt)",
-    "[05:21:27 WIB] Maya menyelesaikan transfer video MP4, menerbitkan Reel ke publik...",
-    "[05:21:22 WIB] Maya membuka sesi unggah Graph API (Video ID: 1615011977050886)...",
-    "[05:21:21 WIB] BERHASIL! Tari (Lvl.6) merender Reel 41.8s dengan host Bolt.",
-    "[05:19:32 WIB] Tari merender 'The Decoy Bait Vector' (Host: Bolt, 41.8s @ 30fps, mode=custom)..."
+    "[11:44:13 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Differential Pressure Damper' (Host: Pip / robot)."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
@@ -94,5 +94,5 @@
     "reels_count": 0
   },
   "active_work": 0,
-  "last_updated": "2026-12-31 05:27:18 WIB"
+  "last_updated": "2026-12-31 11:59:37 WIB"
 }
