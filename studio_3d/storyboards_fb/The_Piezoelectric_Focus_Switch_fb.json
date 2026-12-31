@@ -1,0 +1,110 @@
+{
+  "topic": "The Piezoelectric Focus Switch",
+  "angle": "Deep Work, Attention & Dopamine Mechanics",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "Constant notifications and cheap dopamine hits are shattering your attention span, leaving you exhausted without actually finishing anything meaningful. It is time to drop the distractions and compress your raw focus into absolute unbreakable clarity.\n\nHow long can you work without checking your phone? Drop your record below and hit follow for more raw mental frameworks!\n\n#MotionPulse #MentalModels #Psychology #DeepWork #Focus #DopamineDetox",
+  "segments": [
+    {
+      "text": "Hi, I'm Bolt. Cheap dopamine spikes fracture your attention into endless tiny pieces.",
+      "headline": "STOP THE SCROLL",
+      "highlight_word": "STOP",
+      "tag": "01 // HOOK",
+      "metric_label": "FOCUS: 12%",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Bolt!",
+      "custom_visual_brief": "A glowing neon hexagon sits center-upper. Below it, a vertical glass rod shatters into glowing fragments under erratic strobe flashes."
+    },
+    {
+      "text": "Every notification acts like a tiny hammer smashing against your pure cognitive bandwidth.",
+      "headline": "CONSTANT SHATTERING HITS",
+      "highlight_word": "SHATTERING",
+      "tag": "02 // STRESS",
+      "metric_label": "LOAD: 98%",
+      "character_mood": "alert",
+      "bubble_text": "So noisy!",
+      "custom_visual_brief": "Neon red pulse waves repeatedly strike a glowing quartz crystal floating in the upper center, causing micro-fractures to spread outward."
+    },
+    {
+      "text": "We need a piezoelectric mechanical shift to compress scattered impulses into raw voltage.",
+      "headline": "APPLY THE PRESSURE",
+      "highlight_word": "PRESSURE",
+      "tag": "03 // SHIFT",
+      "metric_label": "FORCE: HIGH",
+      "character_mood": "thinking",
+      "bubble_text": "Compress it.",
+      "custom_visual_brief": "Two massive neon plates squeeze inward from top and bottom around the fractured crystal, forcing glowing blue energy lines to align."
+    },
+    {
+      "text": "Mechanical stress applied to quartz instantly generates concentrated electrical current for deep work.",
+      "headline": "GENERATE CLEAN ENERGY",
+      "highlight_word": "ENERGY",
+      "tag": "04 // PROCESS",
+      "metric_label": "VOLT: PEAK",
+      "character_mood": "confident",
+      "bubble_text": "Pure voltage!",
+      "custom_visual_brief": "The squeezed crystal pulses with bright cyan neon light, shooting sharp lightning streams upward toward a central accumulation node."
+    },
+    {
+      "text": "Isolate your workspace to eliminate random friction and lock out external distraction triggers.",
+      "headline": "ISOLATE YOUR WORKSPACE",
+      "highlight_word": "ISOLATE",
+      "tag": "05 // DEFENSE",
+      "metric_label": "SHIELD: ON",
+      "character_mood": "pointing",
+      "bubble_text": "Lock it out.",
+      "custom_visual_brief": "A heavy neon bulkhead drops down from the top edge, forming a solid iridescent dome that completely seals off the central crystal."
+    },
+    {
+      "text": "Channel this compressed voltage strictly into one high value task without looking away.",
+      "headline": "CHANNEL THE BEAM",
+      "highlight_word": "CHANNEL",
+      "tag": "06 // ACTION",
+      "metric_label": "FLOW: 99%",
+      "character_mood": "explaining",
+      "bubble_text": "Stay locked.",
+      "custom_visual_brief": "The scattered electric arcs converge into a single, blinding laser beam shooting vertically through the upper center of the stage."
+    },
+    {
+      "text": "Deep work is not about working harder, it is about keeping your voltage concentrated.",
+      "headline": "CONCENTRATE YOUR VOLTAGE",
+      "highlight_word": "CONCENTRATE",
+      "tag": "07 // PRINCIPLE",
+      "metric_label": "POWER: MAX",
+      "character_mood": "confident",
+      "bubble_text": "Pure power!",
+      "custom_visual_brief": "The laser beam widens and stabilizes into a pulsing column of pure electric blue neon, illuminating clean geometric grid lines below."
+    },
+    {
+      "text": "Cut the cheap dopamine, lock the crystal, and dominate your most important daily tasks.",
+      "headline": "DOMINATE YOUR DAY",
+      "highlight_word": "DOMINATE",
+      "tag": "08 // EXECUTE",
+      "metric_label": "STATUS: DONE",
+      "character_mood": "celebrate",
+      "bubble_text": "You got this!",
+      "custom_visual_brief": "The central neon hexagon flashes brilliant white, sending a clean shockwave across the grid as all secondary particles lock into place."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  },
+  "character": {
+    "id": "bolt",
+    "name": "Bolt",
+    "shape": "hexagon",
+    "color": "#FACC15",
+    "color_dark": "#CA8A04",
+    "accent": "#FEF08A",
+    "voice": "en-US-GuyNeural",
+    "rate": "+5%",
+    "pitch": "+2Hz",
+    "personality": "High-energy, direct, and action-focused hexagon. Cuts through overthinking and pushes the viewer to act immediately."
+  }
+}
