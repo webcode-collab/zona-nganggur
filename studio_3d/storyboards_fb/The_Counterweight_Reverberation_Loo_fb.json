@@ -1,0 +1,100 @@
+{
+  "topic": "The Counterweight Reverberation Loop",
+  "angle": "Systems Thinking & Second-Order Consequences",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "Every time you implement a quick fix without looking downstream, the system absorbs that energy and redirects it somewhere else. First-order thinking celebrates solving today's annoyance, but second-order effects determine whether tomorrow turns into an outright disaster.\n\nWhen we pause to map feedback loops before pulling levers, we prevent yesterday's quick remedy from becoming today's major crisis. Have you ever fixed a small workplace or life problem only to accidentally trigger a much bigger one?\n\n#MotionPulse #MentalModels #Psychology #SystemsThinking #DecisionMaking #ProblemSolving",
+  "segments": [
+    {
+      "text": "Hi, I'm Miso. When we rush quick fixes, unseen ripples multiply downstream.",
+      "headline": "QUICK FIXES CAUSE RIPPLES",
+      "highlight_word": "RIPPLES",
+      "tag": "01 // HOOK",
+      "metric_label": "CASCADE: ACTIVE",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Miso!",
+      "custom_visual_brief": "Centered on an elevated dark stage, a luminous neon cyan toggle flips downward abruptly, sending concentric neon magenta pulse rings radiating across a grid plane."
+    },
+    {
+      "text": "You patch one visible leak, but pressure silently builds inside another pipe.",
+      "headline": "PATCHING ONLY SURFACE FLAWS",
+      "highlight_word": "SURFACE",
+      "tag": "02 // TENSION",
+      "metric_label": "PRESSURE: +140%",
+      "character_mood": "alert",
+      "bubble_text": "Look deeper!",
+      "custom_visual_brief": "An upper isometric neon manifold where a glowing clamp seals a cracked conduit, causing adjacent amber pipeline segments to swell and flash under surging pressure."
+    },
+    {
+      "text": "Direct solutions fix today, yet unexpected downstream consequences trigger tomorrow's larger crisis.",
+      "headline": "CONSEQUENCES ECHO OVER TIME",
+      "highlight_word": "ECHO",
+      "tag": "03 // REVEAL",
+      "metric_label": "DELAY: 48 HOURS",
+      "character_mood": "thinking",
+      "bubble_text": "Notice delays!",
+      "custom_visual_brief": "Split horizontal timeline tracks in neon teal; the upper path shows an immediate calm flatline while the delayed lower track builds into an erratic purple sine wave."
+    },
+    {
+      "text": "Systems absorb instant interventions by transferring hidden tension into weaker adjacent nodes.",
+      "headline": "TENSION SHIFTS ACROSS NODES",
+      "highlight_word": "SHIFTS",
+      "tag": "04 // DYNAMICS",
+      "metric_label": "LOAD: REDISTRIBUTED",
+      "character_mood": "pointing",
+      "bubble_text": "It shifts away!",
+      "custom_visual_brief": "A multi-node kinetic web where the central node relaxes into soft blue, simultaneously pulling four outer perimeter nodes into taut, vibrating neon amber tension cables."
+    },
+    {
+      "text": "Treating symptoms without mapping feedback loops guarantees an even larger emergency later.",
+      "headline": "SYMPTOM FIXES PROVOKE CRISES",
+      "highlight_word": "CRISES",
+      "tag": "05 // WARNING",
+      "metric_label": "FEEDBACK: CRITICAL",
+      "character_mood": "alert",
+      "bubble_text": "Dangerous trap!",
+      "custom_visual_brief": "A heavy circular snubber valve slams shut on stage, immediately causing secondary containment chambers behind it to flash hot neon crimson with sharp directional force arrows."
+    },
+    {
+      "text": "Instead, ask what happens next before pulling any fast operational lever.",
+      "headline": "ALWAYS ASK WHAT NEXT",
+      "highlight_word": "WHAT",
+      "tag": "06 // SHIFT",
+      "metric_label": "HORIZON: EXPANDED",
+      "character_mood": "confident",
+      "bubble_text": "Pause and map!",
+      "custom_visual_brief": "A glowing holographic dial revolves smoothly above the stage, projecting three successive concentric orbital rings that highlight first, second, and third-order ripple horizons."
+    },
+    {
+      "text": "True clarity emerges when you anticipate the ripple before releasing the stone.",
+      "headline": "MASTER THE SECOND ORDER",
+      "highlight_word": "MASTER",
+      "tag": "07 // MASTERY",
+      "metric_label": "STABILITY: OPTIMAL",
+      "character_mood": "celebrate",
+      "bubble_text": "You got this!",
+      "custom_visual_brief": "A balanced kinetic mobile floating centrally with dual counterweights softly orbiting in synchronized harmonic rhythm, emitting steady cyan and warm gold radial luminescence."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  },
+  "character": {
+    "id": "miso",
+    "name": "Miso",
+    "shape": "blob",
+    "color": "#FB923C",
+    "color_dark": "#EA580C",
+    "accent": "#FED7AA",
+    "voice": "en-US-AriaNeural",
+    "rate": "+0%",
+    "pitch": "+3Hz",
+    "personality": "Warm, empathetic, and slightly playful blob. Relatable, calm, and gently points out everyday human habits without judging."
+  }
+}
