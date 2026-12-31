@@ -1,0 +1,87 @@
+{
+  "episode_number": 53,
+  "topic": "Trik Perkalian Angka dengan 19 Cepat",
+  "alasan_riset": "Soal perkalian angka 19 sering muncul di Tes CPNS (TIU), UTBK-SNBT, dan Psikotes Kerja untuk menguji kecepatan berhitung tanpa kalkulator. Trik mengubah 19 menjadi (20 - 1) sangat praktis dan menghemat waktu berhitung hingga 80%.",
+  "hook_style": "Trik Kilat Psikotes CPNS Perkalian Sembilan Belas",
+  "visual_concept": "Mint Cyber Precision Matrix",
+  "challenge_question": "45 × 19 = ?",
+  "challenge_answer": "855",
+  "art_direction": "Mint Emerald Cyber Dynamics",
+  "visual_system": {
+    "name": "Mint Emerald Cyber Dynamics",
+    "bg_dark": "#0D1117",
+    "bg_card": "#161B22",
+    "accent": "#2DD4BF",
+    "highlight": "#F43F5E",
+    "success": "#10B981"
+  },
+  "fb_caption": "Bikin perkalian 19 jadi gampang banget tanpa kalkulator! 🚀 Cocok buat yang mau tes CPNS & Psikotes! Coba tebak: 45 × 19 = ? Tulis jawabanmu di komentar sebelum waktu habis! Jangan lupa follow akun ini ya! #matematika #trikhitungcepat #tescpns #tiucpns #psikotes #mathhacks #belajarmatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TES CPNS 3 DETIK",
+      "headline": "35 × 19 = ? TULIS JAWABANMU!",
+      "visual_main": "35 × 19 = ?",
+      "visual_sub": "Hitung Mundur: 3.. 2.. 1..",
+      "voice_text": "Berapa tiga puluh lima dikali sembilan belas? Tulis jawabanmu di komentar sebelum waktu habis!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL PSIKOTES",
+      "headline": "JANGAN PAKAI POROGAPIT!",
+      "visual_main": "35 × 19",
+      "visual_sub": "Ubah 19 Jadi (20 - 1)",
+      "voice_text": "Masih ngitung susun ke bawah? Lama banget! Ubah sembilan belas jadi dua puluh dikurangi satu.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 3,
+      "badge": "TRIK RAHASIA",
+      "headline": "LANGKAH 1: KALI DUA PULUH",
+      "visual_main": "35 × 20 = 700",
+      "visual_sub": "Tinggal 35 × 2 Lalu Tambah Nol",
+      "voice_text": "Pertama, tiga puluh lima dikali dua puluh sama dengan tujuh ratus.",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2: KURANGI",
+      "headline": "700 - 35 = 665",
+      "visual_main": "HASIL = 665",
+      "visual_sub": "Selesai Dalam 3 Detik!",
+      "voice_text": "Kedua, kurangi tujuh ratus dengan tiga puluh lima. Hasilnya enam ratus enam puluh lima! Gampang banget kan?",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN PENONTON",
+      "headline": "BERAPA JAWABAN 45 × 19?",
+      "visual_main": "45 × 19 = ?",
+      "visual_sub": "Jawab di Kolom Komentar!",
+      "voice_text": "Sekarang giliran kamu! Berapa empat puluh lima dikali sembilan belas? Tulis jawabanmu di komentar!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW UNTUK TRIK LAIN",
+      "headline": "KUPAS TUNTAS MATEMATIKA",
+      "visual_main": "LIKE & FOLLOW",
+      "visual_sub": "Math Trick Every Day",
+      "voice_text": "Mau jago hitung cepat buat tes CPNS dan psikotes? jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    }
+  ]
+}
