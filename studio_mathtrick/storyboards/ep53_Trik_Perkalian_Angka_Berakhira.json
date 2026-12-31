@@ -1,0 +1,87 @@
+{
+  "episode_number": 53,
+  "topic": "Trik Perkalian Angka Berakhiran 9 Cepat",
+  "alasan_riset": "Soal perkalian angka berakhiran 19 atau berakhiran 9 sangat sering diuji dalam tes psikotes kerja, CPNS, dan UTBK SNBT. Banyak peserta menghabiskan waktu berhitung susun kebawah, padahal dengan trik pembulatan puluhan, soal ini bisa diselesaikan dalam hitungan detik tanpa kalkulator.",
+  "hook_style": "Trik Kilat Hitung Cepat Perkalian 19 di CPNS dan Psikotes",
+  "visual_concept": "cyberpunk_holographic_vector_grid",
+  "challenge_question": "35 × 19 = ?",
+  "challenge_answer": "665",
+  "art_direction": "Holographic Cyan Velocity Matrix",
+  "visual_system": {
+    "name": "Holographic Cyan Velocity Matrix",
+    "bg_dark": "#080F1E",
+    "bg_card": "#0F1C36",
+    "accent": "#06B6D4",
+    "highlight": "#F43F5E",
+    "success": "#10B981"
+  },
+  "fb_caption": "Trik rahasia perkalian angka 19 tanpa kalkulator dalam 3 detik! 🧠✨ Cocok banget buat persiapan tes CPNS, UTBK, dan psikotes kerja. Berapa jawaban dari 35 × 19? Tulis jawabanmu di kolom komentar dan jangan lupa follow akun ini ya!\n\n#MathTrick #TrikMatematika #HitungCepat #CPNS2026 #UTBK2026 #PsikotesKerja #BelajarMatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TES 3 DETIK",
+      "headline": "HITUNG TANPA KALKULATOR!",
+      "visual_main": "42 × 19 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar sebelum waktu habis!",
+      "voice_text": "Bisa hitung empat puluh dua dikali sembilan belas dalam tiga detik? Tulis jawabanmu di komentar sebelum waktu habis!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "TRIK RAHASIA",
+      "headline": "PERKALIAN ANGKA 19",
+      "visual_main": "42 × 19",
+      "visual_sub": "Ubah 19 Jadi (20 - 1)",
+      "voice_text": "Tenang, perkalian berakhiran sembilan belas punya trik rahasia yang bikin hitungan super cepat!",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 3,
+      "badge": "LANGKAH 1",
+      "headline": "KALIKAN DENGAN 20",
+      "visual_main": "42 × 20 = 840",
+      "visual_sub": "Lebih mudah & cepat!",
+      "voice_text": "Langkah pertama, ubah sembilan belas jadi dua puluh! Kalikan empat puluh dua dengan dua puluh, hasilnya delapan ratus empat puluh.",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 4,
+      "badge": "LANGKAH 2",
+      "headline": "KURANGI ANGKA ASLI",
+      "visual_main": "840 - 42 = 798",
+      "visual_sub": "Hasil Akhir: 798 🎉",
+      "voice_text": "Langkah kedua, kurangi delapan ratus empat puluh dengan empat puluh dua. Hasil akhirnya tujuh ratus sembilan puluh delapan! Mudah banget kan?",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN REELS",
+      "headline": "COBA KERJAKAN SOAL INI!",
+      "visual_main": "35 × 19 = ?",
+      "visual_sub": "Berapa Jawabanmu?",
+      "voice_text": "Sekarang giliran kamu! Berapa hasil dari tiga puluh lima dikali sembilan belas? Kerjakan pakai trik tadi!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 6,
+      "badge": "JANGAN LUPA",
+      "headline": "SPAM JAWABAN DI KOMENTAR!",
+      "visual_main": "35 × 19 = 665",
+      "visual_sub": "Tulis jawabanmu sekarang!",
+      "voice_text": "Tulis jawabanmu di kolom komentar sekarang, dan jangan lupa follow akun ini ya!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.2
+    }
+  ]
+}

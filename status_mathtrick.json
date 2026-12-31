@@ -5,7 +5,7 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Riset Ep 53: 'Trik Penjumlahan Der...' siap!"
+      "bubble": "Riset Ep 53: 'Trik Perkalian Angka...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -38,6 +38,11 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[13:14:03 WIB] Kendala produksi Math Trick Ep 53: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"ArjE8gjcMHbXyh40_QlOHB-\"}}",
+    "[13:14:03 WIB] BERHASIL! Video unik Ep 53 selesai dirender (52.9 detik).",
+    "[13:12:12 WIB] Tari merender Hybrid Engine Ep 53 (percobaan 1/3)...",
+    "[13:10:37 WIB] Raka selesai riset mandiri Ep 53: 'Trik Perkalian Angka Berakhiran 9 Cepat' (Soal perkalian angka berakhiran 19 atau berakhiran 9 sangat ).",
+    "[13:08:45 WIB] Bos Jem (Lv.5) memulai produksi Reel #1/5 (Episode 53)...",
     "[20:05:06 WIB] Kendala produksi Math Trick Ep 53: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"AnQFnR12QFpY2n9YThXo6xS\"}}",
     "[20:05:05 WIB] BERHASIL! Video unik Ep 53 selesai dirender (58.9 detik).",
     "[20:02:45 WIB] Tari merender Hybrid Engine Ep 53 (percobaan 1/3)...",
@@ -72,12 +77,7 @@
     "[13:15:32 WIB] Maya membuka sesi unggah Graph API (Video ID: 1662568295554461)...",
     "[13:15:32 WIB] BERHASIL! Video unik Ep 49 selesai dirender (47.9 detik).",
     "[13:13:26 WIB] Tari merender Hybrid Engine Ep 49 (percobaan 1/3)...",
-    "[13:12:32 WIB] Raka selesai riset mandiri Ep 49: 'Trik Pembagian 75 Cepat' (Pembagian dengan angka 75 sering muncul di tes psikotes kerj).",
-    "[13:12:04 WIB] Bos Jem (Lv.3) memulai produksi Reel #1/5 (Episode 49)...",
-    "[01:06:36 WIB] Bos Jem selesai belajar (Level 3): \"Awali visual 1 detik pertama dengan menampilkan soal angka secara utuh dan \"",
-    "[23:21:53 WIB] SUKSES TAYANG [Math Trick Ep 48 | #3/5]: Trik Perkalian Angka Berakhiran Lima Satuan Sama Puluhan Selisih Satu ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1598821558935182)",
-    "[23:21:47 WIB] Maya membuka sesi unggah Graph API (Video ID: 1598821558935182)...",
-    "[23:21:46 WIB] BERHASIL! Video unik Ep 48 selesai dirender (56.9 detik)."
+    "[13:12:32 WIB] Raka selesai riset mandiri Ep 49: 'Trik Pembagian 75 Cepat' (Pembagian dengan angka 75 sering muncul di tes psikotes kerj)."
   ],
   "channel_name": "Math Trick",
   "office_open": true,
@@ -92,5 +92,5 @@
     "title": "Trik Perkalian Angka Genap dengan 45 Cepat",
     "fb_url": "[https://www.facebook.com/reel/](https://www.facebook.com/reel/)1072226935896871"
   },
-  "last_updated": "2026-12-31 03:48:56 WIB"
+  "last_updated": "2026-12-31 13:14:03 WIB"
 }
