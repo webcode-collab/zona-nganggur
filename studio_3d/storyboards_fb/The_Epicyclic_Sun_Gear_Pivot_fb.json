@@ -1,0 +1,110 @@
+{
+  "topic": "The Epicyclic Sun Gear Pivot",
+  "angle": "Negotiation, Leverage & Social Dynamics",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "When a negotiation stalls, amateurs push harder on the outer perimeter while tacticians swap the central gear. The Epicyclic Sun Gear Pivot reveals that leverage isn't about raw torque—it's about controlling the planetary axis so everyone else revolves around your terms.\n\nStop wrestling with peripheral demands and reposition the underlying core problem. How do you shift the focal point when talks reach a complete gridlock? Drop your playbook below!\n\n#MotionPulse #MentalModels #Psychology #NegotiationStrategy #GameTheory #SocialDynamics",
+  "segments": [
+    {
+      "text": "Hi, I'm Juno! When negotiations lock up, pushing against outer gears changes nothing.",
+      "headline": "BREAK THE PERIPHERAL LOCK",
+      "highlight_word": "LOCK",
+      "tag": "01 // STALL",
+      "metric_label": "TORQUE: 0 NM",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Juno!",
+      "custom_visual_brief": "Center stage features a heavy outer neon ring gear with interlocking teeth, glowing cold cyan, vibrating under intense strain without rotating."
+    },
+    {
+      "text": "Straining against hardened counter-positions only burns your social capital and political runway.",
+      "headline": "PRESSURE BREEDS FRICTIONAL LOSS",
+      "highlight_word": "FRICTIONAL",
+      "tag": "02 // STRAIN",
+      "metric_label": "FRICTION: 98%",
+      "character_mood": "alert",
+      "bubble_text": "Too tight!",
+      "custom_visual_brief": "Bright orange spark particles burst from teeth contact points along the outer ring as two opposing vector arrows push futilely toward each other."
+    },
+    {
+      "text": "Tacticians never battle the outer rim; they inspect the hidden central hub.",
+      "headline": "LOCATE THE CORE AXIS",
+      "highlight_word": "AXIS",
+      "tag": "03 // PIVOT",
+      "metric_label": "CORE: TARGETED",
+      "character_mood": "thinking",
+      "bubble_text": "Look deeper.",
+      "custom_visual_brief": "The camera frame zooms smoothly inward toward an unmoving neon magenta sun gear positioned at the exact dead center of the planetary assembly."
+    },
+    {
+      "text": "This sun gear dictates how every planetary satellite rotates around the table.",
+      "headline": "THE INVISIBLE POWER HUB",
+      "highlight_word": "POWER",
+      "tag": "04 // ANATOMY",
+      "metric_label": "RATIO: 4 TO 1",
+      "character_mood": "pointing",
+      "bubble_text": "The sun gear!",
+      "custom_visual_brief": "Three smaller orbiting green planet gears light up around the magenta central sun gear, showing dashed orbit lines tracking their potential paths."
+    },
+    {
+      "text": "By reframing the core problem, you secretly rotate that central drive axis.",
+      "headline": "ROTATE THE HIDDEN CENTER",
+      "highlight_word": "CENTER",
+      "tag": "05 // REFRAME",
+      "metric_label": "ANGULAR: SHIFT",
+      "character_mood": "confident",
+      "bubble_text": "Spin the hub.",
+      "custom_visual_brief": "The central magenta sun gear begins a smooth clockwise rotation, emitting expanding concentric shockwaves across the floating stage surface."
+    },
+    {
+      "text": "Suddenly, stubborn peripheral parties must realign their velocity to match your spin.",
+      "headline": "SYNCHRONIZE THE ORBITING PLAYERS",
+      "highlight_word": "SYNCHRONIZE",
+      "tag": "06 // ALIGN",
+      "metric_label": "ORBITS: HARMONIC",
+      "character_mood": "explaining",
+      "bubble_text": "They follow!",
+      "custom_visual_brief": "The three orbiting green planet gears instantly unlock from their jam and spin smoothly in unison along the teeth of the outer ring."
+    },
+    {
+      "text": "You generate massive mechanical leverage without ever raising your voice or posture.",
+      "headline": "MAXIMUM LEVERAGE ZERO FORCE",
+      "highlight_word": "LEVERAGE",
+      "tag": "07 // ADVANTAGE",
+      "metric_label": "OUTPUT: 400%",
+      "character_mood": "celebrate",
+      "bubble_text": "Effortless win!",
+      "custom_visual_brief": "A golden torque multiplier gauge arches over the entire gearbox, its meter needle snapping into the maximum efficiency green zone with glowing pulse rings."
+    },
+    {
+      "text": "Control the central axis, and let the entire room move for you.",
+      "headline": "COMMAND THE SUN GEAR",
+      "highlight_word": "COMMAND",
+      "tag": "08 // MASTERY",
+      "metric_label": "STATUS: DOMINANT",
+      "character_mood": "confident",
+      "bubble_text": "Own the axis.",
+      "custom_visual_brief": "The entire epicyclic gear train hums in perfect neon equilibrium as gold light streams outward, framing the stage in geometric symmetry."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  },
+  "character": {
+    "id": "juno",
+    "name": "Juno",
+    "shape": "capsule",
+    "color": "#C084FC",
+    "color_dark": "#9333EA",
+    "accent": "#E9D5FF",
+    "voice": "en-US-EricNeural",
+    "rate": "+1%",
+    "pitch": "+0Hz",
+    "personality": "Sharp, witty, and strategic capsule. Breaks down social dynamics and decision traps like a clever tactician."
+  }
+}
