@@ -1,0 +1,120 @@
+{
+  "topic": "The Watchdog Timer Gate",
+  "angle": "Mental Clarity, Overthinking & Decision Velocity",
+  "art_direction": "Cyber Telemetry Blueprint",
+  "fb_caption": "Ever find yourself stuck researching the 14th review for a simple everyday decision? Your brain enters an infinite processing loop, burning mental battery while convincing you that waiting equals safety.\n\nIn mission-critical aerospace computers, engineers install a standalone countdown called a watchdog timer. If code stalls and doesn't output an answer, the hardware forcibly fires execution. What choice will you put on an uncompromising timer today?\n\n#MotionPulse #MentalModels #Psychology #DecisionVelocity #Overthinking #ProductivityHacks",
+  "segments": [
+    {
+      "text": "Hi, I'm Miso. Your brain traps your choices inside an infinite loop.",
+      "headline": "TRAPPED IN ANALYSIS",
+      "highlight_word": "ANALYSIS",
+      "tag": "01 // HOOK",
+      "metric_label": "LOOP: INFINITE",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Miso!",
+      "custom_visual_brief": "Cyber telemetry blueprint grid in slate navy (#080D14). A glowing cyan vector loop spins infinitely in upper center, displaying repeating telemetry coordinate pings."
+    },
+    {
+      "text": "You delay every decision, waiting for absolute certainty that never actually arrives.",
+      "headline": "WAITING FOR CERTAINTY",
+      "highlight_word": "CERTAINTY",
+      "tag": "02 // PROBE",
+      "metric_label": "LOCK: 99.8%",
+      "character_mood": "thinking",
+      "bubble_text": "So familiar!",
+      "custom_visual_brief": "A progress bar calibrating endlessly between 98.4% and 99.9% without locking. Cyan micro-crosshairs oscillate violently around an unclickable center target icon."
+    },
+    {
+      "text": "Computing systems face this exact paralysis whenever processors spin into endless stalls.",
+      "headline": "ENDLESS SYSTEM STALLS",
+      "highlight_word": "STALLS",
+      "tag": "03 // TRAP",
+      "metric_label": "CPU: FROZEN",
+      "character_mood": "alert",
+      "bubble_text": "Total freeze!",
+      "custom_visual_brief": "A schematic CPU core surrounded by glowing amber alert tags. Data vectors buffer into a tight orbital bottleneck, flashing warning hatched boundaries."
+    },
+    {
+      "text": "Engineers solve this deadlock using a ruthless countdown called a watchdog timer.",
+      "headline": "THE WATCHDOG TIMER",
+      "highlight_word": "WATCHDOG",
+      "tag": "04 // CONCEPT",
+      "metric_label": "TIMER: ARMED",
+      "character_mood": "explaining",
+      "bubble_text": "Clever trick.",
+      "custom_visual_brief": "A secondary isolated circuit card illuminates in electric cyan. A circular countdown gauge rings around the CPU with sharp numeric milli-second decrement ticks."
+    },
+    {
+      "text": "If the main processor stalls too long, the countdown forces immediate execution.",
+      "headline": "FORCE TIMELY EXECUTION",
+      "highlight_word": "EXECUTION",
+      "tag": "05 // MECHANIC",
+      "metric_label": "PULSE: T-MINUS",
+      "character_mood": "pointing",
+      "bubble_text": "Clock ticks!",
+      "custom_visual_brief": "Timer reaches zero line. A sharp laser-cut override vector overrides the stalled loop, instantly forcing an energetic outward discharge pulse along primary rails."
+    },
+    {
+      "text": "Give your everyday decisions strict, non-negotiable time limits to prevent endless deliberation.",
+      "headline": "CAP DECISION TIME",
+      "highlight_word": "TIME",
+      "tag": "06 // SHIFT",
+      "metric_label": "LIMIT: 60 SEC",
+      "character_mood": "confident",
+      "bubble_text": "Set limits.",
+      "custom_visual_brief": "A neat telemetry HUD envelope drops down, framing a choice node inside a clean 60-second radial sweep bracket rendered in precise technical line weights."
+    },
+    {
+      "text": "When your internal clock strikes zero, pick the best current option instantly.",
+      "headline": "TRIGGER IMMEDIATE CHOICE",
+      "highlight_word": "IMMEDIATE",
+      "tag": "07 // ACTION",
+      "metric_label": "ACT: FORCED",
+      "character_mood": "pointing",
+      "bubble_text": "Ship it!",
+      "custom_visual_brief": "A dual-branch decision node snaps shut as the sweep strikes zero, instantly illuminating Path A with a solid glowing neon-cyan vector pipeline."
+    },
+    {
+      "text": "Velocity beats overthinking because momentum delivers real data faster than endless rumination.",
+      "headline": "MOMENTUM BEATS ANXIETY",
+      "highlight_word": "MOMENTUM",
+      "tag": "08 // REWARD",
+      "metric_label": "DRIFT: ZERO",
+      "character_mood": "celebrate",
+      "bubble_text": "Pure relief!",
+      "custom_visual_brief": "The pipeline accelerates forward rapidly into a clear starburst telemetry graph. Stagnant amber error grids dissolve cleanly into vibrant cyan velocity vectors."
+    },
+    {
+      "text": "Stop overthinking details today by setting your personal watchdog timer before starting.",
+      "headline": "SET YOUR TIMER",
+      "highlight_word": "TIMER",
+      "tag": "09 // OUTRO",
+      "metric_label": "STATUS: ACTIVE",
+      "character_mood": "confident",
+      "bubble_text": "You got this!",
+      "custom_visual_brief": "A sleek, centered technical seal displaying an active Watchdog Timer HUD badge with glowing concentric arcs and sharp corner crosshairs pulsing smoothly."
+    }
+  ],
+  "visual_system": {
+    "name": "Cyber Telemetry Blueprint",
+    "layout_mode": "hud_frame",
+    "bg_mode": "radial_radar",
+    "font_heading": "'Courier New', monospace",
+    "bg_dark": "#030B14",
+    "bg_mid": "#081C2E",
+    "accent": "#06B6D4",
+    "highlight": "#22C55E"
+  },
+  "character": {
+    "id": "miso",
+    "name": "Miso",
+    "shape": "blob",
+    "color": "#FB923C",
+    "color_dark": "#EA580C",
+    "accent": "#FED7AA",
+    "voice": "en-US-AriaNeural",
+    "rate": "+0%",
+    "pitch": "+3Hz",
+    "personality": "Warm, empathetic, and slightly playful blob. Relatable, calm, and gently points out everyday human habits without judging."
+  }
+}
