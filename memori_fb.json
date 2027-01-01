@@ -1,11 +1,11 @@
 {
   "xp": {
     "raka": 405,
-    "tari": 945,
+    "tari": 980,
     "maya": 375,
     "lia": 0
   },
-  "last_char_index": 1,
+  "last_char_index": 2,
   "angle_scores": {},
   "style_scores": {},
   "winning_hooks": [],
@@ -150,7 +150,7 @@
       "hook": "Overthinking feels like productive problem-solving, but in engineering terms, it is just h"
     }
   },
-  "total_custom_renders": 27,
+  "total_custom_renders": 28,
   "total_fallback_renders": 0,
   "last_reflection": "Berhasil menerbitkan 'The Decoy Bait Vector' (Host: Bolt) pada 2026-12-30 05:21:29 WIB"
 }
