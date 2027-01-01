@@ -1,0 +1,120 @@
+{
+  "topic": "The Preset Circuit Lockout",
+  "angle": "Cognitive Bias & Hidden Decision Traps",
+  "art_direction": "Cyber Telemetry Blueprint",
+  "fb_caption": "Are you steering your life, or are pre-selected defaults making every major call for you? The status quo bias acts like an invisible telemetry lock, draining your energy, time, and money while you assume everything is running fine.\n\nBolt breaks down why staying on factory settings destroys your momentum and how a five-minute manual override changes everything. What is one toxic default habit you are flipping off today?\n\n#MotionPulse #MentalModels #Psychology #DecisionMaking #ProductivityHacks #CognitiveBias",
+  "segments": [
+    {
+      "text": "Hi, I'm Bolt. You keep running on default settings without even realizing it.",
+      "headline": "YOUR DEFAULT SETTINGS FAIL",
+      "highlight_word": "FAIL",
+      "tag": "01 // HOOK",
+      "metric_label": "DEFAULT: ACTIVE",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Bolt!",
+      "custom_visual_brief": "Blueprint cyan grid background with HUD telemetry reticle centered at top. A single linear track pulses with dim yellow current, feeding an inactive grey node labeled PRESET-01."
+    },
+    {
+      "text": "Default options feel totally harmless, but they secretly sabotage your boldest future decisions.",
+      "headline": "AUTOPILOT STEALS YOUR LEVERAGE",
+      "highlight_word": "AUTOPILOT",
+      "tag": "02 // DANGER",
+      "metric_label": "DRIFT: +84%",
+      "character_mood": "alert",
+      "bubble_text": "Wake up!",
+      "custom_visual_brief": "A downward sloping vector line snaps into a fixed track; tiny numeric coordinate readouts rapidly flash red as target efficiency drops from 100% to 16% inside a wireframe gauge."
+    },
+    {
+      "text": "Psychologists call this status quo bias: your brain blindly trusts preselected paths.",
+      "headline": "THE PRESET ROUTING TRAP",
+      "highlight_word": "PRESET",
+      "tag": "03 // REVEAL",
+      "metric_label": "ROUTE: LOCKED",
+      "character_mood": "pointing",
+      "bubble_text": "See that?",
+      "custom_visual_brief": "Schematic blueprint showing an electronic fork in the road: the straight default path has a locked amber padlock glyph while three bright cyan alternative branches sit dormant."
+    },
+    {
+      "text": "Any manual change requires mental friction, so you stay trapped in slow decay.",
+      "headline": "EFFORT TAX FREEZES ACTION",
+      "highlight_word": "FREEZES",
+      "tag": "04 // FRICTION",
+      "metric_label": "OVERHEAD: CRITICAL",
+      "character_mood": "thinking",
+      "bubble_text": "Pure friction!",
+      "custom_visual_brief": "A heavy digital mechanical toggle switch hesitates mid-throw; dense hatched friction lines and resistance percentage rings pulse around the joint, keeping it pinned in neutral."
+    },
+    {
+      "text": "Algorithms and toxic contracts thrive because they know you rarely switch tracks.",
+      "headline": "SYSTEMS EXPLOIT YOUR SLOTH",
+      "highlight_word": "EXPLOIT",
+      "tag": "05 // EXPLOIT",
+      "metric_label": "CONTROL: LOST",
+      "character_mood": "alert",
+      "bubble_text": "Sneaky traps!",
+      "custom_visual_brief": "Concentric telemetry rings tighten inward like an iris aperture around a helpless wireframe beacon, pulsing auto-renewal and default subscription icons in glowing warning amber."
+    },
+    {
+      "text": "Stop accepting baseline defaults right now; demand active ownership of every choice.",
+      "headline": "SMASH THE DEFAULT CIRCUIT",
+      "highlight_word": "SMASH",
+      "tag": "06 // PIVOT",
+      "metric_label": "OVERRIDE: READY",
+      "character_mood": "confident",
+      "bubble_text": "Break it!",
+      "custom_visual_brief": "A neon cyan manual override breaker snaps down with force; the locked amber padlock shatters into vector wireframe shards, redirecting high-voltage current into custom conduits."
+    },
+    {
+      "text": "Audit your recurring subscriptions, career habits, and daily schedules before tomorrow morning.",
+      "headline": "FORCE MANUAL RELAY ENGAGEMENT",
+      "highlight_word": "ENGAGEMENT",
+      "tag": "07 // ACTION",
+      "metric_label": "MANUAL: ARMED",
+      "character_mood": "pointing",
+      "bubble_text": "Take control!",
+      "custom_visual_brief": "Three rectangular HUD cards flip rapidly in sequence from status DEFAULT to CUSTOM with sharp green checkmark reticles and glowing calibration crosshairs locking into place."
+    },
+    {
+      "text": "When you design your own trajectory, speed replaces hesitation and fuels dominance.",
+      "headline": "SPEED UNLOCKS MASSIVE GAINS",
+      "highlight_word": "SPEED",
+      "tag": "08 // PAYOFF",
+      "metric_label": "GAIN: +300%",
+      "character_mood": "celebrate",
+      "bubble_text": "Pure speed!",
+      "custom_visual_brief": "A streamlined cyan vector pulse surges up a steep custom trajectory line, triggering bursting digital telemetry sparks and exponential performance telemetry counters climbing rapidly."
+    },
+    {
+      "text": "Flip the switch immediately and build your own winning custom path right now!",
+      "headline": "REWRITE YOUR BASELINE TODAY",
+      "highlight_word": "REWRITE",
+      "tag": "09 // LAUNCH",
+      "metric_label": "STATUS: VECTORING",
+      "character_mood": "confident",
+      "bubble_text": "Act now!",
+      "custom_visual_brief": "Full-screen cyber telemetry frame pulsing with high-energy cyan scanlines; a bold hexagonal crosshair centers on an infinite horizon vector with coordinates locked on maximum output."
+    }
+  ],
+  "visual_system": {
+    "name": "Cyber Telemetry Blueprint",
+    "layout_mode": "hud_frame",
+    "bg_mode": "radial_radar",
+    "font_heading": "'Courier New', monospace",
+    "bg_dark": "#030B14",
+    "bg_mid": "#081C2E",
+    "accent": "#06B6D4",
+    "highlight": "#22C55E"
+  },
+  "character": {
+    "id": "bolt",
+    "name": "Bolt",
+    "shape": "hexagon",
+    "color": "#FACC15",
+    "color_dark": "#CA8A04",
+    "accent": "#FEF08A",
+    "voice": "en-US-GuyNeural",
+    "rate": "+5%",
+    "pitch": "+2Hz",
+    "personality": "High-energy, direct, and action-focused hexagon. Cuts through overthinking and pushes the viewer to act immediately."
+  }
+}
