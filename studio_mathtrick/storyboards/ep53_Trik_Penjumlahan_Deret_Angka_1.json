@@ -1,0 +1,87 @@
+{
+  "episode_number": 53,
+  "topic": "Trik Penjumlahan Deret Angka 1 Sampai N Cepat",
+  "alasan_riset": "Soal penjumlahan deret angka berurutan (seperti 1 sampai 50 atau 1 sampai 100) sangat sering muncul di ujian CPNS, UTBK/SNBT, dan psikotes kerja. Banyak peserta membuang waktu menghitung manual satu per satu, padahal ada rumus kilat 3 detik.",
+  "hook_style": "Tantangan Hitung Deret Cepat CPNS dan UTBK",
+  "visual_concept": "Radiant Mint Dynamo Studio",
+  "challenge_question": "1 + 2 + 3 + ... + 100 = ?",
+  "challenge_answer": "5050",
+  "art_direction": "Neon Cyan Hyperflux Studio",
+  "visual_system": {
+    "name": "Neon Cyan Hyperflux Studio",
+    "bg_dark": "#051329",
+    "bg_card": "#0D2240",
+    "accent": "#00F2FE",
+    "highlight": "#FFD700",
+    "success": "#00E676"
+  },
+  "fb_caption": "Trik rahasia hitung cepat penjumlahan deret angka berurutan tanpa kalkulator! Soal favorit tes CPNS & UTBK SNBT nih. Coba buktikan keahlianmu dengan menjawab soal tantangan di akhir video! Berapa 1 + 2 + 3 + ... + 100 = ? Tulis jawabanmu di kolom komentar ya! Jangan lupa follow akun ini ya! #MathTrick #TrikMatematika #CPNS2027 #UTBK2027 #HitungCepat #BelajarMatematika #PsikotesKerja",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "SOAL CPNS 3 DETIK",
+      "headline": "1 + 2 + 3 + ... + 50 = ?",
+      "visual_main": "1 + 2 + ... + 50 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar sebelum waktu habis! ⏱️ 3..2..1",
+      "voice_text": "Berapa satu ditambah dua ditambah tiga sampai lima puluh? Tulis jawabanmu di komentar sebelum waktu habis!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "ANALISIS SOAL",
+      "headline": "PENJUMLAHAN DERET BERURUTAN",
+      "visual_main": "1 + 2 + 3 + ... + 50",
+      "visual_sub": "Jangan Dihitung Manual Satu Per Satu!",
+      "voice_text": "Kalau dihitung manual satu per satu pasti bakal menyita banyak waktu tes!",
+      "rate": "+10%",
+      "pitch": "+3Hz",
+      "pause_after": 0.2
+    },
+    {
+      "scene_id": 3,
+      "badge": "TRIK RAHASIA",
+      "headline": "RUMUS KILAT: (N × (N + 1)) ÷ 2",
+      "visual_main": "50 × 51 ÷ 2",
+      "visual_sub": "Kalikan Angka Terakhir dengan Kakaknya, Lalu Bagi Dua",
+      "voice_text": "Pakai trik kilat! Ambil angka terakhir yaitu lima puluh, kalikan dengan kakaknya yaitu lima puluh satu, lalu bagi dua!",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "50 ÷ 2 = 25 ➔ 25 × 51",
+      "visual_main": "1275",
+      "visual_sub": "Jawaban Tepat: 1275 ✨",
+      "voice_text": "Lima puluh dibagi dua hasilnya dua puluh lima. Dua puluh lima dikali lima puluh satu adalah seribu dua ratus tujuh puluh lima! Gampang banget!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN PENONTON",
+      "headline": "TES KEMAMPUANMU!",
+      "visual_main": "1 + 2 + 3 + ... + 100 = ?",
+      "visual_sub": "Tulis Jawabanmu di Komentar!",
+      "voice_text": "Sekarang giliranmu! Berapa hasil dari satu ditambah dua ditambah tiga sampai seratus? Tulis jawabanmu di kolom komentar!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO",
+      "headline": "MAHIR MATEMATIKA SETIAP HARI",
+      "visual_main": "FOLLOW SEKARANG!",
+      "visual_sub": "Jangan Lupa Follow Akun Ini Ya!",
+      "voice_text": "Biar kamu makin jago hitung cepat untuk tes CPNS dan UTBK, jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "pause_after": 0.2
+    }
+  ]
+}
