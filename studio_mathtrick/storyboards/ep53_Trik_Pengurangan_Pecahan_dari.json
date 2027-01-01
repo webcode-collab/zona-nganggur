@@ -1,0 +1,87 @@
+{
+  "episode_number": 53,
+  "topic": "Trik Pengurangan Pecahan dari Bilangan Bulat",
+  "alasan_riset": "Soal pengurangan pecahan dari angka bulat sering muncul di ujian CPNS, UTBK SNBT, dan tes masuk kerja. Banyak peserta terbiasa menyamakan penyebut secara manual yang menyita waktu. Trik ini memangkas waktu pengerjaan menjadi kurang dari 3 detik.",
+  "hook_style": "Tantangan Hitung Kilat Pengurangan Pecahan CPNS",
+  "visual_concept": "Ultramarine Pulse Geometric Studio",
+  "challenge_question": "15 - 4/9 = ?",
+  "challenge_answer": "14 5/9",
+  "art_direction": "Ultramarine Pulse Studio Ep 53",
+  "visual_system": {
+    "name": "Ultramarine Synth Grid",
+    "bg_dark": "#0B0F19",
+    "bg_card": "#151C2E",
+    "accent": "#00F0FF",
+    "highlight": "#FFD700",
+    "success": "#10B981"
+  },
+  "fb_caption": "Trik rahasia pengurangan pecahan tanpa perlu menyamakan penyebut! Cocok banget buat kamu yang mau tes CPNS atau UTBK. Berapa jawaban dari 15 - 4/9? Tulis jawabanmu di kolom komentar sekarang! Jangan lupa follow akun ini ya! #matematikacepat #trikmatematika #soalcpns #utbksnbt #belajarmatematika #mathhacks #reelsmatematika",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TES 3 DETIK",
+      "headline": "10 - 3/7 = ?",
+      "visual_main": "10 - 3/7 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar sebelum waktu habis!",
+      "voice_text": "Berapa sepuluh dikurangi tiga per tujuh? Tulis jawabanmu di komentar sebelum waktu habis!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "SOAL CPNS",
+      "headline": "PENGURANGAN PECAHAN",
+      "visual_main": "10 - 3/7",
+      "visual_sub": "Masih samakan penyebut secara manual?",
+      "voice_text": "Masih samakan penyebut secara manual? Kelamaan! Pakai trik super kilat ini!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 3,
+      "badge": "TRIK RAHASIA",
+      "headline": "KURANGI 1 & SELISIH PECAHAN",
+      "visual_main": "10 - 1 = 9  |  7 - 3 = 4",
+      "visual_sub": "Angka depan kurangi 1, pembilang selisihnya!",
+      "voice_text": "Pertama, kurangi sepuluh dengan satu jadi sembilan. Kedua, selisih tujuh dan tiga adalah empat!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "HASIL INSTAN!",
+      "visual_main": "9 4/7",
+      "visual_sub": "Gabungkan angka bulat & pecahan baru!",
+      "voice_text": "Gabungkan sembilan dengan empat per tujuh, hasilnya sembilan empat per tujuh! Mudah banget kan?",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN",
+      "headline": "COBA KERJAKAN SOAL INI!",
+      "visual_main": "15 - 4/9 = ?",
+      "visual_sub": "Tulis jawabanmu di kolom komentar!",
+      "voice_text": "Sekarang giliran kamu! Berapa lima belas dikurangi empat per sembilan? Tulis jawabanmu di kolom komentar!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 6,
+      "badge": "FOLLOW FOR MORE",
+      "headline": "TRIK MATEMATIKA SERU",
+      "visual_main": "Buka Profil & Follow!",
+      "visual_sub": "Jangan lupa follow akun ini ya!",
+      "voice_text": "Suka trik cepat matematika seperti ini? Jangan lupa follow akun ini ya!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    }
+  ]
+}
