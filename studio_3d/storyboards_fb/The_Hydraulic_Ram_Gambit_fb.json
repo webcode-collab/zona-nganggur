@@ -1,0 +1,120 @@
+{
+  "topic": "The Hydraulic Ram Gambit",
+  "angle": "Negotiation, Leverage & Social Dynamics",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "Pushing straight into stubborn resistance never works in high-stakes negotiations. When you shove against a wall, social friction pushes back with equal force. Master tacticians rely on the hydraulic ram principle instead—letting small, low-stakes agreements flow fast until unexpected stoppage creates unstoppable leverage.\n\nBy abruptly shutting the easy-exit valve, kinetic energy converts into a massive pressure spike that lifts your core demand effortlessly. How do you redirect momentum when negotiations hit a wall? Let us know below!\n\n#MotionPulse #MentalModels #Psychology #NegotiationTactics #GameTheory #StrategicThinking",
+  "segments": [
+    {
+      "text": "Hi, I'm Juno. Amateur negotiators always push hard against stubborn opposition walls.",
+      "headline": "STOP PUSHING WALLS",
+      "highlight_word": "PUSHING",
+      "tag": "01 // INTAKE",
+      "metric_label": "PRESSURE: LOW",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Juno!",
+      "custom_visual_brief": "Neon cyan conduit pipe glowing against dark grid background. An amber vector block pushes directly against a thick neon red barrier, emitting shock ripples and stalling dead center."
+    },
+    {
+      "text": "Direct force triggers equal resistance, instantly stalling your leverage at zero progress.",
+      "headline": "DIRECT FORCE FAILS",
+      "highlight_word": "FAILS",
+      "tag": "02 // RESISTANCE",
+      "metric_label": "RESIST: 100%",
+      "character_mood": "thinking",
+      "bubble_text": "Deadlock ahead.",
+      "custom_visual_brief": "Two opposing neon magenta arrows collide head-on at the center stage. Flashing telemetry crosshairs mark a zero-velocity vector with pulsing red stress rings."
+    },
+    {
+      "text": "Tacticians deploy the hydraulic ram gambit, allowing low-stakes concessions to flow fast.",
+      "headline": "OPEN FREE CHANNELS",
+      "highlight_word": "CHANNELS",
+      "tag": "03 // MOMENTUM",
+      "metric_label": "VELOCITY: RISING",
+      "character_mood": "alert",
+      "bubble_text": "Let it flow.",
+      "custom_visual_brief": "The conduit branches into a sloping downhill channel. Glowing cyan fluid particles stream rapidly through a wide, open neon gate with animated flow lines accelerating."
+    },
+    {
+      "text": "Small agreeable terms create swift conversational velocity without alerting the other party.",
+      "headline": "BUILD SWIFT VELOCITY",
+      "highlight_word": "VELOCITY",
+      "tag": "04 // ACCELERATION",
+      "metric_label": "FLOW: OPTIMAL",
+      "character_mood": "pointing",
+      "bubble_text": "Keep moving.",
+      "custom_visual_brief": "Multiple small golden agreement discs glide seamlessly down the neon tube. A digital speedometer dial arcs upward from 20% to 90% in electric cyan numerals."
+    },
+    {
+      "text": "Once momentum peaks, you suddenly snap the waste valve completely shut.",
+      "headline": "SLAM PERIMETER SHUT",
+      "highlight_word": "SLAM",
+      "tag": "05 // CHOKEPOINT",
+      "metric_label": "VALVE: LOCKED",
+      "character_mood": "alert",
+      "bubble_text": "Cut it now!",
+      "custom_visual_brief": "A heavy neon violet gate snaps downward into the pipe with a sharp kinetic clamp effect, abruptly terminating the exit stream and creating a vibrant cyan flash."
+    },
+    {
+      "text": "The sudden stoppage converts rapid kinetic flow into an intense pressure shockwave.",
+      "headline": "HARNESS WATER HAMMER",
+      "highlight_word": "HAMMER",
+      "tag": "06 // SURGE",
+      "metric_label": "SURGE: 850 PSI",
+      "character_mood": "explaining",
+      "bubble_text": "Instant spike!",
+      "custom_visual_brief": "Concentric shockwaves in electric yellow radiate backward from the closed gate. A vertical pressure gauge bar spikes instantly into neon magenta overcharge status."
+    },
+    {
+      "text": "That kinetic spike effortlessly forces your primary term up the steep delivery.",
+      "headline": "FORCE HIGH CONCESSIONS",
+      "highlight_word": "CONCESSIONS",
+      "tag": "07 // ELEVATION",
+      "metric_label": "LIFT: ENGAGED",
+      "character_mood": "confident",
+      "bubble_text": "Climbing fast!",
+      "custom_visual_brief": "A narrow vertical delivery pipe opens upward. The pressurized shockwave drives a massive diamond-shaped neon payload straight upward against heavy gravity grid lines."
+    },
+    {
+      "text": "They comply instinctively because their own forward momentum powers the ultimate breakthrough.",
+      "headline": "THEIR MOMENTUM WINS",
+      "highlight_word": "MOMENTUM",
+      "tag": "08 // ADVANTAGE",
+      "metric_label": "LEVERAGE: PEAK",
+      "character_mood": "pointing",
+      "bubble_text": "Pure physics.",
+      "custom_visual_brief": "Twin energetic loop vectors wrap around the central elevator column, channeling ambient kinetic energy directly into a glowing target lock icon at the top."
+    },
+    {
+      "text": "Never push against heavy friction; direct their flow, then capture the pressure.",
+      "headline": "CAPTURE THE PRESSURE",
+      "highlight_word": "PRESSURE",
+      "tag": "09 // MASTERY",
+      "metric_label": "STATUS: SECURED",
+      "character_mood": "celebrate",
+      "bubble_text": "Deal closed!",
+      "custom_visual_brief": "The payload snaps cleanly into a high-tier neon cyan cradle. Radiating golden victory particles burst across the stage as circuit lines lock into balanced equilibrium."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  },
+  "character": {
+    "id": "juno",
+    "name": "Juno",
+    "shape": "capsule",
+    "color": "#C084FC",
+    "color_dark": "#9333EA",
+    "accent": "#E9D5FF",
+    "voice": "en-US-EricNeural",
+    "rate": "+1%",
+    "pitch": "+0Hz",
+    "personality": "Sharp, witty, and strategic capsule. Breaks down social dynamics and decision traps like a clever tactician."
+  }
+}

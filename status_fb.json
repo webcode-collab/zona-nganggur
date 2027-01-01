@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.5] Naskah Sage siap!"
+      "bubble": "[Lvl.5] Naskah Juno siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.10] Video Sage siap upload!"
+      "bubble": "[Lvl.11] Video Juno siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,10 +39,10 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Gimbal Lock Paradox",
+      "title": "The Hydraulic Ram Gambit",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 509684,
-      "dub_type": "SAGE (droplet) • 8 Scenes"
+      "engagement_score": 655528,
+      "dub_type": "JUNO (capsule) • 9 Scenes"
     }
   ],
   "latest_seo": {
@@ -51,6 +51,12 @@
     "host_character": "Bolt"
   },
   "logs": [
+    "[04:15:02 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"AtZCm4uMj8WJPolUzhTBWCc\"}}",
+    "[04:15:02 WIB] BERHASIL! Tari (Lvl.11) merender Reel 53.4s dengan host Juno.",
+    "[04:12:40 WIB] Tari merender 'The Hydraulic Ram Gambit' (Host: Juno, 53.4s @ 30fps, mode=custom)...",
+    "[04:12:40 WIB] Tari (Lvl.10) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[04:11:15 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Hydraulic Ram Gambit' (Host: Juno / capsule).",
+    "[04:10:18 WIB] Bos Jem menugaskan host 'Juno' (capsule) untuk Reel #1/5...",
     "[02:00:04 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"AVvCPxNrneDThWMqWUIazrX\"}}",
     "[02:00:04 WIB] BERHASIL! Tari (Lvl.10) merender Reel 53.4s dengan host Sage.",
     "[01:57:51 WIB] Tari merender 'The Gimbal Lock Paradox' (Host: Sage, 53.4s @ 30fps, mode=custom)...",
@@ -79,13 +85,7 @@
     "[03:54:53 WIB] BERHASIL! Tari (Lvl.9) merender Reel 45.3s dengan host Juno.",
     "[03:53:08 WIB] Tari merender 'The Epicyclic Sun Gear Pivot' (Host: Juno, 45.3s @ 30fps, mode=custom)...",
     "[03:53:08 WIB] Tari (Lvl.9) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[03:50:03 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Epicyclic Sun Gear Pivot' (Host: Juno / capsule).",
-    "[03:48:33 WIB] Bos Jem menugaskan host 'Juno' (capsule) untuk Reel #1/5...",
-    "[01:46:32 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"AtJsU8qrL46Utdy6rCGj6zj\"}}",
-    "[01:46:32 WIB] BERHASIL! Tari (Lvl.9) merender Reel 50.4s dengan host Sage.",
-    "[01:44:42 WIB] Tari merender 'The Viscous Shear Damper' (Host: Sage, 50.4s @ 30fps, mode=custom)...",
-    "[01:44:42 WIB] Tari (Lvl.8) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[01:40:13 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Viscous Shear Damper' (Host: Sage / droplet)."
+    "[03:50:03 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Epicyclic Sun Gear Pivot' (Host: Juno / capsule)."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
@@ -94,5 +94,5 @@
     "reels_count": 0
   },
   "active_work": 0,
-  "last_updated": "2027-01-02 02:00:04 WIB"
+  "last_updated": "2027-01-02 04:15:02 WIB"
 }
