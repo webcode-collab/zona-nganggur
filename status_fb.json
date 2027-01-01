@@ -5,14 +5,14 @@
       "role": "Motion Pulse Motion Art Director",
       "division": "Riset Problem Solving & Storyboard MG",
       "status": "Standby",
-      "bubble": "[Lvl.5] Naskah Bolt siap!"
+      "bubble": "[Lvl.5] Naskah Pip siap!"
     },
     "tari": {
       "name": "Tari",
       "role": "Autonomous Motion Graphic Coder",
       "division": "Studio Vector Motion Engine, 5 Maskot & Lip-Sync",
       "status": "Standby",
-      "bubble": "[Lvl.9] Video Bolt siap upload!"
+      "bubble": "[Lvl.10] Video Pip siap upload!"
     },
     "maya": {
       "name": "Maya",
@@ -39,10 +39,10 @@
   "deleted_judol_count": 0,
   "watchlist": [
     {
-      "title": "The Piezoelectric Focus Switch",
+      "title": "The Gyroscopic Precession Effect",
       "url": "https://www.facebook.com/1450883418115826",
-      "engagement_score": 637119,
-      "dub_type": "BOLT (hexagon) • 8 Scenes"
+      "engagement_score": 590445,
+      "dub_type": "PIP (robot) • 7 Scenes"
     }
   ],
   "latest_seo": {
@@ -51,6 +51,12 @@
     "host_character": "Bolt"
   },
   "logs": [
+    "[12:11:18 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"AIHE9ibtahi43pPbgApQGg9\"}}",
+    "[12:11:18 WIB] BERHASIL! Tari (Lvl.10) merender Reel 29.8s dengan host Pip.",
+    "[12:09:56 WIB] Tari merender 'The Gyroscopic Precession Effect' (Host: Pip, 29.8s @ 30fps, mode=custom)...",
+    "[12:09:56 WIB] Tari (Lvl.9) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
+    "[12:05:41 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Gyroscopic Precession Effect' (Host: Pip / robot).",
+    "[12:04:25 WIB] Bos Jem menugaskan host 'Pip' (robot) untuk Reel #1/5...",
     "[05:07:36 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"ARPe8LicehNoiwMe6aFd95H\"}}",
     "[05:07:36 WIB] BERHASIL! Tari (Lvl.9) merender Reel 44.8s dengan host Bolt.",
     "[05:05:41 WIB] Tari merender 'The Piezoelectric Focus Switch' (Host: Bolt, 44.8s @ 30fps, mode=custom)...",
@@ -79,13 +85,7 @@
     "[11:59:37 WIB] BERHASIL! Tari (Lvl.8) merender Reel 42.8s dengan host Pip.",
     "[11:57:45 WIB] Tari merender 'The Cognitive Salience Sieve' (Host: Pip, 42.8s @ 30fps, mode=custom)...",
     "[11:57:45 WIB] Tari (Lvl.8) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[11:55:04 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Cognitive Salience Sieve' (Host: Pip / robot).",
-    "[11:48:56 WIB] Bos Jem menugaskan host 'Pip' (robot) untuk Reel #1/5...",
-    "[05:27:18 WIB] Kendala produksi Lantai 3 [Motion Pulse]: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"AlVj7blMY14OZBrf5RCNHGm\"}}",
-    "[05:27:17 WIB] BERHASIL! Tari (Lvl.8) merender Reel 40.2s dengan host Bolt.",
-    "[05:25:50 WIB] Tari merender 'The Hydraulic Surge Buffer' (Host: Bolt, 40.2s @ 30fps, mode=custom)...",
-    "[05:25:50 WIB] Tari (Lvl.7) berhasil menulis & memvalidasi sintaks animasi Canvas 2D khusus.",
-    "[05:22:46 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Hydraulic Surge Buffer' (Host: Bolt / hexagon)."
+    "[11:55:04 WIB] Raka (Lvl.5) menyerahkan storyboard 'The Cognitive Salience Sieve' (Host: Pip / robot)."
   ],
   "channel_name": "Motion Pulse",
   "office_open": true,
@@ -94,5 +94,5 @@
     "reels_count": 0
   },
   "active_work": 0,
-  "last_updated": "2027-01-01 05:07:36 WIB"
+  "last_updated": "2027-01-01 12:11:18 WIB"
 }
