@@ -1,0 +1,87 @@
+{
+  "episode_number": 53,
+  "topic": "Trik Kuadrat Angka Berakhiran 5 Satuan Sama Puluhan Selisih 10",
+  "alasan_riset": "Topik ini sangat dicari oleh siswa pejuang UTBK dan peserta tes CPNS karena sering muncul dalam bentuk angka besar yang memerlukan kecepatan hitung manual tanpa kalkulator di bawah tekanan waktu.",
+  "hook_style": "Tantangan Kecepatan Kilat Mental Berbasis Kuadrat Angka Unik",
+  "visual_concept": "Emerald Citrus Kinetic Matrix",
+  "challenge_question": "65 × 75 = ?",
+  "challenge_answer": "4875",
+  "art_direction": "Emerald Citrus Kinetic Matrix",
+  "visual_system": {
+    "name": "Emerald Citrus Kinetic Matrix",
+    "bg_dark": "#061A14",
+    "bg_card": "#0F2E23",
+    "accent": "#10B981",
+    "highlight": "#FBBF24",
+    "success": "#34D399"
+  },
+  "fb_caption": "Gak perlu pusing pakai cara panjang kalau ketemu soal perkalian angka unik kayak gini! Cukup pakai trik cepat ini, selesai dalam hitungan detik. Coba tebak, berapa hasil dari enam puluh lima dikali tujuh puluh lima? Tulis jawabanmu di komentar sebelum waktu habis! Jangan lupa follow akun ini ya! #MathTrick #HitungCepat #TipsMatematika #CPNS2027 #UTBK2027 #BelajarNyaman #MatematikaMudah",
+  "segments": [
+    {
+      "scene_id": 1,
+      "badge": "TES TIGA DETIK",
+      "headline": "BISA HITUNG DALAM TIGA DETIK?",
+      "visual_main": "65 × 75 = ?",
+      "visual_sub": "Tulis jawabanmu di komentar sebelum waktu habis!",
+      "voice_text": "Berapa enam puluh lima dikali tujuh puluh lima? Tulis jawabanmu di komentar sebelum waktu habis!",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "pause_after": 0.25
+    },
+    {
+      "scene_id": 2,
+      "badge": "FOKUS SOAL",
+      "headline": "PERHATIKAN POLA ANGKA INI",
+      "visual_main": "65 × 75 = ?",
+      "visual_sub": "Angka belakang sama, selisih puluhan sepuluh!",
+      "voice_text": "Perhatikan angkanya, belakangnya sama sama lima, dan puluhannya berselisih sepuluh.",
+      "rate": "normal",
+      "pitch": "normal",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 3,
+      "badge": "TRIK RAHASIA",
+      "headline": "LANGKAH PERTAMA",
+      "visual_main": "Belakang: 75",
+      "visual_sub": "Selalu tulis tujuh puluh lima di bagian akhir!",
+      "voice_text": "Langkah pertama, bagian belakang langsung tulis tujuh puluh lima!",
+      "rate": "normal",
+      "pitch": "+2Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 4,
+      "badge": "HASIL AKHIR",
+      "headline": "LANGKAH KEDUA",
+      "visual_main": "7 × (6 + 1) = 48",
+      "visual_sub": "Gabungkan angka besar dengan tujuh puluh lima!",
+      "voice_text": "Langkah kedua, angka puluhan terbesar ditambah satu, lalu dikalikan dengan puluhan yang satunya. Hasilnya empat puluh delapan!",
+      "rate": "+5%",
+      "pitch": "+3Hz",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 5,
+      "badge": "TANTANGAN",
+      "headline": "GILIRAN KAMU MENJAWAB",
+      "visual_main": "85 × 95 = ?",
+      "visual_sub": "Berapa hasilnya?",
+      "voice_text": "Sekarang giliran kamu! Berapa delapan puluh lima dikali sembilan puluh lima?",
+      "rate": "normal",
+      "pitch": "normal",
+      "pause_after": 0.3
+    },
+    {
+      "scene_id": 6,
+      "badge": "OUTRO",
+      "headline": "TULIS JAWABANMU",
+      "visual_main": "Komentar Sekarang!",
+      "visual_sub": "Jangan lupa follow akun ini ya!",
+      "voice_text": "Tulis jawabanmu di kolom komentar, dan jangan lupa follow akun ini ya!",
+      "rate": "+5%",
+      "pitch": "+4Hz",
+      "pause_after": 0.2
+    }
+  ]
+}

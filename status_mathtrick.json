@@ -5,7 +5,7 @@
       "role": "Math Trick Content Strategist",
       "division": "Riset Trik Hitung Cepat & Naskah",
       "status": "Standby",
-      "bubble": "Riset Ep 53: 'Trik Pengurangan Pec...' siap!"
+      "bubble": "Riset Ep 53: 'Trik Kuadrat Angka B...' siap!"
     },
     "tari": {
       "name": "Tari",
@@ -38,6 +38,11 @@
   },
   "deleted_judol_count": 0,
   "logs": [
+    "[13:05:31 WIB] Kendala produksi Math Trick Ep 53: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"ALzry_mD7VxFlflX3koHDor\"}}",
+    "[13:05:31 WIB] BERHASIL! Video unik Ep 53 selesai dirender (43.9 detik).",
+    "[13:03:54 WIB] Tari merender Hybrid Engine Ep 53 (percobaan 1/3)...",
+    "[12:59:38 WIB] Raka selesai riset mandiri Ep 53: 'Trik Kuadrat Angka Berakhiran 5 Satuan Sama Puluhan Selisih 10' (Topik ini sangat dicari oleh siswa pejuang UTBK dan peserta ).",
+    "[12:58:58 WIB] Bos Jem (Lv.5) memulai produksi Reel #1/5 (Episode 53)...",
     "[20:56:41 WIB] Kendala produksi Math Trick Ep 53: Gagal memulai sesi upload Reels Graph API: {\"error\": {\"message\": \"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\", \"type\": \"OAuthException\", \"code\": 190, \"error_subcode\": 460, \"fbtrace_id\": \"AC9i_ehKeBVp1Fy5G20byXM\"}}",
     "[20:56:41 WIB] BERHASIL! Video unik Ep 53 selesai dirender (47.9 detik).",
     "[20:54:37 WIB] Tari merender Hybrid Engine Ep 53 (percobaan 1/3)...",
@@ -72,12 +77,7 @@
     "[20:42:46 WIB] SUKSES TAYANG [Math Trick Ep 52 | #2/5]: Trik Perkalian Angka Genap dengan 45 Cepat ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1072226935896871)",
     "[20:42:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1072226935896871)...",
     "[20:42:34 WIB] BERHASIL! Video unik Ep 52 selesai dirender (42.9 detik).",
-    "[20:41:04 WIB] Tari merender Hybrid Engine Ep 52 (percobaan 1/3)...",
-    "[20:38:42 WIB] Raka selesai riset mandiri Ep 52: 'Trik Perkalian Angka Genap dengan 45 Cepat' (Perkalian angka 45 sangat sering muncul dalam tes psikotes k).",
-    "[20:37:11 WIB] Bos Jem (Lv.4) memulai produksi Reel #2/5 (Episode 52)...",
-    "[14:05:39 WIB] SUKSES TAYANG [Math Trick Ep 51 | #1/5]: Trik Perkalian Angka Kepala Sama Satuan Berjumlah 10 ([https://www.facebook.com/reel/](https://www.facebook.com/reel/)1227015736940330)",
-    "[14:05:35 WIB] Maya membuka sesi unggah Graph API (Video ID: 1227015736940330)...",
-    "[14:05:34 WIB] BERHASIL! Video unik Ep 51 selesai dirender (50.3 detik)."
+    "[20:41:04 WIB] Tari merender Hybrid Engine Ep 52 (percobaan 1/3)..."
   ],
   "channel_name": "Math Trick",
   "office_open": true,
@@ -92,5 +92,5 @@
     "title": "Trik Perkalian Angka Genap dengan 45 Cepat",
     "fb_url": "[https://www.facebook.com/reel/](https://www.facebook.com/reel/)1072226935896871"
   },
-  "last_updated": "2027-01-02 04:22:55 WIB"
+  "last_updated": "2027-01-02 13:05:31 WIB"
 }
