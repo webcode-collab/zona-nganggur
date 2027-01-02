@@ -1,0 +1,110 @@
+{
+  "topic": "The Domino Cascade Effect",
+  "angle": "Systems Thinking & Second-Order Consequences",
+  "art_direction": "Neon Kinetic Stage",
+  "fb_caption": "We often fixate on the immediate result of our actions, completely ignoring the invisible chain reactions waiting just around the corner. True systems thinking means looking past the first domino to protect your future self.\n\nWhat hidden consequence of a past choice surprised you the most? #MotionPulse #MentalModels #SystemsThinking #SecondOrder #Productivity #Mindset",
+  "segments": [
+    {
+      "text": "Hi, I'm Miso. We always fixate on the very first visible outcome.",
+      "headline": "SEEING ONLY ONE",
+      "highlight_word": "ONE",
+      "tag": "01 // HOOK",
+      "metric_label": "FOCUS: 94%",
+      "character_mood": "explaining",
+      "bubble_text": "Hi, I'm Miso!",
+      "custom_visual_brief": "Centered neon cyan glowing block stands upright, pulsing softly with a bright primary ring indicator."
+    },
+    {
+      "text": "That first quick fix feels amazing, but it triggers hidden secondary traps.",
+      "headline": "QUICK FIX TRAP",
+      "highlight_word": "TRAP",
+      "tag": "02 // BAIT",
+      "metric_label": "RISK: HIGH",
+      "character_mood": "thinking",
+      "bubble_text": "So fast!",
+      "custom_visual_brief": "Neon block tips forward sharply, sending energetic magenta ripple pulses radiating outward across the grid."
+    },
+    {
+      "text": "A tiny shortcut today creates a massive structural headache tomorrow morning.",
+      "headline": "HIDDEN DEBT GROWS",
+      "highlight_word": "GROWS",
+      "tag": "03 // SHIFT",
+      "metric_label": "DEBT: 88%",
+      "character_mood": "alert",
+      "bubble_text": "Oh no...",
+      "custom_visual_brief": "A cascade of smaller neon orange blocks falls sequentially from top center, forming an unstable staircase."
+    },
+    {
+      "text": "Systems thinking maps the entire chain instead of reacting impulsively today.",
+      "headline": "MAP THE CHAIN",
+      "highlight_word": "CHAIN",
+      "tag": "04 // VIEW",
+      "metric_label": "SYSTEM: ON",
+      "character_mood": "explaining",
+      "bubble_text": "Look ahead.",
+      "custom_visual_brief": "Neon grid lines shift upward to reveal glowing interconnected nodes linking past actions to future consequences."
+    },
+    {
+      "text": "Notice how every single choice ripples across your entire daily ecosystem.",
+      "headline": "RIPPLE EFFECT WIDE",
+      "highlight_word": "WIDE",
+      "tag": "05 // FLOW",
+      "metric_label": "PULSE: 1.2",
+      "character_mood": "pointing",
+      "bubble_text": "See that?",
+      "custom_visual_brief": "Concentric emerald rings expand outward from the central axis, gently nudging floating geometric markers."
+    },
+    {
+      "text": "Ask yourself what happens next, and then what happens after that.",
+      "headline": "ASK THEN WHAT",
+      "highlight_word": "WHAT",
+      "tag": "06 // TEST",
+      "metric_label": "LOGIC: ACTIVE",
+      "character_mood": "thinking",
+      "bubble_text": "Think twice.",
+      "custom_visual_brief": "Dual holographic question marks rotate slowly in amber neon light above a stable balancing platform."
+    },
+    {
+      "text": "Design your habits for durable resilience rather than just immediate temporary relief.",
+      "headline": "BUILD FOR TOMORROW",
+      "highlight_word": "TOMORROW",
+      "tag": "07 // BUILD",
+      "metric_label": "STABLE: 99%",
+      "character_mood": "confident",
+      "bubble_text": "Much better!",
+      "custom_visual_brief": "Scattered neon blocks lock firmly together into a solid, glowing indigo fortress structure at center."
+    },
+    {
+      "text": "Master second order consequences and watch your long term outcomes completely transform.",
+      "headline": "TRANSFORM YOUR FUTURE",
+      "highlight_word": "FUTURE",
+      "tag": "08 // SCALE",
+      "metric_label": "GROWTH: MAX",
+      "character_mood": "celebrate",
+      "bubble_text": "You got this!",
+      "custom_visual_brief": "Brilliant golden particle burst erupts upward from the fortress, illuminating the entire neon canvas."
+    }
+  ],
+  "visual_system": {
+    "name": "Neon Kinetic Stage",
+    "layout_mode": "floating_stage",
+    "bg_mode": "starfield_drift",
+    "font_heading": "Inter, Arial, sans-serif",
+    "bg_dark": "#080514",
+    "bg_mid": "#160D33",
+    "accent": "#C084FC",
+    "highlight": "#22D3EE"
+  },
+  "character": {
+    "id": "miso",
+    "name": "Miso",
+    "shape": "blob",
+    "color": "#FB923C",
+    "color_dark": "#EA580C",
+    "accent": "#FED7AA",
+    "voice": "en-US-AriaNeural",
+    "rate": "+0%",
+    "pitch": "+3Hz",
+    "personality": "Warm, empathetic, and slightly playful blob. Relatable, calm, and gently points out everyday human habits without judging."
+  }
+}
